@@ -4,6 +4,7 @@ title: Regola di instradamento
 
 <Callout type="info" title="Modifiche in sing-box 1.15.0">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -174,6 +175,9 @@ title: Regola di instradamento
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "wifi_ssid": [
           "My WIFI"
@@ -487,6 +491,12 @@ Supportato solo su Linux, Windows e macOS.
 </Callout>
 
 Corrisponde all’indirizzo dell’interfaccia predefinita.
+
+#### gateway_mac_address
+
+<Callout type="info" title="Da sing-box 1.15.0" />
+
+Corrisponde all’indirizzo MAC del gateway predefinito.
 
 #### wifi_ssid
 

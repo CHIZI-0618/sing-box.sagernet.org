@@ -4,6 +4,7 @@ title: DNS taisyklė
 
 <Callout type="info" title="Pakeitimai sing-box 1.15.0 versijoje">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -188,6 +189,9 @@ title: DNS taisyklė
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "source_mac_address": [
           "00:11:22:33:44:55"
@@ -548,6 +552,12 @@ Palaikoma tik Linux, Windows ir macOS.
 </Callout>
 
 Tikrinti numatytosios sąsajos adresą.
+
+#### gateway_mac_address
+
+<Callout type="info" title="Nuo sing-box 1.15.0" />
+
+Atitikti numatytojo tinklų sietuvo MAC adresą.
 
 #### source_mac_address
 

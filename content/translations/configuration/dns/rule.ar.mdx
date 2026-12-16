@@ -4,6 +4,7 @@ title: قاعدة DNS
 
 <Callout type="info" title="التغييرات في sing-box 1.15.0">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -188,6 +189,9 @@ title: قاعدة DNS
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "source_mac_address": [
           "00:11:22:33:44:55"
@@ -548,6 +552,12 @@ GeoIP مُهمَل وستتم إزالته في sing-box 1.12.0، راجع [ال
 </Callout>
 
 مطابقة عنوان الواجهة الافتراضية.
+
+#### gateway_mac_address
+
+<Callout type="info" title="منذ sing-box 1.15.0" />
+
+مطابقة عنوان MAC للبوابة الافتراضية.
 
 #### source_mac_address
 

@@ -4,6 +4,7 @@ title: DNS नियम
 
 <Callout type="info" title="sing-box 1.15.0 मधील बदल">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -188,6 +189,9 @@ title: DNS नियम
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "source_mac_address": [
           "00:11:22:33:44:55"
@@ -542,6 +546,12 @@ Clash मोड जुळवा.
 </Callout>
 
 डिफॉल्ट इंटरफेस ॲड्रेस जुळवा.
+
+#### gateway_mac_address
+
+<Callout type="info" title="sing-box 1.15.0 पासून" />
+
+डिफॉल्ट गेटवेचा MAC ॲड्रेस जुळवा.
 
 #### source_mac_address
 

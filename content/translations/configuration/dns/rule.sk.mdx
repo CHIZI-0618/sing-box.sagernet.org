@@ -4,6 +4,7 @@ title: Pravidlo DNS
 
 <Callout type="info" title="Zmeny v sing-box 1.15.0">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -188,6 +189,9 @@ title: Pravidlo DNS
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "source_mac_address": [
           "00:11:22:33:44:55"
@@ -546,6 +550,12 @@ Podporované iba v Linuxe, Windows a macOS.
 </Callout>
 
 Porovnáva adresu predvoleného rozhrania.
+
+#### gateway_mac_address
+
+<Callout type="info" title="Od sing-box 1.15.0" />
+
+Porovnáva MAC adresu predvolenej brány.
 
 #### source_mac_address
 

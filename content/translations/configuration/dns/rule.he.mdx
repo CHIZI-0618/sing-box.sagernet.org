@@ -4,6 +4,7 @@ title: כלל DNS
 
 <Callout type="info" title="שינויים ב-sing-box 1.15.0">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -188,6 +189,9 @@ title: כלל DNS
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "source_mac_address": [
           "00:11:22:33:44:55"
@@ -548,6 +552,12 @@ title: כלל DNS
 </Callout>
 
 התאמה לכתובת ממשק ברירת המחדל.
+
+#### gateway_mac_address
+
+<Callout type="info" title="החל מ-sing-box 1.15.0" />
+
+התאמה לכתובת ה-MAC של שער ברירת המחדל.
 
 #### source_mac_address
 

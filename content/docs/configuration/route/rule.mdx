@@ -4,6 +4,7 @@ title: Route Rule
 
 <Callout type="info" title="Changes in sing-box 1.15.0">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -174,6 +175,9 @@ title: Route Rule
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "wifi_ssid": [
           "My WIFI"
@@ -487,6 +491,12 @@ Only supported on Linux, Windows, and macOS.
 </Callout>
 
 Match default interface address.
+
+#### gateway_mac_address
+
+<Callout type="info" title="Since sing-box 1.15.0" />
+
+Match default gateway MAC address.
 
 #### wifi_ssid
 

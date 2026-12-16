@@ -4,6 +4,7 @@ title: Quy tắc DNS
 
 <Callout type="info" title="Thay đổi trong sing-box 1.15.0">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -188,6 +189,9 @@ title: Quy tắc DNS
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "source_mac_address": [
           "00:11:22:33:44:55"
@@ -544,6 +548,12 @@ Chỉ hỗ trợ trên Linux, Windows và macOS.
 </Callout>
 
 Khớp địa chỉ giao diện mặc định.
+
+#### gateway_mac_address
+
+<Callout type="info" title="Kể từ sing-box 1.15.0" />
+
+Khớp địa chỉ MAC của cổng mặc định.
 
 #### source_mac_address
 

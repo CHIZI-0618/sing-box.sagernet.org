@@ -4,6 +4,7 @@ title: Reitityssääntö
 
 <Callout type="info" title="Muutokset sing-box 1.15.0:ssa">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -174,6 +175,9 @@ title: Reitityssääntö
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "wifi_ssid": [
           "My WIFI"
@@ -487,6 +491,12 @@ Tuettu vain Linuxissa, Windowsissa ja macOS:ssä.
 </Callout>
 
 Täsmää oletusliitännän osoite.
+
+#### gateway_mac_address
+
+<Callout type="info" title="sing-box 1.15.0:sta alkaen" />
+
+Täsmää oletusyhdyskäytävän MAC-osoite.
 
 #### wifi_ssid
 

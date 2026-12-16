@@ -4,6 +4,7 @@ title: Reguła DNS
 
 <Callout type="info" title="Zmiany w sing-box 1.15.0">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -188,6 +189,9 @@ title: Reguła DNS
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "source_mac_address": [
           "00:11:22:33:44:55"
@@ -546,6 +550,12 @@ Obsługiwane wyłącznie w systemach Linux, Windows i macOS.
 </Callout>
 
 Dopasowuje adres domyślnego interfejsu.
+
+#### gateway_mac_address
+
+<Callout type="info" title="Od sing-box 1.15.0" />
+
+Dopasowuje adres MAC domyślnej bramy.
 
 #### source_mac_address
 

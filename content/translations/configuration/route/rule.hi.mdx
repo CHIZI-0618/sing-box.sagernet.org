@@ -4,6 +4,7 @@ title: रूट नियम
 
 <Callout type="info" title="sing-box 1.15.0 में बदलाव">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -174,6 +175,9 @@ title: रूट नियम
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "wifi_ssid": [
           "My WIFI"
@@ -487,6 +491,12 @@ Clash मोड से मैच करें।
 </Callout>
 
 डिफ़ॉल्ट इंटरफ़ेस एड्रेस से मैच करें।
+
+#### gateway_mac_address
+
+<Callout type="info" title="sing-box 1.15.0 से" />
+
+डिफ़ॉल्ट गेटवे के MAC एड्रेस से मैच करें।
 
 #### wifi_ssid
 

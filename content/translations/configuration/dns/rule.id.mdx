@@ -4,6 +4,7 @@ title: Aturan DNS
 
 <Callout type="info" title="Perubahan di sing-box 1.15.0">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -188,6 +189,9 @@ title: Aturan DNS
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "source_mac_address": [
           "00:11:22:33:44:55"
@@ -544,6 +548,12 @@ Hanya didukung di Linux, Windows, dan macOS.
 </Callout>
 
 Mencocokkan alamat antarmuka default.
+
+#### gateway_mac_address
+
+<Callout type="info" title="Sejak sing-box 1.15.0" />
+
+Mencocokkan alamat MAC gateway default.
 
 #### source_mac_address
 

@@ -4,6 +4,7 @@ title: Pravilo usmerjanja
 
 <Callout type="info" title="Spremembe v različici sing-box 1.15.0">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -174,6 +175,9 @@ title: Pravilo usmerjanja
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "wifi_ssid": [
           "My WIFI"
@@ -487,6 +491,12 @@ Podprto samo v sistemih Linux, Windows in macOS.
 </Callout>
 
 Ujema naslov privzetega vmesnika.
+
+#### gateway_mac_address
+
+<Callout type="info" title="Od različice sing-box 1.15.0" />
+
+Ujema naslov MAC privzetega prehoda.
 
 #### wifi_ssid
 

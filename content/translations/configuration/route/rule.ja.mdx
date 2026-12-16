@@ -4,6 +4,7 @@ title: ルートルール
 
 <Callout type="info" title="sing-box 1.15.0での変更">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -174,6 +175,9 @@ title: ルートルール
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "wifi_ssid": [
           "My WIFI"
@@ -486,6 +490,12 @@ Linux、Windows、およびmacOSでのみサポートされています。
 </Callout>
 
 デフォルトインターフェイスのアドレスにマッチします。
+
+#### gateway_mac_address
+
+<Callout type="info" title="sing-box 1.15.0以降" />
+
+デフォルトゲートウェイのMACアドレスにマッチします。
 
 #### wifi_ssid
 

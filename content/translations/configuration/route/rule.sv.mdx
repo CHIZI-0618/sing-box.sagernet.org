@@ -4,6 +4,7 @@ title: Routningsregel
 
 <Callout type="info" title="Ändringar i sing-box 1.15.0">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -174,6 +175,9 @@ title: Routningsregel
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "wifi_ssid": [
           "My WIFI"
@@ -487,6 +491,12 @@ Stöds endast på Linux, Windows och macOS.
 </Callout>
 
 Matcha standardgränssnittets adress.
+
+#### gateway_mac_address
+
+<Callout type="info" title="Sedan sing-box 1.15.0" />
+
+Matcha standardgatewayens MAC-adress.
 
 #### wifi_ssid
 

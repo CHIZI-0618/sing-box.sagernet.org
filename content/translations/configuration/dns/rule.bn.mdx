@@ -4,6 +4,7 @@ title: DNS রুল
 
 <Callout type="info" title="sing-box 1.15.0-এ পরিবর্তন">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -188,6 +189,9 @@ title: DNS রুল
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "source_mac_address": [
           "00:11:22:33:44:55"
@@ -542,6 +546,12 @@ Clash মোড ম্যাচ করে।
 </Callout>
 
 ডিফল্ট ইন্টারফেস অ্যাড্রেস ম্যাচ করে।
+
+#### gateway_mac_address
+
+<Callout type="info" title="sing-box 1.15.0 থেকে" />
+
+ডিফল্ট গেটওয়ের MAC অ্যাড্রেস ম্যাচ করে।
 
 #### source_mac_address
 

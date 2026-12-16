@@ -4,6 +4,7 @@ title: Regulă DNS
 
 <Callout type="info" title="Modificări în sing-box 1.15.0">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -188,6 +189,9 @@ title: Regulă DNS
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "source_mac_address": [
           "00:11:22:33:44:55"
@@ -548,6 +552,12 @@ Acceptat doar pe Linux, Windows și macOS.
 </Callout>
 
 Potrivește adresa interfeței implicite.
+
+#### gateway_mac_address
+
+<Callout type="info" title="Începând cu sing-box 1.15.0" />
+
+Potrivește adresa MAC a gateway-ului implicit.
 
 #### source_mac_address
 

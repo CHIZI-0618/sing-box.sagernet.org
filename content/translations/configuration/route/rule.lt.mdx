@@ -4,6 +4,7 @@ title: Maršrutizavimo taisyklė
 
 <Callout type="info" title="Pakeitimai sing-box 1.15.0 versijoje">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -174,6 +175,9 @@ title: Maršrutizavimo taisyklė
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "wifi_ssid": [
           "My WIFI"
@@ -487,6 +491,12 @@ Palaikoma tik Linux, Windows ir macOS sistemose.
 </Callout>
 
 Atitikti numatytosios sąsajos adresą.
+
+#### gateway_mac_address
+
+<Callout type="info" title="Nuo sing-box 1.15.0" />
+
+Atitikti numatytojo tinklų sietuvo MAC adresą.
 
 #### wifi_ssid
 

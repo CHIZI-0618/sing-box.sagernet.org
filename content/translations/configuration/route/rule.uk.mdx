@@ -4,6 +4,7 @@ title: Правило маршрутизації
 
 <Callout type="info" title="Зміни в sing-box 1.15.0">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -174,6 +175,9 @@ title: Правило маршрутизації
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "wifi_ssid": [
           "My WIFI"
@@ -487,6 +491,12 @@ GeoIP застарів і буде видалений у sing-box 1.12.0, див
 </Callout>
 
 Зіставляти адресу стандартного інтерфейсу.
+
+#### gateway_mac_address
+
+<Callout type="info" title="Починаючи з sing-box 1.15.0" />
+
+Зіставляти MAC-адресу стандартного шлюзу.
 
 #### wifi_ssid
 

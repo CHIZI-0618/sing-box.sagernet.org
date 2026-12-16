@@ -4,6 +4,7 @@ title: ரூட்டிங் விதி
 
 <Callout type="info" title="sing-box 1.15.0 இல் மாற்றங்கள்">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -174,6 +175,9 @@ title: ரூட்டிங் விதி
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "wifi_ssid": [
           "My WIFI"
@@ -486,6 +490,12 @@ Linux, Windows மற்றும் macOS இல் மட்டுமே ஆ�
 </Callout>
 
 இயல்புநிலை இடைமுக முகவரியைப் பொருத்து.
+
+#### gateway_mac_address
+
+<Callout type="info" title="sing-box 1.15.0 முதல்" />
+
+இயல்புநிலை நுழைவாயிலின் MAC முகவரியைப் பொருத்து.
 
 #### wifi_ssid
 

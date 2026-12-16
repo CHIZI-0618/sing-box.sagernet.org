@@ -4,6 +4,7 @@ title: DNS правило
 
 <Callout type="info" title="Промени в sing-box 1.15.0">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -188,6 +189,9 @@ title: DNS правило
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "source_mac_address": [
           "00:11:22:33:44:55"
@@ -548,6 +552,12 @@ GeoIP е остарял и ще бъде премахнат в sing-box 1.12.0, 
 </Callout>
 
 Съвпадение с адреса на интерфейса по подразбиране.
+
+#### gateway_mac_address
+
+<Callout type="info" title="От sing-box 1.15.0" />
+
+Съпоставя MAC адреса на шлюза по подразбиране.
 
 #### source_mac_address
 

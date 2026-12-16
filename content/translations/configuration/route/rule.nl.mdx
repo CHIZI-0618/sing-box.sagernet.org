@@ -4,6 +4,7 @@ title: Routeregel
 
 <Callout type="info" title="Wijzigingen in sing-box 1.15.0">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -174,6 +175,9 @@ title: Routeregel
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "wifi_ssid": [
           "My WIFI"
@@ -487,6 +491,12 @@ Alleen ondersteund op Linux, Windows en macOS.
 </Callout>
 
 Komt overeen met het adres van de standaardinterface.
+
+#### gateway_mac_address
+
+<Callout type="info" title="Sinds sing-box 1.15.0" />
+
+Komt overeen met het MAC-adres van de standaardgateway.
 
 #### wifi_ssid
 

@@ -4,6 +4,7 @@ title: Regla d’encaminament
 
 <Callout type="info" title="Canvis a sing-box 1.15.0">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -174,6 +175,9 @@ title: Regla d’encaminament
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "wifi_ssid": [
           "My WIFI"
@@ -487,6 +491,12 @@ Només compatible amb Linux, Windows i macOS.
 </Callout>
 
 Coincideix amb l’adreça de la interfície per defecte.
+
+#### gateway_mac_address
+
+<Callout type="info" title="Des de sing-box 1.15.0" />
+
+Coincideix amb l’adreça MAC de la passarel·la per defecte.
 
 #### wifi_ssid
 

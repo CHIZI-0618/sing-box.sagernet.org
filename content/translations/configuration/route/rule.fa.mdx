@@ -4,6 +4,7 @@ title: قانون مسیریابی
 
 <Callout type="info" title="تغییرات در sing-box 1.15.0">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -174,6 +175,9 @@ title: قانون مسیریابی
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "wifi_ssid": [
           "My WIFI"
@@ -487,6 +491,12 @@ GeoIP منسوخ شده است و در sing-box 1.12.0 حذف خواهد شد؛ 
 </Callout>
 
 تطبیق آدرس رابط پیش‌فرض.
+
+#### gateway_mac_address
+
+<Callout type="info" title="از sing-box 1.15.0" />
+
+تطبیق آدرس MAC دروازه پیش‌فرض.
 
 #### wifi_ssid
 

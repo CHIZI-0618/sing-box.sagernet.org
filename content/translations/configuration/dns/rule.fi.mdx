@@ -4,6 +4,7 @@ title: DNS-sääntö
 
 <Callout type="info" title="Muutokset sing-box 1.15.0:ssa">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -188,6 +189,9 @@ title: DNS-sääntö
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "source_mac_address": [
           "00:11:22:33:44:55"
@@ -548,6 +552,12 @@ Tuettu vain Linuxissa, Windowsissa ja macOS:ssä.
 </Callout>
 
 Täsmää oletusliitännän osoitteeseen.
+
+#### gateway_mac_address
+
+<Callout type="info" title="sing-box 1.15.0:sta alkaen" />
+
+Täsmää oletusyhdyskäytävän MAC-osoite.
 
 #### source_mac_address
 

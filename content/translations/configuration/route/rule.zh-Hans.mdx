@@ -4,6 +4,7 @@ title: 路由规则
 
 <Callout type="info" title="sing-box 1.15.0 中的更改">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -174,6 +175,9 @@ title: 路由规则
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "wifi_ssid": [
           "My WIFI"
@@ -487,6 +491,12 @@ GeoIP 已废弃且可能在不久的将来移除，参阅 [迁移指南](/migrat
 </Callout>
 
 匹配默认接口地址。
+
+#### gateway_mac_address
+
+<Callout type="info" title="自 sing-box 1.15.0 起" />
+
+匹配默认网关 MAC 地址。
 
 #### wifi_ssid
 

@@ -3,6 +3,7 @@ import { Tab, Tabs } from "fumadocs-ui/components/tabs";
 import defaultMdxComponents from "fumadocs-ui/mdx";
 import type { MDXComponents } from "mdx/types";
 import type { Label } from "@/lib/labels";
+import { fieldComponents } from "./field-badge";
 import { PasswordGenerator } from "./password-generator";
 
 const Mermaid = dynamic(() => import("./mermaid"));
@@ -13,6 +14,7 @@ export function getMDXComponents(
 ) {
   return {
     ...defaultMdxComponents,
+    ...fieldComponents,
     Tab,
     Tabs,
     Mermaid: ({ chart }: { chart: string }) => <Mermaid chart={chart} />,

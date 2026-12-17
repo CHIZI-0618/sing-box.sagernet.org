@@ -53,6 +53,7 @@ export function Article({
   );
   const data = article ?? page.data;
   const home = page.slugs.length === 0;
+  const configuration = page.slugs[0] === "configuration";
   const titleId = headingId(data.title);
   const content = mdx ? (
     <mdx.body
@@ -84,7 +85,11 @@ export function Article({
       })}
     />
   ) : (
-    <StaticBody html={article!.html} label={label} />
+    <StaticBody
+      html={article!.html}
+      label={label}
+      configuration={configuration}
+    />
   );
 
   return (
@@ -110,7 +115,9 @@ export function Article({
           <DocsDescription>{data.description}</DocsDescription>
         </>
       )}
-      <DocsBody>{content}</DocsBody>
+      <DocsBody className={configuration ? "configuration" : undefined}>
+        {content}
+      </DocsBody>
     </DocsPage>
   );
 }

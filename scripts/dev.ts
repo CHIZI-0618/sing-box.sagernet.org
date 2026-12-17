@@ -1,6 +1,7 @@
 import { watch, watchFile } from "node:fs";
 import { join, normalize } from "node:path";
 import { parseArgs } from "node:util";
+import { schema } from "./content";
 
 const { values } = parseArgs({
   options: { port: { type: "string", short: "p" } },
@@ -85,7 +86,7 @@ for (const dir of [
 for (const path of [
   "CNAME",
   "changelog.md",
-  "schema.json",
+  schema,
   "package.json",
   "tsconfig.json",
   "bun.lock",

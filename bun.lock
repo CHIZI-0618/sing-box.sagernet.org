@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "sing-box-docs",
+      "name": "sing-box.sagernet.org",
       "dependencies": {
         "@fumadocs/language": "^0.2.18",
         "beautiful-mermaid": "^1.1.3",

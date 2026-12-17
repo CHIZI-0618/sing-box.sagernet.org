@@ -6,6 +6,7 @@ import { i18n } from "../lib/i18n";
 import { site } from "../lib/shared";
 import { renderLocale } from "./pages";
 import { writeRedirects } from "./redirects";
+import { schema } from "./content";
 
 const out = "build";
 
@@ -57,7 +58,7 @@ await Promise.all([
   documents(),
   cp("assets/icon.svg", out + "/assets/icon.svg"),
   cp("assets/icon.svg", out + "/icon.svg"),
-  cp("schema.json", out + "/schema.json"),
+  cp(schema, out + "/schema.json"),
   cp("CNAME", out + "/CNAME"),
   cp("installation/tools", out + "/installation/tools", { recursive: true }),
   writeFile(out + "/.nojekyll", ""),

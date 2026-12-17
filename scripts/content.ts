@@ -1,6 +1,8 @@
 import { readFileSync } from "node:fs";
 import type { ArticleData } from "../lib/articles";
 
+export const schema = "sing-box/docs/schema.json";
+
 export function original(path: string) {
   return path === "changelog.md" ? path : "content/docs/" + path;
 }

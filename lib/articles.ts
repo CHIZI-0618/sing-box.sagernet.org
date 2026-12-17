@@ -13,7 +13,6 @@ export interface LocaleData {
   tree: PageTree.Root;
   labels: Record<Label, string>;
   ui: Record<string, string>;
-  articles: Record<string, ArticleData>;
 }
 
 export function excerpt(article: ArticleData) {

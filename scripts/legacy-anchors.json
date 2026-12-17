@@ -208,6 +208,6 @@
   },
   "/zh/sponsors/": {
     "sponsors": "赞助",
-    "special-sponsors": "特别赞助"
+    "special-sponsors": "/zh-Hans/docs/sponsors/"
   }
 }

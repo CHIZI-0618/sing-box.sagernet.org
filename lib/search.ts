@@ -3,63 +3,43 @@ import {
   initAdvancedSearch,
   type AdvancedIndex,
 } from "fumadocs-core/search/server";
-import type { ArticleData } from "./articles";
-import { pageUrl } from "./navigation";
 
-function cells(row: HTMLTableRowElement) {
-  return Array.from(row.cells, (cell) => cell.textContent.trim());
+type Structure = AdvancedIndex["structuredData"];
+
+export interface SearchPage {
+  url: string;
+  title: string;
+  description?: string;
+  blocks: (string | Structure["headings"][number] | string[][])[];
 }
 
-function structure(html: string) {
-  const template = document.createElement("template");
-  template.innerHTML = html;
-  const data: AdvancedIndex["structuredData"] = { headings: [], contents: [] };
+function indexPage({
+  url,
+  title,
+  description,
+  blocks,
+}: SearchPage): AdvancedIndex {
+  const structuredData: Structure = { headings: [], contents: [] };
   let heading: string | undefined;
   let tables = 0;
-  for (const block of template.content.querySelectorAll(
-    "h1,h2,h3,h4,h5,h6,p:not(li p),li,table",
-  )) {
-    if (block instanceof HTMLTableElement) {
+  for (const block of blocks) {
+    if (typeof block === "string") {
+      structuredData.contents.push({ heading, content: block });
+    } else if (Array.isArray(block)) {
       const table = "table-" + ++tables;
-      const header = block.tHead ? cells(block.tHead.rows[0]) : undefined;
-      for (const body of block.tBodies) {
-        for (const row of body.rows) {
-          data.contents.push(
-            tableRowToStructuredData({
-              heading,
-              table,
-              header,
-              row: cells(row),
-            }),
-          );
-        }
-      }
-    } else if (block instanceof HTMLHeadingElement) {
-      heading = block.id;
-      data.headings.push({ id: heading, content: block.textContent.trim() });
+      const [header, ...rows] = block;
+      for (const row of rows)
+        structuredData.contents.push(
+          tableRowToStructuredData({ heading, table, header, row }),
+        );
     } else {
-      if (block.localName === "li")
-        for (const list of block.querySelectorAll("ul,ol")) list.remove();
-      const content = block.textContent.trim();
-      if (content) data.contents.push({ heading, content });
+      heading = block.id;
+      structuredData.headings.push(block);
     }
   }
-  return data;
+  return { id: url, url, title, description, structuredData };
 }
 
-export function createSearch(
-  lang: string,
-  articles: Record<string, ArticleData>,
-) {
-  const indexes = Object.entries(articles).map(([slug, article]) => {
-    const url = pageUrl(slug.split("/"), lang);
-    return {
-      id: url,
-      url,
-      title: article.title,
-      description: article.description,
-      structuredData: structure(article.html),
-    };
-  });
-  return initAdvancedSearch({ indexes });
+export function createSearch(pages: SearchPage[]) {
+  return initAdvancedSearch({ indexes: pages.map(indexPage) });
 }

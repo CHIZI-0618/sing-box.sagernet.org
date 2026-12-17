@@ -12,16 +12,11 @@ import { renderMarkdown, resolveLinks } from "./markdown";
 import { translations } from "./translations";
 import pages from "../.source/locales/pages.json";
 import { pageHTML } from "./html";
+import { staticNavigation, writeDirectory } from "./static-navigation";
+import { writeSearchIndex } from "./search";
 
 function diagram(chart: string) {
   return renderToStaticMarkup(<Mermaid chart={chart} />);
-}
-
-function pack(out: string, name: string, content: LocaleData | ArticleData) {
-  return writeFile(
-    `${out}/${name}.bin`,
-    Bun.gzipSync(JSON.stringify(content), { level: 9 }),
-  );
 }
 
 export async function renderLocale(out: string, lang: string) {
@@ -57,9 +52,12 @@ export async function renderLocale(out: string, lang: string) {
     tree: source.getPageTree(lang),
     labels: strings,
     ui: translations.get(lang),
-    articles: {},
   };
-  await mkdir(out + "/" + lang, { recursive: true });
+  const directory = out + "/" + lang;
+  await mkdir(directory, { recursive: true });
+  const header = staticNavigation(lang, locale, false);
+  const home = staticNavigation(lang, locale, true);
+  const index: Record<string, ArticleData> = {};
   await Promise.all(
     articles.map(async ({ page, html }) => {
       const { url, data, slugs } = page;
@@ -71,15 +69,25 @@ export async function renderLocale(out: string, lang: string) {
           : strings["The universal proxy platform."],
         html: resolveLinks(html, lang, aliases),
       };
-      const key = slugs.join("/");
+      index[slugs.join("/")] = article;
       const dir = out + url;
-      if (key === "changelog") await pack(out + "/" + lang, key, article);
-      else locale.articles[key] = article;
+      const isHome = slugs.length === 0;
+      const htmlPage = pageHTML(
+        lang,
+        url,
+        article,
+        isHome ? home : header,
+        isHome,
+      );
       await mkdir(dir, { recursive: true });
-      await writeFile(dir + "/index.html", pageHTML(lang, url, article));
+      await writeFile(dir + "/index.html", htmlPage);
     }),
   );
-  await pack(out + "/" + lang, "docs", locale);
+  await Promise.all([
+    writeFile(directory + "/navigation.json", JSON.stringify(locale)),
+    writeDirectory(out, lang, locale),
+    writeSearchIndex(out, lang, index),
+  ]);
   if (lang === i18n.defaultLanguage) {
     const docs = llms(source, {
       renderPage: (page) =>

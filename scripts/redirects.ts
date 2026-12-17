@@ -21,6 +21,7 @@ const lang = ["#home", "#license"].includes(location.hash) ? "en" : preferred;
 location.replace("/" + lang + "${docsRoute}/" + location.search + location.hash);
 </script>
 <noscript><meta http-equiv="refresh" content="0;url=/en/docs/"></noscript>
+<a href="/en/docs/">sing-box</a>
 `,
   );
 

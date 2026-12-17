@@ -1,37 +1,49 @@
 import type { ArticleData, LocaleData } from "./articles";
 import type { Label } from "./labels";
+import { assetUrl } from "./shared";
 
-async function unpack<T>(path: string): Promise<T> {
-  const response = await fetch(path);
-  if (!response.ok) throw new Error(`${path}: ${response.status}`);
-  const json = response.body!.pipeThrough(new DecompressionStream("gzip"));
-  return new Response(json).json();
-}
+const locales = new Map<string, LocaleData>();
 
 async function loadLocale(lang: string) {
-  const data = await unpack<LocaleData>(`/${lang}/docs.bin`);
-  const label = (key: Label) => data.labels[key];
-  const getArticles = async () => {
-    if (!data.articles.changelog) {
-      data.articles.changelog = await unpack<ArticleData>(
-        `/${lang}/changelog.bin`,
-      );
-    }
-    return data.articles;
-  };
-  return { ...data, lang, label, getArticles };
+  const cached = locales.get(lang);
+  if (cached) return cached;
+  const response = await fetch(assetUrl(`/${lang}/navigation.json`));
+  if (!response.ok) throw new Error(`${response.url}: ${response.status}`);
+  const data: LocaleData = await response.json();
+  locales.set(lang, data);
+  return data;
 }
 
-const cache = new Map<string, ReturnType<typeof loadLocale>>();
+function readArticle(doc: Document): ArticleData {
+  const article = doc.querySelector("main > article")!;
+  return {
+    title:
+      doc.querySelector("main > h1")?.textContent ?? doc.title.split(" · ")[0],
+    description: doc.querySelector("main > p")?.textContent,
+    full: article.hasAttribute("data-full"),
+    html: article.innerHTML,
+  };
+}
 
-export async function loadPage(lang: string, slug: string) {
-  let bundle = cache.get(lang);
-  if (!bundle) {
-    bundle = loadLocale(lang);
-    cache.set(lang, bundle);
-  }
-  const locale = await bundle;
-  const articles =
-    slug === "changelog" ? await locale.getArticles() : locale.articles;
-  return { locale, article: articles[slug], slug };
+async function fetchArticle(path: string, signal: AbortSignal) {
+  const response = await fetch(path, { signal });
+  if (!response.ok) throw new Error(`${path}: ${response.status}`);
+  return readArticle(
+    new DOMParser().parseFromString(await response.text(), "text/html"),
+  );
+}
+
+const initialPath = location.pathname;
+const initialArticle = readArticle(document);
+
+export async function loadPage(lang: string, request: Request) {
+  const path = new URL(request.url).pathname.replace(/\/?$/, "/");
+  const [locale, article] = await Promise.all([
+    loadLocale(lang),
+    path === initialPath ? initialArticle : fetchArticle(path, request.signal),
+  ]);
+  return {
+    locale: { ...locale, lang, label: (key: Label) => locale.labels[key] },
+    article,
+  };
 }

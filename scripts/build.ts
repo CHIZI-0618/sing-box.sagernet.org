@@ -27,7 +27,10 @@ async function application() {
     target: "browser",
     splitting: true,
     minify: true,
-    define: { "process.env.NODE_ENV": JSON.stringify("production") },
+    define: {
+      "process.env.NODE_ENV": JSON.stringify("production"),
+      "process.env.GITHUB_SHA": JSON.stringify(process.env.GITHUB_SHA ?? ""),
+    },
   });
 }
 

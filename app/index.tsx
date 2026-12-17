@@ -21,13 +21,19 @@ import { appName, docsRoute, site } from "@/lib/shared";
 import { excerpt } from "@/lib/articles";
 import { loadPage } from "@/lib/source";
 
-async function loader({ params }: LoaderFunctionArgs) {
-  const page = await loadPage(
-    params.lang!,
-    (params["*"] ?? "").replace(/\/$/, ""),
-  );
-  if (!page.article) throw redirectDocument("/404.html");
-  return page;
+async function loader({ params, request }: LoaderFunctionArgs) {
+  const slug = (params["*"] ?? "").replace(/\/$/, "");
+  try {
+    const page = await loadPage(params.lang!, request);
+    return { ...page, slug };
+  } catch (error) {
+    if (
+      request.signal.aborted ||
+      new URL(request.url).pathname === location.pathname
+    )
+      throw error;
+    throw redirectDocument(request.url);
+  }
 }
 
 function scrollKey({ key, pathname, search, hash }: Location) {
@@ -36,15 +42,13 @@ function scrollKey({ key, pathname, search, hash }: Location) {
 
 function Documentation() {
   const { locale, article, slug } = useLoaderData<typeof loader>();
-  const { tree, lang, label, getArticles, ui } = locale;
+  const { tree, lang, label, ui } = locale;
   const slugs = slug ? slug.split("/") : [];
   const base = baseOptions(lang);
   const tabs = useMemo(() => getSectionTabs(tree), [tree]);
   const Dialog = useMemo(
-    () => (props: SharedProps) => (
-      <SearchDialog {...props} lang={lang} getArticles={getArticles} />
-    ),
-    [lang, getArticles],
+    () => (props: SharedProps) => <SearchDialog {...props} lang={lang} />,
+    [lang],
   );
 
   useLayoutEffect(() => {
@@ -94,7 +98,16 @@ const router = createBrowserRouter([
     path: "/:lang" + docsRoute + "/*",
     loader,
     Component: Documentation,
-    HydrateFallback: () => null,
   },
 ]);
-createRoot(document.body).render(<RouterProvider router={router} />);
+// Keep the static document in place until the enhanced layout is ready.
+const unsubscribe = router.subscribe(({ initialized, errors }) => {
+  if (!initialized) return;
+  unsubscribe();
+  if (errors) {
+    router.dispose();
+    console.error(errors);
+    return;
+  }
+  createRoot(document.body).render(<RouterProvider router={router} />);
+});

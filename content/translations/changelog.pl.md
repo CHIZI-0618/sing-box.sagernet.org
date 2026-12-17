@@ -1055,9 +1055,9 @@ Pliki wykonywalne dla starszych wersji macOS (z sufiksem `-legacy-macos-10.13`) 
 
 Zob. [OCM](/configuration/service/ocm).
 
-#### 1.12.24
+#### 1.12.25
 
-* Poprawki i ulepszenia
+* Przeniesiono poprawki z nowszej wersji
 
 #### 1.14.0-alpha.2
 
@@ -1112,7 +1112,7 @@ Aktualizację kodu Chromium przygotował i utrzymuje Project S. Nie jest to ofic
 
 * Poprawki i ulepszenia
 
-#### 1.12.14
+#### 1.12.24
 
 * Przeniesiono poprawki z nowszej wersji
 

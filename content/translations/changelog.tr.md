@@ -1055,9 +1055,9 @@ Eski macOS sürümlerine yönelik ikili dosyalar (`-legacy-macos-10.13` son ekli
 
 [OCM](/configuration/service/ocm) bölümüne bakın.
 
-#### 1.12.24
+#### 1.12.25
 
-* Düzeltmeler ve iyileştirmeler
+* Düzeltmeler önceki sürüme aktarıldı
 
 #### 1.14.0-alpha.2
 
@@ -1112,7 +1112,7 @@ Bu, Project S’in sürdürdüğü Chromium kod tabanının bir güncellemesidir
 
 * Düzeltmeler ve iyileştirmeler
 
-#### 1.12.14
+#### 1.12.24
 
 * Düzeltmeler önceki sürüme aktarıldı
 

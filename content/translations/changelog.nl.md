@@ -1055,9 +1055,9 @@ De uitvoerbare bestanden voor oudere macOS-versies (met het achtervoegsel `-lega
 
 Zie [OCM](/configuration/service/ocm).
 
-#### 1.12.24
+#### 1.12.25
 
-* Oplossingen en verbeteringen
+* Oplossingen uit nieuwere versies overgenomen
 
 #### 1.14.0-alpha.2
 
@@ -1112,7 +1112,7 @@ Deze update van de Chromium-code wordt onderhouden door Project S en is geen off
 
 * Oplossingen en verbeteringen
 
-#### 1.12.14
+#### 1.12.24
 
 * Oplossingen uit nieuwere versies overgenomen
 

@@ -1055,9 +1055,9 @@ Os binários legados para macOS (com o sufixo `-legacy-macos-10.13`) agora são 
 
 Consulte [OCM](/configuration/service/ocm).
 
-#### 1.12.24
+#### 1.12.25
 
-* Correções e melhorias
+* Adaptação de correções de versões mais recentes
 
 #### 1.14.0-alpha.2
 
@@ -1112,7 +1112,7 @@ O Project S mantém esta atualização do código do Chromium, que não é uma v
 
 * Correções e melhorias
 
-#### 1.12.14
+#### 1.12.24
 
 * Adaptação de correções de versões mais recentes
 

@@ -4,6 +4,7 @@ import { Search } from "lucide-react";
 import { useState } from "react";
 import { useNavigate } from "react-router";
 import type { Label } from "@/lib/labels";
+import { releaseTime } from "@/lib/release-time";
 
 interface Version {
   title: string;
@@ -54,27 +55,45 @@ export default function VersionSearch({
       <Combobox.Portal>
         <Combobox.Positioner align="end" sideOffset={5} className="z-50">
           <Combobox.Popup className="max-h-[min(20rem,var(--available-height))] w-64 overflow-auto rounded-lg border bg-fd-popover p-1 text-sm text-fd-popover-foreground shadow-lg empty:hidden">
-            <Combobox.Empty className="p-3 text-center text-fd-muted-foreground">
+            <Combobox.Empty className="p-3 text-center text-fd-muted-foreground empty:p-0">
               <T text="No results found" note="search dialog" />
             </Combobox.Empty>
             <Combobox.List>
-              {(version: Version, index: number) => (
-                <Combobox.Item
-                  key={version.url}
-                  index={index}
-                  value={version}
-                  className="flex cursor-pointer items-center justify-between gap-3 rounded-md px-2.5 py-2 data-highlighted:bg-fd-accent data-highlighted:text-fd-primary"
-                >
-                  <bdi>{version.title}</bdi>
-                  {!version.title.includes("/") && (
-                    <small className="truncate text-fd-muted-foreground">
-                      {label(
-                        version.title.includes("-") ? "Pre-release" : "Stable",
+              {(version: Version, index: number) => {
+                const time = releaseTime(version.title);
+                return (
+                  <Combobox.Item
+                    key={version.url}
+                    index={index}
+                    value={version}
+                    className="flex cursor-pointer items-center justify-between gap-3 rounded-md px-2.5 py-2 data-highlighted:bg-fd-accent data-highlighted:text-fd-primary"
+                  >
+                    <div className="min-w-0">
+                      <bdi>{version.title}</bdi>
+                      {!version.title.includes("/") && (
+                        <small className="block truncate text-fd-muted-foreground">
+                          {label(
+                            version.title.includes("-")
+                              ? "Pre-release"
+                              : "Stable",
+                          )}
+                        </small>
                       )}
-                    </small>
-                  )}
-                </Combobox.Item>
-              )}
+                    </div>
+                    {time && (
+                      <time
+                        dateTime={time.iso}
+                        dir="ltr"
+                        className="shrink-0 text-right text-xs leading-5 text-fd-muted-foreground tabular-nums"
+                      >
+                        {time.date}
+                        <br />
+                        {time.utc}
+                      </time>
+                    )}
+                  </Combobox.Item>
+                );
+              }}
             </Combobox.List>
           </Combobox.Popup>
         </Combobox.Positioner>

@@ -1055,9 +1055,9 @@ Vanhemmille macOS-versioille tarkoitetut ohjelmatiedostot (päätteellä `-legac
 
 Katso [OCM](/configuration/service/ocm).
 
-#### 1.12.24
+#### 1.12.25
 
-* Korjauksia ja parannuksia
+* Siirretty korjauksia vanhempaan versioon
 
 #### 1.14.0-alpha.2
 
@@ -1112,7 +1112,7 @@ Kyseessä on Project S:n ylläpitämä Chromiumin lähdekoodipäivitys. Se ei ol
 
 * Korjauksia ja parannuksia
 
-#### 1.12.14
+#### 1.12.24
 
 * Siirretty korjauksia vanhempaan versioon
 

@@ -1055,9 +1055,9 @@ Binærfiler til ældre macOS-versioner (med suffikset `-legacy-macos-10.13`) und
 
 Se [OCM](/configuration/service/ocm).
 
-#### 1.12.24
+#### 1.12.25
 
-* Fejlrettelser og forbedringer
+* Overført rettelser fra nyere versioner
 
 #### 1.14.0-alpha.2
 
@@ -1112,7 +1112,7 @@ Dette er en opdatering af Chromium-kodebasen, som Project S vedligeholder. Det e
 
 * Fejlrettelser og forbedringer
 
-#### 1.12.14
+#### 1.12.24
 
 * Overført rettelser fra nyere versioner
 

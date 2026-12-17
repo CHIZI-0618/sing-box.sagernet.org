@@ -1055,9 +1055,9 @@ Binari untuk macOS lama (dengan akhiran `-legacy-macos-10.13`) kini menyokong ma
 
 Lihat [OCM](/configuration/service/ocm).
 
-#### 1.12.24
+#### 1.12.25
 
-* Pembaikan dan penambahbaikan
+* Mengguna pakai pembaikan pada versi terdahulu
 
 #### 1.14.0-alpha.2
 
@@ -1112,7 +1112,7 @@ Ini ialah kemas kini pangkalan kod Chromium yang diselenggarakan oleh Project S 
 
 * Pembaikan dan penambahbaikan
 
-#### 1.12.14
+#### 1.12.24
 
 * Mengguna pakai pembaikan pada versi terdahulu
 

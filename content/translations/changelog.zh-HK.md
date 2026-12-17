@@ -1055,9 +1055,9 @@ Alpine APK 檔案名稱使用 `linux` 以區別於使用 `openwrt` 前綴的 Ope
 
 參閱 [OCM](/configuration/service/ocm)。
 
-#### 1.12.24
+#### 1.12.25
 
-* 修正與改進
+* 將修正移植至舊版分支
 
 #### 1.14.0-alpha.2
 
@@ -1112,7 +1112,7 @@ Alpine APK 檔案名稱使用 `linux` 以區別於使用 `openwrt` 前綴的 Ope
 
 * 修正與改進
 
-#### 1.12.14
+#### 1.12.24
 
 * 將修正移植至舊版分支
 

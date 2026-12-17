@@ -1055,9 +1055,9 @@ Executabilele pentru versiunile mai vechi de macOS (cu sufixul `-legacy-macos-10
 
 Consultați [OCM](/configuration/service/ocm).
 
-#### 1.12.24
+#### 1.12.25
 
-* Remedieri și îmbunătățiri
+* Integrarea remedierilor din versiunile mai noi
 
 #### 1.14.0-alpha.2
 
@@ -1112,7 +1112,7 @@ Această actualizare a bazei de cod Chromium este întreținută de Project S ș
 
 * Remedieri și îmbunătățiri
 
-#### 1.12.14
+#### 1.12.24
 
 * Integrarea remedierilor din versiunile mai noi
 

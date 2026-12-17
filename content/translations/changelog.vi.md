@@ -1055,9 +1055,9 @@ Các tệp nhị phân cho macOS cũ (có hậu tố `-legacy-macos-10.13`) hi�
 
 Xem [OCM](/configuration/service/ocm).
 
-#### 1.12.24
+#### 1.12.25
 
-* Sửa lỗi và cải tiến
+* Áp dụng các bản sửa lỗi từ phiên bản mới hơn
 
 #### 1.14.0-alpha.2
 
@@ -1112,7 +1112,7 @@ Xem [TUN](/configuration/inbound/tun/#include_mac_address).
 
 * Sửa lỗi và cải tiến
 
-#### 1.12.14
+#### 1.12.24
 
 * Áp dụng các bản sửa lỗi từ phiên bản mới hơn
 

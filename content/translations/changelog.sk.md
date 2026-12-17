@@ -1055,9 +1055,9 @@ Binárne súbory pre staršie verzie macOS (s príponou `-legacy-macos-10.13`) t
 
 Pozrite si [OCM](/configuration/service/ocm).
 
-#### 1.12.24
+#### 1.12.25
 
-* Opravy a vylepšenia
+* Opravy prenesené z novšej verzie
 
 #### 1.14.0-alpha.2
 
@@ -1112,7 +1112,7 @@ Ide o aktualizáciu zdrojového kódu Chromium, ktorú spravuje Project S. Nejde
 
 * Opravy a vylepšenia
 
-#### 1.12.14
+#### 1.12.24
 
 * Opravy prenesené z novšej verzie
 

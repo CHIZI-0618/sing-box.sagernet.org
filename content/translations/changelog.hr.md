@@ -1055,9 +1055,9 @@ Izvršne datoteke za starije verzije macOS-a (sa sufiksom `-legacy-macos-10.13`)
 
 Pogledajte odjeljak [OCM](/configuration/service/ocm).
 
-#### 1.12.24
+#### 1.12.25
 
-* Ispravci i poboljšanja
+* Ispravci su preneseni u stariju verziju
 
 #### 1.14.0-alpha.2
 
@@ -1112,7 +1112,7 @@ Ovo ažuriranje izvornog koda Chromiuma održava Project S. Nije riječ o služb
 
 * Ispravci i poboljšanja
 
-#### 1.12.14
+#### 1.12.24
 
 * Ispravci su preneseni u stariju verziju
 

@@ -1055,9 +1055,9 @@ Alpine APK 文件名使用 `linux` 以区别于使用 `openwrt` 前缀的 OpenWr
 
 参阅 [OCM](/configuration/service/ocm)。
 
-#### 1.12.24
+#### 1.12.25
 
-* 修复与改进
+* 将修复移植至旧版分支
 
 #### 1.14.0-alpha.2
 
@@ -1112,7 +1112,7 @@ Alpine APK 文件名使用 `linux` 以区别于使用 `openwrt` 前缀的 OpenWr
 
 * 修复与改进
 
-#### 1.12.14
+#### 1.12.24
 
 * 将修复移植至旧版分支
 

@@ -1,4 +1,5 @@
 import type { Label } from "../lib/labels";
+import { releaseTime } from "../lib/release-time";
 
 interface Release {
   id: string;
@@ -17,6 +18,26 @@ function releases(html: string) {
       .slice(headings[i].index + tag.length, headings[i + 1]?.index)
       .trim(),
   }));
+}
+
+function releaseDates(group: Release[]) {
+  const dates = group.map(({ version }) => releaseTime(version));
+  const newest = dates[0];
+  const oldest = dates.at(-1);
+  if (!newest || !oldest) return "";
+  if (group.length === 1)
+    return `<time datetime="${newest.iso}" title="${newest.date} ${newest.utc}">${newest.date}</time>`;
+
+  const title = dates
+    .map((time, i) => time && `${group[i].version}   ${time.date} ${time.utc}`)
+    .filter(Boolean)
+    .join("\n");
+  const sameYear = newest.date.slice(0, 4) === oldest.date.slice(0, 4);
+  const range =
+    newest.date === oldest.date
+      ? oldest.date
+      : `${oldest.date} – ${newest.date.slice(sameYear ? 5 : 0)}`;
+  return `<span dir="ltr" title="${title}">${range}</span>`;
 }
 
 function releaseNotes({ id, body }: Release) {
@@ -84,15 +105,20 @@ export function createChangelog(english: string) {
       return groups
         .map((group) => {
           const first = group[0];
-          if (group.length === 1)
-            return `<div class="release"><h3 id="${first.id}">${first.version}</h3><div>${releaseNotes(first)}</div></div>`;
-          const anchors = group
-            .map(
-              ({ id, version }) =>
-                `<data id="${id}" value="${version}"></data>`,
-            )
-            .join("");
-          return `<div class="release"><bdi class="release-range">${anchors}${first.version} - ${group.at(-1)!.version}</bdi><div>${first.body}</div></div>`;
+          let heading = `<h3 id="${first.id}">${first.version}</h3>`;
+          if (group.length > 1) {
+            const anchors = group
+              .map(
+                ({ id, version }) =>
+                  `<data id="${id}" value="${version}"></data>`,
+              )
+              .join("");
+            heading = `<bdi class="release-range">${anchors}${first.version} - ${group.at(-1)!.version}</bdi>`;
+          }
+          const legacyId = group.some((item) => item.id === "11214")
+            ? ' id="11214-1"'
+            : "";
+          return `<div class="release"><header${legacyId}>${heading}${releaseDates(group)}</header><div>${releaseNotes(first)}</div></div>`;
         })
         .join("");
     }

@@ -1055,9 +1055,9 @@ A régebbi macOS-verziókhoz készült, `-legacy-macos-10.13` utótagú bináris
 
 Lásd az [OCM](/configuration/service/ocm) leírását.
 
-#### 1.12.24
+#### 1.12.25
 
-* Javítások és fejlesztések
+* Javítások átültetése korábbi verziókra
 
 #### 1.14.0-alpha.2
 
@@ -1112,7 +1112,7 @@ A Chromium kódbázisának ezt a frissítését a Project S tartja karban. Nem h
 
 * Javítások és fejlesztések
 
-#### 1.12.14
+#### 1.12.24
 
 * Javítások átültetése korábbi verziókra
 

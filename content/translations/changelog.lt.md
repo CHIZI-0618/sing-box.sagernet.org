@@ -1055,9 +1055,9 @@ Senesnėms macOS versijoms skirti vykdomieji failai (su priesaga `-legacy-macos-
 
 Žr. [OCM](/configuration/service/ocm).
 
-#### 1.12.24
+#### 1.12.25
 
-* Pataisymai ir patobulinimai
+* Pataisos perkeltos į ankstesnę versiją
 
 #### 1.14.0-alpha.2
 
@@ -1112,7 +1112,7 @@ Tai projekto „Project S“ prižiūrimas Chromium kodo bazės atnaujinimas. Ji
 
 * Pataisymai ir patobulinimai
 
-#### 1.12.14
+#### 1.12.24
 
 * Pataisos perkeltos į ankstesnę versiją
 

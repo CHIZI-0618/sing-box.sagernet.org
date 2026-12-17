@@ -1055,9 +1055,9 @@ Izvršljive datoteke za starejše različice macOS (s pripono `-legacy-macos-10.
 
 Glejte [OCM](/configuration/service/ocm).
 
-#### 1.12.24
+#### 1.12.25
 
-* Popravki in izboljšave
+* Preneseni popravki iz novejših različic
 
 #### 1.14.0-alpha.2
 
@@ -1112,7 +1112,7 @@ To je posodobitev izvorne kode Chromium, ki jo vzdržuje Project S. Ne gre za ur
 
 * Popravki in izboljšave
 
-#### 1.12.14
+#### 1.12.24
 
 * Preneseni popravki iz novejših različic
 

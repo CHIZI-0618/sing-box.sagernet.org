@@ -1055,9 +1055,9 @@ Les binaires destinés aux anciennes versions de macOS (suffixe `-legacy-macos-1
 
 Voir [OCM](/configuration/service/ocm).
 
-#### 1.12.24
+#### 1.12.25
 
-* Correctifs et améliorations
+* Rétroportage de correctifs
 
 #### 1.14.0-alpha.2
 
@@ -1112,7 +1112,7 @@ Cette mise à jour du code de Chromium est maintenue par Project S. Il ne s’ag
 
 * Correctifs et améliorations
 
-#### 1.12.14
+#### 1.12.24
 
 * Rétroportage de correctifs
 

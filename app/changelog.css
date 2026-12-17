@@ -5,7 +5,7 @@
   --divider: 1px solid var(--color-fd-border);
 }
 
-.changelog :is(h2, h3, p[id], .release-range data) {
+.changelog :is(h2, h3, header[id], p[id], .release-range data) {
   scroll-margin-top: calc(var(--fd-docs-row-3, 0px) + 1rem);
 }
 
@@ -126,7 +126,7 @@
 
 .changelog .release {
   display: grid;
-  grid-template-columns: 9.5rem minmax(0, 1fr);
+  grid-template-columns: 10.5rem minmax(0, 1fr);
   gap: 0 12px;
   align-items: start;
   padding-block: 0.9375rem;
@@ -136,6 +136,14 @@
 
 .changelog .release > div {
   min-width: 0;
+}
+
+.release > header > :is(time, span) {
+  display: block;
+  width: fit-content;
+  color: var(--color-fd-muted-foreground);
+  font-size: 0.78125rem;
+  line-height: 1.25rem;
 }
 
 .changelog .release > div > :first-child {
@@ -164,6 +172,8 @@
 
 .release-range {
   position: relative;
+  display: block;
+  width: fit-content;
   font-weight: 600;
   color: var(--color-fd-foreground);
 }
@@ -217,5 +227,13 @@
     gap: 3px 8px;
     padding-block: 0.75rem;
     font-size: 0.875rem;
+  }
+
+  .release > header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 8px;
   }
 }

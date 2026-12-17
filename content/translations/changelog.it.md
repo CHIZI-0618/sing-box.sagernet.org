@@ -1055,9 +1055,9 @@ I binari legacy per macOS (con suffisso `-legacy-macos-10.13`) ora supportano ma
 
 Vedi [OCM](/configuration/service/ocm).
 
-#### 1.12.24
+#### 1.12.25
 
-* Correzioni e miglioramenti
+* Riportate le correzioni dalle versioni successive
 
 #### 1.14.0-alpha.2
 
@@ -1112,7 +1112,7 @@ Si tratta di un aggiornamento del codice di Chromium a cura di Project S, non di
 
 * Correzioni e miglioramenti
 
-#### 1.12.14
+#### 1.12.24
 
 * Riportate le correzioni dalle versioni successive
 

@@ -1055,9 +1055,9 @@ Die Binärdateien für ältere macOS-Versionen (mit dem Suffix `-legacy-macos-10
 
 Siehe [OCM](/configuration/service/ocm).
 
-#### 1.12.24
+#### 1.12.25
 
-* Fehlerbehebungen und Verbesserungen
+* Fehlerbehebungen zurückportiert
 
 #### 1.14.0-alpha.2
 
@@ -1112,7 +1112,7 @@ Diese Aktualisierung der Chromium-Codebasis wird von Project S gepflegt. Sie ist
 
 * Fehlerbehebungen und Verbesserungen
 
-#### 1.12.14
+#### 1.12.24
 
 * Fehlerbehebungen zurückportiert
 

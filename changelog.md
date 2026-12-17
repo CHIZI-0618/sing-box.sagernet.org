@@ -1585,9 +1585,9 @@ from [SagerNet/go](https://github.com/SagerNet/go).
 
 See [OCM](/configuration/service/ocm).
 
-#### 1.12.24
+#### 1.12.25
 
-* Fixes and improvements
+* Backport fixes
 
 #### 1.14.0-alpha.2
 
@@ -1646,7 +1646,7 @@ This is not an official update from NaiveProxy. Instead, it's a Chromium codebas
 
 * Fixes and improvements
 
-#### 1.12.14
+#### 1.12.24
 
 * Backport fixes
 

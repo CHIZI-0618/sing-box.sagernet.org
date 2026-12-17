@@ -30,10 +30,12 @@ export function pageHTML(
 <script type="module" src="${assetUrl("/assets/app.js")}"></script>
 <body class="flex flex-col min-h-screen">
 ${navigation}
+<!--email_off-->
 <main>
 ${home ? "" : heading + description}
 <article class="prose"${article.full ? " data-full" : ""}>${article.html}</article>
 </main>
+<!--/email_off-->
 </body>
 </html>`;
 }

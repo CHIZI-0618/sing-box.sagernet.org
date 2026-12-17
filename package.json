@@ -6,7 +6,6 @@
     "build": "bun scripts/prepare.ts && bun scripts/build.ts",
     "dev": "bun scripts/dev.ts",
     "types:check": "bun scripts/prepare.ts && tsc --noEmit",
-    "deploy": "bun scripts/publish.ts",
     "format": "prettier --write app components lib scripts"
   },
   "dependencies": {

@@ -59,9 +59,7 @@ await Promise.all([
   cp("assets/icon.svg", out + "/assets/icon.svg"),
   cp("assets/icon.svg", out + "/icon.svg"),
   cp(schema, out + "/schema.json"),
-  cp("CNAME", out + "/CNAME"),
   cp("installation/tools", out + "/installation/tools", { recursive: true }),
-  writeFile(out + "/.nojekyll", ""),
 ]);
 const previous = ".source/previous";
 await rm(previous, { recursive: true, force: true });

@@ -84,7 +84,6 @@ for (const dir of [
   watch(dir, { recursive: true }, schedule);
 }
 for (const path of [
-  "CNAME",
   "changelog.md",
   schema,
   "package.json",

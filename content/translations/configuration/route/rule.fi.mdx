@@ -523,7 +523,9 @@ Täsmää määritettyjen outboundien ensisijaiset reitit.
 | `masque-client` | Täsmää palvelimen ilmoittamat reitit |
 | `masque-server` | Täsmää asiakkaille määritetyt osoitteet ja asiakkaiden ilmoittamat reitit |
 | `ikev2-client` | Täsmää neuvotellut reitit ja split DNS -verkkotunnukset |
+| `sstp-client` | Täsmää neuvotellut reitit, vertais- ja DNS-osoitteet sekä hakuverkkotunnukset |
 | `ikev2-server` | Täsmää asiakkaille määritetyt osoitteet |
+| `sstp-server` | Täsmää asiakkaille määritetyt osoitteet |
 | `bridge` | Täsmää kaikki osoitteet paitsi koneen paikalliset osoitteet, vain [esitäsmäytyksessä](/configuration/shared/pre-match/) |
 
 #### dns_server_address
@@ -541,6 +543,7 @@ Täsmää määritettyjen DNS-palvelinten palvelinosoitteet.
 | `openvpn` | Täsmää VPN-palvelimen lähettämät DNS-palvelimet |
 | `openconnect` | Täsmää VPN-palvelimen lähettämät DNS-palvelimet |
 | `ikev2` | Täsmää VPN-palvelimen lähettämät DNS-palvelimet |
+| `sstp` | Täsmää SSTP:n kautta neuvotellut DNS-palvelimet |
 
 #### dns_search_domain
 
@@ -557,6 +560,7 @@ Täsmää määritettyjen DNS-palvelinten hakuverkkotunnukset.
 | `openvpn` | Täsmää VPN-palvelimen lähettämät hakuverkkotunnukset |
 | `openconnect` | Täsmää VPN-palvelimen lähettämät hakuverkkotunnukset |
 | `ikev2` | Täsmää VPN-palvelimen lähettämät split DNS -verkkotunnukset |
+| `sstp` | Täsmää VPN-palvelimen ilmoittamat hakuverkkotunnukset |
 
 #### source_mac_address
 

@@ -523,7 +523,9 @@ Coincideix amb les rutes preferides de les sortides especificades.
 | `masque-client` | Coincideix amb les rutes anunciades pel servidor |
 | `masque-server` | Coincideix amb les adreces assignades als clients i les rutes anunciades pels clients |
 | `ikev2-client` | Coincideix amb rutes negociades i dominis split DNS                                                           |
+| `sstp-client`  | Coincideix amb les rutes negociades, les adreces de l’altre extrem i dels servidors DNS i els dominis de cerca |
 | `ikev2-server` | Coincideix amb les adreces assignades als clients                                                             |
+| `sstp-server`  | Coincideix amb les adreces assignades als clients                                                             |
 | `bridge`       | Coincideix amb totes les adreces excepte les adreces locals de la màquina, només en [precoincidència](/configuration/shared/pre-match/) |
 
 #### dns_server_address
@@ -541,6 +543,7 @@ Coincideix amb les adreces dels servidors DNS especificats.
 | `openvpn`     | Coincideix amb els servidors DNS enviats pel servidor VPN   |
 | `openconnect` | Coincideix amb els servidors DNS enviats pel servidor VPN   |
 | `ikev2`       | Coincideix amb els servidors DNS enviats pel servidor VPN   |
+| `sstp`        | Coincideix amb els servidors DNS negociats per SSTP |
 
 #### dns_search_domain
 
@@ -557,6 +560,7 @@ Coincideix amb els dominis de cerca dels servidors DNS especificats.
 | `openvpn`     | Coincideix amb els dominis de cerca enviats pel servidor VPN     |
 | `openconnect` | Coincideix amb els dominis de cerca enviats pel servidor VPN     |
 | `ikev2`       | Coincideix amb els dominis split DNS enviats pel servidor VPN    |
+| `sstp`        | Coincideix amb els dominis de cerca anunciats pel servidor VPN |
 
 #### source_mac_address
 

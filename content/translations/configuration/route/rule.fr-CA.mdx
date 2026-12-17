@@ -523,7 +523,9 @@ Correspond aux routes préférées des sortants indiqués.
 | `masque-client` | Routes annoncées par le serveur |
 | `masque-server` | Adresses attribuées aux clients et routes annoncées par les clients |
 | `ikev2-client` | Routes négociées et domaines DNS fractionné |
+| `sstp-client`  | Correspond aux routes négociées, aux adresses du pair et des serveurs DNS et aux domaines de recherche |
 | `ikev2-server` | Adresses attribuées aux clients |
+| `sstp-server`  | Adresses attribuées aux clients |
 | `bridge`    | Toutes les adresses sauf les adresses locales de la machine, uniquement lors de la [pré-correspondance](/configuration/shared/pre-match/) |
 
 #### dns_server_address
@@ -541,6 +543,7 @@ Correspond aux adresses des serveurs DNS indiqués.
 | `openvpn`     | Serveurs DNS envoyés par le serveur RPV       |
 | `openconnect` | Serveurs DNS envoyés par le serveur RPV       |
 | `ikev2`       | Serveurs DNS envoyés par le serveur RPV       |
+| `sstp`        | Correspond aux serveurs DNS négociés via SSTP |
 
 #### dns_search_domain
 
@@ -557,6 +560,7 @@ Correspond aux domaines de recherche des serveurs DNS indiqués.
 | `openvpn`     | Domaines de recherche envoyés par le serveur RPV |
 | `openconnect` | Domaines de recherche envoyés par le serveur RPV |
 | `ikev2`       | Domaines DNS fractionné envoyés par le serveur RPV |
+| `sstp`        | Correspond aux domaines de recherche annoncés par le serveur VPN |
 
 #### source_mac_address
 

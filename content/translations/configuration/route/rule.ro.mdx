@@ -523,7 +523,9 @@ Potrivește rutele preferate ale ieșirilor specificate.
 | `masque-client` | Potrivește rutele anunțate de server |
 | `masque-server` | Potrivește adresele atribuite clienților și rutele anunțate de clienți |
 | `ikev2-client` | Potrivește rutele negociate și domeniile split DNS |
+| `sstp-client` | Potrivește rutele negociate, adresele peer-ului și ale serverelor DNS, precum și domeniile de căutare |
 | `ikev2-server` | Potrivește adresele atribuite clienților |
+| `sstp-server` | Potrivește adresele atribuite clienților |
 | `bridge` | Potrivește toate adresele cu excepția adreselor locale ale mașinii, doar în [pre-potrivire](/configuration/shared/pre-match/) |
 
 #### dns_server_address
@@ -541,6 +543,7 @@ Potrivește adresele serverelor DNS specificate.
 | `openvpn` | Potrivește serverele DNS transmise de serverul VPN |
 | `openconnect` | Potrivește serverele DNS transmise de serverul VPN |
 | `ikev2` | Potrivește serverele DNS transmise de serverul VPN |
+| `sstp` | Potrivește serverele DNS negociate prin SSTP |
 
 #### dns_search_domain
 
@@ -557,6 +560,7 @@ Potrivește domeniile de căutare ale serverelor DNS specificate.
 | `openvpn` | Potrivește domeniile de căutare transmise de serverul VPN |
 | `openconnect` | Potrivește domeniile de căutare transmise de serverul VPN |
 | `ikev2` | Potrivește domeniile split DNS transmise de serverul VPN |
+| `sstp` | Potrivește domeniile de căutare anunțate de serverul VPN |
 
 #### source_mac_address
 

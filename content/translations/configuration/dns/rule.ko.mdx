@@ -595,6 +595,7 @@ DHCP 임대 정보에서 얻은 소스 기기의 호스트 이름과 일치합�
 | `openvpn`     | VPN 서버가 푸시한 분할 DNS 도메인 및 검색 도메인과 일치                        |
 | `openconnect` | VPN 서버가 푸시한 분할 DNS 도메인 및 검색 도메인과 일치                        |
 | `ikev2`       | VPN 서버가 푸시한 분할 DNS 도메인과 일치                                       |
+| `sstp`        | VPN 서버가 알린 검색 도메인과 일치                                       |
 | `resolved`    | systemd-resolved 링크의 분할 DNS 도메인 및 검색 도메인과 일치                  |
 
 #### dns_server_address
@@ -612,6 +613,7 @@ DHCP 임대 정보에서 얻은 소스 기기의 호스트 이름과 일치합�
 | `openvpn`     | VPN 서버가 푸시한 DNS 서버와 일치             |
 | `openconnect` | VPN 서버가 푸시한 DNS 서버와 일치             |
 | `ikev2`       | VPN 서버가 푸시한 DNS 서버와 일치             |
+| `sstp`        | SSTP로 협상된 DNS 서버와 일치             |
 
 #### dns_search_domain
 
@@ -628,6 +630,7 @@ DHCP 임대 정보에서 얻은 소스 기기의 호스트 이름과 일치합�
 | `openvpn`     | VPN 서버가 푸시한 검색 도메인과 일치             |
 | `openconnect` | VPN 서버가 푸시한 검색 도메인과 일치             |
 | `ikev2`       | VPN 서버가 푸시한 분할 DNS 도메인과 일치         |
+| `sstp`        | VPN 서버가 알린 검색 도메인과 일치         |
 
 #### wifi_ssid
 

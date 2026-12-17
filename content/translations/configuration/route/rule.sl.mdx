@@ -523,7 +523,9 @@ Ujema prednostne poti določenih odhodnih povezav.
 | `masque-client` | Ujema poti, ki jih oglašuje strežnik |
 | `masque-server` | Ujema naslove, dodeljene odjemalcem, in poti, ki jih oglašujejo odjemalci |
 | `ikev2-client` | Ujema dogovorjene poti in domene deljenega DNS |
+| `sstp-client` | Ujema dogovorjene poti, naslove vrstnika in strežnikov DNS ter iskalne domene |
 | `ikev2-server` | Ujema naslove, dodeljene odjemalcem |
+| `sstp-server` | Ujema naslove, dodeljene odjemalcem |
 | `bridge` | Ujema vse naslove razen lokalnih naslovov računalnika, samo pri [predhodnem ujemanju](/configuration/shared/pre-match/) |
 
 #### dns_server_address
@@ -541,6 +543,7 @@ Ujema naslove strežnikov določenih strežnikov DNS.
 | `openvpn` | Ujema strežnike DNS, ki jih posreduje strežnik VPN |
 | `openconnect` | Ujema strežnike DNS, ki jih posreduje strežnik VPN |
 | `ikev2` | Ujema strežnike DNS, ki jih posreduje strežnik VPN |
+| `sstp` | Ujema strežnike DNS, dogovorjene prek SSTP |
 
 #### dns_search_domain
 
@@ -557,6 +560,7 @@ Ujema iskalne domene določenih strežnikov DNS.
 | `openvpn` | Ujema iskalne domene, ki jih posreduje strežnik VPN |
 | `openconnect` | Ujema iskalne domene, ki jih posreduje strežnik VPN |
 | `ikev2` | Ujema domene deljenega DNS, ki jih posreduje strežnik VPN |
+| `sstp` | Ujema iskalne domene, ki jih oglašuje strežnik VPN |
 
 #### source_mac_address
 

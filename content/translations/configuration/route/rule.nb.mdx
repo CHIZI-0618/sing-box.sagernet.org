@@ -523,7 +523,9 @@ Match foretrukne ruter for de angitte outbound-ene.
 | `masque-client` | Match ruter annonsert av serveren |
 | `masque-server` | Match adresser tildelt klienter og ruter annonsert av klienter |
 | `ikev2-client` | Match forhandlede ruter og split DNS-domener |
+| `sstp-client`  | Samsvarer med forhandlede ruter, adresser til motparten og DNS-serverne samt søkedomener |
 | `ikev2-server` | Match adresser tildelt klienter |
+| `sstp-server`  | Match adresser tildelt klienter |
 | `bridge` | Match alle adresser unntatt maskinens lokale adresser, bare ved [forhåndsmatching](/configuration/shared/pre-match/) |
 
 #### dns_server_address
@@ -541,6 +543,7 @@ Match serveradresser for de angitte DNS-serverne.
 | `openvpn` | Match DNS-servere sendt fra VPN-serveren |
 | `openconnect` | Match DNS-servere sendt fra VPN-serveren |
 | `ikev2` | Match DNS-servere sendt fra VPN-serveren |
+| `sstp`  | Samsvarer med DNS-servere som er forhandlet frem over SSTP |
 
 #### dns_search_domain
 
@@ -557,6 +560,7 @@ Match søkedomener for de angitte DNS-serverne.
 | `openvpn` | Match søkedomener sendt fra VPN-serveren |
 | `openconnect` | Match søkedomener sendt fra VPN-serveren |
 | `ikev2` | Match split DNS-domener sendt fra VPN-serveren |
+| `sstp`  | Samsvarer med søkedomener som VPN-serveren annonserer |
 
 #### source_mac_address
 

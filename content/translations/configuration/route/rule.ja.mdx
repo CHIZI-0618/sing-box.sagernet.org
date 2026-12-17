@@ -522,7 +522,9 @@ Wi-Fi BSSIDにマッチします。
 | `masque-client` | サーバがアドバタイズするルート |
 | `masque-server` | クライアントに割り当てられたアドレスとクライアントがアドバタイズするルート |
 | `ikev2-client` | ネゴシエートされたルートとスプリットDNSドメイン |
+| `sstp-client`  | ネゴシエートされたルート、ピアおよびDNSアドレス、検索ドメイン |
 | `ikev2-server` | クライアントに割り当てられたアドレス |
+| `sstp-server`  | クライアントに割り当てられたアドレス |
 | `bridge`    | マシンのローカルアドレスを除くすべてのアドレス（[事前マッチ](/configuration/shared/pre-match/)でのみ） |
 
 #### dns_server_address
@@ -540,6 +542,7 @@ Wi-Fi BSSIDにマッチします。
 | `openvpn`     | VPNサーバからプッシュされたDNSサーバ    |
 | `openconnect` | VPNサーバからプッシュされたDNSサーバ    |
 | `ikev2`       | VPNサーバからプッシュされたDNSサーバ    |
+| `sstp`        | SSTPでネゴシエートされたDNSサーバ    |
 
 #### dns_search_domain
 
@@ -556,6 +559,7 @@ Wi-Fi BSSIDにマッチします。
 | `openvpn`     | VPNサーバからプッシュされた検索ドメイン    |
 | `openconnect` | VPNサーバからプッシュされた検索ドメイン    |
 | `ikev2`       | VPNサーバからプッシュされたスプリットDNSドメイン |
+| `sstp`        | VPNサーバからアドバタイズされた検索ドメイン |
 
 #### source_mac_address
 

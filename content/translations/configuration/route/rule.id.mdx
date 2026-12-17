@@ -523,7 +523,9 @@ Mencocokkan rute pilihan dari outbound yang ditentukan.
 | `masque-client` | Mencocokkan rute yang diumumkan oleh server |
 | `masque-server` | Mencocokkan alamat yang ditetapkan ke klien dan rute yang diumumkan oleh klien |
 | `ikev2-client` | Mencocokkan rute yang dinegosiasikan dan domain split DNS                                                        |
+| `sstp-client`  | Mencocokkan rute yang dinegosiasikan, alamat peer dan DNS, serta domain pencarian |
 | `ikev2-server` | Mencocokkan alamat yang ditetapkan ke klien                                                                      |
+| `sstp-server`  | Mencocokkan alamat yang ditetapkan ke klien |
 | `bridge`       | Mencocokkan semua alamat kecuali alamat lokal mesin, hanya di [pra-pencocokan](/configuration/shared/pre-match/) |
 
 #### dns_server_address
@@ -541,6 +543,7 @@ Mencocokkan alamat server dari server DNS yang ditentukan.
 | `openvpn`      | Mencocokkan server DNS yang didorong oleh server VPN   |
 | `openconnect`  | Mencocokkan server DNS yang didorong oleh server VPN   |
 | `ikev2`        | Mencocokkan server DNS yang didorong oleh server VPN   |
+| `sstp`         | Mencocokkan server DNS yang dinegosiasikan melalui SSTP |
 
 #### dns_search_domain
 
@@ -557,6 +560,7 @@ Mencocokkan domain pencarian dari server DNS yang ditentukan.
 | `openvpn`      | Mencocokkan domain pencarian yang didorong oleh server VPN |
 | `openconnect`  | Mencocokkan domain pencarian yang didorong oleh server VPN |
 | `ikev2`        | Mencocokkan domain split DNS yang didorong oleh server VPN |
+| `sstp`         | Mencocokkan domain pencarian yang diiklankan oleh server VPN |
 
 #### source_mac_address
 

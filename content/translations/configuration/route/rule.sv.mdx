@@ -523,7 +523,9 @@ Matcha föredragna rutter för angivna outbounds.
 | `masque-client` | Matcha rutter som annonseras av servern |
 | `masque-server` | Matcha adresser som tilldelats klienter och rutter som annonseras av klienter |
 | `ikev2-client` | Matcha förhandlade rutter och split DNS-domäner |
+| `sstp-client`  | Matcha förhandlade rutter, adresser till motparten och DNS-servrarna samt sökdomäner |
 | `ikev2-server` | Matcha adresser som tilldelats klienter |
+| `sstp-server`  | Matcha adresser som tilldelats klienter |
 | `bridge` | Matcha alla adresser utom datorns lokala adresser, endast vid [förhandsmatchning](/configuration/shared/pre-match/) |
 
 #### dns_server_address
@@ -541,6 +543,7 @@ Matcha serveradresser för angivna DNS-servrar.
 | `openvpn` | Matcha DNS-servrar som skickats ut av VPN-servern |
 | `openconnect` | Matcha DNS-servrar som skickats ut av VPN-servern |
 | `ikev2` | Matcha DNS-servrar som skickats ut av VPN-servern |
+| `sstp`  | Matcha DNS-servrar som förhandlats fram via SSTP |
 
 #### dns_search_domain
 
@@ -557,6 +560,7 @@ Matcha sökdomäner för angivna DNS-servrar.
 | `openvpn` | Matcha sökdomäner som skickats ut av VPN-servern |
 | `openconnect` | Matcha sökdomäner som skickats ut av VPN-servern |
 | `ikev2` | Matcha split DNS-domäner som skickats ut av VPN-servern |
+| `sstp`  | Matcha sökdomäner som VPN-servern annonserar |
 
 #### source_mac_address
 

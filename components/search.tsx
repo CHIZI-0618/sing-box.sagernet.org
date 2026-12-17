@@ -12,38 +12,37 @@ import {
   type SharedProps,
 } from "fumadocs-ui/components/dialog/search";
 import { experimental_useSearch as useSearch } from "fumadocs-core/search/client";
-import type { AdvancedIndex } from "fumadocs-core/search/server";
-import { useCallback } from "react";
+import { useMemo } from "react";
+import type { ArticleData } from "@/lib/articles";
 
-async function loadIndex(api: string) {
-  const [{ initAdvancedSearch }, response] = await Promise.all([
-    import("fumadocs-core/search/server"),
-    fetch(api),
-  ]);
-  if (!response.ok) throw new Error("Failed to load search index");
-  const indexes: AdvancedIndex[] = await response.json();
-  return initAdvancedSearch({ indexes });
-}
-
-let cached: { api: string; index: ReturnType<typeof loadIndex> } | undefined;
-
-function searchIndex(api: string) {
-  if (cached?.api === api) return cached.index;
-  const index = loadIndex(api).catch((error) => {
-    if (cached?.index === index) cached = undefined;
-    throw error;
-  });
-  cached = { api, index };
-  return index;
+interface SearchProps extends SharedProps {
+  lang: string;
+  getArticles: () => Promise<Record<string, ArticleData>>;
 }
 
 export default function DefaultSearchDialog({
-  api = "/en/search.json",
+  lang,
+  getArticles,
   ...props
-}: SharedProps & { api?: string }) {
-  const search = useSearch(
-    useCallback(async (query) => (await searchIndex(api)).search(query), [api]),
-  );
+}: SearchProps) {
+  const run = useMemo(() => {
+    async function load() {
+      const [{ createSearch }, articles] = await Promise.all([
+        import("@/lib/search"),
+        getArticles(),
+      ]);
+      return createSearch(lang, articles);
+    }
+    let index: ReturnType<typeof load> | undefined;
+    return async (query: string) => {
+      index ??= load().catch((error) => {
+        index = undefined;
+        throw error;
+      });
+      return (await index).search(query);
+    };
+  }, [lang, getArticles]);
+  const search = useSearch(run);
 
   return (
     <SearchDialog {...search} {...props}>

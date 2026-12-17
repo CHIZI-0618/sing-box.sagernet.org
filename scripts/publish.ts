@@ -40,4 +40,4 @@ if (remote) {
 const commit = (
   await $`git commit-tree -S -m "Update documentation" ${tree}`.text()
 ).trim();
-await $`git -c pack.window=0 push --force-with-lease=${branch}:${remote} origin ${commit}:${branch}`;
+await $`git push --force-with-lease=${branch}:${remote} origin ${commit}:${branch}`;

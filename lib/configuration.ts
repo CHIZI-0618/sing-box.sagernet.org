@@ -25,14 +25,6 @@ function infoTitle(node: RootContent) {
     node.properties.dataType === "info"
   )
     return node.properties.dataTitle;
-  if (node.type === "mdxJsxFlowElement" && node.name === "Callout") {
-    const props = Object.fromEntries(
-      node.attributes.flatMap((attr) =>
-        attr.type === "mdxJsxAttribute" ? [[attr.name, attr.value]] : [],
-      ),
-    );
-    if (props.type === "info") return props.title;
-  }
 }
 
 function fieldCode(name: string) {

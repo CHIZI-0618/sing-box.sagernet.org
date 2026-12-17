@@ -58,7 +58,6 @@ function Panels({ children }: { children?: ReactNode }) {
   );
 }
 
-// Next renders the same Fumadocs elements on the server and in the browser.
 export function StaticBody({
   html,
   label,

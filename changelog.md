@@ -1515,7 +1515,7 @@ See [Cloudflared](/configuration/inbound/cloudflared/).
 
 #### 1.13.7
 
-* Fixes and improvement
+* Fixes and improvements
 
 #### 1.13.6
 
@@ -4905,7 +4905,7 @@ Added new `h2mux` multiplex protocol and `padding` multiplex option, see [Multip
 * Update VLESS and XUDP protocol **1**
 * Fixes and improvements
 
-*1:
+*1*:
 
 This is an incompatible update for XUDP in VLESS if vision flow is enabled.
 

@@ -40,7 +40,10 @@
     "Added": "Added",
     "Changed": "Changed",
     "Deprecated": "Deprecated",
-    "Removed": "Removed"
+    "Removed": "Removed",
+    "Stable": "Stable",
+    "Pre-release": "Pre-release",
+    "Find version": "Find version"
   },
   "ar": {
     "Installation": "التثبيت",
@@ -83,7 +86,10 @@
     "Added": "مُضاف",
     "Changed": "مُعدَّل",
     "Deprecated": "مُهمَل",
-    "Removed": "مُزال"
+    "Removed": "مُزال",
+    "Stable": "مستقر",
+    "Pre-release": "ما قبل الإصدار",
+    "Find version": "البحث عن إصدار"
   },
   "bg": {
     "Installation": "Инсталиране",
@@ -126,7 +132,10 @@
     "Added": "Добавено",
     "Changed": "Променено",
     "Deprecated": "Остаряло",
-    "Removed": "Премахнато"
+    "Removed": "Премахнато",
+    "Stable": "Стабилна",
+    "Pre-release": "Предварителна версия",
+    "Find version": "Търсене на версия"
   },
   "bn": {
     "Installation": "ইনস্টলেশন",
@@ -169,7 +178,10 @@
     "Added": "যোগ করা হয়েছে",
     "Changed": "পরিবর্তিত",
     "Deprecated": "অবচিত",
-    "Removed": "সরানো হয়েছে"
+    "Removed": "সরানো হয়েছে",
+    "Stable": "স্থিতিশীল",
+    "Pre-release": "প্রি-রিলিজ",
+    "Find version": "সংস্করণ খুঁজুন"
   },
   "ca": {
     "Installation": "Instal·lació",
@@ -212,7 +224,10 @@
     "Added": "Afegit",
     "Changed": "Modificat",
     "Deprecated": "Obsolet",
-    "Removed": "Eliminat"
+    "Removed": "Eliminat",
+    "Stable": "Estable",
+    "Pre-release": "Versió preliminar",
+    "Find version": "Cerca una versió"
   },
   "cs": {
     "Installation": "Instalace",
@@ -255,7 +270,10 @@
     "Added": "Přidáno",
     "Changed": "Změněno",
     "Deprecated": "Zastaralé",
-    "Removed": "Odstraněno"
+    "Removed": "Odstraněno",
+    "Stable": "Stabilní",
+    "Pre-release": "Předběžná verze",
+    "Find version": "Najít verzi"
   },
   "da": {
     "Installation": "Installation",
@@ -298,7 +316,10 @@
     "Added": "Tilføjet",
     "Changed": "Ændret",
     "Deprecated": "Forældet",
-    "Removed": "Fjernet"
+    "Removed": "Fjernet",
+    "Stable": "Stabil",
+    "Pre-release": "Forhåndsversion",
+    "Find version": "Find version"
   },
   "de": {
     "Installation": "Installation",
@@ -341,7 +362,10 @@
     "Added": "Hinzugefügt",
     "Changed": "Geändert",
     "Deprecated": "Veraltet",
-    "Removed": "Entfernt"
+    "Removed": "Entfernt",
+    "Stable": "Stabil",
+    "Pre-release": "Vorabversion",
+    "Find version": "Version suchen"
   },
   "el": {
     "Installation": "Εγκατάσταση",
@@ -384,7 +408,10 @@
     "Added": "Προστέθηκε",
     "Changed": "Άλλαξε",
     "Deprecated": "Καταργείται",
-    "Removed": "Αφαιρέθηκε"
+    "Removed": "Αφαιρέθηκε",
+    "Stable": "Σταθερή",
+    "Pre-release": "Προέκδοση",
+    "Find version": "Εύρεση έκδοσης"
   },
   "es": {
     "Installation": "Instalación",
@@ -427,7 +454,10 @@
     "Added": "Añadido",
     "Changed": "Modificado",
     "Deprecated": "Obsoleto",
-    "Removed": "Eliminado"
+    "Removed": "Eliminado",
+    "Stable": "Estable",
+    "Pre-release": "Versión preliminar",
+    "Find version": "Buscar versión"
   },
   "es-419": {
     "Installation": "Instalación",
@@ -470,7 +500,10 @@
     "Added": "Agregado",
     "Changed": "Modificado",
     "Deprecated": "Obsoleto",
-    "Removed": "Eliminado"
+    "Removed": "Eliminado",
+    "Stable": "Estable",
+    "Pre-release": "Versión preliminar",
+    "Find version": "Buscar versión"
   },
   "fa": {
     "Installation": "نصب",
@@ -513,7 +546,10 @@
     "Added": "افزوده‌شده",
     "Changed": "تغییریافته",
     "Deprecated": "منسوخ",
-    "Removed": "حذف‌شده"
+    "Removed": "حذف‌شده",
+    "Stable": "پایدار",
+    "Pre-release": "پیش‌انتشار",
+    "Find version": "یافتن نسخه"
   },
   "fi": {
     "Installation": "Asennus",
@@ -556,7 +592,10 @@
     "Added": "Lisätty",
     "Changed": "Muutettu",
     "Deprecated": "Vanhentunut",
-    "Removed": "Poistettu"
+    "Removed": "Poistettu",
+    "Stable": "Vakaa",
+    "Pre-release": "Esijulkaisu",
+    "Find version": "Etsi versio"
   },
   "fr": {
     "Installation": "Installation",
@@ -599,7 +638,10 @@
     "Added": "Ajouté",
     "Changed": "Modifié",
     "Deprecated": "Obsolète",
-    "Removed": "Supprimé"
+    "Removed": "Supprimé",
+    "Stable": "Stable",
+    "Pre-release": "Préversion",
+    "Find version": "Rechercher une version"
   },
   "fr-CA": {
     "Installation": "Installation",
@@ -642,7 +684,10 @@
     "Added": "Ajouté",
     "Changed": "Modifié",
     "Deprecated": "Obsolète",
-    "Removed": "Supprimé"
+    "Removed": "Supprimé",
+    "Stable": "Stable",
+    "Pre-release": "Préversion",
+    "Find version": "Rechercher une version"
   },
   "gu": {
     "Installation": "ઇન્સ્ટોલેશન",
@@ -685,7 +730,10 @@
     "Added": "ઉમેરાયું",
     "Changed": "બદલાયું",
     "Deprecated": "અપ્રચલિત",
-    "Removed": "દૂર કરાયું"
+    "Removed": "દૂર કરાયું",
+    "Stable": "સ્થિર",
+    "Pre-release": "પ્રી-રિલીઝ",
+    "Find version": "વર્ઝન શોધો"
   },
   "he": {
     "Installation": "התקנה",
@@ -728,7 +776,10 @@
     "Added": "נוסף",
     "Changed": "שונה",
     "Deprecated": "הוצא משימוש",
-    "Removed": "הוסר"
+    "Removed": "הוסר",
+    "Stable": "יציבה",
+    "Pre-release": "גרסה מוקדמת",
+    "Find version": "חיפוש גרסה"
   },
   "hi": {
     "Installation": "इंस्टॉलेशन",
@@ -771,7 +822,10 @@
     "Added": "जोड़ा गया",
     "Changed": "बदला गया",
     "Deprecated": "अप्रचलित",
-    "Removed": "हटाया गया"
+    "Removed": "हटाया गया",
+    "Stable": "स्थिर",
+    "Pre-release": "प्री-रिलीज़",
+    "Find version": "वर्शन खोजें"
   },
   "hr": {
     "Installation": "Instalacija",
@@ -814,7 +868,10 @@
     "Added": "Dodano",
     "Changed": "Promijenjeno",
     "Deprecated": "Zastarjelo",
-    "Removed": "Uklonjeno"
+    "Removed": "Uklonjeno",
+    "Stable": "Stabilna",
+    "Pre-release": "Predizdanje",
+    "Find version": "Pronađi verziju"
   },
   "hu": {
     "Installation": "Telepítés",
@@ -857,7 +914,10 @@
     "Added": "Hozzáadva",
     "Changed": "Módosítva",
     "Deprecated": "Elavult",
-    "Removed": "Eltávolítva"
+    "Removed": "Eltávolítva",
+    "Stable": "Stabil",
+    "Pre-release": "Előzetes verzió",
+    "Find version": "Verzió keresése"
   },
   "id": {
     "Installation": "Instalasi",
@@ -900,7 +960,10 @@
     "Added": "Ditambahkan",
     "Changed": "Diubah",
     "Deprecated": "Usang",
-    "Removed": "Dihapus"
+    "Removed": "Dihapus",
+    "Stable": "Stabil",
+    "Pre-release": "Prarilis",
+    "Find version": "Cari versi"
   },
   "it": {
     "Installation": "Installazione",
@@ -943,7 +1006,10 @@
     "Added": "Aggiunto",
     "Changed": "Modificato",
     "Deprecated": "Deprecato",
-    "Removed": "Rimosso"
+    "Removed": "Rimosso",
+    "Stable": "Stabile",
+    "Pre-release": "Versione preliminare",
+    "Find version": "Cerca versione"
   },
   "ja": {
     "Installation": "インストール",
@@ -986,7 +1052,10 @@
     "Added": "追加",
     "Changed": "変更",
     "Deprecated": "非推奨",
-    "Removed": "削除"
+    "Removed": "削除",
+    "Stable": "安定版",
+    "Pre-release": "プレリリース",
+    "Find version": "バージョンを検索"
   },
   "kk": {
     "Installation": "Орнату",
@@ -1029,7 +1098,10 @@
     "Added": "Қосылды",
     "Changed": "Өзгертілді",
     "Deprecated": "Ескірген",
-    "Removed": "Жойылды"
+    "Removed": "Жойылды",
+    "Stable": "Тұрақты",
+    "Pre-release": "Алдын ала шығарылым",
+    "Find version": "Нұсқаны табу"
   },
   "kn": {
     "Installation": "ಇನ್‌ಸ್ಟಾಲೇಶನ್",
@@ -1072,7 +1144,10 @@
     "Added": "ಸೇರಿಸಲಾಗಿದೆ",
     "Changed": "ಬದಲಾಯಿಸಲಾಗಿದೆ",
     "Deprecated": "ಅಪ್ರಚಲಿತ",
-    "Removed": "ತೆಗೆದುಹಾಕಲಾಗಿದೆ"
+    "Removed": "ತೆಗೆದುಹಾಕಲಾಗಿದೆ",
+    "Stable": "ಸ್ಥಿರ",
+    "Pre-release": "ಪ್ರೀ-ರಿಲೀಸ್",
+    "Find version": "ಆವೃತ್ತಿ ಹುಡುಕಿ"
   },
   "ko": {
     "Installation": "설치",
@@ -1115,7 +1190,10 @@
     "Added": "추가됨",
     "Changed": "변경됨",
     "Deprecated": "지원 중단",
-    "Removed": "제거됨"
+    "Removed": "제거됨",
+    "Stable": "안정 버전",
+    "Pre-release": "사전 출시 버전",
+    "Find version": "버전 찾기"
   },
   "lt": {
     "Installation": "Diegimas",
@@ -1158,7 +1236,10 @@
     "Added": "Pridėta",
     "Changed": "Pakeista",
     "Deprecated": "Pasenusi",
-    "Removed": "Pašalinta"
+    "Removed": "Pašalinta",
+    "Stable": "Stabili",
+    "Pre-release": "Išankstinė versija",
+    "Find version": "Rasti versiją"
   },
   "ml": {
     "Installation": "ഇൻസ്റ്റാളേഷൻ",
@@ -1201,7 +1282,10 @@
     "Added": "ചേർത്തു",
     "Changed": "മാറ്റി",
     "Deprecated": "ഒഴിവാക്കുന്നു",
-    "Removed": "നീക്കം ചെയ്തു"
+    "Removed": "നീക്കം ചെയ്തു",
+    "Stable": "സ്ഥിരതയുള്ളത്",
+    "Pre-release": "പ്രീ-റിലീസ്",
+    "Find version": "പതിപ്പ് കണ്ടെത്തുക"
   },
   "mr": {
     "Installation": "इंस्टॉलेशन",
@@ -1244,7 +1328,10 @@
     "Added": "जोडले",
     "Changed": "बदलले",
     "Deprecated": "कालबाह्य",
-    "Removed": "काढले"
+    "Removed": "काढले",
+    "Stable": "स्थिर",
+    "Pre-release": "प्री-रिलीझ",
+    "Find version": "आवृत्ती शोधा"
   },
   "ms": {
     "Installation": "Pemasangan",
@@ -1287,7 +1374,10 @@
     "Added": "Ditambah",
     "Changed": "Diubah",
     "Deprecated": "Lapuk",
-    "Removed": "Dibuang"
+    "Removed": "Dibuang",
+    "Stable": "Stabil",
+    "Pre-release": "Pra-keluaran",
+    "Find version": "Cari versi"
   },
   "nb": {
     "Installation": "Installasjon",
@@ -1330,7 +1420,10 @@
     "Added": "Lagt til",
     "Changed": "Endret",
     "Deprecated": "Foreldet",
-    "Removed": "Fjernet"
+    "Removed": "Fjernet",
+    "Stable": "Stabil",
+    "Pre-release": "Forhåndsversjon",
+    "Find version": "Finn versjon"
   },
   "nl": {
     "Installation": "Installatie",
@@ -1373,7 +1466,10 @@
     "Added": "Toegevoegd",
     "Changed": "Gewijzigd",
     "Deprecated": "Verouderd",
-    "Removed": "Verwijderd"
+    "Removed": "Verwijderd",
+    "Stable": "Stabiel",
+    "Pre-release": "Voorlopige versie",
+    "Find version": "Zoek versie"
   },
   "or": {
     "Installation": "ଇନଷ୍ଟଲେସନ୍",
@@ -1416,7 +1512,10 @@
     "Added": "ଯୋଡ଼ାଯାଇଛି",
     "Changed": "ପରିବର୍ତ୍ତିତ",
     "Deprecated": "ଅପ୍ରଚଳିତ",
-    "Removed": "ହଟାଯାଇଛି"
+    "Removed": "ହଟାଯାଇଛି",
+    "Stable": "ସ୍ଥିର",
+    "Pre-release": "ପ୍ରି-ରିଲିଜ୍",
+    "Find version": "ସଂସ୍କରଣ ଖୋଜନ୍ତୁ"
   },
   "pa": {
     "Installation": "ਇੰਸਟਾਲੇਸ਼ਨ",
@@ -1459,7 +1558,10 @@
     "Added": "ਜੋੜਿਆ ਗਿਆ",
     "Changed": "ਬਦਲਿਆ ਗਿਆ",
     "Deprecated": "ਪੁਰਾਣਾ",
-    "Removed": "ਹਟਾਇਆ ਗਿਆ"
+    "Removed": "ਹਟਾਇਆ ਗਿਆ",
+    "Stable": "ਸਥਿਰ",
+    "Pre-release": "ਪ੍ਰੀ-ਰਿਲੀਜ਼",
+    "Find version": "ਵਰਜ਼ਨ ਲੱਭੋ"
   },
   "pl": {
     "Installation": "Instalacja",
@@ -1502,7 +1604,10 @@
     "Added": "Dodano",
     "Changed": "Zmieniono",
     "Deprecated": "Przestarzałe",
-    "Removed": "Usunięto"
+    "Removed": "Usunięto",
+    "Stable": "Stabilna",
+    "Pre-release": "Wersja przedpremierowa",
+    "Find version": "Szukaj wersji"
   },
   "pt-BR": {
     "Installation": "Instalação",
@@ -1545,7 +1650,10 @@
     "Added": "Adicionado",
     "Changed": "Alterado",
     "Deprecated": "Obsoleto",
-    "Removed": "Removido"
+    "Removed": "Removido",
+    "Stable": "Estável",
+    "Pre-release": "Pré-lançamento",
+    "Find version": "Buscar versão"
   },
   "pt-PT": {
     "Installation": "Instalação",
@@ -1588,7 +1696,10 @@
     "Added": "Adicionado",
     "Changed": "Alterado",
     "Deprecated": "Obsoleto",
-    "Removed": "Removido"
+    "Removed": "Removido",
+    "Stable": "Estável",
+    "Pre-release": "Pré-lançamento",
+    "Find version": "Procurar versão"
   },
   "ro": {
     "Installation": "Instalare",
@@ -1631,7 +1742,10 @@
     "Added": "Adăugat",
     "Changed": "Modificat",
     "Deprecated": "Învechit",
-    "Removed": "Eliminat"
+    "Removed": "Eliminat",
+    "Stable": "Stabilă",
+    "Pre-release": "Versiune preliminară",
+    "Find version": "Căutați o versiune"
   },
   "ru": {
     "Installation": "Установка",
@@ -1674,7 +1788,10 @@
     "Added": "Добавлено",
     "Changed": "Изменено",
     "Deprecated": "Устарело",
-    "Removed": "Удалено"
+    "Removed": "Удалено",
+    "Stable": "Стабильная",
+    "Pre-release": "Предварительная версия",
+    "Find version": "Найти версию"
   },
   "sk": {
     "Installation": "Inštalácia",
@@ -1717,7 +1834,10 @@
     "Added": "Pridané",
     "Changed": "Zmenené",
     "Deprecated": "Zastarané",
-    "Removed": "Odstránené"
+    "Removed": "Odstránené",
+    "Stable": "Stabilná",
+    "Pre-release": "Predbežná verzia",
+    "Find version": "Nájsť verziu"
   },
   "sl": {
     "Installation": "Namestitev",
@@ -1760,7 +1880,10 @@
     "Added": "Dodano",
     "Changed": "Spremenjeno",
     "Deprecated": "Zastarelo",
-    "Removed": "Odstranjeno"
+    "Removed": "Odstranjeno",
+    "Stable": "Stabilna",
+    "Pre-release": "Predizdaja",
+    "Find version": "Poiščite različico"
   },
   "sv": {
     "Installation": "Installation",
@@ -1803,7 +1926,10 @@
     "Added": "Tillagt",
     "Changed": "Ändrat",
     "Deprecated": "Föråldrat",
-    "Removed": "Borttaget"
+    "Removed": "Borttaget",
+    "Stable": "Stabil",
+    "Pre-release": "Förhandsversion",
+    "Find version": "Sök version"
   },
   "ta": {
     "Installation": "நிறுவுதல்",
@@ -1846,7 +1972,10 @@
     "Added": "சேர்க்கப்பட்டது",
     "Changed": "மாற்றப்பட்டது",
     "Deprecated": "வழக்கொழிந்தது",
-    "Removed": "நீக்கப்பட்டது"
+    "Removed": "நீக்கப்பட்டது",
+    "Stable": "நிலையானது",
+    "Pre-release": "முன்வெளியீடு",
+    "Find version": "பதிப்பைக் கண்டறி"
   },
   "te": {
     "Installation": "ఇన్‌స్టాలేషన్",
@@ -1889,7 +2018,10 @@
     "Added": "జోడించబడింది",
     "Changed": "మార్చబడింది",
     "Deprecated": "విరమించబడింది",
-    "Removed": "తొలగించబడింది"
+    "Removed": "తొలగించబడింది",
+    "Stable": "స్థిరమైనది",
+    "Pre-release": "ప్రీ-రిలీజ్",
+    "Find version": "వెర్షన్‌ను కనుగొనండి"
   },
   "th": {
     "Installation": "การติดตั้ง",
@@ -1932,7 +2064,10 @@
     "Added": "เพิ่ม",
     "Changed": "เปลี่ยนแปลง",
     "Deprecated": "เลิกใช้",
-    "Removed": "นำออก"
+    "Removed": "นำออก",
+    "Stable": "เสถียร",
+    "Pre-release": "รุ่นก่อนเปิดตัว",
+    "Find version": "ค้นหาเวอร์ชั่น"
   },
   "tr": {
     "Installation": "Kurulum",
@@ -1975,7 +2110,10 @@
     "Added": "Eklendi",
     "Changed": "Değiştirildi",
     "Deprecated": "Kullanımdan kaldırıldı",
-    "Removed": "Kaldırıldı"
+    "Removed": "Kaldırıldı",
+    "Stable": "Kararlı",
+    "Pre-release": "Ön sürüm",
+    "Find version": "Sürüm ara"
   },
   "uk": {
     "Installation": "Встановлення",
@@ -2018,7 +2156,10 @@
     "Added": "Додано",
     "Changed": "Змінено",
     "Deprecated": "Застаріле",
-    "Removed": "Вилучено"
+    "Removed": "Вилучено",
+    "Stable": "Стабільна",
+    "Pre-release": "Попередня версія",
+    "Find version": "Знайти версію"
   },
   "ur": {
     "Installation": "انسٹالیشن",
@@ -2061,7 +2202,10 @@
     "Added": "شامل کیا گیا",
     "Changed": "تبدیل کیا گیا",
     "Deprecated": "فرسودہ",
-    "Removed": "ہٹا دیا گیا"
+    "Removed": "ہٹا دیا گیا",
+    "Stable": "مستحکم",
+    "Pre-release": "پری ریلیز",
+    "Find version": "ورژن تلاش کریں"
   },
   "vi": {
     "Installation": "Cài đặt",
@@ -2104,7 +2248,10 @@
     "Added": "Đã thêm",
     "Changed": "Đã thay đổi",
     "Deprecated": "Không dùng nữa",
-    "Removed": "Đã xóa"
+    "Removed": "Đã xóa",
+    "Stable": "Ổn định",
+    "Pre-release": "Bản phát hành trước",
+    "Find version": "Tìm phiên bản"
   },
   "zh-HK": {
     "Installation": "安裝",
@@ -2147,7 +2294,10 @@
     "Added": "新增",
     "Changed": "變更",
     "Deprecated": "已棄用",
-    "Removed": "已移除"
+    "Removed": "已移除",
+    "Stable": "穩定版",
+    "Pre-release": "預發佈版",
+    "Find version": "尋找版本"
   },
   "zh-Hans": {
     "Installation": "安装",
@@ -2190,7 +2340,10 @@
     "Added": "新增",
     "Changed": "变更",
     "Deprecated": "已弃用",
-    "Removed": "已移除"
+    "Removed": "已移除",
+    "Stable": "稳定版",
+    "Pre-release": "预发布版",
+    "Find version": "查找版本"
   },
   "zh-Hant": {
     "Installation": "安裝",
@@ -2233,6 +2386,9 @@
     "Added": "新增",
     "Changed": "變更",
     "Deprecated": "已棄用",
-    "Removed": "已移除"
+    "Removed": "已移除",
+    "Stable": "穩定版",
+    "Pre-release": "預發行版",
+    "Find version": "尋找版本"
   }
 }

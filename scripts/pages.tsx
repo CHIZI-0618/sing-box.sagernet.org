@@ -13,11 +13,16 @@ import { translations } from "./translations";
 import pages from "../.source/locales/pages.json";
 import { pageHTML } from "./html";
 import { staticNavigation, writeDirectory } from "./static-navigation";
+import { createChangelog } from "./changelog";
 import { writeSearchIndex } from "./search";
 
 function diagram(chart: string) {
   return renderToStaticMarkup(<Mermaid chart={chart} />);
 }
+
+const renderChangelog = createChangelog(
+  renderMarkdown(readPage("changelog.md").markdown, "", new Map(), diagram),
+);
 
 export async function renderLocale(out: string, lang: string) {
   const strings = { ...labels.en, ...labels[lang as keyof typeof labels] };
@@ -75,7 +80,9 @@ export async function renderLocale(out: string, lang: string) {
       const htmlPage = pageHTML(
         lang,
         url,
-        article,
+        slugs[0] === "changelog"
+          ? { ...article, html: renderChangelog(article.html, strings) }
+          : article,
         isHome ? home : header,
         isHome,
       );

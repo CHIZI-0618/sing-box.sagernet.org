@@ -61,21 +61,22 @@ function Panels({ children }: { children?: ReactNode }) {
 export function StaticBody({
   html,
   label,
-  configuration,
+  section,
 }: {
   html: string;
-  configuration: boolean;
+  section: string | undefined;
   label: (key: Label) => string;
 }) {
   return useMemo(() => {
     const tree = fromHtmlIsomorphic(html, { fragment: true });
-    if (configuration) formatConfiguration(tree, label);
+    if (section === "configuration") formatConfiguration(tree, label);
     return toJsxRuntime(tree, {
       Fragment,
       jsx,
       jsxs,
       components: {
         ...mdx,
+        h2: section === "changelog" ? "h2" : mdx.h2,
         ...fieldComponents,
         pre: Code,
         aside: (props: {
@@ -101,5 +102,5 @@ export function StaticBody({
           ),
       },
     });
-  }, [html, label, configuration]);
+  }, [html, label, section]);
 }

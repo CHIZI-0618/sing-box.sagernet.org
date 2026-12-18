@@ -2,6 +2,62 @@
 title: Өзгерістер тізімі
 ---
 
+#### 1.15.0-beta.2
+
+* Жаңа нативті Windows клиентімізді ұсынамыз **1**
+* SSTP клиенті мен серверіне қолдау қосылды **2**
+* VPN серверлері үшін әр пайдаланушыға арналған мекенжай пулдарына қолдау қосылды **3**
+* `gateway_mac_address` ереже элементі қосылды **4**
+* `disorder` TLS фрагменттеу әдісі қосылды **5**
+* Байланыстыру мекенжайларында CIDR префикстеріне қолдау қосылды **6**
+* Түзетулер мен жақсартулар
+
+**1**:
+
+Жаңа нативті [Windows клиентіміз](/clients/desktop/) жеке [репозиторийде](https://github.com/SagerNet/sing-box-for-windows) әзірленеді және sing-box-пен бірге [GitHub Releases](https://github.com/SagerNet/sing-box/releases) арқылы таратылады.
+
+**2**:
+
+[SSTP клиенті](/configuration/endpoint/sstp-client/), [SSTP сервері](/configuration/endpoint/sstp-server/) және [SSTP DNS сервері](/configuration/dns/server/sstp/) бөлімдерін қараңыз.
+
+**3**:
+
+`users.address` сервердің мекенжай пулындағы IP префикстерін жекелеген пайдаланушыларға арнап сақтайды.
+
+[OpenVPN сервері](/configuration/endpoint/openvpn-server/#usersaddress), [IKEv2 сервері](/configuration/endpoint/ikev2-server/#usersaddress), [MASQUE сервері](/configuration/endpoint/masque-server/#usersaddress) және [SSTP сервері](/configuration/endpoint/sstp-server/#usersaddress) бөлімдерін қараңыз.
+
+**4**:
+
+[Маршрут ережесі](/configuration/route/rule/#gateway_mac_address) және [DNS ережесі](/configuration/dns/rule/#gateway_mac_address) бөлімдерін қараңыз.
+
+**5**:
+
+`disorder` TLS қосылымын орнату деректерін ретсіз жеткізілетін бірнеше TCP сегментіне бөледі.
+
+[`fragment`](/configuration/shared/tls/#fragment) және [`tls_fragment`](/configuration/route/rule_action/#tls_fragment) енді `segment`, `disorder` немесе `record` мәндерін қабылдайды.
+
+`fragment` және `tls_fragment` үшін логикалық мәндер, сондай-ақ `record_fragment` және `tls_record_fragment` ескірді және sing-box 1.17.0 нұсқасында жойылады. [Көшіру](/migration/#migrate-tls-fragmentation-options) бөлімін қараңыз.
+
+**6**:
+
+[`inet4_bind_address`](/configuration/shared/dial/#inet4_bind_address) және [`inet6_bind_address`](/configuration/shared/dial/#inet6_bind_address) енді сәйкес жергілікті мекенжайды таңдау үшін CIDR префикстерін қабылдайды.
+
+#### 1.14.10
+
+* CCM және OCM қызметтері жойылды **1**
+* Жұмыс үстелі клиенттерінің 32 биттік жинақтары тоқтатылды **2**
+* Түзетулер мен жақсартулар
+
+**1**:
+
+Мұндай пайдаланудың құны жоқ; оның орнына ADE пайдаланыңыз. Екі қызмет те көптен бері дұрыс жұмыс істей алмайды және тәуекелдерге ие.
+
+[Ескірген мүмкіндіктер тізімі](/deprecated/#ccm-және-ocm-қызметтері) бөлімін қараңыз.
+
+**2**:
+
+Electron екі платформаны да қолдауды тоқтатқандықтан, Windows x86 және Linux armv7l жүйелеріне арналған жұмыс үстелі клиентінің жинақтары енді ұсынылмайды.
+
 #### 1.15.0-beta.1
 
 * IKEv2 клиенті мен серверіне қолдау қосылды **1**

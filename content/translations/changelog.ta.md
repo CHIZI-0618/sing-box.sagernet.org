@@ -2,6 +2,62 @@
 title: மாற்றங்களின் பட்டியல்
 ---
 
+#### 1.15.0-beta.2
+
+* எங்களின் புதிய நேட்டிவ் Windows கிளையன்ட் அறிமுகப்படுத்தப்பட்டது **1**
+* SSTP கிளையன்ட் மற்றும் சர்வர் ஆதரவு சேர்க்கப்பட்டது **2**
+* VPN சர்வர்களுக்குப் பயனர்வாரி முகவரித் தொகுப்புகள் சேர்க்கப்பட்டன **3**
+* `gateway_mac_address` விதி உருப்படி சேர்க்கப்பட்டது **4**
+* `disorder` TLS துண்டாக்க முறை சேர்க்கப்பட்டது **5**
+* பிணைப்பு முகவரிகளில் CIDR முன்னொட்டுகளுக்கான ஆதரவு **6**
+* பிழைத் திருத்தங்களும் மேம்பாடுகளும்
+
+**1**:
+
+எங்களின் புதிய நேட்டிவ் [Windows கிளையன்ட்](/clients/desktop/) அதற்கெனத் தனி [களஞ்சியத்தில்](https://github.com/SagerNet/sing-box-for-windows) உருவாக்கப்படுகிறது. இது sing-box உடன் சேர்ந்து [GitHub Releases](https://github.com/SagerNet/sing-box/releases) இல் விநியோகிக்கப்படுகிறது.
+
+**2**:
+
+[SSTP கிளையன்ட்](/configuration/endpoint/sstp-client/), [SSTP சர்வர்](/configuration/endpoint/sstp-server/) மற்றும் [SSTP DNS சர்வர்](/configuration/dns/server/sstp/) ஆகியவற்றைப் பார்க்கவும்.
+
+**3**:
+
+`users.address` சர்வரின் முகவரித் தொகுப்பில் தனிப்பட்ட பயனர்களுக்காக IP முன்னொட்டுகளை ஒதுக்கி வைக்கிறது.
+
+[OpenVPN சர்வர்](/configuration/endpoint/openvpn-server/#usersaddress), [IKEv2 சர்வர்](/configuration/endpoint/ikev2-server/#usersaddress), [MASQUE சர்வர்](/configuration/endpoint/masque-server/#usersaddress) மற்றும் [SSTP சர்வர்](/configuration/endpoint/sstp-server/#usersaddress) ஆகியவற்றைப் பார்க்கவும்.
+
+**4**:
+
+[ரூட்டிங் விதி](/configuration/route/rule/#gateway_mac_address) மற்றும் [DNS விதி](/configuration/dns/rule/#gateway_mac_address) ஆகியவற்றைப் பார்க்கவும்.
+
+**5**:
+
+`disorder` TLS கைகுலுக்கலைப் பல TCP பிரிவுகளாகத் துண்டாக்கி, அவற்றை வரிசை மாற்றி அனுப்புகிறது.
+
+[`fragment`](/configuration/shared/tls/#fragment) மற்றும் [`tls_fragment`](/configuration/route/rule_action/#tls_fragment) இப்போது `segment`, `disorder` அல்லது `record` ஐ ஏற்கின்றன.
+
+`fragment` மற்றும் `tls_fragment` க்கான பூலியன் மதிப்புகளும், `record_fragment` மற்றும் `tls_record_fragment` உம் வழக்கொழிந்தன. இவை sing-box 1.17.0 இல் அகற்றப்படும். [இடம்பெயர்வு](/migration/#migrate-tls-fragmentation-options) ஐப் பார்க்கவும்.
+
+**6**:
+
+[`inet4_bind_address`](/configuration/shared/dial/#inet4_bind_address) மற்றும் [`inet6_bind_address`](/configuration/shared/dial/#inet6_bind_address) இப்போது CIDR முன்னொட்டுகளை ஏற்று, பொருந்தும் உள்ளக முகவரியைத் தேர்ந்தெடுக்கின்றன.
+
+#### 1.14.10
+
+* CCM மற்றும் OCM சேவைகள் அகற்றப்பட்டன **1**
+* டெஸ்க்டாப் கிளையன்ட்களின் 32-பிட் உருவாக்கங்கள் நிறுத்தப்பட்டன **2**
+* பிழைத் திருத்தங்களும் மேம்பாடுகளும்
+
+**1**:
+
+இந்தப் பயன்பாட்டிற்கு எந்த மதிப்பும் இல்லை; இதற்குப் பதிலாக ADE ஐப் பயன்படுத்தவும். இரண்டு சேவைகளும் நீண்ட காலமாகச் சரியாகச் செயல்பட முடியவில்லை மேலும் ஆபத்துகளைக் கொண்டுள்ளன.
+
+[வழக்கொழிந்த அம்சங்கள்](/deprecated/#ccm-மற்றும்-ocm-சேவைகள்) ஐப் பார்க்கவும்.
+
+**2**:
+
+Electron இரண்டு தளங்களுக்குமான ஆதரவை நிறுத்திவிட்டதால், Windows x86 மற்றும் Linux armv7l க்கான டெஸ்க்டாப் கிளையன்ட் உருவாக்கங்கள் இனி வழங்கப்படாது.
+
 #### 1.15.0-beta.1
 
 * IKEv2 கிளையன்ட் மற்றும் சர்வர் ஆதரவு சேர்க்கப்பட்டது **1**

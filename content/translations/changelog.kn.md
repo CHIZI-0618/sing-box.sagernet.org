@@ -2,6 +2,62 @@
 title: ಬದಲಾವಣೆಗಳ ಪಟ್ಟಿ
 ---
 
+#### 1.15.0-beta.2
+
+* ನಮ್ಮ ಹೊಸ ನೇಟಿವ್ Windows ಕ್ಲೈಂಟ್ ಅನ್ನು ಪರಿಚಯಿಸಲಾಗಿದೆ **1**
+* SSTP ಕ್ಲೈಂಟ್ ಮತ್ತು ಸರ್ವರ್ ಬೆಂಬಲ ಸೇರಿಸಲಾಗಿದೆ **2**
+* VPN ಸರ್ವರ್‌ಗಳಿಗೆ ಪ್ರತಿ ಬಳಕೆದಾರ ವಿಳಾಸ ಪೂಲ್‌ಗಳ ಬೆಂಬಲ ಸೇರಿಸಲಾಗಿದೆ **3**
+* `gateway_mac_address` ನಿಯಮ ಅಂಶವನ್ನು ಸೇರಿಸಲಾಗಿದೆ **4**
+* `disorder` TLS ವಿಭಜನೆ ವಿಧಾನವನ್ನು ಸೇರಿಸಲಾಗಿದೆ **5**
+* ಬೈಂಡ್ ವಿಳಾಸಗಳಲ್ಲಿ CIDR ಪ್ರಿಫಿಕ್ಸ್‌ಗಳಿಗೆ ಬೆಂಬಲ **6**
+* ದೋಷ ಪರಿಹಾರಗಳು ಮತ್ತು ಸುಧಾರಣೆಗಳು
+
+**1**:
+
+ನಮ್ಮ ಹೊಸ ನೇಟಿವ್ [Windows ಕ್ಲೈಂಟ್](/clients/desktop/) ಅನ್ನು ಅದರದೇ ಆದ [ರೆಪೊಸಿಟರಿ](https://github.com/SagerNet/sing-box-for-windows) ಯಲ್ಲಿ ಅಭಿವೃದ್ಧಿಪಡಿಸಲಾಗುತ್ತದೆ ಮತ್ತು sing-box ಜೊತೆಗೆ [GitHub Releases](https://github.com/SagerNet/sing-box/releases) ಮೂಲಕ ವಿತರಿಸಲಾಗುತ್ತದೆ.
+
+**2**:
+
+[SSTP ಕ್ಲೈಂಟ್](/configuration/endpoint/sstp-client/), [SSTP ಸರ್ವರ್](/configuration/endpoint/sstp-server/) ಮತ್ತು [SSTP DNS ಸರ್ವರ್](/configuration/dns/server/sstp/) ನೋಡಿ.
+
+**3**:
+
+`users.address` ಸರ್ವರ್‌ನ ವಿಳಾಸ ಪೂಲ್‌ನೊಳಗಿನ IP ಪ್ರಿಫಿಕ್ಸ್‌ಗಳನ್ನು ಪ್ರತ್ಯೇಕ ಬಳಕೆದಾರರಿಗಾಗಿ ಕಾಯ್ದಿರಿಸುತ್ತದೆ.
+
+[OpenVPN ಸರ್ವರ್](/configuration/endpoint/openvpn-server/#usersaddress), [IKEv2 ಸರ್ವರ್](/configuration/endpoint/ikev2-server/#usersaddress), [MASQUE ಸರ್ವರ್](/configuration/endpoint/masque-server/#usersaddress) ಮತ್ತು [SSTP ಸರ್ವರ್](/configuration/endpoint/sstp-server/#usersaddress) ನೋಡಿ.
+
+**4**:
+
+[ರೂಟ್ ನಿಯಮ](/configuration/route/rule/#gateway_mac_address) ಮತ್ತು [DNS ನಿಯಮ](/configuration/dns/rule/#gateway_mac_address) ನೋಡಿ.
+
+**5**:
+
+`disorder` TLS ಹ್ಯಾಂಡ್‌ಶೇಕ್ ಅನ್ನು ಅನೇಕ TCP ಸೆಗ್ಮೆಂಟ್‌ಗಳಾಗಿ ವಿಭಜಿಸಿ ಅವುಗಳನ್ನು ಕ್ರಮ ತಪ್ಪಿಸಿ ತಲುಪಿಸುತ್ತದೆ.
+
+[`fragment`](/configuration/shared/tls/#fragment) ಮತ್ತು [`tls_fragment`](/configuration/route/rule_action/#tls_fragment) ಈಗ `segment`, `disorder` ಅಥವಾ `record` ಅನ್ನು ಸ್ವೀಕರಿಸುತ್ತವೆ.
+
+`fragment` ಮತ್ತು `tls_fragment` ಗಾಗಿ ಬೂಲಿಯನ್ ಮೌಲ್ಯಗಳು, ಹಾಗೆಯೇ `record_fragment` ಮತ್ತು `tls_record_fragment` ಅನ್ನು ಅಸಮ್ಮತಗೊಳಿಸಲಾಗಿದೆ. ಇವುಗಳನ್ನು sing-box 1.17.0 ನಲ್ಲಿ ತೆಗೆದುಹಾಕಲಾಗುತ್ತದೆ. [ವಲಸೆ](/migration/#migrate-tls-fragmentation-options) ನೋಡಿ.
+
+**6**:
+
+[`inet4_bind_address`](/configuration/shared/dial/#inet4_bind_address) ಮತ್ತು [`inet6_bind_address`](/configuration/shared/dial/#inet6_bind_address) ಈಗ CIDR ಪ್ರಿಫಿಕ್ಸ್‌ಗಳನ್ನು ಸ್ವೀಕರಿಸುತ್ತವೆ ಮತ್ತು ಹೊಂದಿಕೆಯಾಗುವ ಸ್ಥಳೀಯ ವಿಳಾಸವನ್ನು ಆಯ್ಕೆಮಾಡುತ್ತವೆ.
+
+#### 1.14.10
+
+* CCM ಮತ್ತು OCM ಸೇವೆಗಳನ್ನು ತೆಗೆದುಹಾಕಲಾಗಿದೆ **1**
+* ಡೆಸ್ಕ್‌ಟಾಪ್ ಕ್ಲೈಂಟ್‌ಗಳ 32-ಬಿಟ್ ಬಿಲ್ಡ್‌ಗಳನ್ನು ಕೈಬಿಡಲಾಗಿದೆ **2**
+* ದೋಷ ಪರಿಹಾರಗಳು ಮತ್ತು ಸುಧಾರಣೆಗಳು
+
+**1**:
+
+ಈ ಬಳಕೆಗೆ ಯಾವುದೇ ಮೌಲ್ಯವಿಲ್ಲ; ಬದಲಿಗೆ ADE ಬಳಸಿ. ಎರಡೂ ಸೇವೆಗಳು ದೀರ್ಘಕಾಲದಿಂದ ಸರಿಯಾಗಿ ಕಾರ್ಯನಿರ್ವಹಿಸಲು ಸಾಧ್ಯವಾಗಿಲ್ಲ ಮತ್ತು ಅಪಾಯಗಳನ್ನು ಒಳಗೊಂಡಿವೆ.
+
+[ಅಸಮ್ಮತಗೊಳಿಸಿದ ವೈಶಿಷ್ಟ್ಯಗಳ ಪಟ್ಟಿ](/deprecated/#ccm-ಮತ್ತು-ocm-ಸೇವೆಗಳು) ನೋಡಿ.
+
+**2**:
+
+Electron ಎರಡೂ ಪ್ಲಾಟ್‌ಫಾರ್ಮ್‌ಗಳ ಬೆಂಬಲವನ್ನು ಕೈಬಿಟ್ಟಿರುವುದರಿಂದ Windows x86 ಮತ್ತು Linux armv7l ಗಾಗಿ ಡೆಸ್ಕ್‌ಟಾಪ್ ಕ್ಲೈಂಟ್ ಬಿಲ್ಡ್‌ಗಳನ್ನು ಇನ್ನು ಮುಂದೆ ಒದಗಿಸಲಾಗುವುದಿಲ್ಲ.
+
 #### 1.15.0-beta.1
 
 * IKEv2 ಕ್ಲೈಂಟ್ ಮತ್ತು ಸರ್ವರ್ ಬೆಂಬಲ ಸೇರಿಸಲಾಗಿದೆ **1**

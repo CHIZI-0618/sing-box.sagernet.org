@@ -2,6 +2,62 @@
 title: Lista zmian
 ---
 
+#### 1.15.0-beta.2
+
+* Przedstawiamy nowego natywnego klienta dla systemu Windows **1**
+* Dodano obsługę klienta i serwera SSTP **2**
+* Dodano pule adresów przypisane do użytkowników dla serwerów VPN **3**
+* Dodano element reguł `gateway_mac_address` **4**
+* Dodano metodę fragmentacji TLS `disorder` **5**
+* Dodano obsługę prefiksów CIDR w adresach powiązania **6**
+* Poprawki i ulepszenia
+
+**1**:
+
+Nasz nowy natywny [klient dla systemu Windows](/clients/desktop/) jest rozwijany we własnym [repozytorium](https://github.com/SagerNet/sing-box-for-windows) i udostępniany razem z sing-box w [sekcji wydań na GitHubie](https://github.com/SagerNet/sing-box/releases).
+
+**2**:
+
+Zob. [Klient SSTP](/configuration/endpoint/sstp-client/), [Serwer SSTP](/configuration/endpoint/sstp-server/) i [Serwer DNS SSTP](/configuration/dns/server/sstp/).
+
+**3**:
+
+`users.address` rezerwuje prefiksy IP w puli adresów serwera dla poszczególnych użytkowników.
+
+Zob. [Serwer OpenVPN](/configuration/endpoint/openvpn-server/#usersaddress), [Serwer IKEv2](/configuration/endpoint/ikev2-server/#usersaddress), [Serwer MASQUE](/configuration/endpoint/masque-server/#usersaddress) i [Serwer SSTP](/configuration/endpoint/sstp-server/#usersaddress).
+
+**4**:
+
+Zob. [Reguła routingu](/configuration/route/rule/#gateway_mac_address) i [Reguła DNS](/configuration/dns/rule/#gateway_mac_address).
+
+**5**:
+
+`disorder` dzieli uzgadnianie TLS na wiele segmentów TCP dostarczanych w zmienionej kolejności.
+
+[`fragment`](/configuration/shared/tls/#fragment) i [`tls_fragment`](/configuration/route/rule_action/#tls_fragment) akceptują teraz wartości `segment`, `disorder` lub `record`.
+
+Wartości logiczne opcji `fragment` i `tls_fragment`, a także opcje `record_fragment` i `tls_record_fragment` są przestarzałe i zostaną usunięte w sing-box 1.17.0. Zob. [Migracja](/migration/#migrate-tls-fragmentation-options).
+
+**6**:
+
+[`inet4_bind_address`](/configuration/shared/dial/#inet4_bind_address) i [`inet6_bind_address`](/configuration/shared/dial/#inet6_bind_address) akceptują teraz prefiksy CIDR, umożliwiając wybór pasującego adresu lokalnego.
+
+#### 1.14.10
+
+* Usunięto usługi CCM i OCM **1**
+* Zrezygnowano z 32-bitowych kompilacji klientów graficznych **2**
+* Poprawki i ulepszenia
+
+**1**:
+
+Takie użycie nie ma żadnej wartości; zamiast tego użyj ADE. Obie usługi od dawna nie mogą działać prawidłowo i wiążą się z ryzykiem.
+
+Zob. [Lista przestarzałych funkcji](/deprecated/#usługi-ccm-i-ocm).
+
+**2**:
+
+Kompilacje klienta graficznego dla platform Windows x86 i Linux armv7l nie są już udostępniane, ponieważ Electron zakończył obsługę obu tych platform.
+
 #### 1.15.0-beta.1
 
 * Dodano obsługę klienta i serwera IKEv2 **1**

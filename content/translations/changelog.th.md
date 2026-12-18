@@ -2,6 +2,62 @@
 title: บันทึกการเปลี่ยนแปลง
 ---
 
+#### 1.15.0-beta.2
+
+* ขอแนะนำไคลเอนต์ Windows แบบเนทีฟตัวใหม่ **1**
+* เพิ่มการรองรับไคลเอนต์และเซิร์ฟเวอร์ SSTP **2**
+* เพิ่มพูลที่อยู่แยกตามผู้ใช้สำหรับเซิร์ฟเวอร์ VPN **3**
+* เพิ่มรายการกฎ `gateway_mac_address` **4**
+* เพิ่มวิธีแบ่งส่วน TLS แบบ `disorder` **5**
+* รองรับคำนำหน้า CIDR ในที่อยู่สำหรับผูก **6**
+* แก้ไขข้อบกพร่องและปรับปรุงการทำงาน
+
+**1**:
+
+[ไคลเอนต์ Windows](/clients/desktop/) แบบเนทีฟตัวใหม่ของเราพัฒนาใน[รีโพสิทอรี](https://github.com/SagerNet/sing-box-for-windows)ของตัวเอง และเผยแพร่คู่กับ sing-box บน [GitHub Releases](https://github.com/SagerNet/sing-box/releases)
+
+**2**:
+
+ดู[ไคลเอนต์ SSTP](/configuration/endpoint/sstp-client/) [เซิร์ฟเวอร์ SSTP](/configuration/endpoint/sstp-server/) และ[เซิร์ฟเวอร์ DNS SSTP](/configuration/dns/server/sstp/)
+
+**3**:
+
+`users.address` สงวนคำนำหน้า IP ภายในพูลที่อยู่ของเซิร์ฟเวอร์ไว้สำหรับผู้ใช้แต่ละราย
+
+ดู[เซิร์ฟเวอร์ OpenVPN](/configuration/endpoint/openvpn-server/#usersaddress) [เซิร์ฟเวอร์ IKEv2](/configuration/endpoint/ikev2-server/#usersaddress) [เซิร์ฟเวอร์ MASQUE](/configuration/endpoint/masque-server/#usersaddress) และ[เซิร์ฟเวอร์ SSTP](/configuration/endpoint/sstp-server/#usersaddress)
+
+**4**:
+
+ดู[กฎการกำหนดเส้นทาง](/configuration/route/rule/#gateway_mac_address)และ[กฎ DNS](/configuration/dns/rule/#gateway_mac_address)
+
+**5**:
+
+`disorder` จะแบ่ง TLS handshake ออกเป็นเซกเมนต์ TCP หลายส่วนและส่งแบบสลับลำดับ
+
+ขณะนี้ [`fragment`](/configuration/shared/tls/#fragment) และ [`tls_fragment`](/configuration/route/rule_action/#tls_fragment) รองรับค่า `segment`, `disorder` หรือ `record`
+
+ค่าบูลีนของ `fragment` และ `tls_fragment` รวมถึง `record_fragment` และ `tls_record_fragment` เลิกใช้แล้วและจะถูกลบออกใน sing-box 1.17.0 ดู[การย้ายระบบ](/migration/#migrate-tls-fragmentation-options)
+
+**6**:
+
+ขณะนี้ [`inet4_bind_address`](/configuration/shared/dial/#inet4_bind_address) และ [`inet6_bind_address`](/configuration/shared/dial/#inet6_bind_address) รองรับคำนำหน้า CIDR เพื่อเลือกที่อยู่ภายในเครื่องที่ตรงกัน
+
+#### 1.14.10
+
+* นำบริการ CCM และ OCM ออก **1**
+* เลิกสร้างไคลเอนต์เดสก์ท็อปรุ่น 32 บิต **2**
+* แก้ไขข้อบกพร่องและปรับปรุงการทำงาน
+
+**1**:
+
+การใช้งานลักษณะนี้ไม่มีคุณค่า ให้ใช้ ADE แทน ทั้งสองบริการไม่สามารถทำงานได้อย่างถูกต้องมานานแล้วและมีความเสี่ยง
+
+ดู[รายการฟีเจอร์ที่เลิกใช้](/deprecated/#บริการ-ccm-และ-ocm)
+
+**2**:
+
+ไม่มีไคลเอนต์เดสก์ท็อปรุ่นสำหรับ Windows x86 และ Linux armv7l อีกต่อไป เนื่องจาก Electron ยุติการรองรับทั้งสองแพลตฟอร์มแล้ว
+
 #### 1.15.0-beta.1
 
 * เพิ่มการรองรับไคลเอนต์และเซิร์ฟเวอร์ IKEv2 **1**

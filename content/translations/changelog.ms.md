@@ -2,6 +2,62 @@
 title: Log Perubahan
 ---
 
+#### 1.15.0-beta.2
+
+* Memperkenalkan klien Windows asli kami yang baharu **1**
+* Menambah sokongan untuk klien dan pelayan SSTP **2**
+* Menambah sokongan kumpulan alamat per pengguna untuk pelayan VPN **3**
+* Menambah item peraturan `gateway_mac_address` **4**
+* Menambah kaedah fragmentasi TLS `disorder` **5**
+* Menyokong awalan CIDR dalam alamat ikatan **6**
+* Pembaikan dan penambahbaikan
+
+**1**:
+
+[Klien Windows](/clients/desktop/) asli kami yang baharu dibangunkan dalam [repositori](https://github.com/SagerNet/sing-box-for-windows) tersendiri dan diedarkan bersama sing-box melalui [GitHub Releases](https://github.com/SagerNet/sing-box/releases).
+
+**2**:
+
+Lihat [Klien SSTP](/configuration/endpoint/sstp-client/), [Pelayan SSTP](/configuration/endpoint/sstp-server/) dan [Pelayan DNS SSTP](/configuration/dns/server/sstp/).
+
+**3**:
+
+`users.address` menempah awalan IP dalam kumpulan alamat pelayan untuk pengguna individu.
+
+Lihat [Pelayan OpenVPN](/configuration/endpoint/openvpn-server/#usersaddress), [Pelayan IKEv2](/configuration/endpoint/ikev2-server/#usersaddress), [Pelayan MASQUE](/configuration/endpoint/masque-server/#usersaddress) dan [Pelayan SSTP](/configuration/endpoint/sstp-server/#usersaddress).
+
+**4**:
+
+Lihat [Peraturan Penghalaan](/configuration/route/rule/#gateway_mac_address) dan [Peraturan DNS](/configuration/dns/rule/#gateway_mac_address).
+
+**5**:
+
+`disorder` memecahkan jabat tangan TLS kepada beberapa segmen TCP yang dihantar secara tidak tertib.
+
+[`fragment`](/configuration/shared/tls/#fragment) dan [`tls_fragment`](/configuration/route/rule_action/#tls_fragment) kini menerima `segment`, `disorder` atau `record`.
+
+Nilai boolean untuk `fragment` dan `tls_fragment`, serta `record_fragment` dan `tls_record_fragment`, telah ditamatkan dan akan dialih keluar dalam sing-box 1.17.0. Lihat [Migrasi](/migration/#migrate-tls-fragmentation-options).
+
+**6**:
+
+[`inet4_bind_address`](/configuration/shared/dial/#inet4_bind_address) dan [`inet6_bind_address`](/configuration/shared/dial/#inet6_bind_address) kini menerima awalan CIDR untuk memilih alamat setempat yang sepadan.
+
+#### 1.14.10
+
+* Mengalih keluar perkhidmatan CCM dan OCM **1**
+* Menghentikan binaan 32-bit bagi klien desktop **2**
+* Pembaikan dan penambahbaikan
+
+**1**:
+
+Penggunaan ini tidak mempunyai nilai; gunakan ADE sebagai ganti. Kedua-dua perkhidmatan sudah lama tidak dapat berfungsi dengan baik dan membawa risiko.
+
+Lihat [Senarai Ciri Ditamatkan](/deprecated/#perkhidmatan-ccm-dan-ocm).
+
+**2**:
+
+Binaan klien desktop untuk Windows x86 dan Linux armv7l tidak lagi disediakan kerana Electron telah menghentikan sokongan untuk kedua-dua platform tersebut.
+
 #### 1.15.0-beta.1
 
 * Menambah sokongan untuk klien dan pelayan IKEv2 **1**

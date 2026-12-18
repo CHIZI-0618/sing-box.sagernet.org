@@ -2,6 +2,62 @@
 title: Список змін
 ---
 
+#### 1.15.0-beta.2
+
+* Представлено наш новий нативний клієнт для Windows **1**
+* Додано підтримку клієнта та сервера SSTP **2**
+* Додано пули адрес для окремих користувачів на VPN-серверах **3**
+* Додано елемент правила `gateway_mac_address` **4**
+* Додано метод фрагментації TLS `disorder` **5**
+* Підтримка префіксів CIDR в адресах прив'язки **6**
+* Виправлення та покращення
+
+**1**:
+
+Наш новий нативний [клієнт для Windows](/clients/desktop/) розробляється в окремому [репозиторії](https://github.com/SagerNet/sing-box-for-windows) і поширюється разом із sing-box через [GitHub Releases](https://github.com/SagerNet/sing-box/releases).
+
+**2**:
+
+Див. [Клієнт SSTP](/configuration/endpoint/sstp-client/), [Сервер SSTP](/configuration/endpoint/sstp-server/) та [DNS-сервер SSTP](/configuration/dns/server/sstp/).
+
+**3**:
+
+`users.address` резервує IP-префікси в пулі адрес сервера для окремих користувачів.
+
+Див. [Сервер OpenVPN](/configuration/endpoint/openvpn-server/#usersaddress), [Сервер IKEv2](/configuration/endpoint/ikev2-server/#usersaddress), [Сервер MASQUE](/configuration/endpoint/masque-server/#usersaddress) та [Сервер SSTP](/configuration/endpoint/sstp-server/#usersaddress).
+
+**4**:
+
+Див. [Правило маршрутизації](/configuration/route/rule/#gateway_mac_address) та [Правило DNS](/configuration/dns/rule/#gateway_mac_address).
+
+**5**:
+
+`disorder` розбиває TLS-рукостискання на кілька TCP-сегментів, що доставляються в довільному порядку.
+
+[`fragment`](/configuration/shared/tls/#fragment) та [`tls_fragment`](/configuration/route/rule_action/#tls_fragment) тепер приймають `segment`, `disorder` або `record`.
+
+Логічні значення для `fragment` і `tls_fragment`, а також `record_fragment` і `tls_record_fragment` застаріли й будуть видалені в sing-box 1.17.0. Див. [Міграція](/migration/#migrate-tls-fragmentation-options).
+
+**6**:
+
+[`inet4_bind_address`](/configuration/shared/dial/#inet4_bind_address) та [`inet6_bind_address`](/configuration/shared/dial/#inet6_bind_address) тепер приймають префікси CIDR і вибирають відповідну локальну адресу.
+
+#### 1.14.10
+
+* Вилучено служби CCM та OCM **1**
+* Припинено випуск 32-бітних збірок настільних клієнтів **2**
+* Виправлення та покращення
+
+**1**:
+
+Таке використання не має цінності; використовуйте замість нього ADE. Обидві служби вже давно не можуть працювати належним чином і несуть ризики.
+
+Див. [Застарілі функції](/deprecated/#служби-ccm-та-ocm).
+
+**2**:
+
+Збірки настільного клієнта для Windows x86 та Linux armv7l більше не надаються, оскільки Electron припинив підтримку обох платформ.
+
 #### 1.15.0-beta.1
 
 * Додано підтримку клієнта та сервера IKEv2 **1**

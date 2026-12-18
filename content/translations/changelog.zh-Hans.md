@@ -2,6 +2,62 @@
 title: 更新日志
 ---
 
+#### 1.15.0-beta.2
+
+* 推出全新的原生 Windows 客户端 **1**
+* 新增 SSTP 客户端和服务器支持 **2**
+* VPN 服务器新增按用户分配的地址池 **3**
+* 新增 `gateway_mac_address` 规则项 **4**
+* 新增 `disorder` TLS 分片方式 **5**
+* 绑定地址支持 CIDR 前缀 **6**
+* 修复与改进
+
+**1**:
+
+全新的原生 [Windows 客户端](/clients/desktop/)在独立的[仓库](https://github.com/SagerNet/sing-box-for-windows)中开发，并与 sing-box 一同在 [GitHub Releases](https://github.com/SagerNet/sing-box/releases) 上发布。
+
+**2**:
+
+参阅 [SSTP 客户端](/configuration/endpoint/sstp-client/)、[SSTP 服务器](/configuration/endpoint/sstp-server/)和 [SSTP DNS 服务器](/configuration/dns/server/sstp/)。
+
+**3**:
+
+`users.address` 在服务器地址池中为单个用户预留 IP 前缀。
+
+参阅 [OpenVPN 服务器](/configuration/endpoint/openvpn-server/#usersaddress)、[IKEv2 服务器](/configuration/endpoint/ikev2-server/#usersaddress)、[MASQUE 服务器](/configuration/endpoint/masque-server/#usersaddress)和 [SSTP 服务器](/configuration/endpoint/sstp-server/#usersaddress)。
+
+**4**:
+
+参阅[路由规则](/configuration/route/rule/#gateway_mac_address)和 [DNS 规则](/configuration/dns/rule/#gateway_mac_address)。
+
+**5**:
+
+`disorder` 将 TLS 握手分片为多个 TCP 分段并乱序发送。
+
+[`fragment`](/configuration/shared/tls/#fragment) 和 [`tls_fragment`](/configuration/route/rule_action/#tls_fragment) 现接受 `segment`、`disorder` 或 `record`。
+
+`fragment` 和 `tls_fragment` 的布尔值，以及 `record_fragment` 和 `tls_record_fragment` 已废弃，将在 sing-box 1.17.0 中移除。参阅[迁移指南](/migration/#迁移-tls-分片选项)。
+
+**6**:
+
+[`inet4_bind_address`](/configuration/shared/dial/#inet4_bind_address) 和 [`inet6_bind_address`](/configuration/shared/dial/#inet6_bind_address) 现接受 CIDR 前缀，以选择匹配的本地地址。
+
+#### 1.14.10
+
+* 移除 CCM 和 OCM 服务 **1**
+* 停止提供桌面客户端的 32 位版本 **2**
+* 修复与改进
+
+**1**:
+
+此类用法已无价值，应使用 ADE。两个服务已长期无法正常工作且存在风险。
+
+参阅[废弃功能列表](/deprecated/#ccm-与-ocm-服务)。
+
+**2**:
+
+由于 Electron 已停止支持 Windows x86 和 Linux armv7l 平台，不再提供这两个平台的桌面客户端构建。
+
 #### 1.15.0-beta.1
 
 * 新增 IKEv2 客户端和服务器支持 **1**

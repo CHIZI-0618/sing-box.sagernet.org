@@ -2,6 +2,62 @@
 title: سجل التغييرات
 ---
 
+#### 1.15.0-beta.2
+
+* تقديم عميل Windows الأصلي الجديد **1**
+* إضافة دعم عميل وخادم SSTP **2**
+* إضافة مجمّعات عناوين مخصصة لكل مستخدم في خوادم VPN **3**
+* إضافة عنصر القاعدة `gateway_mac_address` **4**
+* إضافة طريقة التجزئة `disorder` لـ TLS **5**
+* دعم بادئات CIDR في عناوين الربط **6**
+* إصلاحات وتحسينات
+
+**1**:
+
+يُطوَّر [عميل Windows](/clients/desktop/) الأصلي الجديد في [مستودع](https://github.com/SagerNet/sing-box-for-windows) خاص به، ويُوزَّع إلى جانب sing-box عبر [GitHub Releases](https://github.com/SagerNet/sing-box/releases).
+
+**2**:
+
+راجع [عميل SSTP](/configuration/endpoint/sstp-client/) و[خادم SSTP](/configuration/endpoint/sstp-server/) و[خادم DNS لبروتوكول SSTP](/configuration/dns/server/sstp/).
+
+**3**:
+
+يحجز `users.address` بادئات IP ضمن مجمّع عناوين الخادم لمستخدمين بعينهم.
+
+راجع [خادم OpenVPN](/configuration/endpoint/openvpn-server/#usersaddress) و[خادم IKEv2](/configuration/endpoint/ikev2-server/#usersaddress) و[خادم MASQUE](/configuration/endpoint/masque-server/#usersaddress) و[خادم SSTP](/configuration/endpoint/sstp-server/#usersaddress).
+
+**4**:
+
+راجع [قاعدة التوجيه](/configuration/route/rule/#gateway_mac_address) و[قاعدة DNS](/configuration/dns/rule/#gateway_mac_address).
+
+**5**:
+
+يُجزّئ `disorder` مصافحة TLS إلى عدة مقاطع TCP تُرسَل بترتيب غير متسلسل.
+
+يقبل [`fragment`](/configuration/shared/tls/#fragment) و[`tls_fragment`](/configuration/route/rule_action/#tls_fragment) الآن القيم `segment` أو `disorder` أو `record`.
+
+القيم المنطقية لـ `fragment` و`tls_fragment`، وكذلك `record_fragment` و`tls_record_fragment`، مُهمَلة وستُزال في sing-box 1.17.0. راجع [الترحيل](/migration/#migrate-tls-fragmentation-options).
+
+**6**:
+
+يقبل [`inet4_bind_address`](/configuration/shared/dial/#inet4_bind_address) و[`inet6_bind_address`](/configuration/shared/dial/#inet6_bind_address) الآن بادئات CIDR لاختيار عنوان محلي مطابق.
+
+#### 1.14.10
+
+* إزالة خدمتَي CCM وOCM **1**
+* إيقاف إصدارات 32 بت من عملاء سطح المكتب **2**
+* إصلاحات وتحسينات
+
+**1**:
+
+لا قيمة لهذا الاستخدام؛ استخدم ADE بدلًا منه. لم تعد كلتا الخدمتين قادرتين على العمل بشكل صحيح منذ فترة طويلة وتنطويان على مخاطر.
+
+راجع [قائمة الميزات المُهمَلة](/deprecated/#خدمتا-ccm-و-ocm).
+
+**2**:
+
+لم تعد إصدارات عميل سطح المكتب لـ Windows x86 وLinux armv7l متوفرة، لأن Electron أوقف دعم كلتا المنصتين.
+
 #### 1.15.0-beta.1
 
 * إضافة دعم عميل وخادم IKEv2 **1**

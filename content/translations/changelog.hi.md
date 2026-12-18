@@ -2,6 +2,78 @@
 title: बदलावों की सूची
 ---
 
+#### 1.15.0-beta.2
+
+* पेश है हमारा नया नेटिव Windows क्लाइंट **1**
+* SSTP क्लाइंट और सर्वर समर्थन जोड़ा गया **2**
+* VPN सर्वरों के लिए प्रति-उपयोगकर्ता एड्रेस पूल जोड़े गए **3**
+* `gateway_mac_address` नियम आइटम जोड़ा गया **4**
+* `disorder` TLS फ़्रैगमेंटेशन विधि जोड़ी गई **5**
+* बाइंड एड्रेस में CIDR प्रीफ़िक्स का समर्थन **6**
+* सुधार और बग फ़िक्स
+
+**1**:
+
+हमारा नया नेटिव [Windows क्लाइंट](/clients/desktop/) अपनी अलग
+[रिपॉज़िटरी](https://github.com/SagerNet/sing-box-for-windows) में विकसित किया जाता है और
+sing-box के साथ [GitHub Releases](https://github.com/SagerNet/sing-box/releases) पर वितरित किया जाता है।
+
+**2**:
+
+[SSTP क्लाइंट](/configuration/endpoint/sstp-client/),
+[SSTP सर्वर](/configuration/endpoint/sstp-server/) और
+[SSTP DNS सर्वर](/configuration/dns/server/sstp/) देखें।
+
+**3**:
+
+`users.address` अलग-अलग उपयोगकर्ताओं के लिए सर्वर के एड्रेस पूल में IP प्रीफ़िक्स आरक्षित करता है।
+
+[OpenVPN सर्वर](/configuration/endpoint/openvpn-server/#usersaddress),
+[IKEv2 सर्वर](/configuration/endpoint/ikev2-server/#usersaddress),
+[MASQUE सर्वर](/configuration/endpoint/masque-server/#usersaddress) और
+[SSTP सर्वर](/configuration/endpoint/sstp-server/#usersaddress) देखें।
+
+**4**:
+
+[रूट नियम](/configuration/route/rule/#gateway_mac_address) और
+[DNS नियम](/configuration/dns/rule/#gateway_mac_address) देखें।
+
+**5**:
+
+`disorder` TLS हैंडशेक को कई TCP सेगमेंट में विभाजित करता है
+और उन्हें क्रम से बाहर भेजता है।
+
+[`fragment`](/configuration/shared/tls/#fragment) और
+[`tls_fragment`](/configuration/route/rule_action/#tls_fragment) अब
+`segment`, `disorder` या `record` स्वीकार करते हैं।
+
+`fragment` और `tls_fragment` के लिए बूलियन मान, साथ ही `record_fragment` और
+`tls_record_fragment` अप्रचलित हैं और sing-box 1.17.0 में हटा दिए जाएँगे।
+[माइग्रेशन](/migration/#migrate-tls-fragmentation-options) देखें।
+
+**6**:
+
+[`inet4_bind_address`](/configuration/shared/dial/#inet4_bind_address) और
+[`inet6_bind_address`](/configuration/shared/dial/#inet6_bind_address)
+अब CIDR प्रीफ़िक्स स्वीकार करते हैं, ताकि मेल खाने वाला लोकल एड्रेस चुना जा सके।
+
+#### 1.14.10
+
+* CCM और OCM सेवाएँ हटाई गईं **1**
+* डेस्कटॉप क्लाइंट के 32-बिट बिल्ड बंद किए गए **2**
+* सुधार और बग फ़िक्स
+
+**1**:
+
+इस उपयोग का कोई मूल्य नहीं है; इसकी जगह ADE इस्तेमाल करें। दोनों सेवाएँ लंबे समय से ठीक से काम करने में असमर्थ रही हैं और इनमें जोखिम हैं।
+
+[अप्रचलित फ़ीचर सूची](/deprecated/#ccm-और-ocm-सेवाएँ) देखें।
+
+**2**:
+
+Windows x86 और Linux armv7l के लिए डेस्कटॉप क्लाइंट बिल्ड अब उपलब्ध नहीं कराए जाते,
+क्योंकि Electron ने इन दोनों प्लेटफ़ॉर्म का समर्थन बंद कर दिया है।
+
 #### 1.15.0-beta.1
 
 * IKEv2 क्लाइंट और सर्वर समर्थन जोड़ा गया **1**

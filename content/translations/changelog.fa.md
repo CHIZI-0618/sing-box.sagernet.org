@@ -2,6 +2,62 @@
 title: فهرست تغییرات
 ---
 
+#### 1.15.0-beta.2
+
+* معرفی کلاینت بومی جدید ما برای Windows **1**
+* افزودن پشتیبانی از کلاینت و سرور SSTP **2**
+* افزودن مخزن‌های آدرس مختص هر کاربر برای سرورهای VPN **3**
+* افزودن مورد قانون `gateway_mac_address` **4**
+* افزودن روش تکه‌تکه‌سازی TLS به نام `disorder` **5**
+* پشتیبانی از پیشوندهای CIDR در آدرس‌های bind **6**
+* رفع اشکالات و بهبودها
+
+**1**:
+
+[کلاینت Windows](/clients/desktop/) بومی جدید ما در [مخزن](https://github.com/SagerNet/sing-box-for-windows) مستقل خود توسعه داده می‌شود و همراه با sing-box از طریق [GitHub Releases](https://github.com/SagerNet/sing-box/releases) توزیع می‌شود.
+
+**2**:
+
+به [کلاینت SSTP](/configuration/endpoint/sstp-client/)، [سرور SSTP](/configuration/endpoint/sstp-server/) و [سرور DNS نوع SSTP](/configuration/dns/server/sstp/) مراجعه کنید.
+
+**3**:
+
+`users.address` پیشوندهای IP را در مخزن آدرس سرور برای تک‌تک کاربران رزرو می‌کند.
+
+به [سرور OpenVPN](/configuration/endpoint/openvpn-server/#usersaddress)، [سرور IKEv2](/configuration/endpoint/ikev2-server/#usersaddress)، [سرور MASQUE](/configuration/endpoint/masque-server/#usersaddress) و [سرور SSTP](/configuration/endpoint/sstp-server/#usersaddress) مراجعه کنید.
+
+**4**:
+
+به [قانون مسیریابی](/configuration/route/rule/#gateway_mac_address) و [قانون DNS](/configuration/dns/rule/#gateway_mac_address) مراجعه کنید.
+
+**5**:
+
+`disorder` دست‌دهی TLS را به چند قطعهٔ TCP تقسیم می‌کند که خارج از ترتیب تحویل داده می‌شوند.
+
+[`fragment`](/configuration/shared/tls/#fragment) و [`tls_fragment`](/configuration/route/rule_action/#tls_fragment) اکنون مقادیر `segment`، `disorder` یا `record` را می‌پذیرند.
+
+مقادیر بولی برای `fragment` و `tls_fragment`، و همچنین `record_fragment` و `tls_record_fragment`، منسوخ شده‌اند و در sing-box 1.17.0 حذف خواهند شد. بخش [مهاجرت](/migration/#migrate-tls-fragmentation-options) را ببینید.
+
+**6**:
+
+[`inet4_bind_address`](/configuration/shared/dial/#inet4_bind_address) و [`inet6_bind_address`](/configuration/shared/dial/#inet6_bind_address) اکنون پیشوندهای CIDR را می‌پذیرند تا یک آدرس محلی منطبق انتخاب شود.
+
+#### 1.14.10
+
+* حذف سرویس‌های CCM و OCM **1**
+* کنار گذاشتن بیلدهای 32 بیتی کلاینت‌های دسکتاپ **2**
+* رفع اشکالات و بهبودها
+
+**1**:
+
+این نوع استفاده ارزشی ندارد؛ به‌جای آن از ADE استفاده کنید. هر دو سرویس مدت‌هاست که نمی‌توانند به‌درستی کار کنند و با خطراتی همراه هستند.
+
+بخش [فهرست قابلیت‌های منسوخ‌شده](/deprecated/#سرویسهای-ccm-و-ocm) را ببینید.
+
+**2**:
+
+بیلدهای کلاینت دسکتاپ برای Windows x86 و Linux armv7l دیگر ارائه نمی‌شوند، زیرا Electron پشتیبانی از هر دو پلتفرم را متوقف کرده است.
+
 #### 1.15.0-beta.1
 
 * افزودن پشتیبانی از کلاینت و سرور IKEv2 **1**

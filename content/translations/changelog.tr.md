@@ -2,6 +2,62 @@
 title: Değişiklik Günlüğü
 ---
 
+#### 1.15.0-beta.2
+
+* Yeni yerel Windows istemcimiz kullanıma sunuldu **1**
+* SSTP istemci ve sunucu desteği eklendi **2**
+* VPN sunucuları için kullanıcıya özel adres havuzları eklendi **3**
+* `gateway_mac_address` kural öğesi eklendi **4**
+* `disorder` TLS parçalama yöntemi eklendi **5**
+* Bağlama adreslerinde CIDR önekleri destekleniyor **6**
+* Düzeltmeler ve iyileştirmeler
+
+**1**:
+
+Yeni yerel [Windows istemcimiz](/clients/desktop/) kendi [deposunda](https://github.com/SagerNet/sing-box-for-windows) geliştiriliyor ve sing-box ile birlikte [GitHub Releases](https://github.com/SagerNet/sing-box/releases) üzerinden dağıtılıyor.
+
+**2**:
+
+[SSTP İstemcisi](/configuration/endpoint/sstp-client/), [SSTP Sunucusu](/configuration/endpoint/sstp-server/) ve [SSTP DNS Sunucusu](/configuration/dns/server/sstp/) bölümlerine bakın.
+
+**3**:
+
+`users.address`, sunucunun adres havuzu içinde tek tek kullanıcılar için IP önekleri ayırır.
+
+[OpenVPN Sunucusu](/configuration/endpoint/openvpn-server/#usersaddress), [IKEv2 Sunucusu](/configuration/endpoint/ikev2-server/#usersaddress), [MASQUE Sunucusu](/configuration/endpoint/masque-server/#usersaddress) ve [SSTP Sunucusu](/configuration/endpoint/sstp-server/#usersaddress) bölümlerine bakın.
+
+**4**:
+
+[Yönlendirme Kuralı](/configuration/route/rule/#gateway_mac_address) ve [DNS Kuralı](/configuration/dns/rule/#gateway_mac_address) bölümlerine bakın.
+
+**5**:
+
+`disorder`, TLS el sıkışmasını sırasız teslim edilen birden fazla TCP segmentine böler.
+
+[`fragment`](/configuration/shared/tls/#fragment) ve [`tls_fragment`](/configuration/route/rule_action/#tls_fragment) artık `segment`, `disorder` veya `record` değerlerini kabul ediyor.
+
+`fragment` ve `tls_fragment` için Boolean değerler ile `record_fragment` ve `tls_record_fragment` kullanımdan kaldırıldı ve sing-box 1.17.0 sürümünde kaldırılacak. [Geçiş](/migration/#migrate-tls-fragmentation-options) bölümüne bakın.
+
+**6**:
+
+[`inet4_bind_address`](/configuration/shared/dial/#inet4_bind_address) ve [`inet6_bind_address`](/configuration/shared/dial/#inet6_bind_address) artık CIDR öneklerini kabul ediyor ve eşleşen bir yerel adresi seçiyor.
+
+#### 1.14.10
+
+* CCM ve OCM hizmetleri kaldırıldı **1**
+* Masaüstü istemcilerinin 32 bit derlemeleri bırakıldı **2**
+* Düzeltmeler ve iyileştirmeler
+
+**1**:
+
+Bu kullanımın bir değeri yoktur; bunun yerine ADE kullanın. Her iki hizmet de uzun süredir düzgün çalışamamaktadır ve riskler taşımaktadır.
+
+[Kullanımdan Kaldırılan Özellikler](/deprecated/#ccm-ve-ocm-hizmetleri) bölümüne bakın.
+
+**2**:
+
+Electron her iki platform için de desteği sonlandırdığından Windows x86 ve Linux armv7l için masaüstü istemcisi derlemeleri artık sunulmuyor.
+
 #### 1.15.0-beta.1
 
 * IKEv2 istemci ve sunucu desteği eklendi **1**

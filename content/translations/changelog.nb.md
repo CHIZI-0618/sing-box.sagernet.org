@@ -2,6 +2,62 @@
 title: Endringslogg
 ---
 
+#### 1.15.0-beta.2
+
+* Vi lanserer vår nye native Windows-klient **1**
+* Lagt til støtte for SSTP-klienter og -servere **2**
+* Lagt til støtte for adressepooler per bruker for VPN-servere **3**
+* Lagt til regelelementet `gateway_mac_address` **4**
+* Lagt til TLS-fragmenteringsmetoden `disorder` **5**
+* Støtte for CIDR-prefikser i bindingsadresser **6**
+* Rettelser og forbedringer
+
+**1**:
+
+Vår nye native [Windows-klient](/clients/desktop/) utvikles i et eget [repository](https://github.com/SagerNet/sing-box-for-windows) og distribueres sammen med sing-box på [GitHub Releases](https://github.com/SagerNet/sing-box/releases).
+
+**2**:
+
+Se [SSTP-klient](/configuration/endpoint/sstp-client/), [SSTP-server](/configuration/endpoint/sstp-server/) og [SSTP DNS-server](/configuration/dns/server/sstp/).
+
+**3**:
+
+`users.address` reserverer IP-prefikser i serverens adressepool for enkeltbrukere.
+
+Se [OpenVPN-server](/configuration/endpoint/openvpn-server/#usersaddress), [IKEv2-server](/configuration/endpoint/ikev2-server/#usersaddress), [MASQUE-server](/configuration/endpoint/masque-server/#usersaddress) og [SSTP-server](/configuration/endpoint/sstp-server/#usersaddress).
+
+**4**:
+
+Se [Rutingsregel](/configuration/route/rule/#gateway_mac_address) og [DNS-regel](/configuration/dns/rule/#gateway_mac_address).
+
+**5**:
+
+`disorder` deler TLS-håndtrykket opp i flere TCP-segmenter som leveres i feil rekkefølge.
+
+[`fragment`](/configuration/shared/tls/#fragment) og [`tls_fragment`](/configuration/route/rule_action/#tls_fragment) godtar nå `segment`, `disorder` eller `record`.
+
+Boolske verdier for `fragment` og `tls_fragment`, samt `record_fragment` og `tls_record_fragment`, er avviklet og fjernes i sing-box 1.17.0. Se [Migrering](/migration/#migrate-tls-fragmentation-options).
+
+**6**:
+
+[`inet4_bind_address`](/configuration/shared/dial/#inet4_bind_address) og [`inet6_bind_address`](/configuration/shared/dial/#inet6_bind_address) godtar nå CIDR-prefikser for å velge en samsvarende lokal adresse.
+
+#### 1.14.10
+
+* Fjernet CCM- og OCM-tjenestene **1**
+* Avviklet 32-biters versjoner av skrivebordsklientene **2**
+* Rettelser og forbedringer
+
+**1**:
+
+Denne bruken har ingen verdi; bruk ADE i stedet. Begge tjenestene har lenge ikke kunnet fungere skikkelig og medfører risiko.
+
+Se [Liste over avviklede funksjoner](/deprecated/#ccm--og-ocm-tjenester).
+
+**2**:
+
+Skrivebordsklienter for Windows x86 og Linux armv7l leveres ikke lenger fordi Electron har avviklet støtten for begge plattformene.
+
 #### 1.15.0-beta.1
 
 * Lagt til støtte for IKEv2-klienter og -servere **1**

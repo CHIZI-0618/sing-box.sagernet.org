@@ -2,6 +2,62 @@
 title: Nhật ký thay đổi
 ---
 
+#### 1.15.0-beta.2
+
+* Giới thiệu ứng dụng khách Windows gốc mới **1**
+* Thêm hỗ trợ ứng dụng khách và máy chủ SSTP **2**
+* Thêm nhóm địa chỉ riêng cho từng người dùng trên máy chủ VPN **3**
+* Thêm mục quy tắc `gateway_mac_address` **4**
+* Thêm phương thức phân mảnh TLS `disorder` **5**
+* Hỗ trợ tiền tố CIDR trong địa chỉ liên kết **6**
+* Sửa lỗi và cải tiến
+
+**1**:
+
+[Ứng dụng khách Windows](/clients/desktop/) gốc mới của chúng tôi được phát triển trong [kho mã](https://github.com/SagerNet/sing-box-for-windows) riêng và được phân phối cùng sing-box trên [GitHub Releases](https://github.com/SagerNet/sing-box/releases).
+
+**2**:
+
+Xem [Ứng dụng khách SSTP](/configuration/endpoint/sstp-client/), [Máy chủ SSTP](/configuration/endpoint/sstp-server/) và [Máy chủ DNS SSTP](/configuration/dns/server/sstp/).
+
+**3**:
+
+`users.address` dành riêng các tiền tố IP trong nhóm địa chỉ của máy chủ cho từng người dùng.
+
+Xem [Máy chủ OpenVPN](/configuration/endpoint/openvpn-server/#usersaddress), [Máy chủ IKEv2](/configuration/endpoint/ikev2-server/#usersaddress), [Máy chủ MASQUE](/configuration/endpoint/masque-server/#usersaddress) và [Máy chủ SSTP](/configuration/endpoint/sstp-server/#usersaddress).
+
+**4**:
+
+Xem [Quy tắc định tuyến](/configuration/route/rule/#gateway_mac_address) và [Quy tắc DNS](/configuration/dns/rule/#gateway_mac_address).
+
+**5**:
+
+`disorder` phân mảnh quá trình bắt tay TLS thành nhiều phân đoạn TCP được gửi không theo thứ tự.
+
+[`fragment`](/configuration/shared/tls/#fragment) và [`tls_fragment`](/configuration/route/rule_action/#tls_fragment) hiện chấp nhận `segment`, `disorder` hoặc `record`.
+
+Các giá trị boolean cho `fragment` và `tls_fragment`, cũng như `record_fragment` và `tls_record_fragment`, đã được đánh dấu là lỗi thời và sẽ bị xóa trong sing-box 1.17.0. Xem [Di chuyển](/migration/#migrate-tls-fragmentation-options).
+
+**6**:
+
+[`inet4_bind_address`](/configuration/shared/dial/#inet4_bind_address) và [`inet6_bind_address`](/configuration/shared/dial/#inet6_bind_address) hiện chấp nhận tiền tố CIDR để chọn địa chỉ cục bộ phù hợp.
+
+#### 1.14.10
+
+* Xóa các dịch vụ CCM và OCM **1**
+* Ngừng cung cấp bản dựng 32-bit của ứng dụng khách cho máy tính **2**
+* Sửa lỗi và cải tiến
+
+**1**:
+
+Cách sử dụng này không có giá trị; hãy dùng ADE thay thế. Cả hai dịch vụ từ lâu đã không thể hoạt động bình thường và tiềm ẩn rủi ro.
+
+Xem [Danh sách tính năng ngừng hỗ trợ](/deprecated/#dịch-vụ-ccm-và-ocm).
+
+**2**:
+
+Các bản dựng ứng dụng khách cho máy tính dành cho Windows x86 và Linux armv7l không còn được cung cấp vì Electron đã ngừng hỗ trợ cả hai nền tảng này.
+
 #### 1.15.0-beta.1
 
 * Thêm hỗ trợ ứng dụng khách và máy chủ IKEv2 **1**

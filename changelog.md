@@ -2,6 +2,77 @@
 title: Change Log
 ---
 
+#### 1.15.0-beta.2
+
+* Introducing our new native Windows client **1**
+* Add SSTP client and server support **2**
+* Add per-user address pools for VPN servers **3**
+* Add `gateway_mac_address` rule item **4**
+* Add `disorder` TLS fragmentation method **5**
+* Support CIDR prefixes in bind addresses **6**
+* Fixes and improvements
+
+**1**:
+
+Our new native [Windows client](/clients/desktop/) is developed in its own
+[repository](https://github.com/SagerNet/sing-box-for-windows) and distributed
+alongside sing-box on [GitHub Releases](https://github.com/SagerNet/sing-box/releases).
+
+**2**:
+
+See [SSTP Client](/configuration/endpoint/sstp-client/),
+[SSTP Server](/configuration/endpoint/sstp-server/) and
+[SSTP DNS Server](/configuration/dns/server/sstp/).
+
+**3**:
+
+`users.address` reserves IP prefixes within the server's address pool for individual users.
+
+See [OpenVPN Server](/configuration/endpoint/openvpn-server/#usersaddress),
+[IKEv2 Server](/configuration/endpoint/ikev2-server/#usersaddress),
+[MASQUE Server](/configuration/endpoint/masque-server/#usersaddress) and
+[SSTP Server](/configuration/endpoint/sstp-server/#usersaddress).
+
+**4**:
+
+See [Route Rule](/configuration/route/rule/#gateway_mac_address) and
+[DNS Rule](/configuration/dns/rule/#gateway_mac_address).
+
+**5**:
+
+`disorder` fragments the TLS handshake into multiple TCP segments with out-of-order delivery.
+
+[`fragment`](/configuration/shared/tls/#fragment) and
+[`tls_fragment`](/configuration/route/rule_action/#tls_fragment) now accept
+`segment`, `disorder` or `record`.
+
+Boolean values for `fragment` and `tls_fragment`, as well as `record_fragment` and
+`tls_record_fragment`, are deprecated and will be removed in sing-box 1.17.0.
+See [Migration](/migration/#migrate-tls-fragmentation-options).
+
+**6**:
+
+[`inet4_bind_address`](/configuration/shared/dial/#inet4_bind_address) and
+[`inet6_bind_address`](/configuration/shared/dial/#inet6_bind_address)
+now accept CIDR prefixes to select a matching local address.
+
+#### 1.14.10
+
+* Remove CCM and OCM services **1**
+* Drop 32-bit builds of the desktop clients **2**
+* Fixes and improvements
+
+**1**:
+
+This usage has no value; use ADE instead. Both services have long been unable to work properly and carry risks.
+
+See [Deprecated](/deprecated/#ccm-and-ocm-services).
+
+**2**:
+
+Desktop client builds for Windows x86 and Linux armv7l are no longer provided
+because Electron has dropped support for both platforms.
+
 #### 1.15.0-beta.1
 
 * Add IKEv2 client and server support **1**

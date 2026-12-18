@@ -2,6 +2,62 @@
 title: 변경 내역
 ---
 
+#### 1.15.0-beta.2
+
+* 새 네이티브 Windows 클라이언트 출시 **1**
+* SSTP 클라이언트 및 서버 지원 추가 **2**
+* VPN 서버의 사용자별 주소 풀 지원 추가 **3**
+* `gateway_mac_address` 규칙 항목 추가 **4**
+* `disorder` TLS 조각화 방식 추가 **5**
+* 바인드 주소에서 CIDR 접두사 지원 **6**
+* 버그 수정 및 개선
+
+**1**:
+
+새 네이티브 [Windows 클라이언트](/clients/desktop/)는 별도의 [저장소](https://github.com/SagerNet/sing-box-for-windows)에서 개발되며 sing-box와 함께 [GitHub 릴리스](https://github.com/SagerNet/sing-box/releases)에서 배포됩니다.
+
+**2**:
+
+[SSTP 클라이언트](/configuration/endpoint/sstp-client/), [SSTP 서버](/configuration/endpoint/sstp-server/) 및 [SSTP DNS 서버](/configuration/dns/server/sstp/)를 참조하십시오.
+
+**3**:
+
+`users.address`는 서버 주소 풀 내의 IP 접두사를 개별 사용자용으로 예약합니다.
+
+[OpenVPN 서버](/configuration/endpoint/openvpn-server/#usersaddress), [IKEv2 서버](/configuration/endpoint/ikev2-server/#usersaddress), [MASQUE 서버](/configuration/endpoint/masque-server/#usersaddress) 및 [SSTP 서버](/configuration/endpoint/sstp-server/#usersaddress)를 참조하십시오.
+
+**4**:
+
+[라우팅 규칙](/configuration/route/rule/#gateway_mac_address) 및 [DNS 규칙](/configuration/dns/rule/#gateway_mac_address)을 참조하십시오.
+
+**5**:
+
+`disorder`는 TLS 핸드셰이크를 여러 TCP 세그먼트로 분할하여 순서를 뒤섞어 전달합니다.
+
+이제 [`fragment`](/configuration/shared/tls/#fragment) 및 [`tls_fragment`](/configuration/route/rule_action/#tls_fragment)에 `segment`, `disorder` 또는 `record`를 지정할 수 있습니다.
+
+`fragment` 및 `tls_fragment`의 불리언 값과 `record_fragment` 및 `tls_record_fragment`는 지원이 중단되었으며 sing-box 1.17.0에서 제거될 예정입니다. [마이그레이션](/migration/#tls-조각화-옵션-마이그레이션)을 참조하십시오.
+
+**6**:
+
+이제 [`inet4_bind_address`](/configuration/shared/dial/#inet4_bind_address) 및 [`inet6_bind_address`](/configuration/shared/dial/#inet6_bind_address)에 CIDR 접두사를 지정하여 일치하는 로컬 주소를 선택할 수 있습니다.
+
+#### 1.14.10
+
+* CCM 및 OCM 서비스 제거 **1**
+* 데스크톱 클라이언트의 32비트 빌드 중단 **2**
+* 버그 수정 및 개선
+
+**1**:
+
+이러한 사용 방식은 가치가 없으므로 대신 ADE를 사용하십시오. 두 서비스 모두 오랫동안 정상적으로 작동하지 못했으며 위험이 따릅니다.
+
+[지원 중단 기능 목록](/deprecated/#ccm-및-ocm-서비스)을 참조하십시오.
+
+**2**:
+
+Electron이 Windows x86 및 Linux armv7l 지원을 중단함에 따라 해당 플랫폼용 데스크톱 클라이언트 빌드는 더 이상 제공되지 않습니다.
+
 #### 1.15.0-beta.1
 
 * IKEv2 클라이언트 및 서버 지원 추가 **1**

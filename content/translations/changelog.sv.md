@@ -2,6 +2,10 @@
 title: Ändringslogg
 ---
 
+#### 1.15.0-beta.3
+
+* Buggfixar och förbättringar
+
 #### 1.15.0-beta.2
 
 * Introduktion av vår nya inbyggda Windows-klient **1**

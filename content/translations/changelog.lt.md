@@ -2,6 +2,10 @@
 title: Pakeitimų žurnalas
 ---
 
+#### 1.15.0-beta.3
+
+* Pataisymai ir patobulinimai
+
 #### 1.15.0-beta.2
 
 * Pristatome naują savąją Windows programą **1**

@@ -2,6 +2,10 @@
 title: Endringslogg
 ---
 
+#### 1.15.0-beta.3
+
+* Rettelser og forbedringer
+
 #### 1.15.0-beta.2
 
 * Vi lanserer vår nye native Windows-klient **1**

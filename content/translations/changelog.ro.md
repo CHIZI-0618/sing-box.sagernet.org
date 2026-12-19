@@ -2,6 +2,10 @@
 title: Jurnal de modificări
 ---
 
+#### 1.15.0-beta.3
+
+* Remedieri și îmbunătățiri
+
 #### 1.15.0-beta.2
 
 * Prezentarea noului nostru client nativ pentru Windows **1**

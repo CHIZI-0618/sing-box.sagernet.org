@@ -2,6 +2,10 @@
 title: Nhật ký thay đổi
 ---
 
+#### 1.15.0-beta.3
+
+* Sửa lỗi và cải tiến
+
 #### 1.15.0-beta.2
 
 * Giới thiệu ứng dụng khách Windows gốc mới **1**

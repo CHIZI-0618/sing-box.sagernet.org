@@ -2,6 +2,10 @@
 title: Wijzigingslogboek
 ---
 
+#### 1.15.0-beta.3
+
+* Oplossingen en verbeteringen
+
 #### 1.15.0-beta.2
 
 * Onze nieuwe native Windows-client geïntroduceerd **1**

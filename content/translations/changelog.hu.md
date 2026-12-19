@@ -2,6 +2,10 @@
 title: Változásnapló
 ---
 
+#### 1.15.0-beta.3
+
+* Javítások és fejlesztések
+
 #### 1.15.0-beta.2
 
 * Bemutatkozik új natív Windows-kliensünk **1**

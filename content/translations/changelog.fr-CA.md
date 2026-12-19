@@ -2,6 +2,10 @@
 title: Journal des modifications
 ---
 
+#### 1.15.0-beta.3
+
+* Corrections de bogues et améliorations
+
 #### 1.15.0-beta.2
 
 * Présentation de notre nouveau client Windows natif **1**

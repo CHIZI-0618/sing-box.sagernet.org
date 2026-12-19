@@ -2,6 +2,10 @@
 title: Registro delle modifiche
 ---
 
+#### 1.15.0-beta.3
+
+* Correzioni e miglioramenti
+
 #### 1.15.0-beta.2
 
 * Presentato il nostro nuovo client nativo per Windows **1**

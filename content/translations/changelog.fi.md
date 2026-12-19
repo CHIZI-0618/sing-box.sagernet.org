@@ -2,6 +2,10 @@
 title: Muutosloki
 ---
 
+#### 1.15.0-beta.3
+
+* Korjauksia ja parannuksia
+
 #### 1.15.0-beta.2
 
 * Esittelyssä uusi natiivi Windows-asiakkaamme **1**

@@ -2,6 +2,10 @@
 title: Lista zmian
 ---
 
+#### 1.15.0-beta.3
+
+* Poprawki i ulepszenia
+
 #### 1.15.0-beta.2
 
 * Przedstawiamy nowego natywnego klienta dla systemu Windows **1**

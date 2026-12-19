@@ -2,6 +2,10 @@
 title: Log Perubahan
 ---
 
+#### 1.15.0-beta.3
+
+* Pembaikan dan penambahbaikan
+
 #### 1.15.0-beta.2
 
 * Memperkenalkan klien Windows asli kami yang baharu **1**

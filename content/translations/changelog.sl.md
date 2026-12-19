@@ -2,6 +2,10 @@
 title: Seznam sprememb
 ---
 
+#### 1.15.0-beta.3
+
+* Popravki in izboljšave
+
 #### 1.15.0-beta.2
 
 * Predstavljamo naš novi izvorni odjemalec za Windows **1**

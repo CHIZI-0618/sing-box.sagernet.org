@@ -2,6 +2,10 @@
 title: Popis promjena
 ---
 
+#### 1.15.0-beta.3
+
+* Ispravci i poboljšanja
+
 #### 1.15.0-beta.2
 
 * Predstavljamo naš novi izvorni Windows klijent **1**

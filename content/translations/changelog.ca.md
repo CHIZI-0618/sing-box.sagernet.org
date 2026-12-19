@@ -2,6 +2,10 @@
 title: Registre de canvis
 ---
 
+#### 1.15.0-beta.3
+
+* Correccions i millores
+
 #### 1.15.0-beta.2
 
 * Presentem el nostre nou client natiu del Windows **1**

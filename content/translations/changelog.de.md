@@ -2,6 +2,10 @@
 title: Änderungsprotokoll
 ---
 
+#### 1.15.0-beta.3
+
+* Fehlerbehebungen und Verbesserungen
+
 #### 1.15.0-beta.2
 
 * Unser neuer nativer Windows-Client **1**

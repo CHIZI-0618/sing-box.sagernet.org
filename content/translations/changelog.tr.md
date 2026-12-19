@@ -2,6 +2,10 @@
 title: Değişiklik Günlüğü
 ---
 
+#### 1.15.0-beta.3
+
+* Düzeltmeler ve iyileştirmeler
+
 #### 1.15.0-beta.2
 
 * Yeni yerel Windows istemcimiz kullanıma sunuldu **1**

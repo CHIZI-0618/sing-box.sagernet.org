@@ -2,6 +2,28 @@
 title: Список изменений
 ---
 
+#### 1.15.0-beta.4
+
+* Добавлена [ротация соединений](/configuration/shared/http-client/#connection_rotation_interval) для клиентов HTTP/2 и HTTP/3 **1**
+* Унифицированы настройки окон приема HTTP/2 и QUIC для исходящего NaiveProxy **2**
+* Добавлено распознавание протоколов WireGuard и Tailscale
+* Добавлен параметр `route_only` для действия правила `resolve` **3**
+* Исправления и улучшения
+
+**1**:
+
+Для [исходящего NaiveProxy](/configuration/outbound/naive/#connection_rotation_interval) значение `connection_rotation_interval` по умолчанию — `10m` на Android и `30m` на других платформах.
+
+**2**:
+
+Для HTTP/2 параметр `stream_receive_window` теперь применяется к каждому потоку отдельно. Для окна соединения используйте `connection_receive_window`.
+
+Параметр `quic_session_receive_window` устарел и будет удалён в sing-box 1.17.0. См. [Миграция](/migration/#migrate-naive-receive-windows).
+
+**3**:
+
+[`route_only`](/configuration/route/rule_action/#route_only) позволяет sing-box выполнять маршрутизацию по IP-адресу и при этом передавать целевой домен прокси, которые это поддерживают.
+
 #### 1.15.0-beta.3
 
 * Исправления и улучшения

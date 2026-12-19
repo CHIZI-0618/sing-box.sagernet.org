@@ -2,6 +2,28 @@
 title: மாற்றங்களின் பட்டியல்
 ---
 
+#### 1.15.0-beta.4
+
+* HTTP/2 மற்றும் HTTP/3 கிளையன்ட்களுக்கு [இணைப்புச் சுழற்சி](/configuration/shared/http-client/#connection_rotation_interval) சேர்க்கப்பட்டது **1**
+* NaiveProxy வெளிச்செல்லும் இணைப்புக்கான HTTP/2 மற்றும் QUIC பெறுதல் சாளர அமைப்புகள் ஒருங்கிணைக்கப்பட்டன **2**
+* WireGuard மற்றும் Tailscale நெறிமுறைக் கண்டறிதல் சேர்க்கப்பட்டது
+* `resolve` விதிச் செயலில் `route_only` சேர்க்கப்பட்டது **3**
+* பிழைத் திருத்தங்களும் மேம்பாடுகளும்
+
+**1**:
+
+[NaiveProxy வெளிச்செல்லும் இணைப்புக்கு](/configuration/outbound/naive/#connection_rotation_interval), `connection_rotation_interval` இன் இயல்புநிலை மதிப்பு Android இல் `10m`, பிற தளங்களில் `30m`.
+
+**2**:
+
+HTTP/2 க்கு, `stream_receive_window` இப்போது ஒவ்வொரு ஸ்ட்ரீமுக்கும் தனித்தனியாகப் பொருந்தும். இணைப்புச் சாளரத்துக்கு `connection_receive_window` ஐப் பயன்படுத்தவும்.
+
+`quic_session_receive_window` வழக்கொழிந்தது. இது sing-box 1.17.0 இல் அகற்றப்படும். [இடம்பெயர்வு](/migration/#migrate-naive-receive-windows) ஐப் பார்க்கவும்.
+
+**3**:
+
+[`route_only`](/configuration/route/rule_action/#route_only) மூலம் sing-box IP முகவரியின் அடிப்படையில் ரூட் செய்யும் அதே வேளையில், இதை ஆதரிக்கும் ப்ராக்ஸிகளுக்கு இலக்கு டொமைனை அனுப்புகிறது.
+
 #### 1.15.0-beta.3
 
 * பிழைத் திருத்தங்களும் மேம்பாடுகளும்

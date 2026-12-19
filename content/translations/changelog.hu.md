@@ -2,6 +2,28 @@
 title: Változásnapló
 ---
 
+#### 1.15.0-beta.4
+
+* [Kapcsolatrotáció](/configuration/shared/http-client/#connection_rotation_interval) a HTTP/2- és HTTP/3-kliensekhez **1**
+* Egységes HTTP/2- és QUIC-fogadásiablak-beállítások a NaiveProxy outboundhoz **2**
+* A WireGuard és a Tailscale protokoll felismerése
+* Új `route_only` beállítás a `resolve` szabályművelethez **3**
+* Javítások és fejlesztések
+
+**1**:
+
+A [NaiveProxy outbound](/configuration/outbound/naive/#connection_rotation_interval) esetében a `connection_rotation_interval` alapértelmezett értéke Androidon `10m`, más platformokon `30m`.
+
+**2**:
+
+HTTP/2 esetén a `stream_receive_window` mostantól minden egyes adatfolyamra külön vonatkozik. A kapcsolat ablakát a `connection_receive_window` beállítás szabályozza.
+
+A `quic_session_receive_window` beállítás elavult, és a sing-box 1.17.0 verziójában megszűnik. Lásd a [Migráció](/migration/#migrate-naive-receive-windows) című útmutatót.
+
+**3**:
+
+A [`route_only`](/configuration/route/rule_action/#route_only) lehetővé teszi, hogy a sing-box IP-cím alapján irányítsa a forgalmat, miközben a céltartományt továbbítja az ezt támogató proxyknak.
+
 #### 1.15.0-beta.3
 
 * Javítások és fejlesztések

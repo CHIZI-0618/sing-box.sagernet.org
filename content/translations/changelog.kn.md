@@ -2,6 +2,28 @@
 title: ಬದಲಾವಣೆಗಳ ಪಟ್ಟಿ
 ---
 
+#### 1.15.0-beta.4
+
+* HTTP/2 ಮತ್ತು HTTP/3 ಕ್ಲೈಂಟ್‌ಗಳಿಗೆ [ಕನೆಕ್ಷನ್ ರೊಟೇಶನ್](/configuration/shared/http-client/#connection_rotation_interval) ಸೇರಿಸಲಾಗಿದೆ **1**
+* NaiveProxy ಔಟ್‌ಬೌಂಡ್‌ಗಾಗಿ HTTP/2 ಮತ್ತು QUIC ರಿಸೀವ್ ವಿಂಡೋ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಏಕೀಕರಿಸಲಾಗಿದೆ **2**
+* WireGuard ಮತ್ತು Tailscale ಪ್ರೋಟೋಕಾಲ್ ಸ್ನಿಫಿಂಗ್ ಸೇರಿಸಲಾಗಿದೆ
+* `resolve` ನಿಯಮ ಕ್ರಿಯೆಗೆ `route_only` ಸೇರಿಸಲಾಗಿದೆ **3**
+* ದೋಷ ಪರಿಹಾರಗಳು ಮತ್ತು ಸುಧಾರಣೆಗಳು
+
+**1**:
+
+[NaiveProxy ಔಟ್‌ಬೌಂಡ್‌ಗಾಗಿ](/configuration/outbound/naive/#connection_rotation_interval), `connection_rotation_interval` ನ ಡೀಫಾಲ್ಟ್ ಮೌಲ್ಯ Android ನಲ್ಲಿ `10m` ಮತ್ತು ಇತರ ಪ್ಲಾಟ್‌ಫಾರ್ಮ್‌ಗಳಲ್ಲಿ `30m` ಆಗಿದೆ.
+
+**2**:
+
+HTTP/2 ಗಾಗಿ, `stream_receive_window` ಈಗ ಪ್ರತಿ ಸ್ಟ್ರೀಮ್‌ಗೆ ಪ್ರತ್ಯೇಕವಾಗಿ ಅನ್ವಯಿಸುತ್ತದೆ. ಕನೆಕ್ಷನ್ ವಿಂಡೋಗಾಗಿ `connection_receive_window` ಬಳಸಿ.
+
+`quic_session_receive_window` ಅನ್ನು ಅಸಮ್ಮತಗೊಳಿಸಲಾಗಿದೆ. ಇದನ್ನು sing-box 1.17.0 ನಲ್ಲಿ ತೆಗೆದುಹಾಕಲಾಗುತ್ತದೆ. [ವಲಸೆ](/migration/#migrate-naive-receive-windows) ನೋಡಿ.
+
+**3**:
+
+[`route_only`](/configuration/route/rule_action/#route_only) sing-box ಗೆ IP ವಿಳಾಸದ ಆಧಾರದಲ್ಲಿ ರೂಟ್ ಮಾಡಲು ಅವಕಾಶ ನೀಡುತ್ತದೆ ಮತ್ತು ಅದನ್ನು ಬೆಂಬಲಿಸುವ ಪ್ರಾಕ್ಸಿಗಳಿಗೆ ಗಮ್ಯಸ್ಥಾನ ಡೊಮೇನ್ ಅನ್ನು ಫಾರ್ವರ್ಡ್ ಮಾಡುತ್ತದೆ.
+
 #### 1.15.0-beta.3
 
 * ದೋಷ ಪರಿಹಾರಗಳು ಮತ್ತು ಸುಧಾರಣೆಗಳು

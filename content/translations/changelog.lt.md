@@ -2,6 +2,28 @@
 title: Pakeitimų žurnalas
 ---
 
+#### 1.15.0-beta.4
+
+* Pridėta [ryšių rotacija](/configuration/shared/http-client/#connection_rotation_interval) HTTP/2 ir HTTP/3 klientams **1**
+* Suvienodinti išeinančio NaiveProxy ryšio HTTP/2 ir QUIC priėmimo lango nustatymai **2**
+* Pridėtas WireGuard ir Tailscale protokolų atpažinimas
+* Pridėta parinktis `route_only` taisyklės veiksmui `resolve` **3**
+* Pataisymai ir patobulinimai
+
+**1**:
+
+[Išeinančiam NaiveProxy ryšiui](/configuration/outbound/naive/#connection_rotation_interval) numatytoji `connection_rotation_interval` reikšmė yra `10m` Android sistemoje ir `30m` kitose platformose.
+
+**2**:
+
+Naudojant HTTP/2, `stream_receive_window` dabar taikomas kiekvienam srautui atskirai. Ryšio langui naudokite `connection_receive_window`.
+
+Parinktis `quic_session_receive_window` pasenusi ir bus pašalinta iš sing-box 1.17.0. Žr. [Perkėlimas](/migration/#migrate-naive-receive-windows).
+
+**3**:
+
+[`route_only`](/configuration/route/rule_action/#route_only) leidžia sing-box maršrutizuoti pagal IP adresą ir kartu perduoti paskirties domeną tai palaikantiems tarpiniams serveriams.
+
 #### 1.15.0-beta.3
 
 * Pataisymai ir patobulinimai

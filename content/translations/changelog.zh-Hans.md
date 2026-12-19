@@ -2,6 +2,28 @@
 title: 更新日志
 ---
 
+#### 1.15.0-beta.4
+
+* 为 HTTP/2 和 HTTP/3 客户端新增[连接轮换](/configuration/shared/http-client/#connection_rotation_interval) **1**
+* 统一 NaiveProxy 出站的 HTTP/2 和 QUIC 接收窗口设置 **2**
+* 新增 WireGuard 和 Tailscale 协议探测
+* `resolve` 规则动作新增 `route_only` **3**
+* 修复与改进
+
+**1**:
+
+对于 [NaiveProxy 出站](/configuration/outbound/naive/#connection_rotation_interval)，`connection_rotation_interval` 在 Android 上默认为 `10m`，在其他平台上默认为 `30m`。
+
+**2**:
+
+对于 HTTP/2，`stream_receive_window` 现在分别作用于每个流。连接窗口请使用 `connection_receive_window`。
+
+`quic_session_receive_window` 已废弃，将在 sing-box 1.17.0 中移除。参阅[迁移指南](/migration/#迁移-naive-接收窗口)。
+
+**3**:
+
+[`route_only`](/configuration/route/rule_action/#route_only) 使 sing-box 按 IP 地址路由，同时将目标域名转发给支持该功能的代理。
+
 #### 1.15.0-beta.3
 
 * 修复与改进

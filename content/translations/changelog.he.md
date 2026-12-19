@@ -2,6 +2,28 @@
 title: יומן שינויים
 ---
 
+#### 1.15.0-beta.4
+
+* הוספת [רוטציית חיבורים](/configuration/shared/http-client/#connection_rotation_interval) ללקוחות HTTP/2 ו-HTTP/3 **1**
+* איחוד הגדרות חלון הקבלה של HTTP/2 ו-QUIC עבור NaiveProxy Outbound **2**
+* הוספת זיהוי לפרוטוקולים WireGuard ו-Tailscale
+* הוספת `route_only` לפעולת הכלל `resolve` **3**
+* תיקונים ושיפורים
+
+**1**:
+
+עבור [NaiveProxy Outbound](/configuration/outbound/naive/#connection_rotation_interval), ערך ברירת המחדל של `connection_rotation_interval` הוא `10m` ב-Android ו-`30m` בפלטפורמות אחרות.
+
+**2**:
+
+עבור HTTP/2, האפשרות `stream_receive_window` חלה כעת על כל זרם בנפרד. השתמשו ב-`connection_receive_window` עבור חלון החיבור.
+
+האפשרות `quic_session_receive_window` הוצאה משימוש ותוסר בגרסת sing-box 1.17.0. ראו [הגירה](/migration/#migrate-naive-receive-windows).
+
+**3**:
+
+[`route_only`](/configuration/route/rule_action/#route_only) מאפשר ל-sing-box לנתב לפי כתובת IP, תוך העברת דומיין היעד לפרוקסים שתומכים בכך.
+
 #### 1.15.0-beta.3
 
 * תיקונים ושיפורים

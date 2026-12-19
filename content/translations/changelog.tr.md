@@ -2,6 +2,28 @@
 title: Değişiklik Günlüğü
 ---
 
+#### 1.15.0-beta.4
+
+* HTTP/2 ve HTTP/3 istemcileri için [bağlantı rotasyonu](/configuration/shared/http-client/#connection_rotation_interval) eklendi **1**
+* Giden NaiveProxy bağlantısı için HTTP/2 ve QUIC alım penceresi ayarları birleştirildi **2**
+* WireGuard ve Tailscale protokol algılama desteği eklendi
+* `resolve` kural eylemine `route_only` eklendi **3**
+* Düzeltmeler ve iyileştirmeler
+
+**1**:
+
+[Giden NaiveProxy bağlantısı](/configuration/outbound/naive/#connection_rotation_interval) için `connection_rotation_interval` varsayılan olarak Android'de `10m`, diğer platformlarda `30m` değerini alır.
+
+**2**:
+
+HTTP/2 için `stream_receive_window` artık her akışa ayrı ayrı uygulanır. Bağlantı penceresi için `connection_receive_window` kullanın.
+
+`quic_session_receive_window` kullanımdan kaldırıldı ve sing-box 1.17.0 sürümünde kaldırılacak. [Geçiş](/migration/#migrate-naive-receive-windows) bölümüne bakın.
+
+**3**:
+
+[`route_only`](/configuration/route/rule_action/#route_only), sing-box'ın IP adresine göre yönlendirme yapmasını sağlarken hedef alan adını bunu destekleyen proxy'lere iletir.
+
 #### 1.15.0-beta.3
 
 * Düzeltmeler ve iyileştirmeler

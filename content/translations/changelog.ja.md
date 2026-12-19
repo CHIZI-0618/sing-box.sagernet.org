@@ -2,6 +2,28 @@
 title: 変更履歴
 ---
 
+#### 1.15.0-beta.4
+
+* HTTP/2およびHTTP/3クライアントに[接続ローテーション](/configuration/shared/http-client/#connection_rotation_interval)を追加 **1**
+* NaiveProxyアウトバウンドのHTTP/2とQUICの受信ウインドウ設定を統一 **2**
+* WireGuardとTailscaleのプロトコルスニッフィングを追加
+* `resolve`ルールアクションに`route_only`を追加 **3**
+* 不具合の修正と改善
+
+**1**:
+
+[NaiveProxyアウトバウンド](/configuration/outbound/naive/#connection_rotation_interval)では、`connection_rotation_interval`のデフォルト値はAndroidで`10m`、その他のプラットフォームで`30m`です。
+
+**2**:
+
+HTTP/2では、`stream_receive_window`がストリームごとに適用されるようになりました。接続全体のウインドウには`connection_receive_window`を使用してください。
+
+`quic_session_receive_window`は非推奨となり、sing-box 1.17.0で削除される予定です。[移行](/migration/#naive受信ウインドウの移行)を参照してください。
+
+**3**:
+
+[`route_only`](/configuration/route/rule_action/#route_only)を使用すると、sing-boxはIPアドレスでルーティングしつつ、対応するプロキシには宛先ドメインを転送します。
+
 #### 1.15.0-beta.3
 
 * 不具合の修正と改善

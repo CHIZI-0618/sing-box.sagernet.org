@@ -2,6 +2,28 @@
 title: Өзгерістер тізімі
 ---
 
+#### 1.15.0-beta.4
+
+* HTTP/2 және HTTP/3 клиенттері үшін [қосылымдарды ротациялау](/configuration/shared/http-client/#connection_rotation_interval) қосылды **1**
+* NaiveProxy шығыс қосылымы үшін HTTP/2 және QUIC қабылдау терезесі баптаулары біріздендірілді **2**
+* WireGuard және Tailscale хаттамаларын анықтау мүмкіндігі қосылды
+* `resolve` ереже әрекетіне `route_only` қосылды **3**
+* Түзетулер мен жақсартулар
+
+**1**:
+
+[NaiveProxy шығыс қосылымы](/configuration/outbound/naive/#connection_rotation_interval) үшін `connection_rotation_interval` әдепкі мәні Android жүйесінде `10m`, басқа платформаларда `30m`.
+
+**2**:
+
+HTTP/2 үшін `stream_receive_window` енді әр ағынға жеке қолданылады. Қосылым терезесі үшін `connection_receive_window` опциясын пайдаланыңыз.
+
+`quic_session_receive_window` опциясы ескірді және sing-box 1.17.0 нұсқасында жойылады. [Көшіру](/migration/#migrate-naive-receive-windows) бөлімін қараңыз.
+
+**3**:
+
+[`route_only`](/configuration/route/rule_action/#route_only) sing-box-қа IP мекенжайы бойынша маршруттауға мүмкіндік береді, сонымен қатар мақсатты доменді оны қолдайтын проксилерге жібереді.
+
 #### 1.15.0-beta.3
 
 * Түзетулер мен жақсартулар

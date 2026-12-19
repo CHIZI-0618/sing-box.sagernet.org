@@ -2,6 +2,28 @@
 title: Log Perubahan
 ---
 
+#### 1.15.0-beta.4
+
+* Menambahkan [rotasi koneksi](/configuration/shared/http-client/#connection_rotation_interval) untuk klien HTTP/2 dan HTTP/3 **1**
+* Menyatukan pengaturan jendela terima HTTP/2 dan QUIC untuk outbound NaiveProxy **2**
+* Menambahkan pendeteksian protokol WireGuard dan Tailscale
+* Menambahkan `route_only` ke aksi aturan `resolve` **3**
+* Perbaikan dan penyempurnaan
+
+**1**:
+
+Untuk [outbound NaiveProxy](/configuration/outbound/naive/#connection_rotation_interval), `connection_rotation_interval` secara default bernilai `10m` di Android dan `30m` di platform lain.
+
+**2**:
+
+Untuk HTTP/2, `stream_receive_window` kini berlaku untuk setiap stream. Gunakan `connection_receive_window` untuk jendela koneksi.
+
+`quic_session_receive_window` sudah usang dan akan dihapus di sing-box 1.17.0. Lihat [Migrasi](/migration/#migrate-naive-receive-windows).
+
+**3**:
+
+[`route_only`](/configuration/route/rule_action/#route_only) memungkinkan sing-box merutekan berdasarkan alamat IP sambil meneruskan domain tujuan ke proksi yang mendukungnya.
+
 #### 1.15.0-beta.3
 
 * Perbaikan dan penyempurnaan

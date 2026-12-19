@@ -2,6 +2,28 @@
 title: Endringslogg
 ---
 
+#### 1.15.0-beta.4
+
+* Lagt til [tilkoblingsrotasjon](/configuration/shared/http-client/#connection_rotation_interval) for HTTP/2- og HTTP/3-klienter **1**
+* Samlet innstillingene for mottaksvinduer for HTTP/2 og QUIC i NaiveProxy-outbound **2**
+* Lagt til gjenkjenning av protokollene WireGuard og Tailscale
+* Lagt til `route_only` i regelhandlingen `resolve` **3**
+* Rettelser og forbedringer
+
+**1**:
+
+For [NaiveProxy-outbound](/configuration/outbound/naive/#connection_rotation_interval) er standardverdien for `connection_rotation_interval` `10m` på Android og `30m` på andre plattformer.
+
+**2**:
+
+For HTTP/2 gjelder `stream_receive_window` nå for hver enkelt strøm. Bruk `connection_receive_window` for tilkoblingsvinduet.
+
+`quic_session_receive_window` er avviklet og fjernes i sing-box 1.17.0. Se [Migrering](/migration/#migrate-naive-receive-windows).
+
+**3**:
+
+Med [`route_only`](/configuration/route/rule_action/#route_only) kan sing-box rute etter IP-adresse og samtidig videresende måldomenet til proxyer som støtter det.
+
 #### 1.15.0-beta.3
 
 * Rettelser og forbedringer

@@ -121,6 +121,11 @@ sing-box 1.15.0부터 TLS 조각화 방식은 [`fragment`](/configuration/shared
 </Tab>
 </Tabs>
 
+### Naive 수신 윈도우 마이그레이션
+
+- HTTP/2의 경우 `stream_receive_window` 값을 `connection_receive_window`에 복사한 다음 `stream_receive_window`를 절반으로 줄이십시오.
+- QUIC의 경우 `quic_session_receive_window`의 이름을 `connection_receive_window`로 변경하십시오.
+
 ## 1.14.0
 
 ### macOS 독립 실행형 클라이언트 데이터 마이그레이션

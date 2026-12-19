@@ -4,6 +4,7 @@ title: Ενέργεια κανόνα
 
 <Callout type="info" title="Αλλαγές στο sing-box 1.15.0">
 
+- ➕ [resolve.route_only](#route_only)
 - ⚠️ [tls_fragment](#tls_fragment)
 - ⏳ [tls_record_fragment](#tls_record_fragment)
 
@@ -290,6 +291,7 @@ title: Ενέργεια κανόνα
   "action": "resolve",
   "server": "",
   "strategy": "",
+  "route_only": false,
   "disable_cache": false,
   "disable_optimistic_cache": false,
   "rewrite_ttl": null,
@@ -298,7 +300,7 @@ title: Ενέργεια κανόνα
 }
 ```
 
-Το `resolve` επιλύει τον προορισμό του αιτήματος από όνομα τομέα σε διευθύνσεις IP.
+Επιλύει τον τομέα προορισμού σε διευθύνσεις IP.
 
 #### server
 
@@ -309,6 +311,14 @@ title: Ενέργεια κανόνα
 Στρατηγική επίλυσης DNS· διαθέσιμες τιμές: `prefer_ipv4`, `prefer_ipv6`, `ipv4_only`, `ipv6_only`.
 
 Από προεπιλογή χρησιμοποιείται το `dns.strategy`.
+
+#### route_only
+
+<Callout type="info" title="Από το sing-box 1.15.0" />
+
+Χρησιμοποιεί τις επιλυμένες διευθύνσεις IP για τη δρομολόγηση και στέλνει τον τομέα προορισμού στους διακομιστές μεσολάβησης που το υποστηρίζουν.
+
+Ο διακομιστής μεσολάβησης μπορεί να επιλύσει τον τομέα σε διαφορετική διεύθυνση IP.
 
 #### disable_cache
 

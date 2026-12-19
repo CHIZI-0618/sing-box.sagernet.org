@@ -4,6 +4,7 @@ title: Aksi Aturan
 
 <Callout type="info" title="Perubahan di sing-box 1.15.0">
 
+- ➕ [resolve.route_only](#route_only)
 - ⚠️ [tls_fragment](#tls_fragment)
 - ⏳ [tls_record_fragment](#tls_record_fragment)
 
@@ -300,6 +301,7 @@ Batas waktu untuk sniffing.
   "action": "resolve",
   "server": "",
   "strategy": "",
+  "route_only": false,
   "disable_cache": false,
   "disable_optimistic_cache": false,
   "rewrite_ttl": null,
@@ -308,7 +310,7 @@ Batas waktu untuk sniffing.
 }
 ```
 
-`resolve` me-resolve tujuan permintaan dari domain ke alamat IP.
+Me-resolve domain tujuan ke alamat IP.
 
 #### server
 
@@ -319,6 +321,14 @@ Menentukan tag server DNS yang akan digunakan alih-alih memilih melalui perutean
 Strategi resolusi DNS, nilai yang tersedia: `prefer_ipv4`, `prefer_ipv6`, `ipv4_only`, `ipv6_only`.
 
 `dns.strategy` akan digunakan secara default.
+
+#### route_only
+
+<Callout type="info" title="Sejak sing-box 1.15.0" />
+
+Menggunakan alamat IP hasil resolve untuk perutean dan mengirimkan domain tujuan ke proksi yang mendukungnya.
+
+Proksi dapat me-resolve domain tersebut ke alamat IP yang berbeda.
 
 #### disable_cache
 

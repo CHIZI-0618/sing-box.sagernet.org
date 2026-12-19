@@ -4,6 +4,7 @@ title: Sääntötoiminto
 
 <Callout type="info" title="Muutokset sing-box 1.15.0:ssa">
 
+- ➕ [resolve.route_only](#route_only)
 - ⚠️ [tls_fragment](#tls_fragment)
 - ⏳ [tls_record_fragment](#tls_record_fragment)
 
@@ -299,6 +300,7 @@ Oletuksena käytetään arvoa `300ms`.
   "action": "resolve",
   "server": "",
   "strategy": "",
+  "route_only": false,
   "disable_cache": false,
   "disable_optimistic_cache": false,
   "rewrite_ttl": null,
@@ -307,7 +309,7 @@ Oletuksena käytetään arvoa `300ms`.
 }
 ```
 
-`resolve` selvittää pyynnön kohteen verkkotunnuksesta IP-osoitteiksi.
+Selvittää kohdeverkkotunnuksen IP-osoitteiksi.
 
 #### server
 
@@ -318,6 +320,14 @@ Määrittää käytettävän DNS-palvelimen tunnisteen DNS-reitityksen kautta te
 DNS-selvitysstrategia; käytettävissä olevat arvot ovat `prefer_ipv4`, `prefer_ipv6`, `ipv4_only` ja `ipv6_only`.
 
 Oletuksena käytetään arvoa `dns.strategy`.
+
+#### route_only
+
+<Callout type="info" title="sing-box 1.15.0:sta alkaen" />
+
+Käytä selvitettyjä IP-osoitteita reititykseen ja lähetä kohdeverkkotunnus sitä tukeville välityspalvelimille.
+
+Välityspalvelin voi selvittää verkkotunnuksen eri IP-osoitteeksi.
 
 #### disable_cache
 

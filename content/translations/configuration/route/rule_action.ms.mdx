@@ -4,6 +4,7 @@ title: Tindakan Peraturan
 
 <Callout type="info" title="Perubahan dalam sing-box 1.15.0">
 
+- ➕ [resolve.route_only](#route_only)
 - ⚠️ [tls_fragment](#tls_fragment)
 - ⏳ [tls_record_fragment](#tls_record_fragment)
 
@@ -300,6 +301,7 @@ Tamat masa untuk penghiduan.
   "action": "resolve",
   "server": "",
   "strategy": "",
+  "route_only": false,
   "disable_cache": false,
   "disable_optimistic_cache": false,
   "rewrite_ttl": null,
@@ -308,7 +310,7 @@ Tamat masa untuk penghiduan.
 }
 ```
 
-`resolve` menyelesaikan destinasi permintaan daripada domain kepada alamat IP.
+Selesaikan domain destinasi kepada alamat IP.
 
 #### server
 
@@ -319,6 +321,14 @@ Menentukan tag pelayan DNS untuk digunakan dan bukannya memilih melalui penghala
 Strategi penyelesaian DNS, nilai yang tersedia ialah: `prefer_ipv4`, `prefer_ipv6`, `ipv4_only`, `ipv6_only`.
 
 `dns.strategy` akan digunakan secara lalai.
+
+#### route_only
+
+<Callout type="info" title="Sejak sing-box 1.15.0" />
+
+Gunakan alamat IP yang diselesaikan untuk penghalaan dan hantar domain destinasi kepada proksi yang menyokongnya.
+
+Proksi mungkin menyelesaikan domain itu kepada alamat IP yang berbeza.
 
 #### disable_cache
 

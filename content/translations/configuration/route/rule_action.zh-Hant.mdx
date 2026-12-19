@@ -4,6 +4,7 @@ title: 規則動作
 
 <Callout type="info" title="sing-box 1.15.0 中的變更">
 
+- ➕ [resolve.route_only](#route_only)
 - ⚠️ [tls_fragment](#tls_fragment)
 - ⏳ [tls_record_fragment](#tls_record_fragment)
 
@@ -290,6 +291,7 @@ UDP 連線的逾時時間。
   "action": "resolve",
   "server": "",
   "strategy": "",
+  "route_only": false,
   "disable_cache": false,
   "disable_optimistic_cache": false,
   "rewrite_ttl": null,
@@ -298,7 +300,7 @@ UDP 連線的逾時時間。
 }
 ```
 
-`resolve` 會將請求目標從網域解析為 IP 位址。
+將目標網域解析為 IP 位址。
 
 #### server
 
@@ -309,6 +311,14 @@ UDP 連線的逾時時間。
 DNS 解析策略，可用值為：`prefer_ipv4`、`prefer_ipv6`、`ipv4_only`、`ipv6_only`。
 
 預設使用 `dns.strategy`。
+
+#### route_only
+
+<Callout type="info" title="自 sing-box 1.15.0 起" />
+
+使用解析得到的 IP 位址進行路由，並將目標網域傳送給支援此功能的代理。
+
+代理可能會將該網域解析為不同的 IP 位址。
 
 #### disable_cache
 

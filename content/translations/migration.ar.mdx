@@ -121,6 +121,11 @@ title: الترحيل
 </Tab>
 </Tabs>
 
+### ترحيل نوافذ الاستقبال في Naive [#migrate-naive-receive-windows]
+
+- بالنسبة إلى HTTP/2، انسخ قيمة `stream_receive_window` إلى `connection_receive_window`، ثم اقسم `stream_receive_window` على اثنين.
+- بالنسبة إلى QUIC، أعد تسمية `quic_session_receive_window` إلى `connection_receive_window`.
+
 ## 1.14.0
 
 ### ترحيل بيانات عميل macOS المستقل [#migrate-the-macos-standalone-client-data]

@@ -4,6 +4,7 @@ title: Azione della regola
 
 <Callout type="info" title="Modifiche in sing-box 1.15.0">
 
+- ➕ [resolve.route_only](#route_only)
 - ⚠️ [tls_fragment](#tls_fragment)
 - ⏳ [tls_record_fragment](#tls_record_fragment)
 
@@ -300,6 +301,7 @@ Per impostazione predefinita viene usato `300ms`.
   "action": "resolve",
   "server": "",
   "strategy": "",
+  "route_only": false,
   "disable_cache": false,
   "disable_optimistic_cache": false,
   "rewrite_ttl": null,
@@ -308,7 +310,7 @@ Per impostazione predefinita viene usato `300ms`.
 }
 ```
 
-`resolve` risolve la destinazione della richiesta da dominio a indirizzi IP.
+Risolve il dominio di destinazione in indirizzi IP.
 
 #### server
 
@@ -319,6 +321,14 @@ Specifica il tag del server DNS da usare invece di selezionarlo tramite l’inst
 Strategia di risoluzione DNS; valori disponibili: `prefer_ipv4`, `prefer_ipv6`, `ipv4_only`, `ipv6_only`.
 
 Per impostazione predefinita viene usato `dns.strategy`.
+
+#### route_only
+
+<Callout type="info" title="Da sing-box 1.15.0" />
+
+Usa gli indirizzi IP risolti per l’instradamento e invia il dominio di destinazione ai proxy che lo supportano.
+
+Il proxy può risolvere il dominio in un indirizzo IP diverso.
 
 #### disable_cache
 

@@ -4,6 +4,7 @@ title: નિયમ ઍક્શન
 
 <Callout type="info" title="sing-box 1.15.0 માં ફેરફારો">
 
+- ➕ [resolve.route_only](#route_only)
 - ⚠️ [tls_fragment](#tls_fragment)
 - ⏳ [tls_record_fragment](#tls_record_fragment)
 
@@ -298,6 +299,7 @@ UDP કનેક્શન માટે ટાઇમઆઉટ.
   "action": "resolve",
   "server": "",
   "strategy": "",
+  "route_only": false,
   "disable_cache": false,
   "disable_optimistic_cache": false,
   "rewrite_ttl": null,
@@ -306,7 +308,7 @@ UDP કનેક્શન માટે ટાઇમઆઉટ.
 }
 ```
 
-`resolve` વિનંતીના ગંતવ્યને ડોમેનમાંથી IP ઍડ્રેસમાં રિઝૉલ્વ કરે છે.
+`resolve` ગંતવ્ય ડોમેનને IP ઍડ્રેસમાં રિઝૉલ્વ કરે છે.
 
 #### server
 
@@ -317,6 +319,14 @@ DNS રૂટિંગ દ્વારા પસંદ કરવાને બદ
 DNS રિઝૉલ્યુશન વ્યૂહરચના, ઉપલબ્ધ મૂલ્યો છે : `prefer_ipv4`, `prefer_ipv6`, `ipv4_only`, `ipv6_only`.
 
 ડિફૉલ્ટ રૂપે `dns.strategy` વપરાશે.
+
+#### route_only
+
+<Callout type="info" title="sing-box 1.15.0 થી" />
+
+રૂટિંગ માટે રિઝૉલ્વ થયેલા IP ઍડ્રેસ વાપરે છે અને તેને સપોર્ટ કરતી પ્રોક્સીઓને ગંતવ્ય ડોમેન મોકલે છે.
+
+પ્રોક્સી ડોમેનને અલગ IP ઍડ્રેસમાં રિઝૉલ્વ કરી શકે છે.
 
 #### disable_cache
 

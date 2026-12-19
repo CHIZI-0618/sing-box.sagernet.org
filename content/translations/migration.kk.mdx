@@ -118,6 +118,11 @@ sing-box 1.15.0 нұсқасынан бастап TLS фрагменттеу ә�
 </Tab>
 </Tabs>
 
+### Naive қабылдау терезелерін көшіру [#migrate-naive-receive-windows]
+
+- HTTP/2 үшін `stream_receive_window` мәнін `connection_receive_window` опциясына көшіріп, содан кейін `stream_receive_window` мәнін екі есе азайтыңыз.
+- QUIC үшін `quic_session_receive_window` атауын `connection_receive_window` деп өзгертіңіз.
+
 ## 1.14.0
 
 ### macOS дербес клиент деректерін көшіру [#migrate-the-macos-standalone-client-data]

@@ -29,6 +29,12 @@ están obsoletos; consulta [Migración](/migration/#migrate-tls-fragmentation-op
 
 Los formatos antiguos se eliminarán en sing-box 1.17.0.
 
+#### Opción `quic_session_receive_window` de Naive [#naive-quic_session_receive_window-option]
+
+La opción `quic_session_receive_window` del [saliente Naive](/configuration/outbound/naive/#quic_session_receive_window)
+está obsoleta y se eliminará en sing-box 1.17.0.
+Usa `connection_receive_window` en su lugar. Consulta [Migración](/migration/#migrate-naive-receive-windows).
+
 ## 1.14.10
 
 #### Servicios CCM y OCM

@@ -121,6 +121,11 @@ og [`tls_fragment`](/configuration/route/rule_action/#tls_fragment).
 </Tab>
 </Tabs>
 
+### Migrer Naive-modtagevinduer [#migrate-naive-receive-windows]
+
+- For HTTP/2 skal du kopiere værdien af `stream_receive_window` til `connection_receive_window` og derefter halvere `stream_receive_window`.
+- For QUIC skal du omdøbe `quic_session_receive_window` til `connection_receive_window`.
+
 ## 1.14.0
 
 ### Migrer data for den selvstændige macOS-klient [#migrate-the-macos-standalone-client-data]

@@ -121,6 +121,11 @@ title: مهاجرت
 </Tab>
 </Tabs>
 
+### مهاجرت پنجره‌های دریافت Naive [#migrate-naive-receive-windows]
+
+- برای HTTP/2، مقدار `stream_receive_window` را در `connection_receive_window` کپی کنید، سپس `stream_receive_window` را نصف کنید.
+- برای QUIC، نام `quic_session_receive_window` را به `connection_receive_window` تغییر دهید.
+
 ## 1.14.0
 
 ### مهاجرت داده‌های کلاینت مستقل macOS [#migrate-the-macos-standalone-client-data]

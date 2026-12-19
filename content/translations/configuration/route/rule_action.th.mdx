@@ -4,6 +4,7 @@ title: การดำเนินการของกฎ
 
 <Callout type="info" title="การเปลี่ยนแปลงใน sing-box 1.15.0">
 
+- ➕ [resolve.route_only](#route_only)
 - ⚠️ [tls_fragment](#tls_fragment)
 - ⏳ [tls_record_fragment](#tls_record_fragment)
 
@@ -298,6 +299,7 @@ tag ของ outbound เป้าหมาย
   "action": "resolve",
   "server": "",
   "strategy": "",
+  "route_only": false,
   "disable_cache": false,
   "disable_optimistic_cache": false,
   "rewrite_ttl": null,
@@ -306,7 +308,7 @@ tag ของ outbound เป้าหมาย
 }
 ```
 
-`resolve` แปลงปลายทางของคำขอจากชื่อโดเมนเป็นที่อยู่ IP
+แปลงโดเมนปลายทางเป็นที่อยู่ IP
 
 #### server
 
@@ -317,6 +319,14 @@ tag ของ outbound เป้าหมาย
 กลยุทธ์การแปลงชื่อ DNS ค่าที่ใช้ได้คือ: `prefer_ipv4`, `prefer_ipv6`, `ipv4_only`, `ipv6_only`
 
 ใช้ `dns.strategy` โดยค่าเริ่มต้น
+
+#### route_only
+
+<Callout type="info" title="ตั้งแต่ sing-box 1.15.0" />
+
+ใช้ที่อยู่ IP ที่แปลงได้สำหรับการกำหนดเส้นทาง และส่งโดเมนปลายทางไปยังพร็อกซีที่รองรับ
+
+พร็อกซีอาจแปลงโดเมนเป็นที่อยู่ IP อื่น
 
 #### disable_cache
 

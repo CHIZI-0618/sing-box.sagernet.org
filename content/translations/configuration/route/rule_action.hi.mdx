@@ -4,6 +4,7 @@ title: नियम एक्शन
 
 <Callout type="info" title="sing-box 1.15.0 में बदलाव">
 
+- ➕ [resolve.route_only](#route_only)
 - ⚠️ [tls_fragment](#tls_fragment)
 - ⏳ [tls_record_fragment](#tls_record_fragment)
 
@@ -298,6 +299,7 @@ UDP कनेक्शन के लिए टाइमआउट।
   "action": "resolve",
   "server": "",
   "strategy": "",
+  "route_only": false,
   "disable_cache": false,
   "disable_optimistic_cache": false,
   "rewrite_ttl": null,
@@ -306,7 +308,7 @@ UDP कनेक्शन के लिए टाइमआउट।
 }
 ```
 
-`resolve` अनुरोध के गंतव्य को डोमेन से IP एड्रेस में रिज़ॉल्व करता है।
+`resolve` गंतव्य डोमेन को IP एड्रेस में रिज़ॉल्व करता है।
 
 #### server
 
@@ -317,6 +319,14 @@ DNS रूटिंग के ज़रिए चुनने के बजा�
 DNS रिज़ॉल्यूशन रणनीति, उपलब्ध मान हैं : `prefer_ipv4`, `prefer_ipv6`, `ipv4_only`, `ipv6_only`।
 
 डिफ़ॉल्ट रूप से `dns.strategy` इस्तेमाल होगा।
+
+#### route_only
+
+<Callout type="info" title="sing-box 1.15.0 से" />
+
+रूटिंग के लिए रिज़ॉल्व किए गए IP एड्रेस इस्तेमाल करता है और गंतव्य डोमेन उन प्रॉक्सी को भेजता है जो इसका समर्थन करते हैं।
+
+प्रॉक्सी डोमेन को किसी अलग IP एड्रेस में रिज़ॉल्व कर सकता है।
 
 #### disable_cache
 

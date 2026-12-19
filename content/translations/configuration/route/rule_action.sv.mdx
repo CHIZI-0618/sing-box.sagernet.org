@@ -4,6 +4,7 @@ title: Regelåtgärd
 
 <Callout type="info" title="Ändringar i sing-box 1.15.0">
 
+- ➕ [resolve.route_only](#route_only)
 - ⚠️ [tls_fragment](#tls_fragment)
 - ⏳ [tls_record_fragment](#tls_record_fragment)
 
@@ -300,6 +301,7 @@ Tidsgräns för avlyssning.
   "action": "resolve",
   "server": "",
   "strategy": "",
+  "route_only": false,
   "disable_cache": false,
   "disable_optimistic_cache": false,
   "rewrite_ttl": null,
@@ -308,7 +310,7 @@ Tidsgräns för avlyssning.
 }
 ```
 
-`resolve` slår upp begärans destination från domän till IP-adresser.
+Slå upp måldomänen till IP-adresser.
 
 #### server
 
@@ -319,6 +321,14 @@ Anger DNS-servertagg som ska användas istället för att välja via DNS-routnin
 DNS-uppslagningsstrategi; tillgängliga värden är `prefer_ipv4`, `prefer_ipv6`, `ipv4_only` och `ipv6_only`.
 
 `dns.strategy` används som standard.
+
+#### route_only
+
+<Callout type="info" title="Sedan sing-box 1.15.0" />
+
+Använd de uppslagna IP-adresserna för routning och skicka måldomänen till proxyservrar som stöder det.
+
+Proxyservern kan slå upp domänen till en annan IP-adress.
 
 #### disable_cache
 

@@ -4,6 +4,7 @@ title: Taisyklės veiksmas
 
 <Callout type="info" title="Pakeitimai sing-box 1.15.0 versijoje">
 
+- ➕ [resolve.route_only](#route_only)
 - ⚠️ [tls_fragment](#tls_fragment)
 - ⏳ [tls_record_fragment](#tls_record_fragment)
 
@@ -298,6 +299,7 @@ Numatytoji reikšmė – `300ms`.
   "action": "resolve",
   "server": "",
   "strategy": "",
+  "route_only": false,
   "disable_cache": false,
   "disable_optimistic_cache": false,
   "rewrite_ttl": null,
@@ -306,7 +308,7 @@ Numatytoji reikšmė – `300ms`.
 }
 ```
 
-`resolve` išsprendžia užklausos paskirtį iš domeno į IP adresus.
+Išsprendžia paskirties domeną į IP adresus.
 
 #### server
 
@@ -317,6 +319,14 @@ Nurodo naudotiną DNS serverio žymę vietoj parinkimo per DNS maršrutizavimą.
 DNS skyrimo strategija; galimos reikšmės: `prefer_ipv4`, `prefer_ipv6`, `ipv4_only`, `ipv6_only`.
 
 Pagal numatytuosius nustatymus naudojama `dns.strategy`.
+
+#### route_only
+
+<Callout type="info" title="Nuo sing-box 1.15.0" />
+
+Naudoti išspręstus IP adresus maršrutizavimui ir siųsti paskirties domeną tai palaikantiems tarpiniams serveriams.
+
+Tarpinis serveris gali išspręsti domeną į kitą IP adresą.
 
 #### disable_cache
 

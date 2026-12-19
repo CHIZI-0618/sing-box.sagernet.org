@@ -121,6 +121,11 @@ title: การย้ายระบบ
 </Tab>
 </Tabs>
 
+### ย้ายหน้าต่างการรับของ Naive [#migrate-naive-receive-windows]
+
+- สำหรับ HTTP/2 ให้คัดลอกค่าของ `stream_receive_window` ไปยัง `connection_receive_window` แล้วลดค่า `stream_receive_window` ลงครึ่งหนึ่ง
+- สำหรับ QUIC ให้เปลี่ยนชื่อ `quic_session_receive_window` เป็น `connection_receive_window`
+
 ## 1.14.0
 
 ### ย้ายข้อมูลไคลเอนต์สแตนด์อโลนสำหรับ macOS [#migrate-the-macos-standalone-client-data]

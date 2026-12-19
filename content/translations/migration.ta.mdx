@@ -117,6 +117,11 @@ sing-box 1.15.0 முதல், TLS துண்டாக்கல் முற
 </Tab>
 </Tabs>
 
+### Naive பெறுதல் சாளரங்களை இடம்பெயர்த்தல் [#migrate-naive-receive-windows]
+
+- HTTP/2 க்கு, `stream_receive_window` இன் மதிப்பை `connection_receive_window` க்கு நகலெடுத்து, பின்னர் `stream_receive_window` ஐப் பாதியாகக் குறைக்கவும்.
+- QUIC க்கு, `quic_session_receive_window` ஐ `connection_receive_window` என மறுபெயரிடவும்.
+
 ## 1.14.0
 
 ### macOS தனித்த கிளையன்ட் தரவை இடம்பெயர்த்தல் [#migrate-the-macos-standalone-client-data]

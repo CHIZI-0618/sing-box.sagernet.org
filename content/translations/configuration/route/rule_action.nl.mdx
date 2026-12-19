@@ -4,6 +4,7 @@ title: Regelactie
 
 <Callout type="info" title="Wijzigingen in sing-box 1.15.0">
 
+- ➕ [resolve.route_only](#route_only)
 - ⚠️ [tls_fragment](#tls_fragment)
 - ⏳ [tls_record_fragment](#tls_record_fragment)
 
@@ -300,6 +301,7 @@ Standaard wordt `300ms` gebruikt.
   "action": "resolve",
   "server": "",
   "strategy": "",
+  "route_only": false,
   "disable_cache": false,
   "disable_optimistic_cache": false,
   "rewrite_ttl": null,
@@ -308,7 +310,7 @@ Standaard wordt `300ms` gebruikt.
 }
 ```
 
-`resolve` zet de verzoekbestemming om van domein naar IP-adressen.
+Zet het doeldomein om naar IP-adressen.
 
 #### server
 
@@ -319,6 +321,14 @@ Geeft de tag van de te gebruiken DNS-server op in plaats van selectie via DNS-ro
 DNS-resolutiestrategie; beschikbare waarden: `prefer_ipv4`, `prefer_ipv6`, `ipv4_only`, `ipv6_only`.
 
 Standaard wordt `dns.strategy` gebruikt.
+
+#### route_only
+
+<Callout type="info" title="Sinds sing-box 1.15.0" />
+
+Gebruikt de omgezette IP-adressen voor routering en stuurt het doeldomein naar proxy's die dat ondersteunen.
+
+De proxy kan het domein naar een ander IP-adres omzetten.
 
 #### disable_cache
 

@@ -4,6 +4,7 @@ title: Regelhandling
 
 <Callout type="info" title="Endringer i sing-box 1.15.0">
 
+- ➕ [resolve.route_only](#route_only)
 - ⚠️ [tls_fragment](#tls_fragment)
 - ⏳ [tls_record_fragment](#tls_record_fragment)
 
@@ -300,6 +301,7 @@ Tidsavbrudd for avlytting.
   "action": "resolve",
   "server": "",
   "strategy": "",
+  "route_only": false,
   "disable_cache": false,
   "disable_optimistic_cache": false,
   "rewrite_ttl": null,
@@ -308,7 +310,7 @@ Tidsavbrudd for avlytting.
 }
 ```
 
-`resolve` slår opp forespørselens mål fra domene til IP-adresser.
+Slå opp måldomenet til IP-adresser.
 
 #### server
 
@@ -319,6 +321,14 @@ Angir DNS-servertagg som skal brukes i stedet for å velge via DNS-ruting.
 DNS-oppslagsstrategi; tilgjengelige verdier er `prefer_ipv4`, `prefer_ipv6`, `ipv4_only` og `ipv6_only`.
 
 `dns.strategy` brukes som standard.
+
+#### route_only
+
+<Callout type="info" title="Siden sing-box 1.15.0" />
+
+Bruk de oppslåtte IP-adressene til ruting, og send måldomenet til proxyer som støtter det.
+
+Proxyen kan slå opp domenet til en annen IP-adresse.
 
 #### disable_cache
 

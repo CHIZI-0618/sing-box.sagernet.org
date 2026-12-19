@@ -4,6 +4,7 @@ title: Hành động quy tắc
 
 <Callout type="info" title="Thay đổi trong sing-box 1.15.0">
 
+- ➕ [resolve.route_only](#route_only)
 - ⚠️ [tls_fragment](#tls_fragment)
 - ⏳ [tls_record_fragment](#tls_record_fragment)
 
@@ -300,6 +301,7 @@ Mặc định sử dụng `300ms`.
   "action": "resolve",
   "server": "",
   "strategy": "",
+  "route_only": false,
   "disable_cache": false,
   "disable_optimistic_cache": false,
   "rewrite_ttl": null,
@@ -308,7 +310,7 @@ Mặc định sử dụng `300ms`.
 }
 ```
 
-`resolve` phân giải đích của yêu cầu từ tên miền sang địa chỉ IP.
+Phân giải tên miền đích sang địa chỉ IP.
 
 #### server
 
@@ -319,6 +321,14 @@ Chỉ định tag máy chủ DNS để sử dụng thay vì chọn thông qua đ
 Chiến lược phân giải DNS, các giá trị khả dụng là: `prefer_ipv4`, `prefer_ipv6`, `ipv4_only`, `ipv6_only`.
 
 Mặc định sử dụng `dns.strategy`.
+
+#### route_only
+
+<Callout type="info" title="Kể từ sing-box 1.15.0" />
+
+Sử dụng các địa chỉ IP đã phân giải để định tuyến và gửi tên miền đích tới các proxy hỗ trợ tính năng này.
+
+Proxy có thể phân giải tên miền sang một địa chỉ IP khác.
 
 #### disable_cache
 

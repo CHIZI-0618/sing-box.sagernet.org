@@ -4,6 +4,7 @@ title: Akcja reguły
 
 <Callout type="info" title="Zmiany w sing-box 1.15.0">
 
+- ➕ [resolve.route_only](#route_only)
 - ⚠️ [tls_fragment](#tls_fragment)
 - ⏳ [tls_record_fragment](#tls_record_fragment)
 
@@ -299,6 +300,7 @@ Domyślnie używane jest `300ms`.
   "action": "resolve",
   "server": "",
   "strategy": "",
+  "route_only": false,
   "disable_cache": false,
   "disable_optimistic_cache": false,
   "rewrite_ttl": null,
@@ -307,7 +309,7 @@ Domyślnie używane jest `300ms`.
 }
 ```
 
-`resolve` rozwiązuje cel żądania z domeny na adresy IP.
+Rozwiązuje domenę docelową na adresy IP.
 
 #### server
 
@@ -318,6 +320,14 @@ Określa tag serwera DNS do użycia zamiast wyboru poprzez routing DNS.
 Strategia rozwiązywania nazw DNS; dostępne wartości: `prefer_ipv4`, `prefer_ipv6`, `ipv4_only`, `ipv6_only`.
 
 Domyślnie używane jest `dns.strategy`.
+
+#### route_only
+
+<Callout type="info" title="Od sing-box 1.15.0" />
+
+Używa rozwiązanych adresów IP do routingu i przekazuje domenę docelową do serwerów proxy, które to obsługują.
+
+Serwer proxy może rozwiązać domenę na inny adres IP.
 
 #### disable_cache
 

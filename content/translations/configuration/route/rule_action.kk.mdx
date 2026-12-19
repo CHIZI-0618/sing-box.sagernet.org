@@ -4,6 +4,7 @@ title: Ереже әрекеті
 
 <Callout type="info" title="sing-box 1.15.0 нұсқасындағы өзгерістер">
 
+- ➕ [resolve.route_only](#route_only)
 - ⚠️ [tls_fragment](#tls_fragment)
 - ⏳ [tls_record_fragment](#tls_record_fragment)
 
@@ -290,6 +291,7 @@ UDP қосылымдарының күту уақыты.
   "action": "resolve",
   "server": "",
   "strategy": "",
+  "route_only": false,
   "disable_cache": false,
   "disable_optimistic_cache": false,
   "rewrite_ttl": null,
@@ -298,7 +300,7 @@ UDP қосылымдарының күту уақыты.
 }
 ```
 
-`resolve` сұрау мақсатын доменнен IP мекенжайларына шешеді.
+Мақсатты доменді IP мекенжайларына шешеді.
 
 #### server
 
@@ -309,6 +311,14 @@ DNS маршруттауы арқылы таңдаудың орнына пайд
 DNS шешу стратегиясы; қолжетімді мәндер: `prefer_ipv4`, `prefer_ipv6`, `ipv4_only`, `ipv6_only`.
 
 Әдепкі бойынша `dns.strategy` қолданылады.
+
+#### route_only
+
+<Callout type="info" title="sing-box 1.15.0 нұсқасынан бастап" />
+
+Шешілген IP мекенжайларын маршруттау үшін пайдаланып, мақсатты доменді оны қолдайтын проксилерге жібереді.
+
+Прокси доменді басқа IP мекенжайына шешуі мүмкін.
 
 #### disable_cache
 

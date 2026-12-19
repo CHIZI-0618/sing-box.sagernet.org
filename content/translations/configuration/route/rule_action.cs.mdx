@@ -4,6 +4,7 @@ title: Akce pravidla
 
 <Callout type="info" title="Změny v sing-box 1.15.0">
 
+- ➕ [resolve.route_only](#route_only)
 - ⚠️ [tls_fragment](#tls_fragment)
 - ⏳ [tls_record_fragment](#tls_record_fragment)
 
@@ -299,6 +300,7 @@ Ve výchozím nastavení se používá `300ms`.
   "action": "resolve",
   "server": "",
   "strategy": "",
+  "route_only": false,
   "disable_cache": false,
   "disable_optimistic_cache": false,
   "rewrite_ttl": null,
@@ -307,7 +309,7 @@ Ve výchozím nastavení se používá `300ms`.
 }
 ```
 
-`resolve` přeloží cíl požadavku z domény na IP adresy.
+Přeloží cílovou doménu na IP adresy.
 
 #### server
 
@@ -318,6 +320,14 @@ Určuje značku DNS serveru, který se použije místo výběru prostřednictví
 Strategie překladu DNS, dostupné hodnoty jsou: `prefer_ipv4`, `prefer_ipv6`, `ipv4_only`, `ipv6_only`.
 
 Ve výchozím nastavení se použije `dns.strategy`.
+
+#### route_only
+
+<Callout type="info" title="Od sing-box 1.15.0" />
+
+Použije přeložené IP adresy pro směrování a cílovou doménu předá proxy serverům, které to podporují.
+
+Proxy může doménu přeložit na jinou IP adresu.
 
 #### disable_cache
 

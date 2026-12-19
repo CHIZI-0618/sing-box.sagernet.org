@@ -121,6 +121,11 @@ i [`tls_fragment`](/configuration/route/rule_action/#tls_fragment).
 </Tab>
 </Tabs>
 
+### Migracija prijemnih prozora za Naive [#migrate-naive-receive-windows]
+
+- Za HTTP/2 kopirajte vrijednost `stream_receive_window` u `connection_receive_window`, a zatim prepolovite `stream_receive_window`.
+- Za QUIC preimenujte `quic_session_receive_window` u `connection_receive_window`.
+
 ## 1.14.0
 
 ### Migracija podataka samostalnog klijenta za macOS [#migrate-the-macos-standalone-client-data]

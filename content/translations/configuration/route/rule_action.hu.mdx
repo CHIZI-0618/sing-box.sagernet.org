@@ -4,6 +4,7 @@ title: Szabályművelet
 
 <Callout type="info" title="Változások a sing-box 1.15.0 verziójában">
 
+- ➕ [resolve.route_only](#route_only)
 - ⚠️ [tls_fragment](#tls_fragment)
 - ⏳ [tls_record_fragment](#tls_record_fragment)
 
@@ -297,6 +298,7 @@ Alapértelmezés szerint `300ms`.
   "action": "resolve",
   "server": "",
   "strategy": "",
+  "route_only": false,
   "disable_cache": false,
   "disable_optimistic_cache": false,
   "rewrite_ttl": null,
@@ -305,7 +307,7 @@ Alapértelmezés szerint `300ms`.
 }
 ```
 
-A `resolve` feloldja a kérés célját tartománynévről IP-címekre.
+A céltartományt IP-címekre oldja fel.
 
 #### server
 
@@ -316,6 +318,14 @@ Megadja a használandó DNS-kiszolgáló címkéjét a DNS-útválasztáson kere
 DNS-feloldási stratégia; elérhető értékek: `prefer_ipv4`, `prefer_ipv6`, `ipv4_only`, `ipv6_only`.
 
 Alapértelmezés szerint a `dns.strategy` kerül felhasználásra.
+
+#### route_only
+
+<Callout type="info" title="A sing-box 1.15.0 verziója óta" />
+
+A feloldott IP-címeket használja az útválasztáshoz, a céltartományt pedig elküldi az ezt támogató proxyknak.
+
+A proxy a tartományt eltérő IP-címre is feloldhatja.
 
 #### disable_cache
 

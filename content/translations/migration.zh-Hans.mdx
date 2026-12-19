@@ -119,6 +119,11 @@ title: 迁移指南
 </Tab>
 </Tabs>
 
+### 迁移 Naive 接收窗口
+
+- 对于 HTTP/2，将 `stream_receive_window` 的值复制到 `connection_receive_window`，然后将 `stream_receive_window` 减半。
+- 对于 QUIC，将 `quic_session_receive_window` 重命名为 `connection_receive_window`。
+
 ## 1.14.0
 
 ### 迁移 macOS 独立版客户端数据 [#迁移-macos-standalone-客户端数据]

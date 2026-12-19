@@ -4,6 +4,7 @@ title: Действие на правило
 
 <Callout type="info" title="Промени в sing-box 1.15.0">
 
+- ➕ [resolve.route_only](#route_only)
 - ⚠️ [tls_fragment](#tls_fragment)
 - ⏳ [tls_record_fragment](#tls_record_fragment)
 
@@ -300,6 +301,7 @@ title: Действие на правило
   "action": "resolve",
   "server": "",
   "strategy": "",
+  "route_only": false,
   "disable_cache": false,
   "disable_optimistic_cache": false,
   "rewrite_ttl": null,
@@ -308,7 +310,7 @@ title: Действие на правило
 }
 ```
 
-`resolve` преобразува местоназначението на заявката от домейн в IP адреси.
+Преобразува домейна на местоназначението в IP адреси.
 
 #### server
 
@@ -319,6 +321,14 @@ title: Действие на правило
 Стратегия за DNS разрешаване; налични стойности: `prefer_ipv4`, `prefer_ipv6`, `ipv4_only`, `ipv6_only`.
 
 По подразбиране се използва `dns.strategy`.
+
+#### route_only
+
+<Callout type="info" title="От sing-box 1.15.0" />
+
+Използва получените IP адреси за маршрутизиране и препраща домейна на местоназначението към проксита, които поддържат това.
+
+Проксито може да преобразува домейна в различен IP адрес.
 
 #### disable_cache
 

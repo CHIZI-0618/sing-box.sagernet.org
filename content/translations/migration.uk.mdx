@@ -121,6 +121,11 @@ title: Міграція
 </Tab>
 </Tabs>
 
+### Міграція вікон приймання Naive [#migrate-naive-receive-windows]
+
+- Для HTTP/2 скопіюйте значення `stream_receive_window` у `connection_receive_window`, потім зменште `stream_receive_window` удвічі.
+- Для QUIC перейменуйте `quic_session_receive_window` на `connection_receive_window`.
+
 ## 1.14.0
 
 ### Міграція даних автономного клієнта macOS [#migrate-the-macos-standalone-client-data]

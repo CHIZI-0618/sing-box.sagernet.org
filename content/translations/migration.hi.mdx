@@ -121,6 +121,11 @@ sing-box 1.15.0 से, TLS फ़्रैगमेंटेशन का त�
 </Tab>
 </Tabs>
 
+### Naive रिसीव विंडो माइग्रेट करें [#migrate-naive-receive-windows]
+
+- HTTP/2 के लिए, `stream_receive_window` का मान `connection_receive_window` में कॉपी करें, फिर `stream_receive_window` को आधा करें।
+- QUIC के लिए, `quic_session_receive_window` का नाम बदलकर `connection_receive_window` करें।
+
 ## 1.14.0
 
 ### macOS स्टैंडअलोन क्लाइंट डेटा माइग्रेट करें [#migrate-the-macos-standalone-client-data]

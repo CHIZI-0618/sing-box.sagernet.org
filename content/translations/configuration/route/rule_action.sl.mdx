@@ -4,6 +4,7 @@ title: Dejanje pravila
 
 <Callout type="info" title="Spremembe v različici sing-box 1.15.0">
 
+- ➕ [resolve.route_only](#route_only)
 - ⚠️ [tls_fragment](#tls_fragment)
 - ⏳ [tls_record_fragment](#tls_record_fragment)
 
@@ -299,6 +300,7 @@ Privzeto se uporablja `300ms`.
   "action": "resolve",
   "server": "",
   "strategy": "",
+  "route_only": false,
   "disable_cache": false,
   "disable_optimistic_cache": false,
   "rewrite_ttl": null,
@@ -307,7 +309,7 @@ Privzeto se uporablja `300ms`.
 }
 ```
 
-`resolve` razreši cilj zahteve iz domene v naslove IP.
+Razreši ciljno domeno v naslove IP.
 
 #### server
 
@@ -318,6 +320,14 @@ Določa oznako strežnika DNS za uporabo namesto izbire prek usmerjanja DNS.
 Strategija razreševanja DNS; razpoložljive vrednosti so: `prefer_ipv4`, `prefer_ipv6`, `ipv4_only`, `ipv6_only`.
 
 Privzeto se uporablja `dns.strategy`.
+
+#### route_only
+
+<Callout type="info" title="Od različice sing-box 1.15.0" />
+
+Za usmerjanje uporabi razrešene naslove IP, ciljno domeno pa posreduje proxyjem, ki to podpirajo.
+
+Proxy lahko domeno razreši v drug naslov IP.
 
 #### disable_cache
 

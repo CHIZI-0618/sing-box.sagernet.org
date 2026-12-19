@@ -26,6 +26,12 @@ TUN `stack` ఎంపిక నిలిపివేయబడింది మర
 
 పాత ఫార్మాట్‌లు sing-box 1.17.0 లో తొలగించబడతాయి.
 
+#### Naive `quic_session_receive_window` ఎంపిక [#naive-quic_session_receive_window-option]
+
+[Naive అవుట్‌బౌండ్](/configuration/outbound/naive/#quic_session_receive_window) యొక్క `quic_session_receive_window` ఎంపిక
+నిలిపివేయబడింది మరియు sing-box 1.17.0 లో తొలగించబడుతుంది.
+బదులుగా `connection_receive_window` ఉపయోగించండి. [మైగ్రేషన్](/migration/#migrate-naive-receive-windows) చూడండి.
+
 ## 1.14.10
 
 #### CCM మరియు OCM సేవలు

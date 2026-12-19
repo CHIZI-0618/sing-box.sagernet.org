@@ -29,6 +29,12 @@ beállítások elavultak; lásd: [Migráció](/migration/#migrate-tls-fragmentat
 
 A régi formátumok a sing-box 1.17.0 verziójában eltávolításra kerülnek.
 
+#### Naive `quic_session_receive_window` beállítás [#naive-quic_session_receive_window-option]
+
+A [Naive outbound](/configuration/outbound/naive/#quic_session_receive_window) `quic_session_receive_window` beállítása
+elavult, és a sing-box 1.17.0 verziójában eltávolításra kerül.
+Helyette használja a `connection_receive_window` beállítást. Lásd: [Migráció](/migration/#migrate-naive-receive-windows).
+
 ## 1.14.10
 
 #### CCM és OCM szolgáltatások

@@ -4,6 +4,7 @@ title: Ação de regra
 
 <Callout type="info" title="Alterações no sing-box 1.15.0">
 
+- ➕ [resolve.route_only](#route_only)
 - ⚠️ [tls_fragment](#tls_fragment)
 - ⏳ [tls_record_fragment](#tls_record_fragment)
 
@@ -300,6 +301,7 @@ Tempo limite da detecção.
   "action": "resolve",
   "server": "",
   "strategy": "",
+  "route_only": false,
   "disable_cache": false,
   "disable_optimistic_cache": false,
   "rewrite_ttl": null,
@@ -308,7 +310,7 @@ Tempo limite da detecção.
 }
 ```
 
-`resolve` resolve o destino da solicitação de domínio para endereços IP.
+Resolve o domínio de destino para endereços IP.
 
 #### server
 
@@ -319,6 +321,14 @@ Especifica a tag do servidor DNS a ser usado em vez de selecioná-lo pelo roteam
 Estratégia de resolução DNS; valores disponíveis: `prefer_ipv4`, `prefer_ipv6`, `ipv4_only`, `ipv6_only`.
 
 `dns.strategy` é usado por padrão.
+
+#### route_only
+
+<Callout type="info" title="Desde o sing-box 1.15.0" />
+
+Usa os endereços IP resolvidos para o roteamento e envia o domínio de destino para proxies que oferecem suporte a isso.
+
+O proxy pode resolver o domínio para um endereço IP diferente.
 
 #### disable_cache
 

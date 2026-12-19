@@ -121,6 +121,11 @@ sing-box 1.15.0 থেকে TLS খণ্ডীকরণের পদ্ধত�
 </Tab>
 </Tabs>
 
+### Naive রিসিভ উইন্ডো মাইগ্রেট করুন [#migrate-naive-receive-windows]
+
+- HTTP/2-এর ক্ষেত্রে, `stream_receive_window`-এর মান `connection_receive_window`-এ কপি করুন, তারপর `stream_receive_window` অর্ধেক করুন।
+- QUIC-এর ক্ষেত্রে, `quic_session_receive_window`-এর নাম বদলে `connection_receive_window` করুন।
+
 ## 1.14.0
 
 ### macOS স্ট্যান্ডঅ্যালোন ক্লায়েন্টের ডেটা মাইগ্রেট করুন [#migrate-the-macos-standalone-client-data]

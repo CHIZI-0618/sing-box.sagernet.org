@@ -121,6 +121,11 @@ dan [`tls_fragment`](/configuration/route/rule_action/#tls_fragment).
 </Tab>
 </Tabs>
 
+### Pindahkan tetingkap terima Naive [#migrate-naive-receive-windows]
+
+- Bagi HTTP/2, salin nilai `stream_receive_window` ke `connection_receive_window`, kemudian kurangkan `stream_receive_window` kepada separuh.
+- Bagi QUIC, namakan semula `quic_session_receive_window` kepada `connection_receive_window`.
+
 ## 1.14.0
 
 ### Pindahkan data klien kendiri macOS [#migrate-the-macos-standalone-client-data]

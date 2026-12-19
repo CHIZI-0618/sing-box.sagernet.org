@@ -121,6 +121,11 @@ A sing-box 1.15.0 verziójától a TLS-darabolás módját a [`fragment`](/confi
 </Tab>
 </Tabs>
 
+### A Naive fogadási ablakok átállítása [#migrate-naive-receive-windows]
+
+- HTTP/2 esetén másolja át a `stream_receive_window` értékét a `connection_receive_window` beállításba, majd felezze meg a `stream_receive_window` értékét.
+- QUIC esetén nevezze át a `quic_session_receive_window` beállítást `connection_receive_window` névre.
+
 ## 1.14.0
 
 ### Az önálló macOS-kliens adatainak átköltöztetése [#migrate-the-macos-standalone-client-data]

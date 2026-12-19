@@ -4,6 +4,7 @@ title: اصول ایکشن
 
 <Callout type="info" title="sing-box 1.15.0 میں تبدیلیاں">
 
+- ➕ [resolve.route_only](#route_only)
 - ⚠️ [tls_fragment](#tls_fragment)
 - ⏳ [tls_record_fragment](#tls_record_fragment)
 
@@ -299,6 +300,7 @@ UDP کنکشنز کے لیے ٹائم آؤٹ۔
   "action": "resolve",
   "server": "",
   "strategy": "",
+  "route_only": false,
   "disable_cache": false,
   "disable_optimistic_cache": false,
   "rewrite_ttl": null,
@@ -307,7 +309,7 @@ UDP کنکشنز کے لیے ٹائم آؤٹ۔
 }
 ```
 
-`resolve` درخواست کی منزل کو ڈومین سے IP پتوں میں حل کرتا ہے۔
+`resolve` منزل کے ڈومین کو IP پتوں میں حل کرتا ہے۔
 
 #### server
 
@@ -318,6 +320,14 @@ DNS روٹنگ کے ذریعے انتخاب کرنے کے بجائے استعم�
 DNS حل کی حکمت عملی، دستیاب اقدار یہ ہیں: `prefer_ipv4`، `prefer_ipv6`، `ipv4_only`، `ipv6_only`۔
 
 ڈیفالٹ طور پر `dns.strategy` استعمال ہوگا۔
+
+#### route_only
+
+<Callout type="info" title="sing-box 1.15.0 سے" />
+
+روٹنگ کے لیے حل شدہ IP پتے استعمال کرتا ہے اور منزل کا ڈومین ان پراکسیز کو بھیجتا ہے جو اسے سپورٹ کرتی ہیں۔
+
+پراکسی ڈومین کو کسی مختلف IP پتے میں حل کر سکتی ہے۔
 
 #### disable_cache
 

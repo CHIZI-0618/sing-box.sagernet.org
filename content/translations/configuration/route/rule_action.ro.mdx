@@ -4,6 +4,7 @@ title: Acțiune de regulă
 
 <Callout type="info" title="Modificări în sing-box 1.15.0">
 
+- ➕ [resolve.route_only](#route_only)
 - ⚠️ [tls_fragment](#tls_fragment)
 - ⏳ [tls_record_fragment](#tls_record_fragment)
 
@@ -300,6 +301,7 @@ Implicit se folosește `300ms`.
   "action": "resolve",
   "server": "",
   "strategy": "",
+  "route_only": false,
   "disable_cache": false,
   "disable_optimistic_cache": false,
   "rewrite_ttl": null,
@@ -308,7 +310,7 @@ Implicit se folosește `300ms`.
 }
 ```
 
-`resolve` rezolvă destinația cererii din domeniu în adrese IP.
+Rezolvă domeniul de destinație în adrese IP.
 
 #### server
 
@@ -319,6 +321,14 @@ Specifică eticheta serverului DNS de utilizat în locul selectării prin rutare
 Strategia de rezolvare DNS; valorile disponibile sunt: `prefer_ipv4`, `prefer_ipv6`, `ipv4_only`, `ipv6_only`.
 
 Implicit se folosește `dns.strategy`.
+
+#### route_only
+
+<Callout type="info" title="Începând cu sing-box 1.15.0" />
+
+Folosește adresele IP rezolvate pentru rutare și trimite domeniul de destinație către proxy-urile care acceptă acest lucru.
+
+Proxy-ul poate rezolva domeniul la o altă adresă IP.
 
 #### disable_cache
 

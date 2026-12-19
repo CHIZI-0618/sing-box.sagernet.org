@@ -4,6 +4,7 @@ title: פעולת כלל
 
 <Callout type="info" title="שינויים ב-sing-box 1.15.0">
 
+- ➕ [resolve.route_only](#route_only)
 - ⚠️ [tls_fragment](#tls_fragment)
 - ⏳ [tls_record_fragment](#tls_record_fragment)
 
@@ -300,6 +301,7 @@ title: פעולת כלל
   "action": "resolve",
   "server": "",
   "strategy": "",
+  "route_only": false,
   "disable_cache": false,
   "disable_optimistic_cache": false,
   "rewrite_ttl": null,
@@ -308,7 +310,7 @@ title: פעולת כלל
 }
 ```
 
-‏`resolve` מתרגם את יעד הבקשה מדומיין לכתובות IP.
+מתרגם את דומיין היעד לכתובות IP.
 
 #### server
 
@@ -319,6 +321,14 @@ title: פעולת כלל
 אסטרטגיית תרגום DNS; הערכים הזמינים: `prefer_ipv4`, ‏`prefer_ipv6`, ‏`ipv4_only`, ‏`ipv6_only`.
 
 כברירת מחדל נעשה שימוש ב-`dns.strategy`.
+
+#### route_only
+
+<Callout type="info" title="החל מ-sing-box 1.15.0" />
+
+משתמש בכתובות ה-IP שהתקבלו לצורך ניתוב, ושולח את דומיין היעד לפרוקסים שתומכים בכך.
+
+הפרוקסי עשוי לתרגם את הדומיין לכתובת IP אחרת.
 
 #### disable_cache
 

@@ -121,6 +121,11 @@ configurarea `gvisor` sau `mixed` fără aceasta declanșează un avertisment de
 </Tab>
 </Tabs>
 
+### Migrarea ferestrelor de recepție Naive [#migrate-naive-receive-windows]
+
+- Pentru HTTP/2, copiați valoarea `stream_receive_window` în `connection_receive_window`, apoi înjumătățiți `stream_receive_window`.
+- Pentru QUIC, redenumiți `quic_session_receive_window` în `connection_receive_window`.
+
 ## 1.14.0
 
 ### Migrarea datelor clientului autonom pentru macOS [#migrate-the-macos-standalone-client-data]

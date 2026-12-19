@@ -4,6 +4,7 @@ title: ਨਿਯਮ ਐਕਸ਼ਨ
 
 <Callout type="info" title="sing-box 1.15.0 ਵਿੱਚ ਬਦਲਾਅ">
 
+- ➕ [resolve.route_only](#route_only)
 - ⚠️ [tls_fragment](#tls_fragment)
 - ⏳ [tls_record_fragment](#tls_record_fragment)
 
@@ -299,6 +300,7 @@ UDP ਕਨੈਕਸ਼ਨਾਂ ਲਈ ਟਾਈਮਆਊਟ।
   "action": "resolve",
   "server": "",
   "strategy": "",
+  "route_only": false,
   "disable_cache": false,
   "disable_optimistic_cache": false,
   "rewrite_ttl": null,
@@ -307,7 +309,7 @@ UDP ਕਨੈਕਸ਼ਨਾਂ ਲਈ ਟਾਈਮਆਊਟ।
 }
 ```
 
-`resolve` ਬੇਨਤੀ ਮੰਜ਼ਿਲ ਨੂੰ ਡੋਮੇਨ ਤੋਂ IP ਪਤਿਆਂ ਵਿੱਚ ਹੱਲ ਕਰਦਾ ਹੈ।
+`resolve` ਮੰਜ਼ਿਲ ਡੋਮੇਨ ਨੂੰ IP ਪਤਿਆਂ ਵਿੱਚ ਹੱਲ ਕਰਦਾ ਹੈ।
 
 #### server
 
@@ -318,6 +320,14 @@ DNS ਰੂਟਿੰਗ ਰਾਹੀਂ ਚੁਣਨ ਦੀ ਬਜਾਏ ਵਰ�
 DNS ਹੱਲ ਰਣਨੀਤੀ, ਉਪਲਬਧ ਮੁੱਲ ਹਨ: `prefer_ipv4`, `prefer_ipv6`, `ipv4_only`, `ipv6_only`।
 
 ਡਿਫ਼ੌਲਟ ਤੌਰ 'ਤੇ `dns.strategy` ਵਰਤਿਆ ਜਾਵੇਗਾ।
+
+#### route_only
+
+<Callout type="info" title="sing-box 1.15.0 ਤੋਂ" />
+
+ਰੂਟਿੰਗ ਲਈ ਹੱਲ ਕੀਤੇ IP ਪਤੇ ਵਰਤਦਾ ਹੈ ਅਤੇ ਮੰਜ਼ਿਲ ਡੋਮੇਨ ਨੂੰ ਉਹਨਾਂ ਪ੍ਰੌਕਸੀਆਂ ਨੂੰ ਭੇਜਦਾ ਹੈ ਜੋ ਇਸਦਾ ਸਮਰਥਨ ਕਰਦੀਆਂ ਹਨ।
+
+ਪ੍ਰੌਕਸੀ ਡੋਮੇਨ ਨੂੰ ਕਿਸੇ ਵੱਖਰੇ IP ਪਤੇ ਵਿੱਚ ਹੱਲ ਕਰ ਸਕਦੀ ਹੈ।
 
 #### disable_cache
 

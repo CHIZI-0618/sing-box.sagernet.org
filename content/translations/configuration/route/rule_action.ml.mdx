@@ -4,6 +4,7 @@ title: നിയമ പ്രവർത്തനം
 
 <Callout type="info" title="sing-box 1.15.0-ലെ മാറ്റങ്ങൾ">
 
+- ➕ [resolve.route_only](#route_only)
 - ⚠️ [tls_fragment](#tls_fragment)
 - ⏳ [tls_record_fragment](#tls_record_fragment)
 
@@ -290,6 +291,7 @@ Linux, macOS, Windows എന്നിവയിൽ മാത്രം പിന�
   "action": "resolve",
   "server": "",
   "strategy": "",
+  "route_only": false,
   "disable_cache": false,
   "disable_optimistic_cache": false,
   "rewrite_ttl": null,
@@ -298,7 +300,7 @@ Linux, macOS, Windows എന്നിവയിൽ മാത്രം പിന�
 }
 ```
 
-`resolve` അഭ്യർത്ഥനയുടെ ലക്ഷ്യസ്ഥാനം ഡൊമെയ്നിൽ നിന്ന് IP വിലാസങ്ങളിലേക്ക് റിസോൾവ് ചെയ്യുന്നു.
+ലക്ഷ്യസ്ഥാന ഡൊമെയ്ൻ IP വിലാസങ്ങളിലേക്ക് റിസോൾവ് ചെയ്യുക.
 
 #### server
 
@@ -309,6 +311,14 @@ DNS റൂട്ടിംഗിലൂടെ തിരഞ്ഞെടുക്ക
 DNS റെസല്യൂഷൻ തന്ത്രം, ലഭ്യമായ മൂല്യങ്ങൾ: `prefer_ipv4`, `prefer_ipv6`, `ipv4_only`, `ipv6_only`.
 
 ഡിഫോൾട്ടായി `dns.strategy` ഉപയോഗിക്കുന്നു.
+
+#### route_only
+
+<Callout type="info" title="sing-box 1.15.0 മുതൽ" />
+
+റൂട്ടിംഗിനായി റിസോൾവ് ചെയ്ത IP വിലാസങ്ങൾ ഉപയോഗിക്കുകയും, ഇത് പിന്തുണയ്ക്കുന്ന പ്രോക്സികളിലേക്ക് ലക്ഷ്യസ്ഥാന ഡൊമെയ്ൻ അയയ്ക്കുകയും ചെയ്യുക.
+
+പ്രോക്സി ഡൊമെയ്‌നിനെ മറ്റൊരു IP വിലാസത്തിലേക്ക് റിസോൾവ് ചെയ്തേക്കാം.
 
 #### disable_cache
 

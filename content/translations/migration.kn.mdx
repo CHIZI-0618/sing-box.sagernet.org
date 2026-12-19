@@ -119,6 +119,11 @@ sing-box 1.15.0 ರಿಂದ, TLS ವಿಭಜನೆ ವಿಧಾನವನ್ನ
 </Tab>
 </Tabs>
 
+### Naive ರಿಸೀವ್ ವಿಂಡೋಗಳನ್ನು ವಲಸೆ ಮಾಡಿ [#migrate-naive-receive-windows]
+
+- HTTP/2 ಗಾಗಿ, `stream_receive_window` ನ ಮೌಲ್ಯವನ್ನು `connection_receive_window` ಗೆ ನಕಲಿಸಿ, ನಂತರ `stream_receive_window` ಅನ್ನು ಅರ್ಧಕ್ಕೆ ಇಳಿಸಿ.
+- QUIC ಗಾಗಿ, `quic_session_receive_window` ಅನ್ನು `connection_receive_window` ಎಂದು ಮರುಹೆಸರಿಸಿ.
+
 ## 1.14.0
 
 ### macOS ಸ್ಟ್ಯಾಂಡ್‌ಅಲೋನ್ ಕ್ಲೈಂಟ್ ಡೇಟಾ ವಲಸೆ ಮಾಡಿ [#migrate-the-macos-standalone-client-data]

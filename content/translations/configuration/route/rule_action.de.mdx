@@ -4,6 +4,7 @@ title: Regelaktion
 
 <Callout type="info" title="Änderungen in sing-box 1.15.0">
 
+- ➕ [resolve.route_only](#route_only)
 - ⚠️ [tls_fragment](#tls_fragment)
 - ⏳ [tls_record_fragment](#tls_record_fragment)
 
@@ -299,6 +300,7 @@ Standardmäßig wird `300ms` verwendet.
   "action": "resolve",
   "server": "",
   "strategy": "",
+  "route_only": false,
   "disable_cache": false,
   "disable_optimistic_cache": false,
   "rewrite_ttl": null,
@@ -307,7 +309,7 @@ Standardmäßig wird `300ms` verwendet.
 }
 ```
 
-`resolve` löst das Anfrageziel von einer Domain in IP-Adressen auf.
+Löst die Zieldomain in IP-Adressen auf.
 
 #### server
 
@@ -318,6 +320,14 @@ Gibt den Tag des zu verwendenden DNS-Servers an, statt ihn über das DNS-Routing
 DNS-Auflösungsstrategie; verfügbare Werte: `prefer_ipv4`, `prefer_ipv6`, `ipv4_only`, `ipv6_only`.
 
 Standardmäßig wird `dns.strategy` verwendet.
+
+#### route_only
+
+<Callout type="info" title="Seit sing-box 1.15.0" />
+
+Verwendet die aufgelösten IP-Adressen für das Routing und sendet die Zieldomain an Proxys, die dies unterstützen.
+
+Der Proxy kann die Domain in eine andere IP-Adresse auflösen.
 
 #### disable_cache
 

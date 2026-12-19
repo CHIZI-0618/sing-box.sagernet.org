@@ -121,6 +121,11 @@ ja [`tls_fragment`](/configuration/route/rule_action/#tls_fragment).
 </Tab>
 </Tabs>
 
+### Siirrä Naive-vastaanottoikkunat [#migrate-naive-receive-windows]
+
+- HTTP/2: kopioi `stream_receive_window`-arvo kenttään `connection_receive_window` ja puolita sitten `stream_receive_window`.
+- QUIC: nimeä `quic_session_receive_window` uudelleen muotoon `connection_receive_window`.
+
 ## 1.14.0
 
 ### Siirrä macOS:n erillisen asiakasohjelman tiedot [#migrate-the-macos-standalone-client-data]

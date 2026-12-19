@@ -121,6 +121,11 @@ sing-box 1.15.0 سے، TLS فریگمنٹیشن کے طریقے [`fragment`](/co
 </Tab>
 </Tabs>
 
+### Naive وصولی ونڈوز منتقل کریں [#migrate-naive-receive-windows]
+
+- HTTP/2 کے لیے، `stream_receive_window` کی قدر `connection_receive_window` میں کاپی کریں، پھر `stream_receive_window` کو آدھا کریں۔
+- QUIC کے لیے، `quic_session_receive_window` کا نام بدل کر `connection_receive_window` کریں۔
+
 ## 1.14.0
 
 ### macOS اسٹینڈ الون کلائنٹ ڈیٹا منتقل کریں [#migrate-the-macos-standalone-client-data]

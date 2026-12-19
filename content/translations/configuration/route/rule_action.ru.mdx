@@ -4,6 +4,7 @@ title: Действие правила
 
 <Callout type="info" title="Изменения в sing-box 1.15.0">
 
+- ➕ [resolve.route_only](#route_only)
 - ⚠️ [tls_fragment](#tls_fragment)
 - ⏳ [tls_record_fragment](#tls_record_fragment)
 
@@ -300,6 +301,7 @@ title: Действие правила
   "action": "resolve",
   "server": "",
   "strategy": "",
+  "route_only": false,
   "disable_cache": false,
   "disable_optimistic_cache": false,
   "rewrite_ttl": null,
@@ -308,7 +310,7 @@ title: Действие правила
 }
 ```
 
-`resolve` разрешает домен назначения запроса в IP-адреса.
+Разрешает домен назначения в IP-адреса.
 
 #### server
 
@@ -319,6 +321,14 @@ title: Действие правила
 Стратегия разрешения DNS, доступные значения: `prefer_ipv4`, `prefer_ipv6`, `ipv4_only`, `ipv6_only`.
 
 По умолчанию используется `dns.strategy`.
+
+#### route_only
+
+<Callout type="info" title="Начиная с sing-box 1.15.0" />
+
+Использовать полученные IP-адреса для маршрутизации и передавать домен назначения прокси, которые это поддерживают.
+
+Прокси может разрешить домен в другой IP-адрес.
 
 #### disable_cache
 

@@ -121,6 +121,11 @@ sing-box 1.15.0以降、TLSの断片化方式は[`fragment`](/configuration/shar
 </Tab>
 </Tabs>
 
+### Naive受信ウインドウの移行
+
+- HTTP/2では、`stream_receive_window`の値を`connection_receive_window`にコピーしてから、`stream_receive_window`を半分にしてください。
+- QUICでは、`quic_session_receive_window`の名前を`connection_receive_window`に変更してください。
+
 ## 1.14.0
 
 ### macOSスタンドアロンクライアントのデータの移行

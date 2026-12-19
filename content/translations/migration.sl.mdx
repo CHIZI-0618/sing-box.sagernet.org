@@ -121,6 +121,11 @@ in [`tls_fragment`](/configuration/route/rule_action/#tls_fragment).
 </Tab>
 </Tabs>
 
+### Selitev sprejemnih oken za Naive [#migrate-naive-receive-windows]
+
+- Za HTTP/2 kopirajte vrednost `stream_receive_window` v `connection_receive_window`, nato `stream_receive_window` razpolovite.
+- Za QUIC preimenujte `quic_session_receive_window` v `connection_receive_window`.
+
 ## 1.14.0
 
 ### Selitev podatkov samostojnega odjemalca za macOS [#migrate-the-macos-standalone-client-data]

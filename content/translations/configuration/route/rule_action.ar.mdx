@@ -4,6 +4,7 @@ title: إجراء القاعدة
 
 <Callout type="info" title="التغييرات في sing-box 1.15.0">
 
+- ➕ [resolve.route_only](#route_only)
 - ⚠️ [tls_fragment](#tls_fragment)
 - ⏳ [tls_record_fragment](#tls_record_fragment)
 
@@ -300,6 +301,7 @@ title: إجراء القاعدة
   "action": "resolve",
   "server": "",
   "strategy": "",
+  "route_only": false,
   "disable_cache": false,
   "disable_optimistic_cache": false,
   "rewrite_ttl": null,
@@ -308,7 +310,7 @@ title: إجراء القاعدة
 }
 ```
 
-يحلّل `resolve` وجهة الطلب من نطاق إلى عناوين IP.
+يحلّل `resolve` نطاق الوجهة إلى عناوين IP.
 
 #### server
 
@@ -319,6 +321,14 @@ title: إجراء القاعدة
 استراتيجية تحليل DNS، والقيم المتاحة: `prefer_ipv4` و`prefer_ipv6` و`ipv4_only` و`ipv6_only`.
 
 يُستخدم `dns.strategy` افتراضيًا.
+
+#### route_only
+
+<Callout type="info" title="منذ sing-box 1.15.0" />
+
+استخدام عناوين IP المحلولة للتوجيه، مع إرسال نطاق الوجهة إلى الوكلاء التي تدعم ذلك.
+
+قد يحلّل الوكيل النطاق إلى عنوان IP مختلف.
 
 #### disable_cache
 

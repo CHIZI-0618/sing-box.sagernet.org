@@ -4,6 +4,7 @@ title: রুল অ্যাকশন
 
 <Callout type="info" title="sing-box 1.15.0-এ পরিবর্তন">
 
+- ➕ [resolve.route_only](#route_only)
 - ⚠️ [tls_fragment](#tls_fragment)
 - ⏳ [tls_record_fragment](#tls_record_fragment)
 
@@ -298,6 +299,7 @@ UDP সংযোগের টাইমআউট।
   "action": "resolve",
   "server": "",
   "strategy": "",
+  "route_only": false,
   "disable_cache": false,
   "disable_optimistic_cache": false,
   "rewrite_ttl": null,
@@ -306,7 +308,7 @@ UDP সংযোগের টাইমআউট।
 }
 ```
 
-`resolve` রিকোয়েস্টের গন্তব্যকে ডোমেইন থেকে IP অ্যাড্রেসে রিজলভ করে।
+`resolve` গন্তব্য ডোমেইনকে IP অ্যাড্রেসে রিজলভ করে।
 
 #### server
 
@@ -317,6 +319,14 @@ DNS রাউটিংয়ের মাধ্যমে নির্বাচ�
 DNS রিজলিউশন স্ট্র্যাটেজি; উপলব্ধ মানগুলি হলো: `prefer_ipv4`, `prefer_ipv6`, `ipv4_only`, `ipv6_only`।
 
 ডিফল্টভাবে `dns.strategy` ব্যবহার করা হবে।
+
+#### route_only
+
+<Callout type="info" title="sing-box 1.15.0 থেকে" />
+
+রাউটিংয়ের জন্য রিজলভ করা IP অ্যাড্রেস ব্যবহার করে এবং যেসব প্রক্সি এটি সমর্থন করে সেগুলোতে গন্তব্য ডোমেইন পাঠায়।
+
+প্রক্সি ডোমেইনটিকে ভিন্ন IP অ্যাড্রেসে রিজলভ করতে পারে।
 
 #### disable_cache
 

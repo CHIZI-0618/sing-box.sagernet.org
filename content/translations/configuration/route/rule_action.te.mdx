@@ -4,6 +4,7 @@ title: నియమ చర్య
 
 <Callout type="info" title="sing-box 1.15.0 లో మార్పులు">
 
+- ➕ [resolve.route_only](#route_only)
 - ⚠️ [tls_fragment](#tls_fragment)
 - ⏳ [tls_record_fragment](#tls_record_fragment)
 
@@ -290,6 +291,7 @@ Linux, macOS మరియు Windows లో మాత్రమే మద్ద�
   "action": "resolve",
   "server": "",
   "strategy": "",
+  "route_only": false,
   "disable_cache": false,
   "disable_optimistic_cache": false,
   "rewrite_ttl": null,
@@ -298,7 +300,7 @@ Linux, macOS మరియు Windows లో మాత్రమే మద్ద�
 }
 ```
 
-`resolve` అభ్యర్థన గమ్యస్థానాన్ని డొమైన్ నుండి IP అడ్రస్‌లకు పరిష్కరిస్తుంది.
+గమ్యస్థాన డొమైన్‌ను IP అడ్రస్‌లకు పరిష్కరించండి.
 
 #### server
 
@@ -309,6 +311,14 @@ DNS రూటింగ్ ద్వారా ఎంచుకోవడాని�
 DNS పరిష్కార వ్యూహం; అందుబాటులో ఉన్న విలువలు: `prefer_ipv4`, `prefer_ipv6`, `ipv4_only`, `ipv6_only`.
 
 డిఫాల్ట్‌గా `dns.strategy` ఉపయోగించబడుతుంది.
+
+#### route_only
+
+<Callout type="info" title="sing-box 1.15.0 నుండి" />
+
+రూటింగ్ కోసం పరిష్కరించిన IP అడ్రస్‌లను ఉపయోగించండి మరియు దీనికి మద్దతిచ్చే ప్రాక్సీలకు గమ్యస్థాన డొమైన్‌ను పంపండి.
+
+ప్రాక్సీ డొమైన్‌ను వేరే IP అడ్రస్‌కు పరిష్కరించవచ్చు.
 
 #### disable_cache
 

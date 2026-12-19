@@ -4,6 +4,7 @@ title: விதிச் செயல்
 
 <Callout type="info" title="sing-box 1.15.0 இல் மாற்றங்கள்">
 
+- ➕ [resolve.route_only](#route_only)
 - ⚠️ [tls_fragment](#tls_fragment)
 - ⏳ [tls_record_fragment](#tls_record_fragment)
 
@@ -290,6 +291,7 @@ Linux, macOS மற்றும் Windows இல் மட்டுமே ஆ�
   "action": "resolve",
   "server": "",
   "strategy": "",
+  "route_only": false,
   "disable_cache": false,
   "disable_optimistic_cache": false,
   "rewrite_ttl": null,
@@ -298,7 +300,7 @@ Linux, macOS மற்றும் Windows இல் மட்டுமே ஆ�
 }
 ```
 
-`resolve` கோரிக்கை இலக்கை டொமைனிலிருந்து IP முகவரிகளுக்குத் தீர்க்கிறது.
+இலக்கு டொமைனை IP முகவரிகளுக்குத் தீர்க்கவும்.
 
 #### server
 
@@ -309,6 +311,14 @@ DNS ரூட்டிங் வழியாகத் தேர்ந்தெ�
 DNS தீர்வு உத்தி; கிடைக்கும் மதிப்புகள்: `prefer_ipv4`, `prefer_ipv6`, `ipv4_only`, `ipv6_only`.
 
 இயல்புநிலையாக `dns.strategy` பயன்படுத்தப்படும்.
+
+#### route_only
+
+<Callout type="info" title="sing-box 1.15.0 முதல்" />
+
+ரூட்டிங்கிற்குத் தீர்க்கப்பட்ட IP முகவரிகளைப் பயன்படுத்தி, இதை ஆதரிக்கும் ப்ராக்ஸிகளுக்கு இலக்கு டொமைனை அனுப்பவும்.
+
+ப்ராக்ஸி அந்த டொமைனை வேறொரு IP முகவரிக்குத் தீர்க்கக்கூடும்.
 
 #### disable_cache
 

@@ -118,6 +118,11 @@ sing-box 1.15.0 sürümünden itibaren TLS parçalama yöntemleri [`fragment`](/
 </Tab>
 </Tabs>
 
+### Naive alım pencerelerini geçirme [#migrate-naive-receive-windows]
+
+- HTTP/2 için `stream_receive_window` değerini `connection_receive_window` alanına kopyalayın, ardından `stream_receive_window` değerini yarıya indirin.
+- QUIC için `quic_session_receive_window` alanını `connection_receive_window` olarak yeniden adlandırın.
+
 ## 1.14.0
 
 ### macOS bağımsız istemci verilerini geçirme [#migrate-the-macos-standalone-client-data]

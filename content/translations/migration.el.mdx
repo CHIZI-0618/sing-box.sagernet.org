@@ -118,6 +118,11 @@ title: Μετεγκατάσταση
 </Tab>
 </Tabs>
 
+### Μετεγκατάσταση παραθύρων λήψης Naive [#migrate-naive-receive-windows]
+
+- Για το HTTP/2, αντιγράψτε την τιμή του `stream_receive_window` στο `connection_receive_window` και, στη συνέχεια, υποδιπλασιάστε το `stream_receive_window`.
+- Για το QUIC, μετονομάστε το `quic_session_receive_window` σε `connection_receive_window`.
+
 ## 1.14.0
 
 ### Μετεγκατάσταση δεδομένων αυτόνομου προγράμματος-πελάτη macOS [#migrate-the-macos-standalone-client-data]

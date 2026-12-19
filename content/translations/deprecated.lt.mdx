@@ -29,6 +29,12 @@ yra nebenaudotinos; žr. [Perkėlimas](/migration/#migrate-tls-fragmentation-opt
 
 Senieji formatai bus pašalinti sing-box 1.17.0 versijoje.
 
+#### Naive `quic_session_receive_window` parinktis [#naive-quic_session_receive_window-option]
+
+[Naive išeinančiojo ryšio](/configuration/outbound/naive/#quic_session_receive_window) parinktis `quic_session_receive_window`
+yra nebenaudotina ir bus pašalinta sing-box 1.17.0 versijoje.
+Vietoj jos naudokite `connection_receive_window`. Žr. [Perkėlimas](/migration/#migrate-naive-receive-windows).
+
 ## 1.14.10
 
 #### CCM ir OCM paslaugos

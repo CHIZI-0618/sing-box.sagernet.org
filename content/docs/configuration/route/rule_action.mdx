@@ -4,6 +4,7 @@ title: Rule Action
 
 <Callout type="info" title="Changes in sing-box 1.15.0">
 
+- ➕ [resolve.route_only](#route_only)
 - ⚠️ [tls_fragment](#tls_fragment)
 - ⏳ [tls_record_fragment](#tls_record_fragment)
 
@@ -300,6 +301,7 @@ Timeout for sniffing.
   "action": "resolve",
   "server": "",
   "strategy": "",
+  "route_only": false,
   "disable_cache": false,
   "disable_optimistic_cache": false,
   "rewrite_ttl": null,
@@ -308,7 +310,7 @@ Timeout for sniffing.
 }
 ```
 
-`resolve` resolve request destination from domain to IP addresses.
+Resolve the destination domain to IP addresses.
 
 #### server
 
@@ -319,6 +321,14 @@ Specifies DNS server tag to use instead of selecting through DNS routing.
 DNS resolution strategy, available values are: `prefer_ipv4`, `prefer_ipv6`, `ipv4_only`, `ipv6_only`.
 
 `dns.strategy` will be used by default.
+
+#### route_only
+
+<Callout type="info" title="Since sing-box 1.15.0" />
+
+Use the resolved IP addresses for routing and send the destination domain to proxies that support it.
+
+The proxy may resolve the domain to a different IP address.
 
 #### disable_cache
 

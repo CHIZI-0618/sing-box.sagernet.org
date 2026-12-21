@@ -20,7 +20,8 @@ title: MASQUEサーバ
     {
       "username": "",
       "password": "",
-      "address": []
+      "address": [],
+      "allowed_routes": []
     }
   ],
   "tls": {},
@@ -66,7 +67,17 @@ title: MASQUEサーバ
 
 ### users.address
 
-このユーザー用に予約する [address](#address) 内の IP プレフィックスのリスト。
+このユーザ用に予約する[address](#address)内のIPプレフィックスのリスト。
+
+### users.allowed_routes
+
+ユーザがサーバにアドバタイズできるIPプレフィックスのリスト。
+
+アドバタイズされたルートは、トンネルネットワークを除くこれらのプレフィックスの範囲に制限されます。
+
+デフォルトでは、アドバタイズされたルートは受け入れられません。
+
+プレフィックスは[address](#address)の範囲内にあってはならず、ほかのユーザのプレフィックスと重複してもいけません。
 
 ### tls
 

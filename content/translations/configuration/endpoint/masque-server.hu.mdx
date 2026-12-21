@@ -20,7 +20,8 @@ A `masque-server` végpont egy HTTP feletti IP-proxyzás ([RFC 9484](https://dat
     {
       "username": "",
       "password": "",
-      "address": []
+      "address": [],
+      "allowed_routes": []
     }
   ],
   "tls": {},
@@ -67,6 +68,16 @@ Ha üres, nincs szükség hitelesítésre.
 ### users.address
 
 A felhasználónak fenntartott, [address](#address) tartományba eső IP-előtagok listája.
+
+### users.allowed_routes
+
+Azoknak az IP-előtagoknak a listája, amelyeket a felhasználó meghirdethet a kiszolgálónak.
+
+A meghirdetett útvonalak ezekre az előtagokra korlátozódnak, az alagúthálózat kivételével.
+
+Alapértelmezés szerint a kiszolgáló nem fogad el meghirdetett útvonalakat.
+
+Az előtagok nem eshetnek az [address](#address) tartományába, és nem lehetnek átfedésben más felhasználók előtagjaival.
 
 ### tls
 

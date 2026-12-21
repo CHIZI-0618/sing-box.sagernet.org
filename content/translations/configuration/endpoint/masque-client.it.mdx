@@ -134,7 +134,9 @@ Il client accetta i pacchetti destinati a questi prefissi oltre a quelli di [adv
 
 Elenco dei prefissi IP da annunciare al server.
 
-Il server instraderà il traffico per questi prefissi verso questo endpoint, dove viene gestito come traffico in ingresso.
+Il server instrada il traffico per i prefissi accettati verso questo endpoint, dove viene gestito come traffico in ingresso.
+
+I server sing-box accettano solo i prefissi consentiti da [users.allowed_routes](/configuration/endpoint/masque-server/#usersallowed_routes).
 
 ### system
 

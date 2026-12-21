@@ -20,7 +20,8 @@ title: שרת MASQUE
     {
       "username": "",
       "password": "",
-      "address": []
+      "address": [],
+      "allowed_routes": []
     }
   ],
   "tls": {},
@@ -67,6 +68,16 @@ title: שרת MASQUE
 ### users.address
 
 רשימת קידומות IP בתוך [address](#address) השמורות למשתמש.
+
+### users.allowed_routes
+
+רשימת קידומות IP שהמשתמש רשאי לפרסם לשרת.
+
+נתיבים מפורסמים מוגבלים לקידומות אלו, למעט רשת המנהרה.
+
+כברירת מחדל, לא מתקבלים נתיבים מפורסמים.
+
+אסור שהקידומות יהיו בתוך [address](#address) או יחפפו לקידומות של משתמשים אחרים.
 
 ### tls
 

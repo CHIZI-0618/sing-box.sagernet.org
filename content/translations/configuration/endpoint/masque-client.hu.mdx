@@ -134,7 +134,9 @@ A kliens az [advertise_routes](#advertise_routes) mellett az ezekre az előtagok
 
 A kiszolgálónak meghirdetendő IP-előtagok listája.
 
-A kiszolgáló az ezekre az előtagokra irányuló forgalmat ebbe a végpontba irányítja, ahol az bejövő forgalomként kerül kezelésre.
+A kiszolgáló az elfogadott előtagokra irányuló forgalmat ebbe a végpontba irányítja, ahol az bejövő forgalomként kerül kezelésre.
+
+A sing-box kiszolgálók csak a [users.allowed_routes](/configuration/endpoint/masque-server/#usersallowed_routes) által engedélyezett előtagokat fogadják el.
 
 ### system
 

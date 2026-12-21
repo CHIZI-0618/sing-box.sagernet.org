@@ -20,7 +20,8 @@ title: MASQUE Server
     {
       "username": "",
       "password": "",
-      "address": []
+      "address": [],
+      "allowed_routes": []
     }
   ],
   "tls": {},
@@ -67,6 +68,16 @@ No authentication required if empty.
 ### users.address
 
 List of IP prefixes within [address](#address) reserved for the user.
+
+### users.allowed_routes
+
+List of IP prefixes the user is allowed to advertise to the server.
+
+Advertised routes are restricted to these prefixes, excluding the tunnel network.
+
+No advertised routes are accepted by default.
+
+Prefixes must not be within [address](#address) or overlap with those of other users.
 
 ### tls
 

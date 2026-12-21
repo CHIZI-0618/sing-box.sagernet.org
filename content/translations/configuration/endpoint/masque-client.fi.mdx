@@ -134,7 +134,9 @@ Asiakas hyväksyy näihin etuliitteisiin osoitetut paketit [advertise_routes](#a
 
 Luettelo palvelimelle mainostettavista IP-etuliitteistä.
 
-Palvelin reitittää näiden etuliitteiden liikenteen tähän päätepisteeseen, jossa sitä käsitellään saapuvana liikenteenä.
+Palvelin reitittää hyväksyttyjen etuliitteiden liikenteen tähän päätepisteeseen, jossa sitä käsitellään saapuvana liikenteenä.
+
+sing-box-palvelimet hyväksyvät vain etuliitteet, jotka [users.allowed_routes](/configuration/endpoint/masque-server/#usersallowed_routes) sallii.
 
 ### system
 

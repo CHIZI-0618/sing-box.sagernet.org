@@ -134,7 +134,9 @@ De client accepteert pakketten voor deze prefixen naast [advertise_routes](#adve
 
 Lijst met IP-prefixen om aan de server te adverteren.
 
-De server routeert verkeer voor deze prefixen naar dit eindpunt, waar het als inkomend verkeer wordt afgehandeld.
+De server routeert verkeer voor geaccepteerde prefixen naar dit eindpunt, waar het als inkomend verkeer wordt afgehandeld.
+
+sing-box-servers accepteren alleen prefixen die zijn toegestaan door [users.allowed_routes](/configuration/endpoint/masque-server/#usersallowed_routes).
 
 ### system
 

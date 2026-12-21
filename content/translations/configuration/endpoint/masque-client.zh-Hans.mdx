@@ -134,7 +134,9 @@ HTTP/3 需要 TLS。
 
 向服务器声明的 IP 前缀列表。
 
-服务器会把发往这些前缀的流量路由到此端点，并将其作为入站流量处理。
+服务器会把发往已接受前缀的流量路由到此端点，并将其作为入站流量处理。
+
+sing-box 服务器仅接受 [users.allowed_routes](/configuration/endpoint/masque-server/#usersallowed_routes) 允许的前缀。
 
 ### system
 

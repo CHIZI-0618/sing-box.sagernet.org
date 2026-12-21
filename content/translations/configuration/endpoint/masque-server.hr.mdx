@@ -20,7 +20,8 @@ Krajnja točka `masque-server` je poslužitelj za IP proxy preko HTTP-a ([RFC 94
     {
       "username": "",
       "password": "",
-      "address": []
+      "address": [],
+      "allowed_routes": []
     }
   ],
   "tls": {},
@@ -67,6 +68,16 @@ Ako je prazno, autentifikacija nije potrebna.
 ### users.address
 
 Popis IP prefiksa unutar [address](#address) rezerviranih za korisnika.
+
+### users.allowed_routes
+
+Popis IP prefiksa koje korisnik smije oglašavati poslužitelju.
+
+Oglašene rute ograničene su na te prefikse, uz izuzetak mreže tunela.
+
+Prema zadanim postavkama ne prihvaća se nijedna oglašena ruta.
+
+Prefiksi ne smiju biti unutar [address](#address) niti se preklapati s prefiksima drugih korisnika.
 
 ### tls
 

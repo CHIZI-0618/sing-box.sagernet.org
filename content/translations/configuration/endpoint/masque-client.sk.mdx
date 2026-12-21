@@ -134,7 +134,9 @@ Klient prijíma pakety určené pre tieto prefixy navyše k [advertise_routes](#
 
 Zoznam IP prefixov oznamovaných serveru.
 
-Server bude smerovať prevádzku pre tieto prefixy do tohto koncového bodu, kde sa spracuje ako prichádzajúca prevádzka.
+Server smeruje prevádzku pre prijaté prefixy do tohto koncového bodu, kde sa spracuje ako prichádzajúca prevádzka.
+
+Servery sing-box prijímajú iba prefixy povolené v [users.allowed_routes](/configuration/endpoint/masque-server/#usersallowed_routes).
 
 ### system
 

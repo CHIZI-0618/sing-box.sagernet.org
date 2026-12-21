@@ -20,7 +20,8 @@ title: MASQUE 伺服器
     {
       "username": "",
       "password": "",
-      "address": []
+      "address": [],
+      "allowed_routes": []
     }
   ],
   "tls": {},
@@ -67,6 +68,16 @@ HTTP 使用者，透過 `Authorization` 標頭驗證。
 ### users.address
 
 為該使用者保留的 [address](#address) 範圍內 IP 前綴清單。
+
+### users.allowed_routes
+
+允許該使用者向伺服器通告的 IP 前綴清單。
+
+通告的路由會被限制在這些前綴範圍內，並排除通道網路。
+
+預設不接受任何通告的路由。
+
+前綴不得位於 [address](#address) 範圍內，也不得與其他使用者的前綴重疊。
 
 ### tls
 

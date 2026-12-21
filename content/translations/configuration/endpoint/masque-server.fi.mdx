@@ -20,7 +20,8 @@ title: MASQUE-palvelin
     {
       "username": "",
       "password": "",
-      "address": []
+      "address": [],
+      "allowed_routes": []
     }
   ],
   "tls": {},
@@ -67,6 +68,16 @@ Todennusta ei vaadita, jos kenttä on tyhjä.
 ### users.address
 
 Luettelo [address](#address)-alueeseen kuuluvista IP-etuliitteistä, jotka on varattu käyttäjälle.
+
+### users.allowed_routes
+
+Luettelo IP-etuliitteistä, joita käyttäjä saa mainostaa palvelimelle.
+
+Mainostetut reitit rajataan näihin etuliitteisiin, pois lukien tunneliverkko.
+
+Oletuksena mainostettuja reittejä ei hyväksytä.
+
+Etuliitteet eivät saa kuulua [address](#address)-alueeseen eivätkä olla päällekkäisiä muiden käyttäjien etuliitteiden kanssa.
 
 ### tls
 

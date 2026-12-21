@@ -130,7 +130,9 @@ HTTP/3 必須設定。
 
 要向伺服器通告的 IP 前綴列表。
 
-伺服器會將這些前綴的流量路由至此端點，並作為入站流量處理。
+伺服器會將獲接受前綴的流量路由至此端點，並作為入站流量處理。
+
+sing-box 伺服器只接受 [users.allowed_routes](/configuration/endpoint/masque-server/#usersallowed_routes) 允許的前綴。
 
 ### system
 

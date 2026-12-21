@@ -20,7 +20,8 @@ title: MASQUE serveris
     {
       "username": "",
       "password": "",
-      "address": []
+      "address": [],
+      "allowed_routes": []
     }
   ],
   "tls": {},
@@ -67,6 +68,16 @@ Jei tuščia, autentifikacija nereikalinga.
 ### users.address
 
 Naudotojui rezervuotų IP prefiksų, esančių [address](#address) ribose, sąrašas.
+
+### users.allowed_routes
+
+IP prefiksų, kuriuos naudotojui leidžiama skelbti serveriui, sąrašas.
+
+Skelbiami maršrutai apribojami šiais prefiksais, išskyrus tunelio tinklą.
+
+Pagal numatytuosius nustatymus skelbiami maršrutai nepriimami.
+
+Prefiksai negali būti [address](#address) ribose arba persidengti su kitų naudotojų prefiksais.
 
 ### tls
 

@@ -20,7 +20,8 @@ Končna točka `masque-server` je strežnik za posredovanje IP prek HTTP ([RFC 9
     {
       "username": "",
       "password": "",
-      "address": []
+      "address": [],
+      "allowed_routes": []
     }
   ],
   "tls": {},
@@ -67,6 +68,16 @@ Uporabniki HTTP, preverjeni z glavo `Authorization`.
 ### users.address
 
 Seznam predpon IP znotraj [address](#address), rezerviranih za uporabnika.
+
+### users.allowed_routes
+
+Seznam predpon IP, ki jih uporabnik sme oglaševati strežniku.
+
+Oglaševane poti so omejene na te predpone, pri čemer je omrežje tunela izključeno.
+
+Privzeto se ne sprejme nobena oglaševana pot.
+
+Predpone ne smejo biti znotraj [address](#address) in se ne smejo prekrivati s predponami drugih uporabnikov.
 
 ### tls
 

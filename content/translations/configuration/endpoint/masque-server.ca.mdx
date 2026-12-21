@@ -20,7 +20,8 @@ El punt final `masque-server` és un servidor intermediari IP sobre HTTP ([RFC 9
     {
       "username": "",
       "password": "",
-      "address": []
+      "address": [],
+      "allowed_routes": []
     }
   ],
   "tls": {},
@@ -67,6 +68,16 @@ Si és buit, no cal autenticació.
 ### users.address
 
 Llista de prefixos IP dins d’[address](#address) reservats per a l’usuari.
+
+### users.allowed_routes
+
+Llista de prefixos IP que l’usuari pot anunciar al servidor.
+
+Les rutes anunciades es limiten a aquests prefixos, excloent-ne la xarxa del túnel.
+
+Per defecte, no s’accepta cap ruta anunciada.
+
+Els prefixos no poden estar dins d’[address](#address) ni encavalcar-se amb els d’altres usuaris.
 
 ### tls
 

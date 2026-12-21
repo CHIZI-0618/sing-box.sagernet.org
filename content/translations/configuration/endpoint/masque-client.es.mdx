@@ -134,7 +134,9 @@ El cliente acepta los paquetes destinados a estos prefijos además de a [adverti
 
 Lista de prefijos IP que se anuncian al servidor.
 
-El servidor enruta el tráfico de estos prefijos a este endpoint, donde se gestiona como tráfico entrante.
+El servidor enruta el tráfico de los prefijos aceptados a este endpoint, donde se gestiona como tráfico entrante.
+
+Los servidores sing-box solo aceptan los prefijos permitidos por [users.allowed_routes](/configuration/endpoint/masque-server/#usersallowed_routes).
 
 ### system
 

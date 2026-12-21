@@ -133,7 +133,9 @@ Der Client akzeptiert zusätzlich zu [advertise_routes](#advertise_routes) Paket
 
 Liste der IP-Präfixe, die dem Server angekündigt werden.
 
-Der Server leitet Datenverkehr für diese Präfixe an diesen Endpunkt, wo er als eingehender Datenverkehr behandelt wird.
+Der Server leitet Datenverkehr für akzeptierte Präfixe an diesen Endpunkt, wo er als eingehender Datenverkehr behandelt wird.
+
+sing-box-Server akzeptieren nur Präfixe, die durch [users.allowed_routes](/configuration/endpoint/masque-server/#usersallowed_routes) erlaubt sind.
 
 ### system
 

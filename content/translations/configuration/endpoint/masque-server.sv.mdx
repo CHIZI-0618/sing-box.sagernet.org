@@ -20,7 +20,8 @@ Slutpunkten `masque-server` är en server för IP-proxy över HTTP ([RFC 9484](h
     {
       "username": "",
       "password": "",
-      "address": []
+      "address": [],
+      "allowed_routes": []
     }
   ],
   "tls": {},
@@ -67,6 +68,16 @@ Ingen autentisering krävs om tomt.
 ### users.address
 
 Lista över IP-prefix inom [address](#address) som är reserverade för användaren.
+
+### users.allowed_routes
+
+Lista över IP-prefix som användaren får annonsera till servern.
+
+Annonserade rutter begränsas till dessa prefix, exklusive tunnelnätverket.
+
+Som standard accepteras inga annonserade rutter.
+
+Prefix får inte ligga inom [address](#address) eller överlappa med andra användares prefix.
 
 ### tls
 

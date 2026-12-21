@@ -20,7 +20,8 @@ Koncový bod `masque-server` je server pro proxování IP přes HTTP ([RFC 9484]
     {
       "username": "",
       "password": "",
-      "address": []
+      "address": [],
+      "allowed_routes": []
     }
   ],
   "tls": {},
@@ -67,6 +68,16 @@ Pokud je prázdné, není vyžadováno žádné ověřování.
 ### users.address
 
 Seznam IP prefixů v rámci [address](#address) vyhrazených pro uživatele.
+
+### users.allowed_routes
+
+Seznam IP prefixů, které smí uživatel oznamovat serveru.
+
+Oznamované trasy jsou omezeny na tyto prefixy s výjimkou tunelové sítě.
+
+Ve výchozím nastavení nejsou přijímány žádné oznamované trasy.
+
+Prefixy nesmí ležet v rámci [address](#address) ani se překrývat s prefixy ostatních uživatelů.
 
 ### tls
 

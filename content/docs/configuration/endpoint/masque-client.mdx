@@ -134,7 +134,9 @@ The client accepts packets destined for these prefixes in addition to [advertise
 
 List of IP prefixes to advertise to the server.
 
-The server will route traffic for these prefixes into this endpoint, where it is handled as inbound traffic.
+The server routes traffic for accepted prefixes into this endpoint, where it is handled as inbound traffic.
+
+sing-box servers only accept prefixes permitted by [users.allowed_routes](/configuration/endpoint/masque-server/#usersallowed_routes).
 
 ### system
 

@@ -20,7 +20,8 @@ title: MASQUE sunucusu
     {
       "username": "",
       "password": "",
-      "address": []
+      "address": [],
+      "allowed_routes": []
     }
   ],
   "tls": {},
@@ -67,6 +68,16 @@ Boş bırakılırsa kimlik doğrulaması gerekmez.
 ### users.address
 
 Kullanıcıya ayrılmış, [address](#address) içindeki IP öneklerinin listesi.
+
+### users.allowed_routes
+
+Kullanıcının sunucuya duyurmasına izin verilen IP öneklerinin listesi.
+
+Duyurulan yönlendirmeler, tünel ağı hariç olmak üzere bu öneklerle sınırlandırılır.
+
+Varsayılan olarak, duyurulan hiçbir yönlendirme kabul edilmez.
+
+Önekler [address](#address) içinde olmamalı ve diğer kullanıcıların önekleriyle çakışmamalıdır.
 
 ### tls
 

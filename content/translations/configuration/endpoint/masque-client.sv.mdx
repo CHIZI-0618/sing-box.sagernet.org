@@ -134,7 +134,9 @@ Klienten accepterar paket till dessa prefix utöver [advertise_routes](#advertis
 
 Lista över IP-prefix som annonseras till servern.
 
-Servern routar trafik för dessa prefix till den här slutpunkten, där den hanteras som inkommande trafik.
+Servern routar trafik för accepterade prefix till den här slutpunkten, där den hanteras som inkommande trafik.
+
+sing-box-servrar accepterar endast prefix som tillåts av [users.allowed_routes](/configuration/endpoint/masque-server/#usersallowed_routes).
 
 ### system
 

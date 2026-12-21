@@ -134,7 +134,9 @@ Klienten accepterer pakker til disse præfikser ud over [advertise_routes](#adve
 
 Liste over IP-præfikser, der annonceres til serveren.
 
-Serveren router trafik for disse præfikser til dette slutpunkt, hvor den håndteres som indgående trafik.
+Serveren router trafik for accepterede præfikser til dette slutpunkt, hvor den håndteres som indgående trafik.
+
+sing-box-servere accepterer kun præfikser, der er tilladt af [users.allowed_routes](/configuration/endpoint/masque-server/#usersallowed_routes).
 
 ### system
 

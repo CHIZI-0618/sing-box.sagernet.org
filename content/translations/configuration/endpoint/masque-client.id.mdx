@@ -134,7 +134,9 @@ Klien menerima paket yang ditujukan ke prefiks ini selain [advertise_routes](#ad
 
 Daftar prefiks IP yang diiklankan ke server.
 
-Server akan merutekan lalu lintas untuk prefiks ini ke endpoint ini, yang kemudian ditangani sebagai lalu lintas inbound.
+Server merutekan lalu lintas untuk prefiks yang diterima ke endpoint ini, yang kemudian ditangani sebagai lalu lintas inbound.
+
+Server sing-box hanya menerima prefiks yang diizinkan oleh [users.allowed_routes](/configuration/endpoint/masque-server/#usersallowed_routes).
 
 ### system
 

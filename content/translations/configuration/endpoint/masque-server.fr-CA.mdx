@@ -20,7 +20,8 @@ Le point de terminaison `masque-server` est un serveur de proxy IP sur HTTP ([RF
     {
       "username": "",
       "password": "",
-      "address": []
+      "address": [],
+      "allowed_routes": []
     }
   ],
   "tls": {},
@@ -67,6 +68,16 @@ Aucune authentification n’est requise si ce champ est vide.
 ### users.address
 
 Liste des préfixes IP compris dans [address](#address) réservés à l’utilisateur.
+
+### users.allowed_routes
+
+Liste des préfixes IP que l’utilisateur est autorisé à annoncer au serveur.
+
+Les routes annoncées sont limitées à ces préfixes, à l’exclusion du réseau du tunnel.
+
+Par défaut, aucune route annoncée n’est acceptée.
+
+Les préfixes ne doivent pas être compris dans [address](#address) ni chevaucher ceux d’autres utilisateurs.
 
 ### tls
 

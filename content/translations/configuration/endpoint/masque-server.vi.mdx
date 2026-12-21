@@ -20,7 +20,8 @@ title: Máy chủ MASQUE
     {
       "username": "",
       "password": "",
-      "address": []
+      "address": [],
+      "allowed_routes": []
     }
   ],
   "tls": {},
@@ -67,6 +68,16 @@ Không yêu cầu xác thực nếu để trống.
 ### users.address
 
 Danh sách các tiền tố IP trong [address](#address) được dành riêng cho người dùng.
+
+### users.allowed_routes
+
+Danh sách các tiền tố IP mà người dùng được phép quảng bá tới máy chủ.
+
+Các tuyến được quảng bá bị giới hạn trong các tiền tố này, không bao gồm mạng đường hầm.
+
+Theo mặc định, không có tuyến được quảng bá nào được chấp nhận.
+
+Các tiền tố không được nằm trong [address](#address) hoặc chồng lấn với tiền tố của người dùng khác.
 
 ### tls
 

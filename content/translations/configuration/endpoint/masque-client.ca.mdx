@@ -134,7 +134,9 @@ El client accepta els paquets destinats a aquests prefixos, a més dels d’[adv
 
 Llista de prefixos IP que s’anuncien al servidor.
 
-El servidor encaminarà el trànsit d’aquests prefixos cap a aquest punt final, on es gestiona com a trànsit entrant.
+El servidor encamina el trànsit dels prefixos acceptats cap a aquest punt final, on es gestiona com a trànsit entrant.
+
+Els servidors sing-box només accepten els prefixos permesos per [users.allowed_routes](/configuration/endpoint/masque-server/#usersallowed_routes).
 
 ### system
 

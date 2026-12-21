@@ -20,7 +20,8 @@ title: MASQUE 서버
     {
       "username": "",
       "password": "",
-      "address": []
+      "address": [],
+      "allowed_routes": []
     }
   ],
   "tls": {},
@@ -67,6 +68,16 @@ title: MASQUE 서버
 ### users.address
 
 사용자에게 예약된 [address](#address) 범위 내 IP 접두사 목록입니다.
+
+### users.allowed_routes
+
+사용자가 서버에 알릴 수 있는 IP 접두사 목록입니다.
+
+알린 경로는 터널 네트워크를 제외하고 이 접두사 범위로 제한됩니다.
+
+기본적으로 알린 경로는 수락되지 않습니다.
+
+접두사는 [address](#address) 범위 내에 있거나 다른 사용자의 접두사와 겹치지 않아야 합니다.
 
 ### tls
 

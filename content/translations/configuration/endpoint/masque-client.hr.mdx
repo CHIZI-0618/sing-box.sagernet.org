@@ -134,7 +134,9 @@ Klijent prihvaća pakete namijenjene tim prefiksima uz [advertise_routes](#adver
 
 Popis IP prefiksa koji se oglašavaju poslužitelju.
 
-Poslužitelj će promet za te prefikse usmjeravati u ovu krajnju točku, gdje se obrađuje kao ulazni promet.
+Poslužitelj usmjerava promet za prihvaćene prefikse u ovu krajnju točku, gdje se obrađuje kao ulazni promet.
+
+sing-box poslužitelji prihvaćaju samo prefikse koje dopušta [users.allowed_routes](/configuration/endpoint/masque-server/#usersallowed_routes).
 
 ### system
 

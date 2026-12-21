@@ -20,7 +20,8 @@ Punkt końcowy `masque-server` to serwer proxy IP przez HTTP ([RFC 9484](https:/
     {
       "username": "",
       "password": "",
-      "address": []
+      "address": [],
+      "allowed_routes": []
     }
   ],
   "tls": {},
@@ -67,6 +68,16 @@ Jeśli puste, uwierzytelnianie nie jest wymagane.
 ### users.address
 
 Lista prefiksów IP w obrębie [address](#address) zarezerwowanych dla użytkownika.
+
+### users.allowed_routes
+
+Lista prefiksów IP, które użytkownik może rozgłaszać do serwera.
+
+Rozgłaszane trasy są ograniczone do tych prefiksów, z wyłączeniem sieci tunelowej.
+
+Domyślnie żadne rozgłaszane trasy nie są akceptowane.
+
+Prefiksy nie mogą znajdować się w obrębie [address](#address) ani nakładać się na prefiksy innych użytkowników.
 
 ### tls
 

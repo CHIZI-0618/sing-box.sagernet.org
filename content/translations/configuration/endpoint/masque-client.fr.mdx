@@ -133,7 +133,9 @@ Le client accepte les paquets destinés à ces préfixes en plus de [advertise_r
 
 Liste de préfixes IP à annoncer au serveur.
 
-Le serveur achemine le trafic de ces préfixes vers ce point de terminaison, où il est traité comme trafic entrant.
+Le serveur achemine le trafic des préfixes acceptés vers ce point de terminaison, où il est traité comme trafic entrant.
+
+Les serveurs sing-box n’acceptent que les préfixes autorisés par [users.allowed_routes](/configuration/endpoint/masque-server/#usersallowed_routes).
 
 ### system
 

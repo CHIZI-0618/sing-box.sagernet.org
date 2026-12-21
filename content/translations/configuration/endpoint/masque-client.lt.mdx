@@ -134,7 +134,9 @@ Be [advertise_routes](#advertise_routes), klientas priima ir paketus, skirtus š
 
 Serveriui skelbiamų IP prefiksų sąrašas.
 
-Serveris šiems prefiksams skirtą srautą nukreipia į šį galinį tašką, kur jis apdorojamas kaip įeinantis srautas.
+Serveris priimtiems prefiksams skirtą srautą nukreipia į šį galinį tašką, kur jis apdorojamas kaip įeinantis srautas.
+
+sing-box serveriai priima tik prefiksus, kuriuos leidžia [users.allowed_routes](/configuration/endpoint/masque-server/#usersallowed_routes).
 
 ### system
 

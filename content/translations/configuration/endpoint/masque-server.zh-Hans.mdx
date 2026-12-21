@@ -20,7 +20,8 @@ title: MASQUE 服务器
     {
       "username": "",
       "password": "",
-      "address": []
+      "address": [],
+      "allowed_routes": []
     }
   ],
   "tls": {},
@@ -67,6 +68,16 @@ HTTP 用户，通过 `Authorization` 标头验证。
 ### users.address
 
 为该用户预留的 [address](#address) 范围内 IP 前缀列表。
+
+### users.allowed_routes
+
+允许该用户向服务器声明的 IP 前缀列表。
+
+声明的路由会被限制在这些前缀范围内，并排除隧道网络。
+
+默认不接受任何声明的路由。
+
+前缀不得位于 [address](#address) 范围内，也不得与其他用户的前缀重叠。
 
 ### tls
 

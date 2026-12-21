@@ -20,7 +20,8 @@ Der `masque-server`-Endpunkt ist ein Server für IP-Proxying über HTTP ([RFC 94
     {
       "username": "",
       "password": "",
-      "address": []
+      "address": [],
+      "allowed_routes": []
     }
   ],
   "tls": {},
@@ -67,6 +68,16 @@ Wenn leer, ist keine Authentifizierung erforderlich.
 ### users.address
 
 Liste der IP-Präfixe innerhalb von [address](#address), die für den Benutzer reserviert sind.
+
+### users.allowed_routes
+
+Liste der IP-Präfixe, die der Benutzer dem Server ankündigen darf.
+
+Angekündigte Routen werden auf diese Präfixe beschränkt, wobei das Tunnelnetzwerk ausgenommen ist.
+
+Standardmäßig werden keine angekündigten Routen akzeptiert.
+
+Präfixe dürfen nicht innerhalb von [address](#address) liegen und sich nicht mit denen anderer Benutzer überschneiden.
 
 ### tls
 

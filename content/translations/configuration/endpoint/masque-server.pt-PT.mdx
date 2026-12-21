@@ -20,7 +20,8 @@ O ponto final `masque-server` é um servidor de proxy IP sobre HTTP ([RFC 9484](
     {
       "username": "",
       "password": "",
-      "address": []
+      "address": [],
+      "allowed_routes": []
     }
   ],
   "tls": {},
@@ -67,6 +68,16 @@ Se estiver vazio, não é exigida autenticação.
 ### users.address
 
 Lista de prefixos IP dentro de [address](#address) reservados para o utilizador.
+
+### users.allowed_routes
+
+Lista de prefixos IP que o utilizador tem permissão para anunciar ao servidor.
+
+As rotas anunciadas são limitadas a estes prefixos, excluindo a rede do túnel.
+
+Por predefinição, não é aceite qualquer rota anunciada.
+
+Os prefixos não podem estar dentro de [address](#address) nem sobrepor-se aos de outros utilizadores.
 
 ### tls
 

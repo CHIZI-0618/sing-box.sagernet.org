@@ -134,7 +134,9 @@ O cliente aceita pacotes destinados a esses prefixos, além de [advertise_routes
 
 Lista de prefixos IP a anunciar ao servidor.
 
-O servidor roteará o tráfego desses prefixos para este endpoint, onde ele é tratado como tráfego de entrada.
+O servidor roteia o tráfego dos prefixos aceitos para este endpoint, onde ele é tratado como tráfego de entrada.
+
+Os servidores sing-box só aceitam prefixos permitidos por [users.allowed_routes](/configuration/endpoint/masque-server/#usersallowed_routes).
 
 ### system
 

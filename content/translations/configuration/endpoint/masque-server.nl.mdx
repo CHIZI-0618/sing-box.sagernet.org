@@ -20,7 +20,8 @@ Het `masque-server`-eindpunt is een server voor IP-proxying via HTTP ([RFC 9484]
     {
       "username": "",
       "password": "",
-      "address": []
+      "address": [],
+      "allowed_routes": []
     }
   ],
   "tls": {},
@@ -67,6 +68,16 @@ Als dit leeg is, is geen verificatie vereist.
 ### users.address
 
 Lijst met IP-prefixen binnen [address](#address) die voor de gebruiker zijn gereserveerd.
+
+### users.allowed_routes
+
+Lijst met IP-prefixen die de gebruiker aan de server mag adverteren.
+
+Geadverteerde routes worden beperkt tot deze prefixen, met uitzondering van het tunnelnetwerk.
+
+Standaard worden geen geadverteerde routes geaccepteerd.
+
+Prefixen mogen niet binnen [address](#address) liggen of overlappen met die van andere gebruikers.
 
 ### tls
 

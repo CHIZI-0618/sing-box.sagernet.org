@@ -20,7 +20,8 @@ Titik akhir `masque-server` ialah pelayan pemproksian IP melalui HTTP ([RFC 9484
     {
       "username": "",
       "password": "",
-      "address": []
+      "address": [],
+      "allowed_routes": []
     }
   ],
   "tls": {},
@@ -67,6 +68,16 @@ Tiada pengesahan diperlukan jika kosong.
 ### users.address
 
 Senarai awalan IP dalam [address](#address) yang dikhaskan untuk pengguna.
+
+### users.allowed_routes
+
+Senarai awalan IP yang dibenarkan untuk diiklankan oleh pengguna kepada pelayan.
+
+Laluan yang diiklankan dihadkan kepada awalan ini, tidak termasuk rangkaian terowong.
+
+Secara lalai, tiada laluan yang diiklankan diterima.
+
+Awalan tidak boleh berada dalam [address](#address) atau bertindih dengan awalan pengguna lain.
 
 ### tls
 

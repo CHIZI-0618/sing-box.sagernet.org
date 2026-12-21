@@ -20,7 +20,8 @@ O endpoint `masque-server` é um servidor de proxy IP sobre HTTP ([RFC 9484](htt
     {
       "username": "",
       "password": "",
-      "address": []
+      "address": [],
+      "allowed_routes": []
     }
   ],
   "tls": {},
@@ -67,6 +68,16 @@ Se estiver vazio, nenhuma autenticação será exigida.
 ### users.address
 
 Lista de prefixos IP dentro de [address](#address) reservados para o usuário.
+
+### users.allowed_routes
+
+Lista de prefixos IP que o usuário tem permissão para anunciar ao servidor.
+
+As rotas anunciadas são limitadas a esses prefixos, excluindo a rede do túnel.
+
+Por padrão, nenhuma rota anunciada é aceita.
+
+Os prefixos não podem estar dentro de [address](#address) nem se sobrepor aos de outros usuários.
 
 ### tls
 

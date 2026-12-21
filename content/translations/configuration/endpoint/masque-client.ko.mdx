@@ -134,7 +134,9 @@ CIDR 표기법의 정적 로컬 터널 주소입니다(예: `192.0.2.2/32`, `200
 
 서버에 알릴 IP 접두사 목록입니다.
 
-서버는 이 접두사에 대한 트래픽을 이 엔드포인트로 라우팅하며, 해당 트래픽은 인바운드 트래픽으로 처리됩니다.
+서버는 수락된 접두사에 대한 트래픽을 이 엔드포인트로 라우팅하며, 해당 트래픽은 인바운드 트래픽으로 처리됩니다.
+
+sing-box 서버는 [users.allowed_routes](/configuration/endpoint/masque-server/#usersallowed_routes)에서 허용한 접두사만 수락합니다.
 
 ### system
 

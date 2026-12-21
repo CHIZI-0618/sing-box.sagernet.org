@@ -20,7 +20,8 @@ Endpoint `masque-server` adalah server proxy IP melalui HTTP ([RFC 9484](https:/
     {
       "username": "",
       "password": "",
-      "address": []
+      "address": [],
+      "allowed_routes": []
     }
   ],
   "tls": {},
@@ -67,6 +68,16 @@ Tidak diperlukan autentikasi jika kosong.
 ### users.address
 
 Daftar prefiks IP dalam [address](#address) yang dicadangkan untuk pengguna.
+
+### users.allowed_routes
+
+Daftar prefiks IP yang boleh diiklankan pengguna ke server.
+
+Rute yang diiklankan dibatasi pada prefiks ini, tidak termasuk jaringan terowongan.
+
+Secara default, tidak ada rute yang diiklankan yang diterima.
+
+Prefiks tidak boleh berada dalam [address](#address) atau tumpang tindih dengan prefiks pengguna lain.
 
 ### tls
 

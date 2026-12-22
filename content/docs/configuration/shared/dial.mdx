@@ -4,6 +4,7 @@ title: Dial Fields
 
 <Callout type="info" title="Changes in sing-box 1.15.0">
 
+- ⚠️ [detour](#detour)
 - ⚠️ [inet4_bind_address](#inet4_bind_address)
 - ⚠️ [inet6_bind_address](#inet6_bind_address)
 
@@ -46,7 +47,7 @@ title: Dial Fields
 
 ```json
 {
-  "detour": "",
+  "detour": "", // or {}
   "bind_interface": "",
   "inet4_bind_address": "",
   "inet6_bind_address": "",
@@ -83,6 +84,12 @@ You can ignore the JSON Array [] tag when the content is only one item
 ### Fields
 
 #### detour
+
+<Callout type="info" title="Changes in sing-box 1.15.0">
+
+[Tag Options](/configuration/shared/tag-options/) are supported.
+
+</Callout>
 
 The tag of the upstream outbound.
 

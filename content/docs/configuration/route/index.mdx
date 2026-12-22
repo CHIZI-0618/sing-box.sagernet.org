@@ -2,6 +2,12 @@
 title: Route
 ---
 
+<Callout type="info" title="Changes in sing-box 1.15.0">
+
+- ⚠️ [final](#final)
+
+</Callout>
+
 <Callout type="info" title="Changes in sing-box 1.14.0">
 
 - ➕ [default_http_client](#default_http_client)
@@ -42,7 +48,7 @@ title: Route
   "route": {
     "rules": [],
     "rule_set": [],
-    "final": "",
+    "final": "", // or {}
     "auto_detect_interface": false,
     "override_android_vpn": false,
     "default_interface": "",
@@ -82,6 +88,12 @@ List of [Route Rule](/configuration/route/rule/)
 List of [rule-set](/configuration/rule-set/)
 
 #### final
+
+<Callout type="info" title="Changes in sing-box 1.15.0">
+
+[Tag Options](/configuration/shared/tag-options/) are supported.
+
+</Callout>
 
 Default outbound tag. the first outbound will be used if empty.
 

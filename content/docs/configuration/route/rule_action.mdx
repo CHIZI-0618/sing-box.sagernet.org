@@ -4,6 +4,8 @@ title: Rule Action
 
 <Callout type="info" title="Changes in sing-box 1.15.0">
 
+- ⚠️ [route.outbound](#outbound)
+- ⚠️ [bypass.outbound](#outbound-1)
 - ➕ [resolve.route_only](#route_only)
 - ⚠️ [tls_fragment](#tls_fragment)
 - ⏳ [tls_record_fragment](#tls_record_fragment)
@@ -44,7 +46,7 @@ title: Rule Action
 ```json
 {
   "action": "route", // default
-  "outbound": "",
+  "outbound": "", // or {}
  
   ... // route-options Fields
 }
@@ -53,6 +55,12 @@ title: Rule Action
 `route` inherits the classic rule behavior of routing connection to the specified outbound.
 
 #### outbound
+
+<Callout type="info" title="Changes in sing-box 1.15.0">
+
+[Tag Options](/configuration/shared/tag-options/) are supported.
+
+</Callout>
 
 **Required**
 
@@ -73,7 +81,7 @@ Only supported on Linux with `auto_redirect` enabled.
 ```json
 {
   "action": "bypass",
-  "outbound": "",
+  "outbound": "", // or {}
 
   ... // route-options Fields
 }
@@ -86,6 +94,12 @@ if `outbound` is specified, the behavior is the same as `route`;
 otherwise, the rule will be skipped.
 
 #### outbound
+
+<Callout type="info" title="Changes in sing-box 1.15.0">
+
+[Tag Options](/configuration/shared/tag-options/) are supported.
+
+</Callout>
 
 Tag of target outbound.
 

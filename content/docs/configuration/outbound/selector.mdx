@@ -2,6 +2,13 @@
 title: Selector
 ---
 
+<Callout type="info" title="Changes in sing-box 1.15.0">
+
+- ⚠️ [outbounds](#outbounds)
+- ⚠️ [default](#default)
+
+</Callout>
+
 ### Structure
 
 ```json
@@ -29,11 +36,23 @@ The selector can only be controlled through the [Clash API](/configuration/exper
 
 #### outbounds
 
+<Callout type="info" title="Changes in sing-box 1.15.0">
+
+[Tag Options](/configuration/shared/tag-options/) are supported.
+
+</Callout>
+
 **Required**
 
 List of outbound tags to select.
 
 #### default
+
+<Callout type="info" title="Changes in sing-box 1.15.0">
+
+[Tag Options](/configuration/shared/tag-options/) are supported.
+
+</Callout>
 
 The default outbound tag. The first outbound will be used if empty.
 

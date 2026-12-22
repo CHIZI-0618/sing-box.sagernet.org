@@ -4,7 +4,13 @@ title: Tailscale
 
 <Callout type="info" title="Changes in sing-box 1.15.0">
 
+- ➕ [derp_dialer](#derp_dialer)
+- ➕ [derp_region](#derp_region)
+- ➕ [derp_servers](#derp_servers)
+- ➕ [disable_control_derp_servers](#disable_control_derp_servers)
+- ➕ [wireguard_dialer](#wireguard_dialer)
 - ➕ [on_demand](#on_demand)
+- ➕ [Tag Options](#tag-options)
 
 </Callout>
 
@@ -44,6 +50,11 @@ title: Tailscale
   "advertise_routes": [],
   "advertise_exit_node": false,
   "advertise_tags": [],
+  "derp_dialer": {},
+  "derp_region": 0,
+  "derp_servers": [],
+  "disable_control_derp_servers": false,
+  "wireguard_dialer": {},
   "listen_port": 0,
   "relay_server_port": 0,
   "relay_server_static_endpoints": [],
@@ -137,6 +148,48 @@ Indicates whether the node should advertise itself as an exit node.
 Tags to advertise for this node, for ACL enforcement purposes.
 
 Example: `["tag:server"]`
+
+#### derp_dialer
+
+<Callout type="info" title="Since sing-box 1.15.0" />
+
+[Dial Fields](/configuration/shared/dial/) used to connect to DERP servers.
+
+`detour` requires `derp_region` or `derp_servers`.
+
+#### derp_region
+
+<Callout type="info" title="Since sing-box 1.15.0" />
+
+The ID of the DERP region to use as the home region.
+
+The nearest region is used by default.
+
+Conflict with `derp_servers` and `disable_control_derp_servers`.
+
+#### derp_servers
+
+<Callout type="info" title="Since sing-box 1.15.0" />
+
+Custom DERP servers to use as the home region.
+
+See [derp_servers](/configuration/inbound/tailcat/#derp_servers) in Tailcat inbound for the structure.
+
+Other nodes can only reach this node through DERP if they have the same servers configured.
+
+#### disable_control_derp_servers
+
+<Callout type="info" title="Since sing-box 1.15.0" />
+
+Ignore the DERP regions provided by the coordination server.
+
+#### wireguard_dialer
+
+<Callout type="info" title="Since sing-box 1.15.0" />
+
+[Dial Fields](/configuration/shared/dial/) used for direct connections to other nodes.
+
+`detour` conflicts with `listen_port` and `relay_server_port`.
 
 #### listen_port
 
@@ -242,6 +295,22 @@ Dial Fields in Tailscale endpoints only control how it connects to the control p
 </Callout>
 
 See [Dial Fields](/configuration/shared/dial/) for details.
+
+### Tag Options
+
+<Callout type="info" title="Since sing-box 1.15.0" />
+
+See [Tag Options](/configuration/shared/tag-options/) for usage.
+
+```json
+{
+  "exit_node": ""
+}
+```
+
+#### exit_node
+
+The exit node name or IP address to use.
 
 ### Interactive authentication
 

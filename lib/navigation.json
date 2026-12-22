@@ -117,6 +117,7 @@
     "pages": [
       "listen",
       "dial",
+      "tag-options",
       "tls",
       "http-client",
       "http2",

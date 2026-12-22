@@ -2,6 +2,38 @@
 title: மாற்றங்களின் பட்டியல்
 ---
 
+#### 1.15.0-beta.5
+
+* ஒரே நேரத்தில் பல WireGuard பியர்கள் மற்றும் Tailscale வெளியேறும் முனைகளுடன் இணைவதற்கான ஆதரவு **1**
+* Tailscale இறுதிப்புள்ளிக்குத் தனிப்பயன் DERP மற்றும் தனித்தனி டயலர் விருப்பங்கள் சேர்க்கப்பட்டன **2**
+* MASQUE சர்வருக்குப் பயனர்வாரி ரூட் அதிகாரமளிப்பு சேர்க்கப்பட்டது **3**
+* OpenConnect க்கு F5 SAML அங்கீகார ஆதரவு சேர்க்கப்பட்டது **4**
+* பிழைத் திருத்தங்களும் மேம்பாடுகளும்
+
+**1**:
+
+வெளிச்செல்லும் இணைப்பு மற்றும் இறுதிப்புள்ளி குறிப்புகள் (`outbound`, `final`, `detour`, `selector` மற்றும் `urltest` போன்றவை) இப்போது [குறிச்சொல் விருப்பங்கள்](/configuration/shared/tag-options/) ஐ ஆதரிக்கின்றன; இதனால் ஒவ்வொரு குறிப்புக்குமான விருப்பங்களுடன் கூடிய ஆப்ஜெக்ட்களாக அவற்றை எழுத முடியும்.
+
+[WireGuard](/configuration/endpoint/wireguard/#tag-options) ஆனது `peer` மூலம் [`peers.tag`](/configuration/endpoint/wireguard/#peerstag) அடிப்படையில் ஒரு பியரைத் தேர்ந்தெடுப்பதை ஆதரிக்கிறது, மேலும் [Tailscale](/configuration/endpoint/tailscale/#tag-options) ஆனது `exit_node` மூலம் ஒவ்வொரு குறிப்புக்கும் ஒரு வெளியேறும் முனையைத் தேர்ந்தெடுப்பதை ஆதரிக்கிறது.
+
+WireGuard பியர்களில் உள்ள `allowed_ips` வழக்கொழிந்தது; இது sing-box 1.17.0 இல் அகற்றப்படும். [இடம்பெயர்வு](/migration/#migrate-wireguard-allowed-ips) ஐப் பார்க்கவும்.
+
+**2**:
+
+DERP மண்டலங்கள் அல்லது சர்வர்களைத் தனிப்பயனாக்கவும், DERP மற்றும் நேரடி பியர் இணைப்புகளுக்குத் தனித்தனி டயலர்களை உள்ளமைக்கவும் [Tailscale](/configuration/endpoint/tailscale/) இறுதிப்புள்ளியில் [`derp_region`](/configuration/endpoint/tailscale/#derp_region), [`derp_servers`](/configuration/endpoint/tailscale/#derp_servers), [`disable_control_derp_servers`](/configuration/endpoint/tailscale/#disable_control_derp_servers), [`derp_dialer`](/configuration/endpoint/tailscale/#derp_dialer) மற்றும் [`wireguard_dialer`](/configuration/endpoint/tailscale/#wireguard_dialer) ஆகியவை சேர்க்கப்பட்டுள்ளன.
+
+**3**:
+
+ஒவ்வொரு பயனரும் ஒரு [MASQUE சர்வர்](/configuration/endpoint/masque-server/) க்கு எந்த IP முன்னொட்டுகளை அறிவிக்கலாம் என்பதை [`users.allowed_routes`](/configuration/endpoint/masque-server/#usersallowed_routes) கட்டுப்படுத்துகிறது. இயல்புநிலையாக, கிளையன்ட் அறிவிக்கும் எந்த ரூட்களும் ஏற்கப்படுவதில்லை.
+
+**4**:
+
+[OpenConnect கிளையன்ட்](/configuration/endpoint/openconnect/#external_auth_disabled) இறுதிப்புள்ளி இப்போது sing-box வரைகலை கிளையன்ட்கள் மற்றும் `sing-box api` வழியாக F5 VPN சர்வர்களுக்கான SAML அங்கீகாரத்தை ஆதரிக்கிறது.
+
+#### 1.14.11
+
+* பிழைத் திருத்தங்களும் மேம்பாடுகளும்
+
 #### 1.15.0-beta.4
 
 * HTTP/2 மற்றும் HTTP/3 கிளையன்ட்களுக்கு [இணைப்புச் சுழற்சி](/configuration/shared/http-client/#connection_rotation_interval) சேர்க்கப்பட்டது **1**

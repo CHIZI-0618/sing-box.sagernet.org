@@ -2,6 +2,38 @@
 title: سجل التغييرات
 ---
 
+#### 1.15.0-beta.5
+
+* دعم الاتصال بعدة أقران WireGuard وعقد خروج Tailscale في وقت واحد **1**
+* إضافة خيارات DERP مخصصة وخيارات مُنشئ اتصال منفصلة لنقطة نهاية Tailscale **2**
+* إضافة تفويض المسارات لكل مستخدم في خادم MASQUE **3**
+* إضافة دعم مصادقة F5 SAML لـ OpenConnect **4**
+* إصلاحات وتحسينات
+
+**1**:
+
+تدعم مراجع الصادر ونقطة النهاية (مثل `outbound`، و`final`، و`detour`، و`selector`، و`urltest`) الآن [خيارات الوسم](/configuration/shared/tag-options/)، مما يتيح كتابتها بصيغة كائنات تتضمن خيارات لكل مرجع.
+
+يدعم [WireGuard](/configuration/endpoint/wireguard/#tag-options) اختيار قرين حسب [`peers.tag`](/configuration/endpoint/wireguard/#peerstag) باستخدام `peer`، ويدعم [Tailscale](/configuration/endpoint/tailscale/#tag-options) اختيار عقدة خروج لكل مرجع باستخدام `exit_node`.
+
+الخيار `allowed_ips` في أقران WireGuard مُهمَل وسيُزال في sing-box 1.17.0. راجع [الترحيل](/migration/#migrate-wireguard-allowed-ips).
+
+**2**:
+
+تضيف نقطة نهاية [Tailscale](/configuration/endpoint/tailscale/) الخيارات [`derp_region`](/configuration/endpoint/tailscale/#derp_region)، و[`derp_servers`](/configuration/endpoint/tailscale/#derp_servers)، و[`disable_control_derp_servers`](/configuration/endpoint/tailscale/#disable_control_derp_servers)، و[`derp_dialer`](/configuration/endpoint/tailscale/#derp_dialer)، و[`wireguard_dialer`](/configuration/endpoint/tailscale/#wireguard_dialer) لتخصيص مناطق أو خوادم DERP وتكوين مُنشئات اتصال منفصلة لاتصالات DERP واتصالات الأقران المباشرة.
+
+**3**:
+
+يقيّد [`users.allowed_routes`](/configuration/endpoint/masque-server/#usersallowed_routes) بادئات IP التي يمكن لكل مستخدم الإعلان عنها إلى [خادم MASQUE](/configuration/endpoint/masque-server/). لا تُقبَل أي مسارات يعلن عنها العميل افتراضيًا.
+
+**4**:
+
+تدعم نقطة نهاية [عميل OpenConnect](/configuration/endpoint/openconnect/#external_auth_disabled) الآن مصادقة SAML لخوادم F5 VPN عبر عملاء sing-box الرسوميين و`sing-box api`.
+
+#### 1.14.11
+
+* إصلاحات وتحسينات
+
 #### 1.15.0-beta.4
 
 * إضافة [تدوير الاتصالات](/configuration/shared/http-client/#connection_rotation_interval) لعملاء HTTP/2 وHTTP/3 **1**

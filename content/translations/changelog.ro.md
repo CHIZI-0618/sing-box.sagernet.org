@@ -2,6 +2,38 @@
 title: Jurnal de modificări
 ---
 
+#### 1.15.0-beta.5
+
+* Suport pentru conectarea simultană la mai multe peer-uri WireGuard și noduri de ieșire Tailscale **1**
+* Adăugarea opțiunilor de DERP personalizat și dialere separate pentru punctul final Tailscale **2**
+* Adăugarea autorizării rutelor per utilizator pentru serverul MASQUE **3**
+* Adăugarea suportului de autentificare F5 SAML pentru OpenConnect **4**
+* Remedieri și îmbunătățiri
+
+**1**:
+
+Referințele la ieșiri și puncte finale (precum `outbound`, `final`, `detour`, `selector` și `urltest`) acceptă acum [Opțiuni de etichetă](/configuration/shared/tag-options/), permițând scrierea lor ca obiecte cu opțiuni per referință.
+
+[WireGuard](/configuration/endpoint/wireguard/#tag-options) permite selectarea unui peer după [`peers.tag`](/configuration/endpoint/wireguard/#peerstag) folosind `peer`, iar [Tailscale](/configuration/endpoint/tailscale/#tag-options) permite selectarea unui nod de ieșire per referință folosind `exit_node`.
+
+Opțiunea `allowed_ips` din peer-urile WireGuard este învechită și va fi eliminată în sing-box 1.17.0. Consultați [Migrare](/migration/#migrate-wireguard-allowed-ips).
+
+**2**:
+
+Punctul final [Tailscale](/configuration/endpoint/tailscale/) adaugă [`derp_region`](/configuration/endpoint/tailscale/#derp_region), [`derp_servers`](/configuration/endpoint/tailscale/#derp_servers), [`disable_control_derp_servers`](/configuration/endpoint/tailscale/#disable_control_derp_servers), [`derp_dialer`](/configuration/endpoint/tailscale/#derp_dialer) și [`wireguard_dialer`](/configuration/endpoint/tailscale/#wireguard_dialer) pentru a personaliza regiunile sau serverele DERP și pentru a configura dialere separate pentru conexiunile DERP și conexiunile directe cu peer-urile.
+
+**3**:
+
+[`users.allowed_routes`](/configuration/endpoint/masque-server/#usersallowed_routes) restricționează prefixele IP pe care fiecare utilizator le poate anunța către un [Server MASQUE](/configuration/endpoint/masque-server/). Implicit, nu este acceptată nicio rută anunțată de client.
+
+**4**:
+
+Punctul final [Client OpenConnect](/configuration/endpoint/openconnect/#external_auth_disabled) acceptă acum autentificarea SAML pentru serverele VPN F5 prin clienții grafici sing-box și `sing-box api`.
+
+#### 1.14.11
+
+* Remedieri și îmbunătățiri
+
 #### 1.15.0-beta.4
 
 * Adăugarea [rotației conexiunilor](/configuration/shared/http-client/#connection_rotation_interval) pentru clienții HTTP/2 și HTTP/3 **1**

@@ -2,6 +2,38 @@
 title: ਤਬਦੀਲੀਆਂ ਦੀ ਸੂਚੀ
 ---
 
+#### 1.15.0-beta.5
+
+* ਇੱਕੋ ਸਮੇਂ ਕਈ WireGuard ਪੀਅਰਾਂ ਅਤੇ Tailscale ਐਗਜ਼ਿਟ ਨੋਡਾਂ ਨਾਲ ਕਨੈਕਟ ਕਰਨ ਦਾ ਸਮਰਥਨ ਸ਼ਾਮਲ ਕੀਤਾ ਗਿਆ **1**
+* Tailscale ਐਂਡਪੁਆਇੰਟ ਲਈ ਕਸਟਮ DERP ਅਤੇ ਵੱਖਰੇ ਡਾਇਲਰ ਵਿਕਲਪ ਸ਼ਾਮਲ ਕੀਤੇ ਗਏ **2**
+* MASQUE ਸਰਵਰ ਲਈ ਪ੍ਰਤੀ-ਵਰਤੋਂਕਾਰ ਰੂਟ ਅਧਿਕਾਰੀਕਰਨ ਸ਼ਾਮਲ ਕੀਤਾ ਗਿਆ **3**
+* OpenConnect ਲਈ F5 SAML ਪ੍ਰਮਾਣੀਕਰਨ ਸਮਰਥਨ ਸ਼ਾਮਲ ਕੀਤਾ ਗਿਆ **4**
+* ਬੱਗ ਠੀਕ ਕੀਤੇ ਗਏ ਅਤੇ ਸੁਧਾਰ
+
+**1**:
+
+ਆਊਟਬਾਊਂਡ ਅਤੇ ਐਂਡਪੁਆਇੰਟ ਹਵਾਲੇ (ਜਿਵੇਂ ਕਿ `outbound`, `final`, `detour`, `selector` ਅਤੇ `urltest`) ਹੁਣ [ਟੈਗ ਵਿਕਲਪ](/configuration/shared/tag-options/) ਦਾ ਸਮਰਥਨ ਕਰਦੇ ਹਨ, ਜਿਸ ਨਾਲ ਇਹਨਾਂ ਨੂੰ ਪ੍ਰਤੀ-ਹਵਾਲਾ ਵਿਕਲਪਾਂ ਵਾਲੇ ਆਬਜੈਕਟਾਂ ਵਜੋਂ ਲਿਖਿਆ ਜਾ ਸਕਦਾ ਹੈ।
+
+[WireGuard](/configuration/endpoint/wireguard/#tag-options) `peer` ਨਾਲ [`peers.tag`](/configuration/endpoint/wireguard/#peerstag) ਦੇ ਆਧਾਰ 'ਤੇ ਪੀਅਰ ਚੁਣਨ ਦਾ ਸਮਰਥਨ ਕਰਦਾ ਹੈ, ਅਤੇ [Tailscale](/configuration/endpoint/tailscale/#tag-options) `exit_node` ਨਾਲ ਹਰੇਕ ਹਵਾਲੇ ਲਈ ਐਗਜ਼ਿਟ ਨੋਡ ਚੁਣਨ ਦਾ ਸਮਰਥਨ ਕਰਦਾ ਹੈ।
+
+WireGuard ਪੀਅਰਾਂ ਵਿੱਚ `allowed_ips` ਬੰਦ ਕੀਤੇ ਜਾਣ ਲਈ ਚਿੰਨ੍ਹਿਤ ਕੀਤਾ ਗਿਆ ਹੈ ਅਤੇ sing-box 1.17.0 ਵਿੱਚ ਹਟਾ ਦਿੱਤਾ ਜਾਵੇਗਾ। [ਮਾਈਗ੍ਰੇਸ਼ਨ](/migration/#migrate-wireguard-allowed-ips) ਦੇਖੋ।
+
+**2**:
+
+[Tailscale](/configuration/endpoint/tailscale/) ਐਂਡਪੁਆਇੰਟ ਵਿੱਚ [`derp_region`](/configuration/endpoint/tailscale/#derp_region), [`derp_servers`](/configuration/endpoint/tailscale/#derp_servers), [`disable_control_derp_servers`](/configuration/endpoint/tailscale/#disable_control_derp_servers), [`derp_dialer`](/configuration/endpoint/tailscale/#derp_dialer) ਅਤੇ [`wireguard_dialer`](/configuration/endpoint/tailscale/#wireguard_dialer) ਸ਼ਾਮਲ ਕੀਤੇ ਗਏ ਹਨ, ਜਿਨ੍ਹਾਂ ਨਾਲ DERP ਖੇਤਰਾਂ ਜਾਂ ਸਰਵਰਾਂ ਨੂੰ ਕਸਟਮਾਈਜ਼ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ ਅਤੇ DERP ਅਤੇ ਸਿੱਧੇ ਪੀਅਰ ਕਨੈਕਸ਼ਨਾਂ ਲਈ ਵੱਖਰੇ ਡਾਇਲਰ ਕੌਂਫ਼ਿਗਰ ਕੀਤੇ ਜਾ ਸਕਦੇ ਹਨ।
+
+**3**:
+
+[`users.allowed_routes`](/configuration/endpoint/masque-server/#usersallowed_routes) ਉਹਨਾਂ IP ਪ੍ਰੀਫਿਕਸਾਂ ਨੂੰ ਸੀਮਤ ਕਰਦਾ ਹੈ ਜੋ ਹਰੇਕ ਵਰਤੋਂਕਾਰ [MASQUE ਸਰਵਰ](/configuration/endpoint/masque-server/) ਨੂੰ ਘੋਸ਼ਿਤ ਕਰ ਸਕਦਾ ਹੈ। ਡਿਫ਼ੌਲਟ ਰੂਪ ਵਿੱਚ ਕਲਾਇੰਟ ਵੱਲੋਂ ਘੋਸ਼ਿਤ ਕੋਈ ਵੀ ਰੂਟ ਸਵੀਕਾਰ ਨਹੀਂ ਕੀਤਾ ਜਾਂਦਾ।
+
+**4**:
+
+[OpenConnect ਕਲਾਇੰਟ](/configuration/endpoint/openconnect/#external_auth_disabled) ਐਂਡਪੁਆਇੰਟ ਹੁਣ sing-box ਗ੍ਰਾਫਿਕਲ ਕਲਾਇੰਟਾਂ ਅਤੇ `sing-box api` ਰਾਹੀਂ F5 VPN ਸਰਵਰਾਂ ਲਈ SAML ਪ੍ਰਮਾਣੀਕਰਨ ਦਾ ਸਮਰਥਨ ਕਰਦਾ ਹੈ।
+
+#### 1.14.11
+
+* ਬੱਗ ਠੀਕ ਕੀਤੇ ਗਏ ਅਤੇ ਸੁਧਾਰ
+
 #### 1.15.0-beta.4
 
 * HTTP/2 ਅਤੇ HTTP/3 ਕਲਾਇੰਟਾਂ ਲਈ [ਕਨੈਕਸ਼ਨ ਰੋਟੇਸ਼ਨ](/configuration/shared/http-client/#connection_rotation_interval) ਸ਼ਾਮਲ ਕੀਤੀ ਗਈ **1**

@@ -2,6 +2,38 @@
 title: Log Perubahan
 ---
 
+#### 1.15.0-beta.5
+
+* Menyokong sambungan ke berbilang peer WireGuard dan nod keluar Tailscale secara serentak **1**
+* Menambah pilihan DERP tersuai dan dialer berasingan untuk titik akhir Tailscale **2**
+* Menambah keizinan laluan per pengguna untuk pelayan MASQUE **3**
+* Menambah sokongan pengesahan SAML F5 untuk OpenConnect **4**
+* Pembaikan dan penambahbaikan
+
+**1**:
+
+Rujukan outbound dan titik akhir (seperti `outbound`, `final`, `detour`, `selector`, dan `urltest`) kini menyokong [Pilihan Tag](/configuration/shared/tag-options/), membolehkannya ditulis sebagai objek dengan pilihan per rujukan.
+
+[WireGuard](/configuration/endpoint/wireguard/#tag-options) menyokong pemilihan peer mengikut [`peers.tag`](/configuration/endpoint/wireguard/#peerstag) dengan `peer`, dan [Tailscale](/configuration/endpoint/tailscale/#tag-options) menyokong pemilihan nod keluar bagi setiap rujukan dengan `exit_node`.
+
+`allowed_ips` dalam peer WireGuard telah ditamatkan dan akan dialih keluar dalam sing-box 1.17.0. Lihat [Migrasi](/migration/#migrate-wireguard-allowed-ips).
+
+**2**:
+
+Titik akhir [Tailscale](/configuration/endpoint/tailscale/) menambah [`derp_region`](/configuration/endpoint/tailscale/#derp_region), [`derp_servers`](/configuration/endpoint/tailscale/#derp_servers), [`disable_control_derp_servers`](/configuration/endpoint/tailscale/#disable_control_derp_servers), [`derp_dialer`](/configuration/endpoint/tailscale/#derp_dialer), dan [`wireguard_dialer`](/configuration/endpoint/tailscale/#wireguard_dialer) untuk menyesuaikan rantau atau pelayan DERP serta mengkonfigurasi dialer berasingan bagi sambungan DERP dan sambungan peer terus.
+
+**3**:
+
+[`users.allowed_routes`](/configuration/endpoint/masque-server/#usersallowed_routes) mengehadkan awalan IP yang boleh diiklankan oleh setiap pengguna kepada [Pelayan MASQUE](/configuration/endpoint/masque-server/). Tiada laluan yang diiklankan oleh klien diterima secara lalai.
+
+**4**:
+
+Titik akhir [Klien OpenConnect](/configuration/endpoint/openconnect/#external_auth_disabled) kini menyokong pengesahan SAML untuk pelayan VPN F5 melalui klien grafik sing-box dan `sing-box api`.
+
+#### 1.14.11
+
+* Pembaikan dan penambahbaikan
+
 #### 1.15.0-beta.4
 
 * Menambah [penggiliran sambungan](/configuration/shared/http-client/#connection_rotation_interval) untuk klien HTTP/2 dan HTTP/3 **1**

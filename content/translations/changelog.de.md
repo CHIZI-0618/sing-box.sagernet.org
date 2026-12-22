@@ -2,6 +2,38 @@
 title: Änderungsprotokoll
 ---
 
+#### 1.15.0-beta.5
+
+* Unterstützung für gleichzeitige Verbindungen zu mehreren WireGuard-Peers und Tailscale-Exit-Nodes hinzugefügt **1**
+* Benutzerdefinierte DERP-Optionen und separate Dialer-Optionen für den Tailscale-Endpunkt hinzugefügt **2**
+* Benutzerspezifische Routenautorisierung für den MASQUE-Server hinzugefügt **3**
+* Unterstützung für F5-SAML-Authentifizierung in OpenConnect hinzugefügt **4**
+* Fehlerbehebungen und Verbesserungen
+
+**1**:
+
+Outbound- und Endpunkt-Referenzen (wie `outbound`, `final`, `detour`, `selector` und `urltest`) unterstützen jetzt [Tag-Optionen](/configuration/shared/tag-options/), sodass sie als Objekte mit referenzspezifischen Optionen geschrieben werden können.
+
+[WireGuard](/configuration/endpoint/wireguard/#tag-options) unterstützt die Auswahl eines Peers über [`peers.tag`](/configuration/endpoint/wireguard/#peerstag) mit `peer`, und [Tailscale](/configuration/endpoint/tailscale/#tag-options) unterstützt die Auswahl eines Exit-Nodes pro Referenz mit `exit_node`.
+
+`allowed_ips` in WireGuard-Peers ist veraltet und wird in sing-box 1.17.0 entfernt. Siehe [Migration](/migration/#migrate-wireguard-allowed-ips).
+
+**2**:
+
+Der [Tailscale](/configuration/endpoint/tailscale/)-Endpunkt fügt [`derp_region`](/configuration/endpoint/tailscale/#derp_region), [`derp_servers`](/configuration/endpoint/tailscale/#derp_servers), [`disable_control_derp_servers`](/configuration/endpoint/tailscale/#disable_control_derp_servers), [`derp_dialer`](/configuration/endpoint/tailscale/#derp_dialer) und [`wireguard_dialer`](/configuration/endpoint/tailscale/#wireguard_dialer) hinzu, um DERP-Regionen oder -Server anzupassen und separate Dialer für DERP und direkte Peer-Verbindungen zu konfigurieren.
+
+**3**:
+
+[`users.allowed_routes`](/configuration/endpoint/masque-server/#usersallowed_routes) schränkt ein, welche IP-Präfixe jeder Benutzer einem [MASQUE-Server](/configuration/endpoint/masque-server/) ankündigen darf. Standardmäßig werden keine vom Client angekündigten Routen akzeptiert.
+
+**4**:
+
+Der Endpunkt [OpenConnect-Client](/configuration/endpoint/openconnect/#external_auth_disabled) unterstützt jetzt die SAML-Authentifizierung für F5-VPN-Server über die grafischen Clients von sing-box und `sing-box api`.
+
+#### 1.14.11
+
+* Fehlerbehebungen und Verbesserungen
+
 #### 1.15.0-beta.4
 
 * [Verbindungsrotation](/configuration/shared/http-client/#connection_rotation_interval) für HTTP/2- und HTTP/3-Clients hinzugefügt **1**

@@ -2,6 +2,38 @@
 title: Ændringslog
 ---
 
+#### 1.15.0-beta.5
+
+* Tilføjet understøttelse af samtidig forbindelse til flere WireGuard-peers og exit-nodes i Tailscale **1**
+* Tilføjet brugerdefinerede DERP-indstillinger og separate dialer-indstillinger for Tailscale-slutpunktet **2**
+* Tilføjet ruteautorisation pr. bruger til MASQUE-serveren **3**
+* Tilføjet understøttelse af F5 SAML-godkendelse i OpenConnect **4**
+* Fejlrettelser og forbedringer
+
+**1**:
+
+Referencer til udgående forbindelser og slutpunkter (såsom `outbound`, `final`, `detour`, `selector` og `urltest`) understøtter nu [Tag-indstillinger](/configuration/shared/tag-options/), så de kan skrives som objekter med indstillinger pr. reference.
+
+[WireGuard](/configuration/endpoint/wireguard/#tag-options) understøtter valg af en peer efter [`peers.tag`](/configuration/endpoint/wireguard/#peerstag) med `peer`, og [Tailscale](/configuration/endpoint/tailscale/#tag-options) understøtter valg af en exit-node pr. reference med `exit_node`.
+
+`allowed_ips` i WireGuard-peers er forældet og fjernes i sing-box 1.17.0. Se [Migrering](/migration/#migrate-wireguard-allowed-ips).
+
+**2**:
+
+[Tailscale](/configuration/endpoint/tailscale/)-slutpunktet tilføjer [`derp_region`](/configuration/endpoint/tailscale/#derp_region), [`derp_servers`](/configuration/endpoint/tailscale/#derp_servers), [`disable_control_derp_servers`](/configuration/endpoint/tailscale/#disable_control_derp_servers), [`derp_dialer`](/configuration/endpoint/tailscale/#derp_dialer) og [`wireguard_dialer`](/configuration/endpoint/tailscale/#wireguard_dialer) til at tilpasse DERP-regioner eller -servere og konfigurere separate dialere til DERP og direkte peer-forbindelser.
+
+**3**:
+
+[`users.allowed_routes`](/configuration/endpoint/masque-server/#usersallowed_routes) begrænser, hvilke IP-præfikser hver bruger må annoncere til en [MASQUE-server](/configuration/endpoint/masque-server/). Som standard accepteres ingen ruter, der annonceres af klienten.
+
+**4**:
+
+Slutpunktet [OpenConnect-klient](/configuration/endpoint/openconnect/#external_auth_disabled) understøtter nu SAML-godkendelse for F5 VPN-servere via de grafiske sing-box-klienter og `sing-box api`.
+
+#### 1.14.11
+
+* Fejlrettelser og forbedringer
+
 #### 1.15.0-beta.4
 
 * Tilføjet [forbindelsesrotation](/configuration/shared/http-client/#connection_rotation_interval) for HTTP/2- og HTTP/3-klienter **1**

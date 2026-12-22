@@ -2,6 +2,38 @@
 title: Списък с промени
 ---
 
+#### 1.15.0-beta.5
+
+* Добавена е поддръжка за едновременно свързване към множество пиъри на WireGuard и изходни възли на Tailscale **1**
+* Добавени са опции за персонализиран DERP и отделни дайлъри за крайната точка Tailscale **2**
+* Добавена е оторизация на маршрути за отделни потребители в MASQUE сървъра **3**
+* Добавена е поддръжка на F5 SAML удостоверяване за OpenConnect **4**
+* Поправки и подобрения
+
+**1**:
+
+Препратките към изходи и крайни точки (като `outbound`, `final`, `detour`, `selector` и `urltest`) вече поддържат [Опции на етикета](/configuration/shared/tag-options/), което позволява да бъдат записвани като обекти с отделни опции за всяка препратка.
+
+[WireGuard](/configuration/endpoint/wireguard/#tag-options) поддържа избор на пиър по [`peers.tag`](/configuration/endpoint/wireguard/#peerstag) чрез `peer`, а [Tailscale](/configuration/endpoint/tailscale/#tag-options) поддържа избор на изходен възел за всяка препратка чрез `exit_node`.
+
+Опцията `allowed_ips` в пиърите на WireGuard е остаряла и ще бъде премахната в sing-box 1.17.0. Вижте [Миграция](/migration/#migrate-wireguard-allowed-ips).
+
+**2**:
+
+Крайната точка [Tailscale](/configuration/endpoint/tailscale/) добавя [`derp_region`](/configuration/endpoint/tailscale/#derp_region), [`derp_servers`](/configuration/endpoint/tailscale/#derp_servers), [`disable_control_derp_servers`](/configuration/endpoint/tailscale/#disable_control_derp_servers), [`derp_dialer`](/configuration/endpoint/tailscale/#derp_dialer) и [`wireguard_dialer`](/configuration/endpoint/tailscale/#wireguard_dialer) за персонализиране на DERP региони или сървъри и конфигуриране на отделни дайлъри за DERP и директни връзки с пиъри.
+
+**3**:
+
+[`users.allowed_routes`](/configuration/endpoint/masque-server/#usersallowed_routes) ограничава кои IP префикси може да обявява всеки потребител към [MASQUE сървър](/configuration/endpoint/masque-server/). По подразбиране не се приемат маршрути, обявени от клиента.
+
+**4**:
+
+Крайната точка [OpenConnect клиент](/configuration/endpoint/openconnect/#external_auth_disabled) вече поддържа SAML удостоверяване за F5 VPN сървъри чрез графичните клиенти на sing-box и `sing-box api`.
+
+#### 1.14.11
+
+* Поправки и подобрения
+
 #### 1.15.0-beta.4
 
 * Добавена е [ротация на връзките](/configuration/shared/http-client/#connection_rotation_interval) за HTTP/2 и HTTP/3 клиенти **1**

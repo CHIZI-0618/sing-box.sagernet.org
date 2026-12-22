@@ -2,6 +2,38 @@
 title: تبدیلیوں کی فہرست
 ---
 
+#### 1.15.0-beta.5
+
+* ایک ساتھ متعدد WireGuard پیئرز اور Tailscale ایگزٹ نوڈز سے کنیکٹ ہونے کی سپورٹ **1**
+* Tailscale اینڈ پوائنٹ کے لیے کسٹم DERP اور علیحدہ ڈائلر اختیارات شامل کیے گئے **2**
+* MASQUE سرور کے لیے فی صارف روٹ اجازت شامل کی گئی **3**
+* OpenConnect کے لیے F5 SAML توثیق کی سپورٹ شامل کی گئی **4**
+* اصلاحات اور بہتری
+
+**1**:
+
+آؤٹ باؤنڈ اور اینڈ پوائنٹ ریفرنسز (جیسے `outbound`، `final`، `detour`، `selector` اور `urltest`) اب [ٹیگ اختیارات](/configuration/shared/tag-options/) کو سپورٹ کرتے ہیں، جس سے انہیں فی ریفرنس اختیارات کے ساتھ آبجیکٹس کے طور پر لکھا جا سکتا ہے۔
+
+[WireGuard](/configuration/endpoint/wireguard/#tag-options) میں `peer` کے ساتھ [`peers.tag`](/configuration/endpoint/wireguard/#peerstag) کے ذریعے پیئر منتخب کرنے کی سپورٹ ہے، اور [Tailscale](/configuration/endpoint/tailscale/#tag-options) میں `exit_node` کے ساتھ فی ریفرنس ایگزٹ نوڈ منتخب کرنے کی سپورٹ ہے۔
+
+WireGuard پیئرز میں `allowed_ips` فرسودہ ہے اور sing-box 1.17.0 میں ہٹا دیا جائے گا۔ [منتقلی](/migration/#migrate-wireguard-allowed-ips) دیکھیں۔
+
+**2**:
+
+[Tailscale](/configuration/endpoint/tailscale/) اینڈ پوائنٹ میں [`derp_region`](/configuration/endpoint/tailscale/#derp_region)، [`derp_servers`](/configuration/endpoint/tailscale/#derp_servers)، [`disable_control_derp_servers`](/configuration/endpoint/tailscale/#disable_control_derp_servers)، [`derp_dialer`](/configuration/endpoint/tailscale/#derp_dialer) اور [`wireguard_dialer`](/configuration/endpoint/tailscale/#wireguard_dialer) شامل کیے گئے ہیں تاکہ DERP ریجنز یا سرورز کو کسٹمائز کیا جا سکے اور DERP اور براہِ راست پیئر کنکشنز کے لیے علیحدہ ڈائلرز کنفیگر کیے جا سکیں۔
+
+**3**:
+
+[`users.allowed_routes`](/configuration/endpoint/masque-server/#usersallowed_routes) اس بات کو محدود کرتا ہے کہ ہر صارف کسی [MASQUE سرور](/configuration/endpoint/masque-server/) کو کون سے IP پریفکسز ایڈورٹائز کر سکتا ہے۔ ڈیفالٹ طور پر، کلائنٹ کی جانب سے ایڈورٹائز کردہ کوئی بھی روٹ قبول نہیں کیا جاتا۔
+
+**4**:
+
+[OpenConnect کلائنٹ](/configuration/endpoint/openconnect/#external_auth_disabled) اینڈ پوائنٹ اب sing-box گرافیکل کلائنٹس اور `sing-box api` کے ذریعے F5 VPN سرورز کے لیے SAML توثیق کو سپورٹ کرتا ہے۔
+
+#### 1.14.11
+
+* اصلاحات اور بہتری
+
 #### 1.15.0-beta.4
 
 * HTTP/2 اور HTTP/3 کلائنٹس کے لیے [کنکشن روٹیشن](/configuration/shared/http-client/#connection_rotation_interval) شامل کی گئی **1**

@@ -2,6 +2,38 @@
 title: บันทึกการเปลี่ยนแปลง
 ---
 
+#### 1.15.0-beta.5
+
+* รองรับการเชื่อมต่อกับเพียร์ WireGuard และโหนดทางออก Tailscale หลายรายการพร้อมกัน **1**
+* เพิ่มตัวเลือก DERP แบบกำหนดเองและไดอัลเลอร์แยกสำหรับเอนด์พอยต์ Tailscale **2**
+* เพิ่มการอนุญาตเส้นทางแยกตามผู้ใช้สำหรับเซิร์ฟเวอร์ MASQUE **3**
+* เพิ่มการรองรับการยืนยันตัวตน F5 SAML สำหรับ OpenConnect **4**
+* แก้ไขข้อบกพร่องและปรับปรุงการทำงาน
+
+**1**:
+
+การอ้างอิงขาออกและเอนด์พอยต์ (เช่น `outbound`, `final`, `detour`, `selector` และ `urltest`) ตอนนี้รองรับ[ตัวเลือกแท็ก](/configuration/shared/tag-options/)แล้ว ทำให้สามารถเขียนเป็นออบเจ็กต์พร้อมตัวเลือกแยกตามการอ้างอิงได้
+
+[WireGuard](/configuration/endpoint/wireguard/#tag-options) รองรับการเลือกเพียร์ตาม [`peers.tag`](/configuration/endpoint/wireguard/#peerstag) ด้วย `peer` และ [Tailscale](/configuration/endpoint/tailscale/#tag-options) รองรับการเลือกโหนดทางออกแยกตามการอ้างอิงด้วย `exit_node`
+
+`allowed_ips` ในเพียร์ WireGuard เลิกใช้แล้วและจะถูกลบออกใน sing-box 1.17.0 ดู[การย้ายระบบ](/migration/#migrate-wireguard-allowed-ips)
+
+**2**:
+
+เอนด์พอยต์ [Tailscale](/configuration/endpoint/tailscale/) เพิ่ม [`derp_region`](/configuration/endpoint/tailscale/#derp_region), [`derp_servers`](/configuration/endpoint/tailscale/#derp_servers), [`disable_control_derp_servers`](/configuration/endpoint/tailscale/#disable_control_derp_servers), [`derp_dialer`](/configuration/endpoint/tailscale/#derp_dialer) และ [`wireguard_dialer`](/configuration/endpoint/tailscale/#wireguard_dialer) เพื่อปรับแต่งภูมิภาคหรือเซิร์ฟเวอร์ DERP และตั้งค่าไดอัลเลอร์แยกสำหรับการเชื่อมต่อ DERP และการเชื่อมต่อเพียร์โดยตรง
+
+**3**:
+
+[`users.allowed_routes`](/configuration/endpoint/masque-server/#usersallowed_routes) จำกัดคำนำหน้า IP ที่ผู้ใช้แต่ละรายสามารถประกาศไปยัง[เซิร์ฟเวอร์ MASQUE](/configuration/endpoint/masque-server/) ได้ โดยค่าเริ่มต้นจะไม่ยอมรับเส้นทางที่ไคลเอนต์ประกาศ
+
+**4**:
+
+เอนด์พอยต์[ไคลเอนต์ OpenConnect](/configuration/endpoint/openconnect/#external_auth_disabled) ตอนนี้รองรับการยืนยันตัวตนแบบ SAML สำหรับเซิร์ฟเวอร์ F5 VPN ผ่านไคลเอนต์แบบกราฟิกของ sing-box และ `sing-box api`
+
+#### 1.14.11
+
+* แก้ไขข้อบกพร่องและปรับปรุงการทำงาน
+
 #### 1.15.0-beta.4
 
 * เพิ่ม[การหมุนเวียนการเชื่อมต่อ](/configuration/shared/http-client/#connection_rotation_interval) สำหรับไคลเอนต์ HTTP/2 และ HTTP/3 **1**

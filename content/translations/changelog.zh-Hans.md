@@ -2,6 +2,38 @@
 title: 更新日志
 ---
 
+#### 1.15.0-beta.5
+
+* 支持同时连接多个 WireGuard 对等端和 Tailscale 出口节点 **1**
+* 为 Tailscale 端点新增自定义 DERP 和独立拨号器选项 **2**
+* 为 MASQUE 服务器新增按用户配置的路由授权 **3**
+* 为 OpenConnect 新增 F5 SAML 认证支持 **4**
+* 修复与改进
+
+**1**:
+
+出站和端点引用（如 `outbound`、`final`、`detour`、`selector` 和 `urltest`）现在支持[标签选项](/configuration/shared/tag-options/)，允许将其写为对象，并为每个引用指定独立选项。
+
+[WireGuard](/configuration/endpoint/wireguard/#tag-options) 支持通过 `peer` 按 [`peers.tag`](/configuration/endpoint/wireguard/#peerstag) 选择对等端，[Tailscale](/configuration/endpoint/tailscale/#tag-options) 支持通过 `exit_node` 为每个引用选择出口节点。
+
+WireGuard 对等端中的 `allowed_ips` 已废弃，将在 sing-box 1.17.0 中移除。参阅[迁移指南](/migration/#migrate-wireguard-allowed-ips)。
+
+**2**:
+
+[Tailscale](/configuration/endpoint/tailscale/) 端点新增 [`derp_region`](/configuration/endpoint/tailscale/#derp_region)、[`derp_servers`](/configuration/endpoint/tailscale/#derp_servers)、[`disable_control_derp_servers`](/configuration/endpoint/tailscale/#disable_control_derp_servers)、[`derp_dialer`](/configuration/endpoint/tailscale/#derp_dialer) 和 [`wireguard_dialer`](/configuration/endpoint/tailscale/#wireguard_dialer)，用于自定义 DERP 区域或服务器，并为 DERP 和对等端直连分别配置拨号器。
+
+**3**:
+
+[`users.allowed_routes`](/configuration/endpoint/masque-server/#usersallowed_routes) 限制每个用户可向 [MASQUE 服务器](/configuration/endpoint/masque-server/)通告的 IP 前缀。默认不接受任何客户端通告的路由。
+
+**4**:
+
+[OpenConnect 客户端](/configuration/endpoint/openconnect/#external_auth_disabled)端点现在支持通过 sing-box 图形客户端和 `sing-box api` 对 F5 VPN 服务器进行 SAML 认证。
+
+#### 1.14.11
+
+* 修复与改进
+
 #### 1.15.0-beta.4
 
 * 为 HTTP/2 和 HTTP/3 客户端新增[连接轮换](/configuration/shared/http-client/#connection_rotation_interval) **1**

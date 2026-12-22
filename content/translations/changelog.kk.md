@@ -2,6 +2,38 @@
 title: Өзгерістер тізімі
 ---
 
+#### 1.15.0-beta.5
+
+* Бір уақытта бірнеше WireGuard пиріне және Tailscale шығыс түйініне қосылуға қолдау қосылды **1**
+* Tailscale соңғы нүктесі үшін арнаулы DERP және бөлек дайлер параметрлері қосылды **2**
+* MASQUE сервері үшін әр пайдаланушы бойынша маршруттарды авторизациялау қосылды **3**
+* OpenConnect үшін F5 SAML аутентификациясына қолдау қосылды **4**
+* Түзетулер мен жақсартулар
+
+**1**:
+
+Шығыс қосылым мен соңғы нүкте сілтемелері (мысалы, `outbound`, `final`, `detour`, `selector` және `urltest`) енді [Тег параметрлері](/configuration/shared/tag-options/) мүмкіндігін қолдайды, соның арқасында оларды әр сілтемеге арналған параметрлері бар объектілер ретінде жазуға болады.
+
+[WireGuard](/configuration/endpoint/wireguard/#tag-options) `peer` арқылы [`peers.tag`](/configuration/endpoint/wireguard/#peerstag) бойынша пирді таңдауды қолдайды, ал [Tailscale](/configuration/endpoint/tailscale/#tag-options) `exit_node` арқылы әр сілтеме үшін шығыс түйінді таңдауды қолдайды.
+
+WireGuard пирлеріндегі `allowed_ips` опциясы ескірді және sing-box 1.17.0 нұсқасында жойылады. [Көшіру](/migration/#migrate-wireguard-allowed-ips) бөлімін қараңыз.
+
+**2**:
+
+[Tailscale](/configuration/endpoint/tailscale/) соңғы нүктесіне DERP аймақтарын немесе серверлерін теңшеу және DERP пен тікелей пир қосылымдарына бөлек дайлерлерді баптау үшін [`derp_region`](/configuration/endpoint/tailscale/#derp_region), [`derp_servers`](/configuration/endpoint/tailscale/#derp_servers), [`disable_control_derp_servers`](/configuration/endpoint/tailscale/#disable_control_derp_servers), [`derp_dialer`](/configuration/endpoint/tailscale/#derp_dialer) және [`wireguard_dialer`](/configuration/endpoint/tailscale/#wireguard_dialer) қосылды.
+
+**3**:
+
+[`users.allowed_routes`](/configuration/endpoint/masque-server/#usersallowed_routes) әр пайдаланушының [MASQUE сервері](/configuration/endpoint/masque-server/) соңғы нүктесіне қандай IP префикстерін жариялай алатынын шектейді. Әдепкі бойынша клиент жариялаған ешбір маршрут қабылданбайды.
+
+**4**:
+
+[OpenConnect клиенті](/configuration/endpoint/openconnect/#external_auth_disabled) соңғы нүктесі енді sing-box графикалық клиенттері мен `sing-box api` арқылы F5 VPN серверлері үшін SAML аутентификациясын қолдайды.
+
+#### 1.14.11
+
+* Түзетулер мен жақсартулар
+
 #### 1.15.0-beta.4
 
 * HTTP/2 және HTTP/3 клиенттері үшін [қосылымдарды ротациялау](/configuration/shared/http-client/#connection_rotation_interval) қосылды **1**

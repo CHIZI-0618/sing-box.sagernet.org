@@ -2,6 +2,38 @@
 title: Seznam sprememb
 ---
 
+#### 1.15.0-beta.5
+
+* Dodana podpora za hkratno povezovanje z več soležniki WireGuard in izhodnimi vozlišči Tailscale **1**
+* Dodane možnosti prilagojenega DERP in ločenih dialerjev za končno točko Tailscale **2**
+* Dodana avtorizacija poti za posamezne uporabnike strežnika MASQUE **3**
+* Dodana podpora za preverjanje pristnosti F5 SAML za OpenConnect **4**
+* Popravki in izboljšave
+
+**1**:
+
+Sklici na odhodne povezave in končne točke (kot so `outbound`, `final`, `detour`, `selector` in `urltest`) zdaj podpirajo [Možnosti oznake](/configuration/shared/tag-options/), kar omogoča, da se zapišejo kot objekti z možnostmi za posamezni sklic.
+
+[WireGuard](/configuration/endpoint/wireguard/#tag-options) podpira izbiro soležnika glede na [`peers.tag`](/configuration/endpoint/wireguard/#peerstag) z možnostjo `peer`, [Tailscale](/configuration/endpoint/tailscale/#tag-options) pa podpira izbiro izhodnega vozlišča za posamezni sklic z možnostjo `exit_node`.
+
+Možnost `allowed_ips` pri soležnikih WireGuard je opuščena in bo odstranjena v različici sing-box 1.17.0. Glejte [Selitev](/migration/#migrate-wireguard-allowed-ips).
+
+**2**:
+
+Končna točka [Tailscale](/configuration/endpoint/tailscale/) dodaja možnosti [`derp_region`](/configuration/endpoint/tailscale/#derp_region), [`derp_servers`](/configuration/endpoint/tailscale/#derp_servers), [`disable_control_derp_servers`](/configuration/endpoint/tailscale/#disable_control_derp_servers), [`derp_dialer`](/configuration/endpoint/tailscale/#derp_dialer) in [`wireguard_dialer`](/configuration/endpoint/tailscale/#wireguard_dialer) za prilagajanje regij ali strežnikov DERP ter nastavitev ločenih dialerjev za povezave DERP in neposredne povezave s soležniki.
+
+**3**:
+
+[`users.allowed_routes`](/configuration/endpoint/masque-server/#usersallowed_routes) omejuje, katere predpone IP lahko posamezni uporabnik oglašuje končni točki [Strežnik MASQUE](/configuration/endpoint/masque-server/). Privzeto ni sprejeta nobena pot, ki jo oglašuje odjemalec.
+
+**4**:
+
+Končna točka [Odjemalec OpenConnect](/configuration/endpoint/openconnect/#external_auth_disabled) zdaj podpira preverjanje pristnosti SAML za strežnike F5 VPN prek grafičnih odjemalcev sing-box in `sing-box api`.
+
+#### 1.14.11
+
+* Popravki in izboljšave
+
 #### 1.15.0-beta.4
 
 * Dodano [kroženje povezav](/configuration/shared/http-client/#connection_rotation_interval) za odjemalce HTTP/2 in HTTP/3 **1**

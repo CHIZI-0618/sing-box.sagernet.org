@@ -2,6 +2,38 @@
 title: Popis promjena
 ---
 
+#### 1.15.0-beta.5
+
+* Dodana je podrška za istodobno povezivanje s više WireGuard peerova i Tailscale izlaznih čvorova **1**
+* Dodane su opcije za prilagođeni DERP i zasebne dialere na krajnjoj točki Tailscale **2**
+* Dodana je autorizacija ruta po korisniku za MASQUE poslužitelj **3**
+* Dodana je podrška za F5 SAML autentifikaciju za OpenConnect **4**
+* Ispravci i poboljšanja
+
+**1**:
+
+Reference na izlaze i krajnje točke (kao što su `outbound`, `final`, `detour`, `selector` i `urltest`) sada podržavaju [Opcije oznake](/configuration/shared/tag-options/), što omogućuje da se zapisuju kao objekti s opcijama po referenci.
+
+[WireGuard](/configuration/endpoint/wireguard/#tag-options) podržava odabir peera prema [`peers.tag`](/configuration/endpoint/wireguard/#peerstag) pomoću opcije `peer`, a [Tailscale](/configuration/endpoint/tailscale/#tag-options) podržava odabir izlaznog čvora po referenci pomoću opcije `exit_node`.
+
+Opcija `allowed_ips` u WireGuard peerovima zastarjela je i uklonit će se u verziji sing-box 1.17.0. Pogledajte odjeljak [Migracija](/migration/#migrate-wireguard-allowed-ips).
+
+**2**:
+
+Krajnja točka [Tailscale](/configuration/endpoint/tailscale/) dodaje opcije [`derp_region`](/configuration/endpoint/tailscale/#derp_region), [`derp_servers`](/configuration/endpoint/tailscale/#derp_servers), [`disable_control_derp_servers`](/configuration/endpoint/tailscale/#disable_control_derp_servers), [`derp_dialer`](/configuration/endpoint/tailscale/#derp_dialer) i [`wireguard_dialer`](/configuration/endpoint/tailscale/#wireguard_dialer) za prilagodbu DERP regija ili poslužitelja te konfiguriranje zasebnih dialera za DERP i izravne veze s peerovima.
+
+**3**:
+
+Opcija [`users.allowed_routes`](/configuration/endpoint/masque-server/#usersallowed_routes) ograničava koje IP prefikse svaki korisnik može oglašavati krajnjoj točki [MASQUE poslužitelj](/configuration/endpoint/masque-server/). Prema zadanim postavkama ne prihvaća se nijedna ruta koju oglašava klijent.
+
+**4**:
+
+Krajnja točka [OpenConnect klijent](/configuration/endpoint/openconnect/#external_auth_disabled) sada podržava SAML autentifikaciju za F5 VPN poslužitelje putem grafičkih klijenata za sing-box i naredbe `sing-box api`.
+
+#### 1.14.11
+
+* Ispravci i poboljšanja
+
 #### 1.15.0-beta.4
 
 * Dodana je [rotacija veza](/configuration/shared/http-client/#connection_rotation_interval) za HTTP/2 i HTTP/3 klijente **1**

@@ -2,6 +2,38 @@
 title: Zoznam zmien
 ---
 
+#### 1.15.0-beta.5
+
+* Pridaná podpora súčasného pripojenia k viacerým peerom WireGuard a výstupným uzlom Tailscale **1**
+* Pridané voľby vlastného DERP a samostatných dialerov pre koncový bod Tailscale **2**
+* Pridaná autorizácia trás pre jednotlivých používateľov na serveri MASQUE **3**
+* Pridaná podpora overovania F5 SAML pre OpenConnect **4**
+* Opravy a vylepšenia
+
+**1**:
+
+Odkazy na odchádzajúce spojenia a koncové body (napríklad `outbound`, `final`, `detour`, `selector` a `urltest`) teraz podporujú [Voľby tagu](/configuration/shared/tag-options/), čo umožňuje zapisovať ich ako objekty s voľbami pre jednotlivé odkazy.
+
+[WireGuard](/configuration/endpoint/wireguard/#tag-options) podporuje výber peera podľa [`peers.tag`](/configuration/endpoint/wireguard/#peerstag) pomocou voľby `peer` a [Tailscale](/configuration/endpoint/tailscale/#tag-options) podporuje výber výstupného uzla pre každý odkaz pomocou voľby `exit_node`.
+
+Voľba `allowed_ips` u peerov WireGuard je zastaraná a v sing-box 1.17.0 bude odstránená. Pozrite si časť [Migrácia](/migration/#migrate-wireguard-allowed-ips).
+
+**2**:
+
+Koncový bod [Tailscale](/configuration/endpoint/tailscale/) pridáva voľby [`derp_region`](/configuration/endpoint/tailscale/#derp_region), [`derp_servers`](/configuration/endpoint/tailscale/#derp_servers), [`disable_control_derp_servers`](/configuration/endpoint/tailscale/#disable_control_derp_servers), [`derp_dialer`](/configuration/endpoint/tailscale/#derp_dialer) a [`wireguard_dialer`](/configuration/endpoint/tailscale/#wireguard_dialer) na prispôsobenie regiónov alebo serverov DERP a nastavenie samostatných dialerov pre DERP a priame spojenia s peermi.
+
+**3**:
+
+[`users.allowed_routes`](/configuration/endpoint/masque-server/#usersallowed_routes) obmedzuje, ktoré IP prefixy môže každý používateľ oznamovať koncovému bodu [Server MASQUE](/configuration/endpoint/masque-server/). V predvolenom nastavení sa neprijímajú žiadne trasy oznamované klientom.
+
+**4**:
+
+Koncový bod [Klient OpenConnect](/configuration/endpoint/openconnect/#external_auth_disabled) teraz podporuje overovanie SAML pre servery F5 VPN prostredníctvom grafických klientov sing-box a `sing-box api`.
+
+#### 1.14.11
+
+* Opravy a vylepšenia
+
 #### 1.15.0-beta.4
 
 * Pridaná [rotácia spojení](/configuration/shared/http-client/#connection_rotation_interval) pre klientov HTTP/2 a HTTP/3 **1**

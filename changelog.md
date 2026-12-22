@@ -2,6 +2,54 @@
 title: Change Log
 ---
 
+#### 1.15.0-beta.5
+
+* Support connecting to multiple WireGuard peers and Tailscale exit nodes simultaneously **1**
+* Add custom DERP and separate dialer options for the Tailscale endpoint **2**
+* Add per-user route authorization for MASQUE server **3**
+* Add F5 SAML authentication support for OpenConnect **4**
+* Fixes and improvements
+
+**1**:
+
+Outbound and endpoint references (such as `outbound`, `final`, `detour`, `selector`, and `urltest`)
+now support [Tag Options](/configuration/shared/tag-options/), allowing them to be written as
+objects with per-reference options.
+
+[WireGuard](/configuration/endpoint/wireguard/#tag-options) supports selecting a peer by
+[`peers.tag`](/configuration/endpoint/wireguard/#peerstag) with `peer`, and
+[Tailscale](/configuration/endpoint/tailscale/#tag-options) supports selecting an exit node per
+reference with `exit_node`.
+
+`allowed_ips` in WireGuard peers is deprecated and will be removed in sing-box 1.17.0.
+See [Migration](/migration/#migrate-wireguard-allowed-ips).
+
+**2**:
+
+The [Tailscale](/configuration/endpoint/tailscale/) endpoint adds
+[`derp_region`](/configuration/endpoint/tailscale/#derp_region),
+[`derp_servers`](/configuration/endpoint/tailscale/#derp_servers),
+[`disable_control_derp_servers`](/configuration/endpoint/tailscale/#disable_control_derp_servers),
+[`derp_dialer`](/configuration/endpoint/tailscale/#derp_dialer), and
+[`wireguard_dialer`](/configuration/endpoint/tailscale/#wireguard_dialer) to customize DERP regions
+or servers and configure separate dialers for DERP and direct peer connections.
+
+**3**:
+
+[`users.allowed_routes`](/configuration/endpoint/masque-server/#usersallowed_routes) restricts which
+IP prefixes each user may advertise to a [MASQUE Server](/configuration/endpoint/masque-server/).
+No client-advertised routes are accepted by default.
+
+**4**:
+
+The [OpenConnect Client](/configuration/endpoint/openconnect/#external_auth_disabled) endpoint now
+supports SAML authentication for F5 VPN servers through the sing-box graphical clients and
+`sing-box api`.
+
+#### 1.14.11
+
+* Fixes and improvements
+
 #### 1.15.0-beta.4
 
 * Add [connection rotation](/configuration/shared/http-client/#connection_rotation_interval) for HTTP/2 and HTTP/3 clients **1**

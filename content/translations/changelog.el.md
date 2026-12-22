@@ -2,6 +2,38 @@
 title: Αρχείο αλλαγών
 ---
 
+#### 1.15.0-beta.5
+
+* Προστέθηκε υποστήριξη για ταυτόχρονη σύνδεση σε πολλούς ομότιμους κόμβους WireGuard και κόμβους εξόδου Tailscale **1**
+* Προστέθηκαν επιλογές προσαρμοσμένου DERP και ξεχωριστού dialer για το τελικό σημείο Tailscale **2**
+* Προστέθηκε εξουσιοδότηση διαδρομών ανά χρήστη για τον διακομιστή MASQUE **3**
+* Προστέθηκε υποστήριξη ελέγχου ταυτότητας F5 SAML για το OpenConnect **4**
+* Διορθώσεις και βελτιώσεις
+
+**1**:
+
+Οι αναφορές σε outbound και τελικά σημεία (όπως `outbound`, `final`, `detour`, `selector` και `urltest`) υποστηρίζουν πλέον τις [Επιλογές ετικέτας](/configuration/shared/tag-options/), επιτρέποντας να γράφονται ως αντικείμενα με επιλογές ανά αναφορά.
+
+Το [WireGuard](/configuration/endpoint/wireguard/#tag-options) υποστηρίζει την επιλογή ομότιμου κόμβου βάσει του [`peers.tag`](/configuration/endpoint/wireguard/#peerstag) με το `peer`, και το [Tailscale](/configuration/endpoint/tailscale/#tag-options) υποστηρίζει την επιλογή κόμβου εξόδου ανά αναφορά με το `exit_node`.
+
+Το `allowed_ips` στους ομότιμους κόμβους WireGuard είναι παρωχημένο και θα αφαιρεθεί στο sing-box 1.17.0. Δείτε [Μετεγκατάσταση](/migration/#migrate-wireguard-allowed-ips).
+
+**2**:
+
+Το τελικό σημείο [Tailscale](/configuration/endpoint/tailscale/) προσθέτει τα [`derp_region`](/configuration/endpoint/tailscale/#derp_region), [`derp_servers`](/configuration/endpoint/tailscale/#derp_servers), [`disable_control_derp_servers`](/configuration/endpoint/tailscale/#disable_control_derp_servers), [`derp_dialer`](/configuration/endpoint/tailscale/#derp_dialer) και [`wireguard_dialer`](/configuration/endpoint/tailscale/#wireguard_dialer) για την προσαρμογή περιοχών ή διακομιστών DERP και τη ρύθμιση ξεχωριστών dialer για συνδέσεις DERP και απευθείας συνδέσεις με ομότιμους κόμβους.
+
+**3**:
+
+Το [`users.allowed_routes`](/configuration/endpoint/masque-server/#usersallowed_routes) περιορίζει ποια προθέματα IP μπορεί να ανακοινώσει κάθε χρήστης σε ένα τελικό σημείο [Διακομιστής MASQUE](/configuration/endpoint/masque-server/). Από προεπιλογή δεν γίνονται αποδεκτές διαδρομές που ανακοινώνονται από προγράμματα-πελάτες.
+
+**4**:
+
+Το τελικό σημείο [Πρόγραμμα-πελάτης OpenConnect](/configuration/endpoint/openconnect/#external_auth_disabled) υποστηρίζει πλέον έλεγχο ταυτότητας SAML για διακομιστές F5 VPN μέσω των γραφικών προγραμμάτων-πελατών του sing-box και του `sing-box api`.
+
+#### 1.14.11
+
+* Διορθώσεις και βελτιώσεις
+
 #### 1.15.0-beta.4
 
 * Προστέθηκε [εναλλαγή συνδέσεων](/configuration/shared/http-client/#connection_rotation_interval) για προγράμματα-πελάτες HTTP/2 και HTTP/3 **1**

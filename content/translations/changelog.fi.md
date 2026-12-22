@@ -2,6 +2,38 @@
 title: Muutosloki
 ---
 
+#### 1.15.0-beta.5
+
+* Lisätty tuki samanaikaiselle yhdistämiselle useisiin WireGuard-vertaissolmuihin ja Tailscale-poistumissolmuihin **1**
+* Lisätty Tailscale-päätepisteelle mukautetut DERP-asetukset ja erilliset yhteydenmuodostajan asetukset **2**
+* Lisätty käyttäjäkohtainen reittien valtuutus MASQUE-palvelimelle **3**
+* Lisätty F5 SAML -todennuksen tuki OpenConnectille **4**
+* Korjauksia ja parannuksia
+
+**1**:
+
+Lähtevien yhteyksien ja päätepisteiden viittaukset (kuten `outbound`, `final`, `detour`, `selector` ja `urltest`) tukevat nyt [Tunnisteasetukset](/configuration/shared/tag-options/)-ominaisuutta, joten ne voidaan kirjoittaa objekteina, joilla on viittauskohtaisia asetuksia.
+
+[WireGuard](/configuration/endpoint/wireguard/#tag-options) tukee vertaissolmun valintaa kentän [`peers.tag`](/configuration/endpoint/wireguard/#peerstag) perusteella asetuksella `peer`, ja [Tailscale](/configuration/endpoint/tailscale/#tag-options) tukee viittauskohtaisen poistumissolmun valintaa asetuksella `exit_node`.
+
+WireGuard-vertaissolmujen asetus `allowed_ips` on vanhentunut, ja se poistetaan sing-box 1.17.0 -versiossa. Katso [Siirtyminen](/migration/#migrate-wireguard-allowed-ips).
+
+**2**:
+
+[Tailscale](/configuration/endpoint/tailscale/)-päätepisteeseen on lisätty asetukset [`derp_region`](/configuration/endpoint/tailscale/#derp_region), [`derp_servers`](/configuration/endpoint/tailscale/#derp_servers), [`disable_control_derp_servers`](/configuration/endpoint/tailscale/#disable_control_derp_servers), [`derp_dialer`](/configuration/endpoint/tailscale/#derp_dialer) ja [`wireguard_dialer`](/configuration/endpoint/tailscale/#wireguard_dialer), joilla voidaan mukauttaa DERP-alueita tai -palvelimia sekä määrittää erilliset yhteydenmuodostajat DERP-yhteyksille ja suorille vertaisyhteyksille.
+
+**3**:
+
+[`users.allowed_routes`](/configuration/endpoint/masque-server/#usersallowed_routes) rajoittaa, mitä IP-etuliitteitä kukin käyttäjä voi ilmoittaa [MASQUE-palvelimelle](/configuration/endpoint/masque-server/). Oletuksena asiakkaiden ilmoittamia reittejä ei hyväksytä.
+
+**4**:
+
+Päätepiste [OpenConnect-asiakas](/configuration/endpoint/openconnect/#external_auth_disabled) tukee nyt F5 VPN -palvelimien SAML-todennusta sing-boxin graafisten asiakkaiden ja `sing-box api` -komennon kautta.
+
+#### 1.14.11
+
+* Korjauksia ja parannuksia
+
 #### 1.15.0-beta.4
 
 * Lisätty HTTP/2- ja HTTP/3-asiakkaille [yhteyksien kierrätys](/configuration/shared/http-client/#connection_rotation_interval) **1**

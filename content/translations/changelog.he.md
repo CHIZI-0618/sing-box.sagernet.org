@@ -2,6 +2,38 @@
 title: יומן שינויים
 ---
 
+#### 1.15.0-beta.5
+
+* תמיכה בחיבור למספר עמיתי WireGuard וצומתי יציאה של Tailscale בו-זמנית **1**
+* הוספת אפשרויות DERP מותאמות אישית ואפשרויות dialer נפרדות לנקודת הקצה Tailscale **2**
+* הוספת הרשאת נתיבים לכל משתמש בשרת MASQUE **3**
+* הוספת תמיכה באימות F5 SAML עבור OpenConnect **4**
+* תיקונים ושיפורים
+
+**1**:
+
+הפניות ל-outbound ולנקודות קצה (כגון `outbound`, `final`, `detour`, `selector` ו-`urltest`) תומכות כעת ב[אפשרויות tag](/configuration/shared/tag-options/), מה שמאפשר לכתוב אותן כאובייקטים עם אפשרויות לכל הפניה.
+
+[WireGuard](/configuration/endpoint/wireguard/#tag-options) תומך בבחירת עמית לפי [`peers.tag`](/configuration/endpoint/wireguard/#peerstag) באמצעות `peer`, ו-[Tailscale](/configuration/endpoint/tailscale/#tag-options) תומך בבחירת צומת יציאה לכל הפניה באמצעות `exit_node`.
+
+האפשרות `allowed_ips` בעמיתי WireGuard הוצאה משימוש ותוסר בגרסת sing-box 1.17.0. ראו [הגירה](/migration/#migrate-wireguard-allowed-ips).
+
+**2**:
+
+נקודת הקצה [Tailscale](/configuration/endpoint/tailscale/) מוסיפה את [`derp_region`](/configuration/endpoint/tailscale/#derp_region), [`derp_servers`](/configuration/endpoint/tailscale/#derp_servers), [`disable_control_derp_servers`](/configuration/endpoint/tailscale/#disable_control_derp_servers), [`derp_dialer`](/configuration/endpoint/tailscale/#derp_dialer) ו-[`wireguard_dialer`](/configuration/endpoint/tailscale/#wireguard_dialer) כדי להתאים אישית אזורי או שרתי DERP ולהגדיר dialer נפרד עבור חיבורי DERP ועבור חיבורי עמיתים ישירים.
+
+**3**:
+
+[`users.allowed_routes`](/configuration/endpoint/masque-server/#usersallowed_routes) מגביל אילו קידומות IP כל משתמש רשאי לפרסם ל[שרת MASQUE](/configuration/endpoint/masque-server/). כברירת מחדל, לא מתקבלים נתיבים המפורסמים על ידי לקוחות.
+
+**4**:
+
+נקודת הקצה [לקוח OpenConnect](/configuration/endpoint/openconnect/#external_auth_disabled) תומכת כעת באימות SAML עבור שרתי F5 VPN באמצעות הלקוחות הגרפיים של sing-box ו-`sing-box api`.
+
+#### 1.14.11
+
+* תיקונים ושיפורים
+
 #### 1.15.0-beta.4
 
 * הוספת [רוטציית חיבורים](/configuration/shared/http-client/#connection_rotation_interval) ללקוחות HTTP/2 ו-HTTP/3 **1**

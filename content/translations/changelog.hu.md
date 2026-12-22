@@ -2,6 +2,38 @@
 title: Változásnapló
 ---
 
+#### 1.15.0-beta.5
+
+* Egyidejű csatlakozás támogatása több WireGuard-peerhez és Tailscale kilépési csomóponthoz **1**
+* Egyéni DERP- és külön dialerbeállítások a Tailscale-végponthoz **2**
+* Felhasználónkénti útvonal-engedélyezés a MASQUE-kiszolgálóhoz **3**
+* F5 SAML-hitelesítés támogatása az OpenConnecthez **4**
+* Javítások és fejlesztések
+
+**1**:
+
+Az outbound- és végponthivatkozások (például `outbound`, `final`, `detour`, `selector` és `urltest`) mostantól támogatják a [Címkebeállítások](/configuration/shared/tag-options/) használatát, így hivatkozásonkénti beállításokat tartalmazó objektumokként adhatók meg.
+
+A [WireGuard](/configuration/endpoint/wireguard/#tag-options) a `peer` beállítással támogatja egy peer kiválasztását a [`peers.tag`](/configuration/endpoint/wireguard/#peerstag) alapján, a [Tailscale](/configuration/endpoint/tailscale/#tag-options) pedig az `exit_node` beállítással támogatja egy kilépési csomópont hivatkozásonkénti kiválasztását.
+
+A WireGuard-peerek `allowed_ips` beállítása elavult, és a sing-box 1.17.0 verziójában megszűnik. Lásd a [Migráció](/migration/#migrate-wireguard-allowed-ips) című útmutatót.
+
+**2**:
+
+A [Tailscale](/configuration/endpoint/tailscale/) végpont a [`derp_region`](/configuration/endpoint/tailscale/#derp_region), [`derp_servers`](/configuration/endpoint/tailscale/#derp_servers), [`disable_control_derp_servers`](/configuration/endpoint/tailscale/#disable_control_derp_servers), [`derp_dialer`](/configuration/endpoint/tailscale/#derp_dialer) és [`wireguard_dialer`](/configuration/endpoint/tailscale/#wireguard_dialer) beállításokkal bővült a DERP-régiók vagy -szerverek testreszabásához, valamint külön dialerek konfigurálásához a DERP-kapcsolatokhoz és a közvetlen peerkapcsolatokhoz.
+
+**3**:
+
+A [`users.allowed_routes`](/configuration/endpoint/masque-server/#usersallowed_routes) korlátozza, hogy az egyes felhasználók mely IP-előtagokat hirdethetik meg egy [MASQUE-kiszolgáló](/configuration/endpoint/masque-server/) felé. Alapértelmezés szerint a kiszolgáló nem fogad el kliens által hirdetett útvonalakat.
+
+**4**:
+
+Az [OpenConnect-kliens](/configuration/endpoint/openconnect/#external_auth_disabled) végpont mostantól támogatja az F5 VPN-szerverek SAML-hitelesítését a sing-box grafikus kliensei és a `sing-box api` segítségével.
+
+#### 1.14.11
+
+* Javítások és fejlesztések
+
 #### 1.15.0-beta.4
 
 * [Kapcsolatrotáció](/configuration/shared/http-client/#connection_rotation_interval) a HTTP/2- és HTTP/3-kliensekhez **1**

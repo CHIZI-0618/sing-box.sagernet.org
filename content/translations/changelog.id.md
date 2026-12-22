@@ -2,6 +2,38 @@
 title: Log Perubahan
 ---
 
+#### 1.15.0-beta.5
+
+* Mendukung koneksi ke beberapa peer WireGuard dan exit node Tailscale secara bersamaan **1**
+* Menambahkan opsi DERP kustom dan dialer terpisah untuk endpoint Tailscale **2**
+* Menambahkan otorisasi rute per pengguna untuk server MASQUE **3**
+* Menambahkan dukungan autentikasi SAML F5 untuk OpenConnect **4**
+* Perbaikan dan penyempurnaan
+
+**1**:
+
+Referensi outbound dan endpoint (seperti `outbound`, `final`, `detour`, `selector`, dan `urltest`) kini mendukung [Opsi Tag](/configuration/shared/tag-options/), sehingga dapat ditulis sebagai objek dengan opsi per referensi.
+
+[WireGuard](/configuration/endpoint/wireguard/#tag-options) mendukung pemilihan peer berdasarkan [`peers.tag`](/configuration/endpoint/wireguard/#peerstag) dengan `peer`, dan [Tailscale](/configuration/endpoint/tailscale/#tag-options) mendukung pemilihan exit node per referensi dengan `exit_node`.
+
+`allowed_ips` pada peer WireGuard sudah usang dan akan dihapus di sing-box 1.17.0. Lihat [Migrasi](/migration/#migrate-wireguard-allowed-ips).
+
+**2**:
+
+Endpoint [Tailscale](/configuration/endpoint/tailscale/) menambahkan [`derp_region`](/configuration/endpoint/tailscale/#derp_region), [`derp_servers`](/configuration/endpoint/tailscale/#derp_servers), [`disable_control_derp_servers`](/configuration/endpoint/tailscale/#disable_control_derp_servers), [`derp_dialer`](/configuration/endpoint/tailscale/#derp_dialer), dan [`wireguard_dialer`](/configuration/endpoint/tailscale/#wireguard_dialer) untuk menyesuaikan wilayah atau server DERP serta mengonfigurasi dialer terpisah untuk koneksi DERP dan koneksi peer langsung.
+
+**3**:
+
+[`users.allowed_routes`](/configuration/endpoint/masque-server/#usersallowed_routes) membatasi prefiks IP yang boleh diumumkan setiap pengguna ke [Server MASQUE](/configuration/endpoint/masque-server/). Secara default, tidak ada rute yang diumumkan klien yang diterima.
+
+**4**:
+
+Endpoint [Klien OpenConnect](/configuration/endpoint/openconnect/#external_auth_disabled) kini mendukung autentikasi SAML untuk server VPN F5 melalui klien grafis sing-box dan `sing-box api`.
+
+#### 1.14.11
+
+* Perbaikan dan penyempurnaan
+
 #### 1.15.0-beta.4
 
 * Menambahkan [rotasi koneksi](/configuration/shared/http-client/#connection_rotation_interval) untuk klien HTTP/2 dan HTTP/3 **1**

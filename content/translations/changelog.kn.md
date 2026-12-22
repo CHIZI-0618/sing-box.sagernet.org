@@ -2,6 +2,38 @@
 title: ಬದಲಾವಣೆಗಳ ಪಟ್ಟಿ
 ---
 
+#### 1.15.0-beta.5
+
+* ಏಕಕಾಲದಲ್ಲಿ ಹಲವು WireGuard ಪೀರ್‌ಗಳು ಮತ್ತು Tailscale ಎಕ್ಸಿಟ್ ನೋಡ್‌ಗಳಿಗೆ ಸಂಪರ್ಕಿಸಲು ಬೆಂಬಲ **1**
+* Tailscale ಎಂಡ್‌ಪಾಯಿಂಟ್‌ಗಾಗಿ ಕಸ್ಟಮ್ DERP ಮತ್ತು ಪ್ರತ್ಯೇಕ ಡಯಲರ್ ಆಯ್ಕೆಗಳನ್ನು ಸೇರಿಸಲಾಗಿದೆ **2**
+* MASQUE ಸರ್ವರ್‌ಗಾಗಿ ಪ್ರತಿ ಬಳಕೆದಾರ ರೂಟ್ ಅಧಿಕಾರವನ್ನು ಸೇರಿಸಲಾಗಿದೆ **3**
+* OpenConnect ಗಾಗಿ F5 SAML ದೃಢೀಕರಣ ಬೆಂಬಲ ಸೇರಿಸಲಾಗಿದೆ **4**
+* ದೋಷ ಪರಿಹಾರಗಳು ಮತ್ತು ಸುಧಾರಣೆಗಳು
+
+**1**:
+
+ಔಟ್‌ಬೌಂಡ್ ಮತ್ತು ಎಂಡ್‌ಪಾಯಿಂಟ್ ಉಲ್ಲೇಖಗಳು (`outbound`, `final`, `detour`, `selector` ಮತ್ತು `urltest` ನಂತಹವು) ಈಗ [ಟ್ಯಾಗ್ ಆಯ್ಕೆಗಳು](/configuration/shared/tag-options/) ಬೆಂಬಲವನ್ನು ಹೊಂದಿವೆ, ಇದರಿಂದ ಅವುಗಳನ್ನು ಪ್ರತಿ ಉಲ್ಲೇಖದ ಆಯ್ಕೆಗಳೊಂದಿಗೆ ಆಬ್ಜೆಕ್ಟ್‌ಗಳಾಗಿ ಬರೆಯಬಹುದು.
+
+[WireGuard](/configuration/endpoint/wireguard/#tag-options) `peer` ಮೂಲಕ [`peers.tag`](/configuration/endpoint/wireguard/#peerstag) ಆಧಾರದಲ್ಲಿ ಪೀರ್ ಅನ್ನು ಆಯ್ಕೆ ಮಾಡುವುದನ್ನು ಬೆಂಬಲಿಸುತ್ತದೆ ಮತ್ತು [Tailscale](/configuration/endpoint/tailscale/#tag-options) `exit_node` ಮೂಲಕ ಪ್ರತಿ ಉಲ್ಲೇಖಕ್ಕೆ ಎಕ್ಸಿಟ್ ನೋಡ್ ಅನ್ನು ಆಯ್ಕೆ ಮಾಡುವುದನ್ನು ಬೆಂಬಲಿಸುತ್ತದೆ.
+
+WireGuard ಪೀರ್‌ಗಳಲ್ಲಿನ `allowed_ips` ಅನ್ನು ಅಸಮ್ಮತಗೊಳಿಸಲಾಗಿದೆ ಮತ್ತು ಇದನ್ನು sing-box 1.17.0 ನಲ್ಲಿ ತೆಗೆದುಹಾಕಲಾಗುತ್ತದೆ. [ವಲಸೆ](/migration/#migrate-wireguard-allowed-ips) ನೋಡಿ.
+
+**2**:
+
+DERP ಪ್ರದೇಶಗಳು ಅಥವಾ ಸರ್ವರ್‌ಗಳನ್ನು ಕಸ್ಟಮೈಸ್ ಮಾಡಲು ಮತ್ತು DERP ಹಾಗೂ ನೇರ ಪೀರ್ ಕನೆಕ್ಷನ್‌ಗಳಿಗೆ ಪ್ರತ್ಯೇಕ ಡಯಲರ್‌ಗಳನ್ನು ಕಾನ್ಫಿಗರ್ ಮಾಡಲು [Tailscale](/configuration/endpoint/tailscale/) ಎಂಡ್‌ಪಾಯಿಂಟ್‌ನಲ್ಲಿ [`derp_region`](/configuration/endpoint/tailscale/#derp_region), [`derp_servers`](/configuration/endpoint/tailscale/#derp_servers), [`disable_control_derp_servers`](/configuration/endpoint/tailscale/#disable_control_derp_servers), [`derp_dialer`](/configuration/endpoint/tailscale/#derp_dialer) ಮತ್ತು [`wireguard_dialer`](/configuration/endpoint/tailscale/#wireguard_dialer) ಅನ್ನು ಸೇರಿಸಲಾಗಿದೆ.
+
+**3**:
+
+ಪ್ರತಿ ಬಳಕೆದಾರರು [MASQUE ಸರ್ವರ್](/configuration/endpoint/masque-server/) ಗೆ ಯಾವ IP ಪ್ರಿಫಿಕ್ಸ್‌ಗಳನ್ನು ಪ್ರಕಟಿಸಬಹುದು ಎಂಬುದನ್ನು [`users.allowed_routes`](/configuration/endpoint/masque-server/#usersallowed_routes) ನಿರ್ಬಂಧಿಸುತ್ತದೆ. ಡೀಫಾಲ್ಟ್ ಆಗಿ ಕ್ಲೈಂಟ್ ಪ್ರಕಟಿಸಿದ ಯಾವುದೇ ರೂಟ್‌ಗಳನ್ನು ಸ್ವೀಕರಿಸಲಾಗುವುದಿಲ್ಲ.
+
+**4**:
+
+[OpenConnect ಕ್ಲೈಂಟ್](/configuration/endpoint/openconnect/#external_auth_disabled) ಎಂಡ್‌ಪಾಯಿಂಟ್ ಈಗ sing-box ಗ್ರಾಫಿಕಲ್ ಕ್ಲೈಂಟ್‌ಗಳು ಮತ್ತು `sing-box api` ಮೂಲಕ F5 VPN ಸರ್ವರ್‌ಗಳಿಗೆ SAML ದೃಢೀಕರಣವನ್ನು ಬೆಂಬಲಿಸುತ್ತದೆ.
+
+#### 1.14.11
+
+* ದೋಷ ಪರಿಹಾರಗಳು ಮತ್ತು ಸುಧಾರಣೆಗಳು
+
 #### 1.15.0-beta.4
 
 * HTTP/2 ಮತ್ತು HTTP/3 ಕ್ಲೈಂಟ್‌ಗಳಿಗೆ [ಕನೆಕ್ಷನ್ ರೊಟೇಶನ್](/configuration/shared/http-client/#connection_rotation_interval) ಸೇರಿಸಲಾಗಿದೆ **1**

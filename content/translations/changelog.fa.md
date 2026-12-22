@@ -2,6 +2,38 @@
 title: فهرست تغییرات
 ---
 
+#### 1.15.0-beta.5
+
+* پشتیبانی از اتصال هم‌زمان به چند همتای WireGuard و چند گرهٔ خروجی Tailscale **1**
+* افزودن گزینه‌های DERP سفارشی و dialer جداگانه برای نقطهٔ پایانی Tailscale **2**
+* افزودن مجوزدهی مسیر مختص هر کاربر برای سرور MASQUE **3**
+* افزودن پشتیبانی از احراز هویت F5 SAML برای OpenConnect **4**
+* رفع اشکالات و بهبودها
+
+**1**:
+
+ارجاع‌های خروجی و نقطهٔ پایانی (مانند `outbound`، `final`، `detour`، `selector` و `urltest`) اکنون از [گزینه‌های برچسب](/configuration/shared/tag-options/) پشتیبانی می‌کنند که امکان نوشتن آن‌ها را به‌صورت اشیایی با گزینه‌های مختص هر ارجاع فراهم می‌کند.
+
+[WireGuard](/configuration/endpoint/wireguard/#tag-options) از انتخاب همتا بر اساس [`peers.tag`](/configuration/endpoint/wireguard/#peerstag) با `peer` پشتیبانی می‌کند و [Tailscale](/configuration/endpoint/tailscale/#tag-options) از انتخاب گرهٔ خروجی برای هر ارجاع با `exit_node` پشتیبانی می‌کند.
+
+گزینهٔ `allowed_ips` در همتاهای WireGuard منسوخ شده است و در sing-box 1.17.0 حذف خواهد شد. بخش [مهاجرت](/migration/#migrate-wireguard-allowed-ips) را ببینید.
+
+**2**:
+
+نقطهٔ پایانی [Tailscale](/configuration/endpoint/tailscale/) گزینه‌های [`derp_region`](/configuration/endpoint/tailscale/#derp_region)، [`derp_servers`](/configuration/endpoint/tailscale/#derp_servers)، [`disable_control_derp_servers`](/configuration/endpoint/tailscale/#disable_control_derp_servers)، [`derp_dialer`](/configuration/endpoint/tailscale/#derp_dialer) و [`wireguard_dialer`](/configuration/endpoint/tailscale/#wireguard_dialer) را برای سفارشی‌سازی مناطق یا سرورهای DERP و پیکربندی dialer جداگانه برای اتصالات DERP و اتصالات مستقیم همتا اضافه می‌کند.
+
+**3**:
+
+[`users.allowed_routes`](/configuration/endpoint/masque-server/#usersallowed_routes) پیشوندهای IP را که هر کاربر می‌تواند به یک [سرور MASQUE](/configuration/endpoint/masque-server/) اعلام کند، محدود می‌کند. به‌طور پیش‌فرض، هیچ مسیر اعلام‌شده از سوی کلاینت پذیرفته نمی‌شود.
+
+**4**:
+
+نقطهٔ پایانی [کلاینت OpenConnect](/configuration/endpoint/openconnect/#external_auth_disabled) اکنون از احراز هویت SAML برای سرورهای F5 VPN از طریق کلاینت‌های گرافیکی sing-box و `sing-box api` پشتیبانی می‌کند.
+
+#### 1.14.11
+
+* رفع اشکالات و بهبودها
+
 #### 1.15.0-beta.4
 
 * افزودن [چرخش اتصال](/configuration/shared/http-client/#connection_rotation_interval) برای کلاینت‌های HTTP/2 و HTTP/3 **1**

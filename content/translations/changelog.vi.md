@@ -2,6 +2,38 @@
 title: Nhật ký thay đổi
 ---
 
+#### 1.15.0-beta.5
+
+* Hỗ trợ kết nối đồng thời tới nhiều peer WireGuard và nút thoát Tailscale **1**
+* Thêm tùy chọn DERP tùy chỉnh và dialer riêng cho điểm cuối Tailscale **2**
+* Thêm phân quyền tuyến theo từng người dùng cho máy chủ MASQUE **3**
+* Thêm hỗ trợ xác thực SAML F5 cho OpenConnect **4**
+* Sửa lỗi và cải tiến
+
+**1**:
+
+Các tham chiếu đầu ra và điểm cuối (như `outbound`, `final`, `detour`, `selector` và `urltest`) hiện hỗ trợ [Tùy chọn tag](/configuration/shared/tag-options/), cho phép viết dưới dạng đối tượng kèm tùy chọn riêng cho từng tham chiếu.
+
+[WireGuard](/configuration/endpoint/wireguard/#tag-options) hỗ trợ chọn peer theo [`peers.tag`](/configuration/endpoint/wireguard/#peerstag) bằng `peer`, và [Tailscale](/configuration/endpoint/tailscale/#tag-options) hỗ trợ chọn nút thoát cho từng tham chiếu bằng `exit_node`.
+
+`allowed_ips` trong các peer WireGuard đã được đánh dấu là lỗi thời và sẽ bị xóa trong sing-box 1.17.0. Xem [Di chuyển](/migration/#migrate-wireguard-allowed-ips).
+
+**2**:
+
+Điểm cuối [Tailscale](/configuration/endpoint/tailscale/) bổ sung [`derp_region`](/configuration/endpoint/tailscale/#derp_region), [`derp_servers`](/configuration/endpoint/tailscale/#derp_servers), [`disable_control_derp_servers`](/configuration/endpoint/tailscale/#disable_control_derp_servers), [`derp_dialer`](/configuration/endpoint/tailscale/#derp_dialer) và [`wireguard_dialer`](/configuration/endpoint/tailscale/#wireguard_dialer) để tùy chỉnh khu vực hoặc máy chủ DERP, đồng thời cấu hình dialer riêng cho kết nối DERP và kết nối peer trực tiếp.
+
+**3**:
+
+[`users.allowed_routes`](/configuration/endpoint/masque-server/#usersallowed_routes) giới hạn các tiền tố IP mà mỗi người dùng được phép quảng bá tới [Máy chủ MASQUE](/configuration/endpoint/masque-server/). Mặc định, không có tuyến nào do ứng dụng khách quảng bá được chấp nhận.
+
+**4**:
+
+Điểm cuối [Ứng dụng khách OpenConnect](/configuration/endpoint/openconnect/#external_auth_disabled) hiện hỗ trợ xác thực SAML cho máy chủ VPN F5 thông qua các ứng dụng khách đồ họa của sing-box và `sing-box api`.
+
+#### 1.14.11
+
+* Sửa lỗi và cải tiến
+
 #### 1.15.0-beta.4
 
 * Thêm [xoay vòng kết nối](/configuration/shared/http-client/#connection_rotation_interval) cho ứng dụng khách HTTP/2 và HTTP/3 **1**

@@ -2,6 +2,38 @@
 title: Değişiklik Günlüğü
 ---
 
+#### 1.15.0-beta.5
+
+* Aynı anda birden fazla WireGuard eşine ve Tailscale çıkış düğümüne bağlanma desteği eklendi **1**
+* Tailscale uç noktası için özel DERP ve ayrı çevirici seçenekleri eklendi **2**
+* MASQUE sunucusu için kullanıcıya özel rota yetkilendirmesi eklendi **3**
+* OpenConnect için F5 SAML kimlik doğrulama desteği eklendi **4**
+* Düzeltmeler ve iyileştirmeler
+
+**1**:
+
+Giden bağlantı ve uç nokta referansları (`outbound`, `final`, `detour`, `selector` ve `urltest` gibi) artık [Etiket Seçenekleri](/configuration/shared/tag-options/) özelliğini destekliyor; böylece her referansa özel seçenekler içeren nesneler olarak yazılabiliyor.
+
+[WireGuard](/configuration/endpoint/wireguard/#tag-options), `peer` ile [`peers.tag`](/configuration/endpoint/wireguard/#peerstag) değerine göre bir eş seçmeyi; [Tailscale](/configuration/endpoint/tailscale/#tag-options) ise `exit_node` ile her referans için bir çıkış düğümü seçmeyi destekliyor.
+
+WireGuard eşlerindeki `allowed_ips` kullanımdan kaldırıldı ve sing-box 1.17.0 sürümünde kaldırılacak. [Geçiş](/migration/#migrate-wireguard-allowed-ips) bölümüne bakın.
+
+**2**:
+
+[Tailscale](/configuration/endpoint/tailscale/) uç noktasına; DERP bölgelerini veya sunucularını özelleştirmek, ayrıca DERP ve doğrudan eş bağlantıları için ayrı çeviriciler yapılandırmak amacıyla [`derp_region`](/configuration/endpoint/tailscale/#derp_region), [`derp_servers`](/configuration/endpoint/tailscale/#derp_servers), [`disable_control_derp_servers`](/configuration/endpoint/tailscale/#disable_control_derp_servers), [`derp_dialer`](/configuration/endpoint/tailscale/#derp_dialer) ve [`wireguard_dialer`](/configuration/endpoint/tailscale/#wireguard_dialer) seçenekleri eklendi.
+
+**3**:
+
+[`users.allowed_routes`](/configuration/endpoint/masque-server/#usersallowed_routes), her kullanıcının bir [MASQUE sunucusu](/configuration/endpoint/masque-server/) uç noktasına hangi IP öneklerini duyurabileceğini kısıtlar. Varsayılan olarak istemci tarafından duyurulan hiçbir rota kabul edilmez.
+
+**4**:
+
+[OpenConnect İstemcisi](/configuration/endpoint/openconnect/#external_auth_disabled) uç noktası artık sing-box grafik istemcileri ve `sing-box api` aracılığıyla F5 VPN sunucuları için SAML kimlik doğrulamasını destekliyor.
+
+#### 1.14.11
+
+* Düzeltmeler ve iyileştirmeler
+
 #### 1.15.0-beta.4
 
 * HTTP/2 ve HTTP/3 istemcileri için [bağlantı rotasyonu](/configuration/shared/http-client/#connection_rotation_interval) eklendi **1**

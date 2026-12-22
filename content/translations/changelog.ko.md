@@ -2,6 +2,38 @@
 title: 변경 내역
 ---
 
+#### 1.15.0-beta.5
+
+* 여러 WireGuard 피어 및 Tailscale 출구 노드 동시 연결 지원 **1**
+* Tailscale 엔드포인트에 사용자 지정 DERP 및 별도 다이얼러 옵션 추가 **2**
+* MASQUE 서버에 사용자별 라우트 인가 추가 **3**
+* OpenConnect에 F5 SAML 인증 지원 추가 **4**
+* 버그 수정 및 개선
+
+**1**:
+
+아웃바운드 및 엔드포인트 참조(`outbound`, `final`, `detour`, `selector`, `urltest` 등)가 이제 [태그 옵션](/configuration/shared/tag-options/)을 지원하며, 참조별 옵션이 포함된 객체로 작성할 수 있습니다.
+
+[WireGuard](/configuration/endpoint/wireguard/#tag-options)에서는 `peer`를 사용하여 [`peers.tag`](/configuration/endpoint/wireguard/#peerstag)로 피어를 선택할 수 있으며, [Tailscale](/configuration/endpoint/tailscale/#tag-options)에서는 `exit_node`를 사용하여 참조별로 출구 노드를 선택할 수 있습니다.
+
+WireGuard 피어의 `allowed_ips`는 지원이 중단되었으며 sing-box 1.17.0에서 제거될 예정입니다. [마이그레이션](/migration/#migrate-wireguard-allowed-ips)을 참조하십시오.
+
+**2**:
+
+[Tailscale](/configuration/endpoint/tailscale/) 엔드포인트에 [`derp_region`](/configuration/endpoint/tailscale/#derp_region), [`derp_servers`](/configuration/endpoint/tailscale/#derp_servers), [`disable_control_derp_servers`](/configuration/endpoint/tailscale/#disable_control_derp_servers), [`derp_dialer`](/configuration/endpoint/tailscale/#derp_dialer) 및 [`wireguard_dialer`](/configuration/endpoint/tailscale/#wireguard_dialer)가 추가되어 DERP 리전 또는 서버를 사용자 지정하고 DERP 연결 및 직접 피어 연결에 별도의 다이얼러를 구성할 수 있습니다.
+
+**3**:
+
+[`users.allowed_routes`](/configuration/endpoint/masque-server/#usersallowed_routes)는 각 사용자가 [MASQUE 서버](/configuration/endpoint/masque-server/)에 공고할 수 있는 IP 접두사를 제한합니다. 기본적으로 클라이언트가 공고한 라우트는 수락되지 않습니다.
+
+**4**:
+
+[OpenConnect 클라이언트](/configuration/endpoint/openconnect/#external_auth_disabled) 엔드포인트가 이제 sing-box 그래픽 클라이언트 및 `sing-box api`를 통해 F5 VPN 서버에 대한 SAML 인증을 지원합니다.
+
+#### 1.14.11
+
+* 버그 수정 및 개선
+
 #### 1.15.0-beta.4
 
 * HTTP/2 및 HTTP/3 클라이언트에 [연결 로테이션](/configuration/shared/http-client/#connection_rotation_interval) 추가 **1**

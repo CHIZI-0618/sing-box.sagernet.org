@@ -2,6 +2,38 @@
 title: മാറ്റങ്ങളുടെ ലിസ്റ്റ്
 ---
 
+#### 1.15.0-beta.5
+
+* ഒരേസമയം ഒന്നിലധികം WireGuard പിയറുകളിലേക്കും Tailscale എക്സിറ്റ് നോഡുകളിലേക്കും കണക്റ്റ് ചെയ്യാനുള്ള പിന്തുണ **1**
+* Tailscale എൻഡ്‌പോയിന്റിനായി കസ്റ്റം DERP, പ്രത്യേക ഡയലർ ഓപ്ഷനുകൾ ചേർത്തു **2**
+* MASQUE സെർവറിനായി ഓരോ ഉപയോക്താവിനുമുള്ള റൂട്ട് അനുമതി ചേർത്തു **3**
+* OpenConnect-നായി F5 SAML പ്രാമാണീകരണ പിന്തുണ ചേർത്തു **4**
+* തിരുത്തലുകളും മെച്ചപ്പെടുത്തലുകളും
+
+**1**:
+
+ഔട്ട്‌ബൗണ്ട്, എൻഡ്‌പോയിന്റ് റഫറൻസുകൾ (`outbound`, `final`, `detour`, `selector`, `urltest` എന്നിവ പോലുള്ളവ) ഇപ്പോൾ [ടാഗ് ഓപ്ഷനുകൾ](/configuration/shared/tag-options/) പിന്തുണയ്ക്കുന്നു; ഇതിലൂടെ ഓരോ റഫറൻസിനുമുള്ള ഓപ്ഷനുകളോടുകൂടിയ ഒബ്ജക്റ്റുകളായി ഇവ എഴുതാൻ കഴിയും.
+
+[WireGuard](/configuration/endpoint/wireguard/#tag-options) `peer` ഉപയോഗിച്ച് [`peers.tag`](/configuration/endpoint/wireguard/#peerstag) വഴി ഒരു പിയർ തിരഞ്ഞെടുക്കുന്നത് പിന്തുണയ്ക്കുന്നു; കൂടാതെ [Tailscale](/configuration/endpoint/tailscale/#tag-options) `exit_node` ഉപയോഗിച്ച് ഓരോ റഫറൻസിനും ഒരു എക്സിറ്റ് നോഡ് തിരഞ്ഞെടുക്കുന്നതും പിന്തുണയ്ക്കുന്നു.
+
+WireGuard പിയറുകളിലെ `allowed_ips` ഒഴിവാക്കിയിരിക്കുന്നു; sing-box 1.17.0-ൽ ഇത് നീക്കം ചെയ്യും. [മൈഗ്രേഷൻ](/migration/#migrate-wireguard-allowed-ips) കാണുക.
+
+**2**:
+
+DERP മേഖലകളോ സെർവറുകളോ ഇഷ്ടാനുസൃതമാക്കാനും DERP, നേരിട്ടുള്ള പിയർ കണക്ഷനുകൾ എന്നിവയ്ക്കായി പ്രത്യേക ഡയലറുകൾ ക്രമീകരിക്കാനും [Tailscale](/configuration/endpoint/tailscale/) എൻഡ്‌പോയിന്റിൽ [`derp_region`](/configuration/endpoint/tailscale/#derp_region), [`derp_servers`](/configuration/endpoint/tailscale/#derp_servers), [`disable_control_derp_servers`](/configuration/endpoint/tailscale/#disable_control_derp_servers), [`derp_dialer`](/configuration/endpoint/tailscale/#derp_dialer), [`wireguard_dialer`](/configuration/endpoint/tailscale/#wireguard_dialer) എന്നിവ ചേർത്തു.
+
+**3**:
+
+ഓരോ ഉപയോക്താവിനും ഒരു [MASQUE സെർവർ](/configuration/endpoint/masque-server/)-ലേക്ക് ഏതൊക്കെ IP പ്രിഫിക്സുകൾ പ്രഖ്യാപിക്കാമെന്ന് [`users.allowed_routes`](/configuration/endpoint/masque-server/#usersallowed_routes) പരിമിതപ്പെടുത്തുന്നു. ഡിഫോൾട്ടായി, ക്ലയന്റ് പ്രഖ്യാപിക്കുന്ന ഒരു റൂട്ടും സ്വീകരിക്കില്ല.
+
+**4**:
+
+[OpenConnect ക്ലയന്റ്](/configuration/endpoint/openconnect/#external_auth_disabled) എൻഡ്‌പോയിന്റ് ഇപ്പോൾ sing-box ഗ്രാഫിക്കൽ ക്ലയന്റുകൾ, `sing-box api` എന്നിവ വഴി F5 VPN സെർവറുകൾക്കുള്ള SAML പ്രാമാണീകരണം പിന്തുണയ്ക്കുന്നു.
+
+#### 1.14.11
+
+* തിരുത്തലുകളും മെച്ചപ്പെടുത്തലുകളും
+
 #### 1.15.0-beta.4
 
 * HTTP/2, HTTP/3 ക്ലയന്റുകൾക്ക് [കണക്ഷൻ റൊട്ടേഷൻ](/configuration/shared/http-client/#connection_rotation_interval) ചേർത്തു **1**

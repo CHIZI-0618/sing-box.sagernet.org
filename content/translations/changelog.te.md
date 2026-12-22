@@ -2,6 +2,38 @@
 title: మార్పుల జాబితా
 ---
 
+#### 1.15.0-beta.5
+
+* ఒకేసారి బహుళ WireGuard పీర్‌లు, Tailscale ఎగ్జిట్ నోడ్‌లకు కనెక్ట్ చేయడానికి మద్దతు **1**
+* Tailscale ఎండ్‌పాయింట్ కోసం కస్టమ్ DERP, ప్రత్యేక డయలర్ ఎంపికలు జోడించబడ్డాయి **2**
+* MASQUE సర్వర్ కోసం ఒక్కో వినియోగదారుకు రూట్ అనుమతి జోడించబడింది **3**
+* OpenConnect కోసం F5 SAML ప్రమాణీకరణ మద్దతు జోడించబడింది **4**
+* దోష పరిష్కారాలు, మెరుగుదలలు
+
+**1**:
+
+అవుట్‌బౌండ్, ఎండ్‌పాయింట్ రిఫరెన్స్‌లకు (`outbound`, `final`, `detour`, `selector`, `urltest` వంటివి) ఇప్పుడు [ట్యాగ్ ఎంపికలు](/configuration/shared/tag-options/) మద్దతు ఉంది, దీనివల్ల వాటిని ప్రతి రిఫరెన్స్‌కు ప్రత్యేక ఎంపికలతో కూడిన ఆబ్జెక్ట్‌లుగా రాయవచ్చు.
+
+[WireGuard](/configuration/endpoint/wireguard/#tag-options) `peer` ద్వారా [`peers.tag`](/configuration/endpoint/wireguard/#peerstag) ఆధారంగా పీర్‌ను ఎంచుకోవడానికి మద్దతిస్తుంది మరియు [Tailscale](/configuration/endpoint/tailscale/#tag-options) `exit_node` ద్వారా ప్రతి రిఫరెన్స్‌కు ఎగ్జిట్ నోడ్‌ను ఎంచుకోవడానికి మద్దతిస్తుంది.
+
+WireGuard పీర్‌లలోని `allowed_ips` ఉపసంహరణకు గుర్తించబడింది మరియు sing-box 1.17.0లో తొలగించబడుతుంది. [మైగ్రేషన్](/migration/#migrate-wireguard-allowed-ips) చూడండి.
+
+**2**:
+
+DERP ప్రాంతాలు లేదా సర్వర్‌లను కస్టమైజ్ చేయడానికి మరియు DERP, డైరెక్ట్ పీర్ కనెక్షన్‌ల కోసం ప్రత్యేక డయలర్‌లను కాన్ఫిగర్ చేయడానికి [Tailscale](/configuration/endpoint/tailscale/) ఎండ్‌పాయింట్‌లో [`derp_region`](/configuration/endpoint/tailscale/#derp_region), [`derp_servers`](/configuration/endpoint/tailscale/#derp_servers), [`disable_control_derp_servers`](/configuration/endpoint/tailscale/#disable_control_derp_servers), [`derp_dialer`](/configuration/endpoint/tailscale/#derp_dialer), [`wireguard_dialer`](/configuration/endpoint/tailscale/#wireguard_dialer) ఎంపికలు జోడించబడ్డాయి.
+
+**3**:
+
+ప్రతి వినియోగదారు ఒక [MASQUE సర్వర్](/configuration/endpoint/masque-server/)కు ఏ IP ప్రిఫిక్స్‌లను ప్రకటించవచ్చో [`users.allowed_routes`](/configuration/endpoint/masque-server/#usersallowed_routes) పరిమితం చేస్తుంది. డిఫాల్ట్‌గా క్లయింట్ ప్రకటించిన ఏ రూట్‌లూ ఆమోదించబడవు.
+
+**4**:
+
+[OpenConnect క్లయెంట్](/configuration/endpoint/openconnect/#external_auth_disabled) ఎండ్‌పాయింట్ ఇప్పుడు sing-box గ్రాఫికల్ క్లయింట్‌లు, `sing-box api` ద్వారా F5 VPN సర్వర్‌ల కోసం SAML ప్రమాణీకరణకు మద్దతిస్తుంది.
+
+#### 1.14.11
+
+* దోష పరిష్కారాలు, మెరుగుదలలు
+
 #### 1.15.0-beta.4
 
 * HTTP/2, HTTP/3 క్లయింట్‌లకు [కనెక్షన్ రొటేషన్](/configuration/shared/http-client/#connection_rotation_interval) జోడించబడింది **1**

@@ -2,6 +2,38 @@
 title: 変更履歴
 ---
 
+#### 1.15.0-beta.5
+
+* 複数のWireGuardピアとTailscale出口ノードへの同時接続に対応 **1**
+* TailscaleエンドポイントにカスタムDERPと個別のダイヤラオプションを追加 **2**
+* MASQUEサーバにユーザーごとのルート認可を追加 **3**
+* OpenConnectでF5 SAML認証に対応 **4**
+* 不具合の修正と改善
+
+**1**:
+
+アウトバウンドおよびエンドポイントの参照（`outbound`、`final`、`detour`、`selector`、`urltest`など）で[タグオプション](/configuration/shared/tag-options/)に対応し、参照ごとのオプションを持つオブジェクトとして記述できるようになりました。
+
+[WireGuard](/configuration/endpoint/wireguard/#tag-options)では`peer`を使用して[`peers.tag`](/configuration/endpoint/wireguard/#peerstag)でピアを選択でき、[Tailscale](/configuration/endpoint/tailscale/#tag-options)では`exit_node`を使用して参照ごとに出口ノードを選択できます。
+
+WireGuardピアの`allowed_ips`は非推奨となり、sing-box 1.17.0で削除される予定です。[移行](/migration/#migrate-wireguard-allowed-ips)を参照してください。
+
+**2**:
+
+[Tailscale](/configuration/endpoint/tailscale/)エンドポイントに[`derp_region`](/configuration/endpoint/tailscale/#derp_region)、[`derp_servers`](/configuration/endpoint/tailscale/#derp_servers)、[`disable_control_derp_servers`](/configuration/endpoint/tailscale/#disable_control_derp_servers)、[`derp_dialer`](/configuration/endpoint/tailscale/#derp_dialer)、および[`wireguard_dialer`](/configuration/endpoint/tailscale/#wireguard_dialer)が追加され、DERPリージョンやサーバをカスタマイズし、DERP接続と直接ピア接続に個別のダイヤラを設定できるようになりました。
+
+**3**:
+
+[`users.allowed_routes`](/configuration/endpoint/masque-server/#usersallowed_routes)は、各ユーザーが[MASQUEサーバ](/configuration/endpoint/masque-server/)にアドバタイズできるIPプレフィックスを制限します。デフォルトでは、クライアントからアドバタイズされたルートは一切受け入れられません。
+
+**4**:
+
+[OpenConnectクライアント](/configuration/endpoint/openconnect/#external_auth_disabled)エンドポイントが、sing-boxのグラフィカルクライアントおよび`sing-box api`を通じたF5 VPNサーバ向けのSAML認証に対応しました。
+
+#### 1.14.11
+
+* 不具合の修正と改善
+
 #### 1.15.0-beta.4
 
 * HTTP/2およびHTTP/3クライアントに[接続ローテーション](/configuration/shared/http-client/#connection_rotation_interval)を追加 **1**

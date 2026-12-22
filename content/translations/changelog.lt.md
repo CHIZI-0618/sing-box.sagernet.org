@@ -2,6 +2,38 @@
 title: Pakeitimų žurnalas
 ---
 
+#### 1.15.0-beta.5
+
+* Pridėtas vienalaikio prisijungimo prie kelių WireGuard lygiaverčių mazgų ir Tailscale išėjimo mazgų palaikymas **1**
+* Pridėtos pasirinktinio DERP ir atskirų ryšio užmezgėjų parinktys Tailscale galiniam taškui **2**
+* Pridėtas MASQUE serverio maršrutų autorizavimas kiekvienam naudotojui **3**
+* Pridėtas F5 SAML autentifikavimo palaikymas OpenConnect **4**
+* Pataisymai ir patobulinimai
+
+**1**:
+
+Išeinančių ryšių ir galinių taškų nuorodos (tokios kaip `outbound`, `final`, `detour`, `selector` ir `urltest`) dabar palaiko [Žymės parinktis](/configuration/shared/tag-options/), todėl jas galima rašyti kaip objektus su kiekvienai nuorodai skirtomis parinktimis.
+
+[WireGuard](/configuration/endpoint/wireguard/#tag-options) palaiko lygiaverčio mazgo pasirinkimą pagal [`peers.tag`](/configuration/endpoint/wireguard/#peerstag) naudojant `peer`, o [Tailscale](/configuration/endpoint/tailscale/#tag-options) palaiko išėjimo mazgo pasirinkimą kiekvienai nuorodai naudojant `exit_node`.
+
+Parinktis `allowed_ips` WireGuard lygiaverčiuose mazguose pasenusi ir bus pašalinta iš sing-box 1.17.0. Žr. [Perkėlimas](/migration/#migrate-wireguard-allowed-ips).
+
+**2**:
+
+[Tailscale](/configuration/endpoint/tailscale/) galiniame taške pridėtos parinktys [`derp_region`](/configuration/endpoint/tailscale/#derp_region), [`derp_servers`](/configuration/endpoint/tailscale/#derp_servers), [`disable_control_derp_servers`](/configuration/endpoint/tailscale/#disable_control_derp_servers), [`derp_dialer`](/configuration/endpoint/tailscale/#derp_dialer) ir [`wireguard_dialer`](/configuration/endpoint/tailscale/#wireguard_dialer), leidžiančios pritaikyti DERP regionus ar serverius ir konfigūruoti atskirus ryšio užmezgėjus DERP ryšiams bei tiesioginiams lygiaverčių mazgų ryšiams.
+
+**3**:
+
+[`users.allowed_routes`](/configuration/endpoint/masque-server/#usersallowed_routes) apriboja, kuriuos IP prefiksus kiekvienas naudotojas gali skelbti [MASQUE serveriui](/configuration/endpoint/masque-server/). Pagal numatytuosius nustatymus jokie kliento skelbiami maršrutai nepriimami.
+
+**4**:
+
+Galinis taškas [OpenConnect klientas](/configuration/endpoint/openconnect/#external_auth_disabled) dabar palaiko F5 VPN serverių SAML autentifikavimą per sing-box grafinius klientus ir `sing-box api`.
+
+#### 1.14.11
+
+* Pataisymai ir patobulinimai
+
 #### 1.15.0-beta.4
 
 * Pridėta [ryšių rotacija](/configuration/shared/http-client/#connection_rotation_interval) HTTP/2 ir HTTP/3 klientams **1**

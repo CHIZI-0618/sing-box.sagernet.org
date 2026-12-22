@@ -1,0 +1,33 @@
+---
+title: Voľby tagu
+---
+
+<Callout type="info" title="Od sing-box 1.15.0" />
+
+Voľby tagu možno zadať všade, kde sa používa odchádzajúce spojenie alebo koncový bod,
+nahradením jeho tagu objektom.
+
+### Štruktúra [#structure]
+
+```json
+{
+  "tag": "",
+
+  ... // Voľby tagu
+}
+```
+
+### Polia [#fields]
+
+#### tag
+
+**Povinné**
+
+Tag odchádzajúceho spojenia alebo koncového bodu.
+
+### Odchádzajúce spojenia/koncové body [#outboundendpoints]
+
+| Typ | Voľby tagu |
+|---|---|
+| `wireguard` | [WireGuard](/configuration/endpoint/wireguard/#tag-options) |
+| `tailscale` | [Tailscale](/configuration/endpoint/tailscale/#tag-options) |

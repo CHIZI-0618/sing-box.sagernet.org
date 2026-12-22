@@ -1,0 +1,33 @@
+---
+title: Opcije oznake
+---
+
+<Callout type="info" title="Od verzije sing-box 1.15.0" />
+
+Opcije oznake se mogu navesti svugdje gdje se koristi odlazna veza ili krajnja točka,
+zamjenom njezine oznake objektom.
+
+### Struktura [#structure]
+
+```json
+{
+  "tag": "",
+
+  ... // Opcije oznake
+}
+```
+
+### Polja [#fields]
+
+#### tag
+
+**Obavezno**
+
+Oznaka odlazne veze ili krajnje točke.
+
+### Odlazne veze/krajnje točke [#outboundendpoints]
+
+| Vrsta | Opcije oznake |
+|---|---|
+| `wireguard` | [WireGuard](/configuration/endpoint/wireguard/#tag-options) |
+| `tailscale` | [Tailscale](/configuration/endpoint/tailscale/#tag-options) |

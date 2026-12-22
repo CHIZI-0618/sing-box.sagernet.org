@@ -2,6 +2,12 @@
 title: Clash API
 ---
 
+<Callout type="info" title="sing-box 1.15.0의 변경 사항">
+
+- ⚠️ [external_ui_download_detour](#external_ui_download_detour)
+
+</Callout>
+
 <Callout type="info" title="sing-box 1.10.0의 변경 사항">
 
 - ➕ [access_control_allow_origin](#access_control_allow_origin)
@@ -29,7 +35,7 @@ title: Clash API
   "external_controller": "127.0.0.1:9090",
   "external_ui": "",
   "external_ui_download_url": "",
-  "external_ui_download_detour": "",
+  "external_ui_download_detour": "", // 또는 {}
   "secret": "",
   "default_mode": "",
   "access_control_allow_origin": [],
@@ -97,6 +103,12 @@ sing-box는 이를 `http://{{external-controller}}/ui`에서 제공합니다.
 비어 있으면 `https://github.com/MetaCubeX/Yacd-meta/archive/gh-pages.zip`이 사용됩니다.
 
 #### external_ui_download_detour
+
+<Callout type="info" title="sing-box 1.15.0의 변경 사항">
+
+[태그 옵션](/configuration/shared/tag-options/)이 지원됩니다.
+
+</Callout>
 
 외부 UI를 다운로드할 때 사용할 아웃바운드의 태그입니다.
 

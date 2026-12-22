@@ -2,6 +2,12 @@
 title: API Clash
 ---
 
+<Callout type="info" title="Modifications dans sing-box 1.15.0">
+
+- ⚠️ [external_ui_download_detour](#external_ui_download_detour)
+
+</Callout>
+
 <Callout type="info" title="Modifications dans sing-box 1.10.0">
 
 - ➕ [access_control_allow_origin](#access_control_allow_origin)
@@ -29,7 +35,7 @@ title: API Clash
   "external_controller": "127.0.0.1:9090",
   "external_ui": "",
   "external_ui_download_url": "",
-  "external_ui_download_detour": "",
+  "external_ui_download_detour": "", // ou {}
   "secret": "",
   "default_mode": "",
   "access_control_allow_origin": [],
@@ -99,6 +105,12 @@ URL de téléchargement ZIP de l’interface externe, utilisée si le répertoir
 
 #### external_ui_download_detour
 
+<Callout type="info" title="Modifications dans sing-box 1.15.0">
+
+Les [options d’étiquette](/configuration/shared/tag-options/) sont prises en charge.
+
+</Callout>
+
 L’étiquette du sortant utilisé pour télécharger l’interface externe.
 
 Le sortant par défaut est utilisé si ce champ est vide.
@@ -113,7 +125,7 @@ Définissez TOUJOURS un secret si l’API RESTful écoute sur 0.0.0.0.
 
 Mode par défaut dans Clash; `Rule` est utilisé si ce champ est vide.
 
-Ce paramètre n’a pas d’effet direct, mais peut être utilisé dans les règles de routage et DNS au moyen de l’élément de règle `clash_mode`.
+Ce réglage n’a pas d’effet direct, mais peut être utilisé dans les règles de routage et DNS au moyen de l’élément de règle `clash_mode`.
 
 #### access_control_allow_origin
 

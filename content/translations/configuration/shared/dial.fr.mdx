@@ -4,6 +4,7 @@ title: Champs de connexion
 
 <Callout type="info" title="Modifications dans sing-box 1.15.0">
 
+- ⚠️ [detour](#detour)
 - ⚠️ [inet4_bind_address](#inet4_bind_address)
 - ⚠️ [inet6_bind_address](#inet6_bind_address)
 
@@ -46,7 +47,7 @@ title: Champs de connexion
 
 ```json
 {
-  "detour": "",
+  "detour": "", // ou {}
   "bind_interface": "",
   "inet4_bind_address": "",
   "inet6_bind_address": "",
@@ -83,6 +84,12 @@ Vous pouvez omettre les crochets de tableau JSON [] lorsque le contenu ne compor
 ### Champs [#fields]
 
 #### detour
+
+<Callout type="info" title="Modifications dans sing-box 1.15.0">
+
+Les [options d’étiquette](/configuration/shared/tag-options/) sont prises en charge.
+
+</Callout>
 
 Étiquette du sortant amont.
 

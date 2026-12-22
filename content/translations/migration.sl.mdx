@@ -126,6 +126,87 @@ in [`tls_fragment`](/configuration/route/rule_action/#tls_fragment).
 - Za HTTP/2 kopirajte vrednost `stream_receive_window` v `connection_receive_window`, nato `stream_receive_window` razpolovite.
 - Za QUIC preimenujte `quic_session_receive_window` v `connection_receive_window`.
 
+### Selitev dovoljenih naslovov IP za WireGuard [#migrate-wireguard-allowed-ips]
+
+Od različice sing-box 1.15.0 se vrstniki WireGuard izbirajo z
+možnostjo oznake [peer](/configuration/endpoint/wireguard/#peer) namesto z `allowed_ips`.
+
+Odstranite `allowed_ips` iz vrstnikov. Za uporabo vrstnikov, ki niso prvi,
+jim nastavite `tag` in določite možnost oznake `peer`.
+
+<Tabs items={["Opuščeno", "Preseljeno"]}>
+<Tab value="Opuščeno">
+
+```json
+{
+  "endpoints": [
+    {
+      "type": "wireguard",
+      "tag": "wg-ep",
+      "peers": [
+        {
+          "public_key": "",
+          "allowed_ips": ["10.1.0.0/16"]
+        },
+        {
+          "public_key": "",
+          "allowed_ips": ["10.2.0.0/16"]
+        }
+      ]
+    }
+  ],
+  "route": {
+    "rules": [
+      {
+        "ip_cidr": ["10.1.0.0/16", "10.2.0.0/16"],
+        "outbound": "wg-ep"
+      }
+    ]
+  }
+}
+```
+
+</Tab>
+<Tab value="Preseljeno">
+
+```json
+{
+  "endpoints": [
+    {
+      "type": "wireguard",
+      "tag": "wg-ep",
+      "peers": [
+        {
+          "public_key": ""
+        },
+        {
+          "tag": "b",
+          "public_key": ""
+        }
+      ]
+    }
+  ],
+  "route": {
+    "rules": [
+      {
+        "ip_cidr": "10.1.0.0/16",
+        "outbound": "wg-ep"
+      },
+      {
+        "ip_cidr": "10.2.0.0/16",
+        "outbound": {
+          "tag": "wg-ep",
+          "peer": "b"
+        }
+      }
+    ]
+  }
+}
+```
+
+</Tab>
+</Tabs>
+
 ## 1.14.0
 
 ### Selitev podatkov samostojnega odjemalca za macOS [#migrate-the-macos-standalone-client-data]

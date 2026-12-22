@@ -126,6 +126,87 @@ configurarea `gvisor` sau `mixed` fără aceasta declanșează un avertisment de
 - Pentru HTTP/2, copiați valoarea `stream_receive_window` în `connection_receive_window`, apoi înjumătățiți `stream_receive_window`.
 - Pentru QUIC, redenumiți `quic_session_receive_window` în `connection_receive_window`.
 
+### Migrarea adreselor IP permise WireGuard [#migrate-wireguard-allowed-ips]
+
+Începând cu sing-box 1.15.0, peer-ii WireGuard sunt selectați cu
+opțiunea de etichetă [peer](/configuration/endpoint/wireguard/#peer) în loc de `allowed_ips`.
+
+Eliminați `allowed_ips` din peer-i. Pentru a utiliza alți peer-i decât primul,
+setați `tag` pe aceștia și specificați opțiunea de etichetă `peer`.
+
+<Tabs items={["Învechit", "Migrat"]}>
+<Tab value="Învechit">
+
+```json
+{
+  "endpoints": [
+    {
+      "type": "wireguard",
+      "tag": "wg-ep",
+      "peers": [
+        {
+          "public_key": "",
+          "allowed_ips": ["10.1.0.0/16"]
+        },
+        {
+          "public_key": "",
+          "allowed_ips": ["10.2.0.0/16"]
+        }
+      ]
+    }
+  ],
+  "route": {
+    "rules": [
+      {
+        "ip_cidr": ["10.1.0.0/16", "10.2.0.0/16"],
+        "outbound": "wg-ep"
+      }
+    ]
+  }
+}
+```
+
+</Tab>
+<Tab value="Migrat">
+
+```json
+{
+  "endpoints": [
+    {
+      "type": "wireguard",
+      "tag": "wg-ep",
+      "peers": [
+        {
+          "public_key": ""
+        },
+        {
+          "tag": "b",
+          "public_key": ""
+        }
+      ]
+    }
+  ],
+  "route": {
+    "rules": [
+      {
+        "ip_cidr": "10.1.0.0/16",
+        "outbound": "wg-ep"
+      },
+      {
+        "ip_cidr": "10.2.0.0/16",
+        "outbound": {
+          "tag": "wg-ep",
+          "peer": "b"
+        }
+      }
+    ]
+  }
+}
+```
+
+</Tab>
+</Tabs>
+
 ## 1.14.0
 
 ### Migrarea datelor clientului autonom pentru macOS [#migrate-the-macos-standalone-client-data]

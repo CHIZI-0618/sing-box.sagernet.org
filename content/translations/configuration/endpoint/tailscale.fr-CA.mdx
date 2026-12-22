@@ -4,7 +4,13 @@ title: Tailscale
 
 <Callout type="info" title="Modifications dans sing-box 1.15.0">
 
+- ➕ [derp_dialer](#derp_dialer)
+- ➕ [derp_region](#derp_region)
+- ➕ [derp_servers](#derp_servers)
+- ➕ [disable_control_derp_servers](#disable_control_derp_servers)
+- ➕ [wireguard_dialer](#wireguard_dialer)
 - ➕ [on_demand](#on_demand)
+- ➕ [Options d’étiquette](#tag-options)
 
 </Callout>
 
@@ -44,6 +50,11 @@ title: Tailscale
   "advertise_routes": [],
   "advertise_exit_node": false,
   "advertise_tags": [],
+  "derp_dialer": {},
+  "derp_region": 0,
+  "derp_servers": [],
+  "disable_control_derp_servers": false,
+  "wireguard_dialer": {},
   "listen_port": 0,
   "relay_server_port": 0,
   "relay_server_static_endpoints": [],
@@ -137,6 +148,48 @@ Indique si le nœud doit s’annoncer comme nœud de sortie.
 Étiquettes à annoncer pour ce nœud, aux fins de l’application des ACL.
 
 Exemple : `["tag:server"]`
+
+#### derp_dialer
+
+<Callout type="info" title="Depuis sing-box 1.15.0" />
+
+[Champs de connexion](/configuration/shared/dial/) utilisés pour se connecter aux serveurs DERP.
+
+`detour` nécessite `derp_region` ou `derp_servers`.
+
+#### derp_region
+
+<Callout type="info" title="Depuis sing-box 1.15.0" />
+
+L’ID de la région DERP à utiliser comme région d’attache.
+
+La région la plus proche est utilisée par défaut.
+
+Incompatible avec `derp_servers` et `disable_control_derp_servers`.
+
+#### derp_servers
+
+<Callout type="info" title="Depuis sing-box 1.15.0" />
+
+Serveurs DERP personnalisés à utiliser comme région d’attache.
+
+Voir [derp_servers](/configuration/inbound/tailcat/#derp_servers) dans l’entrant Tailcat pour la structure.
+
+Les autres nœuds ne peuvent joindre ce nœud via DERP que s’ils ont les mêmes serveurs configurés.
+
+#### disable_control_derp_servers
+
+<Callout type="info" title="Depuis sing-box 1.15.0" />
+
+Ignore les régions DERP fournies par le serveur de coordination.
+
+#### wireguard_dialer
+
+<Callout type="info" title="Depuis sing-box 1.15.0" />
+
+[Champs de connexion](/configuration/shared/dial/) utilisés pour les connexions directes vers les autres nœuds.
+
+`detour` est incompatible avec `listen_port` et `relay_server_port`.
 
 #### listen_port
 
@@ -241,6 +294,22 @@ Dans les points de terminaison Tailscale, les champs de connexion contrôlent un
 </Callout>
 
 Voir [Champs de connexion](/configuration/shared/dial/) pour plus de détails.
+
+### Options d’étiquette [#tag-options]
+
+<Callout type="info" title="Depuis sing-box 1.15.0" />
+
+Voir [Options d’étiquette](/configuration/shared/tag-options/) pour l’utilisation.
+
+```json
+{
+  "exit_node": ""
+}
+```
+
+#### exit_node
+
+Le nom ou l’adresse IP du nœud de sortie à utiliser.
 
 ### Authentification interactive [#interactive-authentication]
 

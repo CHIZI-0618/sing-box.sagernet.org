@@ -2,6 +2,12 @@
 title: Clash API
 ---
 
+<Callout type="info" title="Canvis a sing-box 1.15.0">
+
+- ⚠️ [external_ui_download_detour](#external_ui_download_detour)
+
+</Callout>
+
 <Callout type="info" title="Canvis a sing-box 1.10.0">
 
 - ➕ [access_control_allow_origin](#access_control_allow_origin)
@@ -29,7 +35,7 @@ title: Clash API
   "external_controller": "127.0.0.1:9090",
   "external_ui": "",
   "external_ui_download_url": "",
-  "external_ui_download_detour": "",
+  "external_ui_download_detour": "", // o {}
   "secret": "",
   "default_mode": "",
   "access_control_allow_origin": [],
@@ -99,6 +105,12 @@ Si és buit, s’utilitza `https://github.com/MetaCubeX/Yacd-meta/archive/gh-pag
 
 #### external_ui_download_detour
 
+<Callout type="info" title="Canvis a sing-box 1.15.0">
+
+Les [opcions d’etiqueta](/configuration/shared/tag-options/) són compatibles.
+
+</Callout>
+
 L’etiqueta de la sortida amb què es descarrega la interfície externa.
 
 Si és buit, s’utilitza la sortida per defecte.
@@ -113,7 +125,7 @@ Defineix SEMPRE un secret si l’API RESTful escolta a 0.0.0.0.
 
 Mode per defecte de Clash; si és buit, s’utilitza `Rule`.
 
-Aquest paràmetre no té cap efecte directe, però es pot utilitzar a les regles d’encaminament i DNS mitjançant l’element de regla `clash_mode`.
+Aquesta configuració no té cap efecte directe, però es pot utilitzar a les regles d’encaminament i DNS mitjançant l’element de regla `clash_mode`.
 
 #### access_control_allow_origin
 

@@ -4,6 +4,7 @@ title: Dial Alanları
 
 <Callout type="info" title="sing-box 1.15.0 sürümündeki değişiklikler">
 
+- ⚠️ [detour](#detour)
 - ⚠️ [inet4_bind_address](#inet4_bind_address)
 - ⚠️ [inet6_bind_address](#inet6_bind_address)
 
@@ -46,7 +47,7 @@ title: Dial Alanları
 
 ```json
 {
-  "detour": "",
+  "detour": "", // veya {}
   "bind_interface": "",
   "inet4_bind_address": "",
   "inet6_bind_address": "",
@@ -83,6 +84,12 @@ title: Dial Alanları
 ### Alanlar [#fields]
 
 #### detour
+
+<Callout type="info" title="sing-box 1.15.0 sürümündeki değişiklikler">
+
+[Etiket seçenekleri](/configuration/shared/tag-options/) desteklenir.
+
+</Callout>
 
 Üst akış giden bağlantısının etiketi.
 

@@ -4,6 +4,7 @@ title: Πεδία Dial
 
 <Callout type="info" title="Αλλαγές στο sing-box 1.15.0">
 
+- ⚠️ [detour](#detour)
 - ⚠️ [inet4_bind_address](#inet4_bind_address)
 - ⚠️ [inet6_bind_address](#inet6_bind_address)
 
@@ -46,7 +47,7 @@ title: Πεδία Dial
 
 ```json
 {
-  "detour": "",
+  "detour": "", // ή {}
   "bind_interface": "",
   "inet4_bind_address": "",
   "inet6_bind_address": "",
@@ -83,6 +84,12 @@ title: Πεδία Dial
 ### Πεδία [#fields]
 
 #### detour
+
+<Callout type="info" title="Αλλαγές στο sing-box 1.15.0">
+
+Οι [επιλογές ετικέτας](/configuration/shared/tag-options/) υποστηρίζονται.
+
+</Callout>
 
 Η ετικέτα του ανώτερου outbound.
 

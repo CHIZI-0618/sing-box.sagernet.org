@@ -1,0 +1,33 @@
+---
+title: ٹیگ اختیارات
+---
+
+<Callout type="info" title="sing-box 1.15.0 سے" />
+
+جہاں کوئی آؤٹ باؤنڈ یا اینڈ پوائنٹ استعمال ہوتا ہے وہاں ٹیگ اختیارات متعین کیے جا سکتے ہیں،
+اس کے ٹیگ کو ایک آبجیکٹ سے بدل کر۔
+
+### ساخت [#structure]
+
+```json
+{
+  "tag": "",
+
+  ... // ٹیگ اختیارات
+}
+```
+
+### فیلڈز [#fields]
+
+#### tag
+
+**لازمی**
+
+آؤٹ باؤنڈ یا اینڈ پوائنٹ کا ٹیگ۔
+
+### آؤٹ باؤنڈ/اینڈ پوائنٹس [#outboundendpoints]
+
+| قسم         | ٹیگ اختیارات                                                |
+|-------------|-------------------------------------------------------------|
+| `wireguard` | [WireGuard](/configuration/endpoint/wireguard/#tag-options) |
+| `tailscale` | [Tailscale](/configuration/endpoint/tailscale/#tag-options) |

@@ -4,7 +4,13 @@ title: Tailscale
 
 <Callout type="info" title="Thay đổi trong sing-box 1.15.0">
 
+- ➕ [derp_dialer](#derp_dialer)
+- ➕ [derp_region](#derp_region)
+- ➕ [derp_servers](#derp_servers)
+- ➕ [disable_control_derp_servers](#disable_control_derp_servers)
+- ➕ [wireguard_dialer](#wireguard_dialer)
 - ➕ [on_demand](#on_demand)
+- ➕ [Tùy chọn tag](#tag-options)
 
 </Callout>
 
@@ -44,6 +50,11 @@ title: Tailscale
   "advertise_routes": [],
   "advertise_exit_node": false,
   "advertise_tags": [],
+  "derp_dialer": {},
+  "derp_region": 0,
+  "derp_servers": [],
+  "disable_control_derp_servers": false,
+  "wireguard_dialer": {},
   "listen_port": 0,
   "relay_server_port": 0,
   "relay_server_static_endpoints": [],
@@ -136,6 +147,48 @@ Chỉ định xem nút có quảng bá chính nó làm nút thoát hay không.
 Các tag quảng bá cho nút này nhằm mục đích thực thi ACL.
 
 Ví dụ: `["tag:server"]`
+
+#### derp_dialer
+
+<Callout type="info" title="Kể từ sing-box 1.15.0" />
+
+[Trường Dial](/configuration/shared/dial/) dùng để kết nối tới các máy chủ DERP.
+
+`detour` yêu cầu `derp_region` hoặc `derp_servers`.
+
+#### derp_region
+
+<Callout type="info" title="Kể từ sing-box 1.15.0" />
+
+ID của vùng DERP dùng làm vùng chính.
+
+Mặc định sử dụng vùng gần nhất.
+
+Xung đột với `derp_servers` và `disable_control_derp_servers`.
+
+#### derp_servers
+
+<Callout type="info" title="Kể từ sing-box 1.15.0" />
+
+Các máy chủ DERP tùy chỉnh dùng làm vùng chính.
+
+Xem [derp_servers](/configuration/inbound/tailcat/#derp_servers) trong inbound Tailcat để biết cấu trúc.
+
+Các nút khác chỉ có thể kết nối tới nút này qua DERP nếu chúng được cấu hình cùng các máy chủ.
+
+#### disable_control_derp_servers
+
+<Callout type="info" title="Kể từ sing-box 1.15.0" />
+
+Bỏ qua các vùng DERP do máy chủ điều phối cung cấp.
+
+#### wireguard_dialer
+
+<Callout type="info" title="Kể từ sing-box 1.15.0" />
+
+[Trường Dial](/configuration/shared/dial/) dùng cho các kết nối trực tiếp tới các nút khác.
+
+`detour` xung đột với `listen_port` và `relay_server_port`.
 
 #### listen_port
 
@@ -240,6 +293,22 @@ Trường Dial trong các điểm cuối Tailscale chỉ kiểm soát cách kế
 </Callout>
 
 Xem [Trường Dial](/configuration/shared/dial/) để biết chi tiết.
+
+### Tùy chọn tag [#tag-options]
+
+<Callout type="info" title="Kể từ sing-box 1.15.0" />
+
+Xem [Tùy chọn tag](/configuration/shared/tag-options/) để biết cách sử dụng.
+
+```json
+{
+  "exit_node": ""
+}
+```
+
+#### exit_node
+
+Tên hoặc địa chỉ IP của nút thoát sẽ sử dụng.
 
 ### Xác thực tương tác [#interactive-authentication]
 

@@ -2,6 +2,12 @@
 title: 路由
 ---
 
+<Callout type="info" title="sing-box 1.15.0 中的更改">
+
+- ⚠️ [final](#final)
+
+</Callout>
+
 <Callout type="info" title="sing-box 1.14.0 中的更改">
 
 - ➕ [default_http_client](#default_http_client)
@@ -42,7 +48,7 @@ title: 路由
   "route": {
     "rules": [],
     "rule_set": [],
-    "final": "",
+    "final": "", // 或 {}
     "auto_detect_interface": false,
     "override_android_vpn": false,
     "default_interface": "",
@@ -82,6 +88,12 @@ title: 路由
 [規則集](/configuration/rule-set/)的列表。
 
 #### final
+
+<Callout type="info" title="sing-box 1.15.0 中的更改">
+
+支援[標籤選項](/configuration/shared/tag-options/)。
+
+</Callout>
 
 預設出站標籤。如留空，將使用第一個出站。
 

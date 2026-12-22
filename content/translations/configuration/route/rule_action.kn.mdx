@@ -4,6 +4,8 @@ title: ನಿಯಮ ಕ್ರಿಯೆ
 
 <Callout type="info" title="sing-box 1.15.0 ನಲ್ಲಿ ಬದಲಾವಣೆಗಳು">
 
+- ⚠️ [route.outbound](#outbound)
+- ⚠️ [bypass.outbound](#outbound-1)
 - ➕ [resolve.route_only](#route_only)
 - ⚠️ [tls_fragment](#tls_fragment)
 - ⏳ [tls_record_fragment](#tls_record_fragment)
@@ -44,7 +46,7 @@ title: ನಿಯಮ ಕ್ರಿಯೆ
 ```json
 {
   "action": "route", // ಡೀಫಾಲ್ಟ್
-  "outbound": "",
+  "outbound": "", // ಅಥವಾ {}
  
   ... // route-options ಕ್ಷೇತ್ರಗಳು
 }
@@ -53,6 +55,12 @@ title: ನಿಯಮ ಕ್ರಿಯೆ
 `route` ನಿರ್ದಿಷ್ಟಪಡಿಸಿದ ಔಟ್‌ಬೌಂಡ್‌ಗೆ ಸಂಪರ್ಕವನ್ನು ರೂಟ್ ಮಾಡುವ ಕ್ಲಾಸಿಕ್ ನಿಯಮ ವರ್ತನೆಯನ್ನು ಆನುವಂಶಿಕವಾಗಿ ಪಡೆಯುತ್ತದೆ.
 
 #### outbound
+
+<Callout type="info" title="sing-box 1.15.0 ನಲ್ಲಿ ಬದಲಾವಣೆಗಳು">
+
+[ಟ್ಯಾಗ್ ಆಯ್ಕೆಗಳು](/configuration/shared/tag-options/) ಬೆಂಬಲಿತವಾಗಿವೆ.
+
+</Callout>
 
 **ಅಗತ್ಯವಿದೆ**
 
@@ -73,7 +81,7 @@ title: ನಿಯಮ ಕ್ರಿಯೆ
 ```json
 {
   "action": "bypass",
-  "outbound": "",
+  "outbound": "", // ಅಥವಾ {}
 
   ... // route-options ಕ್ಷೇತ್ರಗಳು
 }
@@ -84,6 +92,12 @@ title: ನಿಯಮ ಕ್ರಿಯೆ
 auto-redirect ಅಲ್ಲದ ಸಂಪರ್ಕಗಳು ಮತ್ತು ಈಗಾಗಲೇ ಸ್ಥಾಪಿತವಾದ ಸಂಪರ್ಕಗಳಿಗಾಗಿ, `outbound` ನಿರ್ದಿಷ್ಟಪಡಿಸಿದ್ದರೆ ವರ್ತನೆಯು `route` ನಂತೆಯೇ ಇರುತ್ತದೆ; ಇಲ್ಲದಿದ್ದರೆ, ನಿಯಮವನ್ನು ಬಿಟ್ಟುಬಿಡಲಾಗುತ್ತದೆ.
 
 #### outbound
+
+<Callout type="info" title="sing-box 1.15.0 ನಲ್ಲಿ ಬದಲಾವಣೆಗಳು">
+
+[ಟ್ಯಾಗ್ ಆಯ್ಕೆಗಳು](/configuration/shared/tag-options/) ಬೆಂಬಲಿತವಾಗಿವೆ.
+
+</Callout>
 
 ಗುರಿ ಔಟ್‌ಬೌಂಡ್‌ನ ಟ್ಯಾಗ್.
 

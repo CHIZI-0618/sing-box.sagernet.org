@@ -4,7 +4,13 @@ title: Tailscale
 
 <Callout type="info" title="Zmeny v sing-box 1.15.0">
 
+- ➕ [derp_dialer](#derp_dialer)
+- ➕ [derp_region](#derp_region)
+- ➕ [derp_servers](#derp_servers)
+- ➕ [disable_control_derp_servers](#disable_control_derp_servers)
+- ➕ [wireguard_dialer](#wireguard_dialer)
 - ➕ [on_demand](#on_demand)
+- ➕ [Voľby tagu](#tag-options)
 
 </Callout>
 
@@ -44,6 +50,11 @@ title: Tailscale
   "advertise_routes": [],
   "advertise_exit_node": false,
   "advertise_tags": [],
+  "derp_dialer": {},
+  "derp_region": 0,
+  "derp_servers": [],
+  "disable_control_derp_servers": false,
+  "wireguard_dialer": {},
   "listen_port": 0,
   "relay_server_port": 0,
   "relay_server_static_endpoints": [],
@@ -136,6 +147,48 @@ Určuje, či sa má uzol oznamovať ako výstupný uzol.
 Značky oznamované pre tento uzol na účely uplatňovania pravidiel ACL.
 
 Príklad: `["tag:server"]`
+
+#### derp_dialer
+
+<Callout type="info" title="Od sing-box 1.15.0" />
+
+[Polia vytáčania](/configuration/shared/dial/) používané na pripojenie k serverom DERP.
+
+`detour` vyžaduje `derp_region` alebo `derp_servers`.
+
+#### derp_region
+
+<Callout type="info" title="Od sing-box 1.15.0" />
+
+ID regiónu DERP, ktorý sa použije ako domovský región.
+
+Predvolene sa používa najbližší región.
+
+Koliduje s `derp_servers` a `disable_control_derp_servers`.
+
+#### derp_servers
+
+<Callout type="info" title="Od sing-box 1.15.0" />
+
+Vlastné servery DERP, ktoré sa použijú ako domovský región.
+
+Štruktúru pozrite v [derp_servers](/configuration/inbound/tailcat/#derp_servers) v prichádzajúcom spojení Tailcat.
+
+Ostatné uzly sa k tomuto uzlu môžu cez DERP dostať iba vtedy, ak majú nakonfigurované rovnaké servery.
+
+#### disable_control_derp_servers
+
+<Callout type="info" title="Od sing-box 1.15.0" />
+
+Ignoruje regióny DERP poskytované koordinačným serverom.
+
+#### wireguard_dialer
+
+<Callout type="info" title="Od sing-box 1.15.0" />
+
+[Polia vytáčania](/configuration/shared/dial/) používané na priame spojenia s ostatnými uzlami.
+
+`detour` koliduje s `listen_port` a `relay_server_port`.
 
 #### listen_port
 
@@ -240,6 +293,22 @@ Polia vytáčania pri koncových bodoch Tailscale riadia iba spôsob pripojenia 
 </Callout>
 
 Podrobnosti pozrite v [Poliach vytáčania](/configuration/shared/dial/).
+
+### Voľby tagu [#tag-options]
+
+<Callout type="info" title="Od sing-box 1.15.0" />
+
+Spôsob použitia pozrite v [Voľbách tagu](/configuration/shared/tag-options/).
+
+```json
+{
+  "exit_node": ""
+}
+```
+
+#### exit_node
+
+Názov alebo IP adresa výstupného uzla, ktorý sa má použiť.
 
 ### Interaktívne overovanie [#interactive-authentication]
 

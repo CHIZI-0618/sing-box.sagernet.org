@@ -4,6 +4,8 @@ title: Дія правила
 
 <Callout type="info" title="Зміни в sing-box 1.15.0">
 
+- ⚠️ [route.outbound](#outbound)
+- ⚠️ [bypass.outbound](#outbound-1)
 - ➕ [resolve.route_only](#route_only)
 - ⚠️ [tls_fragment](#tls_fragment)
 - ⏳ [tls_record_fragment](#tls_record_fragment)
@@ -44,7 +46,7 @@ title: Дія правила
 ```json
 {
   "action": "route", // за замовчуванням
-  "outbound": "",
+  "outbound": "", // або {}
  
   ... // Поля route-options
 }
@@ -53,6 +55,12 @@ title: Дія правила
 `route` успадковує класичну поведінку правил: спрямовує підключення до вказаного вихідного.
 
 #### outbound
+
+<Callout type="info" title="Зміни в sing-box 1.15.0">
+
+Підтримуються [параметри тегу](/configuration/shared/tag-options/).
+
+</Callout>
 
 **Обов’язково**
 
@@ -73,7 +81,7 @@ title: Дія правила
 ```json
 {
   "action": "bypass",
-  "outbound": "",
+  "outbound": "", // або {}
 
   ... // Поля route-options
 }
@@ -86,6 +94,12 @@ title: Дія правила
 інакше правило пропускається.
 
 #### outbound
+
+<Callout type="info" title="Зміни в sing-box 1.15.0">
+
+Підтримуються [параметри тегу](/configuration/shared/tag-options/).
+
+</Callout>
 
 Тег цільового вихідного.
 

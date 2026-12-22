@@ -4,7 +4,13 @@ title: Tailscale
 
 <Callout type="info" title="sing-box 1.15.0 में बदलाव">
 
+- ➕ [derp_dialer](#derp_dialer)
+- ➕ [derp_region](#derp_region)
+- ➕ [derp_servers](#derp_servers)
+- ➕ [disable_control_derp_servers](#disable_control_derp_servers)
+- ➕ [wireguard_dialer](#wireguard_dialer)
 - ➕ [on_demand](#on_demand)
+- ➕ [टैग विकल्प](#tag-options)
 
 </Callout>
 
@@ -44,6 +50,11 @@ title: Tailscale
   "advertise_routes": [],
   "advertise_exit_node": false,
   "advertise_tags": [],
+  "derp_dialer": {},
+  "derp_region": 0,
+  "derp_servers": [],
+  "disable_control_derp_servers": false,
+  "wireguard_dialer": {},
   "listen_port": 0,
   "relay_server_port": 0,
   "relay_server_static_endpoints": [],
@@ -137,6 +148,48 @@ Tailscale नेटवर्क में मौजूदा नोड से �
 ACL लागू करने के उद्देश्य से इस नोड के लिए विज्ञापित किए जाने वाले टैग।
 
 उदाहरण : `["tag:server"]`
+
+#### derp_dialer
+
+<Callout type="info" title="sing-box 1.15.0 से" />
+
+DERP सर्वरों से कनेक्ट करने के लिए इस्तेमाल होने वाले [डायल फ़ील्ड](/configuration/shared/dial/)।
+
+`detour` के लिए `derp_region` या `derp_servers` ज़रूरी है।
+
+#### derp_region
+
+<Callout type="info" title="sing-box 1.15.0 से" />
+
+होम रीजन के रूप में इस्तेमाल करने के लिए DERP रीजन की ID।
+
+डिफ़ॉल्ट रूप से निकटतम रीजन इस्तेमाल होता है।
+
+`derp_servers` और `disable_control_derp_servers` के साथ असंगत।
+
+#### derp_servers
+
+<Callout type="info" title="sing-box 1.15.0 से" />
+
+होम रीजन के रूप में इस्तेमाल करने के लिए कस्टम DERP सर्वर।
+
+संरचना के लिए Tailcat इनबाउंड में [derp_servers](/configuration/inbound/tailcat/#derp_servers) देखें।
+
+अन्य नोड इस नोड तक DERP के ज़रिए केवल तभी पहुँच सकते हैं जब उनमें वही सर्वर कॉन्फ़िगर किए गए हों।
+
+#### disable_control_derp_servers
+
+<Callout type="info" title="sing-box 1.15.0 से" />
+
+कोऑर्डिनेशन सर्वर द्वारा दिए गए DERP रीजन को अनदेखा करें।
+
+#### wireguard_dialer
+
+<Callout type="info" title="sing-box 1.15.0 से" />
+
+अन्य नोड से सीधे कनेक्शन के लिए इस्तेमाल होने वाले [डायल फ़ील्ड](/configuration/shared/dial/)।
+
+`detour` `listen_port` और `relay_server_port` के साथ असंगत है।
 
 #### listen_port
 
@@ -242,6 +295,22 @@ Tailscale एंडपॉइंट में डायल फ़ील्ड क
 </Callout>
 
 विवरण के लिए [डायल फ़ील्ड](/configuration/shared/dial/) देखें।
+
+### टैग विकल्प [#tag-options]
+
+<Callout type="info" title="sing-box 1.15.0 से" />
+
+उपयोग के लिए [टैग विकल्प](/configuration/shared/tag-options/) देखें।
+
+```json
+{
+  "exit_node": ""
+}
+```
+
+#### exit_node
+
+इस्तेमाल करने के लिए एग्ज़िट नोड का नाम या IP एड्रेस।
 
 ### इंटरैक्टिव प्रमाणीकरण [#interactive-authentication]
 

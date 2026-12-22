@@ -4,6 +4,7 @@ title: Trường Dial
 
 <Callout type="info" title="Thay đổi trong sing-box 1.15.0">
 
+- ⚠️ [detour](#detour)
 - ⚠️ [inet4_bind_address](#inet4_bind_address)
 - ⚠️ [inet6_bind_address](#inet6_bind_address)
 
@@ -46,7 +47,7 @@ title: Trường Dial
 
 ```json
 {
-  "detour": "",
+  "detour": "", // hoặc {}
   "bind_interface": "",
   "inet4_bind_address": "",
   "inet6_bind_address": "",
@@ -83,6 +84,12 @@ Bạn có thể bỏ qua dấu mảng JSON `[]` khi nội dung chỉ có một m
 ### Các trường [#fields]
 
 #### detour
+
+<Callout type="info" title="Thay đổi trong sing-box 1.15.0">
+
+[Tùy chọn tag](/configuration/shared/tag-options/) được hỗ trợ.
+
+</Callout>
 
 Tag của outbound upstream.
 

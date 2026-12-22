@@ -4,6 +4,7 @@ title: Dial өрістері
 
 <Callout type="info" title="sing-box 1.15.0 нұсқасындағы өзгерістер">
 
+- ⚠️ [detour](#detour)
 - ⚠️ [inet4_bind_address](#inet4_bind_address)
 - ⚠️ [inet6_bind_address](#inet6_bind_address)
 
@@ -46,7 +47,7 @@ title: Dial өрістері
 
 ```json
 {
-  "detour": "",
+  "detour": "", // немесе {}
   "bind_interface": "",
   "inet4_bind_address": "",
   "inet6_bind_address": "",
@@ -83,6 +84,12 @@ title: Dial өрістері
 ### Өрістер [#fields]
 
 #### detour
+
+<Callout type="info" title="sing-box 1.15.0 нұсқасындағы өзгерістер">
+
+[Тег параметрлеріне](/configuration/shared/tag-options/) қолдау көрсетіледі.
+
+</Callout>
 
 Жоғарғы ағын шығыс қосылымының тегі.
 

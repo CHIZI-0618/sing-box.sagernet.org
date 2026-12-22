@@ -2,6 +2,12 @@
 title: Útválasztás
 ---
 
+<Callout type="info" title="Változások a sing-box 1.15.0 verziójában">
+
+- ⚠️ [final](#final)
+
+</Callout>
+
 <Callout type="info" title="Változások a sing-box 1.14.0 verziójában">
 
 - ➕ [default_http_client](#default_http_client)
@@ -42,7 +48,7 @@ title: Útválasztás
   "route": {
     "rules": [],
     "rule_set": [],
-    "final": "",
+    "final": "", // vagy {}
     "auto_detect_interface": false,
     "override_android_vpn": false,
     "default_interface": "",
@@ -82,6 +88,12 @@ A JSON-tömb [] jelölése elhagyható, ha a tartalom csak egyetlen elemből ál
 [Szabálykészletek](/configuration/rule-set/) listája.
 
 #### final
+
+<Callout type="info" title="Változások a sing-box 1.15.0 verziójában">
+
+A [címkebeállítások](/configuration/shared/tag-options/) támogatottak.
+
+</Callout>
 
 Alapértelmezett outbound címke. Üres érték esetén az első outbound kerül felhasználásra.
 

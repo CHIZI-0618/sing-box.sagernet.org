@@ -4,6 +4,7 @@ title: 다이얼 필드
 
 <Callout type="info" title="sing-box 1.15.0의 변경 사항">
 
+- ⚠️ [detour](#detour)
 - ⚠️ [inet4_bind_address](#inet4_bind_address)
 - ⚠️ [inet6_bind_address](#inet6_bind_address)
 
@@ -46,7 +47,7 @@ title: 다이얼 필드
 
 ```json
 {
-  "detour": "",
+  "detour": "", // 또는 {}
   "bind_interface": "",
   "inet4_bind_address": "",
   "inet6_bind_address": "",
@@ -83,6 +84,12 @@ title: 다이얼 필드
 ### 필드
 
 #### detour
+
+<Callout type="info" title="sing-box 1.15.0의 변경 사항">
+
+[태그 옵션](/configuration/shared/tag-options/)이 지원됩니다.
+
+</Callout>
 
 업스트림 아웃바운드의 태그입니다.
 

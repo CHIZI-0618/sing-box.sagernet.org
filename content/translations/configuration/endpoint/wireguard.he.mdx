@@ -4,7 +4,10 @@ title: WireGuard
 
 <Callout type="info" title="שינויים ב-sing-box 1.15.0">
 
+- ➕ [peers.tag](#peerstag)
+- ⏳ [peers.allowed_ips](#peersallowed_ips)
 - ➕ [on_demand](#on_demand)
+- ➕ [אפשרויות tag](#tag-options)
 
 </Callout>
 
@@ -31,13 +34,16 @@ title: WireGuard
   "listen_port": 10000,
   "peers": [
     {
+      "tag": "",
       "address": "127.0.0.1",
       "port": 10001,
       "public_key": "",
       "pre_shared_key": "",
-      "allowed_ips": [],
       "persistent_keepalive_interval": 0,
-      "reserved": [0, 0, 0]
+      "reserved": [0, 0, 0],
+
+      // הוצא משימוש
+      "allowed_ips": []
     }
   ],
 
@@ -99,6 +105,14 @@ echo "private key" | wg pubkey
 
 רשימת עמיתים (peers) של WireGuard.
 
+#### peers.tag
+
+<Callout type="info" title="החל מ-sing-box 1.15.0" />
+
+ה-tag של העמית.
+
+מתנגש עם `allowed_ips`.
+
 #### peers.address
 
 כתובת עמית WireGuard.
@@ -119,7 +133,12 @@ echo "private key" | wg pubkey
 
 #### peers.allowed_ips
 
-**חובה**
+<Callout type="error" title="הוצא משימוש ב-sing-box 1.15.0">
+
+‏`allowed_ips` הוצא משימוש ויוסר ב-sing-box 1.17.0;
+ראו [הגירה](/migration/#migrate-wireguard-allowed-ips).
+
+</Callout>
 
 כתובות ה-IP המותרות של WireGuard.
 
@@ -152,3 +171,21 @@ echo "private key" | wg pubkey
 ### שדות חיוג [#dial-fields]
 
 לפרטים ראו [שדות חיוג](/configuration/shared/dial/).
+
+### אפשרויות tag [#tag-options]
+
+<Callout type="info" title="החל מ-sing-box 1.15.0" />
+
+לשימוש ראו [אפשרויות tag](/configuration/shared/tag-options/).
+
+```json
+{
+  "peer": ""
+}
+```
+
+#### peer
+
+ה-tag של העמית לשימוש.
+
+כברירת מחדל נעשה שימוש בעמית הראשון.

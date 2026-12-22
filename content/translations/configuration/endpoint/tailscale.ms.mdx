@@ -4,7 +4,13 @@ title: Tailscale
 
 <Callout type="info" title="Perubahan dalam sing-box 1.15.0">
 
+- ➕ [derp_dialer](#derp_dialer)
+- ➕ [derp_region](#derp_region)
+- ➕ [derp_servers](#derp_servers)
+- ➕ [disable_control_derp_servers](#disable_control_derp_servers)
+- ➕ [wireguard_dialer](#wireguard_dialer)
 - ➕ [on_demand](#on_demand)
+- ➕ [Pilihan Tag](#tag-options)
 
 </Callout>
 
@@ -44,6 +50,11 @@ title: Tailscale
   "advertise_routes": [],
   "advertise_exit_node": false,
   "advertise_tags": [],
+  "derp_dialer": {},
+  "derp_region": 0,
+  "derp_servers": [],
+  "disable_control_derp_servers": false,
+  "wireguard_dialer": {},
   "listen_port": 0,
   "relay_server_port": 0,
   "relay_server_static_endpoints": [],
@@ -136,6 +147,48 @@ Menunjukkan sama ada nod harus mengiklankan dirinya sebagai nod keluar.
 Tag untuk diiklankan bagi nod ini, untuk tujuan penguatkuasaan ACL.
 
 Contoh: `["tag:server"]`
+
+#### derp_dialer
+
+<Callout type="info" title="Sejak sing-box 1.15.0" />
+
+[Medan Dail](/configuration/shared/dial/) yang digunakan untuk menyambung ke pelayan DERP.
+
+`detour` memerlukan `derp_region` atau `derp_servers`.
+
+#### derp_region
+
+<Callout type="info" title="Sejak sing-box 1.15.0" />
+
+ID rantau DERP untuk digunakan sebagai rantau utama.
+
+Rantau terdekat digunakan secara lalai.
+
+Bercanggah dengan `derp_servers` dan `disable_control_derp_servers`.
+
+#### derp_servers
+
+<Callout type="info" title="Sejak sing-box 1.15.0" />
+
+Pelayan DERP tersuai untuk digunakan sebagai rantau utama.
+
+Lihat [derp_servers](/configuration/inbound/tailcat/#derp_servers) dalam inbound Tailcat untuk strukturnya.
+
+Nod lain hanya boleh mencapai nod ini melalui DERP jika mereka mengkonfigurasi pelayan yang sama.
+
+#### disable_control_derp_servers
+
+<Callout type="info" title="Sejak sing-box 1.15.0" />
+
+Abaikan rantau DERP yang disediakan oleh pelayan penyelarasan.
+
+#### wireguard_dialer
+
+<Callout type="info" title="Sejak sing-box 1.15.0" />
+
+[Medan Dail](/configuration/shared/dial/) yang digunakan untuk sambungan terus ke nod lain.
+
+`detour` bercanggah dengan `listen_port` dan `relay_server_port`.
 
 #### listen_port
 
@@ -240,6 +293,22 @@ Medan Dail dalam titik akhir Tailscale hanya mengawal cara ia menyambung ke sata
 </Callout>
 
 Lihat [Medan Dail](/configuration/shared/dial/) untuk butiran.
+
+### Pilihan Tag [#tag-options]
+
+<Callout type="info" title="Sejak sing-box 1.15.0" />
+
+Lihat [Pilihan Tag](/configuration/shared/tag-options/) untuk penggunaan.
+
+```json
+{
+  "exit_node": ""
+}
+```
+
+#### exit_node
+
+Nama atau alamat IP nod keluar untuk digunakan.
 
 ### Pengesahan interaktif [#interactive-authentication]
 

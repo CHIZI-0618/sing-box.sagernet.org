@@ -4,6 +4,7 @@ title: Camps de connexió
 
 <Callout type="info" title="Canvis a sing-box 1.15.0">
 
+- ⚠️ [detour](#detour)
 - ⚠️ [inet4_bind_address](#inet4_bind_address)
 - ⚠️ [inet6_bind_address](#inet6_bind_address)
 
@@ -46,7 +47,7 @@ title: Camps de connexió
 
 ```json
 {
-  "detour": "",
+  "detour": "", // o {}
   "bind_interface": "",
   "inet4_bind_address": "",
   "inet6_bind_address": "",
@@ -83,6 +84,12 @@ Pots ometre els claudàtors [] de la matriu JSON quan el contingut és un sol el
 ### Camps [#fields]
 
 #### detour
+
+<Callout type="info" title="Canvis a sing-box 1.15.0">
+
+Les [opcions d’etiqueta](/configuration/shared/tag-options/) són compatibles.
+
+</Callout>
 
 L’etiqueta de la sortida amunt.
 

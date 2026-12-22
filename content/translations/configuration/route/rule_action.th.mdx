@@ -4,6 +4,8 @@ title: การดำเนินการของกฎ
 
 <Callout type="info" title="การเปลี่ยนแปลงใน sing-box 1.15.0">
 
+- ⚠️ [route.outbound](#outbound)
+- ⚠️ [bypass.outbound](#outbound-1)
 - ➕ [resolve.route_only](#route_only)
 - ⚠️ [tls_fragment](#tls_fragment)
 - ⏳ [tls_record_fragment](#tls_record_fragment)
@@ -44,7 +46,7 @@ title: การดำเนินการของกฎ
 ```json
 {
   "action": "route", // ค่าเริ่มต้น
-  "outbound": "",
+  "outbound": "", // หรือ {}
  
   ... // ฟิลด์ route-options
 }
@@ -53,6 +55,12 @@ title: การดำเนินการของกฎ
 `route` สืบทอดพฤติกรรมกฎแบบคลาสสิกในการกำหนดเส้นทางการเชื่อมต่อไปยัง outbound ที่ระบุ
 
 #### outbound
+
+<Callout type="info" title="การเปลี่ยนแปลงใน sing-box 1.15.0">
+
+รองรับ[ตัวเลือกแท็ก](/configuration/shared/tag-options/)
+
+</Callout>
 
 **จำเป็น**
 
@@ -73,7 +81,7 @@ tag ของ outbound เป้าหมาย
 ```json
 {
   "action": "bypass",
-  "outbound": "",
+  "outbound": "", // หรือ {}
 
   ... // ฟิลด์ route-options
 }
@@ -86,6 +94,12 @@ tag ของ outbound เป้าหมาย
 มิฉะนั้นกฎจะถูกข้ามไป
 
 #### outbound
+
+<Callout type="info" title="การเปลี่ยนแปลงใน sing-box 1.15.0">
+
+รองรับ[ตัวเลือกแท็ก](/configuration/shared/tag-options/)
+
+</Callout>
 
 tag ของ outbound เป้าหมาย
 

@@ -4,7 +4,10 @@ title: WireGuard
 
 <Callout type="info" title="Promjene u verziji sing-box 1.15.0">
 
+- ➕ [peers.tag](#peerstag)
+- ⏳ [peers.allowed_ips](#peersallowed_ips)
 - ➕ [on_demand](#on_demand)
+- ➕ [Opcije oznake](#tag-options)
 
 </Callout>
 
@@ -31,13 +34,16 @@ title: WireGuard
   "listen_port": 10000,
   "peers": [
     {
+      "tag": "",
       "address": "127.0.0.1",
       "port": 10001,
       "public_key": "",
       "pre_shared_key": "",
-      "allowed_ips": [],
       "persistent_keepalive_interval": 0,
-      "reserved": [0, 0, 0]
+      "reserved": [0, 0, 0],
+
+      // Zastarjelo
+      "allowed_ips": []
     }
   ],
 
@@ -99,6 +105,14 @@ ili naredbom `sing-box generate wg-keypair`.
 
 Popis WireGuard parnjaka.
 
+#### peers.tag
+
+<Callout type="info" title="Od verzije sing-box 1.15.0" />
+
+Oznaka parnjaka.
+
+U sukobu s `allowed_ips`.
+
 #### peers.address
 
 Adresa WireGuard parnjaka.
@@ -119,7 +133,12 @@ Unaprijed podijeljeni ključ WireGuard parnjaka.
 
 #### peers.allowed_ips
 
-**Obavezno**
+<Callout type="error" title="Zastarjelo u verziji sing-box 1.15.0">
+
+`allowed_ips` je zastarjelo i bit će uklonjeno u verziji sing-box 1.17.0;
+pogledajte [Migracija](/migration/#migrate-wireguard-allowed-ips).
+
+</Callout>
 
 Dopuštene IP adrese za WireGuard.
 
@@ -152,3 +171,21 @@ Pojedinosti potražite u [Polja za UDP NAT](/configuration/shared/udp-nat/).
 ### Polja za povezivanje [#dial-fields]
 
 Pojedinosti potražite u [Polja za povezivanje](/configuration/shared/dial/).
+
+### Opcije oznake [#tag-options]
+
+<Callout type="info" title="Od verzije sing-box 1.15.0" />
+
+Način korištenja potražite u [Opcije oznake](/configuration/shared/tag-options/).
+
+```json
+{
+  "peer": ""
+}
+```
+
+#### peer
+
+Oznaka parnjaka koji će se koristiti.
+
+Zadano se koristi prvi parnjak.

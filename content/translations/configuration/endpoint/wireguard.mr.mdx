@@ -4,7 +4,10 @@ title: WireGuard
 
 <Callout type="info" title="sing-box 1.15.0 मधील बदल">
 
+- ➕ [peers.tag](#peerstag)
+- ⏳ [peers.allowed_ips](#peersallowed_ips)
 - ➕ [on_demand](#on_demand)
+- ➕ [टॅग पर्याय](#tag-options)
 
 </Callout>
 
@@ -31,13 +34,16 @@ title: WireGuard
   "listen_port": 10000,
   "peers": [
     {
+      "tag": "",
       "address": "127.0.0.1",
       "port": 10001,
       "public_key": "",
       "pre_shared_key": "",
-      "allowed_ips": [],
       "persistent_keepalive_interval": 0,
-      "reserved": [0, 0, 0]
+      "reserved": [0, 0, 0],
+
+      // कालबाह्य
+      "allowed_ips": []
     }
   ],
 
@@ -99,6 +105,14 @@ echo "private key" | wg pubkey
 
 WireGuard पीअरची यादी.
 
+#### peers.tag
+
+<Callout type="info" title="sing-box 1.15.0 पासून" />
+
+पीअरचा टॅग.
+
+`allowed_ips` सोबत विसंगत.
+
 #### peers.address
 
 WireGuard पीअर ॲड्रेस.
@@ -119,7 +133,12 @@ WireGuard पीअर प्री-शेअर्ड की.
 
 #### peers.allowed_ips
 
-**आवश्यक**
+<Callout type="error" title="sing-box 1.15.0 मध्ये कालबाह्य">
+
+`allowed_ips` कालबाह्य आहे आणि sing-box 1.17.0 मध्ये काढून टाकले जाईल,
+[स्थलांतर](/migration/#migrate-wireguard-allowed-ips) पहा.
+
+</Callout>
 
 WireGuard अनुमत IP.
 
@@ -152,3 +171,21 @@ WireGuard वर्कर संख्या.
 ### डायल फील्ड [#dial-fields]
 
 तपशीलांसाठी [डायल फील्ड](/configuration/shared/dial/) पहा.
+
+### टॅग पर्याय [#tag-options]
+
+<Callout type="info" title="sing-box 1.15.0 पासून" />
+
+वापराच्या माहितीसाठी [टॅग पर्याय](/configuration/shared/tag-options/) पहा.
+
+```json
+{
+  "peer": ""
+}
+```
+
+#### peer
+
+वापरायच्या पीअरचा टॅग.
+
+डिफॉल्टनुसार पहिला पीअर वापरला जातो.

@@ -1,0 +1,33 @@
+---
+title: ટૅગ વિકલ્પો
+---
+
+<Callout type="info" title="sing-box 1.15.0 થી" />
+
+જ્યાં આઉટબાઉન્ડ અથવા એન્ડપોઇન્ટ વપરાય છે ત્યાં, તેના ટૅગને
+ઑબ્જેક્ટ વડે બદલીને ટૅગ વિકલ્પો નિર્દિષ્ટ કરી શકાય છે.
+
+### માળખું [#structure]
+
+```json
+{
+  "tag": "",
+
+  ... // ટૅગ વિકલ્પો
+}
+```
+
+### ફીલ્ડ [#fields]
+
+#### tag
+
+**આવશ્યક**
+
+આઉટબાઉન્ડ અથવા એન્ડપોઇન્ટનો ટૅગ.
+
+### આઉટબાઉન્ડ/એન્ડપોઇન્ટ [#outboundendpoints]
+
+| પ્રકાર      | ટૅગ વિકલ્પો                                                |
+|-------------|------------------------------------------------------------|
+| `wireguard` | [WireGuard](/configuration/endpoint/wireguard/#tag-options) |
+| `tailscale` | [Tailscale](/configuration/endpoint/tailscale/#tag-options) |

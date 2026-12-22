@@ -126,6 +126,87 @@ sing-box 1.15.0부터 TLS 조각화 방식은 [`fragment`](/configuration/shared
 - HTTP/2의 경우 `stream_receive_window` 값을 `connection_receive_window`에 복사한 다음 `stream_receive_window`를 절반으로 줄이십시오.
 - QUIC의 경우 `quic_session_receive_window`의 이름을 `connection_receive_window`로 변경하십시오.
 
+### WireGuard 허용 IP 마이그레이션 [#migrate-wireguard-allowed-ips]
+
+sing-box 1.15.0부터 WireGuard 피어는 `allowed_ips` 대신
+[peer](/configuration/endpoint/wireguard/#peer) 태그 옵션으로 선택됩니다.
+
+피어에서 `allowed_ips`를 제거하십시오. 첫 번째 피어 이외의 피어를 사용하려면
+해당 피어에 `tag`를 설정하고 `peer` 태그 옵션을 지정하십시오.
+
+<Tabs items={["지원 중단", "마이그레이션 후"]}>
+<Tab value="지원 중단">
+
+```json
+{
+  "endpoints": [
+    {
+      "type": "wireguard",
+      "tag": "wg-ep",
+      "peers": [
+        {
+          "public_key": "",
+          "allowed_ips": ["10.1.0.0/16"]
+        },
+        {
+          "public_key": "",
+          "allowed_ips": ["10.2.0.0/16"]
+        }
+      ]
+    }
+  ],
+  "route": {
+    "rules": [
+      {
+        "ip_cidr": ["10.1.0.0/16", "10.2.0.0/16"],
+        "outbound": "wg-ep"
+      }
+    ]
+  }
+}
+```
+
+</Tab>
+<Tab value="마이그레이션 후">
+
+```json
+{
+  "endpoints": [
+    {
+      "type": "wireguard",
+      "tag": "wg-ep",
+      "peers": [
+        {
+          "public_key": ""
+        },
+        {
+          "tag": "b",
+          "public_key": ""
+        }
+      ]
+    }
+  ],
+  "route": {
+    "rules": [
+      {
+        "ip_cidr": "10.1.0.0/16",
+        "outbound": "wg-ep"
+      },
+      {
+        "ip_cidr": "10.2.0.0/16",
+        "outbound": {
+          "tag": "wg-ep",
+          "peer": "b"
+        }
+      }
+    ]
+  }
+}
+```
+
+</Tab>
+</Tabs>
+
 ## 1.14.0
 
 ### macOS 독립 실행형 클라이언트 데이터 마이그레이션

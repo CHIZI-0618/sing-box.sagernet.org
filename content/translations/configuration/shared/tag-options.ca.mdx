@@ -1,0 +1,33 @@
+---
+title: Opcions d’etiqueta
+---
+
+<Callout type="info" title="Des de sing-box 1.15.0" />
+
+Les opcions d’etiqueta es poden especificar allà on s’utilitza una sortida o un punt final,
+substituint-ne l’etiqueta per un objecte.
+
+### Estructura [#structure]
+
+```json
+{
+  "tag": "",
+
+  ... // Opcions d’etiqueta
+}
+```
+
+### Camps [#fields]
+
+#### tag
+
+**Obligatori**
+
+L’etiqueta de la sortida o del punt final.
+
+### Sortides/Punts finals [#outboundendpoints]
+
+| Tipus       | Opcions d’etiqueta                                         |
+|-------------|------------------------------------------------------------|
+| `wireguard` | [WireGuard](/configuration/endpoint/wireguard/#tag-options) |
+| `tailscale` | [Tailscale](/configuration/endpoint/tailscale/#tag-options) |

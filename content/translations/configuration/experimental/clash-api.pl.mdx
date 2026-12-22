@@ -2,6 +2,12 @@
 title: Clash API
 ---
 
+<Callout type="info" title="Zmiany w sing-box 1.15.0">
+
+- ⚠️ [external_ui_download_detour](#external_ui_download_detour)
+
+</Callout>
+
 <Callout type="info" title="Zmiany w sing-box 1.10.0">
 
 - ➕ [access_control_allow_origin](#access_control_allow_origin)
@@ -29,7 +35,7 @@ title: Clash API
   "external_controller": "127.0.0.1:9090",
   "external_ui": "",
   "external_ui_download_url": "",
-  "external_ui_download_detour": "",
+  "external_ui_download_detour": "", // lub {}
   "secret": "",
   "default_mode": "",
   "access_control_allow_origin": [],
@@ -98,6 +104,12 @@ Adres URL pobierania ZIP dla zewnętrznego interfejsu, używany, gdy wskazany ka
 Jeśli puste, używany jest `https://github.com/MetaCubeX/Yacd-meta/archive/gh-pages.zip`.
 
 #### external_ui_download_detour
+
+<Callout type="info" title="Zmiany w sing-box 1.15.0">
+
+[Opcje tagu](/configuration/shared/tag-options/) są obsługiwane.
+
+</Callout>
 
 Tag połączenia wychodzącego używanego do pobrania zewnętrznego interfejsu.
 

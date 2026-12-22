@@ -4,7 +4,10 @@ title: WireGuard
 
 <Callout type="info" title="Pakeitimai sing-box 1.15.0 versijoje">
 
+- ➕ [peers.tag](#peerstag)
+- ⏳ [peers.allowed_ips](#peersallowed_ips)
 - ➕ [on_demand](#on_demand)
+- ➕ [Žymės parinktys](#tag-options)
 
 </Callout>
 
@@ -31,13 +34,16 @@ title: WireGuard
   "listen_port": 10000,
   "peers": [
     {
+      "tag": "",
       "address": "127.0.0.1",
       "port": 10001,
       "public_key": "",
       "pre_shared_key": "",
-      "allowed_ips": [],
       "persistent_keepalive_interval": 0,
-      "reserved": [0, 0, 0]
+      "reserved": [0, 0, 0],
+
+      // Pasenę
+      "allowed_ips": []
     }
   ],
 
@@ -99,6 +105,14 @@ arba `sing-box generate wg-keypair`.
 
 WireGuard partnerių (peers) sąrašas.
 
+#### peers.tag
+
+<Callout type="info" title="Nuo sing-box 1.15.0" />
+
+Partnerio žymė.
+
+Nesuderinama su `allowed_ips`.
+
 #### peers.address
 
 WireGuard partnerio adresas.
@@ -119,7 +133,12 @@ WireGuard partnerio iš anksto bendrinamas raktas.
 
 #### peers.allowed_ips
 
-**Privaloma**
+<Callout type="error" title="Nenaudotina nuo sing-box 1.15.0">
+
+`allowed_ips` nebenaudotinas ir bus pašalintas sing-box 1.17.0 versijoje;
+žr. [Perkėlimas](/migration/#migrate-wireguard-allowed-ips).
+
+</Callout>
 
 WireGuard leidžiami IP.
 
@@ -152,3 +171,21 @@ Išsamiau žr. [UDP NAT laukai](/configuration/shared/udp-nat/).
 ### Dial laukai [#dial-fields]
 
 Išsamiau žr. [Dial laukai](/configuration/shared/dial/).
+
+### Žymės parinktys [#tag-options]
+
+<Callout type="info" title="Nuo sing-box 1.15.0" />
+
+Apie naudojimą žr. [Žymės parinktys](/configuration/shared/tag-options/).
+
+```json
+{
+  "peer": ""
+}
+```
+
+#### peer
+
+Naudojamo partnerio žymė.
+
+Pagal numatytuosius nustatymus naudojamas pirmasis partneris.

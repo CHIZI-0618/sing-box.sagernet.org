@@ -1,0 +1,33 @@
+---
+title: Opțiuni de etichetă
+---
+
+<Callout type="info" title="Începând cu sing-box 1.15.0" />
+
+Opțiunile de etichetă pot fi specificate acolo unde este utilizată o ieșire sau un punct final,
+prin înlocuirea etichetei acestuia cu un obiect.
+
+### Structură [#structure]
+
+```json
+{
+  "tag": "",
+
+  ... // Opțiuni de etichetă
+}
+```
+
+### Câmpuri [#fields]
+
+#### tag
+
+**Obligatoriu**
+
+Eticheta ieșirii sau a punctului final.
+
+### Ieșire/Puncte finale [#outboundendpoints]
+
+| Tip         | Opțiuni de etichetă                                        |
+|-------------|------------------------------------------------------------|
+| `wireguard` | [WireGuard](/configuration/endpoint/wireguard/#tag-options) |
+| `tailscale` | [Tailscale](/configuration/endpoint/tailscale/#tag-options) |

@@ -2,6 +2,12 @@
 title: ルート
 ---
 
+<Callout type="info" title="sing-box 1.15.0での変更">
+
+- ⚠️ [final](#final)
+
+</Callout>
+
 <Callout type="info" title="sing-box 1.14.0での変更">
 
 - ➕ [default_http_client](#default_http_client)
@@ -42,7 +48,7 @@ title: ルート
   "route": {
     "rules": [],
     "rule_set": [],
-    "final": "",
+    "final": "", // または {}
     "auto_detect_interface": false,
     "override_android_vpn": false,
     "default_interface": "",
@@ -82,6 +88,12 @@ title: ルート
 [ルールセット](/configuration/rule-set/)のリスト。
 
 #### final
+
+<Callout type="info" title="sing-box 1.15.0での変更">
+
+[タグオプション](/configuration/shared/tag-options/)がサポートされています。
+
+</Callout>
 
 デフォルトのアウトバウンドタグ。空の場合は最初のアウトバウンドが使用されます。
 

@@ -2,6 +2,13 @@
 title: Selector
 ---
 
+<Callout type="info" title="Změny v sing-box 1.15.0">
+
+- ⚠️ [outbounds](#outbounds)
+- ⚠️ [default](#default)
+
+</Callout>
+
 ### Struktura [#structure]
 
 ```json
@@ -29,11 +36,23 @@ Selektor lze v současnosti ovládat pouze prostřednictvím [Clash API](/config
 
 #### outbounds
 
+<Callout type="info" title="Změny v sing-box 1.15.0">
+
+[Volby tagu](/configuration/shared/tag-options/) jsou podporovány.
+
+</Callout>
+
 **Povinné**
 
 Seznam tagů odchozích spojení k výběru.
 
 #### default
+
+<Callout type="info" title="Změny v sing-box 1.15.0">
+
+[Volby tagu](/configuration/shared/tag-options/) jsou podporovány.
+
+</Callout>
 
 Výchozí tag odchozího spojení. Pokud je prázdné, použije se první odchozí spojení.
 

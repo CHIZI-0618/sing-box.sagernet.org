@@ -4,6 +4,7 @@ title: Verbindingsvelden
 
 <Callout type="info" title="Wijzigingen in sing-box 1.15.0">
 
+- ⚠️ [detour](#detour)
 - ⚠️ [inet4_bind_address](#inet4_bind_address)
 - ⚠️ [inet6_bind_address](#inet6_bind_address)
 
@@ -46,7 +47,7 @@ title: Verbindingsvelden
 
 ```json
 {
-  "detour": "",
+  "detour": "", // of {}
   "bind_interface": "",
   "inet4_bind_address": "",
   "inet6_bind_address": "",
@@ -83,6 +84,12 @@ Je kunt de haken [] van de JSON-array weglaten als de inhoud uit één item best
 ### Velden [#fields]
 
 #### detour
+
+<Callout type="info" title="Wijzigingen in sing-box 1.15.0">
+
+[Tagopties](/configuration/shared/tag-options/) worden ondersteund.
+
+</Callout>
 
 De tag van de upstream-outbound.
 

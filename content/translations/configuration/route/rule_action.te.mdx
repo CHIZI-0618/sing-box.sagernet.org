@@ -4,6 +4,8 @@ title: నియమ చర్య
 
 <Callout type="info" title="sing-box 1.15.0 లో మార్పులు">
 
+- ⚠️ [route.outbound](#outbound)
+- ⚠️ [bypass.outbound](#outbound-1)
 - ➕ [resolve.route_only](#route_only)
 - ⚠️ [tls_fragment](#tls_fragment)
 - ⏳ [tls_record_fragment](#tls_record_fragment)
@@ -44,7 +46,7 @@ title: నియమ చర్య
 ```json
 {
   "action": "route", // డిఫాల్ట్
-  "outbound": "",
+  "outbound": "", // లేదా {}
  
   ... // route-options ఫీల్డ్‌లు
 }
@@ -53,6 +55,12 @@ title: నియమ చర్య
 `route` అనేది నిర్దేశించిన అవుట్‌బౌండ్‌కు కనెక్షన్‌ను రూట్ చేసే క్లాసిక్ నియమ ప్రవర్తనను కొనసాగిస్తుంది.
 
 #### outbound
+
+<Callout type="info" title="sing-box 1.15.0 లో మార్పులు">
+
+[ట్యాగ్ ఎంపికలు](/configuration/shared/tag-options/) మద్దతు ఇవ్వబడతాయి.
+
+</Callout>
 
 **అవసరం**
 
@@ -73,7 +81,7 @@ title: నియమ చర్య
 ```json
 {
   "action": "bypass",
-  "outbound": "",
+  "outbound": "", // లేదా {}
 
   ... // route-options ఫీల్డ్‌లు
 }
@@ -84,6 +92,12 @@ title: నియమ చర్య
 auto-redirect కాని కనెక్షన్‌లు మరియు ఇప్పటికే స్థాపించబడిన కనెక్షన్‌ల కోసం, `outbound` పేర్కొనబడితే ప్రవర్తన `route` మాదిరిగానే ఉంటుంది; లేకపోతే నియమం దాటవేయబడుతుంది.
 
 #### outbound
+
+<Callout type="info" title="sing-box 1.15.0 లో మార్పులు">
+
+[ట్యాగ్ ఎంపికలు](/configuration/shared/tag-options/) మద్దతు ఇవ్వబడతాయి.
+
+</Callout>
 
 లక్ష్య అవుట్‌బౌండ్ ట్యాగ్.
 

@@ -4,6 +4,7 @@ title: ฟิลด์ Dial
 
 <Callout type="info" title="การเปลี่ยนแปลงใน sing-box 1.15.0">
 
+- ⚠️ [detour](#detour)
 - ⚠️ [inet4_bind_address](#inet4_bind_address)
 - ⚠️ [inet6_bind_address](#inet6_bind_address)
 
@@ -46,7 +47,7 @@ title: ฟิลด์ Dial
 
 ```json
 {
-  "detour": "",
+  "detour": "", // หรือ {}
   "bind_interface": "",
   "inet4_bind_address": "",
   "inet6_bind_address": "",
@@ -83,6 +84,12 @@ title: ฟิลด์ Dial
 ### ฟิลด์ [#fields]
 
 #### detour
+
+<Callout type="info" title="การเปลี่ยนแปลงใน sing-box 1.15.0">
+
+รองรับ[ตัวเลือกแท็ก](/configuration/shared/tag-options/)
+
+</Callout>
 
 tag ของ outbound ต้นทาง
 

@@ -4,6 +4,8 @@ title: Kural Eylemi
 
 <Callout type="info" title="sing-box 1.15.0 sürümündeki değişiklikler">
 
+- ⚠️ [route.outbound](#outbound)
+- ⚠️ [bypass.outbound](#outbound-1)
 - ➕ [resolve.route_only](#route_only)
 - ⚠️ [tls_fragment](#tls_fragment)
 - ⏳ [tls_record_fragment](#tls_record_fragment)
@@ -44,7 +46,7 @@ title: Kural Eylemi
 ```json
 {
   "action": "route", // varsayılan
-  "outbound": "",
+  "outbound": "", // veya {}
  
   ... // route-options alanları
 }
@@ -53,6 +55,12 @@ title: Kural Eylemi
 `route`, bağlantıyı belirtilen giden bağlantıya yönlendiren klasik kural davranışını devralır.
 
 #### outbound
+
+<Callout type="info" title="sing-box 1.15.0 sürümündeki değişiklikler">
+
+[Etiket seçenekleri](/configuration/shared/tag-options/) desteklenir.
+
+</Callout>
 
 **Zorunlu**
 
@@ -73,7 +81,7 @@ Yalnızca `auto_redirect` etkinleştirilmiş Linux sistemlerde desteklenir.
 ```json
 {
   "action": "bypass",
-  "outbound": "",
+  "outbound": "", // veya {}
 
   ... // route-options alanları
 }
@@ -84,6 +92,12 @@ Yalnızca `auto_redirect` etkinleştirilmiş Linux sistemlerde desteklenir.
 Otomatik yönlendirme dışındaki bağlantılar ve hâlihazırda kurulmuş bağlantılar için `outbound` belirtilmişse davranış `route` ile aynıdır; aksi hâlde kural atlanır.
 
 #### outbound
+
+<Callout type="info" title="sing-box 1.15.0 sürümündeki değişiklikler">
+
+[Etiket seçenekleri](/configuration/shared/tag-options/) desteklenir.
+
+</Callout>
 
 Hedef giden bağlantının etiketi.
 

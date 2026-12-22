@@ -2,6 +2,12 @@
 title: URLTest
 ---
 
+<Callout type="info" title="Modifications dans sing-box 1.15.0">
+
+- ⚠️ [outbounds](#outbounds)
+
+</Callout>
+
 ### Structure
 
 ```json
@@ -25,6 +31,12 @@ title: URLTest
 ### Champs [#fields]
 
 #### outbounds
+
+<Callout type="info" title="Modifications dans sing-box 1.15.0">
+
+Les [options d’étiquette](/configuration/shared/tag-options/) sont prises en charge.
+
+</Callout>
 
 **Obligatoire**
 
@@ -50,4 +62,4 @@ Le délai d’inactivité. `30m` est utilisé si ce champ est vide.
 
 Interrompt les connexions existantes lorsque le sortant sélectionné change.
 
-Seules les connexions entrantes sont concernées par ce paramètre ; les connexions internes sont toujours interrompues.
+Seules les connexions entrantes sont concernées par ce réglage ; les connexions internes sont toujours interrompues.

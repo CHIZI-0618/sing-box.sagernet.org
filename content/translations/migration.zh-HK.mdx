@@ -122,6 +122,85 @@ title: 遷移指南
 - 對於 HTTP/2，將 `stream_receive_window` 的值複製到 `connection_receive_window`，然後將 `stream_receive_window` 減半。
 - 對於 QUIC，將 `quic_session_receive_window` 重新命名為 `connection_receive_window`。
 
+### 遷移 WireGuard 允許的 IP [#migrate-wireguard-allowed-ips]
+
+自 sing-box 1.15.0 起，WireGuard 對等端改用 [peer](/configuration/endpoint/wireguard/#peer) 標籤選項選擇，而非 `allowed_ips`。
+
+從對等端中移除 `allowed_ips`。若要使用第一個以外的對等端，請為其設定 `tag` 並指定 `peer` 標籤選項。
+
+<Tabs items={["已棄用", "已遷移"]}>
+<Tab value="已棄用">
+
+```json
+{
+  "endpoints": [
+    {
+      "type": "wireguard",
+      "tag": "wg-ep",
+      "peers": [
+        {
+          "public_key": "",
+          "allowed_ips": ["10.1.0.0/16"]
+        },
+        {
+          "public_key": "",
+          "allowed_ips": ["10.2.0.0/16"]
+        }
+      ]
+    }
+  ],
+  "route": {
+    "rules": [
+      {
+        "ip_cidr": ["10.1.0.0/16", "10.2.0.0/16"],
+        "outbound": "wg-ep"
+      }
+    ]
+  }
+}
+```
+
+</Tab>
+<Tab value="已遷移">
+
+```json
+{
+  "endpoints": [
+    {
+      "type": "wireguard",
+      "tag": "wg-ep",
+      "peers": [
+        {
+          "public_key": ""
+        },
+        {
+          "tag": "b",
+          "public_key": ""
+        }
+      ]
+    }
+  ],
+  "route": {
+    "rules": [
+      {
+        "ip_cidr": "10.1.0.0/16",
+        "outbound": "wg-ep"
+      },
+      {
+        "ip_cidr": "10.2.0.0/16",
+        "outbound": {
+          "tag": "wg-ep",
+          "peer": "b"
+        }
+      }
+    ]
+  }
+}
+```
+
+</Tab>
+</Tabs>
+
 ## 1.14.0
 
 ### 遷移 macOS 獨立版用戶端資料

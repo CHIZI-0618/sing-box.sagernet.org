@@ -1,0 +1,33 @@
+---
+title: タグオプション
+---
+
+<Callout type="info" title="sing-box 1.15.0以降" />
+
+アウトバウンドまたはエンドポイントを使用する箇所では、
+そのタグをオブジェクトに置き換えることでタグオプションを指定できます。
+
+### 構造
+
+```json
+{
+  "tag": "",
+
+  ... // タグオプション
+}
+```
+
+### フィールド
+
+#### tag
+
+**必須**
+
+アウトバウンドまたはエンドポイントのタグ。
+
+### アウトバウンド/エンドポイント [#outboundendpoints]
+
+| タイプ      | タグオプション                                               |
+|-------------|------------------------------------------------------------|
+| `wireguard` | [WireGuard](/configuration/endpoint/wireguard/#tag-options) |
+| `tailscale` | [Tailscale](/configuration/endpoint/tailscale/#tag-options) |

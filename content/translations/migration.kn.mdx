@@ -124,6 +124,87 @@ sing-box 1.15.0 ರಿಂದ, TLS ವಿಭಜನೆ ವಿಧಾನವನ್ನ
 - HTTP/2 ಗಾಗಿ, `stream_receive_window` ನ ಮೌಲ್ಯವನ್ನು `connection_receive_window` ಗೆ ನಕಲಿಸಿ, ನಂತರ `stream_receive_window` ಅನ್ನು ಅರ್ಧಕ್ಕೆ ಇಳಿಸಿ.
 - QUIC ಗಾಗಿ, `quic_session_receive_window` ಅನ್ನು `connection_receive_window` ಎಂದು ಮರುಹೆಸರಿಸಿ.
 
+### WireGuard ಅನುಮತಿಸಲಾದ IP ಗಳನ್ನು ವಲಸೆ ಮಾಡಿ [#migrate-wireguard-allowed-ips]
+
+sing-box 1.15.0 ರಿಂದ, WireGuard ಪೀರ್‌ಗಳನ್ನು `allowed_ips` ಬದಲಿಗೆ
+[peer](/configuration/endpoint/wireguard/#peer) ಟ್ಯಾಗ್ ಆಯ್ಕೆಯ ಮೂಲಕ ಆಯ್ಕೆ ಮಾಡಲಾಗುತ್ತದೆ.
+
+ಪೀರ್‌ಗಳಿಂದ `allowed_ips` ಅನ್ನು ತೆಗೆದುಹಾಕಿ. ಮೊದಲನೆಯದನ್ನು ಹೊರತುಪಡಿಸಿ ಇತರ ಪೀರ್‌ಗಳನ್ನು ಬಳಸಲು,
+ಅವುಗಳ ಮೇಲೆ `tag` ಹೊಂದಿಸಿ ಮತ್ತು `peer` ಟ್ಯಾಗ್ ಆಯ್ಕೆಯನ್ನು ನಿರ್ದಿಷ್ಟಪಡಿಸಿ.
+
+<Tabs items={["ಅಸಮ್ಮತಗೊಳಿಸಲಾಗಿದೆ", "ವಲಸೆ ಮಾಡಲಾಗಿದೆ"]}>
+<Tab value="ಅಸಮ್ಮತಗೊಳಿಸಲಾಗಿದೆ">
+
+```json
+{
+  "endpoints": [
+    {
+      "type": "wireguard",
+      "tag": "wg-ep",
+      "peers": [
+        {
+          "public_key": "",
+          "allowed_ips": ["10.1.0.0/16"]
+        },
+        {
+          "public_key": "",
+          "allowed_ips": ["10.2.0.0/16"]
+        }
+      ]
+    }
+  ],
+  "route": {
+    "rules": [
+      {
+        "ip_cidr": ["10.1.0.0/16", "10.2.0.0/16"],
+        "outbound": "wg-ep"
+      }
+    ]
+  }
+}
+```
+
+</Tab>
+<Tab value="ವಲಸೆ ಮಾಡಲಾಗಿದೆ">
+
+```json
+{
+  "endpoints": [
+    {
+      "type": "wireguard",
+      "tag": "wg-ep",
+      "peers": [
+        {
+          "public_key": ""
+        },
+        {
+          "tag": "b",
+          "public_key": ""
+        }
+      ]
+    }
+  ],
+  "route": {
+    "rules": [
+      {
+        "ip_cidr": "10.1.0.0/16",
+        "outbound": "wg-ep"
+      },
+      {
+        "ip_cidr": "10.2.0.0/16",
+        "outbound": {
+          "tag": "wg-ep",
+          "peer": "b"
+        }
+      }
+    ]
+  }
+}
+```
+
+</Tab>
+</Tabs>
+
 ## 1.14.0
 
 ### macOS ಸ್ಟ್ಯಾಂಡ್‌ಅಲೋನ್ ಕ್ಲೈಂಟ್ ಡೇಟಾ ವಲಸೆ ಮಾಡಿ [#migrate-the-macos-standalone-client-data]

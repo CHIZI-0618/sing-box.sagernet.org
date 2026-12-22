@@ -1,0 +1,32 @@
+---
+title: 標籤選項
+---
+
+<Callout type="info" title="自 sing-box 1.15.0 起" />
+
+在使用出站或端點的位置，可以將其標籤替換為物件來指定標籤選項。
+
+### 結構
+
+```json
+{
+  "tag": "",
+
+  ... // 標籤選項
+}
+```
+
+### 欄位
+
+#### tag
+
+**必填**
+
+出站或端點的標籤。
+
+### 出站/端點 [#outboundendpoints]
+
+| 類型        | 標籤選項                                                   |
+|-------------|------------------------------------------------------------|
+| `wireguard` | [WireGuard](/configuration/endpoint/wireguard/#tag-options) |
+| `tailscale` | [Tailscale](/configuration/endpoint/tailscale/#tag-options) |

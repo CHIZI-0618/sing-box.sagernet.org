@@ -1,0 +1,33 @@
+---
+title: Tùy chọn tag
+---
+
+<Callout type="info" title="Kể từ sing-box 1.15.0" />
+
+Có thể chỉ định tùy chọn tag ở những nơi sử dụng outbound hoặc điểm cuối,
+bằng cách thay thế tag của nó bằng một đối tượng.
+
+### Cấu trúc [#structure]
+
+```json
+{
+  "tag": "",
+
+  ... // Tùy chọn tag
+}
+```
+
+### Các trường [#fields]
+
+#### tag
+
+**Bắt buộc**
+
+Tag của outbound hoặc điểm cuối.
+
+### Outbound/Điểm cuối [#outboundendpoints]
+
+| Loại        | Tùy chọn tag                                               |
+|-------------|------------------------------------------------------------|
+| `wireguard` | [WireGuard](/configuration/endpoint/wireguard/#tag-options) |
+| `tailscale` | [Tailscale](/configuration/endpoint/tailscale/#tag-options) |

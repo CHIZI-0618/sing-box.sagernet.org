@@ -4,7 +4,10 @@ title: WireGuard
 
 <Callout type="info" title="Modificări în sing-box 1.15.0">
 
+- ➕ [peers.tag](#peerstag)
+- ⏳ [peers.allowed_ips](#peersallowed_ips)
 - ➕ [on_demand](#on_demand)
+- ➕ [Opțiuni de etichetă](#tag-options)
 
 </Callout>
 
@@ -31,13 +34,16 @@ title: WireGuard
   "listen_port": 10000,
   "peers": [
     {
+      "tag": "",
       "address": "127.0.0.1",
       "port": 10001,
       "public_key": "",
       "pre_shared_key": "",
-      "allowed_ips": [],
       "persistent_keepalive_interval": 0,
-      "reserved": [0, 0, 0]
+      "reserved": [0, 0, 0],
+
+      // Învechit
+      "allowed_ips": []
     }
   ],
 
@@ -99,6 +105,14 @@ sau cu `sing-box generate wg-keypair`.
 
 Lista peer-ilor WireGuard.
 
+#### peers.tag
+
+<Callout type="info" title="Începând cu sing-box 1.15.0" />
+
+Eticheta peer-ului.
+
+Intră în conflict cu `allowed_ips`.
+
 #### peers.address
 
 Adresa peer-ului WireGuard.
@@ -119,7 +133,12 @@ Cheia predistribuită a peer-ului WireGuard.
 
 #### peers.allowed_ips
 
-**Obligatoriu**
+<Callout type="error" title="Învechit în sing-box 1.15.0">
+
+`allowed_ips` este învechit și va fi eliminat în sing-box 1.17.0;
+consultați [Migrare](/migration/#migrate-wireguard-allowed-ips).
+
+</Callout>
 
 Adresele IP permise pentru WireGuard.
 
@@ -152,3 +171,21 @@ Consultați [Câmpuri UDP NAT](/configuration/shared/udp-nat/) pentru detalii.
 ### Câmpuri de conectare [#dial-fields]
 
 Consultați [Câmpuri de conectare](/configuration/shared/dial/) pentru detalii.
+
+### Opțiuni de etichetă [#tag-options]
+
+<Callout type="info" title="Începând cu sing-box 1.15.0" />
+
+Consultați [Opțiuni de etichetă](/configuration/shared/tag-options/) pentru modul de utilizare.
+
+```json
+{
+  "peer": ""
+}
+```
+
+#### peer
+
+Eticheta peer-ului de utilizat.
+
+Implicit se utilizează primul peer.

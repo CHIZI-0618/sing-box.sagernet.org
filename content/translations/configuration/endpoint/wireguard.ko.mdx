@@ -4,7 +4,10 @@ title: WireGuard
 
 <Callout type="info" title="sing-box 1.15.0의 변경 사항">
 
+- ➕ [peers.tag](#peerstag)
+- ⏳ [peers.allowed_ips](#peersallowed_ips)
 - ➕ [on_demand](#on_demand)
+- ➕ [태그 옵션](#tag-options)
 
 </Callout>
 
@@ -31,13 +34,16 @@ title: WireGuard
   "listen_port": 10000,
   "peers": [
     {
+      "tag": "",
       "address": "127.0.0.1",
       "port": 10001,
       "public_key": "",
       "pre_shared_key": "",
-      "allowed_ips": [],
       "persistent_keepalive_interval": 0,
-      "reserved": [0, 0, 0]
+      "reserved": [0, 0, 0],
+
+      // 사용 중단 예정
+      "allowed_ips": []
     }
   ],
 
@@ -99,6 +105,14 @@ echo "private key" | wg pubkey
 
 WireGuard 피어 목록입니다.
 
+#### peers.tag
+
+<Callout type="info" title="sing-box 1.15.0부터" />
+
+피어의 태그입니다.
+
+`allowed_ips`와 충돌합니다.
+
 #### peers.address
 
 WireGuard 피어 주소입니다.
@@ -119,7 +133,12 @@ WireGuard 피어 사전 공유 키입니다.
 
 #### peers.allowed_ips
 
-**필수**
+<Callout type="error" title="sing-box 1.15.0에서 사용 중단됨">
+
+`allowed_ips`는 사용 중단되었으며 sing-box 1.17.0에서 제거될 예정입니다.
+[마이그레이션](/migration/#migrate-wireguard-allowed-ips)을 참조하십시오.
+
+</Callout>
 
 WireGuard 허용 IP입니다.
 
@@ -152,3 +171,21 @@ WireGuard 워커 수입니다.
 ### 다이얼 필드
 
 자세한 내용은 [다이얼 필드](/configuration/shared/dial/)를 참조하십시오.
+
+### 태그 옵션 [#tag-options]
+
+<Callout type="info" title="sing-box 1.15.0부터" />
+
+사용법은 [태그 옵션](/configuration/shared/tag-options/)을 참조하십시오.
+
+```json
+{
+  "peer": ""
+}
+```
+
+#### peer
+
+사용할 피어의 태그입니다.
+
+기본적으로 첫 번째 피어가 사용됩니다.

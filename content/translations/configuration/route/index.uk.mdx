@@ -2,6 +2,12 @@
 title: Маршрутизація
 ---
 
+<Callout type="info" title="Зміни в sing-box 1.15.0">
+
+- ⚠️ [final](#final)
+
+</Callout>
+
 <Callout type="info" title="Зміни в sing-box 1.14.0">
 
 - ➕ [default_http_client](#default_http_client)
@@ -42,7 +48,7 @@ title: Маршрутизація
   "route": {
     "rules": [],
     "rule_set": [],
-    "final": "",
+    "final": "", // або {}
     "auto_detect_interface": false,
     "override_android_vpn": false,
     "default_interface": "",
@@ -82,6 +88,12 @@ title: Маршрутизація
 Список [наборів правил](/configuration/rule-set/)
 
 #### final
+
+<Callout type="info" title="Зміни в sing-box 1.15.0">
+
+Підтримуються [параметри тегу](/configuration/shared/tag-options/).
+
+</Callout>
 
 Тег стандартного вихідного. Якщо не задано, використовується перше вихідне.
 

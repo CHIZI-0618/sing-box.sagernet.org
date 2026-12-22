@@ -1,0 +1,33 @@
+---
+title: ট্যাগ অপশন
+---
+
+<Callout type="info" title="sing-box 1.15.0 থেকে" />
+
+যেখানে কোনো আউটবাউন্ড বা এন্ডপয়েন্ট ব্যবহৃত হয়, সেখানে এর ট্যাগকে
+একটি অবজেক্ট দিয়ে প্রতিস্থাপন করে ট্যাগ অপশন নির্দিষ্ট করা যায়।
+
+### গঠন [#structure]
+
+```json
+{
+  "tag": "",
+
+  ... // ট্যাগ অপশন
+}
+```
+
+### ফিল্ড [#fields]
+
+#### tag
+
+**আবশ্যক**
+
+আউটবাউন্ড বা এন্ডপয়েন্টের ট্যাগ।
+
+### আউটবাউন্ড/এন্ডপয়েন্ট [#outboundendpoints]
+
+| ধরন         | ট্যাগ অপশন                                                 |
+|-------------|------------------------------------------------------------|
+| `wireguard` | [WireGuard](/configuration/endpoint/wireguard/#tag-options) |
+| `tailscale` | [Tailscale](/configuration/endpoint/tailscale/#tag-options) |

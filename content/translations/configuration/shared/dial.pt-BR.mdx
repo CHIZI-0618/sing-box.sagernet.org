@@ -4,6 +4,7 @@ title: Campos de discagem
 
 <Callout type="info" title="Alterações no sing-box 1.15.0">
 
+- ⚠️ [detour](#detour)
 - ⚠️ [inet4_bind_address](#inet4_bind_address)
 - ⚠️ [inet6_bind_address](#inet6_bind_address)
 
@@ -46,7 +47,7 @@ title: Campos de discagem
 
 ```json
 {
-  "detour": "",
+  "detour": "", // ou {}
   "bind_interface": "",
   "inet4_bind_address": "",
   "inet6_bind_address": "",
@@ -83,6 +84,12 @@ Você pode omitir os colchetes de array JSON [] quando o conteúdo tiver apenas 
 ### Campos
 
 #### detour
+
+<Callout type="info" title="Alterações no sing-box 1.15.0">
+
+Há suporte a [Opções de tag](/configuration/shared/tag-options/).
+
+</Callout>
 
 A tag da saída upstream.
 

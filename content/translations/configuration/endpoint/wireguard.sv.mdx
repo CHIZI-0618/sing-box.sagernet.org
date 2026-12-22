@@ -4,7 +4,10 @@ title: WireGuard
 
 <Callout type="info" title="Ändringar i sing-box 1.15.0">
 
+- ➕ [peers.tag](#peerstag)
+- ⏳ [peers.allowed_ips](#peersallowed_ips)
 - ➕ [on_demand](#on_demand)
+- ➕ [Taggalternativ](#tag-options)
 
 </Callout>
 
@@ -31,13 +34,16 @@ title: WireGuard
   "listen_port": 10000,
   "peers": [
     {
+      "tag": "",
       "address": "127.0.0.1",
       "port": 10001,
       "public_key": "",
       "pre_shared_key": "",
-      "allowed_ips": [],
       "persistent_keepalive_interval": 0,
-      "reserved": [0, 0, 0]
+      "reserved": [0, 0, 0],
+
+      // Föråldrat
+      "allowed_ips": []
     }
   ],
 
@@ -99,6 +105,14 @@ eller med `sing-box generate wg-keypair`.
 
 Lista över WireGuard-motparter.
 
+#### peers.tag
+
+<Callout type="info" title="Sedan sing-box 1.15.0" />
+
+Motpartens tagg.
+
+I konflikt med `allowed_ips`.
+
 #### peers.address
 
 Adress till WireGuard-motparten.
@@ -119,7 +133,12 @@ Fördelad nyckel för WireGuard-motparten.
 
 #### peers.allowed_ips
 
-**Obligatoriskt**
+<Callout type="error" title="Föråldrat i sing-box 1.15.0">
+
+`allowed_ips` är föråldrat och tas bort i sing-box 1.17.0,
+se [Migrering](/migration/#migrate-wireguard-allowed-ips).
+
+</Callout>
 
 Tillåtna IP-adresser för WireGuard.
 
@@ -152,3 +171,21 @@ Se [UDP NAT-fält](/configuration/shared/udp-nat/) för mer information.
 ### Dial-fält [#dial-fields]
 
 Se [Dial-fält](/configuration/shared/dial/) för mer information.
+
+### Taggalternativ [#tag-options]
+
+<Callout type="info" title="Sedan sing-box 1.15.0" />
+
+Se [Taggalternativ](/configuration/shared/tag-options/) för användning.
+
+```json
+{
+  "peer": ""
+}
+```
+
+#### peer
+
+Taggen för den motpart som ska användas.
+
+Den första motparten används som standard.

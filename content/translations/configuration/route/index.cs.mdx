@@ -2,6 +2,12 @@
 title: Směrování
 ---
 
+<Callout type="info" title="Změny v sing-box 1.15.0">
+
+- ⚠️ [final](#final)
+
+</Callout>
+
 <Callout type="info" title="Změny v sing-box 1.14.0">
 
 - ➕ [default_http_client](#default_http_client)
@@ -42,7 +48,7 @@ title: Směrování
   "route": {
     "rules": [],
     "rule_set": [],
-    "final": "",
+    "final": "", // nebo {}
     "auto_detect_interface": false,
     "override_android_vpn": false,
     "default_interface": "",
@@ -82,6 +88,12 @@ Seznam [pravidel směrování](/configuration/route/rule/)
 Seznam [sad pravidel](/configuration/rule-set/)
 
 #### final
+
+<Callout type="info" title="Změny v sing-box 1.15.0">
+
+[Volby tagu](/configuration/shared/tag-options/) jsou podporovány.
+
+</Callout>
 
 Značka výchozího odchozího spojení. Pokud je prázdná, použije se první odchozí spojení.
 

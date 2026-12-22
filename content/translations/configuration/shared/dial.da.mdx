@@ -4,6 +4,7 @@ title: Dial-felter
 
 <Callout type="info" title="Ændringer i sing-box 1.15.0">
 
+- ⚠️ [detour](#detour)
 - ⚠️ [inet4_bind_address](#inet4_bind_address)
 - ⚠️ [inet6_bind_address](#inet6_bind_address)
 
@@ -46,7 +47,7 @@ title: Dial-felter
 
 ```json
 {
-  "detour": "",
+  "detour": "", // eller {}
   "bind_interface": "",
   "inet4_bind_address": "",
   "inet6_bind_address": "",
@@ -83,6 +84,12 @@ Du kan udelade JSON-arrayens [] når indholdet kun består af ét element
 ### Felter [#fields]
 
 #### detour
+
+<Callout type="info" title="Ændringer i sing-box 1.15.0">
+
+[Tag-indstillinger](/configuration/shared/tag-options/) understøttes.
+
+</Callout>
 
 Tagget for upstream-outbound.
 

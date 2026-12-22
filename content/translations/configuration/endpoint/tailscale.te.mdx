@@ -4,7 +4,13 @@ title: Tailscale
 
 <Callout type="info" title="sing-box 1.15.0 లో మార్పులు">
 
+- ➕ [derp_dialer](#derp_dialer)
+- ➕ [derp_region](#derp_region)
+- ➕ [derp_servers](#derp_servers)
+- ➕ [disable_control_derp_servers](#disable_control_derp_servers)
+- ➕ [wireguard_dialer](#wireguard_dialer)
 - ➕ [on_demand](#on_demand)
+- ➕ [ట్యాగ్ ఎంపికలు](#tag-options)
 
 </Callout>
 
@@ -44,6 +50,11 @@ title: Tailscale
   "advertise_routes": [],
   "advertise_exit_node": false,
   "advertise_tags": [],
+  "derp_dialer": {},
+  "derp_region": 0,
+  "derp_servers": [],
+  "disable_control_derp_servers": false,
+  "wireguard_dialer": {},
   "listen_port": 0,
   "relay_server_port": 0,
   "relay_server_static_endpoints": [],
@@ -136,6 +147,48 @@ iOS, tvOS మరియు Android లో డిఫాల్ట్‌గా డ�
 ACL అమలు ప్రయోజనాల కోసం ఈ నోడ్‌కు ప్రకటించడానికి ట్యాగ్‌లు.
 
 ఉదాహరణ: `["tag:server"]`
+
+#### derp_dialer
+
+<Callout type="info" title="sing-box 1.15.0 నుండి" />
+
+DERP సర్వర్‌లకు కనెక్ట్ చేయడానికి ఉపయోగించే [డయల్ ఫీల్డ్‌లు](/configuration/shared/dial/).
+
+`detour` కు `derp_region` లేదా `derp_servers` అవసరం.
+
+#### derp_region
+
+<Callout type="info" title="sing-box 1.15.0 నుండి" />
+
+హోమ్ ప్రాంతంగా ఉపయోగించాల్సిన DERP ప్రాంతం యొక్క ID.
+
+డిఫాల్ట్‌గా సమీప ప్రాంతం ఉపయోగించబడుతుంది.
+
+`derp_servers` మరియు `disable_control_derp_servers` లతో విరుద్ధం.
+
+#### derp_servers
+
+<Callout type="info" title="sing-box 1.15.0 నుండి" />
+
+హోమ్ ప్రాంతంగా ఉపయోగించాల్సిన కస్టమ్ DERP సర్వర్‌లు.
+
+నిర్మాణం కోసం Tailcat ఇన్‌బౌండ్‌లో [derp_servers](/configuration/inbound/tailcat/#derp_servers) చూడండి.
+
+ఇతర నోడ్‌లు అవే సర్వర్‌లను కాన్ఫిగర్ చేసి ఉంటేనే DERP ద్వారా ఈ నోడ్‌ను చేరుకోగలవు.
+
+#### disable_control_derp_servers
+
+<Callout type="info" title="sing-box 1.15.0 నుండి" />
+
+కోఆర్డినేషన్ సర్వర్ అందించిన DERP ప్రాంతాలను విస్మరించండి.
+
+#### wireguard_dialer
+
+<Callout type="info" title="sing-box 1.15.0 నుండి" />
+
+ఇతర నోడ్‌లకు నేరుగా కనెక్షన్‌ల కోసం ఉపయోగించే [డయల్ ఫీల్డ్‌లు](/configuration/shared/dial/).
+
+`detour` అనేది `listen_port` మరియు `relay_server_port` లతో విరుద్ధం.
 
 #### listen_port
 
@@ -240,6 +293,22 @@ Tailscale ఎండ్‌పాయింట్‌లలోని డయల్ �
 </Callout>
 
 వివరాల కోసం [డయల్ ఫీల్డ్‌లు](/configuration/shared/dial/) చూడండి.
+
+### ట్యాగ్ ఎంపికలు [#tag-options]
+
+<Callout type="info" title="sing-box 1.15.0 నుండి" />
+
+వినియోగం కోసం [ట్యాగ్ ఎంపికలు](/configuration/shared/tag-options/) చూడండి.
+
+```json
+{
+  "exit_node": ""
+}
+```
+
+#### exit_node
+
+ఉపయోగించడానికి ఎగ్జిట్ నోడ్ పేరు లేదా IP అడ్రస్.
 
 ### ఇంటరాక్టివ్ ప్రమాణీకరణ [#interactive-authentication]
 

@@ -4,6 +4,7 @@ title: فیلدهای Dial
 
 <Callout type="info" title="تغییرات در sing-box 1.15.0">
 
+- ⚠️ [detour](#detour)
 - ⚠️ [inet4_bind_address](#inet4_bind_address)
 - ⚠️ [inet6_bind_address](#inet6_bind_address)
 
@@ -46,7 +47,7 @@ title: فیلدهای Dial
 
 ```json
 {
-  "detour": "",
+  "detour": "", // یا {}
   "bind_interface": "",
   "inet4_bind_address": "",
   "inet6_bind_address": "",
@@ -83,6 +84,12 @@ title: فیلدهای Dial
 ### فیلدها [#fields]
 
 #### detour
+
+<Callout type="info" title="تغییرات در sing-box 1.15.0">
+
+از [گزینه‌های برچسب](/configuration/shared/tag-options/) پشتیبانی می‌شود.
+
+</Callout>
 
 برچسب خروجی بالادستی.
 

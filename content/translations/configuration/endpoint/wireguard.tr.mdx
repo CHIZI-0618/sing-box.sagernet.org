@@ -4,7 +4,10 @@ title: WireGuard
 
 <Callout type="info" title="sing-box 1.15.0 sürümündeki değişiklikler">
 
+- ➕ [peers.tag](#peerstag)
+- ⏳ [peers.allowed_ips](#peersallowed_ips)
 - ➕ [on_demand](#on_demand)
+- ➕ [Etiket seçenekleri](#tag-options)
 
 </Callout>
 
@@ -31,13 +34,16 @@ title: WireGuard
   "listen_port": 10000,
   "peers": [
     {
+      "tag": "",
       "address": "127.0.0.1",
       "port": 10001,
       "public_key": "",
       "pre_shared_key": "",
-      "allowed_ips": [],
       "persistent_keepalive_interval": 0,
-      "reserved": [0, 0, 0]
+      "reserved": [0, 0, 0],
+
+      // Kullanımdan kaldırıldı
+      "allowed_ips": []
     }
   ],
 
@@ -99,6 +105,14 @@ veya `sing-box generate wg-keypair` ile.
 
 WireGuard eşlerinin listesi.
 
+#### peers.tag
+
+<Callout type="info" title="sing-box 1.15.0 sürümünden itibaren" />
+
+Eşin etiketi.
+
+`allowed_ips` ile çakışır.
+
 #### peers.address
 
 WireGuard eşinin adresi.
@@ -119,7 +133,11 @@ WireGuard eşinin önceden paylaşılan anahtarı.
 
 #### peers.allowed_ips
 
-**Zorunlu**
+<Callout type="error" title="sing-box 1.15.0 sürümünde kullanımdan kaldırıldı">
+
+`allowed_ips` kullanımdan kaldırıldı ve sing-box 1.17.0 sürümünde kaldırılacak, [Geçiş](/migration/#migrate-wireguard-allowed-ips) bölümüne bakın.
+
+</Callout>
 
 WireGuard izin verilen IP’ler.
 
@@ -152,3 +170,21 @@ Ayrıntılar için [UDP NAT alanları](/configuration/shared/udp-nat/) bölümü
 ### Dial alanları [#dial-fields]
 
 Ayrıntılar için [Dial alanları](/configuration/shared/dial/) bölümüne bakın.
+
+### Etiket seçenekleri [#tag-options]
+
+<Callout type="info" title="sing-box 1.15.0 sürümünden itibaren" />
+
+Kullanım için [Etiket seçenekleri](/configuration/shared/tag-options/) bölümüne bakın.
+
+```json
+{
+  "peer": ""
+}
+```
+
+#### peer
+
+Kullanılacak eşin etiketi.
+
+Varsayılan olarak ilk eş kullanılır.

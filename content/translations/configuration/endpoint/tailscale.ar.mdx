@@ -4,7 +4,13 @@ title: Tailscale
 
 <Callout type="info" title="التغييرات في sing-box 1.15.0">
 
+- ➕ [derp_dialer](#derp_dialer)
+- ➕ [derp_region](#derp_region)
+- ➕ [derp_servers](#derp_servers)
+- ➕ [disable_control_derp_servers](#disable_control_derp_servers)
+- ➕ [wireguard_dialer](#wireguard_dialer)
 - ➕ [on_demand](#on_demand)
+- ➕ [خيارات الوسم](#tag-options)
 
 </Callout>
 
@@ -44,6 +50,11 @@ title: Tailscale
   "advertise_routes": [],
   "advertise_exit_node": false,
   "advertise_tags": [],
+  "derp_dialer": {},
+  "derp_region": 0,
+  "derp_servers": [],
+  "disable_control_derp_servers": false,
+  "wireguard_dialer": {},
   "listen_port": 0,
   "relay_server_port": 0,
   "relay_server_static_endpoints": [],
@@ -136,6 +147,48 @@ title: Tailscale
 الوسوم (tags) المراد الإعلان عنها لهذه العقدة لأغراض فرض قوائم التحكم بالوصول (ACL).
 
 مثال: `["tag:server"]`
+
+#### derp_dialer
+
+<Callout type="info" title="منذ sing-box 1.15.0" />
+
+[حقول الاتصال](/configuration/shared/dial/) المستخدمة للاتصال بخوادم DERP.
+
+يتطلب `detour` تعيين `derp_region` أو `derp_servers`.
+
+#### derp_region
+
+<Callout type="info" title="منذ sing-box 1.15.0" />
+
+معرّف منطقة DERP المراد استخدامها كمنطقة رئيسية (home region).
+
+تُستخدم المنطقة الأقرب افتراضيًا.
+
+يتعارض مع `derp_servers` و `disable_control_derp_servers`.
+
+#### derp_servers
+
+<Callout type="info" title="منذ sing-box 1.15.0" />
+
+خوادم DERP مخصصة لاستخدامها كمنطقة رئيسية.
+
+راجع [derp_servers](/configuration/inbound/tailcat/#derp_servers) في وارد Tailcat لمعرفة الهيكل.
+
+لا يمكن للعقد الأخرى الوصول إلى هذه العقدة عبر DERP إلا إذا كانت الخوادم نفسها مُعدّة لديها.
+
+#### disable_control_derp_servers
+
+<Callout type="info" title="منذ sing-box 1.15.0" />
+
+تجاهل مناطق DERP التي يوفرها خادم التنسيق.
+
+#### wireguard_dialer
+
+<Callout type="info" title="منذ sing-box 1.15.0" />
+
+[حقول الاتصال](/configuration/shared/dial/) المستخدمة للاتصالات المباشرة بالعقد الأخرى.
+
+يتعارض `detour` مع `listen_port` و `relay_server_port`.
 
 #### listen_port
 
@@ -240,6 +293,22 @@ title: Tailscale
 </Callout>
 
 راجع [حقول الاتصال](/configuration/shared/dial/) للتفاصيل.
+
+### خيارات الوسم [#tag-options]
+
+<Callout type="info" title="منذ sing-box 1.15.0" />
+
+راجع [خيارات الوسم](/configuration/shared/tag-options/) لمعرفة طريقة الاستخدام.
+
+```json
+{
+  "exit_node": ""
+}
+```
+
+#### exit_node
+
+اسم أو عنوان IP لعقدة الخروج (exit node) المراد استخدامها.
 
 ### المصادقة التفاعلية [#interactive-authentication]
 

@@ -2,6 +2,12 @@
 title: Smerovanie
 ---
 
+<Callout type="info" title="Zmeny v sing-box 1.15.0">
+
+- ⚠️ [final](#final)
+
+</Callout>
+
 <Callout type="info" title="Zmeny v sing-box 1.14.0">
 
 - ➕ [default_http_client](#default_http_client)
@@ -42,7 +48,7 @@ title: Smerovanie
   "route": {
     "rules": [],
     "rule_set": [],
-    "final": "",
+    "final": "", // alebo {}
     "auto_detect_interface": false,
     "override_android_vpn": false,
     "default_interface": "",
@@ -82,6 +88,12 @@ Zoznam [pravidiel smerovania](/configuration/route/rule/)
 Zoznam [sád pravidiel](/configuration/rule-set/)
 
 #### final
+
+<Callout type="info" title="Zmeny v sing-box 1.15.0">
+
+[Voľby tagu](/configuration/shared/tag-options/) sú podporované.
+
+</Callout>
 
 Značka predvoleného odchádzajúceho spojenia. Ak je prázdna, použije sa prvé odchádzajúce spojenie.
 

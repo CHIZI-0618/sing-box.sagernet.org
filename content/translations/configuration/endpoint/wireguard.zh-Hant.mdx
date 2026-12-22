@@ -4,7 +4,10 @@ title: WireGuard
 
 <Callout type="info" title="sing-box 1.15.0 中的變更">
 
+- ➕ [peers.tag](#peerstag)
+- ⏳ [peers.allowed_ips](#peersallowed_ips)
 - ➕ [on_demand](#on_demand)
+- ➕ [標籤選項](#tag-options)
 
 </Callout>
 
@@ -31,13 +34,16 @@ title: WireGuard
   "listen_port": 10000,
   "peers": [
     {
+      "tag": "",
       "address": "127.0.0.1",
       "port": 10001,
       "public_key": "",
       "pre_shared_key": "",
-      "allowed_ips": [],
       "persistent_keepalive_interval": 0,
-      "reserved": [0, 0, 0]
+      "reserved": [0, 0, 0],
+
+      // 已棄用
+      "allowed_ips": []
     }
   ],
 
@@ -99,6 +105,14 @@ echo "private key" | wg pubkey
 
 WireGuard 對等端清單。
 
+#### peers.tag
+
+<Callout type="info" title="自 sing-box 1.15.0 起" />
+
+對等端的標籤。
+
+與 `allowed_ips` 衝突。
+
 #### peers.address
 
 WireGuard 對等端位址。
@@ -119,7 +133,11 @@ WireGuard 對等端預先共用金鑰。
 
 #### peers.allowed_ips
 
-**必填**
+<Callout type="error" title="已在 sing-box 1.15.0 中棄用">
+
+`allowed_ips` 已棄用，並將在 sing-box 1.17.0 中移除，請參閱[遷移指南](/migration/#migrate-wireguard-allowed-ips)。
+
+</Callout>
 
 WireGuard 允許的 IP。
 
@@ -152,3 +170,21 @@ WireGuard 工作協程數量。
 ### 撥號欄位
 
 詳情請參閱[撥號欄位](/configuration/shared/dial/)。
+
+### 標籤選項 [#tag-options]
+
+<Callout type="info" title="自 sing-box 1.15.0 起" />
+
+用法請參閱[標籤選項](/configuration/shared/tag-options/)。
+
+```json
+{
+  "peer": ""
+}
+```
+
+#### peer
+
+要使用的對等端標籤。
+
+預設使用第一個對等端。

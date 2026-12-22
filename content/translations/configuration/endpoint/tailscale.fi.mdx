@@ -4,7 +4,13 @@ title: Tailscale
 
 <Callout type="info" title="Muutokset sing-box 1.15.0:ssa">
 
+- ➕ [derp_dialer](#derp_dialer)
+- ➕ [derp_region](#derp_region)
+- ➕ [derp_servers](#derp_servers)
+- ➕ [disable_control_derp_servers](#disable_control_derp_servers)
+- ➕ [wireguard_dialer](#wireguard_dialer)
 - ➕ [on_demand](#on_demand)
+- ➕ [Tunnisteasetukset](#tag-options)
 
 </Callout>
 
@@ -44,6 +50,11 @@ title: Tailscale
   "advertise_routes": [],
   "advertise_exit_node": false,
   "advertise_tags": [],
+  "derp_dialer": {},
+  "derp_region": 0,
+  "derp_servers": [],
+  "disable_control_derp_servers": false,
+  "wireguard_dialer": {},
   "listen_port": 0,
   "relay_server_port": 0,
   "relay_server_static_endpoints": [],
@@ -136,6 +147,48 @@ Ilmaisee, ilmoittaako solmu itsensä poistumissolmuksi.
 Solmulle ilmoitettavat tunnisteet ACL-sääntöjen valvontaa varten.
 
 Esimerkki: `["tag:server"]`
+
+#### derp_dialer
+
+<Callout type="info" title="sing-box 1.15.0:sta alkaen" />
+
+[Dial-kentät](/configuration/shared/dial/), joita käytetään yhteyden muodostamiseen DERP-palvelimiin.
+
+`detour` vaatii kentän `derp_region` tai `derp_servers`.
+
+#### derp_region
+
+<Callout type="info" title="sing-box 1.15.0:sta alkaen" />
+
+Kotialueena käytettävän DERP-alueen tunnus.
+
+Oletuksena käytetään lähintä aluetta.
+
+Ristiriidassa kenttien `derp_servers` ja `disable_control_derp_servers` kanssa.
+
+#### derp_servers
+
+<Callout type="info" title="sing-box 1.15.0:sta alkaen" />
+
+Kotialueena käytettävät mukautetut DERP-palvelimet.
+
+Katso rakenne kohdasta [derp_servers](/configuration/inbound/tailcat/#derp_servers) Tailcat-inboundin ohjeesta.
+
+Muut solmut voivat tavoittaa tämän solmun DERPin kautta vain, jos niille on määritetty samat palvelimet.
+
+#### disable_control_derp_servers
+
+<Callout type="info" title="sing-box 1.15.0:sta alkaen" />
+
+Ohita koordinointipalvelimen tarjoamat DERP-alueet.
+
+#### wireguard_dialer
+
+<Callout type="info" title="sing-box 1.15.0:sta alkaen" />
+
+[Dial-kentät](/configuration/shared/dial/), joita käytetään suoriin yhteyksiin muihin solmuihin.
+
+`detour` on ristiriidassa kenttien `listen_port` ja `relay_server_port` kanssa.
 
 #### listen_port
 
@@ -240,6 +293,22 @@ Tailscale-päätepisteiden Dial-kentät ohjaavat vain yhteyden muodostamista ohj
 </Callout>
 
 Katso lisätietoja kohdasta [Dial-kentät](/configuration/shared/dial/).
+
+### Tunnisteasetukset [#tag-options]
+
+<Callout type="info" title="sing-box 1.15.0:sta alkaen" />
+
+Katso käyttö kohdasta [Tunnisteasetukset](/configuration/shared/tag-options/).
+
+```json
+{
+  "exit_node": ""
+}
+```
+
+#### exit_node
+
+Käytettävän poistumissolmun nimi tai IP-osoite.
 
 ### Vuorovaikutteinen todennus [#interactive-authentication]
 

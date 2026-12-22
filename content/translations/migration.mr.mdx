@@ -126,6 +126,87 @@ sing-box 1.15.0 पासून, TLS फ्रॅगमेंटेशनची 
 - HTTP/2 साठी, `stream_receive_window` चे मूल्य `connection_receive_window` मध्ये कॉपी करा, नंतर `stream_receive_window` निम्मे करा.
 - QUIC साठी, `quic_session_receive_window` चे नाव बदलून `connection_receive_window` करा.
 
+### WireGuard अनुमत IP स्थलांतरित करा [#migrate-wireguard-allowed-ips]
+
+sing-box 1.15.0 पासून, WireGuard पीअर `allowed_ips` ऐवजी
+[peer](/configuration/endpoint/wireguard/#peer) टॅग पर्यायाद्वारे निवडले जातात.
+
+पीअरमधून `allowed_ips` काढून टाका. पहिल्या पीअरव्यतिरिक्त इतर पीअर वापरण्यासाठी,
+त्यांच्यावर `tag` सेट करा आणि `peer` टॅग पर्याय निर्दिष्ट करा.
+
+<Tabs items={["कालबाह्य", "स्थलांतरित"]}>
+<Tab value="कालबाह्य">
+
+```json
+{
+  "endpoints": [
+    {
+      "type": "wireguard",
+      "tag": "wg-ep",
+      "peers": [
+        {
+          "public_key": "",
+          "allowed_ips": ["10.1.0.0/16"]
+        },
+        {
+          "public_key": "",
+          "allowed_ips": ["10.2.0.0/16"]
+        }
+      ]
+    }
+  ],
+  "route": {
+    "rules": [
+      {
+        "ip_cidr": ["10.1.0.0/16", "10.2.0.0/16"],
+        "outbound": "wg-ep"
+      }
+    ]
+  }
+}
+```
+
+</Tab>
+<Tab value="स्थलांतरित">
+
+```json
+{
+  "endpoints": [
+    {
+      "type": "wireguard",
+      "tag": "wg-ep",
+      "peers": [
+        {
+          "public_key": ""
+        },
+        {
+          "tag": "b",
+          "public_key": ""
+        }
+      ]
+    }
+  ],
+  "route": {
+    "rules": [
+      {
+        "ip_cidr": "10.1.0.0/16",
+        "outbound": "wg-ep"
+      },
+      {
+        "ip_cidr": "10.2.0.0/16",
+        "outbound": {
+          "tag": "wg-ep",
+          "peer": "b"
+        }
+      }
+    ]
+  }
+}
+```
+
+</Tab>
+</Tabs>
+
 ## 1.14.0
 
 ### macOS स्टँडअलोन क्लायंट डेटा स्थलांतरित करा [#migrate-the-macos-standalone-client-data]

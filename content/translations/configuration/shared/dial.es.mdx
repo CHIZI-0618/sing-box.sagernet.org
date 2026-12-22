@@ -4,6 +4,7 @@ title: Campos de marcación
 
 <Callout type="info" title="Cambios en sing-box 1.15.0">
 
+- ⚠️ [detour](#detour)
 - ⚠️ [inet4_bind_address](#inet4_bind_address)
 - ⚠️ [inet6_bind_address](#inet6_bind_address)
 
@@ -46,7 +47,7 @@ title: Campos de marcación
 
 ```json
 {
-  "detour": "",
+  "detour": "", // o {}
   "bind_interface": "",
   "inet4_bind_address": "",
   "inet6_bind_address": "",
@@ -83,6 +84,12 @@ Puedes omitir los corchetes del array JSON [] cuando el contenido tiene un solo 
 ### Campos
 
 #### detour
+
+<Callout type="info" title="Cambios en sing-box 1.15.0">
+
+Se admiten [Opciones de etiqueta](/configuration/shared/tag-options/).
+
+</Callout>
 
 La etiqueta del saliente ascendente.
 

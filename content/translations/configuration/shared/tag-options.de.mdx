@@ -1,0 +1,33 @@
+---
+title: Tag-Optionen
+---
+
+<Callout type="info" title="Seit sing-box 1.15.0" />
+
+Tag-Optionen können überall dort angegeben werden, wo ein Outbound oder Endpunkt verwendet wird,
+indem dessen Tag durch ein Objekt ersetzt wird.
+
+### Struktur [#structure]
+
+```json
+{
+  "tag": "",
+
+  ... // Tag-Optionen
+}
+```
+
+### Felder [#fields]
+
+#### tag
+
+**Erforderlich**
+
+Das Tag des Outbounds oder Endpunkts.
+
+### Outbound/Endpunkte [#outboundendpoints]
+
+| Typ         | Tag-Optionen                                                |
+|-------------|-------------------------------------------------------------|
+| `wireguard` | [WireGuard](/configuration/endpoint/wireguard/#tag-options) |
+| `tailscale` | [Tailscale](/configuration/endpoint/tailscale/#tag-options) |

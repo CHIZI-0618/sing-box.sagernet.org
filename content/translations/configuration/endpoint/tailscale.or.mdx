@@ -4,7 +4,13 @@ title: Tailscale
 
 <Callout type="info" title="sing-box 1.15.0 ରେ ପରିବର୍ତ୍ତନ">
 
+- ➕ [derp_dialer](#derp_dialer)
+- ➕ [derp_region](#derp_region)
+- ➕ [derp_servers](#derp_servers)
+- ➕ [disable_control_derp_servers](#disable_control_derp_servers)
+- ➕ [wireguard_dialer](#wireguard_dialer)
 - ➕ [on_demand](#on_demand)
+- ➕ [ଟ୍ୟାଗ୍ ବିକଳ୍ପଗୁଡ଼ିକ](#tag-options)
 
 </Callout>
 
@@ -44,6 +50,11 @@ title: Tailscale
   "advertise_routes": [],
   "advertise_exit_node": false,
   "advertise_tags": [],
+  "derp_dialer": {},
+  "derp_region": 0,
+  "derp_servers": [],
+  "disable_control_derp_servers": false,
+  "wireguard_dialer": {},
   "listen_port": 0,
   "relay_server_port": 0,
   "relay_server_static_endpoints": [],
@@ -136,6 +147,48 @@ iOS, tvOS ଏବଂ Android ରେ, ଡିଫଲ୍ଟ ଭାବରେ ଡିଭ
 ACL ଲାଗୁ କରିବା ଉଦ୍ଦେଶ୍ୟରେ ଏହି ନୋଡ୍ ପାଇଁ ବିଜ୍ଞାପିତ କରିବାକୁ ଥିବା ଟ୍ୟାଗ୍।
 
 ଉଦାହରଣ: `["tag:server"]`
+
+#### derp_dialer
+
+<Callout type="info" title="sing-box 1.15.0 ଠାରୁ" />
+
+DERP ସର୍ଭର ସହ ସଂଯୋଗ କରିବା ପାଇଁ ବ୍ୟବହୃତ [ଡାଏଲ୍ ଫିଲ୍ଡଗୁଡ଼ିକ](/configuration/shared/dial/)।
+
+`detour` ପାଇଁ `derp_region` କିମ୍ବା `derp_servers` ଆବଶ୍ୟକ।
+
+#### derp_region
+
+<Callout type="info" title="sing-box 1.15.0 ଠାରୁ" />
+
+ହୋମ୍ ଅଞ୍ଚଳ ଭାବରେ ବ୍ୟବହାର କରିବାକୁ ଥିବା DERP ଅଞ୍ଚଳର ID।
+
+ଡିଫଲ୍ଟ ଭାବରେ ନିକଟତମ ଅଞ୍ଚଳ ବ୍ୟବହୃତ ହୁଏ।
+
+`derp_servers` ଏବଂ `disable_control_derp_servers` ସହ ବିରୋଧ କରେ।
+
+#### derp_servers
+
+<Callout type="info" title="sing-box 1.15.0 ଠାରୁ" />
+
+ହୋମ୍ ଅଞ୍ଚଳ ଭାବରେ ବ୍ୟବହାର କରିବାକୁ ଥିବା କଷ୍ଟମ୍ DERP ସର୍ଭର।
+
+ଗଠନ ପାଇଁ Tailcat ଇନବାଉଣ୍ଡରେ [derp_servers](/configuration/inbound/tailcat/#derp_servers) ଦେଖନ୍ତୁ।
+
+ଅନ୍ୟ ନୋଡ୍‌ଗୁଡ଼ିକରେ ସମାନ ସର୍ଭର କନଫିଗର୍ ହୋଇଥିଲେ ହିଁ ସେଗୁଡ଼ିକ DERP ମାଧ୍ୟମରେ ଏହି ନୋଡ୍‌କୁ ପହଞ୍ଚିପାରିବେ।
+
+#### disable_control_derp_servers
+
+<Callout type="info" title="sing-box 1.15.0 ଠାରୁ" />
+
+ସମନ୍ୱୟ ସର୍ଭର ଦ୍ୱାରା ପ୍ରଦାନ କରାଯାଇଥିବା DERP ଅଞ୍ଚଳଗୁଡ଼ିକୁ ଉପେକ୍ଷା କରନ୍ତୁ।
+
+#### wireguard_dialer
+
+<Callout type="info" title="sing-box 1.15.0 ଠାରୁ" />
+
+ଅନ୍ୟ ନୋଡ୍‌ଗୁଡ଼ିକ ସହ ସିଧାସଳଖ ସଂଯୋଗ ପାଇଁ ବ୍ୟବହୃତ [ଡାଏଲ୍ ଫିଲ୍ଡଗୁଡ଼ିକ](/configuration/shared/dial/)।
+
+`detour` `listen_port` ଏବଂ `relay_server_port` ସହ ବିରୋଧ କରେ।
 
 #### listen_port
 
@@ -240,6 +293,22 @@ Tailscale ଏଣ୍ଡପଏଣ୍ଟରେ ଥିବା ଡାଏଲ୍ ଫି�
 </Callout>
 
 ବିବରଣୀ ପାଇଁ [ଡାଏଲ୍ ଫିଲ୍ଡଗୁଡ଼ିକ](/configuration/shared/dial/) ଦେଖନ୍ତୁ।
+
+### ଟ୍ୟାଗ୍ ବିକଳ୍ପଗୁଡ଼ିକ [#tag-options]
+
+<Callout type="info" title="sing-box 1.15.0 ଠାରୁ" />
+
+ବ୍ୟବହାର ପାଇଁ [ଟ୍ୟାଗ୍ ବିକଳ୍ପଗୁଡ଼ିକ](/configuration/shared/tag-options/) ଦେଖନ୍ତୁ।
+
+```json
+{
+  "exit_node": ""
+}
+```
+
+#### exit_node
+
+ବ୍ୟବହାର କରିବାକୁ ଥିବା exit node ନାମ କିମ୍ବା IP ଠିକଣା।
 
 ### ଇଣ୍ଟରାକ୍ଟିଭ୍ ପ୍ରମାଣୀକରଣ
 

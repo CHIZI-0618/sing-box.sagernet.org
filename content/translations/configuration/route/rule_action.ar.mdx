@@ -4,6 +4,8 @@ title: إجراء القاعدة
 
 <Callout type="info" title="التغييرات في sing-box 1.15.0">
 
+- ⚠️ [route.outbound](#outbound)
+- ⚠️ [bypass.outbound](#outbound-1)
 - ➕ [resolve.route_only](#route_only)
 - ⚠️ [tls_fragment](#tls_fragment)
 - ⏳ [tls_record_fragment](#tls_record_fragment)
@@ -44,7 +46,7 @@ title: إجراء القاعدة
 ```json
 {
   "action": "route", // افتراضي
-  "outbound": "",
+  "outbound": "", // أو {}
  
   ... // حقول route-options
 }
@@ -53,6 +55,12 @@ title: إجراء القاعدة
 يرث `route` السلوك الكلاسيكي للقواعد المتمثل في توجيه الاتصال إلى الصادر المحدد.
 
 #### outbound
+
+<Callout type="info" title="التغييرات في sing-box 1.15.0">
+
+[خيارات الوسم](/configuration/shared/tag-options/) مدعومة.
+
+</Callout>
 
 **مطلوب**
 
@@ -73,7 +81,7 @@ title: إجراء القاعدة
 ```json
 {
   "action": "bypass",
-  "outbound": "",
+  "outbound": "", // أو {}
 
   ... // حقول route-options
 }
@@ -86,6 +94,12 @@ title: إجراء القاعدة
 وإلا فسيتم تخطي القاعدة.
 
 #### outbound
+
+<Callout type="info" title="التغييرات في sing-box 1.15.0">
+
+[خيارات الوسم](/configuration/shared/tag-options/) مدعومة.
+
+</Callout>
 
 وسم الصادر المستهدف.
 

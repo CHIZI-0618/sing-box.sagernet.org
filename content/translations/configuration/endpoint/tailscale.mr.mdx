@@ -4,7 +4,13 @@ title: Tailscale
 
 <Callout type="info" title="sing-box 1.15.0 मधील बदल">
 
+- ➕ [derp_dialer](#derp_dialer)
+- ➕ [derp_region](#derp_region)
+- ➕ [derp_servers](#derp_servers)
+- ➕ [disable_control_derp_servers](#disable_control_derp_servers)
+- ➕ [wireguard_dialer](#wireguard_dialer)
 - ➕ [on_demand](#on_demand)
+- ➕ [टॅग पर्याय](#tag-options)
 
 </Callout>
 
@@ -44,6 +50,11 @@ title: Tailscale
   "advertise_routes": [],
   "advertise_exit_node": false,
   "advertise_tags": [],
+  "derp_dialer": {},
+  "derp_region": 0,
+  "derp_servers": [],
+  "disable_control_derp_servers": false,
+  "wireguard_dialer": {},
   "listen_port": 0,
   "relay_server_port": 0,
   "relay_server_static_endpoints": [],
@@ -137,6 +148,48 @@ iOS, tvOS आणि Android वर, डिफॉल्टनुसार डि�
 ACL अंमलबजावणीसाठी या नोडकरिता जाहीर करायचे टॅग.
 
 उदाहरण : `["tag:server"]`
+
+#### derp_dialer
+
+<Callout type="info" title="sing-box 1.15.0 पासून" />
+
+DERP सर्व्हरशी कनेक्ट करण्यासाठी वापरले जाणारे [डायल फील्ड](/configuration/shared/dial/).
+
+`detour` साठी `derp_region` किंवा `derp_servers` आवश्यक आहे.
+
+#### derp_region
+
+<Callout type="info" title="sing-box 1.15.0 पासून" />
+
+होम रीजन म्हणून वापरायच्या DERP रीजनचा ID.
+
+डिफॉल्टनुसार सर्वात जवळचा रीजन वापरला जातो.
+
+`derp_servers` आणि `disable_control_derp_servers` सोबत विसंगत.
+
+#### derp_servers
+
+<Callout type="info" title="sing-box 1.15.0 पासून" />
+
+होम रीजन म्हणून वापरायचे कस्टम DERP सर्व्हर.
+
+रचनेसाठी Tailcat इनबाउंडमधील [derp_servers](/configuration/inbound/tailcat/#derp_servers) पहा.
+
+इतर नोड्समध्ये तेच सर्व्हर कॉन्फिगर केलेले असतील तरच ते DERP द्वारे या नोडपर्यंत पोहोचू शकतात.
+
+#### disable_control_derp_servers
+
+<Callout type="info" title="sing-box 1.15.0 पासून" />
+
+कोऑर्डिनेशन सर्व्हरने दिलेल्या DERP रीजनकडे दुर्लक्ष करा.
+
+#### wireguard_dialer
+
+<Callout type="info" title="sing-box 1.15.0 पासून" />
+
+इतर नोड्सशी थेट कनेक्शनसाठी वापरले जाणारे [डायल फील्ड](/configuration/shared/dial/).
+
+`detour` हे `listen_port` आणि `relay_server_port` सोबत विसंगत आहे.
 
 #### listen_port
 
@@ -242,6 +295,22 @@ Tailscale एंडपॉइंटमधील डायल फील्ड फ�
 </Callout>
 
 तपशीलांसाठी [डायल फील्ड](/configuration/shared/dial/) पहा.
+
+### टॅग पर्याय [#tag-options]
+
+<Callout type="info" title="sing-box 1.15.0 पासून" />
+
+वापराच्या माहितीसाठी [टॅग पर्याय](/configuration/shared/tag-options/) पहा.
+
+```json
+{
+  "exit_node": ""
+}
+```
+
+#### exit_node
+
+वापरण्यासाठी एक्झिट नोडचे नाव किंवा IP ॲड्रेस.
 
 ### परस्परसंवादी प्रमाणीकरण [#interactive-authentication]
 

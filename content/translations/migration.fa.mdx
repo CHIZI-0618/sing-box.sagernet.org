@@ -126,6 +126,87 @@ title: مهاجرت
 - برای HTTP/2، مقدار `stream_receive_window` را در `connection_receive_window` کپی کنید، سپس `stream_receive_window` را نصف کنید.
 - برای QUIC، نام `quic_session_receive_window` را به `connection_receive_window` تغییر دهید.
 
+### مهاجرت IPهای مجاز WireGuard [#migrate-wireguard-allowed-ips]
+
+از sing-box 1.15.0، همتایان WireGuard به‌جای `allowed_ips` با گزینهٔ برچسب
+[peer](/configuration/endpoint/wireguard/#peer) انتخاب می‌شوند.
+
+`allowed_ips` را از همتایان حذف کنید. برای استفاده از همتایانی غیر از نخستین همتا،
+`tag` را روی آن‌ها تنظیم کنید و گزینهٔ برچسب `peer` را مشخص کنید.
+
+<Tabs items={["منسوخ‌شده", "مهاجرت‌داده‌شده"]}>
+<Tab value="منسوخ‌شده">
+
+```json
+{
+  "endpoints": [
+    {
+      "type": "wireguard",
+      "tag": "wg-ep",
+      "peers": [
+        {
+          "public_key": "",
+          "allowed_ips": ["10.1.0.0/16"]
+        },
+        {
+          "public_key": "",
+          "allowed_ips": ["10.2.0.0/16"]
+        }
+      ]
+    }
+  ],
+  "route": {
+    "rules": [
+      {
+        "ip_cidr": ["10.1.0.0/16", "10.2.0.0/16"],
+        "outbound": "wg-ep"
+      }
+    ]
+  }
+}
+```
+
+</Tab>
+<Tab value="مهاجرت‌داده‌شده">
+
+```json
+{
+  "endpoints": [
+    {
+      "type": "wireguard",
+      "tag": "wg-ep",
+      "peers": [
+        {
+          "public_key": ""
+        },
+        {
+          "tag": "b",
+          "public_key": ""
+        }
+      ]
+    }
+  ],
+  "route": {
+    "rules": [
+      {
+        "ip_cidr": "10.1.0.0/16",
+        "outbound": "wg-ep"
+      },
+      {
+        "ip_cidr": "10.2.0.0/16",
+        "outbound": {
+          "tag": "wg-ep",
+          "peer": "b"
+        }
+      }
+    ]
+  }
+}
+```
+
+</Tab>
+</Tabs>
+
 ## 1.14.0
 
 ### مهاجرت داده‌های کلاینت مستقل macOS [#migrate-the-macos-standalone-client-data]

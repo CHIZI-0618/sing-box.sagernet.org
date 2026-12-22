@@ -1,0 +1,33 @@
+---
+title: ടാഗ് ഓപ്ഷനുകൾ
+---
+
+<Callout type="info" title="sing-box 1.15.0 മുതൽ" />
+
+ഒരു ഔട്ട്‌ബൗണ്ട് അല്ലെങ്കിൽ എൻഡ്‌പോയിന്റ് ഉപയോഗിക്കുന്നിടത്ത്,
+അതിന്റെ ടാഗിന് പകരം ഒരു ഒബ്ജക്റ്റ് നൽകി ടാഗ് ഓപ്ഷനുകൾ വ്യക്തമാക്കാം.
+
+### ഘടന [#structure]
+
+```json
+{
+  "tag": "",
+
+  ... // ടാഗ് ഓപ്ഷനുകൾ
+}
+```
+
+### ഫീൽഡുകൾ [#fields]
+
+#### tag
+
+**ആവശ്യമാണ്**
+
+ഔട്ട്‌ബൗണ്ടിന്റെ അല്ലെങ്കിൽ എൻഡ്‌പോയിന്റിന്റെ ടാഗ്.
+
+### ഔട്ട്‌ബൗണ്ട്/എൻഡ്‌പോയിന്റുകൾ [#outboundendpoints]
+
+| തരം | ടാഗ് ഓപ്ഷനുകൾ |
+|---|---|
+| `wireguard` | [WireGuard](/configuration/endpoint/wireguard/#tag-options) |
+| `tailscale` | [Tailscale](/configuration/endpoint/tailscale/#tag-options) |

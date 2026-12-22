@@ -1,0 +1,33 @@
+---
+title: Možnosti oznake
+---
+
+<Callout type="info" title="Od različice sing-box 1.15.0" />
+
+Možnosti oznake je mogoče določiti povsod, kjer se uporablja odhodna povezava ali končna točka,
+tako da njeno oznako zamenjate z objektom.
+
+### Struktura [#structure]
+
+```json
+{
+  "tag": "",
+
+  ... // Možnosti oznake
+}
+```
+
+### Polja [#fields]
+
+#### tag
+
+**Obvezno**
+
+Oznaka odhodne povezave ali končne točke.
+
+### Odhodne povezave/končne točke [#outboundendpoints]
+
+| Vrsta | Možnosti oznake |
+|---|---|
+| `wireguard` | [WireGuard](/configuration/endpoint/wireguard/#tag-options) |
+| `tailscale` | [Tailscale](/configuration/endpoint/tailscale/#tag-options) |

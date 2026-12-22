@@ -2,6 +2,13 @@
 title: Selector
 ---
 
+<Callout type="info" title="Alterações no sing-box 1.15.0">
+
+- ⚠️ [outbounds](#outbounds)
+- ⚠️ [default](#default)
+
+</Callout>
+
 ### Estrutura
 
 ```json
@@ -29,11 +36,23 @@ Atualmente, o seletor só pode ser controlado através da [API do Clash](/config
 
 #### outbounds
 
+<Callout type="info" title="Alterações no sing-box 1.15.0">
+
+São suportadas [Opções de etiqueta](/configuration/shared/tag-options/).
+
+</Callout>
+
 **Obrigatório**
 
 Lista de etiquetas de saída a selecionar.
 
 #### default
+
+<Callout type="info" title="Alterações no sing-box 1.15.0">
+
+São suportadas [Opções de etiqueta](/configuration/shared/tag-options/).
+
+</Callout>
 
 A etiqueta da saída predefinida. Se estiver vazia, é utilizada a primeira saída.
 

@@ -123,6 +123,85 @@ title: Μετεγκατάσταση
 - Για το HTTP/2, αντιγράψτε την τιμή του `stream_receive_window` στο `connection_receive_window` και, στη συνέχεια, υποδιπλασιάστε το `stream_receive_window`.
 - Για το QUIC, μετονομάστε το `quic_session_receive_window` σε `connection_receive_window`.
 
+### Μετεγκατάσταση επιτρεπόμενων IP του WireGuard [#migrate-wireguard-allowed-ips]
+
+Από το sing-box 1.15.0, οι ομότιμοι κόμβοι WireGuard επιλέγονται με την επιλογή ετικέτας [peer](/configuration/endpoint/wireguard/#peer) αντί για το `allowed_ips`.
+
+Αφαιρέστε το `allowed_ips` από τους ομότιμους κόμβους. Για να χρησιμοποιήσετε ομότιμους κόμβους εκτός από τον πρώτο, ορίστε σε αυτούς `tag` και καθορίστε την επιλογή ετικέτας `peer`.
+
+<Tabs items={["Παρωχημένο", "Μετεγκατεστημένο"]}>
+<Tab value="Παρωχημένο">
+
+```json
+{
+  "endpoints": [
+    {
+      "type": "wireguard",
+      "tag": "wg-ep",
+      "peers": [
+        {
+          "public_key": "",
+          "allowed_ips": ["10.1.0.0/16"]
+        },
+        {
+          "public_key": "",
+          "allowed_ips": ["10.2.0.0/16"]
+        }
+      ]
+    }
+  ],
+  "route": {
+    "rules": [
+      {
+        "ip_cidr": ["10.1.0.0/16", "10.2.0.0/16"],
+        "outbound": "wg-ep"
+      }
+    ]
+  }
+}
+```
+
+</Tab>
+<Tab value="Μετεγκατεστημένο">
+
+```json
+{
+  "endpoints": [
+    {
+      "type": "wireguard",
+      "tag": "wg-ep",
+      "peers": [
+        {
+          "public_key": ""
+        },
+        {
+          "tag": "b",
+          "public_key": ""
+        }
+      ]
+    }
+  ],
+  "route": {
+    "rules": [
+      {
+        "ip_cidr": "10.1.0.0/16",
+        "outbound": "wg-ep"
+      },
+      {
+        "ip_cidr": "10.2.0.0/16",
+        "outbound": {
+          "tag": "wg-ep",
+          "peer": "b"
+        }
+      }
+    ]
+  }
+}
+```
+
+</Tab>
+</Tabs>
+
 ## 1.14.0
 
 ### Μετεγκατάσταση δεδομένων αυτόνομου προγράμματος-πελάτη macOS [#migrate-the-macos-standalone-client-data]

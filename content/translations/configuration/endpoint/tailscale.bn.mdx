@@ -4,7 +4,13 @@ title: Tailscale
 
 <Callout type="info" title="sing-box 1.15.0-এ পরিবর্তন">
 
+- ➕ [derp_dialer](#derp_dialer)
+- ➕ [derp_region](#derp_region)
+- ➕ [derp_servers](#derp_servers)
+- ➕ [disable_control_derp_servers](#disable_control_derp_servers)
+- ➕ [wireguard_dialer](#wireguard_dialer)
 - ➕ [on_demand](#on_demand)
+- ➕ [ট্যাগ অপশন](#tag-options)
 
 </Callout>
 
@@ -44,6 +50,11 @@ title: Tailscale
   "advertise_routes": [],
   "advertise_exit_node": false,
   "advertise_tags": [],
+  "derp_dialer": {},
+  "derp_region": 0,
+  "derp_servers": [],
+  "disable_control_derp_servers": false,
+  "wireguard_dialer": {},
   "listen_port": 0,
   "relay_server_port": 0,
   "relay_server_static_endpoints": [],
@@ -136,6 +147,48 @@ iOS, tvOS ও Android-এ ডিফল্টভাবে ডিভাইসে�
 ACL প্রয়োগের উদ্দেশ্যে এই নোডের জন্য বিজ্ঞাপন করার ট্যাগ।
 
 উদাহরণ: `["tag:server"]`
+
+#### derp_dialer
+
+<Callout type="info" title="sing-box 1.15.0 থেকে" />
+
+DERP সার্ভারের সাথে সংযোগের জন্য ব্যবহৃত [ডায়াল ফিল্ড](/configuration/shared/dial/)।
+
+`detour`-এর জন্য `derp_region` বা `derp_servers` আবশ্যক।
+
+#### derp_region
+
+<Callout type="info" title="sing-box 1.15.0 থেকে" />
+
+হোম রিজিওন হিসেবে ব্যবহার করার জন্য DERP রিজিওনের ID।
+
+ডিফল্টভাবে নিকটতম রিজিওন ব্যবহৃত হয়।
+
+`derp_servers` ও `disable_control_derp_servers`-এর সাথে সাংঘর্ষিক।
+
+#### derp_servers
+
+<Callout type="info" title="sing-box 1.15.0 থেকে" />
+
+হোম রিজিওন হিসেবে ব্যবহার করার জন্য কাস্টম DERP সার্ভার।
+
+গঠনের জন্য Tailcat ইনবাউন্ডের [derp_servers](/configuration/inbound/tailcat/#derp_servers) দেখুন।
+
+অন্যান্য নোডে একই সার্ভার কনফিগার করা থাকলেই কেবল তারা DERP-এর মাধ্যমে এই নোডে পৌঁছাতে পারবে।
+
+#### disable_control_derp_servers
+
+<Callout type="info" title="sing-box 1.15.0 থেকে" />
+
+কোঅর্ডিনেশন সার্ভারের দেওয়া DERP রিজিওনগুলি উপেক্ষা করুন।
+
+#### wireguard_dialer
+
+<Callout type="info" title="sing-box 1.15.0 থেকে" />
+
+অন্যান্য নোডের সাথে সরাসরি সংযোগের জন্য ব্যবহৃত [ডায়াল ফিল্ড](/configuration/shared/dial/)।
+
+`detour` `listen_port` ও `relay_server_port`-এর সাথে সাংঘর্ষিক।
 
 #### listen_port
 
@@ -240,6 +293,22 @@ Tailscale এন্ডপয়েন্টের ডায়াল ফিল�
 </Callout>
 
 বিস্তারিত জানতে [ডায়াল ফিল্ড](/configuration/shared/dial/) দেখুন।
+
+### ট্যাগ অপশন [#tag-options]
+
+<Callout type="info" title="sing-box 1.15.0 থেকে" />
+
+ব্যবহারবিধির জন্য [ট্যাগ অপশন](/configuration/shared/tag-options/) দেখুন।
+
+```json
+{
+  "exit_node": ""
+}
+```
+
+#### exit_node
+
+ব্যবহারের জন্য এক্সিট নোডের নাম বা IP অ্যাড্রেস।
 
 ### ইন্টার‍্যাক্টিভ অথেনটিকেশন [#interactive-authentication]
 

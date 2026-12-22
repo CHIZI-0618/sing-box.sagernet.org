@@ -4,7 +4,10 @@ title: WireGuard
 
 <Callout type="info" title="Perubahan di sing-box 1.15.0">
 
+- ➕ [peers.tag](#peerstag)
+- ⏳ [peers.allowed_ips](#peersallowed_ips)
 - ➕ [on_demand](#on_demand)
+- ➕ [Opsi Tag](#tag-options)
 
 </Callout>
 
@@ -31,13 +34,16 @@ title: WireGuard
   "listen_port": 10000,
   "peers": [
     {
+      "tag": "",
       "address": "127.0.0.1",
       "port": 10001,
       "public_key": "",
       "pre_shared_key": "",
-      "allowed_ips": [],
       "persistent_keepalive_interval": 0,
-      "reserved": [0, 0, 0]
+      "reserved": [0, 0, 0],
+
+      // Usang
+      "allowed_ips": []
     }
   ],
 
@@ -99,6 +105,14 @@ atau `sing-box generate wg-keypair`.
 
 Daftar peer WireGuard.
 
+#### peers.tag
+
+<Callout type="info" title="Sejak sing-box 1.15.0" />
+
+Tag peer.
+
+Bertentangan dengan `allowed_ips`.
+
 #### peers.address
 
 Alamat peer WireGuard.
@@ -119,7 +133,12 @@ Kunci pra-berbagi peer WireGuard.
 
 #### peers.allowed_ips
 
-**Wajib**
+<Callout type="error" title="Tidak lagi digunakan di sing-box 1.15.0">
+
+`allowed_ips` sudah tidak lagi digunakan dan akan dihapus di sing-box 1.17.0,
+lihat [Migrasi](/migration/#migrate-wireguard-allowed-ips).
+
+</Callout>
 
 IP yang diizinkan untuk peer WireGuard.
 
@@ -152,3 +171,21 @@ Lihat [Field UDP NAT](/configuration/shared/udp-nat/) untuk detailnya.
 ### Field Dial [#dial-fields]
 
 Lihat [Field Dial](/configuration/shared/dial/) untuk detailnya.
+
+### Opsi Tag [#tag-options]
+
+<Callout type="info" title="Sejak sing-box 1.15.0" />
+
+Lihat [Opsi Tag](/configuration/shared/tag-options/) untuk penggunaannya.
+
+```json
+{
+  "peer": ""
+}
+```
+
+#### peer
+
+Tag peer yang akan digunakan.
+
+Peer pertama digunakan secara default.

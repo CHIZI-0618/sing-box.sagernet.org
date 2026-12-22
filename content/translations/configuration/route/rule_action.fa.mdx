@@ -4,6 +4,8 @@ title: کنش قانون
 
 <Callout type="info" title="تغییرات در sing-box 1.15.0">
 
+- ⚠️ [route.outbound](#outbound)
+- ⚠️ [bypass.outbound](#outbound-1)
 - ➕ [resolve.route_only](#route_only)
 - ⚠️ [tls_fragment](#tls_fragment)
 - ⏳ [tls_record_fragment](#tls_record_fragment)
@@ -44,7 +46,7 @@ title: کنش قانون
 ```json
 {
   "action": "route", // پیش‌فرض
-  "outbound": "",
+  "outbound": "", // یا {}
  
   ... // فیلدهای route-options
 }
@@ -53,6 +55,12 @@ title: کنش قانون
 `route` رفتار کلاسیک قوانین، یعنی هدایت اتصال به خروجی مشخص‌شده، را به ارث می‌برد.
 
 #### outbound
+
+<Callout type="info" title="تغییرات در sing-box 1.15.0">
+
+از [گزینه‌های برچسب](/configuration/shared/tag-options/) پشتیبانی می‌شود.
+
+</Callout>
 
 **الزامی**
 
@@ -73,7 +81,7 @@ tag خروجی مقصد.
 ```json
 {
   "action": "bypass",
-  "outbound": "",
+  "outbound": "", // یا {}
 
   ... // فیلدهای route-options
 }
@@ -86,6 +94,12 @@ tag خروجی مقصد.
 در غیر این صورت، از قانون صرف‌نظر می‌شود.
 
 #### outbound
+
+<Callout type="info" title="تغییرات در sing-box 1.15.0">
+
+از [گزینه‌های برچسب](/configuration/shared/tag-options/) پشتیبانی می‌شود.
+
+</Callout>
 
 tag خروجی مقصد.
 

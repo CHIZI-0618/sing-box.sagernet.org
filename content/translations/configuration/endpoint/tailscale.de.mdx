@@ -4,7 +4,13 @@ title: Tailscale
 
 <Callout type="info" title="Änderungen in sing-box 1.15.0">
 
+- ➕ [derp_dialer](#derp_dialer)
+- ➕ [derp_region](#derp_region)
+- ➕ [derp_servers](#derp_servers)
+- ➕ [disable_control_derp_servers](#disable_control_derp_servers)
+- ➕ [wireguard_dialer](#wireguard_dialer)
 - ➕ [on_demand](#on_demand)
+- ➕ [Tag-Optionen](#tag-options)
 
 </Callout>
 
@@ -44,6 +50,11 @@ title: Tailscale
   "advertise_routes": [],
   "advertise_exit_node": false,
   "advertise_tags": [],
+  "derp_dialer": {},
+  "derp_region": 0,
+  "derp_servers": [],
+  "disable_control_derp_servers": false,
+  "wireguard_dialer": {},
   "listen_port": 0,
   "relay_server_port": 0,
   "relay_server_static_endpoints": [],
@@ -137,6 +148,48 @@ Gibt an, ob sich der Knoten als Exit-Node ankündigen soll.
 Tags, die für diesen Knoten zur Durchsetzung von ACLs angekündigt werden.
 
 Beispiel: `["tag:server"]`
+
+#### derp_dialer
+
+<Callout type="info" title="Seit sing-box 1.15.0" />
+
+[Dial-Felder](/configuration/shared/dial/) zum Verbinden mit DERP-Servern.
+
+`detour` erfordert `derp_region` oder `derp_servers`.
+
+#### derp_region
+
+<Callout type="info" title="Seit sing-box 1.15.0" />
+
+Die ID der DERP-Region, die als Heimatregion verwendet wird.
+
+Standardmäßig wird die nächstgelegene Region verwendet.
+
+Nicht kombinierbar mit `derp_servers` und `disable_control_derp_servers`.
+
+#### derp_servers
+
+<Callout type="info" title="Seit sing-box 1.15.0" />
+
+Benutzerdefinierte DERP-Server, die als Heimatregion verwendet werden.
+
+Die Struktur findest du unter [derp_servers](/configuration/inbound/tailcat/#derp_servers) im Tailcat-Inbound.
+
+Andere Knoten können diesen Knoten nur dann über DERP erreichen, wenn bei ihnen dieselben Server konfiguriert sind.
+
+#### disable_control_derp_servers
+
+<Callout type="info" title="Seit sing-box 1.15.0" />
+
+Ignoriert die vom Koordinationsserver bereitgestellten DERP-Regionen.
+
+#### wireguard_dialer
+
+<Callout type="info" title="Seit sing-box 1.15.0" />
+
+[Dial-Felder](/configuration/shared/dial/) für direkte Verbindungen zu anderen Knoten.
+
+`detour` ist nicht kombinierbar mit `listen_port` und `relay_server_port`.
 
 #### listen_port
 
@@ -241,6 +294,22 @@ Die Dial-Felder in Tailscale-Endpunkten steuern nur, wie die Verbindung zur Steu
 </Callout>
 
 Details findest du unter [Dial-Felder](/configuration/shared/dial/).
+
+### Tag-Optionen [#tag-options]
+
+<Callout type="info" title="Seit sing-box 1.15.0" />
+
+Die Verwendung findest du unter [Tag-Optionen](/configuration/shared/tag-options/).
+
+```json
+{
+  "exit_node": ""
+}
+```
+
+#### exit_node
+
+Der Name oder die IP-Adresse des zu verwendenden Exit-Nodes.
 
 ### Interaktive Authentifizierung [#interactive-authentication]
 

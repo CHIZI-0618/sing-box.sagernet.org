@@ -4,7 +4,13 @@ title: Tailscale
 
 <Callout type="info" title="Pakeitimai sing-box 1.15.0 versijoje">
 
+- ➕ [derp_dialer](#derp_dialer)
+- ➕ [derp_region](#derp_region)
+- ➕ [derp_servers](#derp_servers)
+- ➕ [disable_control_derp_servers](#disable_control_derp_servers)
+- ➕ [wireguard_dialer](#wireguard_dialer)
 - ➕ [on_demand](#on_demand)
+- ➕ [Žymės parinktys](#tag-options)
 
 </Callout>
 
@@ -44,6 +50,11 @@ title: Tailscale
   "advertise_routes": [],
   "advertise_exit_node": false,
   "advertise_tags": [],
+  "derp_dialer": {},
+  "derp_region": 0,
+  "derp_servers": [],
+  "disable_control_derp_servers": false,
+  "wireguard_dialer": {},
   "listen_port": 0,
   "relay_server_port": 0,
   "relay_server_static_endpoints": [],
@@ -136,6 +147,48 @@ Nurodo, ar mazgas turi skelbti save kaip išėjimo mazgą.
 Šiam mazgui skelbiamos žymės ACL vykdymo tikslais.
 
 Pavyzdys: `["tag:server"]`
+
+#### derp_dialer
+
+<Callout type="info" title="Nuo sing-box 1.15.0" />
+
+[Dial laukai](/configuration/shared/dial/), naudojami jungiantis prie DERP serverių.
+
+`detour` reikalauja `derp_region` arba `derp_servers`.
+
+#### derp_region
+
+<Callout type="info" title="Nuo sing-box 1.15.0" />
+
+DERP regiono, naudojamo kaip namų regionas, ID.
+
+Pagal numatytuosius nustatymus naudojamas artimiausias regionas.
+
+Nesuderinama su `derp_servers` ir `disable_control_derp_servers`.
+
+#### derp_servers
+
+<Callout type="info" title="Nuo sing-box 1.15.0" />
+
+Pasirinktiniai DERP serveriai, naudojami kaip namų regionas.
+
+Struktūrą žr. [derp_servers](/configuration/inbound/tailcat/#derp_servers) Tailcat įeinančiojo ryšio dokumentacijoje.
+
+Kiti mazgai gali pasiekti šį mazgą per DERP tik tuo atveju, jei jiems sukonfigūruoti tie patys serveriai.
+
+#### disable_control_derp_servers
+
+<Callout type="info" title="Nuo sing-box 1.15.0" />
+
+Ignoruoti koordinavimo serverio pateikiamus DERP regionus.
+
+#### wireguard_dialer
+
+<Callout type="info" title="Nuo sing-box 1.15.0" />
+
+[Dial laukai](/configuration/shared/dial/), naudojami tiesioginiams ryšiams su kitais mazgais.
+
+`detour` nesuderinama su `listen_port` ir `relay_server_port`.
 
 #### listen_port
 
@@ -240,6 +293,22 @@ Tailscale galinių taškų Dial laukai valdo tik tai, kaip jungiamasi prie valdy
 </Callout>
 
 Išsamiau žr. [Dial laukai](/configuration/shared/dial/).
+
+### Žymės parinktys [#tag-options]
+
+<Callout type="info" title="Nuo sing-box 1.15.0" />
+
+Apie naudojimą žr. [Žymės parinktys](/configuration/shared/tag-options/).
+
+```json
+{
+  "exit_node": ""
+}
+```
+
+#### exit_node
+
+Naudojamo išėjimo mazgo (exit node) pavadinimas arba IP adresas.
 
 ### Interaktyvus autentifikavimas [#interactive-authentication]
 

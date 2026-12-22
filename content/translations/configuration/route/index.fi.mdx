@@ -2,6 +2,12 @@
 title: Reititys
 ---
 
+<Callout type="info" title="Muutokset sing-box 1.15.0:ssa">
+
+- ⚠️ [final](#final)
+
+</Callout>
+
 <Callout type="info" title="Muutokset sing-box 1.14.0:ssa">
 
 - ➕ [default_http_client](#default_http_client)
@@ -42,7 +48,7 @@ title: Reititys
   "route": {
     "rules": [],
     "rule_set": [],
-    "final": "",
+    "final": "", // tai {}
     "auto_detect_interface": false,
     "override_android_vpn": false,
     "default_interface": "",
@@ -82,6 +88,12 @@ Luettelo [reitityssäännöistä](/configuration/route/rule/)
 Luettelo [sääntöjoukoista](/configuration/rule-set/)
 
 #### final
+
+<Callout type="info" title="Muutokset sing-box 1.15.0:ssa">
+
+[Tunnisteasetuksia](/configuration/shared/tag-options/) tuetaan.
+
+</Callout>
 
 Oletusarvoinen outbound-tunniste. Jos kenttä on tyhjä, käytetään ensimmäistä outboundia.
 

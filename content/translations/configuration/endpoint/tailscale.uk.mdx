@@ -4,7 +4,13 @@ title: Tailscale
 
 <Callout type="info" title="Зміни в sing-box 1.15.0">
 
+- ➕ [derp_dialer](#derp_dialer)
+- ➕ [derp_region](#derp_region)
+- ➕ [derp_servers](#derp_servers)
+- ➕ [disable_control_derp_servers](#disable_control_derp_servers)
+- ➕ [wireguard_dialer](#wireguard_dialer)
 - ➕ [on_demand](#on_demand)
+- ➕ [Параметри тегу](#tag-options)
 
 </Callout>
 
@@ -44,6 +50,11 @@ title: Tailscale
   "advertise_routes": [],
   "advertise_exit_node": false,
   "advertise_tags": [],
+  "derp_dialer": {},
+  "derp_region": 0,
+  "derp_servers": [],
+  "disable_control_derp_servers": false,
+  "wireguard_dialer": {},
   "listen_port": 0,
   "relay_server_port": 0,
   "relay_server_static_endpoints": [],
@@ -137,6 +148,48 @@ URL сервера координації.
 Теги, що оголошуються для цього вузла з метою застосування ACL.
 
 Приклад: `["tag:server"]`
+
+#### derp_dialer
+
+<Callout type="info" title="Починаючи з sing-box 1.15.0" />
+
+[Поля підключення](/configuration/shared/dial/), що використовуються для підключення до DERP-серверів.
+
+Для `detour` потрібен `derp_region` або `derp_servers`.
+
+#### derp_region
+
+<Callout type="info" title="Починаючи з sing-box 1.15.0" />
+
+Ідентифікатор регіону DERP, що використовується як домашній регіон.
+
+За замовчуванням використовується найближчий регіон.
+
+Конфліктує з `derp_servers` і `disable_control_derp_servers`.
+
+#### derp_servers
+
+<Callout type="info" title="Починаючи з sing-box 1.15.0" />
+
+Користувацькі DERP-сервери, що використовуються як домашній регіон.
+
+Структуру див. в описі [derp_servers](/configuration/inbound/tailcat/#derp_servers) у вхідному Tailcat.
+
+Інші вузли можуть звʼязатися з цим вузлом через DERP, лише якщо в них налаштовано ті самі сервери.
+
+#### disable_control_derp_servers
+
+<Callout type="info" title="Починаючи з sing-box 1.15.0" />
+
+Ігнорувати регіони DERP, надані сервером координації.
+
+#### wireguard_dialer
+
+<Callout type="info" title="Починаючи з sing-box 1.15.0" />
+
+[Поля підключення](/configuration/shared/dial/), що використовуються для прямих підключень до інших вузлів.
+
+`detour` конфліктує з `listen_port` і `relay_server_port`.
 
 #### listen_port
 
@@ -242,6 +295,22 @@ UDP-порт для прослуховування трафіку WireGuard і �
 </Callout>
 
 Докладніше див. у розділі [Поля підключення](/configuration/shared/dial/).
+
+### Параметри тегу [#tag-options]
+
+<Callout type="info" title="Починаючи з sing-box 1.15.0" />
+
+Про використання див. у розділі [Параметри тегу](/configuration/shared/tag-options/).
+
+```json
+{
+  "exit_node": ""
+}
+```
+
+#### exit_node
+
+Імʼя або IP-адреса вихідного вузла, що використовується.
 
 ### Інтерактивна автентифікація [#interactive-authentication]
 

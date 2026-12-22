@@ -4,7 +4,13 @@ title: Tailscale
 
 <Callout type="info" title="sing-box 1.15.0 ਵਿੱਚ ਬਦਲਾਅ">
 
+- ➕ [derp_dialer](#derp_dialer)
+- ➕ [derp_region](#derp_region)
+- ➕ [derp_servers](#derp_servers)
+- ➕ [disable_control_derp_servers](#disable_control_derp_servers)
+- ➕ [wireguard_dialer](#wireguard_dialer)
 - ➕ [on_demand](#on_demand)
+- ➕ [ਟੈਗ ਵਿਕਲਪ](#tag-options)
 
 </Callout>
 
@@ -44,6 +50,11 @@ title: Tailscale
   "advertise_routes": [],
   "advertise_exit_node": false,
   "advertise_tags": [],
+  "derp_dialer": {},
+  "derp_region": 0,
+  "derp_servers": [],
+  "disable_control_derp_servers": false,
+  "wireguard_dialer": {},
   "listen_port": 0,
   "relay_server_port": 0,
   "relay_server_static_endpoints": [],
@@ -137,6 +148,48 @@ iOS, tvOS ਅਤੇ Android 'ਤੇ, ਡਿਫ਼ੌਲਟ ਤੌਰ 'ਤੇ ਡ
 ACL ਲਾਗੂ ਕਰਨ ਦੇ ਉਦੇਸ਼ਾਂ ਲਈ ਇਸ ਨੋਡ ਲਈ ਇਸ਼ਤਿਹਾਰ ਦੇਣ ਵਾਲੇ ਟੈਗ।
 
 ਉਦਾਹਰਨ: `["tag:server"]`
+
+#### derp_dialer
+
+<Callout type="info" title="sing-box 1.15.0 ਤੋਂ" />
+
+DERP ਸਰਵਰਾਂ ਨਾਲ ਕਨੈਕਟ ਕਰਨ ਲਈ ਵਰਤੇ ਜਾਂਦੇ [ਡਾਇਲ ਫ਼ੀਲਡ](/configuration/shared/dial/)।
+
+`detour` ਲਈ `derp_region` ਜਾਂ `derp_servers` ਲੋੜੀਂਦਾ ਹੈ।
+
+#### derp_region
+
+<Callout type="info" title="sing-box 1.15.0 ਤੋਂ" />
+
+ਹੋਮ ਖੇਤਰ ਵਜੋਂ ਵਰਤਣ ਲਈ DERP ਖੇਤਰ ਦੀ ID।
+
+ਡਿਫ਼ੌਲਟ ਤੌਰ 'ਤੇ ਸਭ ਤੋਂ ਨੇੜਲਾ ਖੇਤਰ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ।
+
+`derp_servers` ਅਤੇ `disable_control_derp_servers` ਨਾਲ ਟਕਰਾਅ।
+
+#### derp_servers
+
+<Callout type="info" title="sing-box 1.15.0 ਤੋਂ" />
+
+ਹੋਮ ਖੇਤਰ ਵਜੋਂ ਵਰਤਣ ਲਈ ਕਸਟਮ DERP ਸਰਵਰ।
+
+ਢਾਂਚੇ ਲਈ Tailcat ਇਨਬਾਊਂਡ ਵਿੱਚ [derp_servers](/configuration/inbound/tailcat/#derp_servers) ਦੇਖੋ।
+
+ਹੋਰ ਨੋਡ ਇਸ ਨੋਡ ਤੱਕ DERP ਰਾਹੀਂ ਸਿਰਫ਼ ਤਾਂ ਹੀ ਪਹੁੰਚ ਸਕਦੇ ਹਨ ਜੇ ਉਹਨਾਂ ਵਿੱਚ ਉਹੀ ਸਰਵਰ ਸੰਰਚਿਤ ਹੋਣ।
+
+#### disable_control_derp_servers
+
+<Callout type="info" title="sing-box 1.15.0 ਤੋਂ" />
+
+ਤਾਲਮੇਲ ਸਰਵਰ ਵੱਲੋਂ ਦਿੱਤੇ DERP ਖੇਤਰਾਂ ਨੂੰ ਅਣਡਿੱਠ ਕਰੋ।
+
+#### wireguard_dialer
+
+<Callout type="info" title="sing-box 1.15.0 ਤੋਂ" />
+
+ਹੋਰ ਨੋਡਾਂ ਨਾਲ ਸਿੱਧੇ ਕਨੈਕਸ਼ਨਾਂ ਲਈ ਵਰਤੇ ਜਾਂਦੇ [ਡਾਇਲ ਫ਼ੀਲਡ](/configuration/shared/dial/)।
+
+`detour` ਦਾ `listen_port` ਅਤੇ `relay_server_port` ਨਾਲ ਟਕਰਾਅ ਹੈ।
 
 #### listen_port
 
@@ -242,6 +295,22 @@ Tailscale ਐਂਡਪੁਆਇੰਟਾਂ ਵਿੱਚ ਡਾਇਲ ਫ਼ੀ�
 </Callout>
 
 ਵੇਰਵਿਆਂ ਲਈ [ਡਾਇਲ ਫ਼ੀਲਡ](/configuration/shared/dial/) ਦੇਖੋ।
+
+### ਟੈਗ ਵਿਕਲਪ [#tag-options]
+
+<Callout type="info" title="sing-box 1.15.0 ਤੋਂ" />
+
+ਵਰਤੋਂ ਲਈ [ਟੈਗ ਵਿਕਲਪ](/configuration/shared/tag-options/) ਦੇਖੋ।
+
+```json
+{
+  "exit_node": ""
+}
+```
+
+#### exit_node
+
+ਵਰਤਣ ਲਈ ਐਗਜ਼ਿਟ ਨੋਡ ਨਾਮ ਜਾਂ IP ਪਤਾ।
 
 ### ਇੰਟਰਐਕਟਿਵ ਪ੍ਰਮਾਣੀਕਰਨ [#interactive-authentication]
 

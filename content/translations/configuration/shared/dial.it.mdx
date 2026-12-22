@@ -4,6 +4,7 @@ title: Campi di connessione
 
 <Callout type="info" title="Modifiche in sing-box 1.15.0">
 
+- ⚠️ [detour](#detour)
 - ⚠️ [inet4_bind_address](#inet4_bind_address)
 - ⚠️ [inet6_bind_address](#inet6_bind_address)
 
@@ -46,7 +47,7 @@ title: Campi di connessione
 
 ```json
 {
-  "detour": "",
+  "detour": "", // oppure {}
   "bind_interface": "",
   "inet4_bind_address": "",
   "inet6_bind_address": "",
@@ -83,6 +84,12 @@ Puoi omettere le parentesi dell’array JSON [] quando il contenuto è un solo e
 ### Campi [#fields]
 
 #### detour
+
+<Callout type="info" title="Modifiche in sing-box 1.15.0">
+
+Le [opzioni del tag](/configuration/shared/tag-options/) sono supportate.
+
+</Callout>
 
 Il tag dell’outbound a monte.
 

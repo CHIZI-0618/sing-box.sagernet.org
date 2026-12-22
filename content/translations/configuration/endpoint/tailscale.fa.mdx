@@ -4,7 +4,13 @@ title: Tailscale
 
 <Callout type="info" title="تغییرات در sing-box 1.15.0">
 
+- ➕ [derp_dialer](#derp_dialer)
+- ➕ [derp_region](#derp_region)
+- ➕ [derp_servers](#derp_servers)
+- ➕ [disable_control_derp_servers](#disable_control_derp_servers)
+- ➕ [wireguard_dialer](#wireguard_dialer)
 - ➕ [on_demand](#on_demand)
+- ➕ [گزینه‌های برچسب](#tag-options)
 
 </Callout>
 
@@ -44,6 +50,11 @@ title: Tailscale
   "advertise_routes": [],
   "advertise_exit_node": false,
   "advertise_tags": [],
+  "derp_dialer": {},
+  "derp_region": 0,
+  "derp_servers": [],
+  "disable_control_derp_servers": false,
+  "wireguard_dialer": {},
   "listen_port": 0,
   "relay_server_port": 0,
   "relay_server_static_endpoints": [],
@@ -136,6 +147,48 @@ title: Tailscale
 برچسب‌ها (tags) برای اعلان برای این گره، به منظور اعمال ACL.
 
 نمونه: `["tag:server"]`
+
+#### derp_dialer
+
+<Callout type="info" title="از sing-box 1.15.0" />
+
+[فیلدهای Dial](/configuration/shared/dial/) مورد استفاده برای اتصال به سرورهای DERP.
+
+`detour` به `derp_region` یا `derp_servers` نیاز دارد.
+
+#### derp_region
+
+<Callout type="info" title="از sing-box 1.15.0" />
+
+شناسهٔ منطقهٔ DERP برای استفاده به‌عنوان منطقهٔ اصلی (home region).
+
+به‌طور پیش‌فرض از نزدیک‌ترین منطقه استفاده می‌شود.
+
+با `derp_servers` و `disable_control_derp_servers` تداخل دارد.
+
+#### derp_servers
+
+<Callout type="info" title="از sing-box 1.15.0" />
+
+سرورهای DERP سفارشی برای استفاده به‌عنوان منطقهٔ اصلی.
+
+برای ساختار، [derp_servers](/configuration/inbound/tailcat/#derp_servers) را در ورودی Tailcat ببینید.
+
+گره‌های دیگر فقط در صورتی می‌توانند از طریق DERP به این گره دسترسی پیدا کنند که همین سرورها را پیکربندی کرده باشند.
+
+#### disable_control_derp_servers
+
+<Callout type="info" title="از sing-box 1.15.0" />
+
+نادیده گرفتن مناطق DERP ارائه‌شده توسط سرور هماهنگ‌کننده.
+
+#### wireguard_dialer
+
+<Callout type="info" title="از sing-box 1.15.0" />
+
+[فیلدهای Dial](/configuration/shared/dial/) مورد استفاده برای اتصال‌های مستقیم به گره‌های دیگر.
+
+`detour` با `listen_port` و `relay_server_port` تداخل دارد.
 
 #### listen_port
 
@@ -240,6 +293,22 @@ title: Tailscale
 </Callout>
 
 برای جزئیات، [فیلدهای Dial](/configuration/shared/dial/) را ببینید.
+
+### گزینه‌های برچسب [#tag-options]
+
+<Callout type="info" title="از sing-box 1.15.0" />
+
+برای نحوهٔ استفاده، [گزینه‌های برچسب](/configuration/shared/tag-options/) را ببینید.
+
+```json
+{
+  "exit_node": ""
+}
+```
+
+#### exit_node
+
+نام یا نشانی IP گرهٔ خروجی (exit node) مورد استفاده.
 
 ### احراز هویت تعاملی [#interactive-authentication]
 

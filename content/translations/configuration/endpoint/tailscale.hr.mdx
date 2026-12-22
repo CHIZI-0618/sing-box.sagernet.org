@@ -4,7 +4,13 @@ title: Tailscale
 
 <Callout type="info" title="Promjene u verziji sing-box 1.15.0">
 
+- ➕ [derp_dialer](#derp_dialer)
+- ➕ [derp_region](#derp_region)
+- ➕ [derp_servers](#derp_servers)
+- ➕ [disable_control_derp_servers](#disable_control_derp_servers)
+- ➕ [wireguard_dialer](#wireguard_dialer)
 - ➕ [on_demand](#on_demand)
+- ➕ [Opcije oznake](#tag-options)
 
 </Callout>
 
@@ -44,6 +50,11 @@ title: Tailscale
   "advertise_routes": [],
   "advertise_exit_node": false,
   "advertise_tags": [],
+  "derp_dialer": {},
+  "derp_region": 0,
+  "derp_servers": [],
+  "disable_control_derp_servers": false,
+  "wireguard_dialer": {},
   "listen_port": 0,
   "relay_server_port": 0,
   "relay_server_static_endpoints": [],
@@ -136,6 +147,48 @@ Označava treba li se čvor oglašavati kao izlazni čvor.
 Oznake koje se oglašavaju za ovaj čvor u svrhu primjene ACL pravila.
 
 Primjer: `["tag:server"]`
+
+#### derp_dialer
+
+<Callout type="info" title="Od verzije sing-box 1.15.0" />
+
+[Polja za povezivanje](/configuration/shared/dial/) koja se koriste za povezivanje s DERP poslužiteljima.
+
+`detour` zahtijeva `derp_region` ili `derp_servers`.
+
+#### derp_region
+
+<Callout type="info" title="Od verzije sing-box 1.15.0" />
+
+ID DERP regije koja se koristi kao matična regija.
+
+Zadano se koristi najbliža regija.
+
+U sukobu s `derp_servers` i `disable_control_derp_servers`.
+
+#### derp_servers
+
+<Callout type="info" title="Od verzije sing-box 1.15.0" />
+
+Prilagođeni DERP poslužitelji koji se koriste kao matična regija.
+
+Strukturu potražite u [derp_servers](/configuration/inbound/tailcat/#derp_servers) u dolaznoj vezi Tailcat.
+
+Drugi čvorovi mogu doći do ovog čvora putem DERP-a samo ako imaju konfigurirane iste poslužitelje.
+
+#### disable_control_derp_servers
+
+<Callout type="info" title="Od verzije sing-box 1.15.0" />
+
+Zanemaruje DERP regije koje pruža koordinacijski poslužitelj.
+
+#### wireguard_dialer
+
+<Callout type="info" title="Od verzije sing-box 1.15.0" />
+
+[Polja za povezivanje](/configuration/shared/dial/) koja se koriste za izravne veze s drugim čvorovima.
+
+`detour` je u sukobu s `listen_port` i `relay_server_port`.
 
 #### listen_port
 
@@ -240,6 +293,22 @@ Polja za povezivanje u krajnjim točkama Tailscale nadziru samo način povezivan
 </Callout>
 
 Pojedinosti potražite u [Polja za povezivanje](/configuration/shared/dial/).
+
+### Opcije oznake [#tag-options]
+
+<Callout type="info" title="Od verzije sing-box 1.15.0" />
+
+Način korištenja potražite u [Opcije oznake](/configuration/shared/tag-options/).
+
+```json
+{
+  "exit_node": ""
+}
+```
+
+#### exit_node
+
+Naziv ili IP adresa izlaznog čvora koji će se koristiti.
 
 ### Interaktivna provjera autentičnosti [#interactive-authentication]
 

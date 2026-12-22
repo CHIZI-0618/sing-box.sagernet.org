@@ -4,7 +4,13 @@ title: Tailscale
 
 <Callout type="info" title="sing-box 1.15.0-ലെ മാറ്റങ്ങൾ">
 
+- ➕ [derp_dialer](#derp_dialer)
+- ➕ [derp_region](#derp_region)
+- ➕ [derp_servers](#derp_servers)
+- ➕ [disable_control_derp_servers](#disable_control_derp_servers)
+- ➕ [wireguard_dialer](#wireguard_dialer)
 - ➕ [on_demand](#on_demand)
+- ➕ [ടാഗ് ഓപ്ഷനുകൾ](#tag-options)
 
 </Callout>
 
@@ -44,6 +50,11 @@ title: Tailscale
   "advertise_routes": [],
   "advertise_exit_node": false,
   "advertise_tags": [],
+  "derp_dialer": {},
+  "derp_region": 0,
+  "derp_servers": [],
+  "disable_control_derp_servers": false,
+  "wireguard_dialer": {},
   "listen_port": 0,
   "relay_server_port": 0,
   "relay_server_static_endpoints": [],
@@ -136,6 +147,48 @@ iOS, tvOS, Android എന്നിവയിൽ ഡിഫോൾട്ടായി
 ACL നടപ്പിലാക്കൽ ആവശ്യങ്ങൾക്കായി ഈ നോഡിനായി അറിയിക്കേണ്ട ടാഗുകൾ.
 
 ഉദാഹരണം: `["tag:server"]`
+
+#### derp_dialer
+
+<Callout type="info" title="sing-box 1.15.0 മുതൽ" />
+
+DERP സെർവറുകളിലേക്ക് കണക്റ്റ് ചെയ്യാൻ ഉപയോഗിക്കുന്ന [ഡയൽ ഫീൽഡുകൾ](/configuration/shared/dial/).
+
+`detour`-ന് `derp_region` അല്ലെങ്കിൽ `derp_servers` ആവശ്യമാണ്.
+
+#### derp_region
+
+<Callout type="info" title="sing-box 1.15.0 മുതൽ" />
+
+ഹോം റീജിയനായി ഉപയോഗിക്കേണ്ട DERP റീജിയന്റെ ID.
+
+ഡിഫോൾട്ടായി ഏറ്റവും അടുത്തുള്ള റീജിയൻ ഉപയോഗിക്കുന്നു.
+
+`derp_servers`, `disable_control_derp_servers` എന്നിവയുമായി വൈരുദ്ധ്യമുണ്ട്.
+
+#### derp_servers
+
+<Callout type="info" title="sing-box 1.15.0 മുതൽ" />
+
+ഹോം റീജിയനായി ഉപയോഗിക്കേണ്ട ഇഷ്ടാനുസൃത DERP സെർവറുകൾ.
+
+ഘടനയ്ക്കായി Tailcat ഇൻബൗണ്ടിലെ [derp_servers](/configuration/inbound/tailcat/#derp_servers) കാണുക.
+
+മറ്റ് നോഡുകളിൽ ഇതേ സെർവറുകൾ കോൺഫിഗർ ചെയ്തിട്ടുണ്ടെങ്കിൽ മാത്രമേ അവയ്ക്ക് DERP വഴി ഈ നോഡിൽ എത്താൻ കഴിയൂ.
+
+#### disable_control_derp_servers
+
+<Callout type="info" title="sing-box 1.15.0 മുതൽ" />
+
+കോർഡിനേഷൻ സെർവർ നൽകുന്ന DERP റീജിയനുകൾ അവഗണിക്കുക.
+
+#### wireguard_dialer
+
+<Callout type="info" title="sing-box 1.15.0 മുതൽ" />
+
+മറ്റ് നോഡുകളിലേക്കുള്ള നേരിട്ടുള്ള കണക്ഷനുകൾക്ക് ഉപയോഗിക്കുന്ന [ഡയൽ ഫീൽഡുകൾ](/configuration/shared/dial/).
+
+`detour`-ന് `listen_port`, `relay_server_port` എന്നിവയുമായി വൈരുദ്ധ്യമുണ്ട്.
 
 #### listen_port
 
@@ -240,6 +293,22 @@ Tailscale എൻഡ്‌പോയിന്റുകളിലെ ഡയൽ ഫ�
 </Callout>
 
 വിശദാംശങ്ങൾക്ക് [ഡയൽ ഫീൽഡുകൾ](/configuration/shared/dial/) കാണുക.
+
+### ടാഗ് ഓപ്ഷനുകൾ [#tag-options]
+
+<Callout type="info" title="sing-box 1.15.0 മുതൽ" />
+
+ഉപയോഗത്തിന് [ടാഗ് ഓപ്ഷനുകൾ](/configuration/shared/tag-options/) കാണുക.
+
+```json
+{
+  "exit_node": ""
+}
+```
+
+#### exit_node
+
+ഉപയോഗിക്കേണ്ട എക്സിറ്റ് നോഡ് പേര് അല്ലെങ്കിൽ IP വിലാസം.
 
 ### ഇന്ററാക്ടീവ് പ്രാമാണീകരണം [#interactive-authentication]
 

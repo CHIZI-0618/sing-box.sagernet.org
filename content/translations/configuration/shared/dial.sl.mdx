@@ -4,6 +4,7 @@ title: Polja za povezovanje
 
 <Callout type="info" title="Spremembe v različici sing-box 1.15.0">
 
+- ⚠️ [detour](#detour)
 - ⚠️ [inet4_bind_address](#inet4_bind_address)
 - ⚠️ [inet6_bind_address](#inet6_bind_address)
 
@@ -46,7 +47,7 @@ title: Polja za povezovanje
 
 ```json
 {
-  "detour": "",
+  "detour": "", // ali {}
   "bind_interface": "",
   "inet4_bind_address": "",
   "inet6_bind_address": "",
@@ -83,6 +84,12 @@ Oznako polja JSON [] lahko izpustite, kadar vsebina vsebuje samo en element
 ### Polja [#fields]
 
 #### detour
+
+<Callout type="info" title="Spremembe v različici sing-box 1.15.0">
+
+[Možnosti oznake](/configuration/shared/tag-options/) so podprte.
+
+</Callout>
 
 Oznaka nadrejene odhodne povezave.
 

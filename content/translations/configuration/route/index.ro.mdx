@@ -2,6 +2,12 @@
 title: Rutare
 ---
 
+<Callout type="info" title="Modificări în sing-box 1.15.0">
+
+- ⚠️ [final](#final)
+
+</Callout>
+
 <Callout type="info" title="Modificări în sing-box 1.14.0">
 
 - ➕ [default_http_client](#default_http_client)
@@ -42,7 +48,7 @@ title: Rutare
   "route": {
     "rules": [],
     "rule_set": [],
-    "final": "",
+    "final": "", // sau {}
     "auto_detect_interface": false,
     "override_android_vpn": false,
     "default_interface": "",
@@ -82,6 +88,12 @@ Lista de [reguli de rutare](/configuration/route/rule/).
 Lista de [seturi de reguli](/configuration/rule-set/).
 
 #### final
+
+<Callout type="info" title="Modificări în sing-box 1.15.0">
+
+Sunt acceptate [Opțiuni de etichetă](/configuration/shared/tag-options/).
+
+</Callout>
 
 Eticheta de ieșire implicită. Dacă este gol, se va folosi prima ieșire.
 

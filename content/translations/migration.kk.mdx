@@ -123,6 +123,87 @@ sing-box 1.15.0 нұсқасынан бастап TLS фрагменттеу ә�
 - HTTP/2 үшін `stream_receive_window` мәнін `connection_receive_window` опциясына көшіріп, содан кейін `stream_receive_window` мәнін екі есе азайтыңыз.
 - QUIC үшін `quic_session_receive_window` атауын `connection_receive_window` деп өзгертіңіз.
 
+### WireGuard рұқсат етілген IP мекенжайларын көшіру [#migrate-wireguard-allowed-ips]
+
+sing-box 1.15.0 нұсқасынан бастап WireGuard пирлері `allowed_ips` орнына
+[peer](/configuration/endpoint/wireguard/#peer) тег параметрі арқылы таңдалады.
+
+Пирлерден `allowed_ips` өрісін алып тастаңыз. Біріншісінен басқа пирлерді пайдалану үшін
+оларға `tag` орнатып, `peer` тег параметрін көрсетіңіз.
+
+<Tabs items={["Ескірген", "Көшірілген"]}>
+<Tab value="Ескірген">
+
+```json
+{
+  "endpoints": [
+    {
+      "type": "wireguard",
+      "tag": "wg-ep",
+      "peers": [
+        {
+          "public_key": "",
+          "allowed_ips": ["10.1.0.0/16"]
+        },
+        {
+          "public_key": "",
+          "allowed_ips": ["10.2.0.0/16"]
+        }
+      ]
+    }
+  ],
+  "route": {
+    "rules": [
+      {
+        "ip_cidr": ["10.1.0.0/16", "10.2.0.0/16"],
+        "outbound": "wg-ep"
+      }
+    ]
+  }
+}
+```
+
+</Tab>
+<Tab value="Көшірілген">
+
+```json
+{
+  "endpoints": [
+    {
+      "type": "wireguard",
+      "tag": "wg-ep",
+      "peers": [
+        {
+          "public_key": ""
+        },
+        {
+          "tag": "b",
+          "public_key": ""
+        }
+      ]
+    }
+  ],
+  "route": {
+    "rules": [
+      {
+        "ip_cidr": "10.1.0.0/16",
+        "outbound": "wg-ep"
+      },
+      {
+        "ip_cidr": "10.2.0.0/16",
+        "outbound": {
+          "tag": "wg-ep",
+          "peer": "b"
+        }
+      }
+    ]
+  }
+}
+```
+
+</Tab>
+</Tabs>
+
 ## 1.14.0
 
 ### macOS дербес клиент деректерін көшіру [#migrate-the-macos-standalone-client-data]

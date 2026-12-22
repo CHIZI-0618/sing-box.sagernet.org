@@ -4,7 +4,13 @@ title: Tailscale
 
 <Callout type="info" title="Ändringar i sing-box 1.15.0">
 
+- ➕ [derp_dialer](#derp_dialer)
+- ➕ [derp_region](#derp_region)
+- ➕ [derp_servers](#derp_servers)
+- ➕ [disable_control_derp_servers](#disable_control_derp_servers)
+- ➕ [wireguard_dialer](#wireguard_dialer)
 - ➕ [on_demand](#on_demand)
+- ➕ [Taggalternativ](#tag-options)
 
 </Callout>
 
@@ -44,6 +50,11 @@ title: Tailscale
   "advertise_routes": [],
   "advertise_exit_node": false,
   "advertise_tags": [],
+  "derp_dialer": {},
+  "derp_region": 0,
+  "derp_servers": [],
+  "disable_control_derp_servers": false,
+  "wireguard_dialer": {},
   "listen_port": 0,
   "relay_server_port": 0,
   "relay_server_static_endpoints": [],
@@ -136,6 +147,48 @@ Anger om noden ska annonsera sig själv som en utgångsnod.
 Taggar som ska annonseras för noden, för tillämpning av ACL-regler.
 
 Exempel: `["tag:server"]`
+
+#### derp_dialer
+
+<Callout type="info" title="Sedan sing-box 1.15.0" />
+
+[Dial-fält](/configuration/shared/dial/) som används för att ansluta till DERP-servrar.
+
+`detour` kräver `derp_region` eller `derp_servers`.
+
+#### derp_region
+
+<Callout type="info" title="Sedan sing-box 1.15.0" />
+
+ID för den DERP-region som ska användas som hemregion.
+
+Den närmaste regionen används som standard.
+
+I konflikt med `derp_servers` och `disable_control_derp_servers`.
+
+#### derp_servers
+
+<Callout type="info" title="Sedan sing-box 1.15.0" />
+
+Anpassade DERP-servrar som ska användas som hemregion.
+
+Se [derp_servers](/configuration/inbound/tailcat/#derp_servers) i Tailcat-inbound för strukturen.
+
+Andra noder kan bara nå den här noden via DERP om de har samma servrar konfigurerade.
+
+#### disable_control_derp_servers
+
+<Callout type="info" title="Sedan sing-box 1.15.0" />
+
+Ignorera de DERP-regioner som tillhandahålls av samordningsservern.
+
+#### wireguard_dialer
+
+<Callout type="info" title="Sedan sing-box 1.15.0" />
+
+[Dial-fält](/configuration/shared/dial/) som används för direkta anslutningar till andra noder.
+
+`detour` är i konflikt med `listen_port` och `relay_server_port`.
 
 #### listen_port
 
@@ -240,6 +293,22 @@ Dial-fält i Tailscale-slutpunkter styr endast hur slutpunkten ansluter till kon
 </Callout>
 
 Se [Dial-fält](/configuration/shared/dial/) för mer information.
+
+### Taggalternativ [#tag-options]
+
+<Callout type="info" title="Sedan sing-box 1.15.0" />
+
+Se [Taggalternativ](/configuration/shared/tag-options/) för användning.
+
+```json
+{
+  "exit_node": ""
+}
+```
+
+#### exit_node
+
+Namn på eller IP-adress till den utgångsnod som ska användas.
 
 ### Interaktiv autentisering [#interactive-authentication]
 

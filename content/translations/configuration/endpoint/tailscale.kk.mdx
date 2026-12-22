@@ -4,7 +4,13 @@ title: Tailscale
 
 <Callout type="info" title="sing-box 1.15.0 нұсқасындағы өзгерістер">
 
+- ➕ [derp_dialer](#derp_dialer)
+- ➕ [derp_region](#derp_region)
+- ➕ [derp_servers](#derp_servers)
+- ➕ [disable_control_derp_servers](#disable_control_derp_servers)
+- ➕ [wireguard_dialer](#wireguard_dialer)
 - ➕ [on_demand](#on_demand)
+- ➕ [Тег параметрлері](#tag-options)
 
 </Callout>
 
@@ -44,6 +50,11 @@ title: Tailscale
   "advertise_routes": [],
   "advertise_exit_node": false,
   "advertise_tags": [],
+  "derp_dialer": {},
+  "derp_region": 0,
+  "derp_servers": [],
+  "disable_control_derp_servers": false,
+  "wireguard_dialer": {},
   "listen_port": 0,
   "relay_server_port": 0,
   "relay_server_static_endpoints": [],
@@ -136,6 +147,48 @@ iOS, tvOS және Android жүйелерінде әдепкі бойынша қ
 ACL қолдану мақсатында осы түйін үшін жарияланатын тегтер.
 
 Мысал: `["tag:server"]`
+
+#### derp_dialer
+
+<Callout type="info" title="sing-box 1.15.0 нұсқасынан бастап" />
+
+DERP серверлеріне қосылу үшін пайдаланылатын [Dial өрістері](/configuration/shared/dial/).
+
+`detour` үшін `derp_region` немесе `derp_servers` қажет.
+
+#### derp_region
+
+<Callout type="info" title="sing-box 1.15.0 нұсқасынан бастап" />
+
+Үй аймағы ретінде пайдаланылатын DERP аймағының идентификаторы.
+
+Әдепкі бойынша ең жақын аймақ пайдаланылады.
+
+`derp_servers` және `disable_control_derp_servers` өрістерімен үйлеспейді.
+
+#### derp_servers
+
+<Callout type="info" title="sing-box 1.15.0 нұсқасынан бастап" />
+
+Үй аймағы ретінде пайдаланылатын теңшелетін DERP серверлері.
+
+Құрылымы үшін Tailcat кіріс қосылымындағы [derp_servers](/configuration/inbound/tailcat/#derp_servers) бөлімін қараңыз.
+
+Басқа түйіндер бұл түйінге DERP арқылы өздерінде дәл осындай серверлер бапталған жағдайда ғана қол жеткізе алады.
+
+#### disable_control_derp_servers
+
+<Callout type="info" title="sing-box 1.15.0 нұсқасынан бастап" />
+
+Үйлестіру сервері ұсынатын DERP аймақтарын елемеу.
+
+#### wireguard_dialer
+
+<Callout type="info" title="sing-box 1.15.0 нұсқасынан бастап" />
+
+Басқа түйіндерге тікелей қосылымдар үшін пайдаланылатын [Dial өрістері](/configuration/shared/dial/).
+
+`detour` өрісі `listen_port` және `relay_server_port` өрістерімен үйлеспейді.
 
 #### listen_port
 
@@ -240,6 +293,22 @@ Tailscale соңғы нүктелеріндегі Dial өрістері тек �
 </Callout>
 
 Толығырақ: [Dial өрістері](/configuration/shared/dial/).
+
+### Тег параметрлері [#tag-options]
+
+<Callout type="info" title="sing-box 1.15.0 нұсқасынан бастап" />
+
+Қолданылуы: [Тег параметрлері](/configuration/shared/tag-options/).
+
+```json
+{
+  "exit_node": ""
+}
+```
+
+#### exit_node
+
+Пайдаланылатын шығу түйінінің атауы немесе IP мекенжайы.
 
 ### Интерактивті аутентификация [#interactive-authentication]
 

@@ -4,6 +4,7 @@ title: Pola wybierania
 
 <Callout type="info" title="Zmiany w sing-box 1.15.0">
 
+- ⚠️ [detour](#detour)
 - ⚠️ [inet4_bind_address](#inet4_bind_address)
 - ⚠️ [inet6_bind_address](#inet6_bind_address)
 
@@ -46,7 +47,7 @@ title: Pola wybierania
 
 ```json
 {
-  "detour": "",
+  "detour": "", // lub {}
   "bind_interface": "",
   "inet4_bind_address": "",
   "inet6_bind_address": "",
@@ -83,6 +84,12 @@ Gdy zawartość ma tylko jeden element, można pominąć nawiasy tablicy JSON []
 ### Pola [#fields]
 
 #### detour
+
+<Callout type="info" title="Zmiany w sing-box 1.15.0">
+
+[Opcje tagu](/configuration/shared/tag-options/) są obsługiwane.
+
+</Callout>
 
 Tag nadrzędnego połączenia wychodzącego.
 

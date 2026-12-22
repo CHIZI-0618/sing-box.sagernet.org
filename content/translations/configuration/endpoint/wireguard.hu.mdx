@@ -4,7 +4,10 @@ title: WireGuard
 
 <Callout type="info" title="Változások a sing-box 1.15.0 verziójában">
 
+- ➕ [peers.tag](#peerstag)
+- ⏳ [peers.allowed_ips](#peersallowed_ips)
 - ➕ [on_demand](#on_demand)
+- ➕ [Címkebeállítások](#tag-options)
 
 </Callout>
 
@@ -31,13 +34,16 @@ title: WireGuard
   "listen_port": 10000,
   "peers": [
     {
+      "tag": "",
       "address": "127.0.0.1",
       "port": 10001,
       "public_key": "",
       "pre_shared_key": "",
-      "allowed_ips": [],
       "persistent_keepalive_interval": 0,
-      "reserved": [0, 0, 0]
+      "reserved": [0, 0, 0],
+
+      // Elavult
+      "allowed_ips": []
     }
   ],
 
@@ -99,6 +105,14 @@ vagy a `sing-box generate wg-keypair` paranccsal.
 
 A WireGuard-társak listája.
 
+#### peers.tag
+
+<Callout type="info" title="A sing-box 1.15.0 verziója óta" />
+
+A társ címkéje.
+
+Ütközik az `allowed_ips` mezővel.
+
 #### peers.address
 
 A WireGuard-társ címe.
@@ -119,7 +133,12 @@ A WireGuard-társ előre megosztott kulcsa.
 
 #### peers.allowed_ips
 
-**Kötelező**
+<Callout type="error" title="Elavulttá vált a sing-box 1.15.0 verziójában">
+
+Az `allowed_ips` elavult, és a sing-box 1.17.0 verziójában eltávolításra kerül;
+lásd: [Migráció](/migration/#migrate-wireguard-allowed-ips).
+
+</Callout>
 
 WireGuard engedélyezett IP-k.
 
@@ -152,3 +171,21 @@ Részletekért lásd: [UDP NAT-mezők](/configuration/shared/udp-nat/).
 ### Dial-mezők [#dial-fields]
 
 Részletekért lásd: [Dial-mezők](/configuration/shared/dial/).
+
+### Címkebeállítások [#tag-options]
+
+<Callout type="info" title="A sing-box 1.15.0 verziója óta" />
+
+A használatot lásd: [Címkebeállítások](/configuration/shared/tag-options/).
+
+```json
+{
+  "peer": ""
+}
+```
+
+#### peer
+
+A használandó társ címkéje.
+
+Alapértelmezés szerint az első társ kerül felhasználásra.

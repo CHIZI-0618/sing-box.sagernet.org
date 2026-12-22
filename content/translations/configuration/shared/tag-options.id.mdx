@@ -1,0 +1,33 @@
+---
+title: Opsi Tag
+---
+
+<Callout type="info" title="Sejak sing-box 1.15.0" />
+
+Opsi tag dapat ditentukan di tempat outbound atau endpoint digunakan,
+dengan mengganti tag-nya dengan sebuah objek.
+
+### Struktur [#structure]
+
+```json
+{
+  "tag": "",
+
+  ... // Opsi Tag
+}
+```
+
+### Field [#fields]
+
+#### tag
+
+**Wajib**
+
+Tag outbound atau endpoint.
+
+### Outbound/Endpoint [#outboundendpoints]
+
+| Jenis       | Opsi Tag                                                   |
+|-------------|------------------------------------------------------------|
+| `wireguard` | [WireGuard](/configuration/endpoint/wireguard/#tag-options) |
+| `tailscale` | [Tailscale](/configuration/endpoint/tailscale/#tag-options) |

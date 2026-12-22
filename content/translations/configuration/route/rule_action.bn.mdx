@@ -4,6 +4,8 @@ title: রুল অ্যাকশন
 
 <Callout type="info" title="sing-box 1.15.0-এ পরিবর্তন">
 
+- ⚠️ [route.outbound](#outbound)
+- ⚠️ [bypass.outbound](#outbound-1)
 - ➕ [resolve.route_only](#route_only)
 - ⚠️ [tls_fragment](#tls_fragment)
 - ⏳ [tls_record_fragment](#tls_record_fragment)
@@ -44,7 +46,7 @@ title: রুল অ্যাকশন
 ```json
 {
   "action": "route", // ডিফল্ট
-  "outbound": "",
+  "outbound": "", // অথবা {}
  
   ... // route-options ফিল্ড
 }
@@ -53,6 +55,12 @@ title: রুল অ্যাকশন
 `route` নির্দিষ্ট আউটবাউন্ডে সংযোগ রাউট করার ক্লাসিক রুল আচরণ অনুসরণ করে।
 
 #### outbound
+
+<Callout type="info" title="sing-box 1.15.0-এ পরিবর্তন">
+
+[ট্যাগ অপশন](/configuration/shared/tag-options/) সমর্থিত।
+
+</Callout>
 
 **আবশ্যক**
 
@@ -73,7 +81,7 @@ title: রুল অ্যাকশন
 ```json
 {
   "action": "bypass",
-  "outbound": "",
+  "outbound": "", // অথবা {}
 
   ... // route-options ফিল্ড
 }
@@ -86,6 +94,12 @@ title: রুল অ্যাকশন
 অন্যথায় রুলটি এড়িয়ে যাওয়া হবে।
 
 #### outbound
+
+<Callout type="info" title="sing-box 1.15.0-এ পরিবর্তন">
+
+[ট্যাগ অপশন](/configuration/shared/tag-options/) সমর্থিত।
+
+</Callout>
 
 টার্গেট আউটবাউন্ডের ট্যাগ।
 

@@ -2,6 +2,12 @@
 title: Routing
 ---
 
+<Callout type="info" title="Zmiany w sing-box 1.15.0">
+
+- ⚠️ [final](#final)
+
+</Callout>
+
 <Callout type="info" title="Zmiany w sing-box 1.14.0">
 
 - ➕ [default_http_client](#default_http_client)
@@ -42,7 +48,7 @@ title: Routing
   "route": {
     "rules": [],
     "rule_set": [],
-    "final": "",
+    "final": "", // lub {}
     "auto_detect_interface": false,
     "override_android_vpn": false,
     "default_interface": "",
@@ -82,6 +88,12 @@ Lista [reguł routingu](/configuration/route/rule/)
 Lista [zestawów reguł](/configuration/rule-set/)
 
 #### final
+
+<Callout type="info" title="Zmiany w sing-box 1.15.0">
+
+[Opcje tagu](/configuration/shared/tag-options/) są obsługiwane.
+
+</Callout>
 
 Tag domyślnego połączenia wychodzącego. Jeśli puste, zostanie użyte pierwsze połączenie wychodzące.
 

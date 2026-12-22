@@ -4,7 +4,13 @@ title: Tailscale
 
 <Callout type="info" title="Modificări în sing-box 1.15.0">
 
+- ➕ [derp_dialer](#derp_dialer)
+- ➕ [derp_region](#derp_region)
+- ➕ [derp_servers](#derp_servers)
+- ➕ [disable_control_derp_servers](#disable_control_derp_servers)
+- ➕ [wireguard_dialer](#wireguard_dialer)
 - ➕ [on_demand](#on_demand)
+- ➕ [Opțiuni de etichetă](#tag-options)
 
 </Callout>
 
@@ -44,6 +50,11 @@ title: Tailscale
   "advertise_routes": [],
   "advertise_exit_node": false,
   "advertise_tags": [],
+  "derp_dialer": {},
+  "derp_region": 0,
+  "derp_servers": [],
+  "disable_control_derp_servers": false,
+  "wireguard_dialer": {},
   "listen_port": 0,
   "relay_server_port": 0,
   "relay_server_static_endpoints": [],
@@ -136,6 +147,48 @@ Indică dacă nodul trebuie să se anunțe ca nod de ieșire.
 Etichetele de anunțat pentru acest nod în scopul aplicării regulilor ACL.
 
 Exemplu: `["tag:server"]`
+
+#### derp_dialer
+
+<Callout type="info" title="Începând cu sing-box 1.15.0" />
+
+[Câmpuri de conectare](/configuration/shared/dial/) utilizate pentru conectarea la serverele DERP.
+
+`detour` necesită `derp_region` sau `derp_servers`.
+
+#### derp_region
+
+<Callout type="info" title="Începând cu sing-box 1.15.0" />
+
+ID-ul regiunii DERP de utilizat ca regiune principală.
+
+Implicit se utilizează cea mai apropiată regiune.
+
+Intră în conflict cu `derp_servers` și `disable_control_derp_servers`.
+
+#### derp_servers
+
+<Callout type="info" title="Începând cu sing-box 1.15.0" />
+
+Servere DERP personalizate de utilizat ca regiune principală.
+
+Consultați [derp_servers](/configuration/inbound/tailcat/#derp_servers) din intrarea Tailcat pentru structură.
+
+Celelalte noduri pot ajunge la acest nod prin DERP doar dacă au configurate aceleași servere.
+
+#### disable_control_derp_servers
+
+<Callout type="info" title="Începând cu sing-box 1.15.0" />
+
+Ignoră regiunile DERP furnizate de serverul de coordonare.
+
+#### wireguard_dialer
+
+<Callout type="info" title="Începând cu sing-box 1.15.0" />
+
+[Câmpuri de conectare](/configuration/shared/dial/) utilizate pentru conexiunile directe către alte noduri.
+
+`detour` intră în conflict cu `listen_port` și `relay_server_port`.
 
 #### listen_port
 
@@ -240,6 +293,22 @@ Câmpurile de conectare din punctele finale Tailscale controlează doar modul de
 </Callout>
 
 Consultați [Câmpuri de conectare](/configuration/shared/dial/) pentru detalii.
+
+### Opțiuni de etichetă [#tag-options]
+
+<Callout type="info" title="Începând cu sing-box 1.15.0" />
+
+Consultați [Opțiuni de etichetă](/configuration/shared/tag-options/) pentru modul de utilizare.
+
+```json
+{
+  "exit_node": ""
+}
+```
+
+#### exit_node
+
+Numele sau adresa IP a nodului de ieșire utilizat.
 
 ### Autentificare interactivă [#interactive-authentication]
 

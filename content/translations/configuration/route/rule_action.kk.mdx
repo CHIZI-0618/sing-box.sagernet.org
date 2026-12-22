@@ -4,6 +4,8 @@ title: Ереже әрекеті
 
 <Callout type="info" title="sing-box 1.15.0 нұсқасындағы өзгерістер">
 
+- ⚠️ [route.outbound](#outbound)
+- ⚠️ [bypass.outbound](#outbound-1)
 - ➕ [resolve.route_only](#route_only)
 - ⚠️ [tls_fragment](#tls_fragment)
 - ⏳ [tls_record_fragment](#tls_record_fragment)
@@ -44,7 +46,7 @@ title: Ереже әрекеті
 ```json
 {
   "action": "route", // әдепкі
-  "outbound": "",
+  "outbound": "", // немесе {}
  
   ... // route-options өрістері
 }
@@ -53,6 +55,12 @@ title: Ереже әрекеті
 `route` қосылымды көрсетілген шығыс қосылымға бағыттайтын классикалық ереже мінез-құлқын мұра етеді.
 
 #### outbound
+
+<Callout type="info" title="sing-box 1.15.0 нұсқасындағы өзгерістер">
+
+[Тег параметрлеріне](/configuration/shared/tag-options/) қолдау көрсетіледі.
+
+</Callout>
 
 **Міндетті**
 
@@ -73,7 +81,7 @@ title: Ереже әрекеті
 ```json
 {
   "action": "bypass",
-  "outbound": "",
+  "outbound": "", // немесе {}
 
   ... // route-options өрістері
 }
@@ -84,6 +92,12 @@ title: Ереже әрекеті
 Авто-қайта бағыттау емес қосылымдар мен орнатылып қойған қосылымдар үшін `outbound` көрсетілсе, мінез-құлық `route` әрекетімен бірдей; әйтпесе ереже өткізіп жіберіледі.
 
 #### outbound
+
+<Callout type="info" title="sing-box 1.15.0 нұсқасындағы өзгерістер">
+
+[Тег параметрлеріне](/configuration/shared/tag-options/) қолдау көрсетіледі.
+
+</Callout>
 
 Мақсатты шығыс қосылымның тегі.
 

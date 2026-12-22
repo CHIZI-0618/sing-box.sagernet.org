@@ -4,7 +4,13 @@ title: Tailscale
 
 <Callout type="info" title="Zmiany w sing-box 1.15.0">
 
+- ➕ [derp_dialer](#derp_dialer)
+- ➕ [derp_region](#derp_region)
+- ➕ [derp_servers](#derp_servers)
+- ➕ [disable_control_derp_servers](#disable_control_derp_servers)
+- ➕ [wireguard_dialer](#wireguard_dialer)
 - ➕ [on_demand](#on_demand)
+- ➕ [Opcje tagu](#tag-options)
 
 </Callout>
 
@@ -44,6 +50,11 @@ title: Tailscale
   "advertise_routes": [],
   "advertise_exit_node": false,
   "advertise_tags": [],
+  "derp_dialer": {},
+  "derp_region": 0,
+  "derp_servers": [],
+  "disable_control_derp_servers": false,
+  "wireguard_dialer": {},
   "listen_port": 0,
   "relay_server_port": 0,
   "relay_server_static_endpoints": [],
@@ -136,6 +147,48 @@ Określa, czy węzeł powinien rozgłaszać siebie jako węzeł wyjściowy.
 Tagi rozgłaszane dla tego węzła na potrzeby egzekwowania reguł ACL.
 
 Przykład: `["tag:server"]`
+
+#### derp_dialer
+
+<Callout type="info" title="Od sing-box 1.15.0" />
+
+[Pola wybierania](/configuration/shared/dial/) używane do łączenia z serwerami DERP.
+
+`detour` wymaga `derp_region` lub `derp_servers`.
+
+#### derp_region
+
+<Callout type="info" title="Od sing-box 1.15.0" />
+
+Identyfikator regionu DERP używanego jako region macierzysty.
+
+Domyślnie używany jest najbliższy region.
+
+Koliduje z `derp_servers` i `disable_control_derp_servers`.
+
+#### derp_servers
+
+<Callout type="info" title="Od sing-box 1.15.0" />
+
+Własne serwery DERP używane jako region macierzysty.
+
+Strukturę znajdziesz w [derp_servers](/configuration/inbound/tailcat/#derp_servers) w połączeniu przychodzącym Tailcat.
+
+Inne węzły mogą dotrzeć do tego węzła przez DERP tylko wtedy, gdy mają skonfigurowane te same serwery.
+
+#### disable_control_derp_servers
+
+<Callout type="info" title="Od sing-box 1.15.0" />
+
+Ignoruje regiony DERP dostarczane przez serwer koordynacji.
+
+#### wireguard_dialer
+
+<Callout type="info" title="Od sing-box 1.15.0" />
+
+[Pola wybierania](/configuration/shared/dial/) używane do bezpośrednich połączeń z innymi węzłami.
+
+`detour` koliduje z `listen_port` i `relay_server_port`.
 
 #### listen_port
 
@@ -240,6 +293,22 @@ Pola wybierania w punktach końcowych Tailscale kontrolują wyłącznie sposób 
 </Callout>
 
 Szczegóły znajdziesz w [Polach wybierania](/configuration/shared/dial/).
+
+### Opcje tagu [#tag-options]
+
+<Callout type="info" title="Od sing-box 1.15.0" />
+
+Sposób użycia znajdziesz w [Opcjach tagu](/configuration/shared/tag-options/).
+
+```json
+{
+  "exit_node": ""
+}
+```
+
+#### exit_node
+
+Nazwa lub adres IP węzła wyjściowego, który ma zostać użyty.
 
 ### Uwierzytelnianie interaktywne [#interactive-authentication]
 

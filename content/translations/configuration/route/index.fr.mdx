@@ -2,6 +2,12 @@
 title: Routage
 ---
 
+<Callout type="info" title="Modifications dans sing-box 1.15.0">
+
+- ⚠️ [final](#final)
+
+</Callout>
+
 <Callout type="info" title="Modifications dans sing-box 1.14.0">
 
 - ➕ [default_http_client](#default_http_client)
@@ -42,7 +48,7 @@ title: Routage
   "route": {
     "rules": [],
     "rule_set": [],
-    "final": "",
+    "final": "", // ou {}
     "auto_detect_interface": false,
     "override_android_vpn": false,
     "default_interface": "",
@@ -82,6 +88,12 @@ Liste de [règles de routage](/configuration/route/rule/)
 Liste d’[ensembles de règles](/configuration/rule-set/)
 
 #### final
+
+<Callout type="info" title="Modifications dans sing-box 1.15.0">
+
+Les [options d’étiquette](/configuration/shared/tag-options/) sont prises en charge.
+
+</Callout>
 
 Étiquette du sortant par défaut. Le premier sortant est utilisé si ce champ est vide.
 

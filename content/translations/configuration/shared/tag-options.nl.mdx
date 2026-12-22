@@ -1,0 +1,33 @@
+---
+title: Tagopties
+---
+
+<Callout type="info" title="Sinds sing-box 1.15.0" />
+
+Tagopties kunnen worden opgegeven waar een outbound of eindpunt wordt gebruikt,
+door de tag ervan te vervangen door een object.
+
+### Structuur [#structure]
+
+```json
+{
+  "tag": "",
+
+  ... // Tagopties
+}
+```
+
+### Velden [#fields]
+
+#### tag
+
+**Vereist**
+
+De tag van de outbound of het eindpunt.
+
+### Outbound/eindpunten [#outboundendpoints]
+
+| Type        | Tagopties                                                   |
+|-------------|-------------------------------------------------------------|
+| `wireguard` | [WireGuard](/configuration/endpoint/wireguard/#tag-options) |
+| `tailscale` | [Tailscale](/configuration/endpoint/tailscale/#tag-options) |

@@ -2,6 +2,12 @@
 title: การกำหนดเส้นทาง
 ---
 
+<Callout type="info" title="การเปลี่ยนแปลงใน sing-box 1.15.0">
+
+- ⚠️ [final](#final)
+
+</Callout>
+
 <Callout type="info" title="การเปลี่ยนแปลงใน sing-box 1.14.0">
 
 - ➕ [default_http_client](#default_http_client)
@@ -42,7 +48,7 @@ title: การกำหนดเส้นทาง
   "route": {
     "rules": [],
     "rule_set": [],
-    "final": "",
+    "final": "", // หรือ {}
     "auto_detect_interface": false,
     "override_android_vpn": false,
     "default_interface": "",
@@ -82,6 +88,12 @@ title: การกำหนดเส้นทาง
 รายการของ[ชุดกฎ](/configuration/rule-set/)
 
 #### final
+
+<Callout type="info" title="การเปลี่ยนแปลงใน sing-box 1.15.0">
+
+รองรับ[ตัวเลือกแท็ก](/configuration/shared/tag-options/)
+
+</Callout>
 
 tag ของ outbound เริ่มต้น จะใช้ outbound แรกหากว่างเปล่า
 

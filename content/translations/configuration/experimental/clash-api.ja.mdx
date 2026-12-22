@@ -2,6 +2,12 @@
 title: Clash API
 ---
 
+<Callout type="info" title="sing-box 1.15.0での変更">
+
+- ⚠️ [external_ui_download_detour](#external_ui_download_detour)
+
+</Callout>
+
 <Callout type="info" title="sing-box 1.10.0 での変更">
 
 - ➕ [access_control_allow_origin](#access_control_allow_origin)
@@ -29,7 +35,7 @@ title: Clash API
   "external_controller": "127.0.0.1:9090",
   "external_ui": "",
   "external_ui_download_url": "",
-  "external_ui_download_detour": "",
+  "external_ui_download_detour": "", // または {}
   "secret": "",
   "default_mode": "",
   "access_control_allow_origin": [],
@@ -97,6 +103,12 @@ sing-box はこれを `http://{{external-controller}}/ui` で提供します。
 空の場合は `https://github.com/MetaCubeX/Yacd-meta/archive/gh-pages.zip` が使用されます。
 
 #### external_ui_download_detour
+
+<Callout type="info" title="sing-box 1.15.0での変更">
+
+[タグオプション](/configuration/shared/tag-options/)がサポートされています。
+
+</Callout>
 
 外部 UI のダウンロードに使用するアウトバウンドのタグ。
 

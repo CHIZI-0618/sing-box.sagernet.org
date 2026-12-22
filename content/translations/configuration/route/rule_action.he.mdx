@@ -4,6 +4,8 @@ title: פעולת כלל
 
 <Callout type="info" title="שינויים ב-sing-box 1.15.0">
 
+- ⚠️ [route.outbound](#outbound)
+- ⚠️ [bypass.outbound](#outbound-1)
 - ➕ [resolve.route_only](#route_only)
 - ⚠️ [tls_fragment](#tls_fragment)
 - ⏳ [tls_record_fragment](#tls_record_fragment)
@@ -44,7 +46,7 @@ title: פעולת כלל
 ```json
 {
   "action": "route", // ברירת מחדל
-  "outbound": "",
+  "outbound": "", // או {}
  
   ... // שדות route-options
 }
@@ -53,6 +55,12 @@ title: פעולת כלל
 ‏`route` יורש את ההתנהגות הקלאסית של הכללים: ניתוב החיבור ל-Outbound שצוין.
 
 #### outbound
+
+<Callout type="info" title="שינויים ב-sing-box 1.15.0">
+
+[אפשרויות tag](/configuration/shared/tag-options/) נתמכות.
+
+</Callout>
 
 **חובה**
 
@@ -73,7 +81,7 @@ title: פעולת כלל
 ```json
 {
   "action": "bypass",
-  "outbound": "",
+  "outbound": "", // או {}
 
   ... // שדות route-options
 }
@@ -86,6 +94,12 @@ title: פעולת כלל
 אחרת, המערכת תדלג על הכלל.
 
 #### outbound
+
+<Callout type="info" title="שינויים ב-sing-box 1.15.0">
+
+[אפשרויות tag](/configuration/shared/tag-options/) נתמכות.
+
+</Callout>
 
 ה-tag של ה-Outbound היעד.
 

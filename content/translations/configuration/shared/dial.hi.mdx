@@ -4,6 +4,7 @@ title: डायल फ़ील्ड
 
 <Callout type="info" title="sing-box 1.15.0 में बदलाव">
 
+- ⚠️ [detour](#detour)
 - ⚠️ [inet4_bind_address](#inet4_bind_address)
 - ⚠️ [inet6_bind_address](#inet6_bind_address)
 
@@ -46,7 +47,7 @@ title: डायल फ़ील्ड
 
 ```json
 {
-  "detour": "",
+  "detour": "", // या {}
   "bind_interface": "",
   "inet4_bind_address": "",
   "inet6_bind_address": "",
@@ -83,6 +84,12 @@ title: डायल फ़ील्ड
 ### फ़ील्ड [#fields]
 
 #### detour
+
+<Callout type="info" title="sing-box 1.15.0 में बदलाव">
+
+[टैग विकल्प](/configuration/shared/tag-options/) समर्थित हैं।
+
+</Callout>
 
 अपस्ट्रीम आउटबाउंड का टैग।
 

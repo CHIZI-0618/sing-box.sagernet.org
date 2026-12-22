@@ -4,7 +4,13 @@ title: Tailscale
 
 <Callout type="info" title="Изменения в sing-box 1.15.0">
 
+- ➕ [derp_dialer](#derp_dialer)
+- ➕ [derp_region](#derp_region)
+- ➕ [derp_servers](#derp_servers)
+- ➕ [disable_control_derp_servers](#disable_control_derp_servers)
+- ➕ [wireguard_dialer](#wireguard_dialer)
 - ➕ [on_demand](#on_demand)
+- ➕ [Параметры тега](#tag-options)
 
 </Callout>
 
@@ -44,6 +50,11 @@ title: Tailscale
   "advertise_routes": [],
   "advertise_exit_node": false,
   "advertise_tags": [],
+  "derp_dialer": {},
+  "derp_region": 0,
+  "derp_servers": [],
+  "disable_control_derp_servers": false,
+  "wireguard_dialer": {},
   "listen_port": 0,
   "relay_server_port": 0,
   "relay_server_static_endpoints": [],
@@ -137,6 +148,48 @@ URL сервера координации.
 Теги, объявляемые для этого узла в целях применения ACL.
 
 Пример: `["tag:server"]`
+
+#### derp_dialer
+
+<Callout type="info" title="Начиная с sing-box 1.15.0" />
+
+[Поля подключения](/configuration/shared/dial/), используемые для подключения к DERP-серверам.
+
+Для `detour` требуется `derp_region` или `derp_servers`.
+
+#### derp_region
+
+<Callout type="info" title="Начиная с sing-box 1.15.0" />
+
+Идентификатор региона DERP, используемого в качестве домашнего региона.
+
+По умолчанию используется ближайший регион.
+
+Конфликтует с `derp_servers` и `disable_control_derp_servers`.
+
+#### derp_servers
+
+<Callout type="info" title="Начиная с sing-box 1.15.0" />
+
+Пользовательские DERP-серверы, используемые в качестве домашнего региона.
+
+Структуру см. в описании [derp_servers](/configuration/inbound/tailcat/#derp_servers) во входящем Tailcat.
+
+Другие узлы могут связаться с этим узлом через DERP, только если у них настроены те же серверы.
+
+#### disable_control_derp_servers
+
+<Callout type="info" title="Начиная с sing-box 1.15.0" />
+
+Игнорировать регионы DERP, предоставляемые сервером координации.
+
+#### wireguard_dialer
+
+<Callout type="info" title="Начиная с sing-box 1.15.0" />
+
+[Поля подключения](/configuration/shared/dial/), используемые для прямых подключений к другим узлам.
+
+`detour` конфликтует с `listen_port` и `relay_server_port`.
 
 #### listen_port
 
@@ -242,6 +295,22 @@ UDP-порт для прослушивания трафика WireGuard и од�
 </Callout>
 
 Подробнее см. в разделе [Поля подключения](/configuration/shared/dial/).
+
+### Параметры тега [#tag-options]
+
+<Callout type="info" title="Начиная с sing-box 1.15.0" />
+
+Об использовании см. в разделе [Параметры тега](/configuration/shared/tag-options/).
+
+```json
+{
+  "exit_node": ""
+}
+```
+
+#### exit_node
+
+Имя или IP-адрес используемого выходного узла.
 
 ### Интерактивная аутентификация [#interactive-authentication]
 

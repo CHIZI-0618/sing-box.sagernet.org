@@ -1,0 +1,33 @@
+---
+title: Tag-indstillinger
+---
+
+<Callout type="info" title="Siden sing-box 1.15.0" />
+
+Tag-indstillinger kan angives, hvor en outbound eller et slutpunkt bruges,
+ved at erstatte dets tag med et objekt.
+
+### Struktur [#structure]
+
+```json
+{
+  "tag": "",
+
+  ... // Tag-indstillinger
+}
+```
+
+### Felter [#fields]
+
+#### tag
+
+**Påkrævet**
+
+Outboundens eller slutpunktets tag.
+
+### Outbound/slutpunkter [#outboundendpoints]
+
+| Type        | Tag-indstillinger                                           |
+|-------------|-------------------------------------------------------------|
+| `wireguard` | [WireGuard](/configuration/endpoint/wireguard/#tag-options) |
+| `tailscale` | [Tailscale](/configuration/endpoint/tailscale/#tag-options) |

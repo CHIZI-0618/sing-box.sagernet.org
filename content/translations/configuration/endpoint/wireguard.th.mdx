@@ -4,7 +4,10 @@ title: WireGuard
 
 <Callout type="info" title="การเปลี่ยนแปลงใน sing-box 1.15.0">
 
+- ➕ [peers.tag](#peerstag)
+- ⏳ [peers.allowed_ips](#peersallowed_ips)
 - ➕ [on_demand](#on_demand)
+- ➕ [ตัวเลือกแท็ก](#tag-options)
 
 </Callout>
 
@@ -31,13 +34,16 @@ title: WireGuard
   "listen_port": 10000,
   "peers": [
     {
+      "tag": "",
       "address": "127.0.0.1",
       "port": 10001,
       "public_key": "",
       "pre_shared_key": "",
-      "allowed_ips": [],
       "persistent_keepalive_interval": 0,
-      "reserved": [0, 0, 0]
+      "reserved": [0, 0, 0],
+
+      // เลิกใช้แล้ว
+      "allowed_ips": []
     }
   ],
 
@@ -99,6 +105,14 @@ echo "private key" | wg pubkey
 
 รายการเพียร์ของ WireGuard
 
+#### peers.tag
+
+<Callout type="info" title="ตั้งแต่ sing-box 1.15.0" />
+
+แท็กของเพียร์
+
+ขัดแย้งกับ `allowed_ips`
+
 #### peers.address
 
 ที่อยู่เพียร์ของ WireGuard
@@ -119,7 +133,12 @@ echo "private key" | wg pubkey
 
 #### peers.allowed_ips
 
-**จำเป็น**
+<Callout type="error" title="เลิกใช้ใน sing-box 1.15.0">
+
+`allowed_ips` เลิกใช้แล้วและจะถูกลบออกใน sing-box 1.17.0
+ดู[การย้ายระบบ](/migration/#migrate-wireguard-allowed-ips)
+
+</Callout>
 
 IP ที่อนุญาตของ WireGuard
 
@@ -152,3 +171,21 @@ IP ที่อนุญาตของ WireGuard
 ### ฟิลด์ Dial [#dial-fields]
 
 ดูรายละเอียดที่[ฟิลด์ Dial](/configuration/shared/dial/)
+
+### ตัวเลือกแท็ก [#tag-options]
+
+<Callout type="info" title="ตั้งแต่ sing-box 1.15.0" />
+
+ดูวิธีใช้งานที่[ตัวเลือกแท็ก](/configuration/shared/tag-options/)
+
+```json
+{
+  "peer": ""
+}
+```
+
+#### peer
+
+แท็กของเพียร์ที่จะใช้
+
+ค่าเริ่มต้นจะใช้เพียร์แรก

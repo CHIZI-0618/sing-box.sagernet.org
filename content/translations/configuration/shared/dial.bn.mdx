@@ -4,6 +4,7 @@ title: ডায়াল ফিল্ড
 
 <Callout type="info" title="sing-box 1.15.0-এ পরিবর্তন">
 
+- ⚠️ [detour](#detour)
 - ⚠️ [inet4_bind_address](#inet4_bind_address)
 - ⚠️ [inet6_bind_address](#inet6_bind_address)
 
@@ -46,7 +47,7 @@ title: ডায়াল ফিল্ড
 
 ```json
 {
-  "detour": "",
+  "detour": "", // অথবা {}
   "bind_interface": "",
   "inet4_bind_address": "",
   "inet6_bind_address": "",
@@ -83,6 +84,12 @@ title: ডায়াল ফিল্ড
 ### ফিল্ড [#fields]
 
 #### detour
+
+<Callout type="info" title="sing-box 1.15.0-এ পরিবর্তন">
+
+[ট্যাগ অপশন](/configuration/shared/tag-options/) সমর্থিত।
+
+</Callout>
 
 আপস্ট্রিম আউটবাউন্ডের ট্যাগ।
 

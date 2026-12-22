@@ -4,6 +4,8 @@ title: Acció de regla
 
 <Callout type="info" title="Canvis a sing-box 1.15.0">
 
+- ⚠️ [route.outbound](#outbound)
+- ⚠️ [bypass.outbound](#outbound-1)
 - ➕ [resolve.route_only](#route_only)
 - ⚠️ [tls_fragment](#tls_fragment)
 - ⏳ [tls_record_fragment](#tls_record_fragment)
@@ -44,7 +46,7 @@ title: Acció de regla
 ```json
 {
   "action": "route", // per defecte
-  "outbound": "",
+  "outbound": "", // o {}
  
   ... // Camps de route-options
 }
@@ -53,6 +55,12 @@ title: Acció de regla
 `route` hereta el comportament clàssic de les regles d’encaminar la connexió cap a la sortida especificada.
 
 #### outbound
+
+<Callout type="info" title="Canvis a sing-box 1.15.0">
+
+Les [opcions d’etiqueta](/configuration/shared/tag-options/) són compatibles.
+
+</Callout>
 
 **Obligatori**
 
@@ -73,7 +81,7 @@ Només compatible amb Linux amb `auto_redirect` activat.
 ```json
 {
   "action": "bypass",
-  "outbound": "",
+  "outbound": "", // o {}
 
   ... // Camps de route-options
 }
@@ -86,6 +94,12 @@ si s’especifica `outbound`, el comportament és igual que `route`;
 en cas contrari, la regla s’omet.
 
 #### outbound
+
+<Callout type="info" title="Canvis a sing-box 1.15.0">
+
+Les [opcions d’etiqueta](/configuration/shared/tag-options/) són compatibles.
+
+</Callout>
 
 Etiqueta de la sortida de destinació.
 

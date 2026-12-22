@@ -4,7 +4,10 @@ title: WireGuard
 
 <Callout type="info" title="Änderungen in sing-box 1.15.0">
 
+- ➕ [peers.tag](#peerstag)
+- ⏳ [peers.allowed_ips](#peersallowed_ips)
 - ➕ [on_demand](#on_demand)
+- ➕ [Tag-Optionen](#tag-options)
 
 </Callout>
 
@@ -31,13 +34,16 @@ title: WireGuard
   "listen_port": 10000,
   "peers": [
     {
+      "tag": "",
       "address": "127.0.0.1",
       "port": 10001,
       "public_key": "",
       "pre_shared_key": "",
-      "allowed_ips": [],
       "persistent_keepalive_interval": 0,
-      "reserved": [0, 0, 0]
+      "reserved": [0, 0, 0],
+
+      // Veraltet
+      "allowed_ips": []
     }
   ],
 
@@ -99,6 +105,14 @@ oder `sing-box generate wg-keypair`.
 
 Liste der WireGuard-Peers.
 
+#### peers.tag
+
+<Callout type="info" title="Seit sing-box 1.15.0" />
+
+Das Tag des Peers.
+
+Nicht kombinierbar mit `allowed_ips`.
+
 #### peers.address
 
 Adresse des WireGuard-Peers.
@@ -119,7 +133,12 @@ Pre-Shared Key des WireGuard-Peers.
 
 #### peers.allowed_ips
 
-**Erforderlich**
+<Callout type="error" title="Veraltet seit sing-box 1.15.0">
+
+`allowed_ips` ist veraltet und wird in sing-box 1.17.0 entfernt;
+siehe [Migration](/migration/#migrate-wireguard-allowed-ips).
+
+</Callout>
 
 Erlaubte IPs für WireGuard.
 
@@ -152,3 +171,21 @@ Details findest du unter [UDP-NAT-Felder](/configuration/shared/udp-nat/).
 ### Dial-Felder [#dial-fields]
 
 Details findest du unter [Dial-Felder](/configuration/shared/dial/).
+
+### Tag-Optionen [#tag-options]
+
+<Callout type="info" title="Seit sing-box 1.15.0" />
+
+Die Verwendung findest du unter [Tag-Optionen](/configuration/shared/tag-options/).
+
+```json
+{
+  "peer": ""
+}
+```
+
+#### peer
+
+Das Tag des zu verwendenden Peers.
+
+Standardmäßig wird der erste Peer verwendet.

@@ -4,6 +4,8 @@ title: Dejanje pravila
 
 <Callout type="info" title="Spremembe v različici sing-box 1.15.0">
 
+- ⚠️ [route.outbound](#outbound)
+- ⚠️ [bypass.outbound](#outbound-1)
 - ➕ [resolve.route_only](#route_only)
 - ⚠️ [tls_fragment](#tls_fragment)
 - ⏳ [tls_record_fragment](#tls_record_fragment)
@@ -44,7 +46,7 @@ title: Dejanje pravila
 ```json
 {
   "action": "route", // privzeto
-  "outbound": "",
+  "outbound": "", // ali {}
  
   ... // Polja route-options
 }
@@ -53,6 +55,12 @@ title: Dejanje pravila
 `route` podeduje klasično vedenje pravila usmerjanja povezave na navedeno odhodno povezavo.
 
 #### outbound
+
+<Callout type="info" title="Spremembe v različici sing-box 1.15.0">
+
+[Možnosti oznake](/configuration/shared/tag-options/) so podprte.
+
+</Callout>
 
 **Obvezno**
 
@@ -73,7 +81,7 @@ Podprto samo v sistemu Linux z omogočenim `auto_redirect`.
 ```json
 {
   "action": "bypass",
-  "outbound": "",
+  "outbound": "", // ali {}
 
   ... // Polja route-options
 }
@@ -86,6 +94,12 @@ vedenje enako kot pri `route`, če je določeno `outbound`;
 sicer se pravilo preskoči.
 
 #### outbound
+
+<Callout type="info" title="Spremembe v različici sing-box 1.15.0">
+
+[Možnosti oznake](/configuration/shared/tag-options/) so podprte.
+
+</Callout>
 
 Oznaka ciljne odhodne povezave.
 

@@ -4,7 +4,13 @@ title: Tailscale
 
 <Callout type="info" title="sing-box 1.15.0 sürümündeki değişiklikler">
 
+- ➕ [derp_dialer](#derp_dialer)
+- ➕ [derp_region](#derp_region)
+- ➕ [derp_servers](#derp_servers)
+- ➕ [disable_control_derp_servers](#disable_control_derp_servers)
+- ➕ [wireguard_dialer](#wireguard_dialer)
 - ➕ [on_demand](#on_demand)
+- ➕ [Etiket seçenekleri](#tag-options)
 
 </Callout>
 
@@ -44,6 +50,11 @@ title: Tailscale
   "advertise_routes": [],
   "advertise_exit_node": false,
   "advertise_tags": [],
+  "derp_dialer": {},
+  "derp_region": 0,
+  "derp_servers": [],
+  "disable_control_derp_servers": false,
+  "wireguard_dialer": {},
   "listen_port": 0,
   "relay_server_port": 0,
   "relay_server_static_endpoints": [],
@@ -136,6 +147,48 @@ Düğümün kendisini çıkış düğümü olarak duyurup duyurmayacağını bel
 ACL uygulaması için bu düğüme duyurulacak etiketler.
 
 Örnek: `["tag:server"]`
+
+#### derp_dialer
+
+<Callout type="info" title="sing-box 1.15.0 sürümünden itibaren" />
+
+DERP sunucularına bağlanmak için kullanılan [Dial alanları](/configuration/shared/dial/).
+
+`detour`, `derp_region` veya `derp_servers` gerektirir.
+
+#### derp_region
+
+<Callout type="info" title="sing-box 1.15.0 sürümünden itibaren" />
+
+Ana bölge olarak kullanılacak DERP bölgesinin kimliği.
+
+Varsayılan olarak en yakın bölge kullanılır.
+
+`derp_servers` ve `disable_control_derp_servers` ile çakışır.
+
+#### derp_servers
+
+<Callout type="info" title="sing-box 1.15.0 sürümünden itibaren" />
+
+Ana bölge olarak kullanılacak özel DERP sunucuları.
+
+Yapı için Tailcat gelen bağlantısındaki [derp_servers](/configuration/inbound/tailcat/#derp_servers) bölümüne bakın.
+
+Diğer düğümler bu düğüme DERP üzerinden yalnızca aynı sunucular kendilerinde de yapılandırılmışsa ulaşabilir.
+
+#### disable_control_derp_servers
+
+<Callout type="info" title="sing-box 1.15.0 sürümünden itibaren" />
+
+Koordinasyon sunucusu tarafından sağlanan DERP bölgelerini yok sayar.
+
+#### wireguard_dialer
+
+<Callout type="info" title="sing-box 1.15.0 sürümünden itibaren" />
+
+Diğer düğümlerle doğrudan bağlantılar için kullanılan [Dial alanları](/configuration/shared/dial/).
+
+`detour`, `listen_port` ve `relay_server_port` ile çakışır.
 
 #### listen_port
 
@@ -240,6 +293,22 @@ Tailscale uç noktalarındaki Dial alanları yalnızca denetim düzlemine nasıl
 </Callout>
 
 Ayrıntılar için [Dial alanları](/configuration/shared/dial/) bölümüne bakın.
+
+### Etiket seçenekleri [#tag-options]
+
+<Callout type="info" title="sing-box 1.15.0 sürümünden itibaren" />
+
+Kullanım için [Etiket seçenekleri](/configuration/shared/tag-options/) bölümüne bakın.
+
+```json
+{
+  "exit_node": ""
+}
+```
+
+#### exit_node
+
+Kullanılacak çıkış düğümünün (exit node) adı veya IP adresi.
 
 ### Etkileşimli kimlik doğrulama [#interactive-authentication]
 

@@ -4,6 +4,8 @@ title: નિયમ ઍક્શન
 
 <Callout type="info" title="sing-box 1.15.0 માં ફેરફારો">
 
+- ⚠️ [route.outbound](#outbound)
+- ⚠️ [bypass.outbound](#outbound-1)
 - ➕ [resolve.route_only](#route_only)
 - ⚠️ [tls_fragment](#tls_fragment)
 - ⏳ [tls_record_fragment](#tls_record_fragment)
@@ -44,7 +46,7 @@ title: નિયમ ઍક્શન
 ```json
 {
   "action": "route", // ડિફૉલ્ટ
-  "outbound": "",
+  "outbound": "", // અથવા {}
  
   ... // route-options ફીલ્ડ
 }
@@ -53,6 +55,12 @@ title: નિયમ ઍક્શન
 `route` નિર્દિષ્ટ આઉટબાઉન્ડ પર કનેક્શન રૂટ કરવાનું પરંપરાગત નિયમ વર્તન વારસામાં લે છે.
 
 #### outbound
+
+<Callout type="info" title="sing-box 1.15.0 માં ફેરફારો">
+
+[ટૅગ વિકલ્પો](/configuration/shared/tag-options/) સમર્થિત છે.
+
+</Callout>
 
 **આવશ્યક**
 
@@ -73,7 +81,7 @@ title: નિયમ ઍક્શન
 ```json
 {
   "action": "bypass",
-  "outbound": "",
+  "outbound": "", // અથવા {}
 
   ... // route-options ફીલ્ડ
 }
@@ -86,6 +94,12 @@ title: નિયમ ઍક્શન
 અન્યથા, નિયમ છોડી દેવામાં આવશે.
 
 #### outbound
+
+<Callout type="info" title="sing-box 1.15.0 માં ફેરફારો">
+
+[ટૅગ વિકલ્પો](/configuration/shared/tag-options/) સમર્થિત છે.
+
+</Callout>
 
 લક્ષ્ય આઉટબાઉન્ડનો ટૅગ.
 

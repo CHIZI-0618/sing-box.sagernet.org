@@ -1,0 +1,33 @@
+---
+title: ਟੈਗ ਵਿਕਲਪ
+---
+
+<Callout type="info" title="sing-box 1.15.0 ਤੋਂ" />
+
+ਜਿੱਥੇ ਕੋਈ ਆਊਟਬਾਊਂਡ ਜਾਂ ਐਂਡਪੁਆਇੰਟ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ, ਉੱਥੇ ਉਸ ਦੇ ਟੈਗ ਨੂੰ
+ਇੱਕ ਆਬਜੈਕਟ ਨਾਲ ਬਦਲ ਕੇ ਟੈਗ ਵਿਕਲਪ ਨਿਰਧਾਰਤ ਕੀਤੇ ਜਾ ਸਕਦੇ ਹਨ।
+
+### ਢਾਂਚਾ [#structure]
+
+```json
+{
+  "tag": "",
+
+  ... // ਟੈਗ ਵਿਕਲਪ
+}
+```
+
+### ਫ਼ੀਲਡ [#fields]
+
+#### tag
+
+**ਲੋੜੀਂਦਾ**
+
+ਆਊਟਬਾਊਂਡ ਜਾਂ ਐਂਡਪੁਆਇੰਟ ਦਾ ਟੈਗ।
+
+### ਆਊਟਬਾਊਂਡ/ਐਂਡਪੁਆਇੰਟ [#outboundendpoints]
+
+| ਕਿਸਮ        | ਟੈਗ ਵਿਕਲਪ                                                  |
+|-------------|------------------------------------------------------------|
+| `wireguard` | [WireGuard](/configuration/endpoint/wireguard/#tag-options) |
+| `tailscale` | [Tailscale](/configuration/endpoint/tailscale/#tag-options) |

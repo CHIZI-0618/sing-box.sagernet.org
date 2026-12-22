@@ -4,6 +4,7 @@ title: Полета за свързване
 
 <Callout type="info" title="Промени във версия sing-box 1.15.0">
 
+- ⚠️ [detour](#detour)
 - ⚠️ [inet4_bind_address](#inet4_bind_address)
 - ⚠️ [inet6_bind_address](#inet6_bind_address)
 
@@ -46,7 +47,7 @@ title: Полета за свързване
 
 ```json
 {
-  "detour": "",
+  "detour": "", // или {}
   "bind_interface": "",
   "inet4_bind_address": "",
   "inet6_bind_address": "",
@@ -83,6 +84,12 @@ title: Полета за свързване
 ### Полета [#fields]
 
 #### detour
+
+<Callout type="info" title="Промени във версия sing-box 1.15.0">
+
+Поддържат се [опции на етикета](/configuration/shared/tag-options/).
+
+</Callout>
 
 Етикетът на изходящата връзка от по-високо ниво.
 

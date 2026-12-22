@@ -4,7 +4,13 @@ title: Tailscale
 
 <Callout type="info" title="שינויים ב-sing-box 1.15.0">
 
+- ➕ [derp_dialer](#derp_dialer)
+- ➕ [derp_region](#derp_region)
+- ➕ [derp_servers](#derp_servers)
+- ➕ [disable_control_derp_servers](#disable_control_derp_servers)
+- ➕ [wireguard_dialer](#wireguard_dialer)
 - ➕ [on_demand](#on_demand)
+- ➕ [אפשרויות tag](#tag-options)
 
 </Callout>
 
@@ -44,6 +50,11 @@ title: Tailscale
   "advertise_routes": [],
   "advertise_exit_node": false,
   "advertise_tags": [],
+  "derp_dialer": {},
+  "derp_region": 0,
+  "derp_servers": [],
+  "disable_control_derp_servers": false,
+  "wireguard_dialer": {},
   "listen_port": 0,
   "relay_server_port": 0,
   "relay_server_static_endpoints": [],
@@ -136,6 +147,48 @@ title: Tailscale
 תגיות (tags) לפרסום עבור צומת זה, לצורך אכיפת ACL.
 
 דוגמה: `["tag:server"]`
+
+#### derp_dialer
+
+<Callout type="info" title="החל מ-sing-box 1.15.0" />
+
+[שדות חיוג](/configuration/shared/dial/) המשמשים לחיבור לשרתי DERP.
+
+‏`detour` דורש את `derp_region` או את `derp_servers`.
+
+#### derp_region
+
+<Callout type="info" title="החל מ-sing-box 1.15.0" />
+
+מזהה אזור ה-DERP שישמש כאזור הבית (home region).
+
+כברירת מחדל נעשה שימוש באזור הקרוב ביותר.
+
+מתנגש עם `derp_servers` ו-`disable_control_derp_servers`.
+
+#### derp_servers
+
+<Callout type="info" title="החל מ-sing-box 1.15.0" />
+
+שרתי DERP מותאמים אישית שישמשו כאזור הבית.
+
+למבנה, ראו את [derp_servers](/configuration/inbound/tailcat/#derp_servers) ב-Inbound מסוג Tailcat.
+
+צמתים אחרים יכולים להגיע לצומת זה דרך DERP רק אם הוגדרו אצלם אותם שרתים.
+
+#### disable_control_derp_servers
+
+<Callout type="info" title="החל מ-sing-box 1.15.0" />
+
+התעלמות מאזורי ה-DERP שמספק שרת התיאום.
+
+#### wireguard_dialer
+
+<Callout type="info" title="החל מ-sing-box 1.15.0" />
+
+[שדות חיוג](/configuration/shared/dial/) המשמשים לחיבורים ישירים לצמתים אחרים.
+
+‏`detour` מתנגש עם `listen_port` ו-`relay_server_port`.
 
 #### listen_port
 
@@ -240,6 +293,22 @@ title: Tailscale
 </Callout>
 
 לפרטים ראו [שדות חיוג](/configuration/shared/dial/).
+
+### אפשרויות tag [#tag-options]
+
+<Callout type="info" title="החל מ-sing-box 1.15.0" />
+
+לשימוש ראו [אפשרויות tag](/configuration/shared/tag-options/).
+
+```json
+{
+  "exit_node": ""
+}
+```
+
+#### exit_node
+
+שם או כתובת IP של צומת היציאה (exit node) לשימוש.
 
 ### אימות אינטראקטיבי [#interactive-authentication]
 

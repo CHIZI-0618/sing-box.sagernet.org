@@ -126,6 +126,87 @@ sing-box 1.15.0 से, TLS फ़्रैगमेंटेशन का त�
 - HTTP/2 के लिए, `stream_receive_window` का मान `connection_receive_window` में कॉपी करें, फिर `stream_receive_window` को आधा करें।
 - QUIC के लिए, `quic_session_receive_window` का नाम बदलकर `connection_receive_window` करें।
 
+### WireGuard अनुमत IP माइग्रेट करें [#migrate-wireguard-allowed-ips]
+
+sing-box 1.15.0 से, WireGuard पीयर `allowed_ips` के बजाय
+[peer](/configuration/endpoint/wireguard/#peer) टैग विकल्प से चुने जाते हैं।
+
+पीयर से `allowed_ips` हटाएँ। पहले पीयर के अलावा अन्य पीयर इस्तेमाल करने के लिए,
+उन पर `tag` सेट करें और `peer` टैग विकल्प तय करें।
+
+<Tabs items={["अप्रचलित", "माइग्रेट किया गया"]}>
+<Tab value="अप्रचलित">
+
+```json
+{
+  "endpoints": [
+    {
+      "type": "wireguard",
+      "tag": "wg-ep",
+      "peers": [
+        {
+          "public_key": "",
+          "allowed_ips": ["10.1.0.0/16"]
+        },
+        {
+          "public_key": "",
+          "allowed_ips": ["10.2.0.0/16"]
+        }
+      ]
+    }
+  ],
+  "route": {
+    "rules": [
+      {
+        "ip_cidr": ["10.1.0.0/16", "10.2.0.0/16"],
+        "outbound": "wg-ep"
+      }
+    ]
+  }
+}
+```
+
+</Tab>
+<Tab value="माइग्रेट किया गया">
+
+```json
+{
+  "endpoints": [
+    {
+      "type": "wireguard",
+      "tag": "wg-ep",
+      "peers": [
+        {
+          "public_key": ""
+        },
+        {
+          "tag": "b",
+          "public_key": ""
+        }
+      ]
+    }
+  ],
+  "route": {
+    "rules": [
+      {
+        "ip_cidr": "10.1.0.0/16",
+        "outbound": "wg-ep"
+      },
+      {
+        "ip_cidr": "10.2.0.0/16",
+        "outbound": {
+          "tag": "wg-ep",
+          "peer": "b"
+        }
+      }
+    ]
+  }
+}
+```
+
+</Tab>
+</Tabs>
+
 ## 1.14.0
 
 ### macOS स्टैंडअलोन क्लाइंट डेटा माइग्रेट करें [#migrate-the-macos-standalone-client-data]

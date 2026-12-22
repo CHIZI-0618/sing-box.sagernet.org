@@ -4,6 +4,7 @@ title: שדות חיוג
 
 <Callout type="info" title="שינויים ב-sing-box 1.15.0">
 
+- ⚠️ [detour](#detour)
 - ⚠️ [inet4_bind_address](#inet4_bind_address)
 - ⚠️ [inet6_bind_address](#inet6_bind_address)
 
@@ -46,7 +47,7 @@ title: שדות חיוג
 
 ```json
 {
-  "detour": "",
+  "detour": "", // או {}
   "bind_interface": "",
   "inet4_bind_address": "",
   "inet6_bind_address": "",
@@ -83,6 +84,12 @@ title: שדות חיוג
 ### שדות [#fields]
 
 #### detour
+
+<Callout type="info" title="שינויים ב-sing-box 1.15.0">
+
+[אפשרויות tag](/configuration/shared/tag-options/) נתמכות.
+
+</Callout>
 
 ה-tag של ה-Outbound במעלה הזרם.
 

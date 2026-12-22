@@ -4,6 +4,8 @@ title: नियम ॲक्शन
 
 <Callout type="info" title="sing-box 1.15.0 मधील बदल">
 
+- ⚠️ [route.outbound](#outbound)
+- ⚠️ [bypass.outbound](#outbound-1)
 - ➕ [resolve.route_only](#route_only)
 - ⚠️ [tls_fragment](#tls_fragment)
 - ⏳ [tls_record_fragment](#tls_record_fragment)
@@ -44,7 +46,7 @@ title: नियम ॲक्शन
 ```json
 {
   "action": "route", // डीफॉल्ट
-  "outbound": "",
+  "outbound": "", // किंवा {}
  
   ... // route-options फील्ड
 }
@@ -53,6 +55,12 @@ title: नियम ॲक्शन
 `route` निर्दिष्ट आउटबाउंडकडे कनेक्शन रूट करण्याचे पारंपरिक नियम वर्तन स्वीकारते.
 
 #### outbound
+
+<Callout type="info" title="sing-box 1.15.0 मधील बदल">
+
+[टॅग पर्याय](/configuration/shared/tag-options/) समर्थित आहेत.
+
+</Callout>
 
 **आवश्यक**
 
@@ -73,7 +81,7 @@ title: नियम ॲक्शन
 ```json
 {
   "action": "bypass",
-  "outbound": "",
+  "outbound": "", // किंवा {}
 
   ... // route-options फील्ड
 }
@@ -86,6 +94,12 @@ title: नियम ॲक्शन
 अन्यथा, नियम वगळला जाईल.
 
 #### outbound
+
+<Callout type="info" title="sing-box 1.15.0 मधील बदल">
+
+[टॅग पर्याय](/configuration/shared/tag-options/) समर्थित आहेत.
+
+</Callout>
 
 लक्ष्य आउटबाउंडचा टॅग.
 

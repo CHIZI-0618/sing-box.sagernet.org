@@ -4,6 +4,7 @@ title: Medan Dail
 
 <Callout type="info" title="Perubahan dalam sing-box 1.15.0">
 
+- ⚠️ [detour](#detour)
 - ⚠️ [inet4_bind_address](#inet4_bind_address)
 - ⚠️ [inet6_bind_address](#inet6_bind_address)
 
@@ -46,7 +47,7 @@ title: Medan Dail
 
 ```json
 {
-  "detour": "",
+  "detour": "", // atau {}
   "bind_interface": "",
   "inet4_bind_address": "",
   "inet6_bind_address": "",
@@ -83,6 +84,12 @@ Anda boleh mengabaikan tanda JSON Array `[]` apabila kandungannya hanya satu ite
 ### Medan [#fields]
 
 #### detour
+
+<Callout type="info" title="Perubahan dalam sing-box 1.15.0">
+
+[Pilihan Tag](/configuration/shared/tag-options/) disokong.
+
+</Callout>
 
 Tag outbound huluan.
 

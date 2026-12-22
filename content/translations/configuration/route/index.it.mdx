@@ -2,6 +2,12 @@
 title: Instradamento
 ---
 
+<Callout type="info" title="Modifiche in sing-box 1.15.0">
+
+- ⚠️ [final](#final)
+
+</Callout>
+
 <Callout type="info" title="Modifiche in sing-box 1.14.0">
 
 - ➕ [default_http_client](#default_http_client)
@@ -42,7 +48,7 @@ title: Instradamento
   "route": {
     "rules": [],
     "rule_set": [],
-    "final": "",
+    "final": "", // o {}
     "auto_detect_interface": false,
     "override_android_vpn": false,
     "default_interface": "",
@@ -82,6 +88,12 @@ Elenco di [Regola di instradamento](/configuration/route/rule/)
 Elenco di [Set di regole](/configuration/rule-set/)
 
 #### final
+
+<Callout type="info" title="Modifiche in sing-box 1.15.0">
+
+Le [opzioni del tag](/configuration/shared/tag-options/) sono supportate.
+
+</Callout>
 
 Tag dell’outbound predefinito. Se vuoto, viene usato il primo outbound.
 

@@ -4,6 +4,7 @@ title: Dial laukai
 
 <Callout type="info" title="Pakeitimai sing-box 1.15.0 versijoje">
 
+- ⚠️ [detour](#detour)
 - ⚠️ [inet4_bind_address](#inet4_bind_address)
 - ⚠️ [inet6_bind_address](#inet6_bind_address)
 
@@ -46,7 +47,7 @@ title: Dial laukai
 
 ```json
 {
-  "detour": "",
+  "detour": "", // arba {}
   "bind_interface": "",
   "inet4_bind_address": "",
   "inet6_bind_address": "",
@@ -83,6 +84,12 @@ Kai turinys yra tik vienas elementas, JSON masyvo [] žymės galima nenurodyti
 ### Laukai [#fields]
 
 #### detour
+
+<Callout type="info" title="Pakeitimai sing-box 1.15.0 versijoje">
+
+[Žymės parinktys](/configuration/shared/tag-options/) palaikomos.
+
+</Callout>
 
 Aukštesnio lygio (upstream) išeinančiojo ryšio žymė.
 

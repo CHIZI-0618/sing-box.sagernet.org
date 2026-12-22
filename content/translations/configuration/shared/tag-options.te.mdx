@@ -1,0 +1,33 @@
+---
+title: ట్యాగ్ ఎంపికలు
+---
+
+<Callout type="info" title="sing-box 1.15.0 నుండి" />
+
+అవుట్‌బౌండ్ లేదా ఎండ్‌పాయింట్ ఉపయోగించబడే చోట,
+దాని ట్యాగ్‌ను ఒక ఆబ్జెక్ట్‌తో భర్తీ చేయడం ద్వారా ట్యాగ్ ఎంపికలను పేర్కొనవచ్చు.
+
+### నిర్మాణం [#structure]
+
+```json
+{
+  "tag": "",
+
+  ... // ట్యాగ్ ఎంపికలు
+}
+```
+
+### ఫీల్డ్‌లు [#fields]
+
+#### tag
+
+**అవసరం**
+
+అవుట్‌బౌండ్ లేదా ఎండ్‌పాయింట్ ట్యాగ్.
+
+### అవుట్‌బౌండ్/ఎండ్‌పాయింట్‌లు [#outboundendpoints]
+
+| రకం | ట్యాగ్ ఎంపికలు |
+|---|---|
+| `wireguard` | [WireGuard](/configuration/endpoint/wireguard/#tag-options) |
+| `tailscale` | [Tailscale](/configuration/endpoint/tailscale/#tag-options) |

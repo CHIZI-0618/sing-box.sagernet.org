@@ -4,12 +4,12 @@ title: 废弃功能列表
 
 ## 1.15.0
 
-#### TUN `stack` 参数
+#### TUN `stack` 选项
 
-TUN 的 `stack` 参数已废弃，并将在 sing-box 1.17.0 中被移除。
+TUN 的 `stack` 选项已废弃，并将在 sing-box 1.17.0 中被移除。
 
 自 1.15.0 起，sing-tun 使用自有的 TCP/IP 协议栈，与此前的所有实现相比，峰值性能和能效大幅提升，内存占用显著降低。
-移除 `stack` 参数即可使用，参阅[迁移指南](/migration/#迁移-tun-stack)。
+移除 `stack` 选项即可使用，参阅[迁移指南](/migration/#迁移-tun-stack)。
 
 `with_gvisor` [构建标记](/installation/build-from-source/#构建标记)已不再默认启用；
 未包含该构建标记时配置 `gvisor` 或 `mixed` 将触发废弃警告并自动回退至 sing-tun 自有的 TCP/IP 协议栈。
@@ -32,6 +32,13 @@ TUN 的 `stack` 参数已废弃，并将在 sing-box 1.17.0 中被移除。
 [Naive 出站](/configuration/outbound/naive/#quic_session_receive_window) 的 `quic_session_receive_window` 选项已废弃，
 将在 sing-box 1.17.0 中被移除。
 请使用 `connection_receive_window` 代替，参阅[迁移指南](/migration/#迁移-naive-接收窗口)。
+
+#### WireGuard 对等方 `allowed_ips` 选项
+
+WireGuard 端点对等方中的 `allowed_ips` 选项已废弃，
+参阅[迁移指南](/migration/#migrate-wireguard-allowed-ips)。
+
+旧字段将在 sing-box 1.17.0 中被移除。
 
 ## 1.14.10
 

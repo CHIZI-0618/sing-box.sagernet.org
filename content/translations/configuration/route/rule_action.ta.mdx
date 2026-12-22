@@ -4,6 +4,8 @@ title: விதிச் செயல்
 
 <Callout type="info" title="sing-box 1.15.0 இல் மாற்றங்கள்">
 
+- ⚠️ [route.outbound](#outbound)
+- ⚠️ [bypass.outbound](#outbound-1)
 - ➕ [resolve.route_only](#route_only)
 - ⚠️ [tls_fragment](#tls_fragment)
 - ⏳ [tls_record_fragment](#tls_record_fragment)
@@ -44,7 +46,7 @@ title: விதிச் செயல்
 ```json
 {
   "action": "route", // இயல்புநிலை
-  "outbound": "",
+  "outbound": "", // அல்லது {}
  
   ... // route-options புலங்கள்
 }
@@ -53,6 +55,12 @@ title: விதிச் செயல்
 `route` என்பது குறிப்பிடப்பட்ட வெளிச்செல்லும் இணைப்பிற்கு இணைப்பை வழிநடத்தும் பாரம்பரிய விதி நடத்தையைப் பெறுகிறது.
 
 #### outbound
+
+<Callout type="info" title="sing-box 1.15.0 இல் மாற்றங்கள்">
+
+[குறிச்சொல் விருப்பங்கள்](/configuration/shared/tag-options/) ஆதரிக்கப்படுகின்றன.
+
+</Callout>
 
 **அவசியம்**
 
@@ -73,7 +81,7 @@ title: விதிச் செயல்
 ```json
 {
   "action": "bypass",
-  "outbound": "",
+  "outbound": "", // அல்லது {}
 
   ... // route-options புலங்கள்
 }
@@ -84,6 +92,12 @@ title: விதிச் செயல்
 auto-redirect அல்லாத இணைப்புகள் மற்றும் ஏற்கனவே நிறுவப்பட்ட இணைப்புகளுக்கு, `outbound` குறிப்பிடப்பட்டிருந்தால் நடத்தை `route` போன்றே இருக்கும்; இல்லையெனில் விதி தவிர்க்கப்படும்.
 
 #### outbound
+
+<Callout type="info" title="sing-box 1.15.0 இல் மாற்றங்கள்">
+
+[குறிச்சொல் விருப்பங்கள்](/configuration/shared/tag-options/) ஆதரிக்கப்படுகின்றன.
+
+</Callout>
 
 இலக்கு வெளிச்செல்லும் குறிச்சொல்.
 

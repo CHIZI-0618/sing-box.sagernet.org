@@ -4,6 +4,8 @@ title: Akcija pravila
 
 <Callout type="info" title="Promjene u verziji sing-box 1.15.0">
 
+- ⚠️ [route.outbound](#outbound)
+- ⚠️ [bypass.outbound](#outbound-1)
 - ➕ [resolve.route_only](#route_only)
 - ⚠️ [tls_fragment](#tls_fragment)
 - ⏳ [tls_record_fragment](#tls_record_fragment)
@@ -44,7 +46,7 @@ title: Akcija pravila
 ```json
 {
   "action": "route", // zadano
-  "outbound": "",
+  "outbound": "", // ili {}
  
   ... // Polja za route-options
 }
@@ -53,6 +55,12 @@ title: Akcija pravila
 `route` nasljeđuje klasično ponašanje pravila usmjeravanja veze prema navedenoj odlaznoj vezi.
 
 #### outbound
+
+<Callout type="info" title="Promjene u verziji sing-box 1.15.0">
+
+[Opcije oznake](/configuration/shared/tag-options/) su podržane.
+
+</Callout>
 
 **Obavezno**
 
@@ -73,7 +81,7 @@ Podržano samo na Linuxu s omogućenim `auto_redirect`.
 ```json
 {
   "action": "bypass",
-  "outbound": "",
+  "outbound": "", // ili {}
 
   ... // Polja za route-options
 }
@@ -86,6 +94,12 @@ ako je navedeno `outbound`, ponašanje je isto kao kod `route`;
 u suprotnom se pravilo preskače.
 
 #### outbound
+
+<Callout type="info" title="Promjene u verziji sing-box 1.15.0">
+
+[Opcije oznake](/configuration/shared/tag-options/) su podržane.
+
+</Callout>
 
 Oznaka ciljne odlazne veze.
 

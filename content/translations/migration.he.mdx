@@ -126,6 +126,87 @@ title: הגירה
 - עבור HTTP/2, העתיקו את הערך של `stream_receive_window` אל `connection_receive_window`, ולאחר מכן הקטינו את `stream_receive_window` בחצי.
 - עבור QUIC, שנו את השם של `quic_session_receive_window` ל-`connection_receive_window`.
 
+### הגירה של כתובות ה-IP המותרות של WireGuard [#migrate-wireguard-allowed-ips]
+
+החל מ-sing-box 1.15.0, עמיתי WireGuard נבחרים באמצעות אפשרות ה-tag
+[peer](/configuration/endpoint/wireguard/#peer) במקום `allowed_ips`.
+
+יש להסיר את `allowed_ips` מהעמיתים. כדי להשתמש בעמיתים שאינם הראשון,
+יש להגדיר עבורם `tag` ולציין את אפשרות ה-tag `peer`.
+
+<Tabs items={["הוצא משימוש", "לאחר ההגירה"]}>
+<Tab value="הוצא משימוש">
+
+```json
+{
+  "endpoints": [
+    {
+      "type": "wireguard",
+      "tag": "wg-ep",
+      "peers": [
+        {
+          "public_key": "",
+          "allowed_ips": ["10.1.0.0/16"]
+        },
+        {
+          "public_key": "",
+          "allowed_ips": ["10.2.0.0/16"]
+        }
+      ]
+    }
+  ],
+  "route": {
+    "rules": [
+      {
+        "ip_cidr": ["10.1.0.0/16", "10.2.0.0/16"],
+        "outbound": "wg-ep"
+      }
+    ]
+  }
+}
+```
+
+</Tab>
+<Tab value="לאחר ההגירה">
+
+```json
+{
+  "endpoints": [
+    {
+      "type": "wireguard",
+      "tag": "wg-ep",
+      "peers": [
+        {
+          "public_key": ""
+        },
+        {
+          "tag": "b",
+          "public_key": ""
+        }
+      ]
+    }
+  ],
+  "route": {
+    "rules": [
+      {
+        "ip_cidr": "10.1.0.0/16",
+        "outbound": "wg-ep"
+      },
+      {
+        "ip_cidr": "10.2.0.0/16",
+        "outbound": {
+          "tag": "wg-ep",
+          "peer": "b"
+        }
+      }
+    ]
+  }
+}
+```
+
+</Tab>
+</Tabs>
+
 ## 1.14.0
 
 ### הגירה של נתוני הלקוח העצמאי ל-macOS [#migrate-the-macos-standalone-client-data]

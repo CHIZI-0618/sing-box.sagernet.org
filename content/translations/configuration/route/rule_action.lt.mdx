@@ -4,6 +4,8 @@ title: Taisyklės veiksmas
 
 <Callout type="info" title="Pakeitimai sing-box 1.15.0 versijoje">
 
+- ⚠️ [route.outbound](#outbound)
+- ⚠️ [bypass.outbound](#outbound-1)
 - ➕ [resolve.route_only](#route_only)
 - ⚠️ [tls_fragment](#tls_fragment)
 - ⏳ [tls_record_fragment](#tls_record_fragment)
@@ -44,7 +46,7 @@ title: Taisyklės veiksmas
 ```json
 {
   "action": "route", // numatytoji reikšmė
-  "outbound": "",
+  "outbound": "", // arba {}
  
   ... // route-options laukai
 }
@@ -53,6 +55,12 @@ title: Taisyklės veiksmas
 `route` paveldi klasikinį taisyklės veikimą – nukreipia ryšį į nurodytą išeinantįjį ryšį.
 
 #### outbound
+
+<Callout type="info" title="Pakeitimai sing-box 1.15.0 versijoje">
+
+[Žymės parinktys](/configuration/shared/tag-options/) palaikomos.
+
+</Callout>
 
 **Privaloma**
 
@@ -73,7 +81,7 @@ Palaikoma tik Linux sistemoje su įjungtu `auto_redirect`.
 ```json
 {
   "action": "bypass",
-  "outbound": "",
+  "outbound": "", // arba {}
 
   ... // route-options laukai
 }
@@ -86,6 +94,12 @@ jei nurodytas `outbound`, veikimas sutampa su `route`;
 kitu atveju taisyklė praleidžiama.
 
 #### outbound
+
+<Callout type="info" title="Pakeitimai sing-box 1.15.0 versijoje">
+
+[Žymės parinktys](/configuration/shared/tag-options/) palaikomos.
+
+</Callout>
 
 Tikslinio išeinančiojo ryšio žymė.
 

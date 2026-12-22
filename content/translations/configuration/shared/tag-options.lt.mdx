@@ -1,0 +1,33 @@
+---
+title: Žymės parinktys
+---
+
+<Callout type="info" title="Nuo sing-box 1.15.0" />
+
+Žymės parinktis galima nurodyti ten, kur naudojamas išeinantysis ryšys arba galinis taškas,
+pakeičiant jo žymę objektu.
+
+### Struktūra [#structure]
+
+```json
+{
+  "tag": "",
+
+  ... // Žymės parinktys
+}
+```
+
+### Laukai [#fields]
+
+#### tag
+
+**Privaloma**
+
+Išeinančiojo ryšio arba galinio taško žymė.
+
+### Išeinantysis ryšys / galinis taškas [#outboundendpoints]
+
+| Tipas       | Žymės parinktys                                            |
+|-------------|------------------------------------------------------------|
+| `wireguard` | [WireGuard](/configuration/endpoint/wireguard/#tag-options) |
+| `tailscale` | [Tailscale](/configuration/endpoint/tailscale/#tag-options) |

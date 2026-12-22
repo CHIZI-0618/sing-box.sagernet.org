@@ -2,6 +2,12 @@
 title: Clash API
 ---
 
+<Callout type="info" title="การเปลี่ยนแปลงใน sing-box 1.15.0">
+
+- ⚠️ [external_ui_download_detour](#external_ui_download_detour)
+
+</Callout>
+
 <Callout type="info" title="การเปลี่ยนแปลงใน sing-box 1.10.0">
 
 - ➕ [access_control_allow_origin](#access_control_allow_origin)
@@ -29,7 +35,7 @@ title: Clash API
   "external_controller": "127.0.0.1:9090",
   "external_ui": "",
   "external_ui_download_url": "",
-  "external_ui_download_detour": "",
+  "external_ui_download_detour": "", // หรือ {}
   "secret": "",
   "default_mode": "",
   "access_control_allow_origin": [],
@@ -98,6 +104,12 @@ URL ดาวน์โหลดไฟล์ ZIP สำหรับ UI ภาย�
 จะใช้ `https://github.com/MetaCubeX/Yacd-meta/archive/gh-pages.zip` หากว่างเปล่า
 
 #### external_ui_download_detour
+
+<Callout type="info" title="การเปลี่ยนแปลงใน sing-box 1.15.0">
+
+รองรับ[ตัวเลือกแท็ก](/configuration/shared/tag-options/)
+
+</Callout>
 
 tag ของ outbound ที่ใช้ดาวน์โหลด UI ภายนอก
 

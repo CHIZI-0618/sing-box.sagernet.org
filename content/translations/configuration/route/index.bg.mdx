@@ -2,6 +2,12 @@
 title: Маршрутизиране
 ---
 
+<Callout type="info" title="Промени в sing-box 1.15.0">
+
+- ⚠️ [final](#final)
+
+</Callout>
+
 <Callout type="info" title="Промени в sing-box 1.14.0">
 
 - ➕ [default_http_client](#default_http_client)
@@ -42,7 +48,7 @@ title: Маршрутизиране
   "route": {
     "rules": [],
     "rule_set": [],
-    "final": "",
+    "final": "", // или {}
     "auto_detect_interface": false,
     "override_android_vpn": false,
     "default_interface": "",
@@ -82,6 +88,12 @@ title: Маршрутизиране
 Списък с [набори от правила](/configuration/rule-set/).
 
 #### final
+
+<Callout type="info" title="Промени в sing-box 1.15.0">
+
+Поддържат се [опции на етикета](/configuration/shared/tag-options/).
+
+</Callout>
 
 Етикет на изходящата връзка по подразбиране. Ако е празно, се използва първата изходяща връзка.
 

@@ -4,7 +4,13 @@ title: Tailscale
 
 <Callout type="info" title="การเปลี่ยนแปลงใน sing-box 1.15.0">
 
+- ➕ [derp_dialer](#derp_dialer)
+- ➕ [derp_region](#derp_region)
+- ➕ [derp_servers](#derp_servers)
+- ➕ [disable_control_derp_servers](#disable_control_derp_servers)
+- ➕ [wireguard_dialer](#wireguard_dialer)
 - ➕ [on_demand](#on_demand)
+- ➕ [ตัวเลือกแท็ก](#tag-options)
 
 </Callout>
 
@@ -44,6 +50,11 @@ title: Tailscale
   "advertise_routes": [],
   "advertise_exit_node": false,
   "advertise_tags": [],
+  "derp_dialer": {},
+  "derp_region": 0,
+  "derp_servers": [],
+  "disable_control_derp_servers": false,
+  "wireguard_dialer": {},
   "listen_port": 0,
   "relay_server_port": 0,
   "relay_server_static_endpoints": [],
@@ -136,6 +147,48 @@ URL ของเซิร์ฟเวอร์ประสานงาน
 แท็กที่จะประกาศสำหรับโหนดนี้เพื่อวัตถุประสงค์ในการบังคับใช้ ACL
 
 ตัวอย่าง: `["tag:server"]`
+
+#### derp_dialer
+
+<Callout type="info" title="ตั้งแต่ sing-box 1.15.0" />
+
+[ฟิลด์ Dial](/configuration/shared/dial/) ที่ใช้เชื่อมต่อไปยังเซิร์ฟเวอร์ DERP
+
+`detour` ต้องใช้ `derp_region` หรือ `derp_servers`
+
+#### derp_region
+
+<Callout type="info" title="ตั้งแต่ sing-box 1.15.0" />
+
+รหัสของภูมิภาค DERP ที่จะใช้เป็นภูมิภาคหลัก
+
+ค่าเริ่มต้นจะใช้ภูมิภาคที่ใกล้ที่สุด
+
+ขัดแย้งกับ `derp_servers` และ `disable_control_derp_servers`
+
+#### derp_servers
+
+<Callout type="info" title="ตั้งแต่ sing-box 1.15.0" />
+
+เซิร์ฟเวอร์ DERP แบบกำหนดเองที่จะใช้เป็นภูมิภาคหลัก
+
+ดูโครงสร้างที่[derp_servers](/configuration/inbound/tailcat/#derp_servers) ในขาเข้า Tailcat
+
+โหนดอื่นจะเข้าถึงโหนดนี้ผ่าน DERP ได้ก็ต่อเมื่อกำหนดค่าเซิร์ฟเวอร์เดียวกันไว้
+
+#### disable_control_derp_servers
+
+<Callout type="info" title="ตั้งแต่ sing-box 1.15.0" />
+
+ละเว้นภูมิภาค DERP ที่เซิร์ฟเวอร์ประสานงานให้มา
+
+#### wireguard_dialer
+
+<Callout type="info" title="ตั้งแต่ sing-box 1.15.0" />
+
+[ฟิลด์ Dial](/configuration/shared/dial/) ที่ใช้สำหรับการเชื่อมต่อโดยตรงไปยังโหนดอื่น
+
+`detour` ขัดแย้งกับ `listen_port` และ `relay_server_port`
 
 #### listen_port
 
@@ -240,6 +293,22 @@ URL ของเซิร์ฟเวอร์ประสานงาน
 </Callout>
 
 ดูรายละเอียดที่[ฟิลด์ Dial](/configuration/shared/dial/)
+
+### ตัวเลือกแท็ก [#tag-options]
+
+<Callout type="info" title="ตั้งแต่ sing-box 1.15.0" />
+
+ดูวิธีใช้งานที่[ตัวเลือกแท็ก](/configuration/shared/tag-options/)
+
+```json
+{
+  "exit_node": ""
+}
+```
+
+#### exit_node
+
+ชื่อหรือที่อยู่ IP ของโหนดออกที่ต้องการใช้งาน
 
 ### การยืนยันตัวตนแบบโต้ตอบ [#interactive-authentication]
 

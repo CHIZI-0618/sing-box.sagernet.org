@@ -4,6 +4,7 @@ title: Поля подключения
 
 <Callout type="info" title="Изменения в sing-box 1.15.0">
 
+- ⚠️ [detour](#detour)
 - ⚠️ [inet4_bind_address](#inet4_bind_address)
 - ⚠️ [inet6_bind_address](#inet6_bind_address)
 
@@ -46,7 +47,7 @@ title: Поля подключения
 
 ```json
 {
-  "detour": "",
+  "detour": "", // или {}
   "bind_interface": "",
   "inet4_bind_address": "",
   "inet6_bind_address": "",
@@ -83,6 +84,12 @@ title: Поля подключения
 ### Поля [#fields]
 
 #### detour
+
+<Callout type="info" title="Изменения в sing-box 1.15.0">
+
+Поддерживаются [параметры тега](/configuration/shared/tag-options/).
+
+</Callout>
 
 Тег вышестоящего исходящего.
 

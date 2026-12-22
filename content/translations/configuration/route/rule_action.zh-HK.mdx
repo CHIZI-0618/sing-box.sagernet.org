@@ -4,6 +4,8 @@ title: 規則動作
 
 <Callout type="info" title="sing-box 1.15.0 中的更改">
 
+- ⚠️ [route.outbound](#outbound)
+- ⚠️ [bypass.outbound](#outbound-1)
 - ➕ [resolve.route_only](#route_only)
 - ⚠️ [tls_fragment](#tls_fragment)
 - ⏳ [tls_record_fragment](#tls_record_fragment)
@@ -44,7 +46,7 @@ title: 規則動作
 ```json
 {
   "action": "route", // 預設
-  "outbound": "",
+  "outbound": "", // 或 {}
  
   ... // route-options 欄位
 }
@@ -53,6 +55,12 @@ title: 規則動作
 `route` 沿用傳統規則的行為，將連接路由至指定的出站。
 
 #### outbound
+
+<Callout type="info" title="sing-box 1.15.0 中的更改">
+
+支援[標籤選項](/configuration/shared/tag-options/)。
+
+</Callout>
 
 **必填**
 
@@ -73,7 +81,7 @@ title: 規則動作
 ```json
 {
   "action": "bypass",
-  "outbound": "",
+  "outbound": "", // 或 {}
 
   ... // route-options 欄位
 }
@@ -84,6 +92,12 @@ title: 規則動作
 對於非 auto redirect 連接及已建立的連接，如已指定 `outbound`，行為與 `route` 相同；否則將略過此規則。
 
 #### outbound
+
+<Callout type="info" title="sing-box 1.15.0 中的更改">
+
+支援[標籤選項](/configuration/shared/tag-options/)。
+
+</Callout>
 
 目標出站的標籤。
 

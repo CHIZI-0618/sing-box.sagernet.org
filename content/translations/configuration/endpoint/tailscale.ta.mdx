@@ -4,7 +4,13 @@ title: Tailscale
 
 <Callout type="info" title="sing-box 1.15.0 இல் மாற்றங்கள்">
 
+- ➕ [derp_dialer](#derp_dialer)
+- ➕ [derp_region](#derp_region)
+- ➕ [derp_servers](#derp_servers)
+- ➕ [disable_control_derp_servers](#disable_control_derp_servers)
+- ➕ [wireguard_dialer](#wireguard_dialer)
 - ➕ [on_demand](#on_demand)
+- ➕ [குறிச்சொல் விருப்பங்கள்](#tag-options)
 
 </Callout>
 
@@ -44,6 +50,11 @@ title: Tailscale
   "advertise_routes": [],
   "advertise_exit_node": false,
   "advertise_tags": [],
+  "derp_dialer": {},
+  "derp_region": 0,
+  "derp_servers": [],
+  "disable_control_derp_servers": false,
+  "wireguard_dialer": {},
   "listen_port": 0,
   "relay_server_port": 0,
   "relay_server_static_endpoints": [],
@@ -136,6 +147,48 @@ iOS, tvOS மற்றும் Android இல் இயல்புநிலை
 ACL அமலாக்க நோக்கங்களுக்காக இந்த முனைக்கு விளம்பரப்படுத்த வேண்டிய குறிச்சொற்கள்.
 
 எடுத்துக்காட்டு: `["tag:server"]`
+
+#### derp_dialer
+
+<Callout type="info" title="sing-box 1.15.0 முதல்" />
+
+DERP சர்வர்களுடன் இணைக்கப் பயன்படும் [டயல் புலங்கள்](/configuration/shared/dial/).
+
+`detour` க்கு `derp_region` அல்லது `derp_servers` தேவை.
+
+#### derp_region
+
+<Callout type="info" title="sing-box 1.15.0 முதல்" />
+
+முகப்புப் பகுதியாகப் பயன்படுத்த வேண்டிய DERP பகுதியின் ஐடி.
+
+இயல்புநிலையாக அருகிலுள்ள பகுதி பயன்படுத்தப்படும்.
+
+`derp_servers` மற்றும் `disable_control_derp_servers` உடன் முரண்படுகிறது.
+
+#### derp_servers
+
+<Callout type="info" title="sing-box 1.15.0 முதல்" />
+
+முகப்புப் பகுதியாகப் பயன்படுத்த வேண்டிய தனிப்பயன் DERP சர்வர்கள்.
+
+கட்டமைப்புக்கு Tailcat உள்வரும் அமைப்பில் உள்ள [derp_servers](/configuration/inbound/tailcat/#derp_servers) ஐப் பார்க்கவும்.
+
+பிற முனைகளில் அதே சர்வர்கள் உள்ளமைக்கப்பட்டிருந்தால் மட்டுமே அவை DERP வழியாக இந்த முனையை அடைய முடியும்.
+
+#### disable_control_derp_servers
+
+<Callout type="info" title="sing-box 1.15.0 முதல்" />
+
+ஒருங்கிணைப்பு சர்வர் வழங்கும் DERP பகுதிகளைப் புறக்கணி.
+
+#### wireguard_dialer
+
+<Callout type="info" title="sing-box 1.15.0 முதல்" />
+
+பிற முனைகளுடனான நேரடி இணைப்புகளுக்குப் பயன்படும் [டயல் புலங்கள்](/configuration/shared/dial/).
+
+`detour` ஆனது `listen_port` மற்றும் `relay_server_port` உடன் முரண்படுகிறது.
 
 #### listen_port
 
@@ -240,6 +293,22 @@ Tailscale எண்ட்பாயின்ட்களில் உள்ள �
 </Callout>
 
 விவரங்களுக்கு [டயல் புலங்கள்](/configuration/shared/dial/) ஐப் பார்க்கவும்.
+
+### குறிச்சொல் விருப்பங்கள் [#tag-options]
+
+<Callout type="info" title="sing-box 1.15.0 முதல்" />
+
+பயன்பாட்டிற்கு [குறிச்சொல் விருப்பங்கள்](/configuration/shared/tag-options/) ஐப் பார்க்கவும்.
+
+```json
+{
+  "exit_node": ""
+}
+```
+
+#### exit_node
+
+பயன்படுத்த வேண்டிய வெளியேறும் முனையின் பெயர் அல்லது IP முகவரி.
 
 ### ஊடாடும் அங்கீகாரம் [#interactive-authentication]
 

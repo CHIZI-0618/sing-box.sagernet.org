@@ -4,7 +4,10 @@ title: WireGuard
 
 <Callout type="info" title="Thay đổi trong sing-box 1.15.0">
 
+- ➕ [peers.tag](#peerstag)
+- ⏳ [peers.allowed_ips](#peersallowed_ips)
 - ➕ [on_demand](#on_demand)
+- ➕ [Tùy chọn tag](#tag-options)
 
 </Callout>
 
@@ -31,13 +34,16 @@ title: WireGuard
   "listen_port": 10000,
   "peers": [
     {
+      "tag": "",
       "address": "127.0.0.1",
       "port": 10001,
       "public_key": "",
       "pre_shared_key": "",
-      "allowed_ips": [],
       "persistent_keepalive_interval": 0,
-      "reserved": [0, 0, 0]
+      "reserved": [0, 0, 0],
+
+      // Không còn khuyến nghị sử dụng
+      "allowed_ips": []
     }
   ],
 
@@ -99,6 +105,14 @@ hoặc `sing-box generate wg-keypair`.
 
 Danh sách các peer WireGuard.
 
+#### peers.tag
+
+<Callout type="info" title="Kể từ sing-box 1.15.0" />
+
+Tag của peer.
+
+Xung đột với `allowed_ips`.
+
 #### peers.address
 
 Địa chỉ peer WireGuard.
@@ -119,7 +133,12 @@ Khóa chia sẻ trước của peer WireGuard.
 
 #### peers.allowed_ips
 
-**Bắt buộc**
+<Callout type="error" title="Ngừng hỗ trợ trong sing-box 1.15.0">
+
+`allowed_ips` đã ngừng hỗ trợ và sẽ bị xóa trong sing-box 1.17.0,
+xem [Di chuyển](/migration/#migrate-wireguard-allowed-ips).
+
+</Callout>
 
 Các IP được phép của WireGuard.
 
@@ -152,3 +171,21 @@ Xem [Trường UDP NAT](/configuration/shared/udp-nat/) để biết chi tiết.
 ### Trường Dial [#dial-fields]
 
 Xem [Trường Dial](/configuration/shared/dial/) để biết chi tiết.
+
+### Tùy chọn tag [#tag-options]
+
+<Callout type="info" title="Kể từ sing-box 1.15.0" />
+
+Xem [Tùy chọn tag](/configuration/shared/tag-options/) để biết cách sử dụng.
+
+```json
+{
+  "peer": ""
+}
+```
+
+#### peer
+
+Tag của peer sẽ sử dụng.
+
+Mặc định sử dụng peer đầu tiên.

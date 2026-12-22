@@ -4,6 +4,8 @@ title: Regelactie
 
 <Callout type="info" title="Wijzigingen in sing-box 1.15.0">
 
+- ⚠️ [route.outbound](#outbound)
+- ⚠️ [bypass.outbound](#outbound-1)
 - ➕ [resolve.route_only](#route_only)
 - ⚠️ [tls_fragment](#tls_fragment)
 - ⏳ [tls_record_fragment](#tls_record_fragment)
@@ -44,7 +46,7 @@ title: Regelactie
 ```json
 {
   "action": "route", // standaard
-  "outbound": "",
+  "outbound": "", // of {}
  
   ... // route-options-velden
 }
@@ -53,6 +55,12 @@ title: Regelactie
 `route` neemt het klassieke regelgedrag over om de verbinding naar de opgegeven outbound te routeren.
 
 #### outbound
+
+<Callout type="info" title="Wijzigingen in sing-box 1.15.0">
+
+[Tagopties](/configuration/shared/tag-options/) worden ondersteund.
+
+</Callout>
 
 **Vereist**
 
@@ -73,7 +81,7 @@ Alleen ondersteund op Linux wanneer `auto_redirect` is ingeschakeld.
 ```json
 {
   "action": "bypass",
-  "outbound": "",
+  "outbound": "", // of {}
 
   ... // route-options-velden
 }
@@ -86,6 +94,12 @@ is het gedrag gelijk aan `route` als `outbound` is opgegeven;
 anders wordt de regel overgeslagen.
 
 #### outbound
+
+<Callout type="info" title="Wijzigingen in sing-box 1.15.0">
+
+[Tagopties](/configuration/shared/tag-options/) worden ondersteund.
+
+</Callout>
 
 Tag van de doeloutbound.
 

@@ -1,0 +1,33 @@
+---
+title: Options d’étiquette
+---
+
+<Callout type="info" title="Depuis sing-box 1.15.0" />
+
+Les options d’étiquette peuvent être indiquées là où un sortant ou un point de terminaison est utilisé,
+en remplaçant son étiquette par un objet.
+
+### Structure
+
+```json
+{
+  "tag": "",
+
+  ... // Options d’étiquette
+}
+```
+
+### Champs [#fields]
+
+#### tag
+
+**Obligatoire**
+
+L’étiquette du sortant ou du point de terminaison.
+
+### Sortants/Points de terminaison [#outboundendpoints]
+
+| Type        | Options d’étiquette                                        |
+|-------------|------------------------------------------------------------|
+| `wireguard` | [WireGuard](/configuration/endpoint/wireguard/#tag-options) |
+| `tailscale` | [Tailscale](/configuration/endpoint/tailscale/#tag-options) |

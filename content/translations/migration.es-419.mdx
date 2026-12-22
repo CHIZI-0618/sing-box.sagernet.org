@@ -126,6 +126,87 @@ y [`tls_fragment`](/configuration/route/rule_action/#tls_fragment).
 - Para HTTP/2, copia el valor de `stream_receive_window` a `connection_receive_window` y luego reduce `stream_receive_window` a la mitad.
 - Para QUIC, cambia el nombre de `quic_session_receive_window` a `connection_receive_window`.
 
+### Migrar las IP permitidas de WireGuard [#migrate-wireguard-allowed-ips]
+
+Desde sing-box 1.15.0, los pares de WireGuard se seleccionan con la
+opción de etiqueta [peer](/configuration/endpoint/wireguard/#peer) en lugar de `allowed_ips`.
+
+Elimina `allowed_ips` de los pares. Para usar pares distintos del primero,
+configura `tag` en ellos y especifica la opción de etiqueta `peer`.
+
+<Tabs items={["Obsoleto", "Migrado"]}>
+<Tab value="Obsoleto">
+
+```json
+{
+  "endpoints": [
+    {
+      "type": "wireguard",
+      "tag": "wg-ep",
+      "peers": [
+        {
+          "public_key": "",
+          "allowed_ips": ["10.1.0.0/16"]
+        },
+        {
+          "public_key": "",
+          "allowed_ips": ["10.2.0.0/16"]
+        }
+      ]
+    }
+  ],
+  "route": {
+    "rules": [
+      {
+        "ip_cidr": ["10.1.0.0/16", "10.2.0.0/16"],
+        "outbound": "wg-ep"
+      }
+    ]
+  }
+}
+```
+
+</Tab>
+<Tab value="Migrado">
+
+```json
+{
+  "endpoints": [
+    {
+      "type": "wireguard",
+      "tag": "wg-ep",
+      "peers": [
+        {
+          "public_key": ""
+        },
+        {
+          "tag": "b",
+          "public_key": ""
+        }
+      ]
+    }
+  ],
+  "route": {
+    "rules": [
+      {
+        "ip_cidr": "10.1.0.0/16",
+        "outbound": "wg-ep"
+      },
+      {
+        "ip_cidr": "10.2.0.0/16",
+        "outbound": {
+          "tag": "wg-ep",
+          "peer": "b"
+        }
+      }
+    ]
+  }
+}
+```
+
+</Tab>
+</Tabs>
+
 ## 1.14.0
 
 ### Migrar los datos del cliente independiente de macOS [#migrate-the-macos-standalone-client-data]

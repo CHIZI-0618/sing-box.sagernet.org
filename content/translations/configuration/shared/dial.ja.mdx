@@ -4,6 +4,7 @@ title: ダイヤルフィールド
 
 <Callout type="info" title="sing-box 1.15.0での変更">
 
+- ⚠️ [detour](#detour)
 - ⚠️ [inet4_bind_address](#inet4_bind_address)
 - ⚠️ [inet6_bind_address](#inet6_bind_address)
 
@@ -46,7 +47,7 @@ title: ダイヤルフィールド
 
 ```json
 {
-  "detour": "",
+  "detour": "", // または {}
   "bind_interface": "",
   "inet4_bind_address": "",
   "inet6_bind_address": "",
@@ -83,6 +84,12 @@ title: ダイヤルフィールド
 ### フィールド
 
 #### detour
+
+<Callout type="info" title="sing-box 1.15.0での変更">
+
+[タグオプション](/configuration/shared/tag-options/)がサポートされています。
+
+</Callout>
 
 上流アウトバウンドのタグ。
 

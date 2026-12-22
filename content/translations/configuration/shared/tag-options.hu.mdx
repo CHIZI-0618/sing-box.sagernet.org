@@ -1,0 +1,33 @@
+---
+title: Címkebeállítások
+---
+
+<Callout type="info" title="A sing-box 1.15.0 verziója óta" />
+
+Címkebeállításokat ott lehet megadni, ahol egy outboundot vagy végpontot használnak,
+úgy, hogy a címkéjét egy objektumra cseréljük.
+
+### Szerkezet [#structure]
+
+```json
+{
+  "tag": "",
+
+  ... // Címkebeállítások
+}
+```
+
+### Mezők [#fields]
+
+#### tag
+
+**Kötelező**
+
+Az outbound vagy végpont címkéje.
+
+### Kimenő kapcsolatok/végpontok [#outboundendpoints]
+
+| Típus       | Címkebeállítások                                           |
+|-------------|------------------------------------------------------------|
+| `wireguard` | [WireGuard](/configuration/endpoint/wireguard/#tag-options) |
+| `tailscale` | [Tailscale](/configuration/endpoint/tailscale/#tag-options) |

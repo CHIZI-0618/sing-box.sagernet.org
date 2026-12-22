@@ -126,6 +126,87 @@ title: การย้ายระบบ
 - สำหรับ HTTP/2 ให้คัดลอกค่าของ `stream_receive_window` ไปยัง `connection_receive_window` แล้วลดค่า `stream_receive_window` ลงครึ่งหนึ่ง
 - สำหรับ QUIC ให้เปลี่ยนชื่อ `quic_session_receive_window` เป็น `connection_receive_window`
 
+### ย้าย IP ที่อนุญาตของ WireGuard [#migrate-wireguard-allowed-ips]
+
+ตั้งแต่ sing-box 1.15.0 เพียร์ของ WireGuard จะถูกเลือกด้วย
+ตัวเลือกแท็ก [peer](/configuration/endpoint/wireguard/#peer) แทน `allowed_ips`
+
+ให้ลบ `allowed_ips` ออกจากเพียร์ หากต้องการใช้เพียร์อื่นนอกเหนือจากเพียร์แรก
+ให้ตั้งค่า `tag` ให้เพียร์เหล่านั้นและระบุตัวเลือกแท็ก `peer`
+
+<Tabs items={["เลิกใช้แล้ว", "หลังย้ายระบบ"]}>
+<Tab value="เลิกใช้แล้ว">
+
+```json
+{
+  "endpoints": [
+    {
+      "type": "wireguard",
+      "tag": "wg-ep",
+      "peers": [
+        {
+          "public_key": "",
+          "allowed_ips": ["10.1.0.0/16"]
+        },
+        {
+          "public_key": "",
+          "allowed_ips": ["10.2.0.0/16"]
+        }
+      ]
+    }
+  ],
+  "route": {
+    "rules": [
+      {
+        "ip_cidr": ["10.1.0.0/16", "10.2.0.0/16"],
+        "outbound": "wg-ep"
+      }
+    ]
+  }
+}
+```
+
+</Tab>
+<Tab value="หลังย้ายระบบ">
+
+```json
+{
+  "endpoints": [
+    {
+      "type": "wireguard",
+      "tag": "wg-ep",
+      "peers": [
+        {
+          "public_key": ""
+        },
+        {
+          "tag": "b",
+          "public_key": ""
+        }
+      ]
+    }
+  ],
+  "route": {
+    "rules": [
+      {
+        "ip_cidr": "10.1.0.0/16",
+        "outbound": "wg-ep"
+      },
+      {
+        "ip_cidr": "10.2.0.0/16",
+        "outbound": {
+          "tag": "wg-ep",
+          "peer": "b"
+        }
+      }
+    ]
+  }
+}
+```
+
+</Tab>
+</Tabs>
+
 ## 1.14.0
 
 ### ย้ายข้อมูลไคลเอนต์สแตนด์อโลนสำหรับ macOS [#migrate-the-macos-standalone-client-data]

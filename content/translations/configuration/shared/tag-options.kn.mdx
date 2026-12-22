@@ -1,0 +1,33 @@
+---
+title: ಟ್ಯಾಗ್ ಆಯ್ಕೆಗಳು
+---
+
+<Callout type="info" title="sing-box 1.15.0 ರಿಂದ" />
+
+ಔಟ್‌ಬೌಂಡ್ ಅಥವಾ ಎಂಡ್‌ಪಾಯಿಂಟ್ ಬಳಸಲಾಗುವಲ್ಲಿ,
+ಅದರ ಟ್ಯಾಗ್ ಅನ್ನು ಆಬ್ಜೆಕ್ಟ್‌ನೊಂದಿಗೆ ಬದಲಾಯಿಸುವ ಮೂಲಕ ಟ್ಯಾಗ್ ಆಯ್ಕೆಗಳನ್ನು ನಿರ್ದಿಷ್ಟಪಡಿಸಬಹುದು.
+
+### ರಚನೆ [#structure]
+
+```json
+{
+  "tag": "",
+
+  ... // ಟ್ಯಾಗ್ ಆಯ್ಕೆಗಳು
+}
+```
+
+### ಕ್ಷೇತ್ರಗಳು [#fields]
+
+#### tag
+
+**ಅಗತ್ಯವಿದೆ**
+
+ಔಟ್‌ಬೌಂಡ್ ಅಥವಾ ಎಂಡ್‌ಪಾಯಿಂಟ್‌ನ ಟ್ಯಾಗ್.
+
+### ಔಟ್‌ಬೌಂಡ್/ಎಂಡ್‌ಪಾಯಿಂಟ್‌ಗಳು [#outboundendpoints]
+
+| ಪ್ರಕಾರ | ಟ್ಯಾಗ್ ಆಯ್ಕೆಗಳು |
+|---|---|
+| `wireguard` | [WireGuard](/configuration/endpoint/wireguard/#tag-options) |
+| `tailscale` | [Tailscale](/configuration/endpoint/tailscale/#tag-options) |

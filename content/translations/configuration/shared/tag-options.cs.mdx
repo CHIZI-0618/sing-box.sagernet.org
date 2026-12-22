@@ -1,0 +1,33 @@
+---
+title: Volby tagu
+---
+
+<Callout type="info" title="Od sing-box 1.15.0" />
+
+Volby tagu lze zadat všude, kde se používá odchozí spojení nebo koncový bod,
+nahrazením jeho tagu objektem.
+
+### Struktura [#structure]
+
+```json
+{
+  "tag": "",
+
+  ... // Volby tagu
+}
+```
+
+### Pole [#fields]
+
+#### tag
+
+**Povinné**
+
+Tag odchozího spojení nebo koncového bodu.
+
+### Odchozí spojení/koncové body [#outboundendpoints]
+
+| Typ | Volby tagu |
+|---|---|
+| `wireguard` | [WireGuard](/configuration/endpoint/wireguard/#tag-options) |
+| `tailscale` | [Tailscale](/configuration/endpoint/tailscale/#tag-options) |

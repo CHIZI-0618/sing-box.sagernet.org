@@ -4,6 +4,8 @@ title: Azione della regola
 
 <Callout type="info" title="Modifiche in sing-box 1.15.0">
 
+- ⚠️ [route.outbound](#outbound)
+- ⚠️ [bypass.outbound](#outbound-1)
 - ➕ [resolve.route_only](#route_only)
 - ⚠️ [tls_fragment](#tls_fragment)
 - ⏳ [tls_record_fragment](#tls_record_fragment)
@@ -44,7 +46,7 @@ title: Azione della regola
 ```json
 {
   "action": "route", // predefinito
-  "outbound": "",
+  "outbound": "", // oppure {}
  
   ... // Campi di route-options
 }
@@ -53,6 +55,12 @@ title: Azione della regola
 `route` eredita il comportamento classico delle regole di instradamento della connessione verso l’outbound specificato.
 
 #### outbound
+
+<Callout type="info" title="Modifiche in sing-box 1.15.0">
+
+Le [opzioni del tag](/configuration/shared/tag-options/) sono supportate.
+
+</Callout>
 
 **Obbligatorio**
 
@@ -73,7 +81,7 @@ Supportato solo su Linux con `auto_redirect` abilitato.
 ```json
 {
   "action": "bypass",
-  "outbound": "",
+  "outbound": "", // oppure {}
 
   ... // Campi di route-options
 }
@@ -86,6 +94,12 @@ se `outbound` è specificato, il comportamento è identico a `route`;
 in caso contrario, la regola viene saltata.
 
 #### outbound
+
+<Callout type="info" title="Modifiche in sing-box 1.15.0">
+
+Le [opzioni del tag](/configuration/shared/tag-options/) sono supportate.
+
+</Callout>
 
 Tag dell’outbound di destinazione.
 

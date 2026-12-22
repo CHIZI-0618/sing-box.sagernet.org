@@ -4,6 +4,8 @@ title: Szabályművelet
 
 <Callout type="info" title="Változások a sing-box 1.15.0 verziójában">
 
+- ⚠️ [route.outbound](#outbound)
+- ⚠️ [bypass.outbound](#outbound-1)
 - ➕ [resolve.route_only](#route_only)
 - ⚠️ [tls_fragment](#tls_fragment)
 - ⏳ [tls_record_fragment](#tls_record_fragment)
@@ -44,7 +46,7 @@ title: Szabályművelet
 ```json
 {
   "action": "route", // alapértelmezett
-  "outbound": "",
+  "outbound": "", // vagy {}
  
   ... // route-options mezők
 }
@@ -53,6 +55,12 @@ title: Szabályművelet
 A `route` örökli a klasszikus szabályviselkedést, amely a kapcsolatot a megadott outboundra irányítja.
 
 #### outbound
+
+<Callout type="info" title="Változások a sing-box 1.15.0 verziójában">
+
+A [címkebeállítások](/configuration/shared/tag-options/) támogatottak.
+
+</Callout>
 
 **Kötelező**
 
@@ -73,7 +81,7 @@ Csak Linux rendszeren támogatott, engedélyezett `auto_redirect` mellett.
 ```json
 {
   "action": "bypass",
-  "outbound": "",
+  "outbound": "", // vagy {}
 
   ... // route-options mezők
 }
@@ -86,6 +94,12 @@ ha az `outbound` meg van adva, a viselkedés megegyezik a `route` művelettel;
 ellenkező esetben a szabály kihagyásra kerül.
 
 #### outbound
+
+<Callout type="info" title="Változások a sing-box 1.15.0 verziójában">
+
+A [címkebeállítások](/configuration/shared/tag-options/) támogatottak.
+
+</Callout>
 
 A cél outbound címkéje.
 

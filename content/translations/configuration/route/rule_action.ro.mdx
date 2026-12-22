@@ -4,6 +4,8 @@ title: Acțiune de regulă
 
 <Callout type="info" title="Modificări în sing-box 1.15.0">
 
+- ⚠️ [route.outbound](#outbound)
+- ⚠️ [bypass.outbound](#outbound-1)
 - ➕ [resolve.route_only](#route_only)
 - ⚠️ [tls_fragment](#tls_fragment)
 - ⏳ [tls_record_fragment](#tls_record_fragment)
@@ -44,7 +46,7 @@ title: Acțiune de regulă
 ```json
 {
   "action": "route", // implicit
-  "outbound": "",
+  "outbound": "", // sau {}
  
   ... // Câmpuri route-options
 }
@@ -53,6 +55,12 @@ title: Acțiune de regulă
 `route` moștenește comportamentul clasic al regulii de rutare a conexiunii către ieșirea specificată.
 
 #### outbound
+
+<Callout type="info" title="Modificări în sing-box 1.15.0">
+
+Sunt acceptate [Opțiuni de etichetă](/configuration/shared/tag-options/).
+
+</Callout>
 
 **Obligatoriu**
 
@@ -73,7 +81,7 @@ Acceptat doar pe Linux cu `auto_redirect` activat.
 ```json
 {
   "action": "bypass",
-  "outbound": "",
+  "outbound": "", // sau {}
 
   ... // Câmpuri route-options
 }
@@ -86,6 +94,12 @@ dacă `outbound` este specificat, comportamentul este identic cu `route`;
 în caz contrar, regula va fi omisă.
 
 #### outbound
+
+<Callout type="info" title="Modificări în sing-box 1.15.0">
+
+Sunt acceptate [Opțiuni de etichetă](/configuration/shared/tag-options/).
+
+</Callout>
 
 Eticheta ieșirii țintă.
 

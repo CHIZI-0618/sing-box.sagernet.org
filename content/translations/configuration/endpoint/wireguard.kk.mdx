@@ -4,7 +4,10 @@ title: WireGuard
 
 <Callout type="info" title="sing-box 1.15.0 нұсқасындағы өзгерістер">
 
+- ➕ [peers.tag](#peerstag)
+- ⏳ [peers.allowed_ips](#peersallowed_ips)
 - ➕ [on_demand](#on_demand)
+- ➕ [Тег параметрлері](#tag-options)
 
 </Callout>
 
@@ -31,13 +34,16 @@ title: WireGuard
   "listen_port": 10000,
   "peers": [
     {
+      "tag": "",
       "address": "127.0.0.1",
       "port": 10001,
       "public_key": "",
       "pre_shared_key": "",
-      "allowed_ips": [],
       "persistent_keepalive_interval": 0,
-      "reserved": [0, 0, 0]
+      "reserved": [0, 0, 0],
+
+      // Ескірген
+      "allowed_ips": []
     }
   ],
 
@@ -99,6 +105,14 @@ echo "private key" | wg pubkey
 
 WireGuard пирлерінің тізімі.
 
+#### peers.tag
+
+<Callout type="info" title="sing-box 1.15.0 нұсқасынан бастап" />
+
+Пирдің тегі.
+
+`allowed_ips` өрісімен үйлеспейді.
+
 #### peers.address
 
 WireGuard пирінің мекенжайы.
@@ -119,7 +133,12 @@ WireGuard пирінің алдын ала ортақ кілті.
 
 #### peers.allowed_ips
 
-**Міндетті**
+<Callout type="error" title="sing-box 1.15.0 нұсқасында ескірді">
+
+`allowed_ips` ескірген және sing-box 1.17.0 нұсқасында жойылады;
+қараңыз: [Көшіру](/migration/#migrate-wireguard-allowed-ips).
+
+</Callout>
 
 WireGuard рұқсат етілген IP мекенжайлары.
 
@@ -152,3 +171,21 @@ WireGuard жұмыс ағындарының (workers) саны.
 ### Dial өрістері [#dial-fields]
 
 Толығырақ: [Dial өрістері](/configuration/shared/dial/).
+
+### Тег параметрлері [#tag-options]
+
+<Callout type="info" title="sing-box 1.15.0 нұсқасынан бастап" />
+
+Қолданылуы: [Тег параметрлері](/configuration/shared/tag-options/).
+
+```json
+{
+  "peer": ""
+}
+```
+
+#### peer
+
+Пайдаланылатын пирдің тегі.
+
+Әдепкі бойынша бірінші пир пайдаланылады.

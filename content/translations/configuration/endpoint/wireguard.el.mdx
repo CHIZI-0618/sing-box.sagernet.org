@@ -4,7 +4,10 @@ title: WireGuard
 
 <Callout type="info" title="Αλλαγές στο sing-box 1.15.0">
 
+- ➕ [peers.tag](#peerstag)
+- ⏳ [peers.allowed_ips](#peersallowed_ips)
 - ➕ [on_demand](#on_demand)
+- ➕ [Επιλογές ετικέτας](#tag-options)
 
 </Callout>
 
@@ -31,13 +34,16 @@ title: WireGuard
   "listen_port": 10000,
   "peers": [
     {
+      "tag": "",
       "address": "127.0.0.1",
       "port": 10001,
       "public_key": "",
       "pre_shared_key": "",
-      "allowed_ips": [],
       "persistent_keepalive_interval": 0,
-      "reserved": [0, 0, 0]
+      "reserved": [0, 0, 0],
+
+      // Παρωχημένο
+      "allowed_ips": []
     }
   ],
 
@@ -99,6 +105,14 @@ echo "private key" | wg pubkey
 
 Λίστα ομότιμων κόμβων (peers) WireGuard.
 
+#### peers.tag
+
+<Callout type="info" title="Από το sing-box 1.15.0" />
+
+Η ετικέτα του ομότιμου κόμβου.
+
+Έρχεται σε διένεξη με το `allowed_ips`.
+
 #### peers.address
 
 Διεύθυνση του ομότιμου κόμβου WireGuard.
@@ -119,7 +133,11 @@ echo "private key" | wg pubkey
 
 #### peers.allowed_ips
 
-**Υποχρεωτικό**
+<Callout type="error" title="Παρωχημένο στο sing-box 1.15.0">
+
+Το `allowed_ips` είναι παρωχημένο και θα αφαιρεθεί στο sing-box 1.17.0· δείτε [Μετεγκατάσταση](/migration/#migrate-wireguard-allowed-ips).
+
+</Callout>
 
 Επιτρεπόμενες IP του WireGuard.
 
@@ -152,3 +170,21 @@ Byte του δεσμευμένου πεδίου του WireGuard.
 ### Πεδία Dial [#dial-fields]
 
 Για λεπτομέρειες, ανατρέξτε στα [Πεδία Dial](/configuration/shared/dial/).
+
+### Επιλογές ετικέτας [#tag-options]
+
+<Callout type="info" title="Από το sing-box 1.15.0" />
+
+Για τη χρήση, ανατρέξτε στις [Επιλογές ετικέτας](/configuration/shared/tag-options/).
+
+```json
+{
+  "peer": ""
+}
+```
+
+#### peer
+
+Η ετικέτα του ομότιμου κόμβου που θα χρησιμοποιηθεί.
+
+Από προεπιλογή χρησιμοποιείται ο πρώτος ομότιμος κόμβος.

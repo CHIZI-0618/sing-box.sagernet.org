@@ -4,7 +4,13 @@ title: Tailscale
 
 <Callout type="info" title="sing-box 1.15.0 ನಲ್ಲಿ ಬದಲಾವಣೆಗಳು">
 
+- ➕ [derp_dialer](#derp_dialer)
+- ➕ [derp_region](#derp_region)
+- ➕ [derp_servers](#derp_servers)
+- ➕ [disable_control_derp_servers](#disable_control_derp_servers)
+- ➕ [wireguard_dialer](#wireguard_dialer)
 - ➕ [on_demand](#on_demand)
+- ➕ [ಟ್ಯಾಗ್ ಆಯ್ಕೆಗಳು](#tag-options)
 
 </Callout>
 
@@ -44,6 +50,11 @@ title: Tailscale
   "advertise_routes": [],
   "advertise_exit_node": false,
   "advertise_tags": [],
+  "derp_dialer": {},
+  "derp_region": 0,
+  "derp_servers": [],
+  "disable_control_derp_servers": false,
+  "wireguard_dialer": {},
   "listen_port": 0,
   "relay_server_port": 0,
   "relay_server_static_endpoints": [],
@@ -136,6 +147,48 @@ iOS, tvOS ಮತ್ತು Android ನಲ್ಲಿ ಡೀಫಾಲ್ಟ್ ಆ�
 ACL ಜಾರಿ ಉದ್ದೇಶಗಳಿಗಾಗಿ ಈ ನೋಡ್‌ಗಾಗಿ ಜಾಹೀರಾತು ಮಾಡಲು ಟ್ಯಾಗ್‌ಗಳು.
 
 ಉದಾಹರಣೆ: `["tag:server"]`
+
+#### derp_dialer
+
+<Callout type="info" title="sing-box 1.15.0 ರಿಂದ" />
+
+DERP ಸರ್ವರ್‌ಗಳಿಗೆ ಸಂಪರ್ಕಿಸಲು ಬಳಸುವ [ಡಯಲ್ ಕ್ಷೇತ್ರಗಳು](/configuration/shared/dial/).
+
+`detour` ಗೆ `derp_region` ಅಥವಾ `derp_servers` ಅಗತ್ಯವಿದೆ.
+
+#### derp_region
+
+<Callout type="info" title="sing-box 1.15.0 ರಿಂದ" />
+
+ಹೋಮ್ ಪ್ರದೇಶವಾಗಿ ಬಳಸಬೇಕಾದ DERP ಪ್ರದೇಶದ ID.
+
+ಡೀಫಾಲ್ಟ್ ಆಗಿ ಹತ್ತಿರದ ಪ್ರದೇಶವನ್ನು ಬಳಸಲಾಗುತ್ತದೆ.
+
+`derp_servers` ಮತ್ತು `disable_control_derp_servers` ಜೊತೆಗೆ ಸಂಘರ್ಷಿಸುತ್ತದೆ.
+
+#### derp_servers
+
+<Callout type="info" title="sing-box 1.15.0 ರಿಂದ" />
+
+ಹೋಮ್ ಪ್ರದೇಶವಾಗಿ ಬಳಸಬೇಕಾದ ಕಸ್ಟಮ್ DERP ಸರ್ವರ್‌ಗಳು.
+
+ರಚನೆಗಾಗಿ Tailcat ಇನ್‌ಬೌಂಡ್‌ನಲ್ಲಿ [derp_servers](/configuration/inbound/tailcat/#derp_servers) ನೋಡಿ.
+
+ಇತರ ನೋಡ್‌ಗಳು ಅದೇ ಸರ್ವರ್‌ಗಳನ್ನು ಕಾನ್ಫಿಗರ್ ಮಾಡಿದ್ದರೆ ಮಾತ್ರ DERP ಮೂಲಕ ಈ ನೋಡ್ ಅನ್ನು ತಲುಪಬಹುದು.
+
+#### disable_control_derp_servers
+
+<Callout type="info" title="sing-box 1.15.0 ರಿಂದ" />
+
+ಸಮನ್ವಯ ಸರ್ವರ್ ಒದಗಿಸಿದ DERP ಪ್ರದೇಶಗಳನ್ನು ನಿರ್ಲಕ್ಷಿಸಿ.
+
+#### wireguard_dialer
+
+<Callout type="info" title="sing-box 1.15.0 ರಿಂದ" />
+
+ಇತರ ನೋಡ್‌ಗಳಿಗೆ ನೇರ ಸಂಪರ್ಕಗಳಿಗಾಗಿ ಬಳಸುವ [ಡಯಲ್ ಕ್ಷೇತ್ರಗಳು](/configuration/shared/dial/).
+
+`detour` `listen_port` ಮತ್ತು `relay_server_port` ಜೊತೆಗೆ ಸಂಘರ್ಷಿಸುತ್ತದೆ.
 
 #### listen_port
 
@@ -240,6 +293,22 @@ Tailscale ಎಂಡ್‌ಪಾಯಿಂಟ್‌ಗಳಲ್ಲಿನ ಡಯಲ
 </Callout>
 
 ವಿವರಗಳಿಗಾಗಿ [ಡಯಲ್ ಕ್ಷೇತ್ರಗಳು](/configuration/shared/dial/) ನೋಡಿ.
+
+### ಟ್ಯಾಗ್ ಆಯ್ಕೆಗಳು [#tag-options]
+
+<Callout type="info" title="sing-box 1.15.0 ರಿಂದ" />
+
+ಬಳಕೆಗಾಗಿ [ಟ್ಯಾಗ್ ಆಯ್ಕೆಗಳು](/configuration/shared/tag-options/) ನೋಡಿ.
+
+```json
+{
+  "exit_node": ""
+}
+```
+
+#### exit_node
+
+ಬಳಸಬೇಕಾದ ಎಕ್ಸಿಟ್ ನೋಡ್ ಹೆಸರು ಅಥವಾ IP ವಿಳಾಸ.
 
 ### ಸಂವಾದಾತ್ಮಕ ದೃಢೀಕರಣ [#interactive-authentication]
 

@@ -202,7 +202,7 @@ Utilise ML-KEM comme échange de clés supplémentaire pour l’IKE SA ([RFC 937
 | `preferred` | Préfère l’échange de clés hybride et autorise l’échange de clés classique. |
 | `required`  | Exige l’échange de clés hybride. |
 
-Désactivé par défaut. Ce paramètre ne modifie pas les propositions ESP.
+Désactivé par défaut. Ce réglage ne modifie pas les propositions ESP.
 
 ### dpd_interval
 
@@ -251,7 +251,7 @@ Utilise une interface système.
 Nécessite des privilèges et ne doit pas entrer en conflit avec des interfaces système existantes.
 
 Le point de terminaison configure les adresses et le MTU de l’interface, mais n’installe ni
-routes ni paramètres DNS dans le système d’exploitation.
+routes ni réglages DNS dans le système d’exploitation.
 
 Si cette option est désactivée, sing-box utilise la pile réseau interne.
 

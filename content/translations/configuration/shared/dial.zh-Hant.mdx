@@ -4,6 +4,7 @@ title: 撥號欄位
 
 <Callout type="info" title="sing-box 1.15.0 中的變更">
 
+- ⚠️ [detour](#detour)
 - ⚠️ [inet4_bind_address](#inet4_bind_address)
 - ⚠️ [inet6_bind_address](#inet6_bind_address)
 
@@ -46,7 +47,7 @@ title: 撥號欄位
 
 ```json
 {
-  "detour": "",
+  "detour": "", // 或 {}
   "bind_interface": "",
   "inet4_bind_address": "",
   "inet6_bind_address": "",
@@ -83,6 +84,12 @@ title: 撥號欄位
 ### 欄位
 
 #### detour
+
+<Callout type="info" title="sing-box 1.15.0 中的變更">
+
+支援[標籤選項](/configuration/shared/tag-options/)。
+
+</Callout>
 
 上游出站的標籤。
 

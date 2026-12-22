@@ -4,6 +4,7 @@ title: Pole vytáčení
 
 <Callout type="info" title="Změny v sing-box 1.15.0">
 
+- ⚠️ [detour](#detour)
 - ⚠️ [inet4_bind_address](#inet4_bind_address)
 - ⚠️ [inet6_bind_address](#inet6_bind_address)
 
@@ -46,7 +47,7 @@ title: Pole vytáčení
 
 ```json
 {
-  "detour": "",
+  "detour": "", // nebo {}
   "bind_interface": "",
   "inet4_bind_address": "",
   "inet6_bind_address": "",
@@ -83,6 +84,12 @@ Pokud obsah obsahuje jen jednu položku, můžete vynechat závorky pole JSON []
 ### Pole [#fields]
 
 #### detour
+
+<Callout type="info" title="Změny v sing-box 1.15.0">
+
+[Volby tagu](/configuration/shared/tag-options/) jsou podporovány.
+
+</Callout>
 
 Tag nadřazeného odchozího spojení.
 

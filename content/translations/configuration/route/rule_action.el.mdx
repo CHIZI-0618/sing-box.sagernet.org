@@ -4,6 +4,8 @@ title: Ενέργεια κανόνα
 
 <Callout type="info" title="Αλλαγές στο sing-box 1.15.0">
 
+- ⚠️ [route.outbound](#outbound)
+- ⚠️ [bypass.outbound](#outbound-1)
 - ➕ [resolve.route_only](#route_only)
 - ⚠️ [tls_fragment](#tls_fragment)
 - ⏳ [tls_record_fragment](#tls_record_fragment)
@@ -44,7 +46,7 @@ title: Ενέργεια κανόνα
 ```json
 {
   "action": "route", // προεπιλογή
-  "outbound": "",
+  "outbound": "", // ή {}
  
   ... // Πεδία route-options
 }
@@ -53,6 +55,12 @@ title: Ενέργεια κανόνα
 Το `route` κληρονομεί την κλασική συμπεριφορά κανόνα δρομολόγησης της σύνδεσης στο καθορισμένο outbound.
 
 #### outbound
+
+<Callout type="info" title="Αλλαγές στο sing-box 1.15.0">
+
+Οι [επιλογές ετικέτας](/configuration/shared/tag-options/) υποστηρίζονται.
+
+</Callout>
 
 **Υποχρεωτικό**
 
@@ -73,7 +81,7 @@ title: Ενέργεια κανόνα
 ```json
 {
   "action": "bypass",
-  "outbound": "",
+  "outbound": "", // ή {}
 
   ... // Πεδία route-options
 }
@@ -84,6 +92,12 @@ title: Ενέργεια κανόνα
 Για συνδέσεις χωρίς `auto_redirect` και ήδη εγκαθιδρυμένες συνδέσεις, αν έχει καθοριστεί το `outbound`, η συμπεριφορά είναι ίδια με το `route`· διαφορετικά ο κανόνας παραλείπεται.
 
 #### outbound
+
+<Callout type="info" title="Αλλαγές στο sing-box 1.15.0">
+
+Οι [επιλογές ετικέτας](/configuration/shared/tag-options/) υποστηρίζονται.
+
+</Callout>
 
 Ετικέτα του outbound προορισμού.
 

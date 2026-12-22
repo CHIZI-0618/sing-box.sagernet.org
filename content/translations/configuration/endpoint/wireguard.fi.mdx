@@ -4,7 +4,10 @@ title: WireGuard
 
 <Callout type="info" title="Muutokset sing-box 1.15.0:ssa">
 
+- ➕ [peers.tag](#peerstag)
+- ⏳ [peers.allowed_ips](#peersallowed_ips)
 - ➕ [on_demand](#on_demand)
+- ➕ [Tunnisteasetukset](#tag-options)
 
 </Callout>
 
@@ -31,13 +34,16 @@ title: WireGuard
   "listen_port": 10000,
   "peers": [
     {
+      "tag": "",
       "address": "127.0.0.1",
       "port": 10001,
       "public_key": "",
       "pre_shared_key": "",
-      "allowed_ips": [],
       "persistent_keepalive_interval": 0,
-      "reserved": [0, 0, 0]
+      "reserved": [0, 0, 0],
+
+      // Vanhentunut
+      "allowed_ips": []
     }
   ],
 
@@ -99,6 +105,14 @@ tai komennolla `sing-box generate wg-keypair`.
 
 Luettelo WireGuard-vertaisista.
 
+#### peers.tag
+
+<Callout type="info" title="sing-box 1.15.0:sta alkaen" />
+
+Vertaisen tunniste.
+
+Ristiriidassa kentän `allowed_ips` kanssa.
+
 #### peers.address
 
 WireGuard-vertaisen osoite.
@@ -119,7 +133,12 @@ WireGuard-vertaisen esijaettu avain.
 
 #### peers.allowed_ips
 
-**Pakollinen**
+<Callout type="error" title="Vanhentunut sing-box 1.15.0:ssa">
+
+`allowed_ips` on vanhentunut ja poistetaan sing-box 1.17.0:ssa,
+katso [Siirtyminen](/migration/#migrate-wireguard-allowed-ips).
+
+</Callout>
 
 WireGuardin sallitut IP-osoitteet.
 
@@ -152,3 +171,21 @@ Katso lisätietoja kohdasta [UDP NAT -kentät](/configuration/shared/udp-nat/).
 ### Dial-kentät [#dial-fields]
 
 Katso lisätietoja kohdasta [Dial-kentät](/configuration/shared/dial/).
+
+### Tunnisteasetukset [#tag-options]
+
+<Callout type="info" title="sing-box 1.15.0:sta alkaen" />
+
+Katso käyttö kohdasta [Tunnisteasetukset](/configuration/shared/tag-options/).
+
+```json
+{
+  "peer": ""
+}
+```
+
+#### peer
+
+Käytettävän vertaisen tunniste.
+
+Oletuksena käytetään ensimmäistä vertaista.

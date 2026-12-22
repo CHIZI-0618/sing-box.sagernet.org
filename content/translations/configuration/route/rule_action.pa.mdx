@@ -4,6 +4,8 @@ title: ਨਿਯਮ ਐਕਸ਼ਨ
 
 <Callout type="info" title="sing-box 1.15.0 ਵਿੱਚ ਬਦਲਾਅ">
 
+- ⚠️ [route.outbound](#outbound)
+- ⚠️ [bypass.outbound](#outbound-1)
 - ➕ [resolve.route_only](#route_only)
 - ⚠️ [tls_fragment](#tls_fragment)
 - ⏳ [tls_record_fragment](#tls_record_fragment)
@@ -44,7 +46,7 @@ title: ਨਿਯਮ ਐਕਸ਼ਨ
 ```json
 {
   "action": "route", // ਪੂਰਵ-ਨਿਰਧਾਰਿਤ
-  "outbound": "",
+  "outbound": "", // ਜਾਂ {}
  
   ... // route-options ਫ਼ੀਲਡ
 }
@@ -53,6 +55,12 @@ title: ਨਿਯਮ ਐਕਸ਼ਨ
 `route` ਕਨੈਕਸ਼ਨ ਨੂੰ ਨਿਰਧਾਰਤ ਆਊਟਬਾਊਂਡ ਵੱਲ ਰੂਟ ਕਰਨ ਦੇ ਕਲਾਸਿਕ ਨਿਯਮ ਵਿਵਹਾਰ ਨੂੰ ਵਿਰਾਸਤ ਵਿੱਚ ਲੈਂਦਾ ਹੈ।
 
 #### outbound
+
+<Callout type="info" title="sing-box 1.15.0 ਵਿੱਚ ਬਦਲਾਅ">
+
+[ਟੈਗ ਵਿਕਲਪ](/configuration/shared/tag-options/) ਸਮਰਥਿਤ ਹਨ।
+
+</Callout>
 
 **ਲੋੜੀਂਦਾ**
 
@@ -73,7 +81,7 @@ title: ਨਿਯਮ ਐਕਸ਼ਨ
 ```json
 {
   "action": "bypass",
-  "outbound": "",
+  "outbound": "", // ਜਾਂ {}
 
   ... // route-options ਫ਼ੀਲਡ
 }
@@ -86,6 +94,12 @@ title: ਨਿਯਮ ਐਕਸ਼ਨ
 ਨਹੀਂ ਤਾਂ, ਨਿਯਮ ਨੂੰ ਛੱਡ ਦਿੱਤਾ ਜਾਵੇਗਾ।
 
 #### outbound
+
+<Callout type="info" title="sing-box 1.15.0 ਵਿੱਚ ਬਦਲਾਅ">
+
+[ਟੈਗ ਵਿਕਲਪ](/configuration/shared/tag-options/) ਸਮਰਥਿਤ ਹਨ।
+
+</Callout>
 
 ਟਾਰਗੇਟ ਆਊਟਬਾਊਂਡ ਦਾ ਟੈਗ।
 

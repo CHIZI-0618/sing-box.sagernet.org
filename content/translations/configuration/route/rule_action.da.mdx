@@ -4,6 +4,8 @@ title: Regelhandling
 
 <Callout type="info" title="Ændringer i sing-box 1.15.0">
 
+- ⚠️ [route.outbound](#outbound)
+- ⚠️ [bypass.outbound](#outbound-1)
 - ➕ [resolve.route_only](#route_only)
 - ⚠️ [tls_fragment](#tls_fragment)
 - ⏳ [tls_record_fragment](#tls_record_fragment)
@@ -44,7 +46,7 @@ title: Regelhandling
 ```json
 {
   "action": "route", // standard
-  "outbound": "",
+  "outbound": "", // eller {}
  
   ... // Felter for route-options
 }
@@ -53,6 +55,12 @@ title: Regelhandling
 `route` arver den klassiske regeladfærd, hvor forbindelsen routes til den angivne outbound.
 
 #### outbound
+
+<Callout type="info" title="Ændringer i sing-box 1.15.0">
+
+[Tag-indstillinger](/configuration/shared/tag-options/) understøttes.
+
+</Callout>
 
 **Påkrævet**
 
@@ -73,7 +81,7 @@ Understøttes kun på Linux med `auto_redirect` aktiveret.
 ```json
 {
   "action": "bypass",
-  "outbound": "",
+  "outbound": "", // eller {}
 
   ... // Felter for route-options
 }
@@ -86,6 +94,12 @@ er adfærden den samme som for `route`, hvis `outbound` er angivet;
 ellers springes reglen over.
 
 #### outbound
+
+<Callout type="info" title="Ændringer i sing-box 1.15.0">
+
+[Tag-indstillinger](/configuration/shared/tag-options/) understøttes.
+
+</Callout>
 
 Tag for mål-outbound.
 

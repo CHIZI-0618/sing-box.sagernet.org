@@ -1,0 +1,33 @@
+---
+title: Pilihan Tag
+---
+
+<Callout type="info" title="Sejak sing-box 1.15.0" />
+
+Pilihan tag boleh dinyatakan di mana outbound atau titik akhir digunakan,
+dengan menggantikan tagnya dengan objek.
+
+### Struktur [#structure]
+
+```json
+{
+  "tag": "",
+
+  ... // Pilihan Tag
+}
+```
+
+### Medan [#fields]
+
+#### tag
+
+**Wajib**
+
+Tag outbound atau titik akhir.
+
+### Outbound/Titik Akhir [#outboundendpoints]
+
+| Jenis       | Pilihan Tag                                                |
+|-------------|------------------------------------------------------------|
+| `wireguard` | [WireGuard](/configuration/endpoint/wireguard/#tag-options) |
+| `tailscale` | [Tailscale](/configuration/endpoint/tailscale/#tag-options) |

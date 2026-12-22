@@ -7,9 +7,9 @@ title: 迁移指南
 ### 迁移 TUN 协议栈 [#迁移-tun-stack]
 
 自 1.15.0 起，sing-tun 使用自有的 TCP/IP 协议栈，与此前的所有实现相比，峰值性能和能效大幅提升，内存占用显著降低。
-移除 `stack` 参数即可使用。
+移除 `stack` 选项即可使用。
 
-`stack` 参数自 sing-box 1.15.0 起废弃，并将在 sing-box 1.17.0 中被移除。
+`stack` 选项自 sing-box 1.15.0 起废弃，并将在 sing-box 1.17.0 中被移除。
 
 `with_gvisor` [构建标记](/installation/build-from-source/#构建标记)已不再默认启用；
 未包含该构建标记时配置 `gvisor` 或 `mixed` 将触发废弃警告并自动回退至 sing-tun 自有的 TCP/IP 协议栈。
@@ -123,6 +123,87 @@ title: 迁移指南
 
 - 对于 HTTP/2，将 `stream_receive_window` 的值复制到 `connection_receive_window`，然后将 `stream_receive_window` 减半。
 - 对于 QUIC，将 `quic_session_receive_window` 重命名为 `connection_receive_window`。
+
+### 迁移 WireGuard 允许的 IP [#migrate-wireguard-allowed-ips]
+
+自 sing-box 1.15.0 起，WireGuard 对等方通过
+[peer](/configuration/endpoint/wireguard/#peer) 标签选项而非 `allowed_ips` 选择。
+
+从对等方中移除 `allowed_ips`。要使用第一个以外的对等方，
+为其设置 `tag` 并指定 `peer` 标签选项。
+
+<Tabs items={["已废弃", "已迁移"]}>
+<Tab value="已废弃">
+
+```json
+{
+  "endpoints": [
+    {
+      "type": "wireguard",
+      "tag": "wg-ep",
+      "peers": [
+        {
+          "public_key": "",
+          "allowed_ips": ["10.1.0.0/16"]
+        },
+        {
+          "public_key": "",
+          "allowed_ips": ["10.2.0.0/16"]
+        }
+      ]
+    }
+  ],
+  "route": {
+    "rules": [
+      {
+        "ip_cidr": ["10.1.0.0/16", "10.2.0.0/16"],
+        "outbound": "wg-ep"
+      }
+    ]
+  }
+}
+```
+
+</Tab>
+<Tab value="已迁移">
+
+```json
+{
+  "endpoints": [
+    {
+      "type": "wireguard",
+      "tag": "wg-ep",
+      "peers": [
+        {
+          "public_key": ""
+        },
+        {
+          "tag": "b",
+          "public_key": ""
+        }
+      ]
+    }
+  ],
+  "route": {
+    "rules": [
+      {
+        "ip_cidr": "10.1.0.0/16",
+        "outbound": "wg-ep"
+      },
+      {
+        "ip_cidr": "10.2.0.0/16",
+        "outbound": {
+          "tag": "wg-ep",
+          "peer": "b"
+        }
+      }
+    ]
+  }
+}
+```
+
+</Tab>
+</Tabs>
 
 ## 1.14.0
 

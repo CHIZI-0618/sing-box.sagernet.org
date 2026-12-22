@@ -4,7 +4,13 @@ title: Tailscale
 
 <Callout type="info" title="Wijzigingen in sing-box 1.15.0">
 
+- ➕ [derp_dialer](#derp_dialer)
+- ➕ [derp_region](#derp_region)
+- ➕ [derp_servers](#derp_servers)
+- ➕ [disable_control_derp_servers](#disable_control_derp_servers)
+- ➕ [wireguard_dialer](#wireguard_dialer)
 - ➕ [on_demand](#on_demand)
+- ➕ [Tagopties](#tag-options)
 
 </Callout>
 
@@ -44,6 +50,11 @@ title: Tailscale
   "advertise_routes": [],
   "advertise_exit_node": false,
   "advertise_tags": [],
+  "derp_dialer": {},
+  "derp_region": 0,
+  "derp_servers": [],
+  "disable_control_derp_servers": false,
+  "wireguard_dialer": {},
   "listen_port": 0,
   "relay_server_port": 0,
   "relay_server_static_endpoints": [],
@@ -136,6 +147,48 @@ Geeft aan of het knooppunt zichzelf als exitnode moet adverteren.
 Tags om voor dit knooppunt te adverteren, voor het afdwingen van ACL's.
 
 Voorbeeld: `["tag:server"]`
+
+#### derp_dialer
+
+<Callout type="info" title="Sinds sing-box 1.15.0" />
+
+[Verbindingsvelden](/configuration/shared/dial/) die worden gebruikt om verbinding te maken met DERP-servers.
+
+`detour` vereist `derp_region` of `derp_servers`.
+
+#### derp_region
+
+<Callout type="info" title="Sinds sing-box 1.15.0" />
+
+De ID van de DERP-regio die als thuisregio wordt gebruikt.
+
+Standaard wordt de dichtstbijzijnde regio gebruikt.
+
+Conflicteert met `derp_servers` en `disable_control_derp_servers`.
+
+#### derp_servers
+
+<Callout type="info" title="Sinds sing-box 1.15.0" />
+
+Aangepaste DERP-servers die als thuisregio worden gebruikt.
+
+Zie [derp_servers](/configuration/inbound/tailcat/#derp_servers) in de Tailcat-inbound voor de structuur.
+
+Andere knooppunten kunnen dit knooppunt alleen via DERP bereiken als bij hen dezelfde servers zijn geconfigureerd.
+
+#### disable_control_derp_servers
+
+<Callout type="info" title="Sinds sing-box 1.15.0" />
+
+Negeer de DERP-regio's die door de coördinatieserver worden verstrekt.
+
+#### wireguard_dialer
+
+<Callout type="info" title="Sinds sing-box 1.15.0" />
+
+[Verbindingsvelden](/configuration/shared/dial/) die worden gebruikt voor directe verbindingen met andere knooppunten.
+
+`detour` conflicteert met `listen_port` en `relay_server_port`.
 
 #### listen_port
 
@@ -240,6 +293,22 @@ In Tailscale-eindpunten bepalen de verbindingsvelden alleen hoe verbinding wordt
 </Callout>
 
 Zie [Verbindingsvelden](/configuration/shared/dial/) voor meer informatie.
+
+### Tagopties [#tag-options]
+
+<Callout type="info" title="Sinds sing-box 1.15.0" />
+
+Zie [Tagopties](/configuration/shared/tag-options/) voor het gebruik.
+
+```json
+{
+  "exit_node": ""
+}
+```
+
+#### exit_node
+
+De naam of het IP-adres van de exitnode die moet worden gebruikt.
 
 ### Interactieve verificatie [#interactive-authentication]
 

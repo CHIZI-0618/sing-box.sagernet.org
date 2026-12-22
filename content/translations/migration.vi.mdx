@@ -126,6 +126,87 @@ và [`tls_fragment`](/configuration/route/rule_action/#tls_fragment).
 - Với HTTP/2, sao chép giá trị của `stream_receive_window` sang `connection_receive_window`, sau đó giảm một nửa `stream_receive_window`.
 - Với QUIC, đổi tên `quic_session_receive_window` thành `connection_receive_window`.
 
+### Di chuyển các IP được phép của WireGuard [#migrate-wireguard-allowed-ips]
+
+Kể từ sing-box 1.15.0, các peer WireGuard được chọn bằng tùy chọn tag
+[peer](/configuration/endpoint/wireguard/#peer) thay vì `allowed_ips`.
+
+Hãy xóa `allowed_ips` khỏi các peer. Để sử dụng các peer khác ngoài peer đầu tiên,
+hãy đặt `tag` cho chúng và chỉ định tùy chọn tag `peer`.
+
+<Tabs items={["Đã ngừng hỗ trợ", "Sau khi di chuyển"]}>
+<Tab value="Đã ngừng hỗ trợ">
+
+```json
+{
+  "endpoints": [
+    {
+      "type": "wireguard",
+      "tag": "wg-ep",
+      "peers": [
+        {
+          "public_key": "",
+          "allowed_ips": ["10.1.0.0/16"]
+        },
+        {
+          "public_key": "",
+          "allowed_ips": ["10.2.0.0/16"]
+        }
+      ]
+    }
+  ],
+  "route": {
+    "rules": [
+      {
+        "ip_cidr": ["10.1.0.0/16", "10.2.0.0/16"],
+        "outbound": "wg-ep"
+      }
+    ]
+  }
+}
+```
+
+</Tab>
+<Tab value="Sau khi di chuyển">
+
+```json
+{
+  "endpoints": [
+    {
+      "type": "wireguard",
+      "tag": "wg-ep",
+      "peers": [
+        {
+          "public_key": ""
+        },
+        {
+          "tag": "b",
+          "public_key": ""
+        }
+      ]
+    }
+  ],
+  "route": {
+    "rules": [
+      {
+        "ip_cidr": "10.1.0.0/16",
+        "outbound": "wg-ep"
+      },
+      {
+        "ip_cidr": "10.2.0.0/16",
+        "outbound": {
+          "tag": "wg-ep",
+          "peer": "b"
+        }
+      }
+    ]
+  }
+}
+```
+
+</Tab>
+</Tabs>
+
 ## 1.14.0
 
 ### Di chuyển dữ liệu ứng dụng khách độc lập cho macOS [#migrate-the-macos-standalone-client-data]

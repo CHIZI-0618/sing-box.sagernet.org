@@ -4,6 +4,8 @@ title: Hành động quy tắc
 
 <Callout type="info" title="Thay đổi trong sing-box 1.15.0">
 
+- ⚠️ [route.outbound](#outbound)
+- ⚠️ [bypass.outbound](#outbound-1)
 - ➕ [resolve.route_only](#route_only)
 - ⚠️ [tls_fragment](#tls_fragment)
 - ⏳ [tls_record_fragment](#tls_record_fragment)
@@ -44,7 +46,7 @@ title: Hành động quy tắc
 ```json
 {
   "action": "route", // mặc định
-  "outbound": "",
+  "outbound": "", // hoặc {}
  
   ... // Các trường route-options
 }
@@ -53,6 +55,12 @@ title: Hành động quy tắc
 `route` kế thừa hành vi quy tắc cổ điển là định tuyến kết nối đến outbound đã chỉ định.
 
 #### outbound
+
+<Callout type="info" title="Thay đổi trong sing-box 1.15.0">
+
+[Tùy chọn tag](/configuration/shared/tag-options/) được hỗ trợ.
+
+</Callout>
 
 **Bắt buộc**
 
@@ -73,7 +81,7 @@ Chỉ hỗ trợ trên Linux khi bật `auto_redirect`.
 ```json
 {
   "action": "bypass",
-  "outbound": "",
+  "outbound": "", // hoặc {}
 
   ... // Các trường route-options
 }
@@ -86,6 +94,12 @@ nếu chỉ định `outbound`, hành vi giống như `route`;
 nếu không, quy tắc sẽ bị bỏ qua.
 
 #### outbound
+
+<Callout type="info" title="Thay đổi trong sing-box 1.15.0">
+
+[Tùy chọn tag](/configuration/shared/tag-options/) được hỗ trợ.
+
+</Callout>
 
 Tag của outbound đích.
 

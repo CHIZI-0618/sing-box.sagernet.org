@@ -4,7 +4,10 @@ title: WireGuard
 
 <Callout type="info" title="sing-box 1.15.0 中的更改">
 
+- ➕ [peers.tag](#peerstag)
+- ⏳ [peers.allowed_ips](#peersallowed_ips)
 - ➕ [on_demand](#on_demand)
+- ➕ [标签选项](#tag-options)
 
 </Callout>
 
@@ -31,13 +34,16 @@ title: WireGuard
   "listen_port": 10000,
   "peers": [
     {
+      "tag": "",
       "address": "127.0.0.1",
       "port": 10001,
       "public_key": "",
       "pre_shared_key": "",
-      "allowed_ips": [],
       "persistent_keepalive_interval": 0,
-      "reserved": [0, 0, 0]
+      "reserved": [0, 0, 0],
+
+      // 已废弃
+      "allowed_ips": []
     }
   ],
 
@@ -99,6 +105,14 @@ echo "private key" | wg pubkey
 
 WireGuard 对等方的列表。
 
+#### peers.tag
+
+<Callout type="info" title="自 sing-box 1.15.0 起" />
+
+对等方的标签。
+
+与 `allowed_ips` 冲突。
+
 #### peers.address
 
 对等方的 IP 地址。
@@ -119,7 +133,12 @@ WireGuard 对等方的列表。
 
 #### peers.allowed_ips
 
-**必填**
+<Callout type="error" title="已在 sing-box 1.15.0 废弃">
+
+`allowed_ips` 已废弃，并将在 sing-box 1.17.0 中被移除，
+参阅[迁移指南](/migration/#migrate-wireguard-allowed-ips)。
+
+</Callout>
 
 对等方的允许 IP 地址。
 
@@ -152,3 +171,21 @@ WireGuard 工作协程数。
 ### 拨号字段
 
 参阅 [拨号字段](/configuration/shared/dial/)。
+
+### 标签选项 [#tag-options]
+
+<Callout type="info" title="自 sing-box 1.15.0 起" />
+
+参阅 [标签选项](/configuration/shared/tag-options/) 了解用法。
+
+```json
+{
+  "peer": ""
+}
+```
+
+#### peer
+
+要使用的对等方的标签。
+
+默认使用第一个对等方。

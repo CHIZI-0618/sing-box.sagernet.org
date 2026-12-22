@@ -126,6 +126,87 @@ A sing-box 1.15.0 verziójától a TLS-darabolás módját a [`fragment`](/confi
 - HTTP/2 esetén másolja át a `stream_receive_window` értékét a `connection_receive_window` beállításba, majd felezze meg a `stream_receive_window` értékét.
 - QUIC esetén nevezze át a `quic_session_receive_window` beállítást `connection_receive_window` névre.
 
+### A WireGuard engedélyezett IP-k átállítása [#migrate-wireguard-allowed-ips]
+
+A sing-box 1.15.0 verziójától a WireGuard-társak kiválasztása az `allowed_ips` helyett a
+[peer](/configuration/endpoint/wireguard/#peer) címkebeállítással történik.
+
+Távolítsa el az `allowed_ips` mezőt a társakból. Az elsőtől eltérő társak használatához
+állítsa be rajtuk a `tag` mezőt, és adja meg a `peer` címkebeállítást.
+
+<Tabs items={["Elavult", "Átállított"]}>
+<Tab value="Elavult">
+
+```json
+{
+  "endpoints": [
+    {
+      "type": "wireguard",
+      "tag": "wg-ep",
+      "peers": [
+        {
+          "public_key": "",
+          "allowed_ips": ["10.1.0.0/16"]
+        },
+        {
+          "public_key": "",
+          "allowed_ips": ["10.2.0.0/16"]
+        }
+      ]
+    }
+  ],
+  "route": {
+    "rules": [
+      {
+        "ip_cidr": ["10.1.0.0/16", "10.2.0.0/16"],
+        "outbound": "wg-ep"
+      }
+    ]
+  }
+}
+```
+
+</Tab>
+<Tab value="Átállított">
+
+```json
+{
+  "endpoints": [
+    {
+      "type": "wireguard",
+      "tag": "wg-ep",
+      "peers": [
+        {
+          "public_key": ""
+        },
+        {
+          "tag": "b",
+          "public_key": ""
+        }
+      ]
+    }
+  ],
+  "route": {
+    "rules": [
+      {
+        "ip_cidr": "10.1.0.0/16",
+        "outbound": "wg-ep"
+      },
+      {
+        "ip_cidr": "10.2.0.0/16",
+        "outbound": {
+          "tag": "wg-ep",
+          "peer": "b"
+        }
+      }
+    ]
+  }
+}
+```
+
+</Tab>
+</Tabs>
+
 ## 1.14.0
 
 ### Az önálló macOS-kliens adatainak átköltöztetése [#migrate-the-macos-standalone-client-data]

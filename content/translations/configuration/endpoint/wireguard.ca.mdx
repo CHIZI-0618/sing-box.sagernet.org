@@ -4,7 +4,10 @@ title: WireGuard
 
 <Callout type="info" title="Canvis a sing-box 1.15.0">
 
+- ➕ [peers.tag](#peerstag)
+- ⏳ [peers.allowed_ips](#peersallowed_ips)
 - ➕ [on_demand](#on_demand)
+- ➕ [Opcions d’etiqueta](#tag-options)
 
 </Callout>
 
@@ -31,13 +34,16 @@ title: WireGuard
   "listen_port": 10000,
   "peers": [
     {
+      "tag": "",
       "address": "127.0.0.1",
       "port": 10001,
       "public_key": "",
       "pre_shared_key": "",
-      "allowed_ips": [],
       "persistent_keepalive_interval": 0,
-      "reserved": [0, 0, 0]
+      "reserved": [0, 0, 0],
+
+      // Obsolets
+      "allowed_ips": []
     }
   ],
 
@@ -99,6 +105,14 @@ o `sing-box generate wg-keypair`.
 
 Llista d’iguals de WireGuard.
 
+#### peers.tag
+
+<Callout type="info" title="Des de sing-box 1.15.0" />
+
+L’etiqueta de l’igual.
+
+Entra en conflicte amb `allowed_ips`.
+
 #### peers.address
 
 Adreça de l’igual de WireGuard.
@@ -119,7 +133,12 @@ Clau precompartida de l’igual de WireGuard.
 
 #### peers.allowed_ips
 
-**Obligatori**
+<Callout type="error" title="Obsolet a sing-box 1.15.0">
+
+`allowed_ips` és obsolet i s’eliminarà a sing-box 1.17.0;
+consulta [Migració](/migration/#migrate-wireguard-allowed-ips).
+
+</Callout>
 
 IP permeses de WireGuard.
 
@@ -152,3 +171,21 @@ Consulta [Camps de NAT UDP](/configuration/shared/udp-nat/) per a més detalls.
 ### Camps de connexió [#dial-fields]
 
 Consulta [Camps de connexió](/configuration/shared/dial/) per a més detalls.
+
+### Opcions d’etiqueta [#tag-options]
+
+<Callout type="info" title="Des de sing-box 1.15.0" />
+
+Consulta [Opcions d’etiqueta](/configuration/shared/tag-options/) per a l’ús.
+
+```json
+{
+  "peer": ""
+}
+```
+
+#### peer
+
+L’etiqueta de l’igual que cal utilitzar.
+
+Per defecte s’utilitza el primer igual.

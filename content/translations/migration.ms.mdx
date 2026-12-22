@@ -126,6 +126,87 @@ dan [`tls_fragment`](/configuration/route/rule_action/#tls_fragment).
 - Bagi HTTP/2, salin nilai `stream_receive_window` ke `connection_receive_window`, kemudian kurangkan `stream_receive_window` kepada separuh.
 - Bagi QUIC, namakan semula `quic_session_receive_window` kepada `connection_receive_window`.
 
+### Pindahkan IP yang dibenarkan WireGuard [#migrate-wireguard-allowed-ips]
+
+Sejak sing-box 1.15.0, rakan WireGuard dipilih dengan pilihan tag
+[peer](/configuration/endpoint/wireguard/#peer) dan bukannya `allowed_ips`.
+
+Alih keluar `allowed_ips` daripada rakan. Untuk menggunakan rakan selain yang pertama,
+tetapkan `tag` padanya dan nyatakan pilihan tag `peer`.
+
+<Tabs items={["Ditamatkan", "Selepas migrasi"]}>
+<Tab value="Ditamatkan">
+
+```json
+{
+  "endpoints": [
+    {
+      "type": "wireguard",
+      "tag": "wg-ep",
+      "peers": [
+        {
+          "public_key": "",
+          "allowed_ips": ["10.1.0.0/16"]
+        },
+        {
+          "public_key": "",
+          "allowed_ips": ["10.2.0.0/16"]
+        }
+      ]
+    }
+  ],
+  "route": {
+    "rules": [
+      {
+        "ip_cidr": ["10.1.0.0/16", "10.2.0.0/16"],
+        "outbound": "wg-ep"
+      }
+    ]
+  }
+}
+```
+
+</Tab>
+<Tab value="Selepas migrasi">
+
+```json
+{
+  "endpoints": [
+    {
+      "type": "wireguard",
+      "tag": "wg-ep",
+      "peers": [
+        {
+          "public_key": ""
+        },
+        {
+          "tag": "b",
+          "public_key": ""
+        }
+      ]
+    }
+  ],
+  "route": {
+    "rules": [
+      {
+        "ip_cidr": "10.1.0.0/16",
+        "outbound": "wg-ep"
+      },
+      {
+        "ip_cidr": "10.2.0.0/16",
+        "outbound": {
+          "tag": "wg-ep",
+          "peer": "b"
+        }
+      }
+    ]
+  }
+}
+```
+
+</Tab>
+</Tabs>
+
 ## 1.14.0
 
 ### Pindahkan data klien kendiri macOS [#migrate-the-macos-standalone-client-data]

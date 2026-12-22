@@ -2,6 +2,13 @@
 title: Selector
 ---
 
+<Callout type="info" title="Modifications dans sing-box 1.15.0">
+
+- ⚠️ [outbounds](#outbounds)
+- ⚠️ [default](#default)
+
+</Callout>
+
 ### Structure
 
 ```json
@@ -29,11 +36,23 @@ Pour l’instant, le sélecteur ne peut être contrôlé qu’au moyen de l’[A
 
 #### outbounds
 
+<Callout type="info" title="Modifications dans sing-box 1.15.0">
+
+Les [options d’étiquette](/configuration/shared/tag-options/) sont prises en charge.
+
+</Callout>
+
 **Obligatoire**
 
 Liste des étiquettes de sortants parmi lesquelles choisir.
 
 #### default
+
+<Callout type="info" title="Modifications dans sing-box 1.15.0">
+
+Les [options d’étiquette](/configuration/shared/tag-options/) sont prises en charge.
+
+</Callout>
 
 L’étiquette du sortant par défaut. Le premier sortant est utilisé si ce champ est vide.
 
@@ -41,4 +60,4 @@ L’étiquette du sortant par défaut. Le premier sortant est utilisé si ce cha
 
 Interrompt les connexions existantes lorsque le sortant sélectionné change.
 
-Seules les connexions entrantes sont concernées par ce paramètre ; les connexions internes sont toujours interrompues.
+Seules les connexions entrantes sont concernées par ce réglage ; les connexions internes sont toujours interrompues.

@@ -2,6 +2,12 @@
 title: 라우팅
 ---
 
+<Callout type="info" title="sing-box 1.15.0의 변경 사항">
+
+- ⚠️ [final](#final)
+
+</Callout>
+
 <Callout type="info" title="sing-box 1.14.0의 변경 사항">
 
 - ➕ [default_http_client](#default_http_client)
@@ -42,7 +48,7 @@ title: 라우팅
   "route": {
     "rules": [],
     "rule_set": [],
-    "final": "",
+    "final": "", // 또는 {}
     "auto_detect_interface": false,
     "override_android_vpn": false,
     "default_interface": "",
@@ -82,6 +88,12 @@ title: 라우팅
 [규칙 세트](/configuration/rule-set/) 목록입니다.
 
 #### final
+
+<Callout type="info" title="sing-box 1.15.0의 변경 사항">
+
+[태그 옵션](/configuration/shared/tag-options/)이 지원됩니다.
+
+</Callout>
 
 기본 아웃바운드 태그입니다. 비어 있으면 첫 번째 아웃바운드가 사용됩니다.
 

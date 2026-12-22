@@ -4,7 +4,13 @@ title: Tailscale
 
 <Callout type="info" title="Alterações no sing-box 1.15.0">
 
+- ➕ [derp_dialer](#derp_dialer)
+- ➕ [derp_region](#derp_region)
+- ➕ [derp_servers](#derp_servers)
+- ➕ [disable_control_derp_servers](#disable_control_derp_servers)
+- ➕ [wireguard_dialer](#wireguard_dialer)
 - ➕ [on_demand](#on_demand)
+- ➕ [Opções de tag](#tag-options)
 
 </Callout>
 
@@ -44,6 +50,11 @@ title: Tailscale
   "advertise_routes": [],
   "advertise_exit_node": false,
   "advertise_tags": [],
+  "derp_dialer": {},
+  "derp_region": 0,
+  "derp_servers": [],
+  "disable_control_derp_servers": false,
+  "wireguard_dialer": {},
   "listen_port": 0,
   "relay_server_port": 0,
   "relay_server_static_endpoints": [],
@@ -137,6 +148,48 @@ Indica se o nó deve se anunciar como nó de saída.
 Tags a anunciar para este nó, para fins de aplicação de ACL.
 
 Exemplo: `["tag:server"]`
+
+#### derp_dialer
+
+<Callout type="info" title="Desde o sing-box 1.15.0" />
+
+[Campos de discagem](/configuration/shared/dial/) usados para se conectar aos servidores DERP.
+
+`detour` requer `derp_region` ou `derp_servers`.
+
+#### derp_region
+
+<Callout type="info" title="Desde o sing-box 1.15.0" />
+
+O ID da região DERP a ser usada como região principal.
+
+A região mais próxima é usada por padrão.
+
+Conflita com `derp_servers` e `disable_control_derp_servers`.
+
+#### derp_servers
+
+<Callout type="info" title="Desde o sing-box 1.15.0" />
+
+Servidores DERP personalizados a serem usados como região principal.
+
+Consulte [derp_servers](/configuration/inbound/tailcat/#derp_servers) na entrada Tailcat para ver a estrutura.
+
+Outros nós só podem alcançar este nó via DERP se tiverem os mesmos servidores configurados.
+
+#### disable_control_derp_servers
+
+<Callout type="info" title="Desde o sing-box 1.15.0" />
+
+Ignora as regiões DERP fornecidas pelo servidor de coordenação.
+
+#### wireguard_dialer
+
+<Callout type="info" title="Desde o sing-box 1.15.0" />
+
+[Campos de discagem](/configuration/shared/dial/) usados para conexões diretas com outros nós.
+
+`detour` conflita com `listen_port` e `relay_server_port`.
 
 #### listen_port
 
@@ -242,6 +295,22 @@ Nos endpoints Tailscale, os campos de discagem controlam apenas como ele se cone
 </Callout>
 
 Consulte [Campos de discagem](/configuration/shared/dial/) para mais detalhes.
+
+### Opções de tag [#tag-options]
+
+<Callout type="info" title="Desde o sing-box 1.15.0" />
+
+Consulte [Opções de tag](/configuration/shared/tag-options/) para ver o uso.
+
+```json
+{
+  "exit_node": ""
+}
+```
+
+#### exit_node
+
+O nome ou endereço IP do nó de saída a ser usado.
 
 ### Autenticação interativa
 

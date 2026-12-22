@@ -2,6 +2,12 @@
 title: Định tuyến
 ---
 
+<Callout type="info" title="Thay đổi trong sing-box 1.15.0">
+
+- ⚠️ [final](#final)
+
+</Callout>
+
 <Callout type="info" title="Thay đổi trong sing-box 1.14.0">
 
 - ➕ [default_http_client](#default_http_client)
@@ -42,7 +48,7 @@ title: Định tuyến
   "route": {
     "rules": [],
     "rule_set": [],
-    "final": "",
+    "final": "", // hoặc {}
     "auto_detect_interface": false,
     "override_android_vpn": false,
     "default_interface": "",
@@ -82,6 +88,12 @@ Danh sách [Quy tắc định tuyến](/configuration/route/rule/).
 Danh sách [bộ quy tắc](/configuration/rule-set/).
 
 #### final
+
+<Callout type="info" title="Thay đổi trong sing-box 1.15.0">
+
+[Tùy chọn tag](/configuration/shared/tag-options/) được hỗ trợ.
+
+</Callout>
 
 Tag outbound mặc định. Outbound đầu tiên sẽ được sử dụng nếu để trống.
 

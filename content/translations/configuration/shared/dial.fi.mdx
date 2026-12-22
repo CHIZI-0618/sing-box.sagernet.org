@@ -4,6 +4,7 @@ title: Dial-kentät
 
 <Callout type="info" title="Muutokset sing-box 1.15.0:ssa">
 
+- ⚠️ [detour](#detour)
 - ⚠️ [inet4_bind_address](#inet4_bind_address)
 - ⚠️ [inet6_bind_address](#inet6_bind_address)
 
@@ -46,7 +47,7 @@ title: Dial-kentät
 
 ```json
 {
-  "detour": "",
+  "detour": "", // tai {}
   "bind_interface": "",
   "inet4_bind_address": "",
   "inet6_bind_address": "",
@@ -83,6 +84,12 @@ Voit jättää JSON-taulukon []-merkit pois, kun sisältönä on vain yksi kohde
 ### Kentät [#fields]
 
 #### detour
+
+<Callout type="info" title="Muutokset sing-box 1.15.0:ssa">
+
+[Tunnisteasetuksia](/configuration/shared/tag-options/) tuetaan.
+
+</Callout>
 
 Ylävirran outboundin tunniste.
 

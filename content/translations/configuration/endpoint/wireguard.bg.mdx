@@ -4,7 +4,10 @@ title: WireGuard
 
 <Callout type="info" title="Промени в sing-box 1.15.0">
 
+- ➕ [peers.tag](#peerstag)
+- ⏳ [peers.allowed_ips](#peersallowed_ips)
 - ➕ [on_demand](#on_demand)
+- ➕ [Опции на етикета](#tag-options)
 
 </Callout>
 
@@ -31,13 +34,16 @@ title: WireGuard
   "listen_port": 10000,
   "peers": [
     {
+      "tag": "",
       "address": "127.0.0.1",
       "port": 10001,
       "public_key": "",
       "pre_shared_key": "",
-      "allowed_ips": [],
       "persistent_keepalive_interval": 0,
-      "reserved": [0, 0, 0]
+      "reserved": [0, 0, 0],
+
+      // Остаряло
+      "allowed_ips": []
     }
   ],
 
@@ -99,6 +105,14 @@ echo "private key" | wg pubkey
 
 Списък с WireGuard пиъри.
 
+#### peers.tag
+
+<Callout type="info" title="От sing-box 1.15.0" />
+
+Етикет на пиъра.
+
+В конфликт с `allowed_ips`.
+
 #### peers.address
 
 Адрес на WireGuard пиъра.
@@ -119,7 +133,12 @@ echo "private key" | wg pubkey
 
 #### peers.allowed_ips
 
-**Задължително**
+<Callout type="error" title="Остаряло в sing-box 1.15.0">
+
+`allowed_ips` е остаряло и ще бъде премахнато в sing-box 1.17.0;
+проверете [Миграция](/migration/#migrate-wireguard-allowed-ips).
+
+</Callout>
 
 Разрешени IP адреси за WireGuard.
 
@@ -152,3 +171,21 @@ echo "private key" | wg pubkey
 ### Полета за свързване [#dial-fields]
 
 Вижте [Полета за свързване](/configuration/shared/dial/) за подробности.
+
+### Опции на етикета [#tag-options]
+
+<Callout type="info" title="От sing-box 1.15.0" />
+
+Вижте [Опции на етикета](/configuration/shared/tag-options/) за начина на използване.
+
+```json
+{
+  "peer": ""
+}
+```
+
+#### peer
+
+Етикет на пиъра за използване.
+
+По подразбиране се използва първият пиър.

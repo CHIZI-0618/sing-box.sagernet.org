@@ -4,7 +4,13 @@ title: Tailscale
 
 <Callout type="info" title="Spremembe v različici sing-box 1.15.0">
 
+- ➕ [derp_dialer](#derp_dialer)
+- ➕ [derp_region](#derp_region)
+- ➕ [derp_servers](#derp_servers)
+- ➕ [disable_control_derp_servers](#disable_control_derp_servers)
+- ➕ [wireguard_dialer](#wireguard_dialer)
 - ➕ [on_demand](#on_demand)
+- ➕ [Možnosti oznake](#tag-options)
 
 </Callout>
 
@@ -44,6 +50,11 @@ title: Tailscale
   "advertise_routes": [],
   "advertise_exit_node": false,
   "advertise_tags": [],
+  "derp_dialer": {},
+  "derp_region": 0,
+  "derp_servers": [],
+  "disable_control_derp_servers": false,
+  "wireguard_dialer": {},
   "listen_port": 0,
   "relay_server_port": 0,
   "relay_server_static_endpoints": [],
@@ -136,6 +147,48 @@ Določa, ali naj se vozlišče oglašuje kot izhodno vozlišče.
 Oznake za oglaševanje tega vozlišča za uveljavljanje pravil ACL.
 
 Primer: `["tag:server"]`
+
+#### derp_dialer
+
+<Callout type="info" title="Od različice sing-box 1.15.0" />
+
+[Polja za povezovanje](/configuration/shared/dial/), ki se uporabljajo za povezovanje s strežniki DERP.
+
+`detour` zahteva `derp_region` ali `derp_servers`.
+
+#### derp_region
+
+<Callout type="info" title="Od različice sing-box 1.15.0" />
+
+ID regije DERP, ki se uporabi kot domača regija.
+
+Privzeto se uporablja najbližja regija.
+
+V sporu z `derp_servers` in `disable_control_derp_servers`.
+
+#### derp_servers
+
+<Callout type="info" title="Od različice sing-box 1.15.0" />
+
+Strežniki DERP po meri, ki se uporabijo kot domača regija.
+
+Strukturo si oglejte v [derp_servers](/configuration/inbound/tailcat/#derp_servers) v dohodni povezavi Tailcat.
+
+Druga vozlišča lahko to vozlišče prek DERP dosežejo samo, če imajo nastavljene iste strežnike.
+
+#### disable_control_derp_servers
+
+<Callout type="info" title="Od različice sing-box 1.15.0" />
+
+Prezre regije DERP, ki jih zagotavlja koordinacijski strežnik.
+
+#### wireguard_dialer
+
+<Callout type="info" title="Od različice sing-box 1.15.0" />
+
+[Polja za povezovanje](/configuration/shared/dial/), ki se uporabljajo za neposredne povezave z drugimi vozlišči.
+
+`detour` je v sporu z `listen_port` in `relay_server_port`.
 
 #### listen_port
 
@@ -240,6 +293,22 @@ Polja za povezovanje v končnih točkah Tailscale nadzirajo samo način povezova
 </Callout>
 
 Podrobnosti so v [Polja za povezovanje](/configuration/shared/dial/).
+
+### Možnosti oznake [#tag-options]
+
+<Callout type="info" title="Od različice sing-box 1.15.0" />
+
+Način uporabe je opisan v [Možnosti oznake](/configuration/shared/tag-options/).
+
+```json
+{
+  "exit_node": ""
+}
+```
+
+#### exit_node
+
+Ime ali naslov IP izhodnega vozlišča za uporabo.
 
 ### Interaktivno preverjanje pristnosti [#interactive-authentication]
 

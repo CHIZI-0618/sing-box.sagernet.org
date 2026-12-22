@@ -4,6 +4,8 @@ title: ନିୟମ କାର୍ଯ୍ୟ
 
 <Callout type="info" title="sing-box 1.15.0 ରେ ପରିବର୍ତ୍ତନ">
 
+- ⚠️ [route.outbound](#outbound)
+- ⚠️ [bypass.outbound](#outbound-1)
 - ➕ [resolve.route_only](#route_only)
 - ⚠️ [tls_fragment](#tls_fragment)
 - ⏳ [tls_record_fragment](#tls_record_fragment)
@@ -44,7 +46,7 @@ title: ନିୟମ କାର୍ଯ୍ୟ
 ```json
 {
   "action": "route", // ଡିଫଲ୍ଟ
-  "outbound": "",
+  "outbound": "", // କିମ୍ବା {}
  
   ... // route-options ଫିଲ୍ଡଗୁଡ଼ିକ
 }
@@ -53,6 +55,12 @@ title: ନିୟମ କାର୍ଯ୍ୟ
 `route` ନିର୍ଦ୍ଦିଷ୍ଟ ଆଉଟବାଉଣ୍ଡକୁ ସଂଯୋଗ ରୁଟ୍ କରିବାର କ୍ଲାସିକ୍ ନିୟମ ଆଚରଣ ଗ୍ରହଣ କରେ।
 
 #### outbound
+
+<Callout type="info" title="sing-box 1.15.0 ରେ ପରିବର୍ତ୍ତନ">
+
+[ଟ୍ୟାଗ୍ ବିକଳ୍ପଗୁଡ଼ିକ](/configuration/shared/tag-options/) ସମର୍ଥିତ।
+
+</Callout>
 
 **ଆବଶ୍ୟକ**
 
@@ -73,7 +81,7 @@ title: ନିୟମ କାର୍ଯ୍ୟ
 ```json
 {
   "action": "bypass",
-  "outbound": "",
+  "outbound": "", // କିମ୍ବା {}
 
   ... // route-options ଫିଲ୍ଡଗୁଡ଼ିକ
 }
@@ -86,6 +94,12 @@ title: ନିୟମ କାର୍ଯ୍ୟ
 ଅନ୍ୟଥା, ନିୟମଟି ବାଦ୍ ଦିଆଯିବ।
 
 #### outbound
+
+<Callout type="info" title="sing-box 1.15.0 ରେ ପରିବର୍ତ୍ତନ">
+
+[ଟ୍ୟାଗ୍ ବିକଳ୍ପଗୁଡ଼ିକ](/configuration/shared/tag-options/) ସମର୍ଥିତ।
+
+</Callout>
 
 ଲକ୍ଷ୍ୟ ଆଉଟବାଉଣ୍ଡର ଟ୍ୟାଗ୍।
 

@@ -1,0 +1,33 @@
+---
+title: Tunnisteasetukset
+---
+
+<Callout type="info" title="sing-box 1.15.0:sta alkaen" />
+
+Tunnisteasetuksia voidaan määrittää kohdissa, joissa outboundia tai päätepistettä käytetään,
+korvaamalla sen tunniste objektilla.
+
+### Rakenne [#structure]
+
+```json
+{
+  "tag": "",
+
+  ... // Tunnisteasetukset
+}
+```
+
+### Kentät [#fields]
+
+#### tag
+
+**Pakollinen**
+
+Outboundin tai päätepisteen tunniste.
+
+### Lähtevät yhteydet/päätepisteet [#outboundendpoints]
+
+| Tyyppi      | Tunnisteasetukset                                          |
+|-------------|------------------------------------------------------------|
+| `wireguard` | [WireGuard](/configuration/endpoint/wireguard/#tag-options) |
+| `tailscale` | [Tailscale](/configuration/endpoint/tailscale/#tag-options) |

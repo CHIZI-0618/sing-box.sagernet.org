@@ -4,7 +4,13 @@ title: Tailscale
 
 <Callout type="info" title="sing-box 1.15.0 中的更改">
 
+- ➕ [derp_dialer](#derp_dialer)
+- ➕ [derp_region](#derp_region)
+- ➕ [derp_servers](#derp_servers)
+- ➕ [disable_control_derp_servers](#disable_control_derp_servers)
+- ➕ [wireguard_dialer](#wireguard_dialer)
 - ➕ [on_demand](#on_demand)
+- ➕ [標籤選項](#tag-options)
 
 </Callout>
 
@@ -44,6 +50,11 @@ title: Tailscale
   "advertise_routes": [],
   "advertise_exit_node": false,
   "advertise_tags": [],
+  "derp_dialer": {},
+  "derp_region": 0,
+  "derp_servers": [],
+  "disable_control_derp_servers": false,
+  "wireguard_dialer": {},
   "listen_port": 0,
   "relay_server_port": 0,
   "relay_server_static_endpoints": [],
@@ -136,6 +147,48 @@ title: Tailscale
 要為此節點通告的標籤，用於執行 ACL。
 
 例子：`["tag:server"]`
+
+#### derp_dialer
+
+<Callout type="info" title="自 sing-box 1.15.0 起" />
+
+用於連線至 DERP 伺服器的[撥號欄位](/configuration/shared/dial/)。
+
+`detour` 需要設定 `derp_region` 或 `derp_servers`。
+
+#### derp_region
+
+<Callout type="info" title="自 sing-box 1.15.0 起" />
+
+用作主區域的 DERP 區域 ID。
+
+預設使用最近的區域。
+
+與 `derp_servers` 和 `disable_control_derp_servers` 衝突。
+
+#### derp_servers
+
+<Callout type="info" title="自 sing-box 1.15.0 起" />
+
+用作主區域的自訂 DERP 伺服器。
+
+結構請參閱 Tailcat 入站中的 [derp_servers](/configuration/inbound/tailcat/#derp_servers)。
+
+其他節點必須設定相同的伺服器，才能透過 DERP 連線至此節點。
+
+#### disable_control_derp_servers
+
+<Callout type="info" title="自 sing-box 1.15.0 起" />
+
+忽略協調伺服器提供的 DERP 區域。
+
+#### wireguard_dialer
+
+<Callout type="info" title="自 sing-box 1.15.0 起" />
+
+用於與其他節點直接連線的[撥號欄位](/configuration/shared/dial/)。
+
+`detour` 與 `listen_port` 和 `relay_server_port` 衝突。
 
 #### listen_port
 
@@ -240,6 +293,22 @@ Tailscale 端點中的撥號欄位只控制其如何連線至控制平面，與�
 </Callout>
 
 詳情請參閱[撥號欄位](/configuration/shared/dial/)。
+
+### 標籤選項 [#tag-options]
+
+<Callout type="info" title="自 sing-box 1.15.0 起" />
+
+用法請參閱[標籤選項](/configuration/shared/tag-options/)。
+
+```json
+{
+  "exit_node": ""
+}
+```
+
+#### exit_node
+
+要使用的出口節點名稱或 IP 地址。
 
 ### 互動式認證
 

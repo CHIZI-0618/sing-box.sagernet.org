@@ -4,7 +4,10 @@ title: WireGuard
 
 <Callout type="info" title="sing-box 1.15.0 இல் மாற்றங்கள்">
 
+- ➕ [peers.tag](#peerstag)
+- ⏳ [peers.allowed_ips](#peersallowed_ips)
 - ➕ [on_demand](#on_demand)
+- ➕ [குறிச்சொல் விருப்பங்கள்](#tag-options)
 
 </Callout>
 
@@ -31,13 +34,16 @@ title: WireGuard
   "listen_port": 10000,
   "peers": [
     {
+      "tag": "",
       "address": "127.0.0.1",
       "port": 10001,
       "public_key": "",
       "pre_shared_key": "",
-      "allowed_ips": [],
       "persistent_keepalive_interval": 0,
-      "reserved": [0, 0, 0]
+      "reserved": [0, 0, 0],
+
+      // வழக்கொழிந்தது
+      "allowed_ips": []
     }
   ],
 
@@ -99,6 +105,14 @@ echo "private key" | wg pubkey
 
 WireGuard சகாக்களின் பட்டியல்.
 
+#### peers.tag
+
+<Callout type="info" title="sing-box 1.15.0 முதல்" />
+
+சகாவின் குறிச்சொல்.
+
+`allowed_ips` உடன் முரண்படுகிறது.
+
 #### peers.address
 
 WireGuard சக முகவரி.
@@ -119,7 +133,11 @@ WireGuard சக முன்-பகிரப்பட்ட விசை.
 
 #### peers.allowed_ips
 
-**அவசியம்**
+<Callout type="error" title="sing-box 1.15.0 இல் வழக்கொழிந்தது">
+
+`allowed_ips` வழக்கொழிந்தது, sing-box 1.17.0 இல் அகற்றப்படும்; [இடம்பெயர்வு](/migration/#migrate-wireguard-allowed-ips) ஐப் பார்க்கவும்.
+
+</Callout>
 
 WireGuard அனுமதிக்கப்பட்ட IP முகவரிகள்.
 
@@ -152,3 +170,21 @@ WireGuard பணியாளர் (worker) எண்ணிக்கை.
 ### டயல் புலங்கள் [#dial-fields]
 
 விவரங்களுக்கு [டயல் புலங்கள்](/configuration/shared/dial/) ஐப் பார்க்கவும்.
+
+### குறிச்சொல் விருப்பங்கள் [#tag-options]
+
+<Callout type="info" title="sing-box 1.15.0 முதல்" />
+
+பயன்பாட்டிற்கு [குறிச்சொல் விருப்பங்கள்](/configuration/shared/tag-options/) ஐப் பார்க்கவும்.
+
+```json
+{
+  "peer": ""
+}
+```
+
+#### peer
+
+பயன்படுத்த வேண்டிய சகாவின் குறிச்சொல்.
+
+இயல்புநிலையாக முதல் சகா பயன்படுத்தப்படும்.

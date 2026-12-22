@@ -1,0 +1,33 @@
+---
+title: Taggalternativer
+---
+
+<Callout type="info" title="Siden sing-box 1.15.0" />
+
+Taggalternativer kan angis der en outbound eller et endepunkt brukes,
+ved å erstatte taggen med et objekt.
+
+### Struktur [#structure]
+
+```json
+{
+  "tag": "",
+
+  ... // Taggalternativer
+}
+```
+
+### Felt [#fields]
+
+#### tag
+
+**Påkrevd**
+
+Taggen til outbound-en eller endepunktet.
+
+### Outbound/endepunkter [#outboundendpoints]
+
+| Type        | Taggalternativer                                            |
+|-------------|-------------------------------------------------------------|
+| `wireguard` | [WireGuard](/configuration/endpoint/wireguard/#tag-options) |
+| `tailscale` | [Tailscale](/configuration/endpoint/tailscale/#tag-options) |

@@ -126,6 +126,87 @@ title: الترحيل
 - بالنسبة إلى HTTP/2، انسخ قيمة `stream_receive_window` إلى `connection_receive_window`، ثم اقسم `stream_receive_window` على اثنين.
 - بالنسبة إلى QUIC، أعد تسمية `quic_session_receive_window` إلى `connection_receive_window`.
 
+### ترحيل عناوين IP المسموح بها في WireGuard [#migrate-wireguard-allowed-ips]
+
+منذ sing-box 1.15.0، يُختار أقران WireGuard باستخدام خيار الوسم
+[peer](/configuration/endpoint/wireguard/#peer) بدلًا من `allowed_ips`.
+
+أزل `allowed_ips` من الأقران. لاستخدام أقران غير القرين الأول،
+عيّن `tag` لها وحدّد خيار الوسم `peer`.
+
+<Tabs items={["مُهمَل", "بعد الترحيل"]}>
+<Tab value="مُهمَل">
+
+```json
+{
+  "endpoints": [
+    {
+      "type": "wireguard",
+      "tag": "wg-ep",
+      "peers": [
+        {
+          "public_key": "",
+          "allowed_ips": ["10.1.0.0/16"]
+        },
+        {
+          "public_key": "",
+          "allowed_ips": ["10.2.0.0/16"]
+        }
+      ]
+    }
+  ],
+  "route": {
+    "rules": [
+      {
+        "ip_cidr": ["10.1.0.0/16", "10.2.0.0/16"],
+        "outbound": "wg-ep"
+      }
+    ]
+  }
+}
+```
+
+</Tab>
+<Tab value="بعد الترحيل">
+
+```json
+{
+  "endpoints": [
+    {
+      "type": "wireguard",
+      "tag": "wg-ep",
+      "peers": [
+        {
+          "public_key": ""
+        },
+        {
+          "tag": "b",
+          "public_key": ""
+        }
+      ]
+    }
+  ],
+  "route": {
+    "rules": [
+      {
+        "ip_cidr": "10.1.0.0/16",
+        "outbound": "wg-ep"
+      },
+      {
+        "ip_cidr": "10.2.0.0/16",
+        "outbound": {
+          "tag": "wg-ep",
+          "peer": "b"
+        }
+      }
+    ]
+  }
+}
+```
+
+</Tab>
+</Tabs>
+
 ## 1.14.0
 
 ### ترحيل بيانات عميل macOS المستقل [#migrate-the-macos-standalone-client-data]

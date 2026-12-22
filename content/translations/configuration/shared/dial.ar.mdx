@@ -4,6 +4,7 @@ title: حقول الاتصال
 
 <Callout type="info" title="التغييرات في sing-box 1.15.0">
 
+- ⚠️ [detour](#detour)
 - ⚠️ [inet4_bind_address](#inet4_bind_address)
 - ⚠️ [inet6_bind_address](#inet6_bind_address)
 
@@ -46,7 +47,7 @@ title: حقول الاتصال
 
 ```json
 {
-  "detour": "",
+  "detour": "", // أو {}
   "bind_interface": "",
   "inet4_bind_address": "",
   "inet6_bind_address": "",
@@ -83,6 +84,12 @@ title: حقول الاتصال
 ### الحقول [#fields]
 
 #### detour
+
+<Callout type="info" title="التغييرات في sing-box 1.15.0">
+
+[خيارات الوسم](/configuration/shared/tag-options/) مدعومة.
+
+</Callout>
 
 وسم الصادر في المنبع (upstream outbound).
 

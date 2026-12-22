@@ -4,7 +4,10 @@ title: WireGuard
 
 <Callout type="info" title="Změny v sing-box 1.15.0">
 
+- ➕ [peers.tag](#peerstag)
+- ⏳ [peers.allowed_ips](#peersallowed_ips)
 - ➕ [on_demand](#on_demand)
+- ➕ [Volby tagu](#tag-options)
 
 </Callout>
 
@@ -31,13 +34,16 @@ title: WireGuard
   "listen_port": 10000,
   "peers": [
     {
+      "tag": "",
       "address": "127.0.0.1",
       "port": 10001,
       "public_key": "",
       "pre_shared_key": "",
-      "allowed_ips": [],
       "persistent_keepalive_interval": 0,
-      "reserved": [0, 0, 0]
+      "reserved": [0, 0, 0],
+
+      // Zastaralé
+      "allowed_ips": []
     }
   ],
 
@@ -99,6 +105,14 @@ nebo pomocí `sing-box generate wg-keypair`.
 
 Seznam protějšků (peerů) WireGuard.
 
+#### peers.tag
+
+<Callout type="info" title="Od sing-box 1.15.0" />
+
+Tag protějšku.
+
+Koliduje s `allowed_ips`.
+
 #### peers.address
 
 Adresa protějšku WireGuard.
@@ -119,7 +133,12 @@ Předsdílený klíč (pre-shared key) protějšku WireGuard.
 
 #### peers.allowed_ips
 
-**Povinné**
+<Callout type="error" title="Zastaralé v sing-box 1.15.0">
+
+`allowed_ips` je zastaralé a bude odstraněno v sing-box 1.17.0,
+viz [Migrace](/migration/#migrate-wireguard-allowed-ips).
+
+</Callout>
 
 Povolené IP adresy pro WireGuard.
 
@@ -152,3 +171,21 @@ Podrobnosti viz [Pole UDP NAT](/configuration/shared/udp-nat/).
 ### Pole vytáčení [#dial-fields]
 
 Podrobnosti viz [Pole vytáčení](/configuration/shared/dial/).
+
+### Volby tagu [#tag-options]
+
+<Callout type="info" title="Od sing-box 1.15.0" />
+
+Způsob použití viz [Volby tagu](/configuration/shared/tag-options/).
+
+```json
+{
+  "peer": ""
+}
+```
+
+#### peer
+
+Tag protějšku, který se má použít.
+
+Ve výchozím stavu se používá první protějšek.

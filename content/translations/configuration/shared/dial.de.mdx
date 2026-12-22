@@ -4,6 +4,7 @@ title: Dial-Felder
 
 <Callout type="info" title="Änderungen in sing-box 1.15.0">
 
+- ⚠️ [detour](#detour)
 - ⚠️ [inet4_bind_address](#inet4_bind_address)
 - ⚠️ [inet6_bind_address](#inet6_bind_address)
 
@@ -46,7 +47,7 @@ title: Dial-Felder
 
 ```json
 {
-  "detour": "",
+  "detour": "", // oder {}
   "bind_interface": "",
   "inet4_bind_address": "",
   "inet6_bind_address": "",
@@ -83,6 +84,12 @@ Die JSON-Array-Klammern [] können weggelassen werden, wenn der Inhalt nur ein E
 ### Felder [#fields]
 
 #### detour
+
+<Callout type="info" title="Änderungen in sing-box 1.15.0">
+
+[Tag-Optionen](/configuration/shared/tag-options/) werden unterstützt.
+
+</Callout>
 
 Tag des vorgelagerten Outbounds.
 

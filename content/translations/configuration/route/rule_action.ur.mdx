@@ -4,6 +4,8 @@ title: اصول ایکشن
 
 <Callout type="info" title="sing-box 1.15.0 میں تبدیلیاں">
 
+- ⚠️ [route.outbound](#outbound)
+- ⚠️ [bypass.outbound](#outbound-1)
 - ➕ [resolve.route_only](#route_only)
 - ⚠️ [tls_fragment](#tls_fragment)
 - ⏳ [tls_record_fragment](#tls_record_fragment)
@@ -44,7 +46,7 @@ title: اصول ایکشن
 ```json
 {
   "action": "route", // ڈیفالٹ
-  "outbound": "",
+  "outbound": "", // یا {}
  
   ... // route-options فیلڈز
 }
@@ -53,6 +55,12 @@ title: اصول ایکشن
 `route` کنکشن کو متعین کردہ آؤٹ باؤنڈ کی طرف روٹ کرنے کا کلاسک اصول رویہ وراثت میں لیتا ہے۔
 
 #### outbound
+
+<Callout type="info" title="sing-box 1.15.0 میں تبدیلیاں">
+
+[ٹیگ اختیارات](/configuration/shared/tag-options/) حمایت یافتہ ہیں۔
+
+</Callout>
 
 **لازمی**
 
@@ -73,7 +81,7 @@ title: اصول ایکشن
 ```json
 {
   "action": "bypass",
-  "outbound": "",
+  "outbound": "", // یا {}
 
   ... // route-options فیلڈز
 }
@@ -86,6 +94,12 @@ title: اصول ایکشن
 بصورت دیگر اصول کو چھوڑ دیا جائے گا۔
 
 #### outbound
+
+<Callout type="info" title="sing-box 1.15.0 میں تبدیلیاں">
+
+[ٹیگ اختیارات](/configuration/shared/tag-options/) حمایت یافتہ ہیں۔
+
+</Callout>
 
 ہدف آؤٹ باؤنڈ کا ٹیگ۔
 

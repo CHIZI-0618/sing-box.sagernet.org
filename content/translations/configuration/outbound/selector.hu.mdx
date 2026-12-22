@@ -2,6 +2,13 @@
 title: Selector
 ---
 
+<Callout type="info" title="Változások a sing-box 1.15.0 verziójában">
+
+- ⚠️ [outbounds](#outbounds)
+- ⚠️ [default](#default)
+
+</Callout>
+
 ### Szerkezet [#structure]
 
 ```json
@@ -29,11 +36,23 @@ A selector jelenleg csak a [Clash API](/configuration/experimental/clash-api/) f
 
 #### outbounds
 
+<Callout type="info" title="Változások a sing-box 1.15.0 verziójában">
+
+A [címkebeállítások](/configuration/shared/tag-options/) támogatottak.
+
+</Callout>
+
 **Kötelező**
 
 A választható outbound címkék listája.
 
 #### default
+
+<Callout type="info" title="Változások a sing-box 1.15.0 verziójában">
+
+A [címkebeállítások](/configuration/shared/tag-options/) támogatottak.
+
+</Callout>
 
 Az alapértelmezett outbound címke. Üres érték esetén az első outbound kerül felhasználásra.
 

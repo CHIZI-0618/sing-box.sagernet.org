@@ -126,6 +126,87 @@ ir [`tls_fragment`](/configuration/route/rule_action/#tls_fragment).
 - Naudojant HTTP/2, nukopijuokite `stream_receive_window` reikšmę į `connection_receive_window`, tada perpus sumažinkite `stream_receive_window`.
 - Naudojant QUIC, pervadinkite `quic_session_receive_window` į `connection_receive_window`.
 
+### WireGuard leidžiamų IP perkėlimas [#migrate-wireguard-allowed-ips]
+
+Nuo sing-box 1.15.0 WireGuard partneriai parenkami naudojant
+[peer](/configuration/endpoint/wireguard/#peer) žymės parinktį, o ne `allowed_ips`.
+
+Pašalinkite `allowed_ips` iš partnerių. Norėdami naudoti kitus nei pirmąjį partnerius,
+nustatykite jiems `tag` ir nurodykite `peer` žymės parinktį.
+
+<Tabs items={["Nebenaudotina", "Perkelta"]}>
+<Tab value="Nebenaudotina">
+
+```json
+{
+  "endpoints": [
+    {
+      "type": "wireguard",
+      "tag": "wg-ep",
+      "peers": [
+        {
+          "public_key": "",
+          "allowed_ips": ["10.1.0.0/16"]
+        },
+        {
+          "public_key": "",
+          "allowed_ips": ["10.2.0.0/16"]
+        }
+      ]
+    }
+  ],
+  "route": {
+    "rules": [
+      {
+        "ip_cidr": ["10.1.0.0/16", "10.2.0.0/16"],
+        "outbound": "wg-ep"
+      }
+    ]
+  }
+}
+```
+
+</Tab>
+<Tab value="Perkelta">
+
+```json
+{
+  "endpoints": [
+    {
+      "type": "wireguard",
+      "tag": "wg-ep",
+      "peers": [
+        {
+          "public_key": ""
+        },
+        {
+          "tag": "b",
+          "public_key": ""
+        }
+      ]
+    }
+  ],
+  "route": {
+    "rules": [
+      {
+        "ip_cidr": "10.1.0.0/16",
+        "outbound": "wg-ep"
+      },
+      {
+        "ip_cidr": "10.2.0.0/16",
+        "outbound": {
+          "tag": "wg-ep",
+          "peer": "b"
+        }
+      }
+    ]
+  }
+}
+```
+
+</Tab>
+</Tabs>
+
 ## 1.14.0
 
 ### Savarankiško macOS kliento duomenų perkėlimas [#migrate-the-macos-standalone-client-data]

@@ -4,6 +4,7 @@ title: Câmpuri de conectare
 
 <Callout type="info" title="Modificări în sing-box 1.15.0">
 
+- ⚠️ [detour](#detour)
 - ⚠️ [inet4_bind_address](#inet4_bind_address)
 - ⚠️ [inet6_bind_address](#inet6_bind_address)
 
@@ -46,7 +47,7 @@ title: Câmpuri de conectare
 
 ```json
 {
-  "detour": "",
+  "detour": "", // sau {}
   "bind_interface": "",
   "inet4_bind_address": "",
   "inet6_bind_address": "",
@@ -83,6 +84,12 @@ Puteți omite eticheta de matrice JSON [] atunci când conținutul are un singur
 ### Câmpuri [#fields]
 
 #### detour
+
+<Callout type="info" title="Modificări în sing-box 1.15.0">
+
+Sunt acceptate [Opțiuni de etichetă](/configuration/shared/tag-options/).
+
+</Callout>
 
 Eticheta ieșirii din amonte.
 

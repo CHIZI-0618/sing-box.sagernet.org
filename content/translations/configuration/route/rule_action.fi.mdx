@@ -4,6 +4,8 @@ title: Sääntötoiminto
 
 <Callout type="info" title="Muutokset sing-box 1.15.0:ssa">
 
+- ⚠️ [route.outbound](#outbound)
+- ⚠️ [bypass.outbound](#outbound-1)
 - ➕ [resolve.route_only](#route_only)
 - ⚠️ [tls_fragment](#tls_fragment)
 - ⏳ [tls_record_fragment](#tls_record_fragment)
@@ -44,7 +46,7 @@ title: Sääntötoiminto
 ```json
 {
   "action": "route", // oletus
-  "outbound": "",
+  "outbound": "", // tai {}
  
   ... // route-options-kentät
 }
@@ -53,6 +55,12 @@ title: Sääntötoiminto
 `route` perii klassisen sääntökäyttäytymisen, joka reitittää yhteyden määritettyyn outboundiin.
 
 #### outbound
+
+<Callout type="info" title="Muutokset sing-box 1.15.0:ssa">
+
+[Tunnisteasetuksia](/configuration/shared/tag-options/) tuetaan.
+
+</Callout>
 
 **Pakollinen**
 
@@ -73,7 +81,7 @@ Tuettu vain Linuxissa, kun `auto_redirect` on käytössä.
 ```json
 {
   "action": "bypass",
-  "outbound": "",
+  "outbound": "", // tai {}
 
   ... // route-options-kentät
 }
@@ -86,6 +94,12 @@ toiminta on sama kuin `route`-toiminnolla, jos `outbound` on määritetty;
 muuten sääntö ohitetaan.
 
 #### outbound
+
+<Callout type="info" title="Muutokset sing-box 1.15.0:ssa">
+
+[Tunnisteasetuksia](/configuration/shared/tag-options/) tuetaan.
+
+</Callout>
 
 Kohde-outboundin tunniste.
 

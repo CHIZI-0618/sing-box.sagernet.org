@@ -2,6 +2,12 @@
 title: Routing
 ---
 
+<Callout type="info" title="Ændringer i sing-box 1.15.0">
+
+- ⚠️ [final](#final)
+
+</Callout>
+
 <Callout type="info" title="Ændringer i sing-box 1.14.0">
 
 - ➕ [default_http_client](#default_http_client)
@@ -42,7 +48,7 @@ title: Routing
   "route": {
     "rules": [],
     "rule_set": [],
-    "final": "",
+    "final": "", // eller {}
     "auto_detect_interface": false,
     "override_android_vpn": false,
     "default_interface": "",
@@ -82,6 +88,12 @@ Liste over [routingregler](/configuration/route/rule/)
 Liste over [regelsæt](/configuration/rule-set/)
 
 #### final
+
+<Callout type="info" title="Ændringer i sing-box 1.15.0">
+
+[Tag-indstillinger](/configuration/shared/tag-options/) understøttes.
+
+</Callout>
 
 Standardtag for outbound. Den første outbound bruges, hvis feltet er tomt.
 

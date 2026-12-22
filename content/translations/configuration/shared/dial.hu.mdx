@@ -4,6 +4,7 @@ title: Dial-mezők
 
 <Callout type="info" title="Változások a sing-box 1.15.0 verziójában">
 
+- ⚠️ [detour](#detour)
 - ⚠️ [inet4_bind_address](#inet4_bind_address)
 - ⚠️ [inet6_bind_address](#inet6_bind_address)
 
@@ -46,7 +47,7 @@ title: Dial-mezők
 
 ```json
 {
-  "detour": "",
+  "detour": "", // vagy {}
   "bind_interface": "",
   "inet4_bind_address": "",
   "inet6_bind_address": "",
@@ -83,6 +84,12 @@ A JSON-tömb [] jelölése elhagyható, ha a tartalom csak egyetlen elemből ál
 ### Mezők [#fields]
 
 #### detour
+
+<Callout type="info" title="Változások a sing-box 1.15.0 verziójában">
+
+A [címkebeállítások](/configuration/shared/tag-options/) támogatottak.
+
+</Callout>
 
 A felsőbb (upstream) outbound címkéje.
 

@@ -1,0 +1,33 @@
+---
+title: Taggalternativ
+---
+
+<Callout type="info" title="Sedan sing-box 1.15.0" />
+
+Taggalternativ kan anges där en outbound eller en slutpunkt används,
+genom att ersätta dess tagg med ett objekt.
+
+### Struktur [#structure]
+
+```json
+{
+  "tag": "",
+
+  ... // Taggalternativ
+}
+```
+
+### Fält [#fields]
+
+#### tag
+
+**Obligatoriskt**
+
+Taggen för outbound-posten eller slutpunkten.
+
+### Outbound/slutpunkter [#outboundendpoints]
+
+| Typ         | Taggalternativ                                              |
+|-------------|-------------------------------------------------------------|
+| `wireguard` | [WireGuard](/configuration/endpoint/wireguard/#tag-options) |
+| `tailscale` | [Tailscale](/configuration/endpoint/tailscale/#tag-options) |

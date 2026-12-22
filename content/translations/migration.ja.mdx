@@ -126,6 +126,87 @@ sing-box 1.15.0以降、TLSの断片化方式は[`fragment`](/configuration/shar
 - HTTP/2では、`stream_receive_window`の値を`connection_receive_window`にコピーしてから、`stream_receive_window`を半分にしてください。
 - QUICでは、`quic_session_receive_window`の名前を`connection_receive_window`に変更してください。
 
+### WireGuardの許可IPの移行 [#migrate-wireguard-allowed-ips]
+
+sing-box 1.15.0以降、WireGuardピアは`allowed_ips`ではなく
+[peer](/configuration/endpoint/wireguard/#peer)タグオプションで選択されます。
+
+ピアから`allowed_ips`を削除してください。最初のピア以外のピアを使用するには、
+それらに`tag`を設定し、`peer`タグオプションを指定してください。
+
+<Tabs items={["非推奨", "移行後"]}>
+<Tab value="非推奨">
+
+```json
+{
+  "endpoints": [
+    {
+      "type": "wireguard",
+      "tag": "wg-ep",
+      "peers": [
+        {
+          "public_key": "",
+          "allowed_ips": ["10.1.0.0/16"]
+        },
+        {
+          "public_key": "",
+          "allowed_ips": ["10.2.0.0/16"]
+        }
+      ]
+    }
+  ],
+  "route": {
+    "rules": [
+      {
+        "ip_cidr": ["10.1.0.0/16", "10.2.0.0/16"],
+        "outbound": "wg-ep"
+      }
+    ]
+  }
+}
+```
+
+</Tab>
+<Tab value="移行後">
+
+```json
+{
+  "endpoints": [
+    {
+      "type": "wireguard",
+      "tag": "wg-ep",
+      "peers": [
+        {
+          "public_key": ""
+        },
+        {
+          "tag": "b",
+          "public_key": ""
+        }
+      ]
+    }
+  ],
+  "route": {
+    "rules": [
+      {
+        "ip_cidr": "10.1.0.0/16",
+        "outbound": "wg-ep"
+      },
+      {
+        "ip_cidr": "10.2.0.0/16",
+        "outbound": {
+          "tag": "wg-ep",
+          "peer": "b"
+        }
+      }
+    ]
+  }
+}
+```
+
+</Tab>
+</Tabs>
+
 ## 1.14.0
 
 ### macOSスタンドアロンクライアントのデータの移行

@@ -1,0 +1,33 @@
+---
+title: टॅग पर्याय
+---
+
+<Callout type="info" title="sing-box 1.15.0 पासून" />
+
+जिथे आउटबाउंड किंवा एंडपॉइंट वापरला जातो तिथे, त्याचा टॅग
+ऑब्जेक्टने बदलून टॅग पर्याय निर्दिष्ट करता येतात.
+
+### रचना [#structure]
+
+```json
+{
+  "tag": "",
+
+  ... // टॅग पर्याय
+}
+```
+
+### फील्ड [#fields]
+
+#### tag
+
+**आवश्यक**
+
+आउटबाउंड किंवा एंडपॉइंटचा टॅग.
+
+### आउटबाउंड/एंडपॉइंट [#outboundendpoints]
+
+| प्रकार      | टॅग पर्याय                                                 |
+|-------------|------------------------------------------------------------|
+| `wireguard` | [WireGuard](/configuration/endpoint/wireguard/#tag-options) |
+| `tailscale` | [Tailscale](/configuration/endpoint/tailscale/#tag-options) |

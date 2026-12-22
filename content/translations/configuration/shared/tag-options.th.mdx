@@ -1,0 +1,33 @@
+---
+title: ตัวเลือกแท็ก
+---
+
+<Callout type="info" title="ตั้งแต่ sing-box 1.15.0" />
+
+สามารถระบุตัวเลือกแท็กได้ในตำแหน่งที่ใช้ขาออกหรือปลายทาง
+โดยแทนที่แท็กของมันด้วยออบเจ็กต์
+
+### โครงสร้าง [#structure]
+
+```json
+{
+  "tag": "",
+
+  ... // ตัวเลือกแท็ก
+}
+```
+
+### ฟิลด์ [#fields]
+
+#### tag
+
+**จำเป็น**
+
+แท็กของขาออกหรือปลายทาง
+
+### ขาออก/ปลายทาง [#outboundendpoints]
+
+| ประเภท      | ตัวเลือกแท็ก                                               |
+|-------------|------------------------------------------------------------|
+| `wireguard` | [WireGuard](/configuration/endpoint/wireguard/#tag-options) |
+| `tailscale` | [Tailscale](/configuration/endpoint/tailscale/#tag-options) |

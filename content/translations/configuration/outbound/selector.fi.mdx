@@ -2,6 +2,13 @@
 title: Selector
 ---
 
+<Callout type="info" title="Muutokset sing-box 1.15.0:ssa">
+
+- ⚠️ [outbounds](#outbounds)
+- ⚠️ [default](#default)
+
+</Callout>
+
 ### Rakenne [#structure]
 
 ```json
@@ -29,11 +36,23 @@ Selectoria voidaan tällä hetkellä ohjata vain [Clash API:n](/configuration/ex
 
 #### outbounds
 
+<Callout type="info" title="Muutokset sing-box 1.15.0:ssa">
+
+[Tunnisteasetuksia](/configuration/shared/tag-options/) tuetaan.
+
+</Callout>
+
 **Pakollinen**
 
 Luettelo valittavista outbound-tunnisteista.
 
 #### default
+
+<Callout type="info" title="Muutokset sing-box 1.15.0:ssa">
+
+[Tunnisteasetuksia](/configuration/shared/tag-options/) tuetaan.
+
+</Callout>
 
 Oletusarvoinen outbound-tunniste. Jos kenttä on tyhjä, käytetään ensimmäistä outboundia.
 

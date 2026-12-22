@@ -4,7 +4,13 @@ title: Tailscale
 
 <Callout type="info" title="Változások a sing-box 1.15.0 verziójában">
 
+- ➕ [derp_dialer](#derp_dialer)
+- ➕ [derp_region](#derp_region)
+- ➕ [derp_servers](#derp_servers)
+- ➕ [disable_control_derp_servers](#disable_control_derp_servers)
+- ➕ [wireguard_dialer](#wireguard_dialer)
 - ➕ [on_demand](#on_demand)
+- ➕ [Címkebeállítások](#tag-options)
 
 </Callout>
 
@@ -44,6 +50,11 @@ title: Tailscale
   "advertise_routes": [],
   "advertise_exit_node": false,
   "advertise_tags": [],
+  "derp_dialer": {},
+  "derp_region": 0,
+  "derp_servers": [],
+  "disable_control_derp_servers": false,
+  "wireguard_dialer": {},
   "listen_port": 0,
   "relay_server_port": 0,
   "relay_server_static_endpoints": [],
@@ -136,6 +147,48 @@ Jelzi, hogy a csomópont kilépési csomópontként hirdesse-e magát.
 A csomóponthoz meghirdetett címkék ACL-érvényesítés céljából.
 
 Példa: `["tag:server"]`
+
+#### derp_dialer
+
+<Callout type="info" title="A sing-box 1.15.0 verziója óta" />
+
+A DERP-szerverekhez való csatlakozáshoz használt [Dial-mezők](/configuration/shared/dial/).
+
+A `detour` használatához `derp_region` vagy `derp_servers` szükséges.
+
+#### derp_region
+
+<Callout type="info" title="A sing-box 1.15.0 verziója óta" />
+
+Az otthoni régióként használandó DERP-régió azonosítója.
+
+Alapértelmezés szerint a legközelebbi régió kerül felhasználásra.
+
+Ütközik a `derp_servers` és `disable_control_derp_servers` mezőkkel.
+
+#### derp_servers
+
+<Callout type="info" title="A sing-box 1.15.0 verziója óta" />
+
+Az otthoni régióként használandó egyéni DERP-szerverek.
+
+A szerkezetet lásd a Tailcat inbound [derp_servers](/configuration/inbound/tailcat/#derp_servers) mezőjénél.
+
+Más csomópontok csak akkor érhetik el ezt a csomópontot DERP-en keresztül, ha náluk is ugyanazok a szerverek vannak beállítva.
+
+#### disable_control_derp_servers
+
+<Callout type="info" title="A sing-box 1.15.0 verziója óta" />
+
+A koordinációs szerver által biztosított DERP-régiók figyelmen kívül hagyása.
+
+#### wireguard_dialer
+
+<Callout type="info" title="A sing-box 1.15.0 verziója óta" />
+
+A más csomópontokkal létesített közvetlen kapcsolatokhoz használt [Dial-mezők](/configuration/shared/dial/).
+
+A `detour` ütközik a `listen_port` és `relay_server_port` mezőkkel.
 
 #### listen_port
 
@@ -240,6 +293,22 @@ A Tailscale végpontok Dial-mezői csak a vezérlősíkhoz (control plane) való
 </Callout>
 
 Részletekért lásd: [Dial-mezők](/configuration/shared/dial/).
+
+### Címkebeállítások [#tag-options]
+
+<Callout type="info" title="A sing-box 1.15.0 verziója óta" />
+
+A használatot lásd: [Címkebeállítások](/configuration/shared/tag-options/).
+
+```json
+{
+  "exit_node": ""
+}
+```
+
+#### exit_node
+
+A használandó kilépési csomópont (exit node) neve vagy IP-címe.
 
 ### Interaktív hitelesítés [#interactive-authentication]
 

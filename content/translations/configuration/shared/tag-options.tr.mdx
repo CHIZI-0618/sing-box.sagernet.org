@@ -1,0 +1,32 @@
+---
+title: Etiket Seçenekleri
+---
+
+<Callout type="info" title="sing-box 1.15.0 sürümünden itibaren" />
+
+Etiket seçenekleri, bir giden bağlantının veya uç noktanın kullanıldığı yerlerde, etiketi bir nesneyle değiştirilerek belirtilebilir.
+
+### Yapı [#structure]
+
+```json
+{
+  "tag": "",
+
+  ... // Etiket seçenekleri
+}
+```
+
+### Alanlar [#fields]
+
+#### tag
+
+**Zorunlu**
+
+Giden bağlantının veya uç noktanın etiketi.
+
+### Giden/Uç Noktalar [#outboundendpoints]
+
+| Tür         | Etiket seçenekleri                                         |
+|-------------|------------------------------------------------------------|
+| `wireguard` | [WireGuard](/configuration/endpoint/wireguard/#tag-options) |
+| `tailscale` | [Tailscale](/configuration/endpoint/tailscale/#tag-options) |

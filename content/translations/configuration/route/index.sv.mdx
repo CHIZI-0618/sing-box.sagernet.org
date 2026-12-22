@@ -2,6 +2,12 @@
 title: Routning
 ---
 
+<Callout type="info" title="Ändringar i sing-box 1.15.0">
+
+- ⚠️ [final](#final)
+
+</Callout>
+
 <Callout type="info" title="Ändringar i sing-box 1.14.0">
 
 - ➕ [default_http_client](#default_http_client)
@@ -42,7 +48,7 @@ title: Routning
   "route": {
     "rules": [],
     "rule_set": [],
-    "final": "",
+    "final": "", // eller {}
     "auto_detect_interface": false,
     "override_android_vpn": false,
     "default_interface": "",
@@ -82,6 +88,12 @@ Lista med [routningsregler](/configuration/route/rule/)
 Lista med [regeluppsättningar](/configuration/rule-set/)
 
 #### final
+
+<Callout type="info" title="Ändringar i sing-box 1.15.0">
+
+[Taggalternativ](/configuration/shared/tag-options/) stöds.
+
+</Callout>
 
 Standardtagg för outbound. Den första outbound-posten används om fältet är tomt.
 

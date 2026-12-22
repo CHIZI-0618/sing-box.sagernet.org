@@ -4,6 +4,8 @@ title: Tindakan Peraturan
 
 <Callout type="info" title="Perubahan dalam sing-box 1.15.0">
 
+- ⚠️ [route.outbound](#outbound)
+- ⚠️ [bypass.outbound](#outbound-1)
 - ➕ [resolve.route_only](#route_only)
 - ⚠️ [tls_fragment](#tls_fragment)
 - ⏳ [tls_record_fragment](#tls_record_fragment)
@@ -44,7 +46,7 @@ title: Tindakan Peraturan
 ```json
 {
   "action": "route", // lalai
-  "outbound": "",
+  "outbound": "", // atau {}
  
   ... // Medan route-options
 }
@@ -53,6 +55,12 @@ title: Tindakan Peraturan
 `route` mewarisi tingkah laku peraturan klasik untuk menghalakan sambungan ke outbound yang ditentukan.
 
 #### outbound
+
+<Callout type="info" title="Perubahan dalam sing-box 1.15.0">
+
+[Pilihan Tag](/configuration/shared/tag-options/) disokong.
+
+</Callout>
 
 **Wajib**
 
@@ -73,7 +81,7 @@ Hanya disokong pada Linux dengan `auto_redirect` didayakan.
 ```json
 {
   "action": "bypass",
-  "outbound": "",
+  "outbound": "", // atau {}
 
   ... // Medan route-options
 }
@@ -86,6 +94,12 @@ jika `outbound` ditentukan, tingkah lakunya sama seperti `route`;
 jika tidak, peraturan akan dilangkau.
 
 #### outbound
+
+<Callout type="info" title="Perubahan dalam sing-box 1.15.0">
+
+[Pilihan Tag](/configuration/shared/tag-options/) disokong.
+
+</Callout>
 
 Tag outbound sasaran.
 

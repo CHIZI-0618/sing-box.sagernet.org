@@ -1,0 +1,33 @@
+---
+title: گزینه‌های برچسب
+---
+
+<Callout type="info" title="از sing-box 1.15.0" />
+
+گزینه‌های برچسب را می‌توان در جایی که یک خروجی یا نقطهٔ پایانی استفاده می‌شود مشخص کرد،
+با جایگزین کردن برچسب آن با یک شیء.
+
+### ساختار [#structure]
+
+```json
+{
+  "tag": "",
+
+  ... // گزینه‌های برچسب
+}
+```
+
+### فیلدها [#fields]
+
+#### tag
+
+**الزامی**
+
+برچسب خروجی یا نقطهٔ پایانی.
+
+### خروجی/نقطه‌های پایانی [#outboundendpoints]
+
+| نوع         | گزینه‌های برچسب                                               |
+|-------------|-------------------------------------------------------------|
+| `wireguard` | [WireGuard](/configuration/endpoint/wireguard/#tag-options) |
+| `tailscale` | [Tailscale](/configuration/endpoint/tailscale/#tag-options) |

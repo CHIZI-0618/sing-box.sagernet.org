@@ -1,0 +1,33 @@
+---
+title: Opcje tagu
+---
+
+<Callout type="info" title="Od sing-box 1.15.0" />
+
+Opcje tagu można określić tam, gdzie używane jest połączenie wychodzące lub punkt końcowy,
+zastępując jego tag obiektem.
+
+### Struktura [#structure]
+
+```json
+{
+  "tag": "",
+
+  ... // Opcje tagu
+}
+```
+
+### Pola [#fields]
+
+#### tag
+
+**Wymagane**
+
+Tag połączenia wychodzącego lub punktu końcowego.
+
+### Połączenia wychodzące/punkty końcowe [#outboundendpoints]
+
+| Typ | Opcje tagu |
+|---|---|
+| `wireguard` | [WireGuard](/configuration/endpoint/wireguard/#tag-options) |
+| `tailscale` | [Tailscale](/configuration/endpoint/tailscale/#tag-options) |

@@ -1,0 +1,33 @@
+---
+title: אפשרויות tag
+---
+
+<Callout type="info" title="החל מ-sing-box 1.15.0" />
+
+ניתן לציין אפשרויות tag במקום שבו נעשה שימוש ב-Outbound או בנקודת קצה,
+על ידי החלפת ה-tag שלו באובייקט.
+
+### מבנה [#structure]
+
+```json
+{
+  "tag": "",
+
+  ... // אפשרויות tag
+}
+```
+
+### שדות [#fields]
+
+#### tag
+
+**חובה**
+
+ה-tag של ה-Outbound או של נקודת הקצה.
+
+### Outbound/נקודות קצה [#outboundendpoints]
+
+| סוג         | אפשרויות tag                                                |
+|-------------|-------------------------------------------------------------|
+| `wireguard` | [WireGuard](/configuration/endpoint/wireguard/#tag-options) |
+| `tailscale` | [Tailscale](/configuration/endpoint/tailscale/#tag-options) |

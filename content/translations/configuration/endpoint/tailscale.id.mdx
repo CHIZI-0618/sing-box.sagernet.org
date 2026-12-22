@@ -4,7 +4,13 @@ title: Tailscale
 
 <Callout type="info" title="Perubahan di sing-box 1.15.0">
 
+- ➕ [derp_dialer](#derp_dialer)
+- ➕ [derp_region](#derp_region)
+- ➕ [derp_servers](#derp_servers)
+- ➕ [disable_control_derp_servers](#disable_control_derp_servers)
+- ➕ [wireguard_dialer](#wireguard_dialer)
 - ➕ [on_demand](#on_demand)
+- ➕ [Opsi Tag](#tag-options)
 
 </Callout>
 
@@ -44,6 +50,11 @@ title: Tailscale
   "advertise_routes": [],
   "advertise_exit_node": false,
   "advertise_tags": [],
+  "derp_dialer": {},
+  "derp_region": 0,
+  "derp_servers": [],
+  "disable_control_derp_servers": false,
+  "wireguard_dialer": {},
   "listen_port": 0,
   "relay_server_port": 0,
   "relay_server_static_endpoints": [],
@@ -137,6 +148,48 @@ Menunjukkan apakah node harus mengiklankan dirinya sebagai exit node.
 Tag yang diiklankan untuk node ini, untuk keperluan penegakan ACL.
 
 Contoh: `["tag:server"]`
+
+#### derp_dialer
+
+<Callout type="info" title="Sejak sing-box 1.15.0" />
+
+[Field Dial](/configuration/shared/dial/) yang digunakan untuk terhubung ke server DERP.
+
+`detour` memerlukan `derp_region` atau `derp_servers`.
+
+#### derp_region
+
+<Callout type="info" title="Sejak sing-box 1.15.0" />
+
+ID wilayah DERP yang digunakan sebagai wilayah utama.
+
+Wilayah terdekat digunakan secara default.
+
+Bertentangan dengan `derp_servers` dan `disable_control_derp_servers`.
+
+#### derp_servers
+
+<Callout type="info" title="Sejak sing-box 1.15.0" />
+
+Server DERP kustom yang digunakan sebagai wilayah utama.
+
+Lihat [derp_servers](/configuration/inbound/tailcat/#derp_servers) pada inbound Tailcat untuk strukturnya.
+
+Node lain hanya dapat menjangkau node ini melalui DERP jika mereka mengonfigurasi server yang sama.
+
+#### disable_control_derp_servers
+
+<Callout type="info" title="Sejak sing-box 1.15.0" />
+
+Abaikan wilayah DERP yang disediakan oleh server koordinasi.
+
+#### wireguard_dialer
+
+<Callout type="info" title="Sejak sing-box 1.15.0" />
+
+[Field Dial](/configuration/shared/dial/) yang digunakan untuk koneksi langsung ke node lain.
+
+`detour` bertentangan dengan `listen_port` dan `relay_server_port`.
 
 #### listen_port
 
@@ -241,6 +294,22 @@ Field Dial pada endpoint Tailscale hanya mengendalikan cara koneksi ke bidang ko
 </Callout>
 
 Lihat [Field Dial](/configuration/shared/dial/) untuk detailnya.
+
+### Opsi Tag [#tag-options]
+
+<Callout type="info" title="Sejak sing-box 1.15.0" />
+
+Lihat [Opsi Tag](/configuration/shared/tag-options/) untuk penggunaannya.
+
+```json
+{
+  "exit_node": ""
+}
+```
+
+#### exit_node
+
+Nama atau alamat IP exit node yang akan digunakan.
 
 ### Autentikasi interaktif [#interactive-authentication]
 

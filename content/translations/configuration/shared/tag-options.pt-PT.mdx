@@ -1,0 +1,33 @@
+---
+title: Opções de etiqueta
+---
+
+<Callout type="info" title="Desde o sing-box 1.15.0" />
+
+As opções de etiqueta podem ser especificadas onde for utilizada uma saída ou um ponto final,
+substituindo a respetiva etiqueta por um objeto.
+
+### Estrutura
+
+```json
+{
+  "tag": "",
+
+  ... // Opções de etiqueta
+}
+```
+
+### Campos
+
+#### tag
+
+**Obrigatório**
+
+A etiqueta da saída ou do ponto final.
+
+### Saída/Pontos finais [#outboundendpoints]
+
+| Tipo        | Opções de etiqueta                                         |
+|-------------|------------------------------------------------------------|
+| `wireguard` | [WireGuard](/configuration/endpoint/wireguard/#tag-options) |
+| `tailscale` | [Tailscale](/configuration/endpoint/tailscale/#tag-options) |

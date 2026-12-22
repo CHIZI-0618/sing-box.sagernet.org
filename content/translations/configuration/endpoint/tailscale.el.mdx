@@ -4,7 +4,13 @@ title: Tailscale
 
 <Callout type="info" title="Αλλαγές στο sing-box 1.15.0">
 
+- ➕ [derp_dialer](#derp_dialer)
+- ➕ [derp_region](#derp_region)
+- ➕ [derp_servers](#derp_servers)
+- ➕ [disable_control_derp_servers](#disable_control_derp_servers)
+- ➕ [wireguard_dialer](#wireguard_dialer)
 - ➕ [on_demand](#on_demand)
+- ➕ [Επιλογές ετικέτας](#tag-options)
 
 </Callout>
 
@@ -44,6 +50,11 @@ title: Tailscale
   "advertise_routes": [],
   "advertise_exit_node": false,
   "advertise_tags": [],
+  "derp_dialer": {},
+  "derp_region": 0,
+  "derp_servers": [],
+  "disable_control_derp_servers": false,
+  "wireguard_dialer": {},
   "listen_port": 0,
   "relay_server_port": 0,
   "relay_server_static_endpoints": [],
@@ -136,6 +147,48 @@ title: Tailscale
 Ετικέτες που διαφημίζονται για αυτόν τον κόμβο, για σκοπούς επιβολής ACL.
 
 Παράδειγμα: `["tag:server"]`
+
+#### derp_dialer
+
+<Callout type="info" title="Από το sing-box 1.15.0" />
+
+[Πεδία Dial](/configuration/shared/dial/) που χρησιμοποιούνται για τη σύνδεση στους διακομιστές DERP.
+
+Το `detour` απαιτεί `derp_region` ή `derp_servers`.
+
+#### derp_region
+
+<Callout type="info" title="Από το sing-box 1.15.0" />
+
+Το αναγνωριστικό της περιοχής DERP που θα χρησιμοποιηθεί ως περιοχή βάσης.
+
+Από προεπιλογή χρησιμοποιείται η πλησιέστερη περιοχή.
+
+Έρχεται σε διένεξη με τα `derp_servers` και `disable_control_derp_servers`.
+
+#### derp_servers
+
+<Callout type="info" title="Από το sing-box 1.15.0" />
+
+Προσαρμοσμένοι διακομιστές DERP που θα χρησιμοποιηθούν ως περιοχή βάσης.
+
+Για τη δομή, δείτε το [derp_servers](/configuration/inbound/tailcat/#derp_servers) στο inbound Tailcat.
+
+Οι άλλοι κόμβοι μπορούν να φτάσουν σε αυτόν τον κόμβο μέσω DERP μόνο αν έχουν διαμορφωμένους τους ίδιους διακομιστές.
+
+#### disable_control_derp_servers
+
+<Callout type="info" title="Από το sing-box 1.15.0" />
+
+Παράβλεψη των περιοχών DERP που παρέχονται από τον διακομιστή συντονισμού.
+
+#### wireguard_dialer
+
+<Callout type="info" title="Από το sing-box 1.15.0" />
+
+[Πεδία Dial](/configuration/shared/dial/) που χρησιμοποιούνται για άμεσες συνδέσεις με άλλους κόμβους.
+
+Το `detour` έρχεται σε διένεξη με τα `listen_port` και `relay_server_port`.
 
 #### listen_port
 
@@ -240,6 +293,22 @@ title: Tailscale
 </Callout>
 
 Για λεπτομέρειες, ανατρέξτε στα [Πεδία Dial](/configuration/shared/dial/).
+
+### Επιλογές ετικέτας [#tag-options]
+
+<Callout type="info" title="Από το sing-box 1.15.0" />
+
+Για τη χρήση, ανατρέξτε στις [Επιλογές ετικέτας](/configuration/shared/tag-options/).
+
+```json
+{
+  "exit_node": ""
+}
+```
+
+#### exit_node
+
+Το όνομα ή η διεύθυνση IP του κόμβου εξόδου που θα χρησιμοποιηθεί.
 
 ### Διαδραστικός έλεγχος ταυτότητας [#interactive-authentication]
 

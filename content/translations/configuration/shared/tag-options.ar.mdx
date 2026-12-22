@@ -1,0 +1,33 @@
+---
+title: خيارات الوسم
+---
+
+<Callout type="info" title="منذ sing-box 1.15.0" />
+
+يمكن تحديد خيارات الوسم في المواضع التي يُستخدم فيها صادر أو نقطة نهاية،
+وذلك باستبدال وسمه بكائن.
+
+### الهيكل [#structure]
+
+```json
+{
+  "tag": "",
+
+  ... // خيارات الوسم
+}
+```
+
+### الحقول [#fields]
+
+#### tag
+
+**مطلوب**
+
+وسم الصادر أو نقطة النهاية.
+
+### الصادرات/نقاط النهاية [#outboundendpoints]
+
+| النوع       | خيارات الوسم                                                |
+|-------------|-------------------------------------------------------------|
+| `wireguard` | [WireGuard](/configuration/endpoint/wireguard/#tag-options) |
+| `tailscale` | [Tailscale](/configuration/endpoint/tailscale/#tag-options) |

@@ -4,6 +4,8 @@ title: Akcia pravidla
 
 <Callout type="info" title="Zmeny v sing-box 1.15.0">
 
+- ⚠️ [route.outbound](#outbound)
+- ⚠️ [bypass.outbound](#outbound-1)
 - ➕ [resolve.route_only](#route_only)
 - ⚠️ [tls_fragment](#tls_fragment)
 - ⏳ [tls_record_fragment](#tls_record_fragment)
@@ -44,7 +46,7 @@ title: Akcia pravidla
 ```json
 {
   "action": "route", // predvolené
-  "outbound": "",
+  "outbound": "", // alebo {}
  
   ... // Polia route-options
 }
@@ -53,6 +55,12 @@ title: Akcia pravidla
 `route` dedí klasické správanie pravidla na smerovanie spojenia do zadaného odchádzajúceho spojenia.
 
 #### outbound
+
+<Callout type="info" title="Zmeny v sing-box 1.15.0">
+
+[Voľby tagu](/configuration/shared/tag-options/) sú podporované.
+
+</Callout>
 
 **Povinné**
 
@@ -73,7 +81,7 @@ Podporované iba v Linuxe so zapnutou voľbou `auto_redirect`.
 ```json
 {
   "action": "bypass",
-  "outbound": "",
+  "outbound": "", // alebo {}
 
   ... // Polia route-options
 }
@@ -86,6 +94,12 @@ ak je zadané `outbound`, správanie je rovnaké ako pri `route`;
 inak sa pravidlo preskočí.
 
 #### outbound
+
+<Callout type="info" title="Zmeny v sing-box 1.15.0">
+
+[Voľby tagu](/configuration/shared/tag-options/) sú podporované.
+
+</Callout>
 
 Značka cieľového odchádzajúceho spojenia.
 

@@ -4,7 +4,10 @@ title: WireGuard
 
 <Callout type="info" title="التغييرات في sing-box 1.15.0">
 
+- ➕ [peers.tag](#peerstag)
+- ⏳ [peers.allowed_ips](#peersallowed_ips)
 - ➕ [on_demand](#on_demand)
+- ➕ [خيارات الوسم](#tag-options)
 
 </Callout>
 
@@ -31,13 +34,16 @@ title: WireGuard
   "listen_port": 10000,
   "peers": [
     {
+      "tag": "",
       "address": "127.0.0.1",
       "port": 10001,
       "public_key": "",
       "pre_shared_key": "",
-      "allowed_ips": [],
       "persistent_keepalive_interval": 0,
-      "reserved": [0, 0, 0]
+      "reserved": [0, 0, 0],
+
+      // مهمل
+      "allowed_ips": []
     }
   ],
 
@@ -99,6 +105,14 @@ echo "private key" | wg pubkey
 
 قائمة أقران WireGuard.
 
+#### peers.tag
+
+<Callout type="info" title="منذ sing-box 1.15.0" />
+
+وسم القرين.
+
+يتعارض مع `allowed_ips`.
+
 #### peers.address
 
 عنوان قرين WireGuard.
@@ -119,7 +133,12 @@ echo "private key" | wg pubkey
 
 #### peers.allowed_ips
 
-**مطلوب**
+<Callout type="error" title="مُهمَل في sing-box 1.15.0">
+
+`allowed_ips` مُهمَل وستتم إزالته في sing-box 1.17.0،
+راجع [الترحيل](/migration/#migrate-wireguard-allowed-ips).
+
+</Callout>
 
 عناوين IP المسموح بها في WireGuard.
 
@@ -152,3 +171,21 @@ echo "private key" | wg pubkey
 ### حقول الاتصال [#dial-fields]
 
 راجع [حقول الاتصال](/configuration/shared/dial/) للتفاصيل.
+
+### خيارات الوسم [#tag-options]
+
+<Callout type="info" title="منذ sing-box 1.15.0" />
+
+راجع [خيارات الوسم](/configuration/shared/tag-options/) لمعرفة طريقة الاستخدام.
+
+```json
+{
+  "peer": ""
+}
+```
+
+#### peer
+
+وسم القرين المراد استخدامه.
+
+يُستخدم القرين الأول افتراضيًا.

@@ -2,6 +2,12 @@
 title: Rute
 ---
 
+<Callout type="info" title="Perubahan di sing-box 1.15.0">
+
+- ⚠️ [final](#final)
+
+</Callout>
+
 <Callout type="info" title="Perubahan di sing-box 1.14.0">
 
 - ➕ [default_http_client](#default_http_client)
@@ -42,7 +48,7 @@ title: Rute
   "route": {
     "rules": [],
     "rule_set": [],
-    "final": "",
+    "final": "", // atau {}
     "auto_detect_interface": false,
     "override_android_vpn": false,
     "default_interface": "",
@@ -82,6 +88,12 @@ Daftar [Aturan Rute](/configuration/route/rule/).
 Daftar [set aturan](/configuration/rule-set/).
 
 #### final
+
+<Callout type="info" title="Perubahan di sing-box 1.15.0">
+
+[Opsi Tag](/configuration/shared/tag-options/) didukung.
+
+</Callout>
 
 Tag outbound default. Outbound pertama akan digunakan jika kosong.
 

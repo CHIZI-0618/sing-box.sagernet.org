@@ -4,7 +4,13 @@ title: Tailscale
 
 <Callout type="info" title="sing-box 1.15.0での変更">
 
+- ➕ [derp_dialer](#derp_dialer)
+- ➕ [derp_region](#derp_region)
+- ➕ [derp_servers](#derp_servers)
+- ➕ [disable_control_derp_servers](#disable_control_derp_servers)
+- ➕ [wireguard_dialer](#wireguard_dialer)
 - ➕ [on_demand](#on_demand)
+- ➕ [タグオプション](#tag-options)
 
 </Callout>
 
@@ -44,6 +50,11 @@ title: Tailscale
   "advertise_routes": [],
   "advertise_exit_node": false,
   "advertise_tags": [],
+  "derp_dialer": {},
+  "derp_region": 0,
+  "derp_servers": [],
+  "disable_control_derp_servers": false,
+  "wireguard_dialer": {},
   "listen_port": 0,
   "relay_server_port": 0,
   "relay_server_static_endpoints": [],
@@ -136,6 +147,48 @@ iOS、tvOS、Androidでは、デフォルトでデバイス名が使用されま
 ACLの適用を目的として、このノードにアドバタイズするタグ。
 
 例: `["tag:server"]`
+
+#### derp_dialer
+
+<Callout type="info" title="sing-box 1.15.0以降" />
+
+DERPサーバへの接続に使用する[ダイヤルフィールド](/configuration/shared/dial/)。
+
+`detour`には`derp_region`または`derp_servers`が必要です。
+
+#### derp_region
+
+<Callout type="info" title="sing-box 1.15.0以降" />
+
+ホームリージョンとして使用するDERPリージョンのID。
+
+デフォルトでは最も近いリージョンが使用されます。
+
+`derp_servers`および`disable_control_derp_servers`と競合します。
+
+#### derp_servers
+
+<Callout type="info" title="sing-box 1.15.0以降" />
+
+ホームリージョンとして使用するカスタムDERPサーバ。
+
+構造については、Tailcatインバウンドの[derp_servers](/configuration/inbound/tailcat/#derp_servers)を参照してください。
+
+ほかのノードは、同じサーバが設定されている場合にのみ、DERP経由でこのノードに到達できます。
+
+#### disable_control_derp_servers
+
+<Callout type="info" title="sing-box 1.15.0以降" />
+
+コーディネーションサーバが提供するDERPリージョンを無視します。
+
+#### wireguard_dialer
+
+<Callout type="info" title="sing-box 1.15.0以降" />
+
+ほかのノードへの直接接続に使用する[ダイヤルフィールド](/configuration/shared/dial/)。
+
+`detour`は`listen_port`および`relay_server_port`と競合します。
 
 #### listen_port
 
@@ -240,6 +293,22 @@ Tailscaleエンドポイントのダイヤルフィールドは、コントロ�
 </Callout>
 
 詳細は[ダイヤルフィールド](/configuration/shared/dial/)を参照してください。
+
+### タグオプション [#tag-options]
+
+<Callout type="info" title="sing-box 1.15.0以降" />
+
+使用方法については、[タグオプション](/configuration/shared/tag-options/)を参照してください。
+
+```json
+{
+  "exit_node": ""
+}
+```
+
+#### exit_node
+
+使用する出口ノードの名前またはIPアドレス。
 
 ### 対話型認証
 

@@ -99,13 +99,11 @@ TCP port for `tcp_encapsulation`.
 
 IKE identity of the server, see [local_id](/configuration/endpoint/ikev2-client/#local_id) of the IKEv2 client for the format.
 
-The certificate identity is used by default.
+By default, the remote identity specified by the client is used. When authenticating with a certificate, the certificate identity is used instead if the certificate does not match it.
 
-Without a certificate, the local address the client connects to is used by default.
+If the client does not specify one, the certificate identity is used, or the local address the client connects to without a certificate.
 
-With a certificate, it must match the certificate.
-
-Clients that specify a remote identity must use this value.
+When set, clients that specify a remote identity should use this value.
 
 ### certificate
 

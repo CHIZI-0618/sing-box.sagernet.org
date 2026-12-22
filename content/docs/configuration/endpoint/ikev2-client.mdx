@@ -111,13 +111,11 @@ A distinguished name is written in the order of the certificate subject, as prin
 
 The default is the certificate identity for certificate authentication, the EAP identity for EAP-TLS, `username` for EAP-MSCHAPv2, and a random key ID for a pre-shared key.
 
-When authenticating with a certificate, it must match the certificate.
-
 ### remote_id
 
 IKE identity of the server, in the same format as `local_id`.
 
-When set, the server must authenticate with this identity.
+When set, the server must authenticate with this identity, or with a certificate that is valid for it.
 
 By default, the server certificate must be valid for `server`.
 

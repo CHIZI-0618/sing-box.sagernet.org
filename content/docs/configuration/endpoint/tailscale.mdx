@@ -127,7 +127,7 @@ The exit node name or IP address to use.
 
 <Callout type="info">
 
-When the exit node does not have a corresponding advertised route, private traffics cannot be routed to the exit node even if `exit_node_allow_lan_access is` set.
+When the exit node does not have a corresponding advertised route, private traffics cannot be routed to the exit node even if `exit_node_allow_lan_access` is set.
 
 </Callout>
 
@@ -155,8 +155,6 @@ Example: `["tag:server"]`
 
 [Dial Fields](/configuration/shared/dial/) used to connect to DERP servers.
 
-`detour` requires `derp_region` or `derp_servers`.
-
 #### derp_region
 
 <Callout type="info" title="Since sing-box 1.15.0" />
@@ -173,9 +171,33 @@ Conflict with `derp_servers` and `disable_control_derp_servers`.
 
 Custom DERP servers to use as the home region.
 
-See [derp_servers](/configuration/inbound/tailcat/#derp_servers) in Tailcat inbound for the structure.
+Object format:
+
+```json
+{
+  "server": "",
+  "server_port": 0,
+  "stun_port": 0,
+  "tls": {}
+}
+```
+
+Object fields:
+
+- `server`: **Required** DERP server address.
+- `server_port`: DERP server port. `443` is used by default.
+- `stun_port`: STUN server port. `3478` is used by default.
+- `tls`: [TLS](/configuration/shared/tls/#outbound)
+
+Setting Array value to a string `__SERVER__` is equivalent to configuring:
+
+```json
+{ "server": __SERVER__ }
+```
 
 Other nodes can only reach this node through DERP if they have the same servers configured.
+
+Conflict with `derp_region`.
 
 #### disable_control_derp_servers
 
@@ -188,8 +210,6 @@ Ignore the DERP regions provided by the coordination server.
 <Callout type="info" title="Since sing-box 1.15.0" />
 
 [Dial Fields](/configuration/shared/dial/) used for direct connections to other nodes.
-
-`detour` conflicts with `listen_port` and `relay_server_port`.
 
 #### listen_port
 

@@ -64,25 +64,43 @@ Tailcat 使用者。
 
 #### derp_region
 
-DERP 區域對應表 中的 DERP 區域 ID。
+DERP 區域對應表中的 DERP 區域 ID。
 
 與 `derp_servers` 衝突。
 
 #### derp_servers
 
-自訂 DERP 伺服器，採用 [DERPNode](https://pkg.go.dev/tailscale.com/tailcfg#DERPNode) 格式，欄位名稱使用 snake_case。
+自訂 DERP 伺服器。
 
-與 `derp_map_url` 和 `derp_region` 衝突。
-
-將陣列值設為字串 `__HOST__`，等同於設定：
+物件格式：
 
 ```json
-{ "host": __HOST__ }
+{
+  "server": "",
+  "server_port": 0,
+  "stun_port": 0,
+  "tls": {}
+}
 ```
+
+物件欄位：
+
+- `server`：**必填** DERP 伺服器位址。
+- `server_port`：DERP 伺服器連接埠。預設使用 `443`。
+- `stun_port`：STUN 伺服器連接埠。預設使用 `3478`。
+- `tls`：[TLS](/configuration/shared/tls/#出站)
+
+將陣列值設為字串 `__SERVER__`，等同於設定：
+
+```json
+{ "server": __SERVER__ }
+```
+
+與 `derp_map_url`、`derp_region` 和 `http_client` 衝突。
 
 #### http_client
 
-用於取得 DERP 區域對應表 的 HTTP 用戶端。
+用於取得 DERP 區域對應表的 HTTP 用戶端。
 
 請參閱 [HTTP 用戶端](/configuration/shared/http-client/)了解詳情。
 

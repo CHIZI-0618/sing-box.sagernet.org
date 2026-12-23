@@ -6,7 +6,7 @@ title: Klien SSTP
 
 Endpoint `sstp-client` adalah klien [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/).
 
-## Struktur [#structure]
+### Struktur [#structure]
 
 ```json
 {
@@ -44,37 +44,45 @@ Endpoint `sstp-client` adalah klien [SSTP](https://learn.microsoft.com/en-us/ope
 }
 ```
 
-## Field [#fields]
+### Field [#fields]
 
-### server
+#### server
 
 **Wajib**
 
-Alamat server SSTP.
+Alamat server.
 
-### server_port
+#### server_port
 
-Port server SSTP.
+Port server.
 
-### host
+`443` digunakan secara default.
+
+#### host
 
 Header HTTP `Host`.
 
-### tls
+#### tls
 
 **Wajib**
 
 Konfigurasi TLS, lihat [TLS](/configuration/shared/tls/#outbound).
 
-### username, password
+#### username
 
-Kredensial untuk autentikasi PPP berbasis kata sandi. Nama pengguna dapat menyertakan domain Windows.
+Nama pengguna untuk autentikasi PPP berbasis kata sandi.
 
-### identity
+Dapat menyertakan domain Windows.
+
+#### password
+
+Kata sandi untuk autentikasi PPP berbasis kata sandi.
+
+#### identity
 
 Identitas EAP bagian luar.
 
-### auth_methods
+#### auth_methods
 
 Metode autentikasi PPP, diurutkan berdasarkan preferensi.
 
@@ -89,52 +97,80 @@ Metode autentikasi PPP, diurutkan berdasarkan preferensi.
 | `eap-tls` | EAP-TLS |
 | `peap` | PEAPv0 dengan EAP-MSCHAPv2 atau EAP-TLS |
 
-### eap_tls
+#### eap_tls
 
 Konfigurasi TLS untuk EAP-TLS dan PEAP.
 
-#### server_name, insecure
+#### eap_tls.server_name
 
-Nama server dan pengaturan verifikasi sertifikat untuk koneksi TLS bagian dalam, lihat [TLS](/configuration/shared/tls/#outbound).
+Nama server untuk memverifikasi sertifikat server TLS bagian dalam.
 
-#### certificate, certificate_path
+Nama server dari `tls` digunakan secara default.
 
-Sertifikat CA tepercaya dalam format PEM atau jalur ke berkas PEM.
+#### eap_tls.insecure
 
-#### client_certificate, client_certificate_path
+Menerima sertifikat server TLS bagian dalam apa pun.
 
-Rantai sertifikat klien dalam format PEM atau jalur ke rantai tersebut. Wajib untuk EAP-TLS.
+#### eap_tls.certificate
 
-#### client_key, client_key_path
+Array baris sertifikat CA tepercaya untuk memverifikasi sertifikat server TLS bagian dalam, dalam format PEM.
 
-Kunci privat klien dalam format PEM atau jalur ke kunci tersebut. Wajib untuk EAP-TLS.
+#### eap_tls.certificate_path
 
-### mppe
+Jalur ke sertifikat CA tepercaya untuk memverifikasi sertifikat server TLS bagian dalam, dalam format PEM.
+
+#### eap_tls.client_certificate
+
+Array baris rantai sertifikat klien, dalam format PEM.
+
+Wajib untuk EAP-TLS.
+
+#### eap_tls.client_certificate_path
+
+Jalur ke rantai sertifikat klien, dalam format PEM.
+
+#### eap_tls.client_key
+
+Array baris kunci privat klien, dalam format PEM.
+
+Wajib untuk EAP-TLS.
+
+#### eap_tls.client_key_path
+
+Jalur ke kunci privat klien, dalam format PEM.
+
+#### mppe
 
 Meminta Microsoft Point-to-Point Encryption (MPPE) selama negosiasi PPP.
 
-### system
+#### system
 
 Menggunakan antarmuka sistem.
 
-Memerlukan hak akses.
+Memerlukan hak akses dan tidak boleh bertentangan dengan antarmuka sistem yang ada.
 
-### name
+Jika dinonaktifkan, sing-box menggunakan stack jaringan internal.
+
+#### name
 
 Nama antarmuka kustom untuk antarmuka sistem.
 
-### mtu
+Nama antarmuka `sstp` yang dibuat otomatis digunakan secara default.
 
-Ukuran maksimum payload PPP dalam byte.
+#### mtu
 
-### on_demand
+MTU terowongan.
+
+`1500` akan digunakan secara default.
+
+#### on_demand
 
 Mengizinkan endpoint diputus koneksinya saat diperlukan.
 
-## Field UDP NAT [#udp-nat-fields]
+### Field UDP NAT [#udp-nat-fields]
 
 Lihat [Field UDP NAT](/configuration/shared/udp-nat/) untuk detailnya.
 
-## Field Dial [#dial-fields]
+### Field Dial [#dial-fields]
 
 Lihat [Field Dial](/configuration/shared/dial/) untuk detailnya.

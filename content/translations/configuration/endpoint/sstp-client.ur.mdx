@@ -6,7 +6,7 @@ title: SSTP کلائنٹ
 
 `sstp-client` اینڈ پوائنٹ ایک [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/) کلائنٹ ہے۔
 
-## ساخت [#structure]
+### ساخت [#structure]
 
 ```json
 {
@@ -44,37 +44,45 @@ title: SSTP کلائنٹ
 }
 ```
 
-## فیلڈز [#fields]
+### فیلڈز [#fields]
 
-### server
+#### server
 
 **لازمی**
 
-SSTP سرور کا پتہ۔
+سرور کا پتہ۔
 
-### server_port
+#### server_port
 
-SSTP سرور کی پورٹ۔
+سرور کا پورٹ۔
 
-### host
+ڈیفالٹ طور پر `443` استعمال ہوتا ہے۔
+
+#### host
 
 HTTP کا `Host` ہیڈر۔
 
-### tls
+#### tls
 
 **لازمی**
 
 TLS کنفیگریشن، [TLS](/configuration/shared/tls/#outbound) دیکھیں۔
 
-### username, password
+#### username
 
-پاس ورڈ پر مبنی PPP توثیق کے لیے لاگ ان کی معلومات۔ صارف کے نام میں Windows ڈومین بھی شامل ہو سکتا ہے۔
+پاس ورڈ پر مبنی PPP توثیق کے لیے صارف نام۔
 
-### identity
+اس میں Windows ڈومین شامل ہو سکتا ہے۔
+
+#### password
+
+پاس ورڈ پر مبنی PPP توثیق کے لیے پاس ورڈ۔
+
+#### identity
 
 بیرونی EAP شناخت۔
 
-### auth_methods
+#### auth_methods
 
 ترجیحی ترتیب میں PPP توثیق کے طریقے۔
 
@@ -89,52 +97,80 @@ TLS کنفیگریشن، [TLS](/configuration/shared/tls/#outbound) دیکھیں
 | `eap-tls` | EAP-TLS |
 | `peap` | EAP-MSCHAPv2 یا EAP-TLS کے ساتھ PEAPv0 |
 
-### eap_tls
+#### eap_tls
 
 EAP-TLS اور PEAP کے لیے TLS کی ترتیب۔
 
-#### server_name, insecure
+#### eap_tls.server_name
 
-اندرونی TLS کنکشن کے لیے سرور کا نام اور سرٹیفکیٹ کی تصدیق کی ترتیبات۔ [TLS](/configuration/shared/tls/#outbound) دیکھیں۔
+اندرونی TLS سرور سرٹیفکیٹ کی توثیق کے لیے سرور کا نام۔
 
-#### certificate, certificate_path
+ڈیفالٹ طور پر `tls` کا سرور نام استعمال ہوتا ہے۔
 
-PEM فارمیٹ میں قابل اعتماد CA سرٹیفکیٹس یا PEM فائلوں کے راستے۔
+#### eap_tls.insecure
 
-#### client_certificate, client_certificate_path
+کسی بھی اندرونی TLS سرور سرٹیفکیٹ کو قبول کرتا ہے۔
 
-PEM فارمیٹ میں کلائنٹ کے سرٹیفکیٹس کی زنجیر یا اس کی فائل کا راستہ۔ EAP-TLS کے لیے لازمی ہے۔
+#### eap_tls.certificate
 
-#### client_key, client_key_path
+اندرونی TLS سرور سرٹیفکیٹ کی توثیق کے لیے PEM فارمیٹ میں قابل اعتماد CA سرٹیفکیٹ لائن ایرے۔
 
-PEM فارمیٹ میں کلائنٹ کی نجی کلید یا اس کی فائل کا راستہ۔ EAP-TLS کے لیے لازمی ہے۔
+#### eap_tls.certificate_path
 
-### mppe
+اندرونی TLS سرور سرٹیفکیٹ کی توثیق کے لیے PEM فارمیٹ میں قابل اعتماد CA سرٹیفکیٹس کا پاتھ۔
+
+#### eap_tls.client_certificate
+
+PEM فارمیٹ میں کلائنٹ سرٹیفکیٹ چین لائن ایرے۔
+
+EAP-TLS کے لیے لازمی۔
+
+#### eap_tls.client_certificate_path
+
+PEM فارمیٹ میں کلائنٹ سرٹیفکیٹ چین کا پاتھ۔
+
+#### eap_tls.client_key
+
+PEM فارمیٹ میں کلائنٹ نجی کلید لائن ایرے۔
+
+EAP-TLS کے لیے لازمی۔
+
+#### eap_tls.client_key_path
+
+PEM فارمیٹ میں کلائنٹ نجی کلید کا پاتھ۔
+
+#### mppe
 
 PPP مذاکرات کے دوران Microsoft پوائنٹ ٹو پوائنٹ انکرپشن (MPPE) کی درخواست کریں۔
 
-### system
+#### system
 
 سسٹم انٹرفیس استعمال کریں۔
 
-خصوصی اجازتیں درکار ہیں۔
+خصوصی اختیارات درکار ہیں اور موجودہ سسٹم انٹرفیسز سے تصادم نہیں ہو سکتا۔
 
-### name
+غیر فعال ہونے پر sing-box اندرونی نیٹ ورک اسٹیک استعمال کرتا ہے۔
+
+#### name
 
 سسٹم انٹرفیس کے لیے کسٹم انٹرفیس نام۔
 
-### mtu
+ڈیفالٹ طور پر خودکار طور پر تیار کردہ `sstp` انٹرفیس نام استعمال ہوتا ہے۔
 
-بائٹس میں PPP پے لوڈ کا زیادہ سے زیادہ سائز۔
+#### mtu
 
-### on_demand
+ٹنل MTU۔
+
+ڈیفالٹ طور پر `1500` استعمال ہوگا۔
+
+#### on_demand
 
 ضرورت پڑنے پر اینڈ پوائنٹ کو منقطع ہونے کی اجازت دیں۔
 
-## UDP NAT فیلڈز [#udp-nat-fields]
+### UDP NAT فیلڈز [#udp-nat-fields]
 
 تفصیلات کے لیے [UDP NAT فیلڈز](/configuration/shared/udp-nat/) دیکھیں۔
 
-## ڈائل فیلڈز [#dial-fields]
+### ڈائل فیلڈز [#dial-fields]
 
 تفصیلات کے لیے [ڈائل فیلڈز](/configuration/shared/dial/) دیکھیں۔

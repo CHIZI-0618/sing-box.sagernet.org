@@ -6,7 +6,7 @@ title: Client MASQUE
 
 El punt final `masque-client` és un client de servidor intermediari IP sobre HTTP ([RFC 9484](https://datatracker.ietf.org/doc/html/rfc9484), CONNECT-IP).
 
-## Estructura [#structure]
+### Estructura [#structure]
 
 ```json
 {
@@ -24,7 +24,7 @@ El punt final `masque-client` és un client de servidor intermediari IP sobre HT
   "disable_version_fallback": false,
   "connection_rotation_interval": "",
   "http2_connect_mode": "extended",
-  "capsule_include_context_id": true,
+  "disable_capsule_context_id": false,
   "tls": {},
   "address": [],
   "advertise_routes": [],
@@ -45,45 +45,45 @@ Pots ometre els claudàtors [] de la matriu JSON quan el contingut és un sol el
 
 </Callout>
 
-## Camps [#fields]
+### Camps [#fields]
 
-### server
+#### server
 
 **Obligatori**
 
 L’adreça del servidor.
 
-### server_port
+#### server_port
 
 **Obligatori**
 
 El port del servidor.
 
-### username
+#### username
 
 Nom d’usuari de l’autenticació Basic.
 
-### password
+#### password
 
 Contrasenya de l’autenticació Basic.
 
-### protocol
+#### protocol
 
 Testimoni del protocol que s’envia a la capçalera `Upgrade` d’HTTP/1.1 o a la pseudocapçalera `:protocol` de l’Extended CONNECT d’HTTP/2 i HTTP/3.
 
-Per defecte és `connect-ip`.
+Per defecte s’utilitza `connect-ip`.
 
-### path
+#### path
 
 Camí de la plantilla d’URI del recurs de servidor intermediari IP; pot contenir les variables `target` i `ipproto`.
 
 Per defecte s’utilitza `/.well-known/masque/ip/{target}/{ipproto}/`.
 
-### headers
+#### headers
 
 Capçaleres addicionals de la sol·licitud HTTP.
 
-### version
+#### version
 
 Versió d’HTTP.
 
@@ -93,44 +93,38 @@ Per defecte s’utilitza `3`.
 
 Amb `2`, els [Camps QUIC](#quic-fields) se substitueixen pels [Camps HTTP2](#http2-fields).
 
-### disable_version_fallback
+#### disable_version_fallback
 
 Desactiva el retorn automàtic a una versió d’HTTP inferior.
 
-### connection_rotation_interval
+#### connection_rotation_interval
 
 Consulta [Client HTTP](/configuration/shared/http-client/#connection_rotation_interval) per a la rotació de connexions HTTP/2 i HTTP/3.
 
-### http2_connect_mode
+#### http2_connect_mode
 
 Selecciona el format de la sol·licitud CONNECT per a HTTP/2, inclòs el retorn des d’HTTP/3.
 
 - `extended` (per defecte) utilitza Extended CONNECT amb [protocol](#protocol) i [path](#path).
-- `plain` envia una sol·licitud CONNECT normal a l’amfitrió i al port. Omet `:protocol`, `:scheme` i `:path` i no afegeix la capçalera `Capsule-Protocol`.
-  Utilitza [headers](#headers) per a qualsevol capçalera que requereixi el servidor.
+- `plain` utilitza una sol·licitud CONNECT normal.
 
-### capsule_include_context_id
+#### disable_capsule_context_id
 
-Inclou el Context ID 0 abans de cada paquet IP a les càpsules DATAGRAM. Activat per defecte.
+No inclou el Context ID a les càpsules DATAGRAM.
 
-Desactiva aquesta opció per als servidors que envien i reben paquets IP en brut a les càpsules DATAGRAM.
-Els datagrames HTTP/3 natius sempre inclouen el Context ID.
-
-### tls
+#### tls
 
 Configuració TLS; consulta [TLS](/configuration/shared/tls/#outbound).
 
 Obligatori per a HTTP/3.
 
-### address
+#### address
 
-Adreces locals estàtiques del túnel en notació CIDR, per exemple `192.0.2.2/32` i `2001:db8::2/128`.
+Llista de prefixos IP que s’assignaran a la interfície.
 
-Si és buit, el client sol·licita les adreces al servidor.
-Si es configuren, el client utilitza aquestes adreces a cada connexió i ignora les assignacions d’adreces del servidor.
-El client accepta els paquets destinats a aquests prefixos, a més dels d’[advertise_routes](#advertise_routes).
+Si és buit, se sol·liciten al servidor.
 
-### advertise_routes
+#### advertise_routes
 
 Llista de prefixos IP que s’anuncien al servidor.
 
@@ -138,7 +132,7 @@ El servidor encamina el trànsit dels prefixos acceptats cap a aquest punt final
 
 Els servidors sing-box només accepten els prefixos permesos per [users.allowed_routes](/configuration/endpoint/masque-server/#usersallowed_routes).
 
-### system
+#### system
 
 Utilitza una interfície del sistema.
 
@@ -146,38 +140,38 @@ Requereix privilegis i no pot entrar en conflicte amb les interfícies del siste
 
 Si està desactivat, sing-box utilitza la pila de xarxa interna.
 
-### name
+#### name
 
 Nom personalitzat de la interfície del sistema.
 
 Per defecte s’utilitza un nom d’interfície `masque` generat automàticament.
 
-### mtu
+#### mtu
 
 MTU del túnel.
 
 Per defecte s’utilitza `1280`.
 
-### on_demand
+#### on_demand
 
 Permet desconnectar el punt final quan calgui.
 
-## Camps HTTP2 [#http2-fields]
+### Camps HTTP2 [#http2-fields]
 
 Quan `version` és `2`.
 
 Consulta [Camps HTTP2](/configuration/shared/http2/) per a més detalls.
 
-## Camps QUIC [#quic-fields]
+### Camps QUIC [#quic-fields]
 
 Quan `version` és `3` (per defecte).
 
 Consulta [Camps QUIC](/configuration/shared/quic/) per a més detalls.
 
-## Camps de NAT UDP [#udp-nat-fields]
+### Camps de NAT UDP [#udp-nat-fields]
 
 Consulta [Camps de NAT UDP](/configuration/shared/udp-nat/) per a més detalls.
 
-## Camps de connexió [#dial-fields]
+### Camps de connexió [#dial-fields]
 
 Consulta [Camps de connexió](/configuration/shared/dial/) per a més detalls.

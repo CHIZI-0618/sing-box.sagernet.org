@@ -6,7 +6,7 @@ title: Serveur MASQUE
 
 Le point de terminaison `masque-server` est un serveur de proxy IP sur HTTP ([RFC 9484](https://datatracker.ietf.org/doc/html/rfc9484), CONNECT-IP).
 
-## Structure
+### Structure
 
 ```json
 {
@@ -43,13 +43,13 @@ Vous pouvez omettre les crochets de tableau JSON [] lorsque le contenu ne compor
 
 </Callout>
 
-## Champs d’écoute [#listen-fields]
+### Champs d’écoute [#listen-fields]
 
 Voir [Champs d’écoute](/configuration/shared/listen/) pour plus de détails. `udp_timeout` fait partie des [champs UDP NAT](#udp-nat-fields) ci-dessous.
 
-## Champs [#fields]
+### Champs [#fields]
 
-### version
+#### version
 
 Liste des versions HTTP à servir.
 
@@ -59,17 +59,17 @@ Toutes les versions sont utilisées par défaut.
 
 TLS est requis pour `3`.
 
-### users
+#### users
 
 Utilisateurs HTTP, vérifiés au moyen de l’en-tête `Authorization`.
 
 Aucune authentification n’est requise si ce champ est vide.
 
-### users.address
+#### users.address
 
 Liste des préfixes IP compris dans [address](#address) réservés à l’utilisateur.
 
-### users.allowed_routes
+#### users.allowed_routes
 
 Liste des préfixes IP que l’utilisateur est autorisé à annoncer au serveur.
 
@@ -77,21 +77,19 @@ Les routes annoncées sont limitées à ces préfixes, à l’exclusion du rése
 
 Par défaut, aucune route annoncée n’est acceptée.
 
-Les préfixes ne doivent pas être compris dans [address](#address) ni chevaucher ceux d’autres utilisateurs.
-
-### tls
+#### tls
 
 Configuration TLS ; voir [TLS](/configuration/shared/tls/#inbound).
 
 Le proxy IP doit fonctionner sur TLS ou QUIC. Ne laissez cette option désactivée que si le serveur est placé derrière un intermédiaire HTTP qui termine TLS.
 
-### path
+#### path
 
 Chemin du modèle d’URI de la ressource de proxy IP ; peut contenir les variables `target` et `ipproto`.
 
 `/.well-known/masque/ip/{target}/{ipproto}/` est utilisé par défaut.
 
-### address
+#### address
 
 **Obligatoire**
 
@@ -99,7 +97,7 @@ Liste de préfixes IP du réseau du tunnel, au plus un par version IP.
 
 L’adresse du préfixe est utilisée par le serveur lui-même ; les autres adresses du préfixe sont attribuées aux clients.
 
-### advertise_routes
+#### advertise_routes
 
 Liste de préfixes IP à annoncer aux clients, en plus du réseau du tunnel.
 
@@ -107,7 +105,7 @@ Le trafic des clients vers d’autres destinations est rejeté.
 
 Toutes les adresses sont annoncées par défaut.
 
-### system
+#### system
 
 Utilise une interface système.
 
@@ -115,30 +113,30 @@ Nécessite des privilèges et ne doit pas entrer en conflit avec des interfaces 
 
 Si cette option est désactivée, sing-box utilise la pile réseau interne.
 
-### name
+#### name
 
 Nom d’interface personnalisé pour l’interface système.
 
 Un nom d’interface `masque` généré automatiquement est utilisé par défaut.
 
-### mtu
+#### mtu
 
 MTU du tunnel.
 
 `1280` est utilisé par défaut.
 
-## Champs HTTP2 [#http2-fields]
+### Champs HTTP2 [#http2-fields]
 
 Lorsque `version` contient `2`.
 
 Voir [Champs HTTP2](/configuration/shared/http2/) pour plus de détails.
 
-## Champs QUIC [#quic-fields]
+### Champs QUIC [#quic-fields]
 
 Lorsque `version` contient `3` (par défaut), les [champs HTTP2](#http2-fields) sont remplacés par les champs QUIC.
 
 Voir [Champs QUIC](/configuration/shared/quic/) pour plus de détails.
 
-## Champs UDP NAT [#udp-nat-fields]
+### Champs UDP NAT [#udp-nat-fields]
 
 Voir [Champs UDP NAT](/configuration/shared/udp-nat/) pour plus de détails.

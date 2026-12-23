@@ -72,15 +72,33 @@ DERPマップ内のDERPリージョンID。
 
 #### derp_servers
 
-[DERPNode](https://pkg.go.dev/tailscale.com/tailcfg#DERPNode)形式（フィールド名はsnake_case）のカスタムDERPサーバ。
+カスタムDERPサーバ。
 
-`derp_map_url`および`derp_region`と競合します。
-
-配列の要素に文字列`__HOST__`を設定することは、次のように設定することと同じです:
+オブジェクト形式:
 
 ```json
-{ "host": __HOST__ }
+{
+  "server": "",
+  "server_port": 0,
+  "stun_port": 0,
+  "tls": {}
+}
 ```
+
+オブジェクトのフィールド:
+
+- `server`: **必須** DERPサーバアドレス。
+- `server_port`: DERPサーバポート。デフォルトでは`443`が使用されます。
+- `stun_port`: STUNサーバポート。デフォルトでは`3478`が使用されます。
+- `tls`: [TLS](/configuration/shared/tls/#アウトバウンド)
+
+配列の要素に文字列`__SERVER__`を設定することは、次のように設定することと同じです:
+
+```json
+{ "server": __SERVER__ }
+```
+
+`derp_map_url`、`derp_region`、および`http_client`と競合します。
 
 #### http_client
 

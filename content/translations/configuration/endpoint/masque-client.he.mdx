@@ -6,7 +6,7 @@ title: לקוח MASQUE
 
 נקודת הקצה ‏`masque-client` היא לקוח פרוקסי ל-IP מעל HTTP (‏[RFC 9484](https://datatracker.ietf.org/doc/html/rfc9484), CONNECT-IP).
 
-## מבנה [#structure]
+### מבנה [#structure]
 
 ```json
 {
@@ -24,7 +24,7 @@ title: לקוח MASQUE
   "disable_version_fallback": false,
   "connection_rotation_interval": "",
   "http2_connect_mode": "extended",
-  "capsule_include_context_id": true,
+  "disable_capsule_context_id": false,
   "tls": {},
   "address": [],
   "advertise_routes": [],
@@ -45,45 +45,45 @@ title: לקוח MASQUE
 
 </Callout>
 
-## שדות [#fields]
+### שדות [#fields]
 
-### server
+#### server
 
 **חובה**
 
 כתובת השרת.
 
-### server_port
+#### server_port
 
 **חובה**
 
 פורט השרת.
 
-### username
+#### username
 
 שם משתמש לאימות Basic.
 
-### password
+#### password
 
 סיסמה לאימות Basic.
 
-### protocol
+#### protocol
 
 אסימון פרוטוקול הנשלח בכותרת `Upgrade` של HTTP/1.1 או בפסאודו-כותרת `:protocol` של Extended CONNECT ב-HTTP/2 ו-HTTP/3.
 
-ברירת המחדל היא `connect-ip`.
+כברירת מחדל נעשה שימוש ב-`connect-ip`.
 
-### path
+#### path
 
 הנתיב בתבנית ה-URI של משאב הפרוקסי ל-IP. הנתיב עשוי להכיל את המשתנים `target` ו-`ipproto`.
 
 כברירת מחדל נעשה שימוש ב-`/.well-known/masque/ip/{target}/{ipproto}/`.
 
-### headers
+#### headers
 
 כותרות נוספות של בקשת ה-HTTP.
 
-### version
+#### version
 
 גרסת HTTP.
 
@@ -93,44 +93,38 @@ title: לקוח MASQUE
 
 כאשר הערך הוא `2`, [שדות QUIC](#quic-fields) מוחלפים ב[שדות HTTP2](#http2-fields).
 
-### disable_version_fallback
+#### disable_version_fallback
 
 השבתת נסיגה אוטומטית לגרסת HTTP נמוכה יותר.
 
-### connection_rotation_interval
+#### connection_rotation_interval
 
 לרוטציית חיבורי HTTP/2 ו-HTTP/3 ראו [לקוח HTTP](/configuration/shared/http-client/#connection_rotation_interval).
 
-### http2_connect_mode
+#### http2_connect_mode
 
 בוחר את פורמט בקשת ה-CONNECT עבור HTTP/2, כולל נסיגה מ-HTTP/3.
 
 - `extended` (ברירת מחדל) משתמש ב-Extended CONNECT עם [protocol](#protocol) ו-[path](#path).
-- `plain` שולח בקשת CONNECT רגילה למארח ולפורט. הוא משמיט את `:protocol`, `:scheme` ו-`:path` ואינו מוסיף את כותרת `Capsule-Protocol`.
-  יש להשתמש ב-[headers](#headers) עבור כל כותרת הנדרשת על ידי השרת.
+- `plain` משתמש בבקשת CONNECT רגילה.
 
-### capsule_include_context_id
+#### disable_capsule_context_id
 
-הכללת Context ID 0 לפני כל מנת IP בקפסולות DATAGRAM. מופעל כברירת מחדל.
+אי-הכללת ה-Context ID בקפסולות DATAGRAM.
 
-יש להשבית אפשרות זו עבור שרתים השולחים ומקבלים מנות IP גולמיות בקפסולות DATAGRAM.
-דאטאגרמות HTTP/3 ילידיות תמיד כוללות את ה-Context ID.
-
-### tls
+#### tls
 
 תצורת TLS, ראו [TLS](/configuration/shared/tls/#outbound).
 
 נדרש עבור HTTP/3.
 
-### address
+#### address
 
-כתובות מנהרה מקומיות סטטיות ברישום CIDR, לדוגמה `192.0.2.2/32` ו-`2001:db8::2/128`.
+רשימת קידומות IP להקצאה לממשק.
 
-אם ריק, הלקוח מבקש כתובות מהשרת.
-כאשר מוגדר, הלקוח משתמש בכתובות אלו בכל חיבור ומתעלם מהקצאות כתובות מהשרת.
-הלקוח מקבל מנות המיועדות לקידומות אלו בנוסף ל-[advertise_routes](#advertise_routes).
+אם ריק, הכתובות מתבקשות מהשרת.
 
-### advertise_routes
+#### advertise_routes
 
 רשימת קידומות IP לפרסום לשרת.
 
@@ -138,7 +132,7 @@ title: לקוח MASQUE
 
 שרתי sing-box מקבלים רק קידומות המותרות לפי [users.allowed_routes](/configuration/endpoint/masque-server/#usersallowed_routes).
 
-### system
+#### system
 
 שימוש בממשק מערכת.
 
@@ -146,38 +140,38 @@ title: לקוח MASQUE
 
 אם מושבת, sing-box משתמש במחסנית הרשת הפנימית.
 
-### name
+#### name
 
 שם ממשק מותאם אישית עבור ממשק המערכת.
 
 כברירת מחדל נעשה שימוש בשם ממשק `masque` שנוצר אוטומטית.
 
-### mtu
+#### mtu
 
 ‏MTU של המנהרה.
 
 כברירת מחדל נעשה שימוש ב-`1280`.
 
-### on_demand
+#### on_demand
 
 אפשור ניתוק נקודת הקצה בעת הצורך.
 
-## שדות HTTP2 [#http2-fields]
+### שדות HTTP2 [#http2-fields]
 
 כאשר `version` הוא `2`.
 
 לפרטים ראו [שדות HTTP2](/configuration/shared/http2/).
 
-## שדות QUIC [#quic-fields]
+### שדות QUIC [#quic-fields]
 
 כאשר `version` הוא `3` (ברירת מחדל).
 
 לפרטים ראו [שדות QUIC](/configuration/shared/quic/).
 
-## שדות UDP NAT [#udp-nat-fields]
+### שדות UDP NAT [#udp-nat-fields]
 
 לפרטים ראו [שדות UDP NAT](/configuration/shared/udp-nat/).
 
-## שדות חיוג [#dial-fields]
+### שדות חיוג [#dial-fields]
 
 לפרטים ראו [שדות חיוג](/configuration/shared/dial/).

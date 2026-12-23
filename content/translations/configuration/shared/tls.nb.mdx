@@ -332,6 +332,8 @@ Tilgjengelige verdier, som også er standardlisten:
 
 Serversertifikatkjeden som en matrise av linjer i PEM-format.
 
+I konflikt med `certificate_path` i inbound.
+
 #### certificate_path
 
 <Callout type="info">
@@ -341,6 +343,8 @@ Lastes automatisk inn på nytt hvis filen endres.
 </Callout>
 
 Banen til serversertifikatkjeden i PEM-format.
+
+I konflikt med `certificate` i inbound.
 
 #### certificate_sha256
 
@@ -408,6 +412,8 @@ Banen til klientens private nøkkel i PEM-format.
 
 Serverens private nøkkel som en matrise av linjer i PEM-format.
 
+I konflikt med `key_path`.
+
 #### key_path
 
 **Kun server**
@@ -419,6 +425,8 @@ Lastes automatisk inn på nytt hvis filen endres.
 </Callout>
 
 Banen til serverens private nøkkel i PEM-format.
+
+I konflikt med `key`.
 
 #### client_authentication
 
@@ -443,6 +451,8 @@ hvis dette alternativet er satt til `verify-if-given` eller `require-and-verify`
 
 Klientsertifikatkjeden som en matrise av linjer i PEM-format.
 
+I konflikt med `client_certificate_path`.
+
 #### client_certificate_path
 
 **Kun server**
@@ -454,6 +464,8 @@ Lastes automatisk inn på nytt hvis filen endres.
 </Callout>
 
 Liste over baner til klientsertifikatkjeder i PEM-format.
+
+I konflikt med `client_certificate`.
 
 #### client_certificate_sha256
 
@@ -637,6 +649,8 @@ Hvis false, kan størrelsen på TLS-poster justeres for å prøve å forbedre fo
 
 ECH-nøkkelen som en matrise av linjer i PEM-format.
 
+I konflikt med `ech.key_path`.
+
 #### key_path
 
 **Kun server**
@@ -648,6 +662,8 @@ Lastes automatisk inn på nytt hvis filen endres.
 </Callout>
 
 Banen til ECH-nøkkelen i PEM-format.
+
+I konflikt med `ech.key`.
 
 #### config
 

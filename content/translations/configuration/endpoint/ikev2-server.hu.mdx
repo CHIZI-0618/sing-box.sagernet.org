@@ -6,7 +6,7 @@ title: IKEv2-szerver
 
 Az `ikev2-server` végpont egy IKEv2/IPsec ([RFC 7296](https://datatracker.ietf.org/doc/html/rfc7296)) szerver.
 
-## Szerkezet [#structure]
+### Szerkezet [#structure]
 
 ```json
 {
@@ -56,7 +56,7 @@ Az `ikev2-server` végpont egy IKEv2/IPsec ([RFC 7296](https://datatracker.ietf.
 }
 ```
 
-## Listen-mezők [#listen-fields]
+### Listen-mezők [#listen-fields]
 
 Részletekért lásd: [Listen-mezők](/configuration/shared/listen/). Az `udp_timeout` az alábbi [UDP NAT-mezők](#udp-nat-fields) része.
 
@@ -75,55 +75,49 @@ Set-VpnConnectionIPsecConfiguration -ConnectionName <name> -AuthenticationTransf
 
 </Callout>
 
-## Mezők [#fields]
+### Mezők [#fields]
 
-### nat_traversal_port
+#### nat_traversal_port
 
-UDP-port NAT traversalhoz ([RFC 3948](https://datatracker.ietf.org/doc/html/rfc3948)).
+UDP-port NAT traversalhoz.
 
 Alapértelmezés szerint `4500`.
 
 Ha megegyezik a `listen_port` értékével, csak ezt a portot használja, és a klienseknek az első üzenettől kezdve NAT traversal keretezést kell használniuk.
 
-### tcp_encapsulation
+#### tcp_encapsulation
 
-Kapcsolatok fogadása TCP-n keresztül is ([RFC 9329](https://datatracker.ietf.org/doc/html/rfc9329)).
+Kapcsolatok fogadása TCP-n keresztül is.
 
-### tcp_port
+#### tcp_port
 
 TCP-port a `tcp_encapsulation` számára.
 
 Alapértelmezés szerint `4500`.
 
-### local_id
+#### local_id
 
 A szerver IKE-azonosítója; a formátumhoz lásd az IKEv2-kliens [local_id](/configuration/endpoint/ikev2-client/#local_id) mezőjét.
 
-Alapértelmezés szerint a tanúsítvány azonosítója.
+Alapértelmezés szerint az azonosító kiválasztása automatikus.
 
-Tanúsítvány nélkül alapértelmezés szerint az a helyi cím, amelyhez a kliens csatlakozik.
-
-Tanúsítvánnyal meg kell egyeznie a tanúsítvánnyal.
-
-Azoknak a klienseknek, amelyek távoli azonosítót adnak meg, ezt az értéket kell használniuk.
-
-### certificate
+#### certificate
 
 Szervertanúsítvány-lánc sorainak tömbje, PEM formátumban.
 
-### certificate_path
+#### certificate_path
 
 A szervertanúsítvány-lánc elérési útja, PEM formátumban.
 
-### key
+#### key
 
 A szerver privát kulcsának sorait tartalmazó tömb, PEM formátumban.
 
-### key_path
+#### key_path
 
 A szerver privát kulcsának elérési útja, PEM formátumban.
 
-### certificate_provider
+#### certificate_provider
 
 Karakterlánc vagy objektum.
 
@@ -133,26 +127,23 @@ Objektumként beágyazott tanúsítványszolgáltató. Az elérhető típusokhoz
 
 Ütközik a `certificate`, `certificate_path`, `key` és `key_path` mezőkkel.
 
-A tanúsítványt a kliens által kért tartománynév-azonosítóval (annak `remote_id` értékével) mint szervernévvel kéri le.
-Ha a kliens nem kér azonosítót vagy nem tartománynév-azonosítót kér, a szervernév üres, ezért a szolgáltatónak név nélküli tanúsítványt kell kiszolgálnia, például az ACME-szolgáltató [default_server_name](/configuration/shared/certificate-provider/acme/#default_server_name) mezőjével.
-
-### pre_shared_key
+#### pre_shared_key
 
 Ezzel az előre megosztott kulccsal hitelesített kliensek elfogadása.
 
 A `pre_shared_key`, a `users`, a `client_certificate` vagy `client_certificate_path`, valamint az `eap_tls` közül legalább egyet meg kell adni.
 
-### users
+#### users
 
 EAP-MSCHAPv2 felhasználók elfogadása.
 
 Szervertanúsítványt igényel.
 
-### users.address
+#### users.address
 
 A felhasználónak fenntartott, [address](#address) tartományba eső IP-előtagok listája.
 
-### client_certificate
+#### client_certificate
 
 Megbízható CA-tanúsítványok sorainak tömbje a klienstanúsítványok ellenőrzéséhez, PEM formátumban.
 
@@ -160,11 +151,11 @@ IKEv2 tanúsítványos hitelesítést használó kliensek elfogadása.
 
 Szervertanúsítványt igényel.
 
-### client_certificate_path
+#### client_certificate_path
 
 A klienstanúsítványok ellenőrzéséhez használt megbízható CA-tanúsítványok elérési útja, PEM formátumban.
 
-### eap_tls
+#### eap_tls
 
 EAP-TLS hitelesítést használó kliensek elfogadása.
 
@@ -172,50 +163,56 @@ A szervertanúsítvány belső TLS szervertanúsítványként szolgál.
 
 Az EAP-TLS klienstanúsítványok ellenőrzéséhez adja meg az `eap_tls.client_certificate` vagy az `eap_tls.client_certificate_path` mezőt.
 
-#### client_certificate
+#### eap_tls.client_certificate
 
 Megbízható CA-tanúsítványok sorainak tömbje a klienstanúsítványok ellenőrzéséhez, PEM formátumban.
 
-#### client_certificate_path
+#### eap_tls.client_certificate_path
 
 A klienstanúsítványok ellenőrzéséhez használt megbízható CA-tanúsítványok elérési útja, PEM formátumban.
 
-### ike_proposals
+#### ike_proposals
 
 IKE SA ajánlatok strongSwan formátumban.
 
 Régebbi partnerekhez az IKE- és ESP-ajánlatok támogatják a `sha1` és `modp1024` algoritmusokat. Az IKE-ajánlatok a `prfsha1` algoritmust is támogatják. Ezek az algoritmusok alapértelmezés szerint le vannak tiltva.
 
-Kölcsönösen kizárja a `post_quantum` beállítást.
+Ütközik a `post_quantum` mezővel.
 
-### esp_proposals
+#### esp_proposals
 
 ESP (Child SA) ajánlatok strongSwan formátumban. Az ajánlatokban szereplő kulcscsere-módszerek Child SA újrakulcsolásakor lépnek életbe.
 
-### post_quantum
+#### post_quantum
 
-ML-KEM használata kiegészítő kulcscseréhez az IKE SA esetén ([RFC 9370](https://datatracker.ietf.org/doc/html/rfc9370)).
+ML-KEM használata kiegészítő kulcscseréhez az IKE SA esetén.
 
 | Érték       | Viselkedés |
 |-------------|------------|
 | `preferred` | Hibrid kulcscsere előnyben részesítése, a klasszikus kulcscsere engedélyezésével. |
 | `required`  | Hibrid kulcscsere megkövetelése. |
 
-Alapértelmezés szerint letiltva. Ez a beállítás nem módosítja az ESP-ajánlatokat.
+Alapértelmezés szerint le van tiltva.
 
-### dpd_interval
+#### dpd_interval
 
-Tétlenségi időtartam a partner ellenőrzése előtt. Alapértelmezés szerint `2m`.
+Tétlenségi időtartam a partner ellenőrzése előtt.
 
-### ike_lifetime
+Alapértelmezés szerint `2m`.
 
-Egy IKE SA maximális élettartama. Alapértelmezés szerint `4h`.
+#### ike_lifetime
 
-### child_lifetime
+Egy IKE SA maximális élettartama.
 
-Egy Child SA maximális élettartama. Alapértelmezés szerint `2h`.
+Alapértelmezés szerint `4h`.
 
-### address
+#### child_lifetime
+
+Egy Child SA maximális élettartama.
+
+Alapértelmezés szerint `2h`.
+
+#### address
 
 **Kötelező**
 
@@ -223,7 +220,7 @@ Az alagúthálózat IP-előtagjainak listája.
 
 Az előtag címét maga a szerver használja, az előtag többi címét pedig a kliensek kapják meg.
 
-### advertise_routes
+#### advertise_routes
 
 Az alagúthálózaton felül a klienseknek meghirdetendő IP-előtagok listája.
 
@@ -231,44 +228,38 @@ A kliensektől más célállomások felé érkező forgalom elutasításra kerü
 
 Alapértelmezés szerint minden cím meghirdetésre kerül.
 
-### dns
+#### dns
 
 A klienseknek leküldendő DNS-szervercímek.
 
-### split_dns_domains
+#### split_dns_domains
 
-A klienseknek leküldendő split DNS-tartományok listája ([RFC 8598](https://datatracker.ietf.org/doc/html/rfc8598)).
+A klienseknek leküldendő split DNS-tartományok listája.
 
 Az ezek alá tartozó nevek feloldása a leküldött DNS-szerverekkel történik.
 
 Igényli a `dns` mezőt.
 
-### system
+#### system
 
 Rendszerinterfész használata.
 
 Rendszergazdai jogosultságot igényel, és nem ütközhet meglévő rendszerinterfészekkel.
 
-A végpont beállítja az interfész címeit és az MTU értékét, de nem telepít operációsrendszer-szintű útvonalakat vagy DNS-beállításokat.
-
 Ha le van tiltva, a sing-box a belső hálózati vermet használja.
 
-### name
+#### name
 
 Egyéni interfésznév a rendszerinterfészhez.
 
 Alapértelmezés szerint automatikusan generált `ikev2` interfésznév.
 
-### mtu
+#### mtu
 
 Alagút MTU értéke.
 
-Ha meg van adva, akkor is ezt használja, ha egy 1500 bájtos útvonal nem képes átvinni (például jumbo-frame kapcsolatokon).
+Alapértelmezés szerint az 1500 bájtos útvonalba beleférő legnagyobb MTU lesz használva.
 
-Alapértelmezés szerint az 1500 bájtos útvonalba beleférő legnagyobb MTU értéket használja.
-
-Mindkét esetben, ha egy kliensnél kisebb path MTU észlelhető, csak annál a kliensnél csökken.
-
-## UDP NAT-mezők [#udp-nat-fields]
+### UDP NAT-mezők [#udp-nat-fields]
 
 Részletekért lásd: [UDP NAT-mezők](/configuration/shared/udp-nat/).

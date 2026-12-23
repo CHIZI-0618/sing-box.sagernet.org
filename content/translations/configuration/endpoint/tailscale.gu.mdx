@@ -155,8 +155,6 @@ ACL અમલીકરણ માટે આ નોડ માટે જાહે�
 
 DERP સર્વર સાથે કનેક્ટ થવા માટે વપરાતા [ડાયલ ફીલ્ડ](/configuration/shared/dial/).
 
-`detour` માટે `derp_region` અથવા `derp_servers` આવશ્યક છે.
-
 #### derp_region
 
 <Callout type="info" title="sing-box 1.15.0 થી" />
@@ -173,9 +171,33 @@ DERP સર્વર સાથે કનેક્ટ થવા માટે વ�
 
 હોમ રીજન તરીકે વાપરવાના કસ્ટમ DERP સર્વર.
 
-માળખા માટે Tailcat ઇનબાઉન્ડમાં [derp_servers](/configuration/inbound/tailcat/#derp_servers) જુઓ.
+ઑબ્જેક્ટ ફૉર્મેટ :
+
+```json
+{
+  "server": "",
+  "server_port": 0,
+  "stun_port": 0,
+  "tls": {}
+}
+```
+
+ઑબ્જેક્ટ ફીલ્ડ :
+
+- `server`: **આવશ્યક** DERP સર્વર ઍડ્રેસ.
+- `server_port`: DERP સર્વર પોર્ટ. ડિફૉલ્ટ રૂપે `443` વપરાય છે.
+- `stun_port`: STUN સર્વર પોર્ટ. ડિફૉલ્ટ રૂપે `3478` વપરાય છે.
+- `tls`: [TLS](/configuration/shared/tls/#outbound)
+
+Array મૂલ્યને સ્ટ્રિંગ `__SERVER__` સેટ કરવું નીચેના કન્ફિગરેશન સમાન છે :
+
+```json
+{ "server": __SERVER__ }
+```
 
 અન્ય નોડ્સમાં સમાન સર્વર કન્ફિગર કરેલા હોય તો જ તેઓ DERP દ્વારા આ નોડ સુધી પહોંચી શકે છે.
+
+`derp_region` સાથે અસંગત.
 
 #### disable_control_derp_servers
 
@@ -188,8 +210,6 @@ DERP સર્વર સાથે કનેક્ટ થવા માટે વ�
 <Callout type="info" title="sing-box 1.15.0 થી" />
 
 અન્ય નોડ્સ સાથે સીધા કનેક્શન માટે વપરાતા [ડાયલ ફીલ્ડ](/configuration/shared/dial/).
-
-`detour` `listen_port` અને `relay_server_port` સાથે અસંગત છે.
 
 #### listen_port
 

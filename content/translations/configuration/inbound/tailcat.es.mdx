@@ -68,20 +68,37 @@ Se usa `https://tailcat.dev/derpmap.json` de forma predeterminada.
 
 ID de la región DERP en el mapa DERP.
 
-Incompatible con `derp_servers`.
+Entra en conflicto con `derp_servers`.
 
 #### derp_servers
 
-Servidores DERP personalizados en formato [DERPNode](https://pkg.go.dev/tailscale.com/tailcfg#DERPNode), con
-nombres de campo en snake_case.
+Servidores DERP personalizados.
 
-Incompatible con `derp_map_url` y `derp_region`.
-
-Establecer el valor del array como la cadena `__HOST__` equivale a configurar:
+Formato del objeto:
 
 ```json
-{ "host": __HOST__ }
+{
+  "server": "",
+  "server_port": 0,
+  "stun_port": 0,
+  "tls": {}
+}
 ```
+
+Campos del objeto:
+
+- `server`: **Obligatorio** Dirección del servidor DERP.
+- `server_port`: Puerto del servidor DERP. Se usa `443` de forma predeterminada.
+- `stun_port`: Puerto del servidor STUN. Se usa `3478` de forma predeterminada.
+- `tls`: [TLS](/configuration/shared/tls/#outbound)
+
+Establecer el valor del array como una cadena `__SERVER__` equivale a configurar:
+
+```json
+{ "server": __SERVER__ }
+```
+
+Entra en conflicto con `derp_map_url`, `derp_region` y `http_client`.
 
 #### http_client
 

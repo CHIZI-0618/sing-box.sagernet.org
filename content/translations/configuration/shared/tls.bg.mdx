@@ -332,6 +332,8 @@ TLS 1.3 се договаря само на Windows 11 или Windows Server 202
 
 Масив от редове на веригата от сървърни сертификати във формат PEM.
 
+В конфликт с `certificate_path` при входящи връзки.
+
 #### certificate_path
 
 <Callout type="info">
@@ -341,6 +343,8 @@ TLS 1.3 се договаря само на Windows 11 или Windows Server 202
 </Callout>
 
 Пътят до веригата от сървърни сертификати във формат PEM.
+
+В конфликт с `certificate` при входящи връзки.
 
 #### certificate_sha256
 
@@ -408,6 +412,8 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 
 Масив от редове на частния ключ на сървъра във формат PEM.
 
+В конфликт с `key_path`.
+
 #### key_path
 
 **Само за сървър**
@@ -419,6 +425,8 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 </Callout>
 
 Пътят до частния ключ на сървъра във формат PEM.
+
+В конфликт с `key`.
 
 #### client_authentication
 
@@ -443,6 +451,8 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 
 Масив от редове на веригата от клиентски сертификати във формат PEM.
 
+В конфликт с `client_certificate_path`.
+
 #### client_certificate_path
 
 **Само за сървър**
@@ -454,6 +464,8 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 </Callout>
 
 Списък с пътища до веригата от клиентски сертификати във формат PEM.
+
+В конфликт с `client_certificate`.
 
 #### client_certificate_sha256
 
@@ -636,6 +648,8 @@ ECH (Encrypted Client Hello) е разширение на TLS, което поз
 
 Масив от редове на ECH ключа във формат PEM.
 
+В конфликт с `ech.key_path`.
+
 #### key_path
 
 **Само за сървър**
@@ -647,6 +661,8 @@ ECH (Encrypted Client Hello) е разширение на TLS, което поз
 </Callout>
 
 Пътят до ECH ключа във формат PEM.
+
+В конфликт с `ech.key`.
 
 #### config
 

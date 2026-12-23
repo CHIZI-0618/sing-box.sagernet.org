@@ -332,6 +332,8 @@ Valores disponíveis, que também formam a lista padrão:
 
 Array de linhas da cadeia de certificados do servidor, no formato PEM.
 
+Conflita com `certificate_path` nas entradas.
+
 #### certificate_path
 
 <Callout type="info">
@@ -341,6 +343,8 @@ Array de linhas da cadeia de certificados do servidor, no formato PEM.
 </Callout>
 
 O caminho da cadeia de certificados do servidor, no formato PEM.
+
+Conflita com `certificate` nas entradas.
 
 #### certificate_sha256
 
@@ -408,6 +412,8 @@ O caminho da chave privada do cliente, no formato PEM.
 
 Array de linhas da chave privada do servidor, no formato PEM.
 
+Conflita com `key_path`.
+
 #### key_path
 
 **Apenas servidor**
@@ -419,6 +425,8 @@ Array de linhas da chave privada do servidor, no formato PEM.
 </Callout>
 
 O caminho da chave privada do servidor, no formato PEM.
+
+Conflita com `key`.
 
 #### client_authentication
 
@@ -443,6 +451,8 @@ se esta opção estiver definida como `verify-if-given` ou `require-and-verify`.
 
 Array de linhas da cadeia de certificados do cliente, no formato PEM.
 
+Conflita com `client_certificate_path`.
+
 #### client_certificate_path
 
 **Apenas servidor**
@@ -454,6 +464,8 @@ Array de linhas da cadeia de certificados do cliente, no formato PEM.
 </Callout>
 
 Lista de caminhos da cadeia de certificados do cliente, no formato PEM.
+
+Conflita com `client_certificate`.
 
 #### client_certificate_sha256
 
@@ -637,6 +649,8 @@ Quando false, o tamanho dos registros TLS pode ser ajustado para tentar melhorar
 
 Array de linhas da chave ECH, no formato PEM.
 
+Conflita com `ech.key_path`.
+
 #### key_path
 
 **Apenas servidor**
@@ -648,6 +662,8 @@ Array de linhas da chave ECH, no formato PEM.
 </Callout>
 
 O caminho da chave ECH, no formato PEM.
+
+Conflita com `ech.key`.
 
 #### config
 
@@ -826,7 +842,7 @@ Consulte [Campos do desafio DNS01](/configuration/shared/dns01_challenge/) para 
 
 **Obrigatório**
 
-Endereço do servidor de handshake e [Campos de discagem](/configuration/shared/dial/).
+Endereço do servidor de handshake e [campos de discagem](/configuration/shared/dial/).
 
 #### private_key
 

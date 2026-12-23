@@ -6,13 +6,14 @@ title: לקוח OpenConnect
 
 <Callout type="info" title="שינויים ב-sing-box 1.15.0">
 
+- ➕ [אימות F5 SAML](#external_auth_disabled)
 - ➕ [on_demand](#on_demand)
 
 </Callout>
 
 **לקוח בלבד**
 
-## מבנה [#structure]
+### מבנה [#structure]
 
 ```json
 {
@@ -127,9 +128,9 @@ title: לקוח OpenConnect
 
 </Callout>
 
-## שדות [#fields]
+### שדות [#fields]
 
-### system
+#### system
 
 שימוש בממשק מערכת.
 
@@ -137,13 +138,13 @@ title: לקוח OpenConnect
 
 אם מושבת, sing-box משתמש במחסנית הרשת הפנימית.
 
-### name
+#### name
 
 שם ממשק מותאם אישית עבור ממשק המערכת.
 
 כברירת מחדל נעשה שימוש בשם ממשק `oc` שנוצר אוטומטית.
 
-### server
+#### server
 
 **חובה**
 
@@ -151,25 +152,25 @@ title: לקוח OpenConnect
 
 הסכימה `https://` מתווספת אם הושמטה. פרטי משתמש ב-URL, מחרוזות שאילתה ו-fragments אינם נתמכים.
 
-### flavor
+#### flavor
 
 סגנון פרוטוקול OpenConnect; אחד מבין `anyconnect`, `gp`, `fortinet`, `f5`, `pulse` או `nc`.
 
 כברירת מחדל נעשה שימוש ב-`anyconnect`.
 
-### username
+#### username
 
 שם משתמש המשמש למילוי שדות תואמים בטופס האימות.
 
-### password
+#### password
 
 סיסמה המשמשת למילוי שדות תואמים בטופס האימות.
 
-### auth_group
+#### auth_group
 
 קבוצת אימות לבחירה מראש של קבוצה, realm, דומיין או שער תואמים כאשר הסגנון שנבחר תומך בכך.
 
-### cookie
+#### cookie
 
 הפעלת אימות קיימת המשמשת להתחברות ללא בקשת פרטי אימות תחילה.
 
@@ -184,13 +185,13 @@ title: לקוח OpenConnect
 
 אם השרת דוחה את ההפעלה שסופקה, מתבצע ניסיון אימות רגיל.
 
-### token
+#### token
 
 תצורת אסימון למילוי אוטומטי של שדות אסימון תואמים או לאימות HTTP Bearer.
 
 נדרש `token.secret` או `token.secret_path`.
 
-### token.mode
+#### token.mode
 
 **חובה**
 
@@ -201,7 +202,7 @@ title: לקוח OpenConnect
 - `stoken`: אסימון תוכנה של RSA SecurID.
 - `oidc`: אסימון גישה של OIDC המשמש לאימות HTTP Bearer.
 
-### token.secret
+#### token.secret
 
 סוד אסימון התוכנה.
 
@@ -213,31 +214,31 @@ title: לקוח OpenConnect
 
 מתנגש עם `token.secret_path`.
 
-### token.secret_path
+#### token.secret_path
 
 נתיב לסוד אסימון התוכנה או לאסימון הגישה של OIDC.
 
 מתנגש עם `token.secret`.
 
-### token.pin
+#### token.pin
 
 קוד PIN של RSA SecurID עבור מצב `stoken`.
 
-### token.password
+#### token.password
 
 סיסמה לפענוח אסימון RSA SecurID מוגן בסיסמה במצב `stoken`.
 
-### token.device_id
+#### token.device_id
 
 מזהה מכשיר לפענוח אסימון RSA SecurID הקשור למכשיר במצב `stoken`.
 
-### token.counter
+#### token.counter
 
 מונה ראשוני עבור מצב `hotp`.
 
 אם אפס, נעשה שימוש במונה מתוך URI של `otpauth://` כאשר קיים; אחרת המונה מתחיל מאפס.
 
-### reported_os
+#### reported_os
 
 זהות מערכת ההפעלה המדווחת לשרת ה-VPN כאשר הסגנון שנבחר תומך בכך.
 
@@ -245,71 +246,71 @@ title: לקוח OpenConnect
 
 ברירת המחדל נבחרת לפי פלטפורמת המערכת: `win` ב-Windows, ‏`mac-intel` ב-macOS, ‏`android` ב-Android, ‏`apple-ios` ב-iOS, ו-`linux-64` או `linux` במערכות 64-סיביות או 32-סיביות אחרות.
 
-### user_agent
+#### user_agent
 
 מחרוזת User-Agent המדווחת לשרת ה-VPN כאשר הסגנון שנבחר תומך בכך.
 
 ברירת המחדל תלויה בסגנון. AnyConnect, Network Connect, Pulse ו-F5 משתמשים ב-`AnyConnect-compatible OpenConnect VPN Agent v9.21`; ‏GlobalProtect משתמש ב-`PAN GlobalProtect`; ‏Fortinet משתמש ב-`Mozilla/5.0 SV1`.
 
-### version
+#### version
 
 גרסת הלקוח המדווחת בנפרד מ-`user_agent` כאשר הסגנון שנבחר תומך בכך.
 
 כברירת מחדל נעשה שימוש ב-`v9.21`.
 
-### local_hostname
+#### local_hostname
 
 שם המארח המקומי המדווח לשרת ה-VPN כאשר הסגנון שנבחר תומך בכך.
 
 כברירת מחדל נעשה שימוש בשם המארח של המערכת, או ב-`localhost` אם אינו זמין.
 
-### mobile
+#### mobile
 
 זהות לקוח מובייל של AnyConnect. כאשר מוגדרת, כל שלושת השדות הם חובה.
 
-### mobile.platform_version
+#### mobile.platform_version
 
 גרסת מערכת ההפעלה למובייל המדווחת לשרת AnyConnect.
 
-### mobile.device_type
+#### mobile.device_type
 
 דגם או סוג המכשיר הנייד המדווח לשרת AnyConnect.
 
-### mobile.device_unique_id
+#### mobile.device_unique_id
 
 מזהה המכשיר הנייד המדווח לשרת AnyConnect.
 
-### csd
+#### csd
 
 אפשרויות תאימות CSD/סריקת מארח של AnyConnect.
 
 כברירת מחדל נעשה שימוש בטיפול CSD מובנה כאשר השרת מבקש זאת.
 
-### csd.wrapper_path
+#### csd.wrapper_path
 
 נתיב לקובץ הפעלה חיצוני של עוטף (wrapper) עבור AnyConnect CSD.
 
 אם ריק, נעשה שימוש בטיפול CSD מובנה.
 
-### hip
+#### hip
 
 אפשרויות בדיקה ודיווח HIP של GlobalProtect.
 
 כברירת מחדל נעשה שימוש בדיווח HIP מובנה כאשר השרת מבקש זאת.
 
-### hip.wrapper_path
+#### hip.wrapper_path
 
 נתיב לקובץ הפעלה חיצוני של עוטף דיווח GlobalProtect HIP.
 
 אם ריק, נעשה שימוש בדיווח HIP מובנה.
 
-### tncc
+#### tncc
 
 אפשרויות תאימות TNCC של Network Connect.
 
 כברירת מחדל נעשה שימוש בטיפול TNCC מובנה כאשר השרת מבקש זאת.
 
-### tncc.wrapper_path
+#### tncc.wrapper_path
 
 נתיב לקובץ הפעלה חיצוני של עוטף Network Connect TNCC.
 
@@ -317,13 +318,13 @@ title: לקוח OpenConnect
 
 מתנגש עם `tncc.device_id`, `tncc.user_agent`, `tncc.machine_identification_enabled` ו-`tncc.certificates`.
 
-### tncc.device_id
+#### tncc.device_id
 
 מזהה המכשיר המדווח על ידי מטפל ה-TNCC המובנה.
 
 מתנגש עם `tncc.wrapper_path`.
 
-### tncc.user_agent
+#### tncc.user_agent
 
 מחרוזת User-Agent המשמשת את מטפל ה-TNCC המובנה.
 
@@ -331,13 +332,13 @@ title: לקוח OpenConnect
 
 מתנגש עם `tncc.wrapper_path`.
 
-### tncc.machine_identification_enabled
+#### tncc.machine_identification_enabled
 
 הפעלת זיהוי מכונה מובנה ב-TNCC, כולל הפלטפורמה, שם המארח וכתובות ה-MAC שנצפו.
 
 מתנגש עם `tncc.wrapper_path`.
 
-### tncc.certificates
+#### tncc.certificates
 
 תעודות מכונה המשמשות את מטפל ה-TNCC המובנה להיענות לבקשות תעודה.
 
@@ -345,19 +346,19 @@ title: לקוח OpenConnect
 
 מתנגש עם `tncc.wrapper_path`.
 
-### tncc.certificates.certificate
+#### tncc.certificates.certificate
 
 תוכן תעודת מכונה ל-TNCC בפורמט PEM.
 
 מתנגש עם `tncc.certificates.certificate_path`.
 
-### tncc.certificates.certificate_path
+#### tncc.certificates.certificate_path
 
 נתיב לתעודת מכונה ל-TNCC בפורמט PEM.
 
 מתנגש עם `tncc.certificates.certificate`.
 
-### fortinet_host_check
+#### fortinet_host_check
 
 עקיפת תוצאת hostcheck של Fortinet, הנשלחת כאשר השרת מבקש זאת.
 
@@ -365,29 +366,29 @@ title: לקוח OpenConnect
 
 חלק משרתי Fortinet מבקשים hostcheck רק מ-User-Agents מוכרים של FortiClient. יש להגדיר `user_agent` כאשר מדיניות השרת דורשת זאת.
 
-### fortinet_host_check.hostcheck
+#### fortinet_host_check.hostcheck
 
 מחרוזת תוצאת hostcheck של Fortinet.
 
 הפורמט המקובל הוא `<security-status>,<os-version>`, לדוגמה `0100,10.0.19042`. ‏`security-status` מכיל ארבעה תווים של `0` או `1` המייצגים, לפי הסדר, חומת אש של צד שלישי, אנטי-וירוס של צד שלישי, חומת אש של FortiClient ואנטי-וירוס של FortiClient.
 
-### fortinet_host_check.check_virtual_desktop
+#### fortinet_host_check.check_virtual_desktop
 
 מחרוזת תוצאת בדיקת שולחן העבודה הווירטואלי של Fortinet.
 
 ‏FortiClient שולח באופן מקובל כתובות MAC מופרדות בנקודתיים ומחוברות באמצעות `|`, לדוגמה `74:78:27:4d:81:93|84:1b:77:3a:95:84`.
 
-### no_udp
+#### no_udp
 
 השבתת ערוץ הנתונים המשני DTLS או ESP ושימוש בערוץ הנתונים TLS בלבד.
 
-### dtls_local_port
+#### dtls_local_port
 
 פורט UDP מקומי המשמש את ערוץ הנתונים המשני הישיר של DTLS או ESP.
 
 כברירת מחדל נעשה שימוש בפורט ארעי הנבחר אוטומטית.
 
-### compression_disabled
+#### compression_disabled
 
 השבתת משא ומתן לדחיסה ב-AnyConnect.
 
@@ -395,7 +396,7 @@ title: לקוח OpenConnect
 
 מתנגש עם הגדרת `compression_mode` ל-`all`.
 
-### compression_mode
+#### compression_mode
 
 מצב דחיסה של AnyConnect; אחד מבין:
 
@@ -404,27 +405,27 @@ title: לקוח OpenConnect
 
 כברירת מחדל נעשה שימוש ב-`stateless`.
 
-### ipv6_disabled
+#### ipv6_disabled
 
 השבתת בקשה ושימוש בתצורת מנהרת IPv6.
 
-### http_keepalive_disabled
+#### http_keepalive_disabled
 
 השבתת שימוש חוזר בחיבור HTTP במהלך בקשות אימות ותצורה.
 
-### xml_post_disabled
+#### xml_post_disabled
 
 השבתת אימות XML POST של AnyConnect והתחלת האימות בתהליך ה-GET הישן.
 
-### external_auth_disabled
+#### external_auth_disabled
 
-השבתת אימות דפדפן חיצוני כגון SSO ו-SAML עבור AnyConnect, GlobalProtect ו-Fortinet.
+השבתת אימות דפדפן חיצוני כגון SSO ו-SAML עבור AnyConnect, GlobalProtect, F5 ו-Fortinet.
 
-### password_authentication_disabled
+#### password_authentication_disabled
 
 ביטול אימות AnyConnect אם השרת מחזיר טופס אימות שאינו מוצלח, בהתאם להתנהגות `--no-passwd` של OpenConnect.
 
-### tcp_keep_alive_enabled
+#### tcp_keep_alive_enabled
 
 הפעלת TCP keep alive עבור חיבורים ישירים לשרת ה-VPN.
 
@@ -432,11 +433,11 @@ title: לקוח OpenConnect
 
 מתנגש עם `disable_tcp_keep_alive`.
 
-### pfs
+#### pfs
 
 חיוב חבילות צופן TLS עם סודיות קדימה (forward-secret) עבור TLS 1.2 ומוקדם יותר.
 
-### mtu
+#### mtu
 
 ‏MTU מועדף למנהרה.
 
@@ -444,7 +445,7 @@ title: לקוח OpenConnect
 
 ערכים שונים מאפס מתחת ל-`576` מטופלים כ-`576`. הערך המרבי הוא `65535`.
 
-### base_mtu
+#### base_mtu
 
 ‏path MTU בסיסי המשמש לחישוב MTU המנהרה של AnyConnect, GlobalProtect, F5 ו-Fortinet לאחר תקורת IP חיצונית, תובלה ופרוטוקול.
 
@@ -452,7 +453,7 @@ title: לקוח OpenConnect
 
 סגנונות אלו מתייחסים לערכים מתחת ל-`1280` כאל `1280`. הערך המרבי הוא `65535`.
 
-### dpd_interval
+#### dpd_interval
 
 עקיפת מרווח Dead Peer Detection.
 
@@ -460,7 +461,7 @@ title: לקוח OpenConnect
 
 ערכים חיוביים מתחת ל-`2s` מטופלים כ-`2s`. הערך אינו יכול להיות שלילי.
 
-### reconnect_timeout
+#### reconnect_timeout
 
 זמן השהיה מצטבר מרבי (backoff) לאחר ניסיונות התחברות מחדש כושלים.
 
@@ -468,7 +469,7 @@ title: לקוח OpenConnect
 
 הערך אינו יכול להיות שלילי.
 
-### trojan_interval
+#### trojan_interval
 
 עקיפת המרווח בין דיווחי GlobalProtect HIP או בדיקות Network Connect TNCC.
 
@@ -476,35 +477,35 @@ title: לקוח OpenConnect
 
 הערך אינו יכול להיות שלילי.
 
-### queue_length
+#### queue_length
 
 אורך תור המנות הנכנסות והיוצאות בין תעבורת ה-VPN לממשק המנהרה.
 
 כברירת מחדל נעשה שימוש ב-`32`.
 
-### allow_insecure_crypto
+#### allow_insecure_crypto
 
 הפעלת חבילות צופן TLS ו-DTLS חלשות ותאימות ל-TLS 1.0 הנדרשות על ידי שרתי VPN ישנים.
 
 מושבת כברירת מחדל; אחרת גרסאות TLS מתחת ל-1.2 נדחות.
 
-### tls
+#### tls
 
 תצורת TLS של OpenConnect.
 
-### tls.insecure
+#### tls.insecure
 
 השבתת אימות תעודת שרת ה-VPN ושם המארח.
 
 מושבת כברירת מחדל. יש להעדיף `tls.certificate_authority` או `tls.peer_fingerprint` ככל האפשר.
 
-### tls.server_name
+#### tls.server_name
 
 שם השרת המשמש ל-TLS SNI ולאימות שם המארח בתעודה.
 
 כברירת מחדל נעשה שימוש בשם המארח מתוך `server`.
 
-### tls.peer_fingerprint
+#### tls.peer_fingerprint
 
 טביעות אצבע מותרות של תעודת השרת. ניתן לציין מחרוזת אחת או רשימה.
 
@@ -517,13 +518,13 @@ title: לקוח OpenConnect
 
 ניתן לקצר את טביעת האצבע המקודדת בכל פורמט לקידומת של ארבעה תווים לפחות. כאשר מוגדר, תעודת העמית חייבת להתאים לאחת מטביעות אצבע אלו; התאמה יכולה לאשר תעודה שאינה מהימנה בדרך אחרת.
 
-### tls.system_trust_disabled
+#### tls.system_trust_disabled
 
 השבתת מאגר תעודות ה-CA של המערכת.
 
 כאשר מופעל, יש להשתמש ב-`tls.certificate_authority` או `tls.peer_fingerprint` לביסוס אמון.
 
-### tls.certificate_authority
+#### tls.certificate_authority
 
 תוכן תעודות CA מהימנות נוספות בפורמט PEM.
 
@@ -531,7 +532,7 @@ title: לקוח OpenConnect
 
 מתנגש עם `tls.certificate_authority_path`.
 
-### tls.certificate_authority_path
+#### tls.certificate_authority_path
 
 נתיב לתעודות CA מהימנות נוספות בפורמט PEM.
 
@@ -539,25 +540,25 @@ title: לקוח OpenConnect
 
 מתנגש עם `tls.certificate_authority`.
 
-### tls.client_certificate
+#### tls.client_certificate
 
 תוכן שרשרת תעודת הלקוח בפורמט PEM.
 
 מתנגש עם `tls.client_certificate_path`.
 
-### tls.client_certificate_path
+#### tls.client_certificate_path
 
 נתיב לשרשרת תעודת הלקוח בפורמט PEM.
 
 מתנגש עם `tls.client_certificate`.
 
-### tls.client_key
+#### tls.client_key
 
 תוכן המפתח הפרטי של הלקוח בפורמט PEM.
 
 מתנגש עם `tls.client_key_path`.
 
-### tls.client_key_path
+#### tls.client_key_path
 
 נתיב למפתח הפרטי של הלקוח בפורמט PEM.
 
@@ -565,29 +566,29 @@ title: לקוח OpenConnect
 
 תעודת הלקוח והמפתח חייבים להיות שניהם מוגדרים או שניהם ריקים.
 
-### tls.client_key_password
+#### tls.client_key_password
 
 סיסמה עבור המפתח הפרטי המוצפן של הלקוח.
 
-### tls.mca_certificate
+#### tls.mca_certificate
 
 תוכן שרשרת תעודת אימות מרובה-תעודות (MCA) של AnyConnect בפורמט PEM.
 
 מתנגש עם `tls.mca_certificate_path`.
 
-### tls.mca_certificate_path
+#### tls.mca_certificate_path
 
 נתיב לשרשרת תעודת אימות מרובה-תעודות (MCA) של AnyConnect בפורמט PEM.
 
 מתנגש עם `tls.mca_certificate`.
 
-### tls.mca_key
+#### tls.mca_key
 
 תוכן המפתח הפרטי של אימות מרובה-תעודות (MCA) של AnyConnect בפורמט PEM.
 
 מתנגש עם `tls.mca_key_path`.
 
-### tls.mca_key_path
+#### tls.mca_key_path
 
 נתיב למפתח הפרטי של אימות מרובה-תעודות (MCA) של AnyConnect בפורמט PEM.
 
@@ -595,60 +596,60 @@ title: לקוח OpenConnect
 
 תעודת ה-MCA והמפתח חייבים להיות שניהם מוגדרים או שניהם ריקים.
 
-### tls.mca_key_password
+#### tls.mca_key_password
 
 סיסמה עבור המפתח הפרטי המוצפן של MCA.
 
-### form_entries
+#### form_entries
 
 עקיפות שדות בטופס האימות.
 
 רשומה מותאמת לפי `submission_key` כאשר הוא מוגדר, או לפי השילוב של `form_id` ו-`name`. רשומות תואמות מאוחרות יותר מקבלות עדיפות.
 
-### form_entries.form_id
+#### form_entries.form_id
 
 מזהה טופס האימות המשמש יחד עם `form_entries.name` כאשר `form_entries.submission_key` ריק.
 
-### form_entries.submission_key
+#### form_entries.submission_key
 
 מפתח ההגשה של שדה האימות.
 
 נדרש `form_entries.submission_key` או גם `form_entries.form_id` וגם `form_entries.name`.
 
-### form_entries.name
+#### form_entries.name
 
 שם שדה האימות המשמש יחד עם `form_entries.form_id` כאשר `form_entries.submission_key` ריק.
 
-### form_entries.value
+#### form_entries.value
 
 ערך המסופק אוטומטית עבור שדה האימות התואם.
 
 מתנגש עם `form_entries.promote`.
 
-### form_entries.promote
+#### form_entries.promote
 
 בקשת שדה האימות התואם באופן אינטראקטיבי במקום אספקת ערך אוטומטי.
 
 מתנגש עם `form_entries.value`.
 
-### on_demand
+#### on_demand
 
 <Callout type="info" title="החל מ-sing-box 1.15.0" />
 
 אפשור ניתוק נקודת הקצה בעת הצורך.
 
-## שדות UDP NAT [#udp-nat-fields]
+### שדות UDP NAT [#udp-nat-fields]
 
 לפרטים ראו [שדות UDP NAT](/configuration/shared/udp-nat/).
 
-## שדות חיוג [#dial-fields]
+### שדות חיוג [#dial-fields]
 
 לפרטים ראו [שדות חיוג](/configuration/shared/dial/).
 
-## אימות אינטראקטיבי [#interactive-authentication]
+### אימות אינטראקטיבי [#interactive-authentication]
 
 יש להשתמש ב-`כלים` > `נקודות קצה` בלוח הבקרה של sing-box או בכל לקוח גרפי של sing-box לצורך אימות וניהול של נקודת הקצה.
 
-## DNS
+### DNS
 
 יש להגדיר [שרת DNS מסוג OpenConnect](/configuration/dns/server/openconnect/) כדי להשתמש בהגדרות ה-DNS שנדחפו.

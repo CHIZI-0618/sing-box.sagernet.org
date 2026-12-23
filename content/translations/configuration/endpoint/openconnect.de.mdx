@@ -6,13 +6,14 @@ title: OpenConnect-Client
 
 <Callout type="info" title="Änderungen in sing-box 1.15.0">
 
+- ➕ [F5-SAML-Authentifizierung](#external_auth_disabled)
 - ➕ [on_demand](#on_demand)
 
 </Callout>
 
 **Nur Client**
 
-## Struktur [#structure]
+### Struktur [#structure]
 
 ```json
 {
@@ -127,9 +128,9 @@ Die JSON-Array-Klammern [] können weggelassen werden, wenn der Inhalt nur ein E
 
 </Callout>
 
-## Felder [#fields]
+### Felder [#fields]
 
-### system
+#### system
 
 Verwendet eine Systemschnittstelle.
 
@@ -137,13 +138,13 @@ Erfordert Privilegien und darf nicht mit vorhandenen Systemschnittstellen kollid
 
 Wenn deaktiviert, verwendet sing-box den internen Netzwerkstack.
 
-### name
+#### name
 
 Benutzerdefinierter Name der Systemschnittstelle.
 
 Standardmäßig wird ein automatisch generierter `oc`-Schnittstellenname verwendet.
 
-### server
+#### server
 
 **Erforderlich**
 
@@ -151,25 +152,25 @@ HTTPS-URL des OpenConnect-VPN-Servers.
 
 Das Schema `https://` wird ergänzt, falls es fehlt. Benutzerinformationen, Query-Strings und Fragmente in der URL werden nicht unterstützt.
 
-### flavor
+#### flavor
 
 Variante des OpenConnect-Protokolls, einer der Werte `anyconnect`, `gp`, `fortinet`, `f5`, `pulse` oder `nc`.
 
 Standardmäßig wird `anyconnect` verwendet.
 
-### username
+#### username
 
 Benutzername zum Ausfüllen passender Felder des Authentifizierungsformulars.
 
-### password
+#### password
 
 Passwort zum Ausfüllen passender Felder des Authentifizierungsformulars.
 
-### auth_group
+#### auth_group
 
 Authentifizierungsgruppe zur Vorauswahl einer passenden Gruppe, eines Realms, einer Domain oder eines Gateways, sofern die gewählte Variante dies unterstützt.
 
-### cookie
+#### cookie
 
 Bestehende Authentifizierungssitzung, mit der eine Verbindung ohne vorherige Abfrage von Anmeldedaten hergestellt wird.
 
@@ -184,13 +185,13 @@ Das akzeptierte Format hängt von `flavor` ab:
 
 Lehnt der Server die angegebene Sitzung ab, wird eine normale Authentifizierung versucht.
 
-### token
+#### token
 
 Token-Konfiguration zum automatischen Beantworten passender Token-Felder oder der HTTP-Bearer-Authentifizierung.
 
 Entweder `token.secret` oder `token.secret_path` ist erforderlich.
 
-### token.mode
+#### token.mode
 
 **Erforderlich**
 
@@ -201,7 +202,7 @@ Token-Modus, einer der folgenden:
 - `stoken`: RSA-SecurID-Software-Token.
 - `oidc`: OIDC-Zugriffstoken für die HTTP-Bearer-Authentifizierung.
 
-### token.secret
+#### token.secret
 
 Secret des Software-Tokens.
 
@@ -213,31 +214,31 @@ Für `oidc` ist dies der Wert des Zugriffstokens.
 
 Nicht kombinierbar mit `token.secret_path`.
 
-### token.secret_path
+#### token.secret_path
 
 Pfad zum Secret des Software-Tokens oder zum OIDC-Zugriffstoken.
 
 Nicht kombinierbar mit `token.secret`.
 
-### token.pin
+#### token.pin
 
 RSA-SecurID-PIN für den Modus `stoken`.
 
-### token.password
+#### token.password
 
 Passwort zum Entschlüsseln eines passwortgeschützten RSA-SecurID-Tokens im Modus `stoken`.
 
-### token.device_id
+#### token.device_id
 
 Geräte-ID zum Entschlüsseln eines gerätegebundenen RSA-SecurID-Tokens im Modus `stoken`.
 
-### token.counter
+#### token.counter
 
 Anfangszähler für den Modus `hotp`.
 
 Bei null wird der Zähler aus einer `otpauth://`-URI verwendet, sofern vorhanden; andernfalls beginnt der Zähler bei null.
 
-### reported_os
+#### reported_os
 
 Betriebssystemidentität, die dem VPN-Server gemeldet wird, sofern die gewählte Variante dies unterstützt.
 
@@ -245,71 +246,71 @@ Für `anyconnect`, `gp` und `pulse` werden die Werte `linux`, `linux-64`, `win`,
 
 Der Standard richtet sich nach der Systemplattform: `win` unter Windows, `mac-intel` unter macOS, `android` unter Android, `apple-ios` unter iOS sowie `linux-64` bzw. `linux` auf anderen 64-Bit- bzw. 32-Bit-Systemen.
 
-### user_agent
+#### user_agent
 
 User-Agent, der dem VPN-Server gemeldet wird, sofern die gewählte Variante dies unterstützt.
 
 Der Standard ist variantenspezifisch. AnyConnect, Network Connect, Pulse und F5 verwenden `AnyConnect-compatible OpenConnect VPN Agent v9.21`; GlobalProtect verwendet `PAN GlobalProtect`; Fortinet verwendet `Mozilla/5.0 SV1`.
 
-### version
+#### version
 
 Client-Version, die getrennt von `user_agent` gemeldet wird, sofern die gewählte Variante dies unterstützt.
 
 Standardmäßig wird `v9.21` verwendet.
 
-### local_hostname
+#### local_hostname
 
 Lokaler Hostname, der dem VPN-Server gemeldet wird, sofern die gewählte Variante dies unterstützt.
 
 Standardmäßig wird der Hostname des Systems verwendet bzw. `localhost`, falls dieser nicht verfügbar ist.
 
-### mobile
+#### mobile
 
 Identität des mobilen AnyConnect-Clients. Wenn konfiguriert, sind alle drei Felder erforderlich.
 
-### mobile.platform_version
+#### mobile.platform_version
 
 Version des mobilen Betriebssystems, die dem AnyConnect-Server gemeldet wird.
 
-### mobile.device_type
+#### mobile.device_type
 
 Modell oder Typ des Mobilgeräts, der dem AnyConnect-Server gemeldet wird.
 
-### mobile.device_unique_id
+#### mobile.device_unique_id
 
 Kennung des Mobilgeräts, die dem AnyConnect-Server gemeldet wird.
 
-### csd
+#### csd
 
 Compliance-Optionen für AnyConnect-CSD/Host-Scan.
 
 Standardmäßig wird die integrierte CSD-Verarbeitung verwendet, wenn der Server sie anfordert.
 
-### csd.wrapper_path
+#### csd.wrapper_path
 
 Pfad zu einer externen ausführbaren AnyConnect-CSD-Wrapper-Datei.
 
 Wenn leer, wird die integrierte CSD-Verarbeitung verwendet.
 
-### hip
+#### hip
 
 Optionen für GlobalProtect-HIP-Prüfung und -Bericht.
 
 Standardmäßig wird die integrierte HIP-Berichterstellung verwendet, wenn der Server sie anfordert.
 
-### hip.wrapper_path
+#### hip.wrapper_path
 
 Pfad zu einer externen ausführbaren GlobalProtect-HIP-Bericht-Wrapper-Datei.
 
 Wenn leer, wird die integrierte HIP-Berichterstellung verwendet.
 
-### tncc
+#### tncc
 
 Compliance-Optionen für Network-Connect-TNCC.
 
 Standardmäßig wird die integrierte TNCC-Verarbeitung verwendet, wenn der Server sie anfordert.
 
-### tncc.wrapper_path
+#### tncc.wrapper_path
 
 Pfad zu einer externen ausführbaren Network-Connect-TNCC-Wrapper-Datei.
 
@@ -317,13 +318,13 @@ Wenn leer, wird die integrierte TNCC-Verarbeitung verwendet.
 
 Nicht kombinierbar mit `tncc.device_id`, `tncc.user_agent`, `tncc.machine_identification_enabled` und `tncc.certificates`.
 
-### tncc.device_id
+#### tncc.device_id
 
 Geräte-ID, die vom integrierten TNCC-Handler gemeldet wird.
 
 Nicht kombinierbar mit `tncc.wrapper_path`.
 
-### tncc.user_agent
+#### tncc.user_agent
 
 User-Agent, der vom integrierten TNCC-Handler verwendet wird.
 
@@ -331,13 +332,13 @@ Standardmäßig wird `Neoteris HC Http` verwendet.
 
 Nicht kombinierbar mit `tncc.wrapper_path`.
 
-### tncc.machine_identification_enabled
+#### tncc.machine_identification_enabled
 
 Aktiviert die integrierte TNCC-Geräteidentifikation, einschließlich Plattform, Hostname und beobachteter MAC-Adressen.
 
 Nicht kombinierbar mit `tncc.wrapper_path`.
 
-### tncc.certificates
+#### tncc.certificates
 
 Gerätezertifikate, mit denen der integrierte TNCC-Handler Zertifikatsanforderungen beantwortet.
 
@@ -345,19 +346,19 @@ Erfordert `tncc.machine_identification_enabled`.
 
 Nicht kombinierbar mit `tncc.wrapper_path`.
 
-### tncc.certificates.certificate
+#### tncc.certificates.certificate
 
 Inhalt des TNCC-Gerätezertifikats im PEM-Format.
 
 Nicht kombinierbar mit `tncc.certificates.certificate_path`.
 
-### tncc.certificates.certificate_path
+#### tncc.certificates.certificate_path
 
 Pfad des TNCC-Gerätezertifikats im PEM-Format.
 
 Nicht kombinierbar mit `tncc.certificates.certificate`.
 
-### fortinet_host_check
+#### fortinet_host_check
 
 Überschreibung des Fortinet-Hostcheck-Ergebnisses, die auf Anforderung des Servers übermittelt wird.
 
@@ -365,29 +366,29 @@ Deaktiviert, wenn `fortinet_host_check.hostcheck` leer ist.
 
 Manche Fortinet-Server fordern den Hostcheck nur von erkannten FortiClient-User-Agents an. Konfiguriere `user_agent`, wenn die Serverrichtlinie dies erfordert.
 
-### fortinet_host_check.hostcheck
+#### fortinet_host_check.hostcheck
 
 String mit dem Fortinet-Hostcheck-Ergebnis.
 
 Das übliche Format ist `<security-status>,<os-version>`, zum Beispiel `0100,10.0.19042`. `security-status` enthält vier Zeichen `0` oder `1`, die in dieser Reihenfolge für Drittanbieter-Firewall, Drittanbieter-Virenschutz, FortiClient-Firewall und FortiClient-Virenschutz stehen.
 
-### fortinet_host_check.check_virtual_desktop
+#### fortinet_host_check.check_virtual_desktop
 
 String mit dem Ergebnis der Fortinet-Prüfung virtueller Desktops.
 
 FortiClient sendet üblicherweise durch Doppelpunkte getrennte MAC-Adressen, die mit `|` verbunden sind, zum Beispiel `74:78:27:4d:81:93|84:1b:77:3a:95:84`.
 
-### no_udp
+#### no_udp
 
 Deaktiviert den sekundären DTLS- oder ESP-Datenkanal und verwendet nur den TLS-Datenkanal.
 
-### dtls_local_port
+#### dtls_local_port
 
 Lokaler UDP-Port des direkten sekundären DTLS- oder ESP-Datenkanals.
 
 Standardmäßig wird ein automatisch gewählter ephemerer Port verwendet.
 
-### compression_disabled
+#### compression_disabled
 
 Deaktiviert die Aushandlung der AnyConnect-Komprimierung.
 
@@ -395,7 +396,7 @@ Standardmäßig wird für CSTP und DTLS die zustandslose Komprimierung `oc-lz4` 
 
 Nicht kombinierbar mit `compression_mode` mit dem Wert `all`.
 
-### compression_mode
+#### compression_mode
 
 AnyConnect-Komprimierungsmodus, einer der folgenden:
 
@@ -404,27 +405,27 @@ AnyConnect-Komprimierungsmodus, einer der folgenden:
 
 Standardmäßig wird `stateless` verwendet.
 
-### ipv6_disabled
+#### ipv6_disabled
 
 Deaktiviert das Anfordern und Verwenden der IPv6-Tunnelkonfiguration.
 
-### http_keepalive_disabled
+#### http_keepalive_disabled
 
 Deaktiviert die Wiederverwendung von HTTP-Verbindungen bei Authentifizierungs- und Konfigurationsanfragen.
 
-### xml_post_disabled
+#### xml_post_disabled
 
 Deaktiviert die AnyConnect-Authentifizierung per XML POST und beginnt die Authentifizierung mit dem alten GET-Ablauf.
 
-### external_auth_disabled
+#### external_auth_disabled
 
 Deaktiviert die Authentifizierung über einen externen Browser, etwa SSO und SAML, für AnyConnect, GlobalProtect und Fortinet.
 
-### password_authentication_disabled
+#### password_authentication_disabled
 
 Bricht die AnyConnect-Authentifizierung ab, wenn der Server ein Authentifizierungsformular ohne Erfolgsmeldung zurückgibt; entspricht dem Verhalten von `--no-passwd` in OpenConnect.
 
-### tcp_keep_alive_enabled
+#### tcp_keep_alive_enabled
 
 Aktiviert TCP-Keepalive für direkte Verbindungen zum VPN-Server.
 
@@ -432,11 +433,11 @@ Auch das Setzen von `tcp_keep_alive` oder `tcp_keep_alive_interval` aktiviert es
 
 Nicht kombinierbar mit `disable_tcp_keep_alive`.
 
-### pfs
+#### pfs
 
 Erfordert TLS-Cipher-Suites mit Forward Secrecy für TLS 1.2 und früher.
 
-### mtu
+#### mtu
 
 Bevorzugte Tunnel-MTU.
 
@@ -444,7 +445,7 @@ Die ausgehandelte MTU wird auf diesen Wert begrenzt.
 
 Werte ungleich null unter `576` werden als `576` behandelt. Der Höchstwert ist `65535`.
 
-### base_mtu
+#### base_mtu
 
 Basis-Pfad-MTU, aus der die Tunnel-MTU für AnyConnect, GlobalProtect, F5 und Fortinet nach Abzug des Overheads von äußerem IP, Transport und Protokoll berechnet wird.
 
@@ -452,7 +453,7 @@ Standardmäßig wird `1406` verwendet.
 
 Diese Varianten behandeln Werte unter `1280` als `1280`. Der Höchstwert ist `65535`.
 
-### dpd_interval
+#### dpd_interval
 
 Überschreibt das Intervall der Dead Peer Detection.
 
@@ -460,7 +461,7 @@ Standardmäßig wird das vom Server bereitgestellte oder variantenspezifische In
 
 Positive Werte unter `2s` werden als `2s` behandelt. Der Wert darf nicht negativ sein.
 
-### reconnect_timeout
+#### reconnect_timeout
 
 Maximale kumulierte Backoff-Zeit nach fehlgeschlagenen Wiederverbindungsversuchen.
 
@@ -468,7 +469,7 @@ Standardmäßig wird `300s` verwendet.
 
 Der Wert darf nicht negativ sein.
 
-### trojan_interval
+#### trojan_interval
 
 Überschreibt das Intervall zwischen GlobalProtect-HIP-Berichten oder Network-Connect-TNCC-Prüfungen.
 
@@ -476,35 +477,35 @@ Standardmäßig wird das vom Server bereitgestellte Intervall verwendet. GlobalP
 
 Der Wert darf nicht negativ sein.
 
-### queue_length
+#### queue_length
 
 Länge der Warteschlangen für eingehende und ausgehende Pakete zwischen VPN-Transport und Tunnelschnittstelle.
 
 Standardmäßig wird `32` verwendet.
 
-### allow_insecure_crypto
+#### allow_insecure_crypto
 
 Aktiviert schwache TLS- und DTLS-Cipher-Suites sowie die TLS-1.0-Kompatibilität, die alte VPN-Server benötigen.
 
 Standardmäßig deaktiviert; andernfalls werden TLS-Versionen unter 1.2 abgelehnt.
 
-### tls
+#### tls
 
 TLS-Konfiguration von OpenConnect.
 
-### tls.insecure
+#### tls.insecure
 
 Deaktiviert die Prüfung von Zertifikat und Hostname des VPN-Servers.
 
 Standardmäßig deaktiviert. Verwende nach Möglichkeit lieber `tls.certificate_authority` oder `tls.peer_fingerprint`.
 
-### tls.server_name
+#### tls.server_name
 
 Servername für TLS-SNI und die Prüfung des Zertifikats-Hostnamens.
 
 Standardmäßig wird der Hostname aus `server` verwendet.
 
-### tls.peer_fingerprint
+#### tls.peer_fingerprint
 
 Erlaubte Fingerabdrücke des Serverzertifikats. Es kann ein einzelner String oder eine Liste angegeben werden.
 
@@ -517,13 +518,13 @@ Unterstützte Formate:
 
 Der kodierte Fingerabdruck kann in jedem Format auf ein Präfix von mindestens vier Zeichen gekürzt werden. Wenn konfiguriert, muss das Peer-Zertifikat einem dieser Fingerabdrücke entsprechen; eine Übereinstimmung kann ein Zertifikat autorisieren, das sonst nicht vertrauenswürdig wäre.
 
-### tls.system_trust_disabled
+#### tls.system_trust_disabled
 
 Deaktiviert den CA-Zertifikatspool des Systems.
 
 Verwende bei Aktivierung `tls.certificate_authority` oder `tls.peer_fingerprint`, um Vertrauen herzustellen.
 
-### tls.certificate_authority
+#### tls.certificate_authority
 
 Inhalt zusätzlicher vertrauenswürdiger CA-Zertifikate im PEM-Format.
 
@@ -531,7 +532,7 @@ Die Zertifikate werden dem Zertifikatspool des Systems hinzugefügt.
 
 Nicht kombinierbar mit `tls.certificate_authority_path`.
 
-### tls.certificate_authority_path
+#### tls.certificate_authority_path
 
 Pfad zu zusätzlichen vertrauenswürdigen CA-Zertifikaten im PEM-Format.
 
@@ -539,25 +540,25 @@ Die Zertifikate werden dem Zertifikatspool des Systems hinzugefügt.
 
 Nicht kombinierbar mit `tls.certificate_authority`.
 
-### tls.client_certificate
+#### tls.client_certificate
 
 Inhalt der Client-Zertifikatskette im PEM-Format.
 
 Nicht kombinierbar mit `tls.client_certificate_path`.
 
-### tls.client_certificate_path
+#### tls.client_certificate_path
 
 Pfad der Client-Zertifikatskette im PEM-Format.
 
 Nicht kombinierbar mit `tls.client_certificate`.
 
-### tls.client_key
+#### tls.client_key
 
 Inhalt des privaten Client-Schlüssels im PEM-Format.
 
 Nicht kombinierbar mit `tls.client_key_path`.
 
-### tls.client_key_path
+#### tls.client_key_path
 
 Pfad des privaten Client-Schlüssels im PEM-Format.
 
@@ -565,29 +566,29 @@ Nicht kombinierbar mit `tls.client_key`.
 
 Client-Zertifikat und -Schlüssel müssen entweder beide gesetzt oder beide leer sein.
 
-### tls.client_key_password
+#### tls.client_key_password
 
 Passwort für den verschlüsselten privaten Client-Schlüssel.
 
-### tls.mca_certificate
+#### tls.mca_certificate
 
 Inhalt der Zertifikatskette für die AnyConnect-Mehrfachzertifikatsauthentifizierung (MCA) im PEM-Format.
 
 Nicht kombinierbar mit `tls.mca_certificate_path`.
 
-### tls.mca_certificate_path
+#### tls.mca_certificate_path
 
 Pfad der Zertifikatskette für die AnyConnect-Mehrfachzertifikatsauthentifizierung (MCA) im PEM-Format.
 
 Nicht kombinierbar mit `tls.mca_certificate`.
 
-### tls.mca_key
+#### tls.mca_key
 
 Inhalt des privaten Schlüssels für die AnyConnect-Mehrfachzertifikatsauthentifizierung (MCA) im PEM-Format.
 
 Nicht kombinierbar mit `tls.mca_key_path`.
 
-### tls.mca_key_path
+#### tls.mca_key_path
 
 Pfad des privaten Schlüssels für die AnyConnect-Mehrfachzertifikatsauthentifizierung (MCA) im PEM-Format.
 
@@ -595,60 +596,60 @@ Nicht kombinierbar mit `tls.mca_key`.
 
 MCA-Zertifikat und -Schlüssel müssen entweder beide gesetzt oder beide leer sein.
 
-### tls.mca_key_password
+#### tls.mca_key_password
 
 Passwort für den verschlüsselten privaten MCA-Schlüssel.
 
-### form_entries
+#### form_entries
 
 Überschreibungen von Feldern des Authentifizierungsformulars.
 
 Ein Eintrag passt über `submission_key`, sofern gesetzt, andernfalls über die Kombination aus `form_id` und `name`. Spätere passende Einträge haben Vorrang.
 
-### form_entries.form_id
+#### form_entries.form_id
 
 Kennung des Authentifizierungsformulars; wird zusammen mit `form_entries.name` verwendet, wenn `form_entries.submission_key` leer ist.
 
-### form_entries.submission_key
+#### form_entries.submission_key
 
 Übermittlungsschlüssel des Authentifizierungsfelds.
 
 Entweder `form_entries.submission_key` oder sowohl `form_entries.form_id` als auch `form_entries.name` ist erforderlich.
 
-### form_entries.name
+#### form_entries.name
 
 Name des Authentifizierungsfelds; wird zusammen mit `form_entries.form_id` verwendet, wenn `form_entries.submission_key` leer ist.
 
-### form_entries.value
+#### form_entries.value
 
 Wert, der automatisch für das passende Authentifizierungsfeld eingesetzt wird.
 
 Nicht kombinierbar mit `form_entries.promote`.
 
-### form_entries.promote
+#### form_entries.promote
 
 Fragt das passende Authentifizierungsfeld interaktiv ab, statt einen automatischen Wert einzusetzen.
 
 Nicht kombinierbar mit `form_entries.value`.
 
-### on_demand
+#### on_demand
 
 <Callout type="info" title="Seit sing-box 1.15.0" />
 
 Erlaubt, dass der Endpunkt bei Bedarf getrennt wird.
 
-## UDP-NAT-Felder [#udp-nat-fields]
+### UDP-NAT-Felder [#udp-nat-fields]
 
 Details findest du unter [UDP-NAT-Felder](/configuration/shared/udp-nat/).
 
-## Dial-Felder [#dial-fields]
+### Dial-Felder [#dial-fields]
 
 Details findest du unter [Dial-Felder](/configuration/shared/dial/).
 
-## Interaktive Authentifizierung [#interactive-authentication]
+### Interaktive Authentifizierung [#interactive-authentication]
 
 Verwende `Werkzeuge` > `Endpunkte` im sing-box-Dashboard oder in einem beliebigen grafischen sing-box-Client, um den Endpunkt zu authentifizieren und zu verwalten.
 
-## DNS
+### DNS
 
 Konfiguriere einen [OpenConnect-DNS-Server](/configuration/dns/server/openconnect/), um die übermittelten DNS-Einstellungen zu verwenden.

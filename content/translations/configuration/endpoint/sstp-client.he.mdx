@@ -6,7 +6,7 @@ title: לקוח SSTP
 
 נקודת הקצה ‏`sstp-client` היא לקוח [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/).
 
-## מבנה [#structure]
+### מבנה [#structure]
 
 ```json
 {
@@ -44,37 +44,45 @@ title: לקוח SSTP
 }
 ```
 
-## שדות [#fields]
+### שדות [#fields]
 
-### server
+#### server
 
 **חובה**
 
-כתובת שרת ה־SSTP.
+כתובת השרת.
 
-### server_port
+#### server_port
 
-הפורט של שרת ה־SSTP.
+פורט השרת.
 
-### host
+כברירת מחדל נעשה שימוש ב-`443`.
 
-כותרת ה־HTTP ‏`Host`.
+#### host
 
-### tls
+כותרת ה-HTTP ‏`Host`.
+
+#### tls
 
 **חובה**
 
 תצורת TLS, ראו [TLS](/configuration/shared/tls/#outbound).
 
-### username, password
+#### username
 
-פרטי כניסה לאימות PPP באמצעות סיסמה. שם המשתמש יכול לכלול תחום של Windows.
+שם משתמש עבור אימות PPP מבוסס סיסמה.
 
-### identity
+יכול לכלול דומיין של Windows.
+
+#### password
+
+סיסמה עבור אימות PPP מבוסס סיסמה.
+
+#### identity
 
 זהות EAP חיצונית.
 
-### auth_methods
+#### auth_methods
 
 שיטות אימות PPP לפי סדר העדיפות.
 
@@ -89,52 +97,80 @@ title: לקוח SSTP
 | `eap-tls` | EAP-TLS |
 | `peap` | PEAPv0 עם EAP-MSCHAPv2 או EAP-TLS |
 
-### eap_tls
+#### eap_tls
 
-תצורת TLS עבור EAP-TLS ו־PEAP.
+תצורת TLS עבור EAP-TLS ו-PEAP.
 
-#### server_name, insecure
+#### eap_tls.server_name
 
-שם השרת והגדרות אימות התעודה של חיבור ה־TLS הפנימי. ראו [TLS](/configuration/shared/tls/#outbound).
+שם שרת לאימות תעודת שרת ה-TLS הפנימית.
 
-#### certificate, certificate_path
+כברירת מחדל נעשה שימוש בשם השרת של `tls`.
 
-תעודות CA מהימנות בתבנית PEM או נתיבים לקובצי PEM.
+#### eap_tls.insecure
 
-#### client_certificate, client_certificate_path
+מקבל כל תעודת שרת TLS פנימית.
 
-שרשרת תעודות הלקוח בתבנית PEM או נתיב לשרשרת. חובה עבור EAP-TLS.
+#### eap_tls.certificate
 
-#### client_key, client_key_path
+מערך שורות של תעודות CA מהימנות לאימות תעודת שרת ה-TLS הפנימית, בפורמט PEM.
 
-המפתח הפרטי של הלקוח בתבנית PEM או נתיב למפתח. חובה עבור EAP-TLS.
+#### eap_tls.certificate_path
 
-### mppe
+הנתיב לתעודות CA מהימנות לאימות תעודת שרת ה-TLS הפנימית, בפורמט PEM.
+
+#### eap_tls.client_certificate
+
+מערך שורות של שרשרת תעודת הלקוח, בפורמט PEM.
+
+חובה עבור EAP-TLS.
+
+#### eap_tls.client_certificate_path
+
+הנתיב לשרשרת תעודת הלקוח, בפורמט PEM.
+
+#### eap_tls.client_key
+
+מערך שורות של המפתח הפרטי של הלקוח, בפורמט PEM.
+
+חובה עבור EAP-TLS.
+
+#### eap_tls.client_key_path
+
+הנתיב למפתח הפרטי של הלקוח, בפורמט PEM.
+
+#### mppe
 
 בקשת הצפנה מנקודה לנקודה של Microsoft ‏(MPPE) במהלך המשא ומתן של PPP.
 
-### system
+#### system
 
 שימוש בממשק מערכת.
 
-נדרשות הרשאות מיוחדות.
+דורש הרשאות מוגברות ואינו יכול להתנגש עם ממשקי מערכת קיימים.
 
-### name
+אם מושבת, sing-box משתמש במחסנית הרשת הפנימית.
+
+#### name
 
 שם ממשק מותאם אישית עבור ממשק המערכת.
 
-### mtu
+כברירת מחדל נעשה שימוש בשם ממשק `sstp` שנוצר אוטומטית.
 
-הגודל המרבי של מטען ה־PPP בבתים.
+#### mtu
 
-### on_demand
+‏MTU של המנהרה.
+
+כברירת מחדל נעשה שימוש ב-`1500`.
+
+#### on_demand
 
 אפשור ניתוק נקודת הקצה בעת הצורך.
 
-## שדות UDP NAT [#udp-nat-fields]
+### שדות UDP NAT [#udp-nat-fields]
 
 לפרטים ראו [שדות UDP NAT](/configuration/shared/udp-nat/).
 
-## שדות חיוג [#dial-fields]
+### שדות חיוג [#dial-fields]
 
 לפרטים ראו [שדות חיוג](/configuration/shared/dial/).

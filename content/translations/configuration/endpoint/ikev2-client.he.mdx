@@ -6,7 +6,7 @@ title: לקוח IKEv2
 
 נקודת הקצה ‏`ikev2-client` היא לקוח IKEv2/IPsec (‏[RFC 7296](https://datatracker.ietf.org/doc/html/rfc7296)).
 
-## מבנה [#structure]
+### מבנה [#structure]
 
 ```json
 {
@@ -56,45 +56,51 @@ title: לקוח IKEv2
 }
 ```
 
-## שדות [#fields]
+### שדות [#fields]
 
-### server
+#### server
 
 **חובה**
 
 כתובת השרת.
 
-### server_port
+#### server_port
 
-פורט ראשוני עבור תעבורת התובלה (transport) שנבחרה. ברירת המחדל היא `500` עבור `udp` ו-`4500` עבור `udp_encapsulation` ו-`tcp`.
+פורט השרת.
 
-### transport
+כברירת מחדל נעשה שימוש ב-`500`, או ב-`4500` אם `transport` הוא `udp_encapsulation` או `tcp`.
+
+#### transport
 
 | ערך                 | התנהגות |
 |---------------------|---------|
-| `udp`               | התחלה ב-`server_port` ולאחר מכן מעבר ל-`nat_traversal_port` (‏[RFC 3948](https://datatracker.ietf.org/doc/html/rfc3948)). |
+| `udp`               | התחלה ב-`server_port` ולאחר מכן מעבר ל-`nat_traversal_port`. |
 | `udp_encapsulation` | שימוש בכימוס UDP ב-`server_port` מההודעה הראשונה. |
-| `tcp`               | שימוש בכימוס TCP ב-`server_port` (‏[RFC 9329](https://datatracker.ietf.org/doc/html/rfc9329)). |
+| `tcp`               | שימוש בכימוס TCP ב-`server_port`. |
 
-ברירת המחדל היא `udp`.
+כברירת מחדל נעשה שימוש ב-`udp`.
 
-### nat_traversal_port
+#### nat_traversal_port
 
-פורט UDP לחציית NAT. זמין רק עם `udp`. ברירת המחדל היא `4500`.
+פורט UDP לחציית NAT.
 
-אם מוגדר לאותו פורט כמו `server_port`, כימוס UDP מתחיל מההודעה הראשונה.
+זמין רק כאשר `transport` הוא `udp`.
 
-### tcp_fallback
+כברירת מחדל נעשה שימוש ב-`4500`.
+
+#### tcp_fallback
 
 ניסיון חוזר דרך TCP אם תובלת `udp` או `udp_encapsulation` נכשלת במהלך הקמת החיבור.
 
 מושבת כברירת מחדל.
 
-### tcp_fallback_port
+#### tcp_fallback_port
 
-פורט TCP לשימוש כאשר `tcp_fallback` מופעל. ברירת המחדל היא `4500`.
+פורט TCP לשימוש כאשר `tcp_fallback` מופעל.
 
-### local_id
+כברירת מחדל נעשה שימוש ב-`4500`.
+
+#### local_id
 
 זהות IKE של הלקוח.
 
@@ -109,19 +115,17 @@ title: לקוח IKEv2
 
 שם מובחן נכתב בסדר של נושא התעודה, כפי שמודפס על ידי `openssl x509 -subject`, לדוגמה `dn:C=US, O=Example, CN=client`.
 
-ברירת המחדל היא זהות התעודה עבור אימות תעודה, זהות ה-EAP עבור EAP-TLS, ‏`username` עבור EAP-MSCHAPv2, ומזהה מפתח אקראי עבור מפתח משותף מראש.
+כברירת מחדל, הזהות נבחרת אוטומטית.
 
-בעת אימות באמצעות תעודה, הערך חייב להתאים לתעודה.
-
-### remote_id
+#### remote_id
 
 זהות IKE של השרת, באותו פורמט כמו `local_id`.
 
-כאשר מוגדר, השרת חייב להתאמת עם זהות זו.
+כאשר מוגדר, השרת חייב להתאמת עם זהות זו, או עם תעודה התקפה עבורה.
 
 כברירת מחדל, תעודת השרת חייבת להיות תקפה עבור `server`.
 
-### certificate
+#### certificate
 
 מערך שורות של תעודות CA מהימנות לאימות תעודת השרת, בפורמט PEM.
 
@@ -129,11 +133,11 @@ title: לקוח IKEv2
 
 תעודת השרת אינה מאומתת בעת שימוש במפתח משותף מראש.
 
-### certificate_path
+#### certificate_path
 
 הנתיב לתעודות CA מהימנות לאימות תעודת השרת, בפורמט PEM.
 
-### pre_shared_key
+#### pre_shared_key
 
 אימות באמצעות מפתח משותף מראש.
 
@@ -141,142 +145,143 @@ title: לקוח IKEv2
 
 יש להגדיר בדיוק אחד מבין: `pre_shared_key`, `username`, `client_certificate` או `client_certificate_path`, ו-`eap_tls`.
 
-### username
+#### username
 
 שם משתמש ל-EAP-MSCHAPv2.
 
-### password
+#### password
 
 סיסמה ל-EAP-MSCHAPv2.
 
-### client_certificate
+#### client_certificate
 
 מערך שורות של שרשרת תעודת לקוח עבור אימות תעודה ב-IKEv2, בפורמט PEM.
 
-### client_certificate_path
+#### client_certificate_path
 
 הנתיב לשרשרת תעודת הלקוח עבור אימות תעודה ב-IKEv2, בפורמט PEM.
 
-### client_key
+#### client_key
 
 מערך שורות של המפתח הפרטי של הלקוח עבור אימות תעודה ב-IKEv2, בפורמט PEM.
 
-### client_key_path
+#### client_key_path
 
 הנתיב למפתח הפרטי של הלקוח עבור אימות תעודה ב-IKEv2, בפורמט PEM.
 
-### eap_tls
+#### eap_tls
 
 אימות באמצעות EAP-TLS.
 
 יש להגדיר `client_certificate` או `client_certificate_path` וכן `client_key` או `client_key_path` בתוך `eap_tls`.
 
-#### identity
+#### eap_tls.identity
 
 זהות EAP.
 
 כברירת מחדל נעשה שימוש בזהות תעודת הלקוח.
 
-#### server_name
+#### eap_tls.server_name
 
 שם שרת לאימות תעודת שרת ה-TLS הפנימית.
 
 כברירת מחדל נעשה שימוש ב-`remote_id` או ב-`server`.
 
-#### certificate
+#### eap_tls.certificate
 
 מערך שורות של תעודות CA מהימנות לאימות תעודת שרת ה-TLS הפנימית, בפורמט PEM.
 
 כברירת מחדל נעשה שימוש בתעודות ה-CA המהימנות החיצוניות.
 
-#### certificate_path
+#### eap_tls.certificate_path
 
 הנתיב לתעודות CA מהימנות לאימות תעודת שרת ה-TLS הפנימית, בפורמט PEM.
 
-#### client_certificate
+#### eap_tls.client_certificate
 
 מערך שורות של שרשרת תעודת הלקוח, בפורמט PEM.
 
-#### client_certificate_path
+#### eap_tls.client_certificate_path
 
 הנתיב לשרשרת תעודת הלקוח, בפורמט PEM.
 
-#### client_key
+#### eap_tls.client_key
 
 מערך שורות של המפתח הפרטי של הלקוח, בפורמט PEM.
 
-#### client_key_path
+#### eap_tls.client_key_path
 
 הנתיב למפתח הפרטי של הלקוח, בפורמט PEM.
 
-### ike_proposals
+#### ike_proposals
 
 הצעות IKE SA בפורמט strongSwan.
 
 עבור עמיתים ישנים יותר, הצעות IKE ו-ESP תומכות ב-`sha1` וב-`modp1024`. הצעות IKE תומכות גם ב-`prfsha1`. אלגוריתמים אלו מושבתים כברירת מחדל.
 
-אינו ניתן לשילוב עם `post_quantum`.
+מתנגש עם `post_quantum`.
 
-### esp_proposals
+#### esp_proposals
 
 הצעות ESP (‏Child SA) בפורמט strongSwan. שיטות החלפת המפתחות בהצעות אלו חלות בעת חידוש מפתחות (rekeying) של Child SA.
 
-### post_quantum
+#### post_quantum
 
-שימוש ב-ML-KEM כהחלפת מפתחות נוספת עבור IKE SA (‏[RFC 9370](https://datatracker.ietf.org/doc/html/rfc9370)).
+שימוש ב-ML-KEM כהחלפת מפתחות נוספת עבור IKE SA.
 
 | ערך         | התנהגות |
 |-------------|---------|
 | `preferred` | העדפת החלפת מפתחות היברידית ואפשור החלפת מפתחות קלאסית. |
 | `required`  | חיוב החלפת מפתחות היברידית. |
 
-מושבת כברירת מחדל. הגדרה זו אינה משנה את הצעות ה-ESP.
+מושבת כברירת מחדל.
 
-### dpd_interval
+#### dpd_interval
 
-מרווח חוסר פעילות לפני בדיקת העמית. ברירת המחדל היא `2m`.
+מרווח חוסר פעילות לפני בדיקת העמית.
 
-### ike_lifetime
+כברירת מחדל נעשה שימוש ב-`2m`.
 
-משך חיים מרבי של IKE SA. ברירת המחדל היא `4h`.
+#### ike_lifetime
 
-### child_lifetime
+משך חיים מרבי של IKE SA.
 
-משך חיים מרבי של Child SA. ברירת המחדל היא `2h`.
+כברירת מחדל נעשה שימוש ב-`4h`.
 
-### system
+#### child_lifetime
+
+משך חיים מרבי של Child SA.
+
+כברירת מחדל נעשה שימוש ב-`2h`.
+
+#### system
 
 שימוש בממשק מערכת.
 
 דורש הרשאות מוגברות ואינו יכול להתנגש עם ממשקי מערכת קיימים.
 
-נקודת הקצה מגדירה את כתובות הממשק ואת ה-MTU, אך אינה מתקינה
-נתיבי מערכת הפעלה או הגדרות DNS.
-
 אם מושבת, sing-box משתמש במחסנית הרשת הפנימית.
 
-### name
+#### name
 
 שם ממשק מותאם אישית עבור ממשק המערכת.
 
 כברירת מחדל נעשה שימוש בשם ממשק `ikev2` שנוצר אוטומטית.
 
-### mtu
+#### mtu
 
 ‏MTU של המנהרה.
 
-כאשר מוגדר, נעשה בו שימוש גם אם נתיב של 1500 בתים אינו יכול לשאת אותו (לדוגמה, בקישורי jumbo-frame), והוא מונמך רק כאשר מזוהה path MTU קטן יותר.
+כברירת מחדל נעשה שימוש ב-MTU הגדול ביותר המתאים לנתיב של 1500 בתים.
 
-כברירת מחדל, נעשה שימוש ב-MTU הגדול ביותר המתאים לנתיב של 1500 בתים, והוא מונמך כאשר מזוהה path MTU קטן יותר.
-
-### on_demand
+#### on_demand
 
 אפשור ניתוק נקודת הקצה בעת הצורך.
 
-## שדות UDP NAT [#udp-nat-fields]
+### שדות UDP NAT [#udp-nat-fields]
 
 לפרטים ראו [שדות UDP NAT](/configuration/shared/udp-nat/).
 
-## שדות חיוג [#dial-fields]
+### שדות חיוג [#dial-fields]
 
 לפרטים ראו [שדות חיוג](/configuration/shared/dial/).

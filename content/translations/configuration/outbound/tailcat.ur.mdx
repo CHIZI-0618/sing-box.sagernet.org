@@ -65,9 +65,33 @@ DERP میپ میں DERP خطہ ID۔
 
 #### derp_servers
 
-کسٹم DERP سرورز، Tailcat ان باؤنڈ میں [derp_servers](/configuration/inbound/tailcat/#derp_servers) دیکھیں۔
+کسٹم DERP سرورز۔
 
-`derp_map_url` اور `derp_region` کے ساتھ متصادم۔
+آبجیکٹ فارمیٹ:
+
+```json
+{
+  "server": "",
+  "server_port": 0,
+  "stun_port": 0,
+  "tls": {}
+}
+```
+
+آبجیکٹ فیلڈز:
+
+- `server`: **لازمی** DERP سرور کا پتہ۔
+- `server_port`: DERP سرور کا پورٹ۔ ڈیفالٹ طور پر `443` استعمال ہوتا ہے۔
+- `stun_port`: STUN سرور کا پورٹ۔ ڈیفالٹ طور پر `3478` استعمال ہوتا ہے۔
+- `tls`: [TLS](/configuration/shared/tls/#outbound)
+
+ایرئے کی قدر کو `__SERVER__` اسٹرنگ پر سیٹ کرنا درج ذیل کنفیگریشن کے برابر ہے:
+
+```json
+{ "server": __SERVER__ }
+```
+
+`derp_map_url`، `derp_region` اور `http_client` کے ساتھ متصادم۔
 
 #### http_client
 

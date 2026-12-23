@@ -6,13 +6,14 @@ title: Klien OpenConnect
 
 <Callout type="info" title="Perubahan di sing-box 1.15.0">
 
+- ➕ [Autentikasi SAML F5](#external_auth_disabled)
 - ➕ [on_demand](#on_demand)
 
 </Callout>
 
 **Khusus klien**
 
-## Struktur [#structure]
+### Struktur [#structure]
 
 ```json
 {
@@ -127,9 +128,9 @@ Jika hanya ada satu item, tanda kurung siku `[]` pada larik JSON dapat dihilangk
 
 </Callout>
 
-## Field [#fields]
+### Field [#fields]
 
-### system
+#### system
 
 Menggunakan antarmuka sistem.
 
@@ -137,13 +138,13 @@ Memerlukan hak akses dan tidak boleh bertentangan dengan antarmuka sistem yang a
 
 Jika dinonaktifkan, sing-box menggunakan stack jaringan internal.
 
-### name
+#### name
 
 Nama antarmuka kustom untuk antarmuka sistem.
 
 Nama antarmuka `oc` yang dibuat otomatis digunakan secara default.
 
-### server
+#### server
 
 **Wajib**
 
@@ -151,25 +152,25 @@ URL HTTPS server VPN OpenConnect.
 
 Skema `https://` akan ditambahkan jika tidak disertakan. Informasi pengguna URL, kueri, dan fragmen tidak didukung.
 
-### flavor
+#### flavor
 
 Varian protokol OpenConnect, salah satu dari `anyconnect`, `gp`, `fortinet`, `f5`, `pulse`, atau `nc`.
 
 `anyconnect` digunakan secara default.
 
-### username
+#### username
 
 Nama pengguna yang digunakan untuk mengisi field formulir autentikasi yang cocok.
 
-### password
+#### password
 
 Kata sandi yang digunakan untuk mengisi field formulir autentikasi yang cocok.
 
-### auth_group
+#### auth_group
 
 Grup autentikasi yang digunakan untuk memilih lebih dulu grup, realm, domain, atau gateway yang cocok jika didukung oleh varian yang dipilih.
 
-### cookie
+#### cookie
 
 Sesi autentikasi yang sudah ada untuk terhubung tanpa meminta kredensial terlebih dahulu.
 
@@ -184,13 +185,13 @@ Format yang diterima bergantung pada `flavor`:
 
 Jika server menolak sesi yang diberikan, autentikasi normal akan dicoba.
 
-### token
+#### token
 
 Konfigurasi token untuk menjawab field token yang cocok atau autentikasi HTTP Bearer secara otomatis.
 
 Salah satu dari `token.secret` atau `token.secret_path` wajib diisi.
 
-### token.mode
+#### token.mode
 
 **Wajib**
 
@@ -201,7 +202,7 @@ Mode token, salah satu dari:
 - `stoken`: Token perangkat lunak RSA SecurID.
 - `oidc`: Token akses OIDC yang digunakan untuk autentikasi HTTP Bearer.
 
-### token.secret
+#### token.secret
 
 Rahasia token perangkat lunak.
 
@@ -213,31 +214,31 @@ Untuk `oidc`, ini adalah nilai token akses.
 
 Bertentangan dengan `token.secret_path`.
 
-### token.secret_path
+#### token.secret_path
 
 Jalur ke rahasia token perangkat lunak atau token akses OIDC.
 
 Bertentangan dengan `token.secret`.
 
-### token.pin
+#### token.pin
 
 PIN RSA SecurID untuk mode `stoken`.
 
-### token.password
+#### token.password
 
 Kata sandi untuk mendekripsi token RSA SecurID yang dilindungi kata sandi pada mode `stoken`.
 
-### token.device_id
+#### token.device_id
 
 ID perangkat untuk mendekripsi token RSA SecurID yang terikat perangkat pada mode `stoken`.
 
-### token.counter
+#### token.counter
 
 Penghitung awal untuk mode `hotp`.
 
 Jika nol, penghitung dari URI `otpauth://` akan digunakan jika ada; jika tidak, penghitung dimulai dari nol.
 
-### reported_os
+#### reported_os
 
 Identitas sistem operasi yang dilaporkan ke server VPN jika didukung oleh varian yang dipilih.
 
@@ -245,71 +246,71 @@ Untuk `anyconnect`, `gp`, dan `pulse`, nilai yang didukung adalah `linux`, `linu
 
 Nilai default dipilih berdasarkan platform sistem: `win` di Windows, `mac-intel` di macOS, `android` di Android, `apple-ios` di iOS, dan `linux-64` atau `linux` pada sistem 64-bit atau 32-bit lainnya.
 
-### user_agent
+#### user_agent
 
 User-Agent yang dilaporkan ke server VPN jika didukung oleh varian yang dipilih.
 
 Nilai default bergantung pada varian. AnyConnect, Network Connect, Pulse, dan F5 menggunakan `AnyConnect-compatible OpenConnect VPN Agent v9.21`; GlobalProtect menggunakan `PAN GlobalProtect`; Fortinet menggunakan `Mozilla/5.0 SV1`.
 
-### version
+#### version
 
 Versi klien yang dilaporkan secara terpisah dari `user_agent` jika didukung oleh varian yang dipilih.
 
 `v9.21` digunakan secara default.
 
-### local_hostname
+#### local_hostname
 
 Nama host lokal yang dilaporkan ke server VPN jika didukung oleh varian yang dipilih.
 
 Nama host sistem digunakan secara default, atau `localhost` jika tidak tersedia.
 
-### mobile
+#### mobile
 
 Identitas klien seluler AnyConnect. Saat dikonfigurasi, ketiga field wajib diisi.
 
-### mobile.platform_version
+#### mobile.platform_version
 
 Versi sistem operasi seluler yang dilaporkan ke server AnyConnect.
 
-### mobile.device_type
+#### mobile.device_type
 
 Model atau jenis perangkat seluler yang dilaporkan ke server AnyConnect.
 
-### mobile.device_unique_id
+#### mobile.device_unique_id
 
 Pengenal perangkat seluler yang dilaporkan ke server AnyConnect.
 
-### csd
+#### csd
 
 Opsi kepatuhan pemindaian host/CSD AnyConnect.
 
 Penanganan CSD bawaan digunakan secara default saat diminta oleh server.
 
-### csd.wrapper_path
+#### csd.wrapper_path
 
 Jalur ke berkas eksekusi wrapper CSD AnyConnect eksternal.
 
 Penanganan CSD bawaan digunakan jika kosong.
 
-### hip
+#### hip
 
 Opsi pemeriksaan dan pelaporan HIP GlobalProtect.
 
 Pelaporan HIP bawaan digunakan secara default saat diminta oleh server.
 
-### hip.wrapper_path
+#### hip.wrapper_path
 
 Jalur ke berkas eksekusi wrapper laporan HIP GlobalProtect eksternal.
 
 Pelaporan HIP bawaan digunakan jika kosong.
 
-### tncc
+#### tncc
 
 Opsi kepatuhan TNCC Network Connect.
 
 Penanganan TNCC bawaan digunakan secara default saat diminta oleh server.
 
-### tncc.wrapper_path
+#### tncc.wrapper_path
 
 Jalur ke berkas eksekusi wrapper TNCC Network Connect eksternal.
 
@@ -317,13 +318,13 @@ Penanganan TNCC bawaan digunakan jika kosong.
 
 Bertentangan dengan `tncc.device_id`, `tncc.user_agent`, `tncc.machine_identification_enabled`, dan `tncc.certificates`.
 
-### tncc.device_id
+#### tncc.device_id
 
 ID perangkat yang dilaporkan oleh penangan TNCC bawaan.
 
 Bertentangan dengan `tncc.wrapper_path`.
 
-### tncc.user_agent
+#### tncc.user_agent
 
 User-Agent yang digunakan oleh penangan TNCC bawaan.
 
@@ -331,13 +332,13 @@ User-Agent yang digunakan oleh penangan TNCC bawaan.
 
 Bertentangan dengan `tncc.wrapper_path`.
 
-### tncc.machine_identification_enabled
+#### tncc.machine_identification_enabled
 
 Mengaktifkan identifikasi mesin TNCC bawaan, termasuk platform, nama host, dan alamat MAC yang teramati.
 
 Bertentangan dengan `tncc.wrapper_path`.
 
-### tncc.certificates
+#### tncc.certificates
 
 Sertifikat mesin yang digunakan oleh penangan TNCC bawaan untuk menjawab permintaan sertifikat.
 
@@ -345,19 +346,19 @@ Memerlukan `tncc.machine_identification_enabled`.
 
 Bertentangan dengan `tncc.wrapper_path`.
 
-### tncc.certificates.certificate
+#### tncc.certificates.certificate
 
 Konten sertifikat mesin TNCC dalam format PEM.
 
 Bertentangan dengan `tncc.certificates.certificate_path`.
 
-### tncc.certificates.certificate_path
+#### tncc.certificates.certificate_path
 
 Jalur sertifikat mesin TNCC dalam format PEM.
 
 Bertentangan dengan `tncc.certificates.certificate`.
 
-### fortinet_host_check
+#### fortinet_host_check
 
 Penimpaan hasil hostcheck Fortinet, dikirim saat diminta oleh server.
 
@@ -365,29 +366,29 @@ Dinonaktifkan jika `fortinet_host_check.hostcheck` kosong.
 
 Beberapa server Fortinet hanya meminta hostcheck dari user agent FortiClient yang dikenali. Konfigurasikan `user_agent` jika diwajibkan oleh kebijakan server.
 
-### fortinet_host_check.hostcheck
+#### fortinet_host_check.hostcheck
 
 String hasil hostcheck Fortinet.
 
 Format konvensionalnya adalah `<security-status>,<os-version>`, misalnya `0100,10.0.19042`. `security-status` berisi empat karakter `0` atau `1` yang secara berurutan mewakili firewall pihak ketiga, antivirus pihak ketiga, firewall FortiClient, dan antivirus FortiClient.
 
-### fortinet_host_check.check_virtual_desktop
+#### fortinet_host_check.check_virtual_desktop
 
 String hasil pemeriksaan desktop virtual Fortinet.
 
 FortiClient secara konvensional mengirim alamat MAC yang dipisahkan titik dua dan digabungkan dengan `|`, misalnya `74:78:27:4d:81:93|84:1b:77:3a:95:84`.
 
-### no_udp
+#### no_udp
 
 Menonaktifkan saluran data sekunder DTLS atau ESP dan hanya menggunakan saluran data TLS.
 
-### dtls_local_port
+#### dtls_local_port
 
 Port UDP lokal yang digunakan oleh saluran data sekunder DTLS atau ESP langsung.
 
 Port sementara yang dipilih secara otomatis digunakan secara default.
 
-### compression_disabled
+#### compression_disabled
 
 Menonaktifkan negosiasi kompresi AnyConnect.
 
@@ -395,7 +396,7 @@ Secara default, kompresi stateless `oc-lz4` dan `lzs` dinegosiasikan untuk CSTP 
 
 Bertentangan dengan `compression_mode` yang diatur ke `all`.
 
-### compression_mode
+#### compression_mode
 
 Mode kompresi AnyConnect, salah satu dari:
 
@@ -404,27 +405,27 @@ Mode kompresi AnyConnect, salah satu dari:
 
 `stateless` digunakan secara default.
 
-### ipv6_disabled
+#### ipv6_disabled
 
 Menonaktifkan permintaan dan penggunaan konfigurasi terowongan IPv6.
 
-### http_keepalive_disabled
+#### http_keepalive_disabled
 
 Menonaktifkan penggunaan ulang koneksi HTTP selama permintaan autentikasi dan konfigurasi.
 
-### xml_post_disabled
+#### xml_post_disabled
 
 Menonaktifkan autentikasi XML POST AnyConnect dan memulai autentikasi dengan alur GET lama.
 
-### external_auth_disabled
+#### external_auth_disabled
 
 Menonaktifkan autentikasi browser eksternal seperti SSO dan SAML untuk AnyConnect, GlobalProtect, dan Fortinet.
 
-### password_authentication_disabled
+#### password_authentication_disabled
 
 Membatalkan autentikasi AnyConnect jika server mengembalikan formulir autentikasi yang tidak berhasil, sesuai perilaku `--no-passwd` pada OpenConnect.
 
-### tcp_keep_alive_enabled
+#### tcp_keep_alive_enabled
 
 Mengaktifkan TCP keep-alive untuk koneksi server VPN langsung.
 
@@ -432,11 +433,11 @@ Mengatur `tcp_keep_alive` atau `tcp_keep_alive_interval` juga mengaktifkannya. J
 
 Bertentangan dengan `disable_tcp_keep_alive`.
 
-### pfs
+#### pfs
 
 Mewajibkan cipher suite TLS dengan forward secrecy untuk TLS 1.2 dan yang lebih lama.
 
-### mtu
+#### mtu
 
 MTU terowongan pilihan.
 
@@ -444,7 +445,7 @@ MTU yang dinegosiasikan dibatasi hingga nilai ini.
 
 Nilai bukan nol di bawah `576` diperlakukan sebagai `576`. Nilai maksimumnya adalah `65535`.
 
-### base_mtu
+#### base_mtu
 
 MTU jalur dasar yang digunakan untuk menghitung MTU terowongan AnyConnect, GlobalProtect, F5, dan Fortinet setelah overhead IP luar, transport, dan protokol.
 
@@ -452,7 +453,7 @@ MTU jalur dasar yang digunakan untuk menghitung MTU terowongan AnyConnect, Globa
 
 Varian ini memperlakukan nilai di bawah `1280` sebagai `1280`. Nilai maksimumnya adalah `65535`.
 
-### dpd_interval
+#### dpd_interval
 
 Menimpa interval Dead Peer Detection.
 
@@ -460,7 +461,7 @@ Interval yang diberikan server atau khusus varian digunakan secara default.
 
 Nilai positif di bawah `2s` diperlakukan sebagai `2s`. Nilai tidak boleh negatif.
 
-### reconnect_timeout
+#### reconnect_timeout
 
 Waktu backoff terakumulasi maksimum setelah upaya penyambungan ulang gagal.
 
@@ -468,7 +469,7 @@ Waktu backoff terakumulasi maksimum setelah upaya penyambungan ulang gagal.
 
 Nilai tidak boleh negatif.
 
-### trojan_interval
+#### trojan_interval
 
 Menimpa interval antara laporan HIP GlobalProtect atau pemeriksaan TNCC Network Connect.
 
@@ -476,35 +477,35 @@ Interval yang diberikan server digunakan secara default. GlobalProtect menggunak
 
 Nilai tidak boleh negatif.
 
-### queue_length
+#### queue_length
 
 Panjang antrean paket masuk dan keluar antara transport VPN dan antarmuka terowongan.
 
 `32` digunakan secara default.
 
-### allow_insecure_crypto
+#### allow_insecure_crypto
 
 Mengaktifkan cipher suite TLS dan DTLS yang lemah serta kompatibilitas TLS 1.0 yang diperlukan oleh server VPN lama.
 
 Dinonaktifkan secara default; versi TLS di bawah 1.2 akan ditolak jika tidak diaktifkan.
 
-### tls
+#### tls
 
 Konfigurasi TLS OpenConnect.
 
-### tls.insecure
+#### tls.insecure
 
 Menonaktifkan verifikasi sertifikat dan nama host server VPN.
 
 Dinonaktifkan secara default. Utamakan `tls.certificate_authority` atau `tls.peer_fingerprint` jika memungkinkan.
 
-### tls.server_name
+#### tls.server_name
 
 Nama server yang digunakan untuk SNI TLS dan verifikasi nama host sertifikat.
 
 Nama host dari `server` digunakan secara default.
 
-### tls.peer_fingerprint
+#### tls.peer_fingerprint
 
 Sidik jari sertifikat server yang diizinkan. Dapat berupa satu string atau daftar.
 
@@ -517,13 +518,13 @@ Format yang didukung:
 
 Sidik jari yang dienkode pada setiap format dapat disingkat menjadi prefiks minimal empat karakter. Saat dikonfigurasi, sertifikat peer harus cocok dengan salah satu sidik jari ini; kecocokan dapat mengesahkan sertifikat yang tidak dipercaya secara normal.
 
-### tls.system_trust_disabled
+#### tls.system_trust_disabled
 
 Menonaktifkan kumpulan sertifikat CA sistem.
 
 Gunakan `tls.certificate_authority` atau `tls.peer_fingerprint` untuk membangun kepercayaan saat opsi ini diaktifkan.
 
-### tls.certificate_authority
+#### tls.certificate_authority
 
 Konten sertifikat CA tepercaya tambahan dalam format PEM.
 
@@ -531,7 +532,7 @@ Sertifikat ditambahkan ke kumpulan sertifikat sistem.
 
 Bertentangan dengan `tls.certificate_authority_path`.
 
-### tls.certificate_authority_path
+#### tls.certificate_authority_path
 
 Jalur ke sertifikat CA tepercaya tambahan dalam format PEM.
 
@@ -539,25 +540,25 @@ Sertifikat ditambahkan ke kumpulan sertifikat sistem.
 
 Bertentangan dengan `tls.certificate_authority`.
 
-### tls.client_certificate
+#### tls.client_certificate
 
 Konten rantai sertifikat klien dalam format PEM.
 
 Bertentangan dengan `tls.client_certificate_path`.
 
-### tls.client_certificate_path
+#### tls.client_certificate_path
 
 Jalur rantai sertifikat klien dalam format PEM.
 
 Bertentangan dengan `tls.client_certificate`.
 
-### tls.client_key
+#### tls.client_key
 
 Konten kunci privat klien dalam format PEM.
 
 Bertentangan dengan `tls.client_key_path`.
 
-### tls.client_key_path
+#### tls.client_key_path
 
 Jalur kunci privat klien dalam format PEM.
 
@@ -565,29 +566,29 @@ Bertentangan dengan `tls.client_key`.
 
 Sertifikat klien dan kuncinya harus keduanya diisi atau keduanya kosong.
 
-### tls.client_key_password
+#### tls.client_key_password
 
 Kata sandi untuk kunci privat klien yang terenkripsi.
 
-### tls.mca_certificate
+#### tls.mca_certificate
 
 Konten rantai sertifikat autentikasi multi-sertifikat (MCA) AnyConnect dalam format PEM.
 
 Bertentangan dengan `tls.mca_certificate_path`.
 
-### tls.mca_certificate_path
+#### tls.mca_certificate_path
 
 Jalur rantai sertifikat autentikasi multi-sertifikat (MCA) AnyConnect dalam format PEM.
 
 Bertentangan dengan `tls.mca_certificate`.
 
-### tls.mca_key
+#### tls.mca_key
 
 Konten kunci privat autentikasi multi-sertifikat (MCA) AnyConnect dalam format PEM.
 
 Bertentangan dengan `tls.mca_key_path`.
 
-### tls.mca_key_path
+#### tls.mca_key_path
 
 Jalur kunci privat autentikasi multi-sertifikat (MCA) AnyConnect dalam format PEM.
 
@@ -595,60 +596,60 @@ Bertentangan dengan `tls.mca_key`.
 
 Sertifikat MCA dan kuncinya harus keduanya diisi atau keduanya kosong.
 
-### tls.mca_key_password
+#### tls.mca_key_password
 
 Kata sandi untuk kunci privat MCA yang terenkripsi.
 
-### form_entries
+#### form_entries
 
 Penimpaan field formulir autentikasi.
 
 Entri dicocokkan berdasarkan `submission_key` jika diatur, atau berdasarkan kombinasi `form_id` dan `name`. Entri cocok yang lebih belakang memiliki prioritas lebih tinggi.
 
-### form_entries.form_id
+#### form_entries.form_id
 
 Pengenal formulir autentikasi yang digunakan bersama `form_entries.name` saat `form_entries.submission_key` kosong.
 
-### form_entries.submission_key
+#### form_entries.submission_key
 
 Kunci pengiriman field autentikasi.
 
 Salah satu dari `form_entries.submission_key` atau kedua `form_entries.form_id` dan `form_entries.name` wajib diisi.
 
-### form_entries.name
+#### form_entries.name
 
 Nama field autentikasi yang digunakan bersama `form_entries.form_id` saat `form_entries.submission_key` kosong.
 
-### form_entries.value
+#### form_entries.value
 
 Nilai yang diberikan secara otomatis untuk field autentikasi yang cocok.
 
 Bertentangan dengan `form_entries.promote`.
 
-### form_entries.promote
+#### form_entries.promote
 
 Meminta field autentikasi yang cocok secara interaktif alih-alih memberikan nilai otomatis.
 
 Bertentangan dengan `form_entries.value`.
 
-### on_demand
+#### on_demand
 
 <Callout type="info" title="Sejak sing-box 1.15.0" />
 
 Mengizinkan endpoint diputus koneksinya saat diperlukan.
 
-## Field UDP NAT [#udp-nat-fields]
+### Field UDP NAT [#udp-nat-fields]
 
 Lihat [Field UDP NAT](/configuration/shared/udp-nat/) untuk detailnya.
 
-## Field Dial [#dial-fields]
+### Field Dial [#dial-fields]
 
 Lihat [Field Dial](/configuration/shared/dial/) untuk detailnya.
 
-## Autentikasi interaktif [#interactive-authentication]
+### Autentikasi interaktif [#interactive-authentication]
 
 Gunakan `Alat` > `Endpoint` di dasbor sing-box atau klien grafis sing-box mana pun untuk mengautentikasi dan mengelola endpoint.
 
-## DNS
+### DNS
 
 Konfigurasikan [server DNS OpenConnect](/configuration/dns/server/openconnect/) untuk menggunakan pengaturan DNS yang didorong.

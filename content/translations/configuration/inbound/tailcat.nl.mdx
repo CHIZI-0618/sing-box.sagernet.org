@@ -72,16 +72,33 @@ Conflicteert met `derp_servers`.
 
 #### derp_servers
 
-Aangepaste DERP-servers in [DERPNode](https://pkg.go.dev/tailscale.com/tailcfg#DERPNode)-indeling, met
-veldnamen in snake_case.
+Aangepaste DERP-servers.
 
-Conflicteert met `derp_map_url` en `derp_region`.
-
-Een arraywaarde instellen op de tekenreeks `__HOST__` staat gelijk aan het configureren van:
+Objectindeling:
 
 ```json
-{ "host": __HOST__ }
+{
+  "server": "",
+  "server_port": 0,
+  "stun_port": 0,
+  "tls": {}
+}
 ```
+
+Objectvelden:
+
+- `server`: **Vereist** Adres van de DERP-server.
+- `server_port`: Poort van de DERP-server. Standaard wordt `443` gebruikt.
+- `stun_port`: Poort van de STUN-server. Standaard wordt `3478` gebruikt.
+- `tls`: [TLS](/configuration/shared/tls/#outbound)
+
+Een arraywaarde instellen op de tekenreeks `__SERVER__` staat gelijk aan het configureren van:
+
+```json
+{ "server": __SERVER__ }
+```
+
+Conflicteert met `derp_map_url`, `derp_region` en `http_client`.
 
 #### http_client
 

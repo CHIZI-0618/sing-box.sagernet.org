@@ -10,7 +10,7 @@ title: Máy chủ OpenVPN
 
 </Callout>
 
-## Cấu trúc [#structure]
+### Cấu trúc [#structure]
 
 ```json
 {
@@ -110,13 +110,13 @@ Bạn có thể bỏ qua dấu mảng JSON `[]` khi nội dung chỉ có một m
 
 </Callout>
 
-## Trường Listen [#listen-fields]
+### Trường Listen [#listen-fields]
 
 Xem [Trường Listen](/configuration/shared/listen/) để biết chi tiết. `udp_timeout` là một phần của [Trường UDP NAT](#udp-nat-fields) bên dưới.
 
-## Các trường [#fields]
+### Các trường [#fields]
 
-### system
+#### system
 
 Sử dụng giao diện hệ thống.
 
@@ -124,19 +124,19 @@ Yêu cầu quyền nâng cao và không thể xung đột với các giao diện
 
 Nếu tắt, sing-box sử dụng ngăn xếp mạng nội bộ.
 
-### name
+#### name
 
 Tên giao diện tùy chỉnh cho giao diện hệ thống.
 
 Mặc định sử dụng tên giao diện `ovpn` được tạo tự động.
 
-### mtu
+#### mtu
 
 MTU của giao diện OpenVPN.
 
 Mặc định sử dụng `1500`.
 
-### mode
+#### mode
 
 Chế độ phiên OpenVPN, một trong `tls` hoặc `static_key`.
 
@@ -144,7 +144,7 @@ Mặc định sử dụng `tls`.
 
 `static_key` phục vụ một peer duy nhất mà không có kênh điều khiển TLS hay bí mật chuyển tiếp.
 
-### network
+#### network
 
 Mạng truyền tải OpenVPN, một trong `udp` hoặc `tcp`.
 
@@ -153,19 +153,19 @@ Mặc định sử dụng `udp`.
 Mỗi điểm cuối chỉ phục vụ một mạng truyền tải; để phục vụ cả TCP và UDP,
 hãy cấu hình hai điểm cuối với các mạng con `address` riêng biệt.
 
-### remote
+#### remote
 
 Địa chỉ peer từ xa cố định cho máy chủ `static_key` UDP.
 
 Bắt buộc cùng với `remote_port` trong chế độ `static_key` UDP.
 
-### remote_port
+#### remote_port
 
 Cổng peer từ xa cố định cho máy chủ `static_key` UDP.
 
 Bắt buộc cùng với `remote` trong chế độ `static_key` UDP.
 
-### max_clients
+#### max_clients
 
 Số lượng tối đa các phiên ứng dụng khách TLS đã thiết lập và đang chờ.
 
@@ -173,7 +173,7 @@ Mặc định sử dụng `1024`. Giá trị tối đa là `16777215`.
 
 Phải là `0` hoặc `1` trong chế độ `static_key`.
 
-### address
+#### address
 
 **Bắt buộc**
 
@@ -187,26 +187,26 @@ Các địa chỉ tiền tố IPv4 và IPv6 đầu tiên được dùng làm đ�
 
 Trong chế độ `static_key`, đây là các tiền tố đường hầm cục bộ chứ không phải vùng địa chỉ.
 
-### peer_address
+#### peer_address
 
 Địa chỉ peer đường hầm IPv4.
 
 Bắt buộc khi cấu hình `address` IPv4 trong chế độ `static_key`.
 
-### peer_address_ipv6
+#### peer_address_ipv6
 
 Địa chỉ peer đường hầm IPv6.
 
 Bắt buộc khi cấu hình `address` IPv6 trong chế độ `static_key`.
 
-### topology
+#### topology
 
 Cấu trúc liên kết OpenVPN đẩy xuống ứng dụng khách, một trong `subnet`, `p2p` hoặc `net30`.
 
 Mặc định sử dụng `subnet` trong chế độ TLS. Mặc định sử dụng `p2p` trong
 chế độ `static_key`.
 
-### duplicate_cn
+#### duplicate_cn
 
 Cho phép nhiều ứng dụng khách hoạt động đồng thời với cùng tên chung (common name) chứng chỉ hoặc tên người dùng đã xác thực.
 
@@ -216,7 +216,7 @@ Tắt theo mặc định.
 
 Chỉ khả dụng trong chế độ TLS.
 
-### users
+#### users
 
 Danh sách người dùng tên người dùng/mật khẩu OpenVPN.
 
@@ -224,21 +224,21 @@ Nếu đặt, ứng dụng khách phải vượt qua xác thực tên người d
 
 Chỉ khả dụng trong chế độ TLS.
 
-### users.username
+#### users.username
 
 Tên người dùng.
 
-### users.password
+#### users.password
 
 Mật khẩu.
 
-### users.address
+#### users.address
 
 <Callout type="info" title="Kể từ sing-box 1.15.0" />
 
 Danh sách các tiền tố IP trong [address](#address) được dành riêng cho người dùng.
 
-### static_key
+#### static_key
 
 Nội dung khóa tĩnh OpenVPN.
 
@@ -246,7 +246,7 @@ Bắt buộc trong chế độ `static_key`.
 
 Xung đột với `static_key_path`.
 
-### static_key_path
+#### static_key_path
 
 Đường dẫn khóa tĩnh OpenVPN.
 
@@ -254,7 +254,7 @@ Bắt buộc trong chế độ `static_key` khi không đặt `static_key`.
 
 Xung đột với `static_key`.
 
-### key_direction
+#### key_direction
 
 Hướng khóa tĩnh, một trong `server` hoặc `client`.
 
@@ -263,13 +263,13 @@ Khóa được dùng hai chiều nếu để trống. Theo quy ước, máy ch�
 
 Chỉ khả dụng trong chế độ `static_key`.
 
-### tls
+#### tls
 
 Bắt buộc trong chế độ TLS.
 
 Cấu hình TLS cho kênh điều khiển OpenVPN.
 
-### tls.certificate
+#### tls.certificate
 
 Nội dung chứng chỉ máy chủ TLS.
 
@@ -277,7 +277,7 @@ Bắt buộc có `tls.certificate` hoặc `tls.certificate_path`.
 
 Xung đột với `tls.certificate_path`.
 
-### tls.certificate_path
+#### tls.certificate_path
 
 Đường dẫn chứng chỉ máy chủ TLS.
 
@@ -285,7 +285,7 @@ Bắt buộc có `tls.certificate` hoặc `tls.certificate_path`.
 
 Xung đột với `tls.certificate`.
 
-### tls.key
+#### tls.key
 
 Nội dung khóa riêng tư máy chủ TLS.
 
@@ -293,7 +293,7 @@ Bắt buộc có `tls.key` hoặc `tls.key_path`.
 
 Xung đột với `tls.key_path`.
 
-### tls.key_path
+#### tls.key_path
 
 Đường dẫn khóa riêng tư máy chủ TLS.
 
@@ -301,7 +301,7 @@ Bắt buộc có `tls.key` hoặc `tls.key_path`.
 
 Xung đột với `tls.key`.
 
-### tls.client_certificate
+#### tls.client_certificate
 
 Nội dung chứng chỉ CA TLS, dùng để xác minh chứng chỉ ứng dụng khách.
 
@@ -309,7 +309,7 @@ Bắt buộc có một trong `tls.client_certificate`, `tls.client_certificate_p
 
 Xung đột với `tls.client_certificate_path`.
 
-### tls.client_certificate_path
+#### tls.client_certificate_path
 
 Đường dẫn chứng chỉ CA TLS, dùng để xác minh chứng chỉ ứng dụng khách.
 
@@ -317,7 +317,7 @@ Bắt buộc có một trong `tls.client_certificate`, `tls.client_certificate_p
 
 Xung đột với `tls.client_certificate`.
 
-### tls.verify_client_certificate
+#### tls.verify_client_certificate
 
 Chính sách chứng chỉ ứng dụng khách OpenVPN, một trong `require`, `optional` hoặc `none`.
 
@@ -327,37 +327,37 @@ Nếu đặt thành `optional`, chứng chỉ ứng dụng khách được xác 
 
 Nếu đặt thành `none`, sẽ không yêu cầu chứng chỉ ứng dụng khách.
 
-### tls.client_name
+#### tls.client_name
 
 Tên chứng chỉ ứng dụng khách mong đợi. Tắt khi để trống.
 
-### tls.client_name_type
+#### tls.client_name_type
 
 Trường chứng chỉ được khớp bởi `tls.client_name`, một trong `subject`, `name` hoặc `name-prefix`.
 
 Mặc định sử dụng `name` khi cấu hình `tls.client_name`.
 
-### tls.peer_fingerprint
+#### tls.peer_fingerprint
 
 Các dấu vân tay SHA-256 được phép của chứng chỉ lá ứng dụng khách. Có thể chỉ xác minh bằng dấu vân tay mà không cần CA ứng dụng khách.
 
-### tls.crl_path
+#### tls.crl_path
 
 Đường dẫn đến danh sách thu hồi chứng chỉ dùng để từ chối các chứng chỉ ứng dụng khách đã bị thu hồi.
 
-### tls.remote_certificate_ku
+#### tls.remote_certificate_ku
 
 Các mặt nạ sử dụng khóa bắt buộc của chứng chỉ ứng dụng khách theo định dạng `remote-cert-ku` của OpenVPN.
 
-### tls.remote_certificate_eku
+#### tls.remote_certificate_eku
 
 Mục đích sử dụng khóa mở rộng bắt buộc của chứng chỉ ứng dụng khách. Xung đột với `tls.remote_certificate_tls` được cấu hình tường minh.
 
-### tls.remote_certificate_tls
+#### tls.remote_certificate_tls
 
 Kiểm tra mục đích chứng chỉ ứng dụng khách, một trong `server`, `client` hoặc `none`. Mặc định sử dụng `client`.
 
-### tls.certificate_profile
+#### tls.certificate_profile
 
 Hồ sơ chứng chỉ, một trong `insecure`, `legacy`, `preferred` hoặc `suiteb`.
 
@@ -370,25 +370,25 @@ yêu cầu chữ ký và khóa mạnh hơn.
 
 Khi chọn `suiteb`, danh sách bộ mã hóa TLS 1.2 mặc định là các bộ Suite B ECDHE-ECDSA AES-GCM khi `tls.cipher` trống, và các nhóm TLS mặc định là `secp256r1` và `secp384r1` khi `tls.groups` trống.
 
-### tls.ns_certificate_type
+#### tls.ns_certificate_type
 
 Kiểm tra loại chứng chỉ Netscape đã ngừng hỗ trợ, một trong `server` hoặc `client`.
 
-### tls.version_min
+#### tls.version_min
 
 Phiên bản TLS tối thiểu. Mặc định sử dụng `1.2`.
 
-### tls.version_max
+#### tls.version_max
 
 Phiên bản TLS tối đa. Mặc định sử dụng phiên bản cao nhất được hỗ trợ.
 
-### tls.cipher
+#### tls.cipher
 
 Tên các bộ mã hóa OpenSSL hoặc IANA phân tách bằng dấu hai chấm được phép cho TLS 1.2 trở về trước, chẳng hạn `ECDHE-ECDSA-AES256-GCM-SHA384` hoặc `TLS-ECDHE-ECDSA-WITH-AES-256-GCM-SHA384`. Thứ tự danh sách bị bỏ qua.
 
 Các bộ mã hóa TLS mặc định được sử dụng khi để trống.
 
-### tls.groups
+#### tls.groups
 
 Các nhóm trao đổi khóa TLS phân tách bằng dấu hai chấm. Thứ tự danh sách bị bỏ qua.
 
@@ -396,7 +396,7 @@ Các nhóm được hỗ trợ là `X25519`, `X25519MLKEM768`, `secp256r1`, `sec
 
 Các nhóm TLS mặc định được sử dụng khi để trống.
 
-### tls.control_wrap
+#### tls.control_wrap
 
 Bọc kênh điều khiển OpenVPN.
 
@@ -404,7 +404,7 @@ Tương đương với `tls-auth`, `tls-crypt` và `tls-crypt-v2` của OpenVPN.
 
 Tắt theo mặc định.
 
-### tls.control_wrap.type
+#### tls.control_wrap.type
 
 **Bắt buộc**
 
@@ -412,7 +412,7 @@ Loại bọc kênh điều khiển, một trong `tls_auth`, `tls_crypt` hoặc `
 
 Đối với `tls_crypt_v2`, khóa là khóa máy chủ.
 
-### tls.control_wrap.key
+#### tls.control_wrap.key
 
 Nội dung khóa bọc kênh điều khiển.
 
@@ -420,7 +420,7 @@ Bắt buộc có `tls.control_wrap.key` hoặc `tls.control_wrap.key_path`.
 
 Xung đột với `tls.control_wrap.key_path`.
 
-### tls.control_wrap.key_path
+#### tls.control_wrap.key_path
 
 Đường dẫn khóa bọc kênh điều khiển.
 
@@ -428,7 +428,7 @@ Bắt buộc có `tls.control_wrap.key` hoặc `tls.control_wrap.key_path`.
 
 Xung đột với `tls.control_wrap.key`.
 
-### tls.control_wrap.direction
+#### tls.control_wrap.direction
 
 Hướng khóa `tls-auth` của OpenVPN, một trong `server` hoặc `client`.
 
@@ -438,7 +438,7 @@ Chỉ khả dụng khi `tls.control_wrap.type` là `tls_auth`.
 
 Nếu để trống, khóa được dùng hai chiều, tương ứng với việc bỏ qua `key-direction` trên cả hai peer.
 
-### tls.control_wrap.force_cookie
+#### tls.control_wrap.force_cookie
 
 Yêu cầu các ứng dụng khách `tls-crypt-v2` qua UDP hỗ trợ cookie phiên không trạng thái.
 
@@ -447,7 +447,7 @@ các ứng dụng khách không hỗ trợ cookie vẫn được chấp nhận t
 
 Tắt theo mặc định.
 
-### cipher
+#### cipher
 
 Bộ mã hóa kênh dữ liệu dùng trong chế độ `static_key`.
 
@@ -457,7 +457,7 @@ Blowfish-CBC, CAST5-CBC, `SEED-CBC`, `SM4-CBC` và `NONE`.
 
 Chỉ khả dụng trong chế độ `static_key`.
 
-### data_ciphers
+#### data_ciphers
 
 Các bộ mã hóa kênh dữ liệu OpenVPN được phép.
 
@@ -470,7 +470,7 @@ trong chế độ TLS.
 
 Chỉ khả dụng trong chế độ TLS.
 
-### data_ciphers_fallback
+#### data_ciphers_fallback
 
 Bộ mã hóa kênh dữ liệu OpenVPN cho các ứng dụng khách cũ không hỗ trợ thương lượng bộ mã hóa.
 
@@ -480,69 +480,69 @@ Tắt theo mặc định.
 
 Chỉ khả dụng trong chế độ TLS.
 
-### auth
+#### auth
 
 Hàm băm xác thực kênh dữ liệu OpenVPN.
 
 Mặc định sử dụng `SHA1`. Chỉ áp dụng cho các bộ mã hóa dữ liệu không phải AEAD và `tls_auth`.
 
-### mss_fix
+#### mss_fix
 
 Kích thước gói đóng gói tối đa dùng để giới hạn TCP MSS. Phép tính mặc định gốc sử dụng `1492` với MTU mặc định.
 
-### mss_fix_disabled
+#### mss_fix_disabled
 
 Tắt giới hạn MSS, bao gồm cả giới hạn mặc định.
 
-### mss_fix_mode
+#### mss_fix_mode
 
 Chế độ tính toán cho `mss_fix` tường minh, một trong `mtu` hoặc `fixed`. Yêu cầu `mss_fix`.
 
-### replay_window
+#### replay_window
 
 Kích thước cửa sổ chống phát lại kênh dữ liệu UDP. Mặc định sử dụng `64`.
 
-### replay_window_time
+#### replay_window_time
 
 Thời lượng cửa sổ chống phát lại UDP. Mặc định sử dụng `15s`. Giá trị phải là số giây nguyên.
 
-### push
+#### push
 
 Các tùy chọn đẩy xuống ứng dụng khách.
 
-### push.routes
+#### push.routes
 
 Các tuyến đẩy xuống ứng dụng khách.
 
 Có thể trộn lẫn tiền tố IPv4 và IPv6.
 
-### push.dns
+#### push.dns
 
-Các địa chỉ máy chủ DNS đẩy xuống ứng dụng khách.
+Các địa chỉ máy chủ DNS đẩy xuống cho ứng dụng khách.
 
 Sử dụng `dhcp-option DNS`/`DNS6` cũ. Một nhóm máy chủ DNS hiện đại được đẩy xuống sẽ ghi đè các địa chỉ này trên các ứng dụng khách tương thích.
 
-### push.dns_servers
+#### push.dns_servers
 
 Các nhóm máy chủ DNS OpenVPN hiện đại để đẩy xuống. Mỗi mục chứa `priority`, `addresses`, tùy chọn `resolve_domains`, `dnssec`, `transport` và `sni`.
 
 Địa chỉ chấp nhận địa chỉ IP hoặc `IP:port` (cổng IPv6 dùng `[IPv6]:port`). `transport` là một trong `plain`, `dot` hoặc `doh`; `dnssec` là một trong `yes`, `optional` hoặc `no`. Ứng dụng khách OpenVPN chỉ áp dụng nhóm có số ưu tiên thấp nhất.
 
-### push.search_domains
+#### push.search_domains
 
 Các tên miền tìm kiếm OpenVPN hiện đại để đẩy xuống.
 
-### push.dhcp_options
+#### push.dhcp_options
 
 Các giá trị `dhcp-option` cũ bổ sung để đẩy xuống, không kèm tiền tố `dhcp-option`.
 
-### push.redirect_gateway
+#### push.redirect_gateway
 
 Đẩy `redirect-gateway` xuống ứng dụng khách, giúp định tuyến lưu lượng ứng dụng khách qua VPN theo `push.redirect_gateway_flags`.
 
 Khi `push.redirect_gateway_flags` trống, mặc định sử dụng `def1`.
 
-### push.redirect_gateway_flags
+#### push.redirect_gateway_flags
 
 Các cờ `redirect-gateway` của OpenVPN để đẩy xuống ứng dụng khách.
 
@@ -550,11 +550,11 @@ Chỉ khả dụng khi bật `push.redirect_gateway`.
 
 Mặc định sử dụng `def1`.
 
-### push.block_outside_dns
+#### push.block_outside_dns
 
 Đẩy `block-outside-dns` xuống ứng dụng khách, giúp chặn truy vấn DNS bên ngoài VPN trên ứng dụng khách Windows.
 
-### push.ping_interval
+#### push.ping_interval
 
 Khoảng thời gian `ping` của OpenVPN đẩy xuống ứng dụng khách.
 
@@ -564,7 +564,7 @@ Giá trị phải là số giây nguyên.
 
 Tắt theo mặc định.
 
-### push.ping_restart
+#### push.ping_restart
 
 Thời gian chờ `ping-restart` của OpenVPN đẩy xuống ứng dụng khách.
 
@@ -574,7 +574,7 @@ Giá trị phải là số giây nguyên.
 
 Tắt theo mặc định.
 
-### ping_interval
+#### ping_interval
 
 Khoảng thời gian mà sau đó máy chủ gửi một gói ping kênh dữ liệu khi không có gói nào được gửi tới ứng dụng khách.
 
@@ -584,7 +584,7 @@ Giá trị phải là số giây nguyên.
 
 Tắt theo mặc định.
 
-### ping_restart
+#### ping_restart
 
 Khoảng thời gian không nhận được gói nào mà sau đó máy chủ đóng phiên của ứng dụng khách.
 
@@ -594,7 +594,7 @@ Giá trị phải là số giây nguyên.
 
 Tắt theo mặc định.
 
-### renegotiate_interval
+#### renegotiate_interval
 
 Khoảng thời gian thương lượng lại TLS của OpenVPN.
 
@@ -602,25 +602,25 @@ Khi để trống, giá trị mặc định `1h` của OpenVPN được sử d�
 
 Chỉ khả dụng trong chế độ TLS.
 
-### renegotiate_disabled
+#### renegotiate_disabled
 
 Tắt thương lượng lại TLS theo thời gian, bao gồm cả khoảng thời gian mặc định.
 
 Chỉ khả dụng trong chế độ TLS.
 
-### renegotiate_bytes
+#### renegotiate_bytes
 
 Thương lượng lại khóa kênh dữ liệu sau số byte này. `0` sử dụng mặc định của OpenVPN phụ thuộc vào bộ mã hóa.
 
 Chỉ khả dụng trong chế độ TLS.
 
-### renegotiate_packets
+#### renegotiate_packets
 
 Thương lượng lại khóa kênh dữ liệu sau số gói tin này. `0` sử dụng mặc định của OpenVPN phụ thuộc vào bộ mã hóa.
 
 Chỉ khả dụng trong chế độ TLS.
 
-### handshake_window
+#### handshake_window
 
 Thời gian tối đa cho phép đối với lần bắt tay TLS đầu tiên và mỗi lần thương lượng lại TLS.
 
@@ -628,7 +628,7 @@ Mặc định sử dụng `1m`.
 
 Chỉ khả dụng trong chế độ TLS.
 
-## Trường UDP NAT [#udp-nat-fields]
+### Trường UDP NAT [#udp-nat-fields]
 
 Các trường này cấu hình các phiên UDP cho lưu lượng đi qua giao diện OpenVPN.
 

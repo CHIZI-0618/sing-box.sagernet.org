@@ -37,15 +37,11 @@ Podporované sú moderné voľby `dns` aj staršie voľby `dhcp-option DNS`/`DNS
 
 #### accept_default_resolvers
 
-Použije poskytnuté prekladače pre dopyty, ktoré sa nezhodujú s poskytnutými `resolve-domains`, `DOMAIN-ROUTE` ani s príponou vyhľadávacej domény.
-
-Keď je vypnuté, nezhodujúce sa dopyty vrátia `NXDOMAIN`.
+Pre dopyty mimo ohlásených vyhľadávacích domén použije servery DNS siete VPN.
 
 #### accept_search_domain
 
-Keď je zapnuté a k dispozícii sú poskytnuté vyhľadávacie domény, jednoslovné dopyty (napr. `intranet`) sa postupne opakujú s každou vyhľadávacou doménou, kým sa niektorý nepreloží.
-
-Ak nie je k dispozícii žiadna vyhľadávacia doména, pôvodný jednoslovný dopyt sa riadi bežným správaním predvoleného prekladača.
+Pri preklade jednoslovného názvu postupne vyskúša každú ohlásenú vyhľadávaciu doménu.
 
 ### Príklad [#example]
 

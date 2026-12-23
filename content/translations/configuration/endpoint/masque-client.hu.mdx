@@ -6,7 +6,7 @@ title: MASQUE-kliens
 
 A `masque-client` végpont egy HTTP feletti IP-proxyzás ([RFC 9484](https://datatracker.ietf.org/doc/html/rfc9484), CONNECT-IP) kliens.
 
-## Szerkezet [#structure]
+### Szerkezet [#structure]
 
 ```json
 {
@@ -24,7 +24,7 @@ A `masque-client` végpont egy HTTP feletti IP-proxyzás ([RFC 9484](https://dat
   "disable_version_fallback": false,
   "connection_rotation_interval": "",
   "http2_connect_mode": "extended",
-  "capsule_include_context_id": true,
+  "disable_capsule_context_id": false,
   "tls": {},
   "address": [],
   "advertise_routes": [],
@@ -41,49 +41,49 @@ A `masque-client` végpont egy HTTP feletti IP-proxyzás ([RFC 9484](https://dat
 
 <Callout type="info">
 
-Ha a tartalom csak egy elemből áll, a JSON-tömb [] jelölés elhagyható
+A JSON-tömb [] jelölése elhagyható, ha a tartalom csak egyetlen elemből áll.
 
 </Callout>
 
-## Mezők [#fields]
+### Mezők [#fields]
 
-### server
-
-**Kötelező**
-
-A kiszolgáló címe.
-
-### server_port
+#### server
 
 **Kötelező**
 
-A kiszolgáló portja.
+A szerver címe.
 
-### username
+#### server_port
+
+**Kötelező**
+
+A szerver portja.
+
+#### username
 
 Basic hitelesítési felhasználónév.
 
-### password
+#### password
 
 Basic hitelesítési jelszó.
 
-### protocol
+#### protocol
 
 A HTTP/1.1 `Upgrade` fejlécében, illetve a HTTP/2 és HTTP/3 Extended CONNECT `:protocol` pszeudofejlécében küldött protokolltoken.
 
 Alapértelmezés szerint `connect-ip`.
 
-### path
+#### path
 
 Az IP-proxyzási erőforrás URI-sablon elérési útja; tartalmazhatja a `target` és `ipproto` változókat.
 
 Alapértelmezés szerint `/.well-known/masque/ip/{target}/{ipproto}/`.
 
-### headers
+#### headers
 
 A HTTP-kérés további fejlécei.
 
-### version
+#### version
 
 HTTP-verzió.
 
@@ -93,44 +93,38 @@ Alapértelmezés szerint `3`.
 
 `2` esetén a [QUIC-mezők](#quic-fields) helyett a [HTTP2-mezők](#http2-fields) érvényesek.
 
-### disable_version_fallback
+#### disable_version_fallback
 
 Az alacsonyabb HTTP-verzióra való automatikus visszalépés letiltása.
 
-### connection_rotation_interval
+#### connection_rotation_interval
 
 A HTTP/2- és HTTP/3-kapcsolatok rotációjáról lásd: [HTTP-kliens](/configuration/shared/http-client/#connection_rotation_interval).
 
-### http2_connect_mode
+#### http2_connect_mode
 
 Kiválasztja a CONNECT kérés formátumát HTTP/2 esetén, beleértve a HTTP/3-ról való visszalépést is.
 
 - Az `extended` (alapértelmezett) Extended CONNECT kérést használ a [protocol](#protocol) és a [path](#path) beállítással.
-- A `plain` hagyományos CONNECT kérést küld a gazdagépre és portra. Elhagyja a `:protocol`, `:scheme` és `:path` mezőket, és nem adja hozzá a `Capsule-Protocol` fejlécet.
-  A kiszolgáló által igényelt fejlécekhez használja a [headers](#headers) beállítást.
+- A `plain` hagyományos CONNECT kérést használ.
 
-### capsule_include_context_id
+#### disable_capsule_context_id
 
-A 0-s Context ID beillesztése minden IP-csomag elé a DATAGRAM kapszulákban. Alapértelmezés szerint engedélyezve.
+A Context ID kihagyása a DATAGRAM kapszulákból.
 
-Tiltsa le ezt a beállítást olyan kiszolgálóknál, amelyek nyers IP-csomagokat küldenek és fogadnak a DATAGRAM kapszulákban.
-A natív HTTP/3 datagramok mindig tartalmazzák a Context ID-t.
-
-### tls
+#### tls
 
 TLS-konfiguráció, lásd: [TLS](/configuration/shared/tls/#outbound).
 
 HTTP/3 esetén kötelező.
 
-### address
+#### address
 
-Statikus helyi alagútcímek CIDR-jelöléssel, például `192.0.2.2/32` és `2001:db8::2/128`.
+Az interfészhez rendelendő IP-előtagok listája.
 
-Ha üres, a kliens a kiszolgálótól kér címeket.
-Ha meg van adva, a kliens minden kapcsolatnál ezeket a címeket használja, és figyelmen kívül hagyja a kiszolgáló címkiosztását.
-A kliens az [advertise_routes](#advertise_routes) mellett az ezekre az előtagokra irányuló csomagokat is fogadja.
+Ha üres, a kliens a szervertől kéri le őket.
 
-### advertise_routes
+#### advertise_routes
 
 A kiszolgálónak meghirdetendő IP-előtagok listája.
 
@@ -138,46 +132,46 @@ A kiszolgáló az elfogadott előtagokra irányuló forgalmat ebbe a végpontba 
 
 A sing-box kiszolgálók csak a [users.allowed_routes](/configuration/endpoint/masque-server/#usersallowed_routes) által engedélyezett előtagokat fogadják el.
 
-### system
+#### system
 
 Rendszerinterfész használata.
 
-Jogosultságot igényel, és nem ütközhet meglévő rendszerinterfészekkel.
+Rendszergazdai jogosultságot igényel, és nem ütközhet meglévő rendszerinterfészekkel.
 
 Ha le van tiltva, a sing-box a belső hálózati vermet használja.
 
-### name
+#### name
 
-A rendszerinterfész egyéni neve.
+Egyéni interfésznév a rendszerinterfészhez.
 
 Alapértelmezés szerint egy automatikusan generált `masque` interfésznév lesz használva.
 
-### mtu
+#### mtu
 
-Az alagút MTU-ja.
+Alagút MTU értéke.
 
 Alapértelmezés szerint `1280`.
 
-### on_demand
+#### on_demand
 
-Lehetővé teszi a végpont szükség szerinti bontását.
+Lehetővé teszi a végpont bontását, amikor szükséges.
 
-## HTTP2-mezők [#http2-fields]
+### HTTP2-mezők [#http2-fields]
 
 Ha a `version` értéke `2`.
 
 Részletekért lásd: [HTTP2-mezők](/configuration/shared/http2/).
 
-## QUIC-mezők [#quic-fields]
+### QUIC-mezők [#quic-fields]
 
 Ha a `version` értéke `3` (alapértelmezett).
 
 Részletekért lásd: [QUIC-mezők](/configuration/shared/quic/).
 
-## UDP NAT-mezők [#udp-nat-fields]
+### UDP NAT-mezők [#udp-nat-fields]
 
 Részletekért lásd: [UDP NAT-mezők](/configuration/shared/udp-nat/).
 
-## Dial-mezők [#dial-fields]
+### Dial-mezők [#dial-fields]
 
 Részletekért lásd: [Dial-mezők](/configuration/shared/dial/).

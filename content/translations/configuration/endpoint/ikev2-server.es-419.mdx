@@ -6,7 +6,7 @@ title: Servidor IKEv2
 
 El endpoint `ikev2-server` es un servidor IKEv2/IPsec ([RFC 7296](https://datatracker.ietf.org/doc/html/rfc7296)).
 
-## Estructura
+### Estructura
 
 ```json
 {
@@ -56,7 +56,7 @@ El endpoint `ikev2-server` es un servidor IKEv2/IPsec ([RFC 7296](https://datatr
 }
 ```
 
-## Campos de escucha
+### Campos de escucha
 
 Consulta [Campos de escucha](/configuration/shared/listen/) para más detalles. `udp_timeout` forma parte de los [campos de UDP NAT](#udp-nat-fields) que aparecen más abajo.
 
@@ -75,55 +75,49 @@ Set-VpnConnectionIPsecConfiguration -ConnectionName <name> -AuthenticationTransf
 
 </Callout>
 
-## Campos
+### Campos
 
-### nat_traversal_port
+#### nat_traversal_port
 
-Puerto UDP para el cruce de NAT ([RFC 3948](https://datatracker.ietf.org/doc/html/rfc3948)).
+Puerto UDP para el cruce de NAT.
 
 Se usa `4500` de forma predeterminada.
 
 Si es igual a `listen_port`, solo se usa ese puerto, y los clientes deben usar el encapsulado de cruce de NAT desde el primer mensaje.
 
-### tcp_encapsulation
+#### tcp_encapsulation
 
-Acepta también conexiones por TCP ([RFC 9329](https://datatracker.ietf.org/doc/html/rfc9329)).
+Acepta también conexiones por TCP.
 
-### tcp_port
+#### tcp_port
 
 Puerto TCP para `tcp_encapsulation`.
 
 Se usa `4500` de forma predeterminada.
 
-### local_id
+#### local_id
 
 Identidad IKE del servidor; consulta el formato en [local_id](/configuration/endpoint/ikev2-client/#local_id) del cliente IKEv2.
 
-Se usa la identidad del certificado de forma predeterminada.
+De forma predeterminada, se selecciona una identidad automáticamente.
 
-Sin certificado, se usa de forma predeterminada la dirección local a la que se conecta el cliente.
-
-Con certificado, debe coincidir con el certificado.
-
-Los clientes que especifican una identidad remota deben usar este valor.
-
-### certificate
+#### certificate
 
 Array de líneas de la cadena de certificados del servidor, en formato PEM.
 
-### certificate_path
+#### certificate_path
 
 La ruta de la cadena de certificados del servidor, en formato PEM.
 
-### key
+#### key
 
 Array de líneas de la clave privada del servidor, en formato PEM.
 
-### key_path
+#### key_path
 
 La ruta de la clave privada del servidor, en formato PEM.
 
-### certificate_provider
+#### certificate_provider
 
 Una cadena o un objeto.
 
@@ -133,27 +127,23 @@ Si es un objeto, un proveedor de certificados en línea. Consulta [Proveedor de 
 
 Incompatible con `certificate`, `certificate_path`, `key` y `key_path`.
 
-El certificado se solicita usando como nombre de servidor la identidad de nombre de dominio que pide el cliente (su `remote_id`).
-Cuando el cliente no solicita ninguna identidad o solicita una que no es de dominio, el nombre del servidor está vacío,
-por lo que el proveedor debe servir un certificado sin él, por ejemplo, mediante [default_server_name](/configuration/shared/certificate-provider/acme/#default_server_name) del proveedor ACME.
-
-### pre_shared_key
+#### pre_shared_key
 
 Acepta los clientes autenticados con esta clave precompartida.
 
 Debe establecerse al menos uno de los siguientes: `pre_shared_key`, `users`, `client_certificate` o `client_certificate_path`, y `eap_tls`.
 
-### users
+#### users
 
 Acepta usuarios EAP-MSCHAPv2.
 
 Requiere un certificado de servidor.
 
-### users.address
+#### users.address
 
 Lista de prefijos IP dentro de [address](#address) reservados para el usuario.
 
-### client_certificate
+#### client_certificate
 
 Array de líneas de certificados de CA de confianza para verificar los certificados de los clientes, en formato PEM.
 
@@ -161,11 +151,11 @@ Acepta los clientes autenticados mediante la autenticación con certificado de I
 
 Requiere un certificado de servidor.
 
-### client_certificate_path
+#### client_certificate_path
 
 La ruta a los certificados de CA de confianza para verificar los certificados de los clientes, en formato PEM.
 
-### eap_tls
+#### eap_tls
 
 Acepta los clientes autenticados con EAP-TLS.
 
@@ -173,50 +163,56 @@ El certificado del servidor se usa como certificado del servidor TLS interno.
 
 Para verificar los certificados de cliente EAP-TLS, establece `eap_tls.client_certificate` o `eap_tls.client_certificate_path`.
 
-#### client_certificate
+#### eap_tls.client_certificate
 
 Array de líneas de certificados de CA de confianza para verificar los certificados de los clientes, en formato PEM.
 
-#### client_certificate_path
+#### eap_tls.client_certificate_path
 
 La ruta a los certificados de CA de confianza para verificar los certificados de los clientes, en formato PEM.
 
-### ike_proposals
+#### ike_proposals
 
 Propuestas de IKE SA en formato strongSwan.
 
 Para pares antiguos, las propuestas IKE y ESP admiten `sha1` y `modp1024`. Las propuestas IKE también admiten `prfsha1`. Estos algoritmos están deshabilitados de forma predeterminada.
 
-Mutuamente excluyente con `post_quantum`.
+Entra en conflicto con `post_quantum`.
 
-### esp_proposals
+#### esp_proposals
 
 Propuestas ESP (Child SA) en formato strongSwan. Los métodos de intercambio de claves de estas propuestas se aplican al renovar las claves de una Child SA.
 
-### post_quantum
+#### post_quantum
 
-Usa ML-KEM como intercambio de claves adicional para la IKE SA ([RFC 9370](https://datatracker.ietf.org/doc/html/rfc9370)).
+Usa ML-KEM como intercambio de claves adicional para la IKE SA.
 
 | Valor       | Comportamiento |
 |-------------|----------|
 | `preferred` | Prefiere el intercambio de claves híbrido y permite el clásico. |
 | `required`  | Requiere el intercambio de claves híbrido. |
 
-Deshabilitado de forma predeterminada. Este ajuste no modifica las propuestas ESP.
+Deshabilitado de forma predeterminada.
 
-### dpd_interval
+#### dpd_interval
 
-Intervalo de inactividad antes de sondear al par. El valor predeterminado es `2m`.
+Intervalo de inactividad antes de sondear al par.
 
-### ike_lifetime
+Se usa `2m` de forma predeterminada.
 
-Duración máxima de una IKE SA. El valor predeterminado es `4h`.
+#### ike_lifetime
 
-### child_lifetime
+Duración máxima de una IKE SA.
 
-Duración máxima de una Child SA. El valor predeterminado es `2h`.
+Se usa `4h` de forma predeterminada.
 
-### address
+#### child_lifetime
+
+Duración máxima de una Child SA.
+
+Se usa `2h` de forma predeterminada.
+
+#### address
 
 **Obligatorio**
 
@@ -224,7 +220,7 @@ Lista de prefijos IP de la red del túnel.
 
 La dirección del prefijo la usa el propio servidor; las demás direcciones del prefijo se asignan a los clientes.
 
-### advertise_routes
+#### advertise_routes
 
 Lista de prefijos IP que se anuncian a los clientes, además de la red del túnel.
 
@@ -232,45 +228,38 @@ Se rechaza el tráfico de los clientes hacia otros destinos.
 
 De forma predeterminada, se anuncian todas las direcciones.
 
-### dns
+#### dns
 
 Direcciones de servidores DNS que se envían a los clientes.
 
-### split_dns_domains
+#### split_dns_domains
 
-Lista de dominios de DNS dividido que se envían a los clientes ([RFC 8598](https://datatracker.ietf.org/doc/html/rfc8598)).
+Lista de dominios de DNS dividido que se envían a los clientes.
 
 Los nombres de estos dominios se resuelven con los servidores DNS enviados.
 
 Requiere `dns`.
 
-### system
+#### system
 
 Usa la interfaz del sistema.
 
 Requiere privilegios y no puede entrar en conflicto con las interfaces del sistema existentes.
 
-El endpoint configura las direcciones y la MTU de la interfaz, pero no instala
-rutas ni ajustes de DNS del sistema operativo.
+Si está deshabilitado, sing-box usa la pila de red interna.
 
-Si se deshabilita, sing-box usa la pila de red interna.
-
-### name
+#### name
 
 Nombre personalizado de la interfaz del sistema.
 
 Se usa de forma predeterminada un nombre de interfaz `ikev2` generado automáticamente.
 
-### mtu
+#### mtu
 
 MTU del túnel.
 
-Si se establece, se usa aunque una ruta de 1500 bytes no pueda transportarla (por ejemplo, en enlaces con tramas jumbo).
-
 De forma predeterminada, se usa la mayor MTU que cabe en una ruta de 1500 bytes.
 
-En ambos casos, cuando se detecta una MTU de ruta menor para un cliente, se reduce solo para ese cliente.
-
-## Campos de UDP NAT [#udp-nat-fields]
+### Campos de UDP NAT [#udp-nat-fields]
 
 Consulta [Campos de UDP NAT](/configuration/shared/udp-nat/) para más detalles.

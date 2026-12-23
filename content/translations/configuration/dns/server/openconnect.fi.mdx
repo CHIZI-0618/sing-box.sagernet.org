@@ -35,15 +35,11 @@ DNS-kyselyt lähetetään OpenConnect-endpointin kautta VPN-palvelimen välittä
 
 #### accept_default_resolvers
 
-Hyväksy VPN-palvelimen välittämät yleiset selvittimet kyselyille, jotka eivät täsmää.
-
-Kun tämä on käytössä, yleisiä selvittimiä käytetään oletuksena vain, jos palvelin edellyttää kaiken DNS-liikenteen kulkevan tunnelin kautta tai jos se ei tarjoa split-DNS-sääntöjä tai -jälkiliitteitä. Muussa tapauksessa täsmäämättömät kyselyt palauttavat `NXDOMAIN`.
+Käytä VPN:n DNS-palvelimia ilmoitettujen hakualueiden ulkopuolisissa kyselyissä.
 
 #### accept_search_domain
 
-Kun tämä on käytössä ja välitettyjä hakuverkkotunnuksia on saatavilla, yksiosaisia kyselyitä (esimerkiksi `intranet`) yritetään uudelleen kullakin hakuverkkotunnuksella, kunnes jokin tuottaa vastauksen.
-
-Jos jokainen hakuverkkotunnuksella tehty laajennus palauttaa `NXDOMAIN`, alkuperäinen täydentämätön nimi käsitellään oletusselvittimen tavallisen toiminnan mukaisesti.
+Kun selvität yksiosaisen nimen osoitetta, kokeile kutakin ilmoitettua hakualuetta vuorotellen.
 
 ### Esimerkkejä [#examples]
 

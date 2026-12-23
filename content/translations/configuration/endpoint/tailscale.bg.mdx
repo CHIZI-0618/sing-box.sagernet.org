@@ -154,8 +154,6 @@ CIDR префикси, обявявани в мрежата Tailscale като �
 
 [Полета за свързване](/configuration/shared/dial/), използвани за свързване с DERP сървърите.
 
-`detour` изисква `derp_region` или `derp_servers`.
-
 #### derp_region
 
 <Callout type="info" title="От sing-box 1.15.0" />
@@ -172,9 +170,33 @@ CIDR префикси, обявявани в мрежата Tailscale като �
 
 Персонализирани DERP сървъри, които да се използват като домашен регион.
 
-Вижте [derp_servers](/configuration/inbound/tailcat/#derp_servers) във входящата връзка Tailcat за структурата.
+Обектен формат:
+
+```json
+{
+  "server": "",
+  "server_port": 0,
+  "stun_port": 0,
+  "tls": {}
+}
+```
+
+Полета на обекта:
+
+- `server`: **Задължително** Адресът на DERP сървъра.
+- `server_port`: Портът на DERP сървъра. По подразбиране се използва `443`.
+- `stun_port`: Портът на STUN сървъра. По подразбиране се използва `3478`.
+- `tls`: [TLS](/configuration/shared/tls/#outbound)
+
+Задаването на елемент от масива като низ `__SERVER__` е еквивалентно на конфигуриране на:
+
+```json
+{ "server": __SERVER__ }
+```
 
 Другите възли могат да достигнат до този възел през DERP само ако имат конфигурирани същите сървъри.
+
+В конфликт с `derp_region`.
 
 #### disable_control_derp_servers
 
@@ -187,8 +209,6 @@ CIDR префикси, обявявани в мрежата Tailscale като �
 <Callout type="info" title="От sing-box 1.15.0" />
 
 [Полета за свързване](/configuration/shared/dial/), използвани за директни връзки с други възли.
-
-`detour` е в конфликт с `listen_port` и `relay_server_port`.
 
 #### listen_port
 
@@ -220,7 +240,7 @@ UDP портът за слушане за WireGuard и peer-to-peer трафик
 
 #### udp_timeout
 
-Време на изтичане за UDP NAT.
+Време на изтичане на UDP NAT.
 
 По подразбиране се използва `5m`.
 
@@ -282,7 +302,7 @@ UDP портът за слушане за WireGuard и peer-to-peer трафик
 
 <Callout type="info" title="От sing-box 1.15.0" />
 
-Позволява прекъсване на връзката на крайната точка при необходимост.
+Позволява крайната точка да бъде прекъсната, когато е необходимо.
 
 ### Полета за свързване [#dial-fields]
 

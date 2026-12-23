@@ -10,7 +10,7 @@ title: OpenVPN-server
 
 </Callout>
 
-## Structuur [#structure]
+### Structuur [#structure]
 
 ```json
 {
@@ -110,13 +110,13 @@ Je kunt de haken [] van de JSON-array weglaten als de inhoud uit één item best
 
 </Callout>
 
-## Luistervelden [#listen-fields]
+### Luistervelden [#listen-fields]
 
 Zie [Luistervelden](/configuration/shared/listen/) voor meer informatie. `udp_timeout` maakt deel uit van de [UDP-NAT-velden](#udp-nat-fields) hieronder.
 
-## Velden [#fields]
+### Velden [#fields]
 
-### system
+#### system
 
 Gebruik een systeeminterface.
 
@@ -124,19 +124,19 @@ Vereist rechten en mag niet conflicteren met bestaande systeeminterfaces.
 
 Als dit is uitgeschakeld, gebruikt sing-box de interne netwerkstack.
 
-### name
+#### name
 
 Aangepaste naam voor de systeeminterface.
 
 Standaard wordt een automatisch gegenereerde `ovpn`-interfacenaam gebruikt.
 
-### mtu
+#### mtu
 
 MTU van de OpenVPN-interface.
 
 Standaard wordt `1500` gebruikt.
 
-### mode
+#### mode
 
 OpenVPN-sessiemodus, een van `tls` of `static_key`.
 
@@ -144,7 +144,7 @@ Standaard wordt `tls` gebruikt.
 
 `static_key` bedient één peer, zonder TLS-controlekanaal en zonder forward secrecy.
 
-### network
+#### network
 
 OpenVPN-transportnetwerk, een van `udp` of `tcp`.
 
@@ -153,19 +153,19 @@ Standaard wordt `udp` gebruikt.
 Per eindpunt wordt slechts één transportnetwerk bediend; om zowel TCP als UDP te bedienen,
 configureer je twee eindpunten met afzonderlijke `address`-subnetten.
 
-### remote
+#### remote
 
 Vast adres van de externe peer voor een UDP-`static_key`-server.
 
 Vereist samen met `remote_port` in UDP-`static_key`-modus.
 
-### remote_port
+#### remote_port
 
 Vaste poort van de externe peer voor een UDP-`static_key`-server.
 
 Vereist samen met `remote` in UDP-`static_key`-modus.
 
-### max_clients
+#### max_clients
 
 Maximaal aantal tot stand gebrachte en wachtende TLS-clientsessies.
 
@@ -173,7 +173,7 @@ Standaard wordt `1024` gebruikt. De maximale waarde is `16777215`.
 
 Moet in de modus `static_key` `0` of `1` zijn.
 
-### address
+#### address
 
 **Vereist**
 
@@ -187,25 +187,25 @@ De eerste IPv4- en IPv6-prefixadressen worden gebruikt als de lokale adressen va
 
 In de modus `static_key` zijn dit de lokale tunnelprefixen in plaats van adrespools.
 
-### peer_address
+#### peer_address
 
 IPv4-peeradres van de tunnel.
 
 Vereist als in de modus `static_key` een IPv4-`address` is geconfigureerd.
 
-### peer_address_ipv6
+#### peer_address_ipv6
 
 IPv6-peeradres van de tunnel.
 
 Vereist als in de modus `static_key` een IPv6-`address` is geconfigureerd.
 
-### topology
+#### topology
 
 OpenVPN-topologie die naar clients wordt gepusht, een van `subnet`, `p2p` of `net30`.
 
 In TLS-modus wordt standaard `subnet` gebruikt. In de modus `static_key` wordt standaard `p2p` gebruikt.
 
-### duplicate_cn
+#### duplicate_cn
 
 Sta meerdere actieve clients toe met dezelfde geverifieerde common name van het certificaat of dezelfde gebruikersnaam.
 
@@ -215,7 +215,7 @@ Standaard uitgeschakeld.
 
 Alleen beschikbaar in TLS-modus.
 
-### users
+#### users
 
 Lijst met OpenVPN-gebruikers met gebruikersnaam en wachtwoord.
 
@@ -223,21 +223,21 @@ Als dit is ingesteld, moeten clients naast het certificaatbeleid dat met `tls.ve
 
 Alleen beschikbaar in TLS-modus.
 
-### users.username
+#### users.username
 
 Gebruikersnaam.
 
-### users.password
+#### users.password
 
 Wachtwoord.
 
-### users.address
+#### users.address
 
 <Callout type="info" title="Sinds sing-box 1.15.0" />
 
 Lijst met IP-prefixen binnen [address](#address) die voor de gebruiker zijn gereserveerd.
 
-### static_key
+#### static_key
 
 Inhoud van de statische OpenVPN-sleutel.
 
@@ -245,7 +245,7 @@ Vereist in de modus `static_key`.
 
 Conflicteert met `static_key_path`.
 
-### static_key_path
+#### static_key_path
 
 Pad naar de statische OpenVPN-sleutel.
 
@@ -253,7 +253,7 @@ Vereist in de modus `static_key` als `static_key` niet is ingesteld.
 
 Conflicteert met `static_key`.
 
-### key_direction
+#### key_direction
 
 Richting van de statische sleutel, een van `server` of `client`.
 
@@ -261,13 +261,13 @@ Als dit leeg is, wordt de sleutel in beide richtingen gebruikt. Volgens conventi
 
 Alleen beschikbaar in de modus `static_key`.
 
-### tls
+#### tls
 
 Vereist in TLS-modus.
 
 TLS-configuratie van het OpenVPN-controlekanaal.
 
-### tls.certificate
+#### tls.certificate
 
 Inhoud van het TLS-servercertificaat.
 
@@ -275,7 +275,7 @@ Inhoud van het TLS-servercertificaat.
 
 Conflicteert met `tls.certificate_path`.
 
-### tls.certificate_path
+#### tls.certificate_path
 
 Pad naar het TLS-servercertificaat.
 
@@ -283,7 +283,7 @@ Pad naar het TLS-servercertificaat.
 
 Conflicteert met `tls.certificate`.
 
-### tls.key
+#### tls.key
 
 Inhoud van de privésleutel van de TLS-server.
 
@@ -291,7 +291,7 @@ Inhoud van de privésleutel van de TLS-server.
 
 Conflicteert met `tls.key_path`.
 
-### tls.key_path
+#### tls.key_path
 
 Pad naar de privésleutel van de TLS-server.
 
@@ -299,7 +299,7 @@ Pad naar de privésleutel van de TLS-server.
 
 Conflicteert met `tls.key`.
 
-### tls.client_certificate
+#### tls.client_certificate
 
 Inhoud van het TLS-CA-certificaat, waarmee clientcertificaten worden gecontroleerd.
 
@@ -307,7 +307,7 @@ Als `tls.verify_client_certificate` `require` of `optional` is, is een van `tls.
 
 Conflicteert met `tls.client_certificate_path`.
 
-### tls.client_certificate_path
+#### tls.client_certificate_path
 
 Pad naar het TLS-CA-certificaat, waarmee clientcertificaten worden gecontroleerd.
 
@@ -315,7 +315,7 @@ Als `tls.verify_client_certificate` `require` of `optional` is, is een van `tls.
 
 Conflicteert met `tls.client_certificate`.
 
-### tls.verify_client_certificate
+#### tls.verify_client_certificate
 
 OpenVPN-beleid voor clientcertificaten, een van `require`, `optional` of `none`.
 
@@ -325,37 +325,37 @@ Bij `optional` wordt een clientcertificaat gecontroleerd als het wordt aangebode
 
 Bij `none` worden geen clientcertificaten gevraagd.
 
-### tls.client_name
+#### tls.client_name
 
 Verwachte naam van het clientcertificaat. Uitgeschakeld als dit leeg is.
 
-### tls.client_name_type
+#### tls.client_name_type
 
 Certificaatveld dat met `tls.client_name` wordt vergeleken, een van `subject`, `name` of `name-prefix`.
 
 Als `tls.client_name` is geconfigureerd, wordt standaard `name` gebruikt.
 
-### tls.peer_fingerprint
+#### tls.peer_fingerprint
 
 Toegestane SHA-256-vingerafdrukken van leafcertificaten van clients. Controle op alleen vingerafdrukken kan zonder client-CA worden gebruikt.
 
-### tls.crl_path
+#### tls.crl_path
 
 Pad naar een certificaatintrekkingslijst om ingetrokken clientcertificaten te weigeren.
 
-### tls.remote_certificate_ku
+#### tls.remote_certificate_ku
 
 Vereiste key-usage-maskers voor clientcertificaten in de OpenVPN-indeling `remote-cert-ku`.
 
-### tls.remote_certificate_eku
+#### tls.remote_certificate_eku
 
 Vereist extended key usage voor clientcertificaten. Conflicteert met een expliciet geconfigureerde `tls.remote_certificate_tls`.
 
-### tls.remote_certificate_tls
+#### tls.remote_certificate_tls
 
 Controle van het doel van het clientcertificaat, een van `server`, `client` of `none`. Standaard wordt `client` gebruikt.
 
-### tls.certificate_profile
+#### tls.certificate_profile
 
 Certificaatprofiel, een van `insecure`, `legacy`, `preferred` of `suiteb`.
 
@@ -365,25 +365,25 @@ Standaard wordt `legacy` gebruikt.
 
 Als `suiteb` is geselecteerd, bestaat de TLS 1.2-cipherlijst standaard uit de Suite B ECDHE-ECDSA AES-GCM-suites als `tls.cipher` leeg is, en zijn de TLS-groepen standaard `secp256r1` en `secp384r1` als `tls.groups` leeg is.
 
-### tls.ns_certificate_type
+#### tls.ns_certificate_type
 
 Verouderde controle van het Netscape-certificaattype, een van `server` of `client`.
 
-### tls.version_min
+#### tls.version_min
 
 Minimale TLS-versie. Standaard wordt `1.2` gebruikt.
 
-### tls.version_max
+#### tls.version_max
 
 Maximale TLS-versie. Standaard wordt de hoogste ondersteunde versie gebruikt.
 
-### tls.cipher
+#### tls.cipher
 
 Door dubbele punten gescheiden OpenSSL- of IANA-namen van cipher suites die zijn toegestaan voor TLS 1.2 en eerder, zoals `ECDHE-ECDSA-AES256-GCM-SHA384` of `TLS-ECDHE-ECDSA-WITH-AES-256-GCM-SHA384`. De volgorde van de lijst wordt genegeerd.
 
 Als dit leeg is, worden de standaard-TLS-cipher suites gebruikt.
 
-### tls.groups
+#### tls.groups
 
 Door dubbele punten gescheiden TLS-groepen voor sleuteluitwisseling. De volgorde van de lijst wordt genegeerd.
 
@@ -391,7 +391,7 @@ Ondersteunde groepen zijn `X25519`, `X25519MLKEM768`, `secp256r1`, `secp384r1` e
 
 Als dit leeg is, worden de standaard-TLS-groepen gebruikt.
 
-### tls.control_wrap
+#### tls.control_wrap
 
 Wrapping van het OpenVPN-controlekanaal.
 
@@ -399,7 +399,7 @@ Gelijk aan `tls-auth`, `tls-crypt` en `tls-crypt-v2` van OpenVPN.
 
 Standaard uitgeschakeld.
 
-### tls.control_wrap.type
+#### tls.control_wrap.type
 
 **Vereist**
 
@@ -407,7 +407,7 @@ Type wrapping van het controlekanaal, een van `tls_auth`, `tls_crypt` of `tls_cr
 
 Voor `tls_crypt_v2` is de sleutel de serversleutel.
 
-### tls.control_wrap.key
+#### tls.control_wrap.key
 
 Inhoud van de wrappingsleutel van het controlekanaal.
 
@@ -415,7 +415,7 @@ Inhoud van de wrappingsleutel van het controlekanaal.
 
 Conflicteert met `tls.control_wrap.key_path`.
 
-### tls.control_wrap.key_path
+#### tls.control_wrap.key_path
 
 Pad naar de wrappingsleutel van het controlekanaal.
 
@@ -423,7 +423,7 @@ Pad naar de wrappingsleutel van het controlekanaal.
 
 Conflicteert met `tls.control_wrap.key`.
 
-### tls.control_wrap.direction
+#### tls.control_wrap.direction
 
 Sleutelrichting van OpenVPN-`tls-auth`, een van `server` of `client`.
 
@@ -433,7 +433,7 @@ Alleen beschikbaar als `tls.control_wrap.type` `tls_auth` is.
 
 Als dit leeg is, wordt de sleutel in beide richtingen gebruikt, net als wanneer `key-direction` op beide peers is weggelaten.
 
-### tls.control_wrap.force_cookie
+#### tls.control_wrap.force_cookie
 
 Vereis dat `tls-crypt-v2`-clients via UDP stateless sessiecookies ondersteunen.
 
@@ -442,7 +442,7 @@ worden clients zonder cookieondersteuning geaccepteerd met het upstream-gedrag `
 
 Standaard uitgeschakeld.
 
-### cipher
+#### cipher
 
 Cipher van het datakanaal in de modus `static_key`.
 
@@ -450,7 +450,7 @@ Als dit leeg is, wordt de upstream-standaard voor statische sleutels, `BF-CBC`, 
 
 Alleen beschikbaar in de modus `static_key`.
 
-### data_ciphers
+#### data_ciphers
 
 Toegestane ciphers voor het OpenVPN-datakanaal.
 
@@ -460,7 +460,7 @@ De AES-GCM-familie omvat `AES-192-GCM`. Behouden ciphers zijn onder meer de CBC-
 
 Alleen beschikbaar in TLS-modus.
 
-### data_ciphers_fallback
+#### data_ciphers_fallback
 
 Cipher van het OpenVPN-datakanaal voor verouderde clients die geen onderhandeling over ciphers ondersteunen.
 
@@ -470,69 +470,69 @@ Standaard uitgeschakeld.
 
 Alleen beschikbaar in TLS-modus.
 
-### auth
+#### auth
 
 Verificatiedigest van het OpenVPN-datakanaal.
 
 Standaard wordt `SHA1` gebruikt. Dit geldt alleen voor niet-AEAD-dataciphers en `tls_auth`.
 
-### mss_fix
+#### mss_fix
 
 Maximale grootte van ingekapselde pakketten waarmee de TCP-MSS wordt begrensd. De standaardberekening van upstream gebruikt `1492` met de standaard-MTU.
 
-### mss_fix_disabled
+#### mss_fix_disabled
 
 Schakel MSS-clamping uit, inclusief de standaardbegrenzing.
 
-### mss_fix_mode
+#### mss_fix_mode
 
 Berekeningsmodus voor een expliciete `mss_fix`, een van `mtu` of `fixed`. Vereist `mss_fix`.
 
-### replay_window
+#### replay_window
 
 Grootte van het replayvenster van het UDP-datakanaal. Standaard wordt `64` gebruikt.
 
-### replay_window_time
+#### replay_window_time
 
 Duur van het UDP-replayvenster. Standaard wordt `15s` gebruikt. De waarde moet uit hele seconden bestaan.
 
-### push
+#### push
 
 Opties die naar clients worden gepusht.
 
-### push.routes
+#### push.routes
 
 Routes om naar clients te pushen.
 
 IPv4- en IPv6-prefixen kunnen worden gecombineerd.
 
-### push.dns
+#### push.dns
 
 DNS-serveradressen om naar clients te pushen.
 
 Gebruikt de verouderde `dhcp-option DNS`/`DNS6`. Een gepushte moderne DNS-servergroep overschrijft deze adressen op compatibele clients.
 
-### push.dns_servers
+#### push.dns_servers
 
 Moderne OpenVPN-DNS-servergroepen om te pushen. Elk item bevat `priority`, `addresses` en optioneel `resolve_domains`, `dnssec`, `transport` en `sni`.
 
 Adressen accepteren een IP-adres of `IP:port` (IPv6-poorten gebruiken `[IPv6]:port`). `transport` is een van `plain`, `dot` of `doh`; `dnssec` is een van `yes`, `optional` of `no`. OpenVPN-clients passen alleen de groep met het laagste prioriteitsnummer toe.
 
-### push.search_domains
+#### push.search_domains
 
 Moderne OpenVPN-zoekdomeinen om te pushen.
 
-### push.dhcp_options
+#### push.dhcp_options
 
 Extra verouderde `dhcp-option`-waarden om te pushen, zonder het voorvoegsel `dhcp-option`.
 
-### push.redirect_gateway
+#### push.redirect_gateway
 
 Push `redirect-gateway` naar clients, waardoor clientverkeer volgens `push.redirect_gateway_flags` via de VPN wordt gerouteerd.
 
 Als `push.redirect_gateway_flags` leeg is, wordt standaard `def1` gebruikt.
 
-### push.redirect_gateway_flags
+#### push.redirect_gateway_flags
 
 OpenVPN-vlaggen voor `redirect-gateway` om naar clients te pushen.
 
@@ -540,11 +540,11 @@ Alleen beschikbaar als `push.redirect_gateway` is ingeschakeld.
 
 Standaard wordt `def1` gebruikt.
 
-### push.block_outside_dns
+#### push.block_outside_dns
 
 Push `block-outside-dns` naar clients, waardoor DNS-query's buiten de VPN op Windows-clients worden geblokkeerd.
 
-### push.ping_interval
+#### push.ping_interval
 
 OpenVPN-`ping`-interval dat naar clients wordt gepusht.
 
@@ -554,7 +554,7 @@ De waarde moet uit hele seconden bestaan.
 
 Standaard uitgeschakeld.
 
-### push.ping_restart
+#### push.ping_restart
 
 OpenVPN-`ping-restart`-time-out die naar clients wordt gepusht.
 
@@ -564,7 +564,7 @@ De waarde moet uit hele seconden bestaan.
 
 Standaard uitgeschakeld.
 
-### ping_interval
+#### ping_interval
 
 Interval waarna de server een ping via het datakanaal verstuurt als er geen pakket naar een client is verzonden.
 
@@ -574,7 +574,7 @@ De waarde moet uit hele seconden bestaan.
 
 Standaard uitgeschakeld.
 
-### ping_restart
+#### ping_restart
 
 Tijd zonder ontvangen pakketten waarna de server de clientsessie sluit.
 
@@ -584,7 +584,7 @@ De waarde moet uit hele seconden bestaan.
 
 Standaard uitgeschakeld.
 
-### renegotiate_interval
+#### renegotiate_interval
 
 Interval voor TLS-heronderhandeling van OpenVPN.
 
@@ -592,25 +592,25 @@ Als dit leeg is, wordt de OpenVPN-standaard `1h` gebruikt.
 
 Alleen beschikbaar in TLS-modus.
 
-### renegotiate_disabled
+#### renegotiate_disabled
 
 Schakel tijdgebaseerde TLS-heronderhandeling uit, inclusief het standaardinterval.
 
 Alleen beschikbaar in TLS-modus.
 
-### renegotiate_bytes
+#### renegotiate_bytes
 
 Onderhandel opnieuw over de sleutels van het datakanaal na dit aantal bytes. `0` gebruikt de cipherafhankelijke OpenVPN-standaard.
 
 Alleen beschikbaar in TLS-modus.
 
-### renegotiate_packets
+#### renegotiate_packets
 
 Onderhandel opnieuw over de sleutels van het datakanaal na dit aantal pakketten. `0` gebruikt de cipherafhankelijke OpenVPN-standaard.
 
 Alleen beschikbaar in TLS-modus.
 
-### handshake_window
+#### handshake_window
 
 Maximale tijd voor de initiële TLS-handshake en elke TLS-heronderhandeling.
 
@@ -618,7 +618,7 @@ Standaard wordt `1m` gebruikt.
 
 Alleen beschikbaar in TLS-modus.
 
-## UDP-NAT-velden [#udp-nat-fields]
+### UDP-NAT-velden [#udp-nat-fields]
 
 Deze velden configureren UDP-sessies voor verkeer via de OpenVPN-interface.
 

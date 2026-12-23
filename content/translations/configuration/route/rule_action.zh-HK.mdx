@@ -74,7 +74,7 @@ title: 規則動作
 
 <Callout type="info">
 
-只支援 Linux，且需啟用 `auto_redirect`。
+僅支援 Linux，且需啟用 `auto_redirect`。
 
 </Callout>
 
@@ -144,9 +144,9 @@ title: 規則動作
 
 #### no_drop
 
-如未啟用，在 30 秒內觸發 50 次後，`method` 將被暫時覆蓋為 `drop`。
+如未啟用，30 秒內觸發 50 次後，`method` 會暫時被覆蓋為 `drop`。
 
-當 `method` 設為 drop 時無法使用。
+`method` 設為 drop 時無法使用。
 
 ### hijack-dns
 
@@ -182,15 +182,15 @@ title: 規則動作
 }
 ```
 
-`route-options` 用於設定路由選項。
+`route-options` 為路由設定選項。
 
 #### override_address
 
-覆蓋連接的目標地址。
+覆寫連線的目的地地址。
 
 #### override_port
 
-覆蓋連接的目標埠。
+覆寫連線的目的地連接埠。
 
 #### network_strategy
 
@@ -336,7 +336,7 @@ DNS 解析策略，可用值為：`prefer_ipv4`、`prefer_ipv6`、`ipv4_only`、
 
 #### disable_cache
 
-在此查詢中停用快取讀取與快取儲存。
+在此查詢中停用快取讀取及快取儲存。
 
 #### disable_optimistic_cache
 
@@ -354,12 +354,12 @@ DNS 解析策略，可用值為：`prefer_ipv4`、`prefer_ipv6`、`ipv4_only`、
 
 覆蓋此次查詢的 DNS 查詢逾時時間。
 
-將覆蓋 `dns.timeout`。
+會覆蓋 `dns.timeout`。
 
 #### client_subnet
 
-預設為每個查詢附加帶有指定 IP 前綴的 `edns0-subnet` OPT 額外記錄。
+預設為每個查詢附加含有指定 IP 前綴的 `edns0-subnet` OPT 額外記錄。
 
-如值為 IP 地址而非前綴，將自動附加 `/32` 或 `/128`。
+如值為 IP 地址而非前綴，會自動附加 `/32` 或 `/128`。
 
-將覆蓋 `dns.client_subnet`。
+會覆蓋 `dns.client_subnet`。

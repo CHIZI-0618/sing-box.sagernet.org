@@ -65,9 +65,33 @@ Xung đột với `derp_servers`.
 
 #### derp_servers
 
-Các máy chủ DERP tùy chỉnh, xem [derp_servers](/configuration/inbound/tailcat/#derp_servers) trong inbound Tailcat.
+Các máy chủ DERP tùy chỉnh.
 
-Xung đột với `derp_map_url` và `derp_region`.
+Định dạng đối tượng:
+
+```json
+{
+  "server": "",
+  "server_port": 0,
+  "stun_port": 0,
+  "tls": {}
+}
+```
+
+Các trường đối tượng:
+
+- `server`: **Bắt buộc** Địa chỉ máy chủ DERP.
+- `server_port`: Cổng máy chủ DERP. Mặc định sử dụng `443`.
+- `stun_port`: Cổng máy chủ STUN. Mặc định sử dụng `3478`.
+- `tls`: [TLS](/configuration/shared/tls/#outbound)
+
+Đặt giá trị mảng thành một chuỗi `__SERVER__` tương đương với việc cấu hình:
+
+```json
+{ "server": __SERVER__ }
+```
+
+Xung đột với `derp_map_url`, `derp_region` và `http_client`.
 
 #### http_client
 

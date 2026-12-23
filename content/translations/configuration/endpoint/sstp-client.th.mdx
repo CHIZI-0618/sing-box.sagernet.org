@@ -6,7 +6,7 @@ title: ไคลเอนต์ SSTP
 
 ปลายทาง `sstp-client` คือไคลเอนต์ [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/)
 
-## โครงสร้าง [#structure]
+### โครงสร้าง [#structure]
 
 ```json
 {
@@ -44,37 +44,45 @@ title: ไคลเอนต์ SSTP
 }
 ```
 
-## ฟิลด์ [#fields]
+### ฟิลด์ [#fields]
 
-### server
+#### server
 
 **จำเป็น**
 
-ที่อยู่เซิร์ฟเวอร์ SSTP
+ที่อยู่เซิร์ฟเวอร์
 
-### server_port
+#### server_port
 
-พอร์ตเซิร์ฟเวอร์ SSTP
+พอร์ตเซิร์ฟเวอร์
 
-### host
+ค่าเริ่มต้นคือ `443`
+
+#### host
 
 ส่วนหัว HTTP `Host`
 
-### tls
+#### tls
 
 **จำเป็น**
 
-การกำหนดค่า TLS ดูที่ [TLS](/configuration/shared/tls/#outbound)
+การกำหนดค่า TLS ดู [TLS](/configuration/shared/tls/#outbound)
 
-### username, password
+#### username
 
-ข้อมูลประจำตัวสำหรับการยืนยันตัวตน PPP แบบใช้รหัสผ่าน ชื่อผู้ใช้สามารถมีโดเมน Windows รวมอยู่ด้วยได้
+ชื่อผู้ใช้สำหรับการยืนยันตัวตน PPP แบบใช้รหัสผ่าน
 
-### identity
+สามารถมีโดเมน Windows รวมอยู่ด้วยได้
+
+#### password
+
+รหัสผ่านสำหรับการยืนยันตัวตน PPP แบบใช้รหัสผ่าน
+
+#### identity
 
 ตัวตน EAP ชั้นนอก
 
-### auth_methods
+#### auth_methods
 
 วิธีการยืนยันตัวตน PPP เรียงตามลำดับความต้องการ
 
@@ -89,52 +97,80 @@ title: ไคลเอนต์ SSTP
 | `eap-tls` | EAP-TLS |
 | `peap` | PEAPv0 พร้อม EAP-MSCHAPv2 หรือ EAP-TLS |
 
-### eap_tls
+#### eap_tls
 
 การกำหนดค่า TLS สำหรับ EAP-TLS และ PEAP
 
-#### server_name, insecure
+#### eap_tls.server_name
 
-ชื่อเซิร์ฟเวอร์และการตั้งค่าการตรวจสอบใบรับรองสำหรับการเชื่อมต่อ TLS ชั้นใน ดูที่ [TLS](/configuration/shared/tls/#outbound)
+ชื่อเซิร์ฟเวอร์สำหรับตรวจสอบใบรับรองเซิร์ฟเวอร์ TLS ชั้นใน
 
-#### certificate, certificate_path
+ค่าเริ่มต้นจะใช้ชื่อเซิร์ฟเวอร์ของ `tls`
 
-ใบรับรอง CA ที่เชื่อถือได้ในรูปแบบ PEM หรือเส้นทางไปยังไฟล์ PEM
+#### eap_tls.insecure
 
-#### client_certificate, client_certificate_path
+ยอมรับใบรับรองเซิร์ฟเวอร์ TLS ชั้นในทุกใบ
 
-ห่วงโซ่ใบรับรองไคลเอนต์ในรูปแบบ PEM หรือเส้นทางไปยังห่วงโซ่ใบรับรอง จำเป็นสำหรับ EAP-TLS
+#### eap_tls.certificate
 
-#### client_key, client_key_path
+อาร์เรย์บรรทัดใบรับรอง CA ที่เชื่อถือได้สำหรับตรวจสอบใบรับรองเซิร์ฟเวอร์ TLS ชั้นในในรูปแบบ PEM
 
-คีย์ส่วนตัวของไคลเอนต์ในรูปแบบ PEM หรือเส้นทางไปยังคีย์ จำเป็นสำหรับ EAP-TLS
+#### eap_tls.certificate_path
 
-### mppe
+เส้นทางไปยังใบรับรอง CA ที่เชื่อถือได้สำหรับตรวจสอบใบรับรองเซิร์ฟเวอร์ TLS ชั้นในในรูปแบบ PEM
+
+#### eap_tls.client_certificate
+
+อาร์เรย์บรรทัดของห่วงโซ่ใบรับรองไคลเอนต์ในรูปแบบ PEM
+
+จำเป็นสำหรับ EAP-TLS
+
+#### eap_tls.client_certificate_path
+
+พาธไปยังห่วงโซ่ใบรับรองไคลเอนต์ในรูปแบบ PEM
+
+#### eap_tls.client_key
+
+อาร์เรย์บรรทัดของคีย์ส่วนตัวไคลเอนต์ในรูปแบบ PEM
+
+จำเป็นสำหรับ EAP-TLS
+
+#### eap_tls.client_key_path
+
+พาธไปยังคีย์ส่วนตัวไคลเอนต์ในรูปแบบ PEM
+
+#### mppe
 
 ขอใช้ Microsoft Point-to-Point Encryption (MPPE) ระหว่างการเจรจา PPP
 
-### system
+#### system
 
 ใช้อินเทอร์เฟซระบบ
 
-ต้องมีสิทธิ์ผู้ดูแลระบบ
+ต้องมีสิทธิ์ผู้ดูแลระบบและต้องไม่ซ้ำกับอินเทอร์เฟซระบบที่มีอยู่แล้ว
 
-### name
+หากปิดใช้งาน sing-box จะใช้สแต็กเครือข่ายภายใน
+
+#### name
 
 ชื่ออินเทอร์เฟซแบบกำหนดเองสำหรับอินเทอร์เฟซระบบ
 
-### mtu
+ค่าเริ่มต้นจะใช้ชื่ออินเทอร์เฟซ `sstp` ที่สร้างขึ้นโดยอัตโนมัติ
 
-ขนาดเพย์โหลด PPP สูงสุดเป็นไบต์
+#### mtu
 
-### on_demand
+ค่า MTU ของอุโมงค์
+
+ค่าเริ่มต้นคือ `1500`
+
+#### on_demand
 
 อนุญาตให้ตัดการเชื่อมต่อปลายทางเมื่อจำเป็น
 
-## ฟิลด์ UDP NAT [#udp-nat-fields]
+### ฟิลด์ UDP NAT [#udp-nat-fields]
 
 ดูรายละเอียดที่[ฟิลด์ UDP NAT](/configuration/shared/udp-nat/)
 
-## ฟิลด์ Dial [#dial-fields]
+### ฟิลด์ Dial [#dial-fields]
 
 ดูรายละเอียดที่[ฟิลด์ Dial](/configuration/shared/dial/)

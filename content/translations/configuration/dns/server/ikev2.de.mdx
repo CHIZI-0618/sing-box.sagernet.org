@@ -31,23 +31,15 @@ title: IKEv2
 
 Das Tag des [IKEv2-Client-Endpunkts](/configuration/endpoint/ikev2-client/).
 
-Jeder Client-Endpunkt kann nur von einem IKEv2-DNS-Server verwendet werden.
-
-DNS-Anfragen werden über den Endpunkt an die vom IKEv2-Server übermittelten DNS-Server gesendet. Anfragen unter übermittelten Split-DNS-Domains ([RFC 8598](https://datatracker.ietf.org/doc/html/rfc8598)) verwenden diese immer.
-
-Übermittelte DNS-Einstellungen werden nicht im Betriebssystem installiert.
+DNS-Anfragen werden über den Endpunkt an die vom IKEv2-Server übermittelten DNS-Server gesendet. Anfragen unter übermittelten Split-DNS-Domains verwenden diese immer.
 
 #### accept_default_resolvers
 
-Verwendet die übermittelten DNS-Server als Standard-Resolver, wenn keine Split-DNS-Domains übermittelt werden.
-
-Andernfalls geben Anfragen außerhalb der übermittelten Split-DNS-Domains `NXDOMAIN` zurück.
+Verwendet die DNS-Server des VPN für Anfragen außerhalb der bekannt gegebenen Suchdomänen.
 
 #### accept_search_domain
 
-Wenn aktiviert, werden übermittelte Split-DNS-Domains auch als Suchdomains verwendet: Anfragen mit nur einem Label (zum Beispiel `intranet`) werden mit jeder davon wiederholt, bis eine aufgelöst wird.
-
-Gibt jede Erweiterung `NXDOMAIN` zurück, folgt die ursprüngliche Anfrage mit nur einem Label dem normalen Verhalten des Standard-Resolvers.
+Probiert beim Auflösen eines einteiligen Namens die bekannt gegebenen Suchdomänen der Reihe nach aus.
 
 ### Beispiel [#example]
 

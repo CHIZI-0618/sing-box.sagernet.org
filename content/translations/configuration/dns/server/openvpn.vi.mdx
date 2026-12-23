@@ -37,15 +37,11 @@ Hỗ trợ cả tùy chọn `dns` hiện đại lẫn các tùy chọn cũ `dhcp
 
 #### accept_default_resolvers
 
-Sử dụng các bộ phân giải được đẩy xuống cho các truy vấn không khớp với hậu tố `resolve-domains`, `DOMAIN-ROUTE` hoặc tên miền tìm kiếm được đẩy xuống.
-
-Khi tắt, các truy vấn không khớp sẽ trả về `NXDOMAIN`.
+Sử dụng các máy chủ DNS của VPN cho các truy vấn nằm ngoài các tên miền tìm kiếm được quảng bá.
 
 #### accept_search_domain
 
-Khi bật và có các tên miền tìm kiếm được đẩy xuống, các truy vấn một nhãn (ví dụ `intranet`) sẽ được thử lại với từng tên miền tìm kiếm cho đến khi phân giải được.
-
-Nếu không có tên miền tìm kiếm nào, truy vấn một nhãn ban đầu sẽ tuân theo hành vi bộ phân giải mặc định thông thường.
+Thử lần lượt từng tên miền tìm kiếm được quảng bá khi phân giải tên một nhãn.
 
 ### Ví dụ
 

@@ -272,7 +272,7 @@ title: DNS 규칙
 
 <Callout type="info">
 
-내용이 하나의 항목뿐이면 JSON 배열 [] 태그를 생략할 수 있습니다.
+내용이 하나뿐인 경우 JSON 배열 []을 생략할 수 있습니다.
 
 </Callout>
 
@@ -287,7 +287,7 @@ title: DNS 규칙
 (`source_port` || `source_port_range`) &&  
 `기타 필드`
 
-규칙 세트에 `invert`가 없는 기본 규칙이 하나만 포함된 경우 해당 필드는 위 로직에 따라 외부 규칙에 병합된 것으로 간주됩니다. 그렇지 않으면 `other field`로 매칭됩니다. 서로 다른 규칙 세트는 항상 OR 의미를 유지합니다.
+규칙 세트에 `invert`가 없는 단일 기본 규칙만 포함된 경우 해당 필드는 위 로직에 따라 외부 규칙에 병합된 것으로 간주됩니다. 그렇지 않으면 `기타 필드`로 매칭됩니다. 서로 다른 규칙 세트 간에는 항상 OR 의미가 유지됩니다.
 
 </Callout>
 
@@ -365,63 +365,63 @@ DNSSEC OK(`DO`) 비트가 설정된 쿼리와 일치합니다.
 
 #### domain
 
-전체 도메인과 일치합니다.
+전체 도메인을 매칭합니다.
 
 #### domain_suffix
 
-도메인 접미사와 일치합니다.
+도메인 접미사를 매칭합니다.
 
 #### domain_keyword
 
-키워드를 사용하여 도메인과 일치합니다.
+키워드로 도메인을 매칭합니다.
 
 #### domain_regex
 
-정규 표현식을 사용하여 도메인과 일치합니다.
+정규 표현식으로 도메인을 매칭합니다.
 
 #### geosite
 
-<Callout type="error" title="sing-box 1.8.0에서 더 이상 사용되지 않음">
+<Callout type="error" title="sing-box 1.8.0에서 사용 중단됨">
 
 Geosite는 더 이상 사용되지 않으며 sing-box 1.12.0에서 제거될 예정입니다. [마이그레이션](/migration/#geosite를-규칙-세트로-마이그레이션)을 참조하십시오.
 
 </Callout>
 
-Geosite와 일치합니다.
+geosite를 매칭합니다.
 
 #### source_geoip
 
-<Callout type="error" title="sing-box 1.8.0에서 더 이상 사용되지 않음">
+<Callout type="error" title="sing-box 1.8.0에서 사용 중단됨">
 
 GeoIP는 더 이상 사용되지 않으며 sing-box 1.12.0에서 제거될 예정입니다. [마이그레이션](/migration/#geoip를-규칙-세트로-마이그레이션)을 참조하십시오.
 
 </Callout>
 
-소스 GeoIP와 일치합니다.
+소스 geoip를 매칭합니다.
 
 #### source_ip_cidr
 
-소스 IP CIDR과 일치합니다.
+소스 IP CIDR을 매칭합니다.
 
 #### source_ip_is_private
 
-공용이 아닌 소스 IP와 일치합니다.
+비공개 소스 IP를 매칭합니다.
 
 #### source_port
 
-소스 포트와 일치합니다.
+소스 포트를 매칭합니다.
 
 #### source_port_range
 
-소스 포트 범위와 일치합니다.
+소스 포트 범위를 매칭합니다.
 
 #### port
 
-포트와 일치합니다.
+포트를 매칭합니다.
 
 #### port_range
 
-포트 범위와 일치합니다.
+포트 범위를 매칭합니다.
 
 #### process_name
 
@@ -431,7 +431,7 @@ Linux, Windows 및 macOS에서만 지원됩니다.
 
 </Callout>
 
-프로세스 이름과 일치합니다.
+프로세스 이름을 매칭합니다.
 
 #### process_path
 
@@ -441,7 +441,7 @@ Linux, Windows 및 macOS에서만 지원됩니다.
 
 </Callout>
 
-프로세스 경로와 일치합니다.
+프로세스 경로를 매칭합니다.
 
 #### process_path_regex
 
@@ -451,17 +451,17 @@ Linux, Windows 및 macOS에서만 지원됩니다.
 
 </Callout>
 
-정규 표현식을 사용하여 프로세스 경로와 일치합니다.
+정규 표현식으로 프로세스 경로를 매칭합니다.
 
 #### package_name
 
-Android 패키지 이름과 일치합니다.
+Android 패키지 이름을 매칭합니다.
 
 #### package_name_regex
 
 <Callout type="info" title="sing-box 1.14.0부터" />
 
-정규 표현식을 사용하여 Android 패키지 이름과 일치합니다.
+정규 표현식으로 Android 패키지 이름을 매칭합니다.
 
 #### user
 
@@ -471,7 +471,7 @@ Linux에서만 지원됩니다.
 
 </Callout>
 
-사용자 이름과 일치합니다.
+사용자 이름을 매칭합니다.
 
 #### user_id
 
@@ -481,11 +481,11 @@ Linux에서만 지원됩니다.
 
 </Callout>
 
-사용자 ID와 일치합니다.
+사용자 ID를 매칭합니다.
 
 #### clash_mode
 
-Clash 모드와 일치합니다.
+Clash 모드를 매칭합니다.
 
 #### network_type
 
@@ -495,7 +495,7 @@ Android 및 Apple 플랫폼의 그래픽 클라이언트에서만 지원됩니�
 
 </Callout>
 
-네트워크 유형과 일치합니다.
+네트워크 유형을 매칭합니다.
 
 사용 가능한 값: `wifi`, `cellular`, `ethernet`, `other`.
 
@@ -507,8 +507,7 @@ Android 및 Apple 플랫폼의 그래픽 클라이언트에서만 지원됩니�
 
 </Callout>
 
-네트워크가 데이터 요금제(Android)로 간주되거나, 셀룰러 또는 개인용 핫스팟과 같이
-비용이 높은 네트워크(Apple 플랫폼)로 간주되는 경우 일치합니다.
+네트워크가 데이터 통신량 제한 네트워크(Android)로 간주되거나 셀룰러 또는 개인용 핫스팟과 같은 고비용 네트워크(Apple 플랫폼)로 간주되는 경우 매칭합니다.
 
 #### network_is_constrained
 
@@ -518,7 +517,7 @@ Apple 플랫폼의 그래픽 클라이언트에서만 지원됩니다.
 
 </Callout>
 
-네트워크가 저데이터 모드인 경우 일치합니다.
+네트워크가 저데이터 모드인 경우 매칭합니다.
 
 #### interface_address
 
@@ -528,7 +527,7 @@ Linux, Windows 및 macOS에서만 지원됩니다.
 
 </Callout>
 
-인터페이스 주소와 일치합니다.
+인터페이스 주소를 매칭합니다.
 
 #### network_interface_address
 
@@ -538,7 +537,7 @@ Android 및 Apple 플랫폼의 그래픽 클라이언트에서만 지원됩니�
 
 </Callout>
 
-네트워크 인터페이스(값은 `network_type`과 동일) 주소와 일치합니다.
+네트워크 인터페이스(값은 `network_type`과 동일)의 주소를 매칭합니다.
 
 #### default_interface_address
 
@@ -548,11 +547,17 @@ Linux, Windows 및 macOS에서만 지원됩니다.
 
 </Callout>
 
-기본 인터페이스 주소와 일치합니다.
+기본 인터페이스 주소를 매칭합니다.
 
 #### gateway_mac_address
 
 <Callout type="info" title="sing-box 1.15.0부터" />
+
+<Callout type="info">
+
+Linux, Windows 및 macOS에서만 지원됩니다.
+
+</Callout>
 
 기본 게이트웨이 MAC 주소를 매칭합니다.
 
@@ -566,7 +571,7 @@ Linux, macOS 또는 Android 및 macOS의 그래픽 클라이언트에서만 지�
 
 </Callout>
 
-소스 기기의 MAC 주소와 일치합니다.
+소스 기기의 MAC 주소를 매칭합니다.
 
 #### source_hostname
 
@@ -578,7 +583,7 @@ Linux, macOS 또는 Android 및 macOS의 그래픽 클라이언트에서만 지�
 
 </Callout>
 
-DHCP 임대 정보에서 얻은 소스 기기의 호스트 이름과 일치합니다.
+DHCP 임대 정보에서 얻은 소스 기기의 호스트 이름을 매칭합니다.
 
 #### preferred_by
 
@@ -602,7 +607,7 @@ DHCP 임대 정보에서 얻은 소스 기기의 호스트 이름과 일치합�
 
 <Callout type="info" title="sing-box 1.15.0부터" />
 
-지정된 DNS 서버의 서버 주소와 일치합니다.
+지정한 DNS 서버의 서버 주소를 매칭합니다.
 
 | 유형          | 일치 대상                                     |
 |---------------|-----------------------------------------------|
@@ -619,7 +624,7 @@ DHCP 임대 정보에서 얻은 소스 기기의 호스트 이름과 일치합�
 
 <Callout type="info" title="sing-box 1.15.0부터" />
 
-지정된 DNS 서버의 검색 도메인과 일치합니다.
+지정한 DNS 서버의 검색 도메인을 매칭합니다.
 
 | 유형          | 일치 대상                                        |
 |---------------|--------------------------------------------------|
@@ -640,7 +645,7 @@ Android 및 Apple 플랫폼의 그래픽 클라이언트 또는 Linux에서만 �
 
 </Callout>
 
-Wi-Fi SSID와 일치합니다.
+Wi-Fi SSID를 매칭합니다.
 
 #### wifi_bssid
 
@@ -650,15 +655,15 @@ Android 및 Apple 플랫폼의 그래픽 클라이언트 또는 Linux에서만 �
 
 </Callout>
 
-Wi-Fi BSSID와 일치합니다.
+Wi-Fi BSSID를 매칭합니다.
 
 #### rule_set
 
-[규칙 세트](/configuration/route/#rule_set)와 일치합니다.
+[규칙 세트](/configuration/route/#rule_set)를 매칭합니다.
 
 #### rule_set_ipcidr_match_source
 
-<Callout type="error" title="sing-box 1.10.0에서 더 이상 사용되지 않음">
+<Callout type="error" title="sing-box 1.10.0에서 사용 중단됨">
 
 `rule_set_ipcidr_match_source`는 `rule_set_ip_cidr_match_source`로 이름이 변경되었으며 sing-box 1.11.0에서 제거될 예정입니다.
 
@@ -692,7 +697,7 @@ DNS 쿼리 응답에 하나 이상의 주소가 포함된 경우 일치합니다
 
 #### invert
 
-일치 결과를 반전합니다.
+매칭 결과를 반전합니다.
 
 #### outbound
 

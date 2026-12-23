@@ -332,6 +332,8 @@ Elérhető értékek (egyben az alapértelmezett lista):
 
 Szervertanúsítvány-lánc sorainak tömbje PEM formátumban.
 
+Inbound esetén ütközik a `certificate_path` mezővel.
+
 #### certificate_path
 
 <Callout type="info">
@@ -340,7 +342,9 @@ A fájl módosításakor automatikusan újratöltődik.
 
 </Callout>
 
-A szervertanúsítvány-lánc elérési útja PEM formátumban.
+A szervertanúsítvány-lánc elérési útja, PEM formátumban.
+
+Inbound esetén ütközik a `certificate` mezővel.
 
 #### certificate_sha256
 
@@ -382,31 +386,33 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 
 **Csak kliens**
 
-Klientanúsítvány-lánc sorainak tömbje PEM formátumban.
+Klienstanúsítvány-lánc sorainak tömbje, PEM formátumban.
 
 #### client_certificate_path
 
 **Csak kliens**
 
-A klientanúsítvány-lánc elérési útja PEM formátumban.
+A klienstanúsítvány-lánc elérési útja, PEM formátumban.
 
 #### client_key
 
 **Csak kliens**
 
-Kliens privát kulcs sorainak tömbje PEM formátumban.
+A kliens privát kulcsának sorait tartalmazó tömb, PEM formátumban.
 
 #### client_key_path
 
 **Csak kliens**
 
-A kliens privát kulcs elérési útja PEM formátumban.
+A kliens privát kulcsának elérési útja, PEM formátumban.
 
 #### key
 
 **Csak szerver**
 
 A szerver privát kulcs sorainak tömbje PEM formátumban.
+
+Ütközik a `key_path` mezővel.
 
 #### key_path
 
@@ -419,6 +425,8 @@ A fájl módosításakor automatikusan újratöltődik.
 </Callout>
 
 A szerver privát kulcs elérési útja PEM formátumban.
+
+Ütközik a `key` mezővel.
 
 #### client_authentication
 
@@ -441,7 +449,9 @@ ha ez a beállítás `verify-if-given` vagy `require-and-verify` értékre van �
 
 **Csak szerver**
 
-Klientanúsítvány-lánc sorainak tömbje PEM formátumban.
+Klienstanúsítvány-lánc sorainak tömbje, PEM formátumban.
+
+Ütközik a `client_certificate_path` mezővel.
 
 #### client_certificate_path
 
@@ -453,7 +463,9 @@ A fájl módosításakor automatikusan újratöltődik.
 
 </Callout>
 
-Klientanúsítvány-lánc elérési utak listája PEM formátumban.
+Klienstanúsítvány-lánc elérési utak listája PEM formátumban.
+
+Ütközik a `client_certificate` mezővel.
 
 #### client_certificate_sha256
 
@@ -461,7 +473,7 @@ Klientanúsítvány-lánc elérési utak listája PEM formátumban.
 
 **Csak szerver**
 
-Klientanúsítványok SHA-256 kivonatainak listája base64 formátumban.
+Klienstanúsítványok SHA-256 kivonatainak listája base64 formátumban.
 
 A kivonat a teljes DER-kódolású tanúsítványból számítódik; lásd: [certificate_sha256](#certificate_sha256).
 
@@ -469,7 +481,7 @@ A kivonat a teljes DER-kódolású tanúsítványból számítódik; lásd: [cer
 
 **Csak szerver**
 
-Klientanúsítványok nyilvános kulcsainak SHA-256 kivonatainak listája base64 formátumban.
+Klienstanúsítványok nyilvános kulcsainak SHA-256 kivonatainak listája base64 formátumban.
 
 Egy tanúsítvány nyilvános kulcsának SHA-256 kivonatának előállításához használja az alábbi parancsokat:
 
@@ -541,9 +553,9 @@ Alapértelmezés szerint `15s`.
 
 Karakterlánc vagy objektum.
 
-Karakterlánc esetén egy megosztott [Tanúsítványszolgáltató](/configuration/shared/certificate-provider/) címkéje.
+Karakterláncként egy megosztott [Tanúsítványszolgáltató](/configuration/shared/certificate-provider/) címkéje.
 
-Objektum esetén egy beágyazott tanúsítványszolgáltató. Az elérhető típusokért és mezőkért lásd: [Tanúsítványszolgáltató](/configuration/shared/certificate-provider/).
+Objektumként beágyazott tanúsítványszolgáltató. Az elérhető típusokhoz és mezőkhöz lásd: [Tanúsítványszolgáltató](/configuration/shared/certificate-provider/).
 
 ## Egyéni TLS-támogatás [#custom-tls-support]
 
@@ -633,6 +645,8 @@ Letiltja a TLS-rekordok adaptív méretezését.
 
 ECH kulcs sorainak tömbje PEM formátumban.
 
+Ütközik az `ech.key_path` mezővel.
+
 #### key_path
 
 **Csak szerver**
@@ -644,6 +658,8 @@ A fájl módosításakor automatikusan újratöltődik.
 </Callout>
 
 Az ECH kulcs elérési útja PEM formátumban.
+
+Ütközik az `ech.key` mezővel.
 
 #### config
 

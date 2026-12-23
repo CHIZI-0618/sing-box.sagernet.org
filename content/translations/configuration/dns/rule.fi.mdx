@@ -286,7 +286,7 @@ Oletussääntö käyttää seuraavaa täsmäyslogiikkaa:
 (`source_port` || `source_port_range`) &&  
 `muut kentät`
 
-Kun sääntöjoukko sisältää vain yhden oletussäännön ilman `invert`-kenttää, sen kenttien katsotaan yhdistyvän ulompaan sääntöön yllä kuvatun logiikan mukaisesti; muussa tapauksessa se täsmätään `other field` -kenttänä. Eri sääntöjoukot säilyttävät aina OR-semantiikan.
+Kun sääntöjoukko sisältää vain yhden oletussäännön ilman `invert`-kenttää, sen kenttien katsotaan yhdistyvän ulompaan sääntöön yllä olevan logiikan mukaisesti; muuten se täsmätään yhtenä `muuna kenttänä`; eri sääntöjoukot säilyttävät aina TAI-semantiikan.
 
 </Callout>
 
@@ -386,7 +386,7 @@ Täsmää verkkotunnukseen säännöllisen lausekkeen avulla.
 
 <Callout type="error" title="Vanhentunut sing-box 1.8.0:ssa">
 
-Geosite on vanhentunut ja poistetaan sing-box 1.12.0:ssa, katso [Siirtyminen](/migration/#migrate-geosite-to-rule-sets).
+Geosite on vanhentunut ja se poistetaan sing-box 1.12.0:ssa, katso [Siirtyminen](/migration/#migrate-geosite-to-rule-sets).
 
 </Callout>
 
@@ -396,7 +396,7 @@ Täsmää geositeen.
 
 <Callout type="error" title="Vanhentunut sing-box 1.8.0:ssa">
 
-GeoIP on vanhentunut ja poistetaan sing-box 1.12.0:ssa, katso [Siirtyminen](/migration/#migrate-geoip-to-rule-sets).
+GeoIP on vanhentunut ja se poistetaan sing-box 1.12.0:ssa, katso [Siirtyminen](/migration/#migrate-geoip-to-rule-sets).
 
 </Callout>
 
@@ -557,6 +557,12 @@ Täsmää oletusliitännän osoitteeseen.
 
 <Callout type="info" title="sing-box 1.15.0:sta alkaen" />
 
+<Callout type="info">
+
+Tuettu vain Linuxissa, Windowsissa ja macOS:ssä.
+
+</Callout>
+
 Täsmää oletusyhdyskäytävän MAC-osoite.
 
 #### source_mac_address
@@ -657,7 +663,7 @@ Täsmää Wi-Fi-verkon BSSID:hen.
 
 #### rule_set
 
-Täsmää [sääntöjoukkoon](/configuration/route/#rule_set).
+Täsmää [sääntöjoukko](/configuration/route/#rule_set).
 
 #### rule_set_ipcidr_match_source
 

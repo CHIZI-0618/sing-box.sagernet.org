@@ -154,8 +154,6 @@ ACL అమలు ప్రయోజనాల కోసం ఈ నోడ్‌క
 
 DERP సర్వర్‌లకు కనెక్ట్ చేయడానికి ఉపయోగించే [డయల్ ఫీల్డ్‌లు](/configuration/shared/dial/).
 
-`detour` కు `derp_region` లేదా `derp_servers` అవసరం.
-
 #### derp_region
 
 <Callout type="info" title="sing-box 1.15.0 నుండి" />
@@ -172,9 +170,33 @@ DERP సర్వర్‌లకు కనెక్ట్ చేయడాని�
 
 హోమ్ ప్రాంతంగా ఉపయోగించాల్సిన కస్టమ్ DERP సర్వర్‌లు.
 
-నిర్మాణం కోసం Tailcat ఇన్‌బౌండ్‌లో [derp_servers](/configuration/inbound/tailcat/#derp_servers) చూడండి.
+ఆబ్జెక్ట్ ఫార్మాట్:
+
+```json
+{
+  "server": "",
+  "server_port": 0,
+  "stun_port": 0,
+  "tls": {}
+}
+```
+
+ఆబ్జెక్ట్ ఫీల్డ్‌లు:
+
+- `server`: **తప్పనిసరి** DERP సర్వర్ చిరునామా.
+- `server_port`: DERP సర్వర్ పోర్ట్. డిఫాల్ట్‌గా `443` ఉపయోగించబడుతుంది.
+- `stun_port`: STUN సర్వర్ పోర్ట్. డిఫాల్ట్‌గా `3478` ఉపయోగించబడుతుంది.
+- `tls`: [TLS](/configuration/shared/tls/#outbound)
+
+Array విలువను `__SERVER__` స్ట్రింగ్‌గా సెట్ చేయడం ఇలా కాన్ఫిగర్ చేయడానికి సమానం:
+
+```json
+{ "server": __SERVER__ }
+```
 
 ఇతర నోడ్‌లు అవే సర్వర్‌లను కాన్ఫిగర్ చేసి ఉంటేనే DERP ద్వారా ఈ నోడ్‌ను చేరుకోగలవు.
+
+`derp_region` తో విరుద్ధం.
 
 #### disable_control_derp_servers
 
@@ -187,8 +209,6 @@ DERP సర్వర్‌లకు కనెక్ట్ చేయడాని�
 <Callout type="info" title="sing-box 1.15.0 నుండి" />
 
 ఇతర నోడ్‌లకు నేరుగా కనెక్షన్‌ల కోసం ఉపయోగించే [డయల్ ఫీల్డ్‌లు](/configuration/shared/dial/).
-
-`detour` అనేది `listen_port` మరియు `relay_server_port` లతో విరుద్ధం.
 
 #### listen_port
 

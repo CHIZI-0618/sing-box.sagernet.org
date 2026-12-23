@@ -6,7 +6,7 @@ title: SSTP-kliens
 
 Az `sstp-client` végpont egy [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/) kliens.
 
-## Szerkezet [#structure]
+### Szerkezet [#structure]
 
 ```json
 {
@@ -44,37 +44,45 @@ Az `sstp-client` végpont egy [SSTP](https://learn.microsoft.com/en-us/openspecs
 }
 ```
 
-## Mezők [#fields]
+### Mezők [#fields]
 
-### server
+#### server
 
 **Kötelező**
 
-Az SSTP-szerver címe.
+A szerver címe.
 
-### server_port
+#### server_port
 
-Az SSTP-szerver portja.
+A szerver portja.
 
-### host
+Alapértelmezés szerint `443`.
+
+#### host
 
 HTTP `Host` fejléc.
 
-### tls
+#### tls
 
 **Kötelező**
 
 TLS-konfiguráció, lásd: [TLS](/configuration/shared/tls/#outbound).
 
-### username, password
+#### username
 
-A jelszóalapú PPP-hitelesítéshez használt hitelesítő adatok. A felhasználónév Windows-tartományt is tartalmazhat.
+A jelszóalapú PPP-hitelesítéshez használt felhasználónév.
 
-### identity
+Windows-tartományt is tartalmazhat.
+
+#### password
+
+A jelszóalapú PPP-hitelesítéshez használt jelszó.
+
+#### identity
 
 Külső EAP-azonosító.
 
-### auth_methods
+#### auth_methods
 
 PPP-hitelesítési módszerek prioritási sorrendben.
 
@@ -89,52 +97,80 @@ PPP-hitelesítési módszerek prioritási sorrendben.
 | `eap-tls` | EAP-TLS |
 | `peap` | PEAPv0 EAP-MSCHAPv2 vagy EAP-TLS használatával |
 
-### eap_tls
+#### eap_tls
 
 Az EAP-TLS és a PEAP TLS-beállításai.
 
-#### server_name, insecure
+#### eap_tls.server_name
 
-A belső TLS-kapcsolat szerverneve és tanúsítvány-ellenőrzési beállításai. Lásd a [TLS](/configuration/shared/tls/#outbound) leírását.
+A belső TLS szervertanúsítvány ellenőrzéséhez használt szervernév.
 
-#### certificate, certificate_path
+Alapértelmezés szerint a `tls` szerverneve lesz használva.
 
-Megbízható hitelesítésszolgáltatók tanúsítványai PEM formátumban vagy a PEM-fájlok elérési útjai.
+#### eap_tls.insecure
 
-#### client_certificate, client_certificate_path
+Bármely belső TLS szervertanúsítvány elfogadása.
 
-A kliens tanúsítványlánca PEM formátumban vagy a lánc elérési útja. EAP-TLS esetén kötelező.
+#### eap_tls.certificate
 
-#### client_key, client_key_path
+Megbízható CA-tanúsítványok sorainak tömbje a belső TLS szervertanúsítvány ellenőrzéséhez, PEM formátumban.
 
-A kliens privát kulcsa PEM formátumban vagy a kulcs elérési útja. EAP-TLS esetén kötelező.
+#### eap_tls.certificate_path
 
-### mppe
+A belső TLS szervertanúsítvány ellenőrzéséhez használt megbízható CA-tanúsítványok elérési útja, PEM formátumban.
+
+#### eap_tls.client_certificate
+
+Klienstanúsítvány-lánc sorainak tömbje, PEM formátumban.
+
+EAP-TLS esetén kötelező.
+
+#### eap_tls.client_certificate_path
+
+A klienstanúsítvány-lánc elérési útja, PEM formátumban.
+
+#### eap_tls.client_key
+
+A kliens privát kulcsának sorait tartalmazó tömb, PEM formátumban.
+
+EAP-TLS esetén kötelező.
+
+#### eap_tls.client_key_path
+
+A kliens privát kulcsának elérési útja, PEM formátumban.
+
+#### mppe
 
 Microsoft pont-pont titkosítás (MPPE) kérése a PPP-egyeztetés során.
 
-### system
+#### system
 
 Rendszerinterfész használata.
 
-Emelt szintű jogosultság szükséges.
+Rendszergazdai jogosultságot igényel, és nem ütközhet meglévő rendszerinterfészekkel.
 
-### name
+Ha le van tiltva, a sing-box a belső hálózati vermet használja.
+
+#### name
 
 Egyéni interfésznév a rendszerinterfészhez.
 
-### mtu
+Alapértelmezés szerint egy automatikusan generált `sstp` interfésznév lesz használva.
 
-A PPP hasznos adatainak maximális mérete bájtban.
+#### mtu
 
-### on_demand
+Alagút MTU értéke.
+
+Alapértelmezés szerint `1500`.
+
+#### on_demand
 
 Lehetővé teszi a végpont bontását, amikor szükséges.
 
-## UDP NAT-mezők [#udp-nat-fields]
+### UDP NAT-mezők [#udp-nat-fields]
 
 Részletekért lásd: [UDP NAT-mezők](/configuration/shared/udp-nat/).
 
-## Dial-mezők [#dial-fields]
+### Dial-mezők [#dial-fields]
 
 Részletekért lásd: [Dial-mezők](/configuration/shared/dial/).

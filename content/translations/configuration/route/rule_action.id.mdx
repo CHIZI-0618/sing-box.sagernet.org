@@ -147,9 +147,9 @@ Untuk permintaan ICMP echo:
 
 #### no_drop
 
-Jika tidak diaktifkan, `method` akan ditimpa sementara menjadi `drop` setelah 50 pemicu dalam 30 detik.
+Jika tidak diaktifkan, `method` akan sementara ditimpa menjadi `drop` setelah 50 kali terpicu dalam 30 detik.
 
-Tidak tersedia saat `method` diatur ke `drop`.
+Tidak tersedia ketika `method` diatur ke drop.
 
 ### hijack-dns
 
@@ -185,7 +185,7 @@ Tidak tersedia saat `method` diatur ke `drop`.
 }
 ```
 
-`route-options` mengatur opsi untuk perutean.
+`route-options` menetapkan opsi untuk routing.
 
 #### override_address
 
@@ -352,11 +352,11 @@ Menonaktifkan cache dan penyimpanan cache pada kueri ini.
 
 <Callout type="info" title="Sejak sing-box 1.14.0" />
 
-Menonaktifkan caching DNS optimistik pada kueri ini.
+Menonaktifkan cache DNS optimistis pada kueri ini.
 
 #### rewrite_ttl
 
-Menulis ulang TTL pada respons DNS.
+Menulis ulang TTL dalam respons DNS.
 
 #### timeout
 
@@ -368,7 +368,7 @@ Akan menimpa `dns.timeout`.
 
 #### client_subnet
 
-Menambahkan catatan tambahan OPT `edns0-subnet` dengan prefiks IP yang ditentukan ke setiap kueri secara default.
+Menambahkan record tambahan OPT `edns0-subnet` dengan prefiks IP yang ditentukan ke setiap kueri secara default.
 
 Jika nilainya berupa alamat IP alih-alih prefiks, `/32` atau `/128` akan ditambahkan secara otomatis.
 

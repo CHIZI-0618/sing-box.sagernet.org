@@ -286,13 +286,13 @@ Numatytoji taisyklė naudoja šią atitikimo logiką:
 (`source_port` || `source_port_range`) &&  
 `kiti laukai`
 
-Kai rule-set turi tik vieną numatytąją taisyklę be `invert`, jos laukai laikomi sujungtais su išorine taisykle pagal aukščiau pateiktą logiką; kitu atveju ji tikrinama kaip `other field`. Skirtingi rule-set visada išlaiko ARBA semantiką.
+Kai taisyklių rinkinyje yra tik viena numatytoji taisyklė be `invert`, jos laukai laikomi sujungtais į išorinę taisyklę pagal aukščiau pateiktą logiką; kitu atveju ji tikrinama kaip `kitas laukas`; skirtingi taisyklių rinkiniai visada išlaiko ARBA (OR) semantiką.
 
 </Callout>
 
 #### inbound
 
-[Įeinančių ryšių](/configuration/inbound/) žymės.
+[Įeinančiųjų ryšių](/configuration/inbound/) žymės.
 
 #### ip_version
 
@@ -315,7 +315,7 @@ ir [`match_response`](#match_response).
 
 4 (A DNS užklausa) arba 6 (AAAA DNS užklausa).
 
-Jei tuščia, neribojama.
+Jei tuščia – neribojama.
 
 #### query_type
 
@@ -368,137 +368,137 @@ Uostymo (sniff) būdu nustatytas protokolas; išsamiau žr. [Protokolų atpažin
 
 #### domain
 
-Tikrinti visą domeną.
+Atitikti visą domeną.
 
 #### domain_suffix
 
-Tikrinti domeno priesagą.
+Atitikti domeno galūnę (suffix).
 
 #### domain_keyword
 
-Tikrinti domeną pagal raktažodį.
+Atitikti domeną pagal raktinį žodį.
 
 #### domain_regex
 
-Tikrinti domeną pagal reguliarųjį reiškinį.
+Atitikti domeną naudojant reguliarųjį reiškinį.
 
 #### geosite
 
 <Callout type="error" title="Nenaudotina nuo sing-box 1.8.0">
 
-Geosite nebenaudotinas ir bus pašalintas sing-box 1.12.0 versijoje; žr. [Migracija](/migration/#migrate-geosite-to-rule-sets).
+Geosite nebenaudotinas ir bus pašalintas sing-box 1.12.0 versijoje; žr. [Perkėlimas](/migration/#migrate-geosite-to-rule-sets).
 
 </Callout>
 
-Tikrinti geosite.
+Atitikti geosite.
 
 #### source_geoip
 
 <Callout type="error" title="Nenaudotina nuo sing-box 1.8.0">
 
-GeoIP nebenaudotinas ir bus pašalintas sing-box 1.12.0 versijoje; žr. [Migracija](/migration/#migrate-geoip-to-rule-sets).
+GeoIP nebenaudotinas ir bus pašalintas sing-box 1.12.0 versijoje; žr. [Perkėlimas](/migration/#migrate-geoip-to-rule-sets).
 
 </Callout>
 
-Tikrinti šaltinio geoip.
+Atitikti šaltinio geoip.
 
 #### source_ip_cidr
 
-Tikrinti šaltinio IP CIDR.
+Atitikti šaltinio IP CIDR.
 
 #### source_ip_is_private
 
-Tikrinti neviešąjį šaltinio IP.
+Atitikti neviešą šaltinio IP.
 
 #### source_port
 
-Tikrinti šaltinio prievadą.
+Atitikti šaltinio prievadą.
 
 #### source_port_range
 
-Tikrinti šaltinio prievadų diapazoną.
+Atitikti šaltinio prievadų intervalą.
 
 #### port
 
-Tikrinti prievadą.
+Atitikti prievadą.
 
 #### port_range
 
-Tikrinti prievadų diapazoną.
+Atitikti prievadų intervalą.
 
 #### process_name
 
 <Callout type="info">
 
-Palaikoma tik Linux, Windows ir macOS.
+Palaikoma tik Linux, Windows ir macOS sistemose.
 
 </Callout>
 
-Tikrinti proceso pavadinimą.
+Atitikti proceso pavadinimą.
 
 #### process_path
 
 <Callout type="info">
 
-Palaikoma tik Linux, Windows ir macOS.
+Palaikoma tik Linux, Windows ir macOS sistemose.
 
 </Callout>
 
-Tikrinti proceso kelią.
+Atitikti proceso kelią.
 
 #### process_path_regex
 
 <Callout type="info">
 
-Palaikoma tik Linux, Windows ir macOS.
+Palaikoma tik Linux, Windows ir macOS sistemose.
 
 </Callout>
 
-Tikrinti proceso kelią pagal reguliarųjį reiškinį.
+Atitikti proceso kelią naudojant reguliarųjį reiškinį.
 
 #### package_name
 
-Tikrinti Android paketo pavadinimą.
+Atitikti Android paketo pavadinimą.
 
 #### package_name_regex
 
 <Callout type="info" title="Nuo sing-box 1.14.0" />
 
-Tikrinti Android paketo pavadinimą pagal reguliarųjį reiškinį.
+Atitikti Android paketo pavadinimą naudojant reguliarųjį reiškinį.
 
 #### user
 
 <Callout type="info">
 
-Palaikoma tik Linux.
+Palaikoma tik Linux sistemoje.
 
 </Callout>
 
-Tikrinti naudotojo vardą.
+Atitikti naudotojo vardą.
 
 #### user_id
 
 <Callout type="info">
 
-Palaikoma tik Linux.
+Palaikoma tik Linux sistemoje.
 
 </Callout>
 
-Tikrinti naudotojo ID.
+Atitikti naudotojo ID.
 
 #### clash_mode
 
-Tikrinti Clash režimą.
+Atitikti Clash režimą.
 
 #### network_type
 
 <Callout type="info">
 
-Palaikoma tik grafiniuose klientuose Android ir Apple platformose.
+Palaikoma tik Android ir „Apple” platformų grafinėse programose.
 
 </Callout>
 
-Tikrinti tinklo tipą.
+Atitikti tinklo tipą.
 
 Galimos reikšmės: `wifi`, `cellular`, `ethernet` ir `other`.
 
@@ -506,56 +506,62 @@ Galimos reikšmės: `wifi`, `cellular`, `ethernet` ir `other`.
 
 <Callout type="info">
 
-Palaikoma tik grafiniuose klientuose Android ir Apple platformose.
+Palaikoma tik Android ir „Apple” platformų grafinėse programose.
 
 </Callout>
 
-Atitinka, jei tinklas laikomas matuojamu (Android) arba brangiu,
-pvz., mobilusis ryšys ar asmeninis interneto prieigos taškas (Apple platformose).
+Atitinka, jei tinklas laikomas ribotu (Metered Android sistemoje) arba brangiu,
+pvz., mobiliojo ryšio ar asmeniniu prieigos tašku („Apple” platformose).
 
 #### network_is_constrained
 
 <Callout type="info">
 
-Palaikoma tik grafiniuose klientuose Apple platformose.
+Palaikoma tik „Apple” platformų grafinėse programose.
 
 </Callout>
 
-Atitinka, jei tinklas veikia mažo duomenų kiekio režimu.
+Atitinka, jei tinklas veikia mažo duomenų srauto režimu (Low Data Mode).
 
 #### interface_address
 
 <Callout type="info">
 
-Palaikoma tik Linux, Windows ir macOS.
+Palaikoma tik Linux, Windows ir macOS sistemose.
 
 </Callout>
 
-Tikrinti sąsajos adresą.
+Atitikti sąsajos adresą.
 
 #### network_interface_address
 
 <Callout type="info">
 
-Palaikoma tik grafiniuose klientuose Android ir Apple platformose.
+Palaikoma tik Android ir „Apple” platformų grafinėse programose.
 
 </Callout>
 
-Tikrina tinklo sąsajos (tos pačios reikšmės kaip `network_type`) adresą.
+Atitinka tinklo sąsajos (tos pačios reikšmės kaip `network_type`) adresą.
 
 #### default_interface_address
 
 <Callout type="info">
 
-Palaikoma tik Linux, Windows ir macOS.
+Palaikoma tik Linux, Windows ir macOS sistemose.
 
 </Callout>
 
-Tikrinti numatytosios sąsajos adresą.
+Atitikti numatytosios sąsajos adresą.
 
 #### gateway_mac_address
 
 <Callout type="info" title="Nuo sing-box 1.15.0" />
+
+<Callout type="info">
+
+Palaikoma tik Linux, Windows ir macOS sistemose.
+
+</Callout>
 
 Atitikti numatytojo tinklų sietuvo MAC adresą.
 
@@ -565,11 +571,11 @@ Atitikti numatytojo tinklų sietuvo MAC adresą.
 
 <Callout type="info">
 
-Palaikoma tik Linux, macOS arba grafiniuose klientuose Android ir macOS. Kaip nustatyti, žr. [Kaimynų nustatymas](/configuration/shared/neighbor/).
+Palaikoma tik Linux, macOS arba Android ir macOS grafinėse programose. Dėl sąrankos žr. [Kaimyninių įrenginių nustatymas](/configuration/shared/neighbor/).
 
 </Callout>
 
-Tikrinti šaltinio įrenginio MAC adresą.
+Atitikti šaltinio įrenginio MAC adresą.
 
 #### source_hostname
 
@@ -577,11 +583,11 @@ Tikrinti šaltinio įrenginio MAC adresą.
 
 <Callout type="info">
 
-Palaikoma tik Linux, macOS arba grafiniuose klientuose Android ir macOS. Kaip nustatyti, žr. [Kaimynų nustatymas](/configuration/shared/neighbor/).
+Palaikoma tik Linux, macOS arba Android ir macOS grafinėse programose. Dėl sąrankos žr. [Kaimyninių įrenginių nustatymas](/configuration/shared/neighbor/).
 
 </Callout>
 
-Tikrinti šaltinio įrenginio pagrindinio kompiuterio vardą pagal DHCP nuomas.
+Atitikti šaltinio įrenginio pagrindinio kompiuterio vardą iš DHCP nuomos įrašų.
 
 #### preferred_by
 
@@ -605,35 +611,35 @@ Tikrina nurodytų DNS serverių pageidaujamus domenus.
 
 <Callout type="info" title="Nuo sing-box 1.15.0" />
 
-Tikrina nurodytų DNS serverių serverių adresus.
+Atitikti nurodytų DNS serverių serverio adresus.
 
-| Tipas         | Atitikimas                                    |
-|---------------|-----------------------------------------------|
-| `local`       | Sistemos DNS serveriai                        |
-| `dhcp`        | DNS serveriai iš DHCP                         |
-| `resolved`    | DNS serveriai iš systemd-resolved sąsajų      |
-| `tailscale`   | tailnet DNS sprendikliai                      |
-| `openvpn`     | VPN serverio perduoti DNS serveriai           |
-| `openconnect` | VPN serverio perduoti DNS serveriai           |
-| `ikev2`       | VPN serverio perduoti DNS serveriai           |
-| `sstp`        | Per SSTP suderinti DNS serveriai              |
+| Tipas         | Atitikimas                                                    |
+|---------------|---------------------------------------------------------------|
+| `local`       | Atitinka sistemos DNS serverius                               |
+| `dhcp`        | Atitinka DNS serverius iš DHCP                                |
+| `resolved`    | Atitinka DNS serverius iš systemd-resolved sąsajų             |
+| `tailscale`   | Atitinka tailnet DNS skyriklius                               |
+| `openvpn`     | Atitinka VPN serverio atsiųstus DNS serverius                 |
+| `openconnect` | Atitinka VPN serverio atsiųstus DNS serverius                 |
+| `ikev2`       | Atitinka VPN serverio atsiųstus DNS serverius                 |
+| `sstp`        | Atitinka per SSTP suderintus DNS serverius                    |
 
 #### dns_search_domain
 
 <Callout type="info" title="Nuo sing-box 1.15.0" />
 
-Tikrina nurodytų DNS serverių paieškos domenus.
+Atitikti nurodytų DNS serverių paieškos domenus.
 
-| Tipas         | Atitikimas                                       |
-|---------------|--------------------------------------------------|
-| `local`       | Sistemos paieškos domenai                        |
-| `dhcp`        | Paieškos domenai iš DHCP                         |
-| `resolved`    | Paieškos domenai iš systemd-resolved sąsajų      |
-| `tailscale`   | tailnet paieškos domenai                         |
-| `openvpn`     | VPN serverio perduoti paieškos domenai           |
-| `openconnect` | VPN serverio perduoti paieškos domenai           |
-| `ikev2`       | VPN serverio perduoti split DNS domenai          |
-| `sstp`        | VPN serverio skelbiami paieškos domenai          |
+| Tipas         | Atitikimas                                                      |
+|---------------|-----------------------------------------------------------------|
+| `local`       | Atitinka sistemos paieškos domenus                              |
+| `dhcp`        | Atitinka paieškos domenus iš DHCP                               |
+| `resolved`    | Atitinka paieškos domenus iš systemd-resolved sąsajų            |
+| `tailscale`   | Atitinka tailnet paieškos domenus                               |
+| `openvpn`     | Atitinka VPN serverio atsiųstus paieškos domenus                |
+| `openconnect` | Atitinka VPN serverio atsiųstus paieškos domenus                |
+| `ikev2`       | Atitinka VPN serverio atsiųstus padalyto DNS domenus            |
+| `sstp`        | Atitinka VPN serverio skelbiamus paieškos domenus               |
 
 #### wifi_ssid
 
@@ -643,7 +649,7 @@ Palaikoma tik grafiniuose klientuose Android ir Apple platformose arba Linux.
 
 </Callout>
 
-Tikrinti „WiFi” SSID.
+Atitikti Wi-Fi SSID.
 
 #### wifi_bssid
 
@@ -653,11 +659,11 @@ Palaikoma tik grafiniuose klientuose Android ir Apple platformose arba Linux.
 
 </Callout>
 
-Tikrinti „WiFi” BSSID.
+Atitikti Wi-Fi BSSID.
 
 #### rule_set
 
-Tikrinti [taisyklių rinkinį](/configuration/route/#rule_set).
+Atitikti [taisyklių rinkinį](/configuration/route/#rule_set).
 
 #### rule_set_ipcidr_match_source
 
@@ -696,7 +702,7 @@ Atitinka, kai DNS užklausos atsakyme yra bent vienas adresas.
 
 #### invert
 
-Invertuoti atitikimo rezultatą.
+Apversti atitikimo rezultatą.
 
 #### outbound
 

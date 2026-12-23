@@ -6,13 +6,14 @@ title: OpenConnect клиент
 
 <Callout type="info" title="Промени в sing-box 1.15.0">
 
+- ➕ [F5 SAML удостоверяване](#external_auth_disabled)
 - ➕ [on_demand](#on_demand)
 
 </Callout>
 
 **Само за клиент**
 
-## Структура
+### Структура
 
 ```json
 {
@@ -127,9 +128,9 @@ title: OpenConnect клиент
 
 </Callout>
 
-## Полета
+### Полета
 
-### system
+#### system
 
 Използва системен интерфейс.
 
@@ -137,13 +138,13 @@ title: OpenConnect клиент
 
 Ако е деактивирано, sing-box използва вътрешния мрежов стек.
 
-### name
+#### name
 
 Персонализирано име на системния интерфейс.
 
 По подразбиране се използва автоматично генерирано име на интерфейс `oc`.
 
-### server
+#### server
 
 **Задължително**
 
@@ -151,25 +152,25 @@ HTTPS URL адрес на VPN сървъра OpenConnect.
 
 Схемата `https://` се добавя, ако е пропусната. Потребителската информация, заявките и фрагментите в URL адреса не се поддържат.
 
-### flavor
+#### flavor
 
 Разновидност на протокола OpenConnect, една от `anyconnect`, `gp`, `fortinet`, `f5`, `pulse` или `nc`.
 
 По подразбиране се използва `anyconnect`.
 
-### username
+#### username
 
 Потребителско име за попълване на съответните полета във формуляра за удостоверяване.
 
-### password
+#### password
 
 Парола за попълване на съответните полета във формуляра за удостоверяване.
 
-### auth_group
+#### auth_group
 
 Група за удостоверяване за предварителен избор на съответната група, област, домейн или шлюз, когато избраната разновидност го поддържа.
 
-### cookie
+#### cookie
 
 Съществуваща сесия за удостоверяване за свързване без предварително искане на идентификационни данни.
 
@@ -184,13 +185,13 @@ HTTPS URL адрес на VPN сървъра OpenConnect.
 
 Ако сървърът отхвърли предоставената сесия, се опитва нормално удостоверяване.
 
-### token
+#### token
 
 Конфигурация на токен за автоматичен отговор на съответните полета за токен или HTTP Bearer удостоверяване.
 
 Изисква се едно от `token.secret` или `token.secret_path`.
 
-### token.mode
+#### token.mode
 
 **Задължително**
 
@@ -201,7 +202,7 @@ HTTPS URL адрес на VPN сървъра OpenConnect.
 - `stoken`: софтуерен токен RSA SecurID.
 - `oidc`: OIDC токен за достъп за HTTP Bearer удостоверяване.
 
-### token.secret
+#### token.secret
 
 Тайна на софтуерния токен.
 
@@ -213,31 +214,31 @@ HTTPS URL адрес на VPN сървъра OpenConnect.
 
 В конфликт с `token.secret_path`.
 
-### token.secret_path
+#### token.secret_path
 
 Път до тайната на софтуерния токен или OIDC токена за достъп.
 
 В конфликт с `token.secret`.
 
-### token.pin
+#### token.pin
 
 PIN за RSA SecurID за режим `stoken`.
 
-### token.password
+#### token.password
 
 Парола за дешифриране на защитен с парола токен RSA SecurID в режим `stoken`.
 
-### token.device_id
+#### token.device_id
 
 ID на устройство за дешифриране на обвързан с устройство токен RSA SecurID в режим `stoken`.
 
-### token.counter
+#### token.counter
 
 Начален брояч за режим `hotp`.
 
 Ако е нула, се използва броячът от URI `otpauth://`, ако има такъв; в противен случай броячът започва от нула.
 
-### reported_os
+#### reported_os
 
 Идентичност на операционната система, докладвана на VPN сървъра, когато избраната разновидност го поддържа.
 
@@ -245,71 +246,71 @@ ID на устройство за дешифриране на обвързан �
 
 Стойността по подразбиране се избира според платформата на системата: `win` в Windows, `mac-intel` в macOS, `android` в Android, `apple-ios` в iOS и `linux-64` или `linux` в други 64-битови или 32-битови системи.
 
-### user_agent
+#### user_agent
 
 Потребителски агент, докладван на VPN сървъра, когато избраната разновидност го поддържа.
 
 Стойността по подразбиране зависи от разновидността. AnyConnect, Network Connect, Pulse и F5 използват `AnyConnect-compatible OpenConnect VPN Agent v9.21`; GlobalProtect използва `PAN GlobalProtect`; Fortinet използва `Mozilla/5.0 SV1`.
 
-### version
+#### version
 
 Версия на клиента, докладвана отделно от `user_agent`, когато избраната разновидност го поддържа.
 
 По подразбиране се използва `v9.21`.
 
-### local_hostname
+#### local_hostname
 
 Локално име на хоста, докладвано на VPN сървъра, когато избраната разновидност го поддържа.
 
 По подразбиране се използва името на хоста на системата или `localhost`, ако то не е налично.
 
-### mobile
+#### mobile
 
 Идентичност на мобилния клиент AnyConnect. Когато е конфигурирана, и трите полета са задължителни.
 
-### mobile.platform_version
+#### mobile.platform_version
 
 Версия на мобилната операционна система, докладвана на сървъра AnyConnect.
 
-### mobile.device_type
+#### mobile.device_type
 
 Модел или тип на мобилното устройство, докладван на сървъра AnyConnect.
 
-### mobile.device_unique_id
+#### mobile.device_unique_id
 
 Идентификатор на мобилното устройство, докладван на сървъра AnyConnect.
 
-### csd
+#### csd
 
 Опции за съответствие AnyConnect CSD/host scan.
 
 Когато сървърът поиска, по подразбиране се използва вградената обработка на CSD.
 
-### csd.wrapper_path
+#### csd.wrapper_path
 
 Път до външен изпълним файл обвивка за AnyConnect CSD.
 
 Ако е празно, се използва вградената обработка на CSD.
 
-### hip
+#### hip
 
 Опции за проверка и отчет GlobalProtect HIP.
 
 Когато сървърът поиска, по подразбиране се използва вграденото отчитане на HIP.
 
-### hip.wrapper_path
+#### hip.wrapper_path
 
 Път до външен изпълним файл обвивка за отчета GlobalProtect HIP.
 
 Ако е празно, се използва вграденото отчитане на HIP.
 
-### tncc
+#### tncc
 
 Опции за съответствие Network Connect TNCC.
 
 Когато сървърът поиска, по подразбиране се използва вградената обработка на TNCC.
 
-### tncc.wrapper_path
+#### tncc.wrapper_path
 
 Път до външен изпълним файл обвивка за Network Connect TNCC.
 
@@ -317,13 +318,13 @@ ID на устройство за дешифриране на обвързан �
 
 В конфликт с `tncc.device_id`, `tncc.user_agent`, `tncc.machine_identification_enabled` и `tncc.certificates`.
 
-### tncc.device_id
+#### tncc.device_id
 
 ID на устройството, докладван от вградения обработчик на TNCC.
 
 В конфликт с `tncc.wrapper_path`.
 
-### tncc.user_agent
+#### tncc.user_agent
 
 Потребителски агент, използван от вградения обработчик на TNCC.
 
@@ -331,13 +332,13 @@ ID на устройството, докладван от вградения о�
 
 В конфликт с `tncc.wrapper_path`.
 
-### tncc.machine_identification_enabled
+#### tncc.machine_identification_enabled
 
 Активира вградената идентификация на машината за TNCC, включително платформата, името на хоста и наблюдаваните MAC адреси.
 
 В конфликт с `tncc.wrapper_path`.
 
-### tncc.certificates
+#### tncc.certificates
 
 Машинни сертификати, използвани от вградения обработчик на TNCC за отговор на заявки за сертификат.
 
@@ -345,19 +346,19 @@ ID на устройството, докладван от вградения о�
 
 В конфликт с `tncc.wrapper_path`.
 
-### tncc.certificates.certificate
+#### tncc.certificates.certificate
 
 Съдържание на машинния сертификат за TNCC във формат PEM.
 
 В конфликт с `tncc.certificates.certificate_path`.
 
-### tncc.certificates.certificate_path
+#### tncc.certificates.certificate_path
 
 Път до машинния сертификат за TNCC във формат PEM.
 
 В конфликт с `tncc.certificates.certificate`.
 
-### fortinet_host_check
+#### fortinet_host_check
 
 Замяна на резултата от Fortinet hostcheck, изпращана, когато сървърът я поиска.
 
@@ -365,29 +366,29 @@ ID на устройството, докладван от вградения о�
 
 Някои сървъри Fortinet изискват hostcheck само от разпознати потребителски агенти на FortiClient. Конфигурирайте `user_agent`, когато политиката на сървъра го изисква.
 
-### fortinet_host_check.hostcheck
+#### fortinet_host_check.hostcheck
 
 Низ с резултата от Fortinet hostcheck.
 
 Обичайният формат е `<security-status>,<os-version>`, например `0100,10.0.19042`. `security-status` съдържа четири знака `0` или `1`, представящи по ред защитна стена на трета страна, антивирусна програма на трета страна, защитна стена FortiClient и антивирусна програма FortiClient.
 
-### fortinet_host_check.check_virtual_desktop
+#### fortinet_host_check.check_virtual_desktop
 
 Низ с резултата от проверката за виртуален работен плот на Fortinet.
 
 FortiClient обикновено изпраща MAC адреси, разделени с двоеточие и обединени с `|`, например `74:78:27:4d:81:93|84:1b:77:3a:95:84`.
 
-### no_udp
+#### no_udp
 
 Деактивира вторичния канал за данни DTLS или ESP и използва само канала за данни TLS.
 
-### dtls_local_port
+#### dtls_local_port
 
 Локален UDP порт, използван от директния вторичен канал за данни DTLS или ESP.
 
 По подразбиране се използва автоматично избран временен порт.
 
-### compression_disabled
+#### compression_disabled
 
 Деактивира договарянето на компресия за AnyConnect.
 
@@ -395,7 +396,7 @@ FortiClient обикновено изпраща MAC адреси, разделе
 
 В конфликт с `compression_mode`, зададено на `all`.
 
-### compression_mode
+#### compression_mode
 
 Режим на компресия за AnyConnect, един от:
 
@@ -404,27 +405,27 @@ FortiClient обикновено изпраща MAC адреси, разделе
 
 По подразбиране се използва `stateless`.
 
-### ipv6_disabled
+#### ipv6_disabled
 
 Деактивира искането и използването на IPv6 конфигурация на тунела.
 
-### http_keepalive_disabled
+#### http_keepalive_disabled
 
 Деактивира повторното използване на HTTP връзката по време на заявките за удостоверяване и конфигуриране.
 
-### xml_post_disabled
+#### xml_post_disabled
 
 Деактивира AnyConnect XML POST удостоверяването и започва удостоверяването с наследения GET поток.
 
-### external_auth_disabled
+#### external_auth_disabled
 
-Деактивира удостоверяването чрез външен браузър, като SSO и SAML, за AnyConnect, GlobalProtect и Fortinet.
+Деактивира удостоверяването чрез външен браузър, като SSO и SAML, за AnyConnect, GlobalProtect, F5 и Fortinet.
 
-### password_authentication_disabled
+#### password_authentication_disabled
 
 Прекратява удостоверяването за AnyConnect, ако сървърът върне формуляр за удостоверяване, който не е успешен, в съответствие с поведението на OpenConnect `--no-passwd`.
 
-### tcp_keep_alive_enabled
+#### tcp_keep_alive_enabled
 
 Активира TCP keep alive за директните връзки с VPN сървъра.
 
@@ -432,11 +433,11 @@ FortiClient обикновено изпраща MAC адреси, разделе
 
 В конфликт с `disable_tcp_keep_alive`.
 
-### pfs
+#### pfs
 
 Изисква TLS шифрови набори с напредваща секретност за TLS 1.2 и по-стари версии.
 
-### mtu
+#### mtu
 
 Предпочитан MTU на тунела.
 
@@ -444,7 +445,7 @@ FortiClient обикновено изпраща MAC адреси, разделе
 
 Ненулеви стойности под `576` се третират като `576`. Максималната стойност е `65535`.
 
-### base_mtu
+#### base_mtu
 
 Базов MTU на пътя, използван за изчисляване на MTU на тунела за AnyConnect, GlobalProtect, F5 и Fortinet след допълнителните разходи на външния IP, транспорта и протокола.
 
@@ -452,7 +453,7 @@ FortiClient обикновено изпраща MAC адреси, разделе
 
 Тези разновидности третират стойности под `1280` като `1280`. Максималната стойност е `65535`.
 
-### dpd_interval
+#### dpd_interval
 
 Заменя интервала за откриване на неактивна отсрещна страна (Dead Peer Detection).
 
@@ -460,7 +461,7 @@ FortiClient обикновено изпраща MAC адреси, разделе
 
 Положителни стойности под `2s` се третират като `2s`. Стойността не трябва да е отрицателна.
 
-### reconnect_timeout
+#### reconnect_timeout
 
 Максимално натрупано време за изчакване след неуспешни опити за повторно свързване.
 
@@ -468,7 +469,7 @@ FortiClient обикновено изпраща MAC адреси, разделе
 
 Стойността не трябва да е отрицателна.
 
-### trojan_interval
+#### trojan_interval
 
 Заменя интервала между отчетите GlobalProtect HIP или проверките Network Connect TNCC.
 
@@ -476,35 +477,35 @@ FortiClient обикновено изпраща MAC адреси, разделе
 
 Стойността не трябва да е отрицателна.
 
-### queue_length
+#### queue_length
 
 Дължина на входящата и изходящата опашка от пакети между VPN транспорта и интерфейса на тунела.
 
 По подразбиране се използва `32`.
 
-### allow_insecure_crypto
+#### allow_insecure_crypto
 
 Активира слаби шифрови набори за TLS и DTLS и съвместимост с TLS 1.0, изисквани от наследени VPN сървъри.
 
 По подразбиране е деактивирано; в противен случай версиите на TLS под 1.2 се отхвърлят.
 
-### tls
+#### tls
 
 TLS конфигурация на OpenConnect.
 
-### tls.insecure
+#### tls.insecure
 
 Деактивира проверката на сертификата и името на хоста на VPN сървъра.
 
 По подразбиране е деактивирано. Когато е възможно, предпочитайте `tls.certificate_authority` или `tls.peer_fingerprint`.
 
-### tls.server_name
+#### tls.server_name
 
 Име на сървъра, използвано за TLS SNI и проверка на името на хоста в сертификата.
 
 По подразбиране се използва името на хоста от `server`.
 
-### tls.peer_fingerprint
+#### tls.peer_fingerprint
 
 Разрешени пръстови отпечатъци на сертификата на сървъра. Може да се посочи единичен низ или списък.
 
@@ -517,13 +518,13 @@ TLS конфигурация на OpenConnect.
 
 Кодираният пръстов отпечатък във всеки формат може да бъде съкратен до префикс от поне четири знака. Когато е конфигурирано, сертификатът на отсрещната страна трябва да съвпада с един от тези пръстови отпечатъци; съвпадение може да оторизира сертификат, който иначе не е доверен.
 
-### tls.system_trust_disabled
+#### tls.system_trust_disabled
 
 Деактивира системния набор от CA сертификати.
 
 Когато е активирано, използвайте `tls.certificate_authority` или `tls.peer_fingerprint`, за да установите доверие.
 
-### tls.certificate_authority
+#### tls.certificate_authority
 
 Съдържание на допълнителни доверени CA сертификати във формат PEM.
 
@@ -531,7 +532,7 @@ TLS конфигурация на OpenConnect.
 
 В конфликт с `tls.certificate_authority_path`.
 
-### tls.certificate_authority_path
+#### tls.certificate_authority_path
 
 Път до допълнителни доверени CA сертификати във формат PEM.
 
@@ -539,25 +540,25 @@ TLS конфигурация на OpenConnect.
 
 В конфликт с `tls.certificate_authority`.
 
-### tls.client_certificate
+#### tls.client_certificate
 
 Съдържание на веригата на клиентския сертификат във формат PEM.
 
 В конфликт с `tls.client_certificate_path`.
 
-### tls.client_certificate_path
+#### tls.client_certificate_path
 
 Път до веригата на клиентския сертификат във формат PEM.
 
 В конфликт с `tls.client_certificate`.
 
-### tls.client_key
+#### tls.client_key
 
 Съдържание на частния ключ на клиента във формат PEM.
 
 В конфликт с `tls.client_key_path`.
 
-### tls.client_key_path
+#### tls.client_key_path
 
 Път до частния ключ на клиента във формат PEM.
 
@@ -565,29 +566,29 @@ TLS конфигурация на OpenConnect.
 
 Клиентският сертификат и ключ трябва и двата да са зададени или и двата да са празни.
 
-### tls.client_key_password
+#### tls.client_key_password
 
 Парола за шифрования частен ключ на клиента.
 
-### tls.mca_certificate
+#### tls.mca_certificate
 
 Съдържание на веригата от сертификати за удостоверяване на AnyConnect с множество сертификати (MCA) във формат PEM.
 
 В конфликт с `tls.mca_certificate_path`.
 
-### tls.mca_certificate_path
+#### tls.mca_certificate_path
 
 Път до веригата от сертификати за удостоверяване на AnyConnect с множество сертификати (MCA) във формат PEM.
 
 В конфликт с `tls.mca_certificate`.
 
-### tls.mca_key
+#### tls.mca_key
 
 Съдържание на частния ключ за удостоверяване на AnyConnect с множество сертификати (MCA) във формат PEM.
 
 В конфликт с `tls.mca_key_path`.
 
-### tls.mca_key_path
+#### tls.mca_key_path
 
 Път до частния ключ за удостоверяване на AnyConnect с множество сертификати (MCA) във формат PEM.
 
@@ -595,60 +596,60 @@ TLS конфигурация на OpenConnect.
 
 MCA сертификатът и ключ трябва и двата да са зададени или и двата да са празни.
 
-### tls.mca_key_password
+#### tls.mca_key_password
 
 Парола за шифрования частен ключ на MCA.
 
-### form_entries
+#### form_entries
 
 Замени на полетата във формуляра за удостоверяване.
 
 Запис съвпада по `submission_key`, когато е зададен, или по комбинацията от `form_id` и `name`. По-късните съвпадащи записи имат предимство.
 
-### form_entries.form_id
+#### form_entries.form_id
 
 Идентификатор на формуляра за удостоверяване, използван с `form_entries.name`, когато `form_entries.submission_key` е празно.
 
-### form_entries.submission_key
+#### form_entries.submission_key
 
 Ключ за изпращане на полето за удостоверяване.
 
 Изисква се `form_entries.submission_key` или едновременно `form_entries.form_id` и `form_entries.name`.
 
-### form_entries.name
+#### form_entries.name
 
 Име на полето за удостоверяване, използвано с `form_entries.form_id`, когато `form_entries.submission_key` е празно.
 
-### form_entries.value
+#### form_entries.value
 
 Стойност, автоматично предоставяна за съответното поле за удостоверяване.
 
 В конфликт с `form_entries.promote`.
 
-### form_entries.promote
+#### form_entries.promote
 
 Изисква съответното поле за удостоверяване интерактивно, вместо да предоставя автоматична стойност.
 
 В конфликт с `form_entries.value`.
 
-### on_demand
+#### on_demand
 
 <Callout type="info" title="От sing-box 1.15.0" />
 
 Позволява крайната точка да бъде прекъсната, когато е необходимо.
 
-## Полета за UDP NAT
+### Полета за UDP NAT
 
 Вижте [Полета за UDP NAT](/configuration/shared/udp-nat/) за подробности.
 
-## Полета за свързване
+### Полета за свързване
 
 Вижте [Полета за свързване](/configuration/shared/dial/) за подробности.
 
-## Интерактивно удостоверяване
+### Интерактивно удостоверяване
 
 Използвайте `Инструменти` > `Крайни точки` в таблото на sing-box или във всеки графичен клиент на sing-box, за да удостоверите и управлявате крайната точка.
 
-## DNS
+### DNS
 
 Конфигурирайте [DNS сървър OpenConnect](/configuration/dns/server/openconnect/), за да използвате изпратените DNS настройки.

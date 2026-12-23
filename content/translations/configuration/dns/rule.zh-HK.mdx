@@ -286,13 +286,13 @@ title: DNS 規則
 (`source_port` || `source_port_range`) &&  
 `其他欄位`
 
-當規則集只包含一條未設定 `invert` 的預設規則時，其欄位會按上述邏輯視為併入外層規則；否則，會作為一個 `其他欄位` 進行匹配；不同規則集之間一律維持 OR 語義。
+當規則集只包含單一不帶 `invert` 的預設規則時，其欄位會按上述邏輯視為合併至外層規則；否則將作為 `其他欄位` 進行匹配；不同規則集之間始終保持 OR 語義。
 
 </Callout>
 
 #### inbound
 
-[入站](/configuration/inbound/)的標籤。
+[入站](/configuration/inbound/)標籤。
 
 #### ip_version
 
@@ -308,7 +308,7 @@ DNS 規則中的舊版地址篩選欄位、舊版 `strategy` DNS 規則動作選
 
 4（A DNS 查詢）或 6（AAAA DNS 查詢）。
 
-留空時不限制。
+如留空則不限制。
 
 #### query_type
 
@@ -362,31 +362,31 @@ DNS 查詢類型。值可以是整數或類型名稱字串。
 
 #### domain_keyword
 
-使用關鍵字匹配域名。
+以關鍵字匹配域名。
 
 #### domain_regex
 
-使用正則表達式匹配域名。
+以正規表達式匹配域名。
 
 #### geosite
 
 <Callout type="error" title="已在 sing-box 1.8.0 中棄用">
 
-Geosite 已棄用，並將在 sing-box 1.12.0 移除，請參閱[遷移指南](/migration/#遷移-geosite-到規則集)。
+Geosite 已棄用，並將在 sing-box 1.12.0 中移除，請參閱[遷移指南](/migration/#遷移-geosite-到規則集)。
 
 </Callout>
 
-匹配 Geosite。
+匹配 geosite。
 
 #### source_geoip
 
 <Callout type="error" title="已在 sing-box 1.8.0 中棄用">
 
-GeoIP 已棄用，並將在 sing-box 1.12.0 移除，請參閱[遷移指南](/migration/#遷移-geoip-到規則集)。
+GeoIP 已棄用，並將在 sing-box 1.12.0 中移除，請參閱[遷移指南](/migration/#遷移-geoip-到規則集)。
 
 </Callout>
 
-匹配來源 GeoIP。
+匹配來源 geoip。
 
 #### source_ip_cidr
 
@@ -394,7 +394,7 @@ GeoIP 已棄用，並將在 sing-box 1.12.0 移除，請參閱[遷移指南](/mi
 
 #### source_ip_is_private
 
-匹配非公開的來源 IP。
+匹配非公用來源 IP。
 
 #### source_port
 
@@ -416,7 +416,7 @@ GeoIP 已棄用，並將在 sing-box 1.12.0 移除，請參閱[遷移指南](/mi
 
 <Callout type="info">
 
-只支援 Linux、Windows 和 macOS。
+只支援 Linux、Windows 與 macOS。
 
 </Callout>
 
@@ -426,7 +426,7 @@ GeoIP 已棄用，並將在 sing-box 1.12.0 移除，請參閱[遷移指南](/mi
 
 <Callout type="info">
 
-只支援 Linux、Windows 和 macOS。
+只支援 Linux、Windows 與 macOS。
 
 </Callout>
 
@@ -436,11 +436,11 @@ GeoIP 已棄用，並將在 sing-box 1.12.0 移除，請參閱[遷移指南](/mi
 
 <Callout type="info">
 
-只支援 Linux、Windows 和 macOS。
+只支援 Linux、Windows 與 macOS。
 
 </Callout>
 
-使用正則表達式匹配程序路徑。
+以正規表達式匹配程序路徑。
 
 #### package_name
 
@@ -450,7 +450,7 @@ GeoIP 已棄用，並將在 sing-box 1.12.0 移除，請參閱[遷移指南](/mi
 
 <Callout type="info" title="自 sing-box 1.14.0 起" />
 
-使用正則表達式匹配 Android 套件名稱。
+以正規表達式匹配 Android 套件名稱。
 
 #### user
 
@@ -480,39 +480,39 @@ GeoIP 已棄用，並將在 sing-box 1.12.0 移除，請參閱[遷移指南](/mi
 
 <Callout type="info">
 
-只支援 Android 與 Apple 平台的圖形用戶端。
+只支援 Android 與 Apple 平台上的圖形用戶端。
 
 </Callout>
 
 匹配網絡類型。
 
-可用值：`wifi`、`cellular`、`ethernet` 和 `other`。
+可用值：`wifi`、`cellular`、`ethernet` 與 `other`。
 
 #### network_is_expensive
 
 <Callout type="info">
 
-只支援 Android 與 Apple 平台的圖形用戶端。
+只支援 Android 與 Apple 平台上的圖形用戶端。
 
 </Callout>
 
-在網絡被視為按用量收費（Android）或被視為高成本，例如流動網絡或個人熱點（Apple 平台）時匹配。
+當網絡被視為按用量收費（Android）或被視為高成本，例如流動數據或個人熱點（Apple 平台）時匹配。
 
 #### network_is_constrained
 
 <Callout type="info">
 
-只支援 Apple 平台的圖形用戶端。
+只支援 Apple 平台上的圖形用戶端。
 
 </Callout>
 
-在網絡處於低數據模式時匹配。
+當網絡處於低數據模式時匹配。
 
 #### interface_address
 
 <Callout type="info">
 
-只支援 Linux、Windows 和 macOS。
+只支援 Linux、Windows 與 macOS。
 
 </Callout>
 
@@ -522,25 +522,31 @@ GeoIP 已棄用，並將在 sing-box 1.12.0 移除，請參閱[遷移指南](/mi
 
 <Callout type="info">
 
-只支援 Android 與 Apple 平台的圖形用戶端。
+只支援 Android 與 Apple 平台上的圖形用戶端。
 
 </Callout>
 
-匹配網絡介面（值與 `network_type` 相同）的地址。
+匹配網絡介面（可用值與 `network_type` 相同）的地址。
 
 #### default_interface_address
 
 <Callout type="info">
 
-只支援 Linux、Windows 和 macOS。
+只支援 Linux、Windows 與 macOS。
 
 </Callout>
 
-匹配預設介面地址。
+匹配預設介面的地址。
 
 #### gateway_mac_address
 
 <Callout type="info" title="自 sing-box 1.15.0 起" />
+
+<Callout type="info">
+
+只支援 Linux、Windows 與 macOS。
+
+</Callout>
 
 匹配預設閘道的 MAC 地址。
 
@@ -550,7 +556,7 @@ GeoIP 已棄用，並將在 sing-box 1.12.0 移除，請參閱[遷移指南](/mi
 
 <Callout type="info">
 
-只支援 Linux、macOS，或 Android 與 macOS 上的圖形用戶端。設定方法請參閱[鄰居解析](/configuration/shared/neighbor/)。
+只支援 Linux、macOS，或 Android 與 macOS 上的圖形用戶端。設定方式請參閱[鄰居解析](/configuration/shared/neighbor/)。
 
 </Callout>
 
@@ -562,11 +568,11 @@ GeoIP 已棄用，並將在 sing-box 1.12.0 移除，請參閱[遷移指南](/mi
 
 <Callout type="info">
 
-只支援 Linux、macOS，或 Android 與 macOS 上的圖形用戶端。設定方法請參閱[鄰居解析](/configuration/shared/neighbor/)。
+只支援 Linux、macOS，或 Android 與 macOS 上的圖形用戶端。設定方式請參閱[鄰居解析](/configuration/shared/neighbor/)。
 
 </Callout>
 
-匹配來源裝置在 DHCP 租約中的主機名稱。
+匹配 DHCP 租約中的來源裝置主機名稱。
 
 #### preferred_by
 
@@ -628,7 +634,7 @@ GeoIP 已棄用，並將在 sing-box 1.12.0 移除，請參閱[遷移指南](/mi
 
 </Callout>
 
-匹配 WiFi SSID。
+匹配 Wi-Fi SSID。
 
 #### wifi_bssid
 
@@ -638,7 +644,7 @@ GeoIP 已棄用，並將在 sing-box 1.12.0 移除，請參閱[遷移指南](/mi
 
 </Callout>
 
-匹配 WiFi BSSID。
+匹配 Wi-Fi BSSID。
 
 #### rule_set
 
@@ -648,7 +654,7 @@ GeoIP 已棄用，並將在 sing-box 1.12.0 移除，請參閱[遷移指南](/mi
 
 <Callout type="error" title="已在 sing-box 1.10.0 中棄用">
 
-`rule_set_ipcidr_match_source` 已重新命名為 `rule_set_ip_cidr_match_source`，並將在 sing-box 1.11.0 移除。
+`rule_set_ipcidr_match_source` 已重新命名為 `rule_set_ip_cidr_match_source`，並將在 sing-box 1.11.0 中移除。
 
 </Callout>
 

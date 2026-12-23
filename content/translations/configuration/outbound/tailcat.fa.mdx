@@ -65,9 +65,33 @@ title: Tailcat
 
 #### derp_servers
 
-سرورهای DERP سفارشی؛ [derp_servers](/configuration/inbound/tailcat/#derp_servers) را در ورودی Tailcat ببینید.
+سرورهای DERP سفارشی.
 
-با `derp_map_url` و `derp_region` تداخل دارد.
+قالب شیء:
+
+```json
+{
+  "server": "",
+  "server_port": 0,
+  "stun_port": 0,
+  "tls": {}
+}
+```
+
+فیلدهای شیء:
+
+- `server`: **الزامی** آدرس سرور DERP.
+- `server_port`: پورت سرور DERP. به‌طور پیش‌فرض از `443` استفاده می‌شود.
+- `stun_port`: پورت سرور STUN. به‌طور پیش‌فرض از `3478` استفاده می‌شود.
+- `tls`: [TLS](/configuration/shared/tls/#outbound)
+
+تنظیم مقدار آرایه به رشتهٔ `__SERVER__` معادل پیکربندی زیر است:
+
+```json
+{ "server": __SERVER__ }
+```
+
+با `derp_map_url`، `derp_region` و `http_client` تداخل دارد.
 
 #### http_client
 

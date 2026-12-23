@@ -6,7 +6,7 @@ title: IKEv2 Sunucusu
 
 `ikev2-server` uç noktası bir IKEv2/IPsec ([RFC 7296](https://datatracker.ietf.org/doc/html/rfc7296)) sunucusudur.
 
-## Yapı [#structure]
+### Yapı [#structure]
 
 ```json
 {
@@ -56,7 +56,7 @@ title: IKEv2 Sunucusu
 }
 ```
 
-## Listen alanları [#listen-fields]
+### Listen alanları [#listen-fields]
 
 Ayrıntılar için [Listen alanları](/configuration/shared/listen/) bölümüne bakın. `udp_timeout`, aşağıdaki [UDP NAT alanları](#udp-nat-fields) bölümünün bir parçasıdır.
 
@@ -75,55 +75,49 @@ Set-VpnConnectionIPsecConfiguration -ConnectionName <name> -AuthenticationTransf
 
 </Callout>
 
-## Alanlar [#fields]
+### Alanlar [#fields]
 
-### nat_traversal_port
+#### nat_traversal_port
 
-NAT geçişi için UDP bağlantı noktası ([RFC 3948](https://datatracker.ietf.org/doc/html/rfc3948)).
+NAT geçişi için UDP bağlantı noktası.
 
 Varsayılan olarak `4500` kullanılır.
 
 `listen_port` değerine eşitse yalnızca bu bağlantı noktası kullanılır ve istemcilerin ilk iletiden itibaren NAT geçişi çerçevelemesini kullanması gerekir.
 
-### tcp_encapsulation
+#### tcp_encapsulation
 
-TCP üzerinden bağlantıları da kabul eder ([RFC 9329](https://datatracker.ietf.org/doc/html/rfc9329)).
+TCP üzerinden bağlantıları da kabul eder.
 
-### tcp_port
+#### tcp_port
 
 `tcp_encapsulation` için TCP bağlantı noktası.
 
 Varsayılan olarak `4500` kullanılır.
 
-### local_id
+#### local_id
 
 Sunucunun IKE kimliği; biçim için IKEv2 istemcisinin [local_id](/configuration/endpoint/ikev2-client/#local_id) alanına bakın.
 
-Varsayılan olarak sertifika kimliği kullanılır.
+Varsayılan olarak bir kimlik otomatik seçilir.
 
-Sertifika olmadan istemcinin bağlandığı yerel adres varsayılan olarak kullanılır.
-
-Sertifika ile sertifikayla eşleşmelidir.
-
-Uzak kimlik belirten istemciler bu değeri kullanmalıdır.
-
-### certificate
+#### certificate
 
 PEM biçiminde sunucu sertifika zinciri satır dizisi.
 
-### certificate_path
+#### certificate_path
 
 PEM biçiminde sunucu sertifika zinciri yolu.
 
-### key
+#### key
 
 PEM biçiminde sunucu özel anahtarı satır dizisi.
 
-### key_path
+#### key_path
 
 PEM biçiminde sunucu özel anahtarı yolu.
 
-### certificate_provider
+#### certificate_provider
 
 Bir dize veya nesne.
 
@@ -133,27 +127,23 @@ Nesne olduğunda satır içi sertifika sağlayıcı. Kullanılabilir türler ve 
 
 `certificate`, `certificate_path`, `key` ve `key_path` ile çakışır.
 
-Sertifika, sunucu adı olarak istemcinin talep ettiği alan adı kimliği (`remote_id`) ile istenir.
-İstemci bir kimlik talep etmediğinde veya alan adı olmayan bir kimlik talep ettiğinde sunucu adı boş olur;
-bu nedenle sağlayıcının sunucu adı olmadan da sertifika sunabilmesi gerekir, örneğin ACME sağlayıcısının [default_server_name](/configuration/shared/certificate-provider/acme/#default_server_name) alanı.
-
-### pre_shared_key
+#### pre_shared_key
 
 Bu önceden paylaşılan anahtarla kimlik doğrulaması yapan istemcileri kabul eder.
 
 `pre_shared_key`, `users`, `client_certificate` veya `client_certificate_path` ve `eap_tls` seçeneklerinden en az biri ayarlanmalıdır.
 
-### users
+#### users
 
 EAP-MSCHAPv2 kullanıcılarını kabul eder.
 
 Sunucu sertifikası gerektirir.
 
-### users.address
+#### users.address
 
 Kullanıcıya ayrılmış, [address](#address) içindeki IP öneklerinin listesi.
 
-### client_certificate
+#### client_certificate
 
 İstemci sertifikalarını doğrulamak için PEM biçiminde güvenilen CA sertifikası satır dizisi.
 
@@ -161,11 +151,11 @@ IKEv2 sertifika kimlik doğrulamasıyla doğrulanan istemcileri kabul eder.
 
 Sunucu sertifikası gerektirir.
 
-### client_certificate_path
+#### client_certificate_path
 
 İstemci sertifikalarını doğrulamak için PEM biçiminde güvenilen CA sertifikalarının yolu.
 
-### eap_tls
+#### eap_tls
 
 EAP-TLS ile kimlik doğrulaması yapan istemcileri kabul eder.
 
@@ -173,50 +163,56 @@ Sunucu sertifikası iç TLS sunucu sertifikası olarak kullanılır.
 
 EAP-TLS istemci sertifikalarını doğrulamak için `eap_tls.client_certificate` veya `eap_tls.client_certificate_path` alanlarından birini ayarlayın.
 
-#### client_certificate
+#### eap_tls.client_certificate
 
 İstemci sertifikalarını doğrulamak için PEM biçiminde güvenilen CA sertifikası satır dizisi.
 
-#### client_certificate_path
+#### eap_tls.client_certificate_path
 
 İstemci sertifikalarını doğrulamak için PEM biçiminde güvenilen CA sertifikalarının yolu.
 
-### ike_proposals
+#### ike_proposals
 
 strongSwan biçiminde IKE SA önerileri.
 
 Daha eski eşler için IKE ve ESP önerileri `sha1` ve `modp1024` değerlerini destekler. IKE önerileri `prfsha1` değerini de destekler. Bu algoritmalar varsayılan olarak devre dışıdır.
 
-`post_quantum` ile birlikte kullanılamaz.
+`post_quantum` ile çakışır.
 
-### esp_proposals
+#### esp_proposals
 
 strongSwan biçiminde ESP (Child SA) önerileri. Bu önerilerdeki anahtar değişimi yöntemleri Child SA yeniden anahtarlanırken uygulanır.
 
-### post_quantum
+#### post_quantum
 
-IKE SA için ek anahtar değişimi olarak ML-KEM kullanır ([RFC 9370](https://datatracker.ietf.org/doc/html/rfc9370)).
+IKE SA için ek anahtar değişimi olarak ML-KEM kullanır.
 
 | Değer       | Davranış |
 |-------------|----------|
 | `preferred` | Hibrit anahtar değişimini tercih eder ve klasik anahtar değişimine izin verir. |
 | `required`  | Hibrit anahtar değişimini zorunlu kılar. |
 
-Varsayılan olarak devre dışıdır. Bu ayar ESP önerilerini değiştirmez.
+Varsayılan olarak devre dışıdır.
 
-### dpd_interval
+#### dpd_interval
 
-Eşi yoklamadan önceki boşta kalma aralığı. Varsayılan olarak `2m` kullanılır.
+Eşi yoklamadan önceki boşta kalma aralığı.
 
-### ike_lifetime
+Varsayılan olarak `2m` kullanılır.
 
-Bir IKE SA’nın en uzun ömrü. Varsayılan olarak `4h` kullanılır.
+#### ike_lifetime
 
-### child_lifetime
+Bir IKE SA’nın en uzun ömrü.
 
-Bir Child SA’nın en uzun ömrü. Varsayılan olarak `2h` kullanılır.
+Varsayılan olarak `4h` kullanılır.
 
-### address
+#### child_lifetime
+
+Bir Child SA’nın en uzun ömrü.
+
+Varsayılan olarak `2h` kullanılır.
+
+#### address
 
 **Zorunlu**
 
@@ -224,7 +220,7 @@ Tünel ağının IP öneklerinin listesi.
 
 Önek adresi sunucunun kendisi tarafından kullanılır, önekteki diğer adresler istemcilere atanır.
 
-### advertise_routes
+#### advertise_routes
 
 Tünel ağına ek olarak istemcilere duyurulacak IP öneklerinin listesi.
 
@@ -232,45 +228,38 @@ Tünel ağına ek olarak istemcilere duyurulacak IP öneklerinin listesi.
 
 Varsayılan olarak tüm adresler duyurulur.
 
-### dns
+#### dns
 
 İstemcilere gönderilecek DNS sunucu adresleri.
 
-### split_dns_domains
+#### split_dns_domains
 
-İstemcilere gönderilecek bölünmüş DNS (split DNS) alan adlarının listesi ([RFC 8598](https://datatracker.ietf.org/doc/html/rfc8598)).
+İstemcilere gönderilecek bölünmüş DNS (split DNS) alan adlarının listesi.
 
 Bu alan adları altındaki adlar gönderilen DNS sunucularıyla çözümlenir.
 
 `dns` gerektirir.
 
-### system
+#### system
 
 Sistem arayüzünü kullanır.
 
 Ayrıcalık gerektirir ve mevcut sistem arayüzleriyle çakışmamalıdır.
 
-Uç nokta, arayüz adreslerini ve MTU değerini yapılandırır ancak işletim sistemi yönlendirmelerini
-veya DNS ayarlarını yüklemez.
-
 Devre dışı bırakılırsa sing-box dahili ağ yığınını kullanır.
 
-### name
+#### name
 
 Sistem arayüzü için özel arayüz adı.
 
 Varsayılan olarak otomatik oluşturulan bir `ikev2` arayüz adı kullanılır.
 
-### mtu
+#### mtu
 
 Tünel MTU değeri.
 
-Ayarlandığında 1500 baytlık bir yol taşıyamasa bile (örneğin jumbo-frame bağlantılarda) kullanılır.
-
 Varsayılan olarak 1500 baytlık bir yola sığan en büyük MTU kullanılır.
 
-Her iki durumda da bir istemci için daha küçük bir yol MTU’su algılandığında yalnızca o istemci için düşürülür.
-
-## UDP NAT alanları [#udp-nat-fields]
+### UDP NAT alanları [#udp-nat-fields]
 
 Ayrıntılar için [UDP NAT alanları](/configuration/shared/udp-nat/) bölümüne bakın.

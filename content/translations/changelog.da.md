@@ -8,6 +8,7 @@ title: Ændringslog
 * Tilføjet brugerdefinerede DERP-indstillinger og separate dialer-indstillinger for Tailscale-slutpunktet **2**
 * Tilføjet ruteautorisation pr. bruger til MASQUE-serveren **3**
 * Tilføjet understøttelse af F5 SAML-godkendelse i OpenConnect **4**
+* Opdateret indstillinger for MASQUE-klienten og Tailcat **5**
 * Fejlrettelser og forbedringer
 
 **1**:
@@ -29,6 +30,12 @@ Referencer til udgående forbindelser og slutpunkter (såsom `outbound`, `final`
 **4**:
 
 Slutpunktet [OpenConnect-klient](/configuration/endpoint/openconnect/#external_auth_disabled) understøtter nu SAML-godkendelse for F5 VPN-servere via de grafiske sing-box-klienter og `sing-box api`.
+
+**5**:
+
+`capsule_include_context_id` i [MASQUE-klient](/configuration/endpoint/masque-client/) er erstattet af [`disable_capsule_context_id`](/configuration/endpoint/masque-client/#disable_capsule_context_id).
+
+`derp_servers` i [Tailcat](/configuration/inbound/tailcat/#derp_servers) bruger nu `server`, `server_port` og `tls` i stedet for `host`, `derp_port` og `cert_name`. `ipv4` og `ipv6` er fjernet.
 
 #### 1.14.11
 
@@ -300,7 +307,7 @@ DERP-tjenesten kan verificere Tailcat-klienter med de nye indstillinger `verify_
 
 Fra og med 1.15.0 bruger sing-tun sin egen TCP/IP-stak. Den giver markant højere maksimal ydeevne, bedre energieffektivitet og lavere hukommelsesforbrug end alle tidligere implementeringer. Fjern indstillingen `stack` for at bruge den.
 
-Indstillingen `stack` er forældet og fjernes i sing-box 1.17.0. Se [Migrering](/migration/#migrer-tun-stak-migrate-tun-stack).
+Indstillingen `stack` er forældet og fjernes i sing-box 1.17.0. Se [Migrering](/migration/#migrate-tun-stack).
 
 #### 1.15.0-alpha.1
 
@@ -383,7 +390,7 @@ Vigtige ændringer siden 1.13
 
 Klienterne til Apple-platforme er flyttet til en ny Apple-udviklerkonto. Klienterne til iOS og tvOS er igen tilgængelige i App Store under navnet sing-box MT. Hvis du bruger den tidligere App Store-version (sing-box VT), skal du installere den nye app.
 
-På grund af begrænsninger i appens rettigheder er SFM ikke længere tilgængelig i App Store til macOS. Brug i stedet [den selvstændige version](/clients/apple/#download-selvstændig-version-til-macos-download-macos-standalone-version). Profiler og indstillinger fra den tidligere app overføres ikke. Se [Migrering](/migration/#migrer-data-for-den-selvstændige-macos-klient-migrate-the-macos-standalone-client-data).
+På grund af begrænsninger i appens rettigheder er SFM ikke længere tilgængelig i App Store til macOS. Brug i stedet [den selvstændige version](/clients/apple/#download-macos-standalone-version). Profiler og indstillinger fra den tidligere app overføres ikke. Se [Migrering](/migration/#migrate-the-macos-standalone-client-data).
 
 **2**:
 
@@ -415,7 +422,7 @@ Typen [`unshare`](/configuration/network-namespace/unshare/) opretter navneområ
 
 **7**:
 
-Den nye [sing-box API-tjeneste](/configuration/service/api/) er en gRPC-server til overvågning og styring af den kørende sing-box-instans. Den stiller samme grænseflade til rådighed, som de grafiske klienter bruger lokalt. Den giver adgang til tjenestestatus, logge, grupper af udgående forbindelser (valg og URL-test), Clash-tilstand, forbindelsessporing og værktøjer som test af netværkskvalitet, STUN-test og Tailscale-handlinger. Med indstillingen [`dashboard`](/configuration/service/api/#dashboard) kan den også hente, opdatere og udstille [sing-box-dashboard](/configuration/service/api/#dashboard) direkte på den adresse, den lytter på.
+Den nye [sing-box API-tjeneste](/configuration/service/api/) er en gRPC-server til overvågning og styring af den kørende sing-box-instans. Den stiller samme grænseflade til rådighed, som de grafiske klienter bruger lokalt. Den giver adgang til tjenestestatus, logge, grupper af udgående forbindelser (valg og URL-test), Clash-tilstand, forbindelsessporing og værktøjer som test af netværkskvalitet, STUN-test og Tailscale-handlinger. Med indstillingen [`dashboard`](/configuration/service/api/#dashboard) kan den også hente, opdatere og udstille [sing-box-dashboard](https://github.com/SagerNet/sing-box-dashboard) direkte på den adresse, den lytter på.
 
 De grafiske klienter kan fjernstyre sing-box-instanser, der kører API-tjenesten. [sing-box Dashboard](https://github.com/SagerNet/sing-box-dashboard) er en ny webklient til API-tjenesten, der giver stort set samme oplevelse som de grafiske klienter. Der findes en offentlig instans på <http://sing-box-dashboard.sagernet.org> (genvej via dash.sing-box.app).
 
@@ -443,11 +450,11 @@ Felterne til svarmatchning ([`response_rcode`](/configuration/dns/rule/#response
 
 `evaluate` kan tildele hvert svar et `tag`, så flere evaluerede svar kan gemmes samtidig og vælges med `match_response`-regler med tags. Med det nye felt [`race`](/configuration/dns/rule_action/#race) kan regler, der afhænger af svar, konkurrere parallelt. Den første regel, der matcher, træder i kraft, og de resterende forespørgsler annulleres. Indstillingen `speculative` kan starte `evaluate`- og `route`-forespørgsler, mens de konkurrerende regler stadig afventer svar.
 
-De ældre felter til adressefiltrering i DNS-regler (`ip_cidr` og `ip_is_private` uden `match_response`), den ældre indstilling `strategy` for DNS-regelhandlinger og det ældre DNS-regelelement `rule_set_ip_cidr_accept_empty` er dermed forældede. Alle tre fjernes i sing-box 1.16.0. Se [Migrering](/migration/#migrer-adressefilterfelter-til-svarmatchning-migrate-address-filter-fields-to-response-matching).
+De ældre felter til adressefiltrering i DNS-regler (`ip_cidr` og `ip_is_private` uden `match_response`), den ældre indstilling `strategy` for DNS-regelhandlinger og det ældre DNS-regelelement `rule_set_ip_cidr_accept_empty` er dermed forældede. Alle tre fjernes i sing-box 1.16.0. Se [Migrering](/migration/#migrate-address-filter-fields-to-response-matching).
 
 **13**:
 
-`ip_version` og `query_type` i DNS-regler samt `query_type` i de regelsæt, der henvises til, anvendes nu ved hver evaluering af DNS-regler. Det gælder også interne domæneopslag uden en bestemt DNS-server som mål (f.eks. routingregelhandlingen `resolve` uden angivelse af `server`). Disse felter kan ikke længere kombineres med de ældre DNS-felter, der er markeret som forældede i **12**, i samme DNS-konfiguration. Sådanne konfigurationer afvises ved start. Se [Migrering](/migration/#adfærdsændringer-for-ip_version-og-query_type-i-dns-regler-ip_version-and-query_type-behavior-changes-in-dns-rules).
+`ip_version` og `query_type` i DNS-regler samt `query_type` i de regelsæt, der henvises til, anvendes nu ved hver evaluering af DNS-regler. Det gælder også interne domæneopslag uden en bestemt DNS-server som mål (f.eks. routingregelhandlingen `resolve` uden angivelse af `server`). Disse felter kan ikke længere kombineres med de ældre DNS-felter, der er markeret som forældede i **12**, i samme DNS-konfiguration. Sådanne konfigurationer afvises ved start. Se [Migrering](/migration/#ip_version-and-query_type-behavior-changes-in-dns-rules).
 
 **14**:
 
@@ -457,7 +464,7 @@ Matchning af regelsæt er altid blevet beskrevet som en sammenlægning, hvor fel
 
 Optimistisk DNS-cache returnerer straks et udløbet svar fra cachen og opdaterer det i baggrunden. Det forkorter de længste svartider ved gentagne forespørgsler. Aktivér funktionen med [`optimistic`](/configuration/dns/#optimistic) i DNS-indstillingerne. Med den nye cachefilindstilling [`store_dns`](/configuration/experimental/cache-file/#store_dns) kan du bevare cachen på tværs af genstarter. Feltet [`disable_optimistic_cache`](/configuration/dns/rule_action/#disable_optimistic_cache) kan også angives for den enkelte forespørgsel i DNS-regelhandlinger og routingregelhandlingen `resolve`.
 
-DNS-indstillingen `independent_cache` og cachefilindstillingen `store_rdrc` (erstattet af `store_dns`) er dermed forældede. Begge fjernes i sing-box 1.16.0. Se [Migrering](/migration/#migrer-uafhængig-dns-cache-migrate-independent-dns-cache).
+DNS-indstillingen `independent_cache` og cachefilindstillingen `store_rdrc` (erstattet af `store_dns`) er dermed forældede. Begge fjernes i sing-box 1.16.0. Se [Migrering](/migration/#migrate-independent-dns-cache).
 
 **16**:
 
@@ -503,7 +510,7 @@ Felterne `recv_window_conn`, `recv_window`, `recv_window_client`, `max_conn_clie
 
 **24**:
 
-De indlejrede ACME-indstillinger i TLS er forældede og erstattet af systemet med [certifikatudbydere](/configuration/shared/certificate-provider/), som det nye TLS-felt [`certificate_provider`](/configuration/shared/tls/#certificate_provider) henviser til. [ACME](/configuration/shared/certificate-provider/acme/)-udbyderen har fået indstillingerne `account_key`, `key_type`, `profile` (inklusive certifikater til IP-adresser) og `http_client`, og udbydere af [DNS-01-udfordringer](/configuration/shared/dns01_challenge/) har fået indstillingerne `ttl`, `propagation_delay`, `propagation_timeout`, `resolvers` og `override_domain`. Se [Migrering](/migration/#migrer-indlejret-acme-til-certifikatudbyder-migrate-inline-acme-to-certificate-provider).
+De indlejrede ACME-indstillinger i TLS er forældede og erstattet af systemet med [certifikatudbydere](/configuration/shared/certificate-provider/), som det nye TLS-felt [`certificate_provider`](/configuration/shared/tls/#certificate_provider) henviser til. [ACME](/configuration/shared/certificate-provider/acme/)-udbyderen har fået indstillingerne `account_key`, `key_type`, `profile` (inklusive certifikater til IP-adresser) og `http_client`, og udbydere af [DNS-01-udfordringer](/configuration/shared/dns01_challenge/) har fået indstillingerne `ttl`, `propagation_delay`, `propagation_timeout`, `resolvers` og `override_domain`. Se [Migrering](/migration/#migrate-inline-acme-to-certificate-provider).
 
 **25**:
 
@@ -572,7 +579,7 @@ Af hensyn til vedligeholdelsen kræver kompilering af sing-box 1.14.0 mindst Go 
 
 **1**:
 
-Profiler og indstillinger overføres ikke til den selvstændige macOS-klient. Se [Migrering](/migration/#migrer-data-for-den-selvstændige-macos-klient-migrate-the-macos-standalone-client-data).
+Profiler og indstillinger overføres ikke til den selvstændige macOS-klient. Se [Migrering](/migration/#migrate-the-macos-standalone-client-data).
 
 #### 1.14.0-rc.1
 
@@ -850,7 +857,7 @@ Der er nu en ny version af iOS-klienten [sing-box for Apple](/clients/apple/) ti
 
 **1**:
 
-Med den nye indstilling [`dashboard`](/configuration/service/api/#dashboard) kan [sing-box API-tjenesten](/configuration/service/api/) nu hente, opdatere og udstille [sing-box-dashboard](/configuration/service/api/#dashboard) direkte på den adresse, den lytter på.
+Med den nye indstilling [`dashboard`](/configuration/service/api/#dashboard) kan [sing-box API-tjenesten](/configuration/service/api/) nu hente, opdatere og udstille [sing-box-dashboard](https://github.com/SagerNet/sing-box-dashboard) direkte på den adresse, den lytter på.
 
 **2**:
 
@@ -912,7 +919,7 @@ Tilføjet `gecko` som ny metode til sløring af QUIC-trafik for [indgående](/co
 
 **1**:
 
-Feltet `control_http_client`, der blev indført for [Tailscale](/configuration/endpoint/tailscale/)-slutpunkter i `1.14.0-alpha.13`, er fjernet, og [opkaldsfelterne](/configuration/endpoint/tailscale/#dial-felter-dial-fields) er ikke længere markeret som forældede.
+Feltet `control_http_client`, der blev indført for [Tailscale](/configuration/endpoint/tailscale/)-slutpunkter i `1.14.0-alpha.13`, er fjernet, og [opkaldsfelterne](/configuration/endpoint/tailscale/#dial-fields) er ikke længere markeret som forældede.
 
 #### 1.13.12
 
@@ -1071,7 +1078,7 @@ Tilføjet felterne [`spoof`](/configuration/shared/tls/#spoof) og [`spoof_method
 
 Optimistisk DNS-cache returnerer straks et udløbet svar fra cachen og opdaterer det i baggrunden. Det forkorter de længste svartider ved gentagne forespørgsler. Aktivér funktionen med [`optimistic`](/configuration/dns/#optimistic) i DNS-indstillingerne. Med den nye cachefilindstilling [`store_dns`](/configuration/experimental/cache-file/#store_dns) kan du bevare cachen på tværs af genstarter. Feltet [`disable_optimistic_cache`](/configuration/dns/rule_action/#disable_optimistic_cache) kan også angives for den enkelte forespørgsel i DNS-regelhandlinger og routingregelhandlingen `resolve`.
 
-DNS-indstillingen `independent_cache` og cachefilindstillingen `store_rdrc` (erstattet af `store_dns`) er dermed forældede. Begge fjernes i sing-box 1.16.0. Se [Migrering](/migration/#migrer-uafhængig-dns-cache-migrate-independent-dns-cache).
+DNS-indstillingen `independent_cache` og cachefilindstillingen `store_rdrc` (erstattet af `store_dns`) er dermed forældede. Begge fjernes i sing-box 1.16.0. Se [Migrering](/migration/#migrate-independent-dns-cache).
 
 #### 1.14.0-alpha.10
 
@@ -1085,11 +1092,11 @@ DNS-indstillingen `independent_cache` og cachefilindstillingen `store_rdrc` (ers
 
 Felterne til svarmatchning ([`response_rcode`](/configuration/dns/rule/#response_rcode), [`response_answer`](/configuration/dns/rule/#response_answer), [`response_ns`](/configuration/dns/rule/#response_ns) og [`response_extra`](/configuration/dns/rule/#response_extra)) matcher det evaluerede DNS-svar. Det nye felt [`match_response`](/configuration/dns/rule/#match_response) styrer, om de anvendes, og en forudgående DNS-regelhandling af typen [`evaluate`](/configuration/dns/rule_action/#evaluate) udfylder dem. En [`respond`](/configuration/dns/rule_action/#respond)-handling kan også returnere det evaluerede svar direkte.
 
-De ældre felter til adressefiltrering i DNS-regler (`ip_cidr` og `ip_is_private` uden `match_response`), den ældre indstilling `strategy` for DNS-regelhandlinger og det ældre DNS-regelelement `rule_set_ip_cidr_accept_empty` er dermed forældede. Alle tre fjernes i sing-box 1.16.0. Se [Migrering](/migration/#migrer-adressefilterfelter-til-svarmatchning-migrate-address-filter-fields-to-response-matching).
+De ældre felter til adressefiltrering i DNS-regler (`ip_cidr` og `ip_is_private` uden `match_response`), den ældre indstilling `strategy` for DNS-regelhandlinger og det ældre DNS-regelelement `rule_set_ip_cidr_accept_empty` er dermed forældede. Alle tre fjernes i sing-box 1.16.0. Se [Migrering](/migration/#migrate-address-filter-fields-to-response-matching).
 
 **2**:
 
-`ip_version` og `query_type` i DNS-regler samt `query_type` i de regelsæt, der henvises til, anvendes nu ved hver evaluering af DNS-regler. Det gælder også interne domæneopslag uden en bestemt DNS-server som mål (f.eks. routingregelhandlingen `resolve` uden angivelse af `server`). Disse felter kan ikke længere kombineres med de ældre DNS-felter, der er markeret som forældede i **1**, i samme DNS-konfiguration. Sådanne konfigurationer afvises ved start. Se [Migrering](/migration/#adfærdsændringer-for-ip_version-og-query_type-i-dns-regler-ip_version-and-query_type-behavior-changes-in-dns-rules).
+`ip_version` og `query_type` i DNS-regler samt `query_type` i de regelsæt, der henvises til, anvendes nu ved hver evaluering af DNS-regler. Det gælder også interne domæneopslag uden en bestemt DNS-server som mål (f.eks. routingregelhandlingen `resolve` uden angivelse af `server`). Disse felter kan ikke længere kombineres med de ældre DNS-felter, der er markeret som forældede i **1**, i samme DNS-konfiguration. Sådanne konfigurationer afvises ved start. Se [Migrering](/migration/#ip_version-and-query_type-behavior-changes-in-dns-rules).
 
 **3**:
 
@@ -1137,7 +1144,7 @@ Se [Indgående Hysteria2](/configuration/inbound/hysteria2/#bbr_profile) og [Udg
 
 **1**:
 
-Se [Certifikatudbyder](/configuration/shared/certificate-provider/) og [Migrering](/migration/#migrer-indlejret-acme-til-certifikatudbyder-migrate-inline-acme-to-certificate-provider).
+Se [Certifikatudbyder](/configuration/shared/certificate-provider/) og [Migrering](/migration/#migrate-inline-acme-to-certificate-provider).
 
 **2**:
 
@@ -1801,7 +1808,7 @@ DNS-serverne er omstruktureret, så de yder bedre og er lettere at skalere.
 
 Se [DNS-server](/configuration/dns/server/).
 
-Se [Migrer til de nye DNS-serverformater](/migration/#migrer-til-nye-dns-serverformater-migrate-to-new-dns-server-formats) for at få hjælp til migrering.
+Se [Migrer til de nye DNS-serverformater](/migration/#migrate-to-new-dns-server-formats) for at få hjælp til migrering.
 
 Understøttelsen af de gamle formater fjernes i sing-box 1.14.0.
 
@@ -1811,7 +1818,7 @@ De ældre DNS-regler med `outbound` er forældede og kan erstattes af den nye in
 
 Se [Opkaldsfelter](/configuration/shared/dial/#domain_resolver) og [Routing](/configuration/route/#default_domain_resolver).
 
-Se [Migrer DNS-regelelementer for udgående forbindelser til domæneopslag](/migration/#migrer-udgående-dns-regelelementer-til-domæneresolver-migrate-outbound-dns-rule-items-to-domain-resolver) for at få hjælp til migrering.
+Se [Migrer DNS-regelelementer for udgående forbindelser til domæneopslag](/migration/#migrate-outbound-dns-rule-items-to-domain-resolver) for at få hjælp til migrering.
 
 **3**:
 
@@ -2245,7 +2252,7 @@ DNS-serverne er omstruktureret, så de yder bedre og er lettere at skalere.
 
 Se [DNS-server](/configuration/dns/server/).
 
-Se [Migrer til de nye DNS-serverformater](/migration/#migrer-til-nye-dns-serverformater-migrate-to-new-dns-server-formats) for at få hjælp til migrering.
+Se [Migrer til de nye DNS-serverformater](/migration/#migrate-to-new-dns-server-formats) for at få hjælp til migrering.
 
 Understøttelsen af de gamle formater fjernes i sing-box 1.14.0.
 
@@ -2255,7 +2262,7 @@ De ældre DNS-regler med `outbound` er forældede og kan erstattes af den nye in
 
 Se [Opkaldsfelter](/configuration/shared/dial/#domain_resolver) og [Routing](/configuration/route/#default_domain_resolver).
 
-Se [Migrer DNS-regelelementer for udgående forbindelser til domæneopslag](/migration/#migrer-udgående-dns-regelelementer-til-domæneresolver-migrate-outbound-dns-rule-items-to-domain-resolver) for at få hjælp til migrering.
+Se [Migrer DNS-regelelementer for udgående forbindelser til domæneopslag](/migration/#migrate-outbound-dns-rule-items-to-domain-resolver) for at få hjælp til migrering.
 
 **3**:
 
@@ -2303,7 +2310,7 @@ De nye regelhandlinger erstatter ældre felter for indgående forbindelser og s�
 
 Se [Regel](/configuration/route/rule/), [Regelhandling](/configuration/route/rule_action/), [DNS-regel](/configuration/dns/rule/) og [DNS-regelhandling](/configuration/dns/rule_action/).
 
-Se [Migrer ældre særlige udgående forbindelser til regelhandlinger](/migration/#migrer-ældre-særlige-outbounds-til-regelhandlinger-migrate-legacy-special-outbounds-to-rule-actions), [Migrer ældre felter for indgående forbindelser til regelhandlinger](/migration/#migrer-ældre-inbound-felter-til-regelhandlinger-migrate-legacy-inbound-fields-to-rule-actions) og [Migrer ældre DNS-routingindstillinger til regelhandlinger](https://github.com/SagerNet/sing-box/blob/05ea0ca00effea4a8e58acdc6c239e153218acfe/docs/migration.md#migrate-legacy-dns-route-options-to-rule-actions) for at få hjælp til migrering.
+Se [Migrer ældre særlige udgående forbindelser til regelhandlinger](/migration/#migrate-legacy-special-outbounds-to-rule-actions), [Migrer ældre felter for indgående forbindelser til regelhandlinger](/migration/#migrate-legacy-inbound-fields-to-rule-actions) og [Migrer ældre DNS-routingindstillinger til regelhandlinger](https://github.com/SagerNet/sing-box/blob/05ea0ca00effea4a8e58acdc6c239e153218acfe/docs/migration.md#migrate-legacy-dns-route-options-to-rule-actions) for at få hjælp til migrering.
 
 **2**:
 
@@ -2343,19 +2350,19 @@ Se [DNS](/configuration/dns/#cache_capacity).
 
 **8**:
 
-Se [Regelhandling](/configuration/route/rule_action/#override_address) og [Migrer felter til tilsidesættelse af destinationen til routingindstillinger](/migration/#migrer-felter-til-tilsidesættelse-af-destination-til-routingindstillinger-migrate-destination-override-fields-to-route-options).
+Se [Regelhandling](/configuration/route/rule_action/#override_address) og [Migrer felter til tilsidesættelse af destinationen til routingindstillinger](/migration/#migrate-destination-override-fields-to-route-options).
 
 **9**:
 
 Det nye WireGuard-slutpunkt kombinerer funktionerne til indgående og udgående trafik. Den gamle udgående forbindelse fjernes i sing-box 1.13.0.
 
-Se [Slutpunkt](/configuration/endpoint/), [WireGuard-slutpunkt](/configuration/endpoint/wireguard/) og [Migrer felter for udgående WireGuard-forbindelser til routingindstillinger](/migration/#migrer-wireguard-outbound-til-slutpunkt-migrate-wireguard-outbound-to-endpoint).
+Se [Slutpunkt](/configuration/endpoint/), [WireGuard-slutpunkt](/configuration/endpoint/wireguard/) og [Migrer felter for udgående WireGuard-forbindelser til routingindstillinger](/migration/#migrate-wireguard-outbound-to-endpoint).
 
 **10**:
 
 GSO aktiveres automatisk for udgående WireGuard-forbindelser og WireGuard-slutpunkter, når funktionen er tilgængelig. Se [Udgående WireGuard](/configuration/outbound/wireguard/#gso).
 
-GSO er fjernet fra TUN. Se [Forældede funktioner](/deprecated/#gso-indstillingen-i-tun-gso-option-in-tun).
+GSO er fjernet fra TUN. Se [Forældede funktioner](/deprecated/#gso-option-in-tun).
 
 **11**:
 
@@ -2447,7 +2454,7 @@ Se [Regelhandling](/configuration/route/rule_action/#udp_timeout).
 
 GSO aktiveres automatisk for udgående WireGuard-forbindelser og WireGuard-slutpunkter, når funktionen er tilgængelig. Se [Udgående WireGuard](/configuration/outbound/wireguard/#gso).
 
-GSO er fjernet fra TUN. Se [Forældede funktioner](/deprecated/#gso-indstillingen-i-tun-gso-option-in-tun).
+GSO er fjernet fra TUN. Se [Forældede funktioner](/deprecated/#gso-option-in-tun).
 
 #### 1.11.0-alpha.19
 
@@ -2458,7 +2465,7 @@ GSO er fjernet fra TUN. Se [Forældede funktioner](/deprecated/#gso-indstillinge
 
 Det nye WireGuard-slutpunkt kombinerer funktionerne til indgående og udgående trafik. Den gamle udgående forbindelse fjernes i sing-box 1.13.0.
 
-Se [Slutpunkt](/configuration/endpoint/), [WireGuard-slutpunkt](/configuration/endpoint/wireguard/) og [Migrer felter for udgående WireGuard-forbindelser til routingindstillinger](/migration/#migrer-wireguard-outbound-til-slutpunkt-migrate-wireguard-outbound-to-endpoint).
+Se [Slutpunkt](/configuration/endpoint/), [WireGuard-slutpunkt](/configuration/endpoint/wireguard/) og [Migrer felter for udgående WireGuard-forbindelser til routingindstillinger](/migration/#migrate-wireguard-outbound-to-endpoint).
 
 ### 1.10.2
 
@@ -2482,7 +2489,7 @@ Se [DNS](/configuration/dns/#cache_capacity).
 
 **2**:
 
-Se [Regelhandling](/configuration/route/rule_action/#override_address) og [Migrer felter til tilsidesættelse af destinationen til routingindstillinger](/migration/#migrer-felter-til-tilsidesættelse-af-destination-til-routingindstillinger-migrate-destination-override-fields-to-route-options).
+Se [Regelhandling](/configuration/route/rule_action/#override_address) og [Migrer felter til tilsidesættelse af destinationen til routingindstillinger](/migration/#migrate-destination-override-fields-to-route-options).
 
 #### 1.11.0-alpha.15
 
@@ -2549,7 +2556,7 @@ De nye regelhandlinger erstatter ældre felter for indgående forbindelser og s�
 
 Se [Regel](/configuration/route/rule/), [Regelhandling](/configuration/route/rule_action/), [DNS-regel](/configuration/dns/rule/) og [DNS-regelhandling](/configuration/dns/rule_action/).
 
-Se [Migrer ældre særlige udgående forbindelser til regelhandlinger](/migration/#migrer-ældre-særlige-outbounds-til-regelhandlinger-migrate-legacy-special-outbounds-to-rule-actions), [Migrer ældre felter for indgående forbindelser til regelhandlinger](/migration/#migrer-ældre-inbound-felter-til-regelhandlinger-migrate-legacy-inbound-fields-to-rule-actions) og [Migrer ældre DNS-routingindstillinger til regelhandlinger](https://github.com/SagerNet/sing-box/blob/05ea0ca00effea4a8e58acdc6c239e153218acfe/docs/migration.md#migrate-legacy-dns-route-options-to-rule-actions) for at få hjælp til migrering.
+Se [Migrer ældre særlige udgående forbindelser til regelhandlinger](/migration/#migrate-legacy-special-outbounds-to-rule-actions), [Migrer ældre felter for indgående forbindelser til regelhandlinger](/migration/#migrate-legacy-inbound-fields-to-rule-actions) og [Migrer ældre DNS-routingindstillinger til regelhandlinger](https://github.com/SagerNet/sing-box/blob/05ea0ca00effea4a8e58acdc6c239e153218acfe/docs/migration.md#migrate-legacy-dns-route-options-to-rule-actions) for at få hjælp til migrering.
 
 **2**:
 
@@ -2619,7 +2626,7 @@ Se [AdGuard DNS Filter](/configuration/rule-set/adguard/).
 
 **3**:
 
-Se [Migrering](/migration/#tun-adressefelter-er-flettet-sammen-tun-address-fields-are-merged).
+Se [Migrering](/migration/#tun-address-fields-are-merged).
 
 **4**:
 
@@ -2701,7 +2708,7 @@ _De selvstændige macOS-versioner af sing-box (>=1.9.5/<1.10.0-beta.11) fejler n
 
 **1**:
 
-Se [Migrering](/migration/#opdateringer-af-bundle-identifier-i-klienter-til-apple-platforme-bundle-identifier-updates-in-apple-platform-clients).
+Se [Migrering](/migration/#bundle-identifier-updates-in-apple-platform-clients).
 
 Vi arbejder stadig på at få alle sing-box-apps tilbage i App Store og forventer at være færdige inden for en uge. SFI er allerede tilgængelig i App Store og de øvrige apps i TestFlight.
 
@@ -2853,7 +2860,7 @@ Se [iproute2_table_index](/configuration/inbound/tun/#iproute2_table_index), [ip
 
 **1**:
 
-Se [Migrering](/migration/#tun-adressefelter-er-flettet-sammen-tun-address-fields-are-merged).
+Se [Migrering](/migration/#tun-address-fields-are-merged).
 
 **2**:
 
@@ -2974,29 +2981,29 @@ Vigtige ændringer siden 1.8
 
 **1**:
 
-Se [Migrering](/migration/#opdatering-af-adfærd-for-domain_suffix-domain_suffix-behavior-update).
+Se [Migrering](/migration/#domain_suffix-behavior-update).
 
 **2**:
 
-Se [Migrering](/migration/#formatopdatering-for-process_path-på-windows-process_path-format-update-on-windows).
+Se [Migrering](/migration/#process_path-format-update-on-windows).
 
 **3**:
 
 Med den nye DNS-funktion kan du mere præcist lade trafik til kinesiske websteder gå uden om proxyen ved hjælp af **DNS-lækager**. Brug ikke ukrypteret lokal DNS med denne metode.
 
-Se [Ældre felter til adressefiltrering](/configuration/dns/rule#ældre-adressefilterfelter-legacy-address-filter-fields).
+Se [Ældre felter til adressefiltrering](/configuration/dns/rule#legacy-address-filter-fields).
 
-[Klienteksemplet](/manual/proxy/client#trafikomgåelse-til-kinesiske-brugere-traffic-bypass-usage-for-chinese-users) er opdateret.
+[Klienteksemplet](/manual/proxy/client#traffic-bypass-usage-for-chinese-users) er opdateret.
 
 **4**:
 
 Se [DNS](/configuration/dns), [DNS-server](/configuration/dns/server) og [DNS-regler](/configuration/dns/rule).
 
-Med denne funktion lækkes der ikke længere DNS-forespørgsler i det scenarie, der blev beskrevet i `alpha.1`. Derfor er [klienteksemplet](/manual/proxy/client#trafikomgåelse-til-kinesiske-brugere-traffic-bypass-usage-for-chinese-users) opdateret.
+Med denne funktion lækkes der ikke længere DNS-forespørgsler i det scenarie, der blev beskrevet i `alpha.1`. Derfor er [klienteksemplet](/manual/proxy/client#traffic-bypass-usage-for-chinese-users) opdateret.
 
 **5**:
 
-Med den nye funktion kan du gemme resultaterne af kontroller med [ældre felter til adressefiltrering](/configuration/dns/rule/#ældre-adressefilterfelter-legacy-address-filter-fields) i cachen, indtil de udløber.
+Med den nye funktion kan du gemme resultaterne af kontroller med [ældre felter til adressefiltrering](/configuration/dns/rule/#legacy-address-filter-fields) i cachen, indtil de udløber.
 
 **6**:
 
@@ -3173,7 +3180,7 @@ Se indgående [TUN](/configuration/inbound/tun)-forbindelser.
 
 **1**:
 
-Med den nye funktion kan du gemme resultaterne af kontroller med [ældre felter til adressefiltrering](/configuration/dns/rule/#ældre-adressefilterfelter-legacy-address-filter-fields) i cachen, indtil de udløber.
+Med den nye funktion kan du gemme resultaterne af kontroller med [ældre felter til adressefiltrering](/configuration/dns/rule/#legacy-address-filter-fields) i cachen, indtil de udløber.
 
 #### 1.9.0-alpha.7
 
@@ -3198,7 +3205,7 @@ Med den nye funktion kan du gemme resultaterne af kontroller med [ældre felter 
 
 Se [DNS](/configuration/dns), [DNS-server](/configuration/dns/server) og [DNS-regler](/configuration/dns/rule).
 
-Med denne funktion lækkes der ikke længere DNS-forespørgsler i det scenarie, der blev beskrevet i `alpha.1`. Derfor er [klienteksemplet](/manual/proxy/client#trafikomgåelse-til-kinesiske-brugere-traffic-bypass-usage-for-chinese-users) opdateret.
+Med denne funktion lækkes der ikke længere DNS-forespørgsler i det scenarie, der blev beskrevet i `alpha.1`. Derfor er [klienteksemplet](/manual/proxy/client#traffic-bypass-usage-for-chinese-users) opdateret.
 
 #### 1.9.0-alpha.1
 
@@ -3208,19 +3215,19 @@ Med denne funktion lækkes der ikke længere DNS-forespørgsler i det scenarie, 
 
 **1**:
 
-Se [Migrering](/migration/#opdatering-af-adfærd-for-domain_suffix-domain_suffix-behavior-update).
+Se [Migrering](/migration/#domain_suffix-behavior-update).
 
 **2**:
 
-Se [Migrering](/migration/#formatopdatering-for-process_path-på-windows-process_path-format-update-on-windows).
+Se [Migrering](/migration/#process_path-format-update-on-windows).
 
 **3**:
 
 Med den nye DNS-funktion kan du mere præcist lade trafik til kinesiske websteder gå uden om proxyen ved hjælp af **DNS-lækager**. Brug ikke ukrypteret lokal DNS med denne metode.
 
-Se [Ældre felter til adressefiltrering](/configuration/dns/rule#ældre-adressefilterfelter-legacy-address-filter-fields).
+Se [Ældre felter til adressefiltrering](/configuration/dns/rule#legacy-address-filter-fields).
 
-[Klienteksemplet](/manual/proxy/client#trafikomgåelse-til-kinesiske-brugere-traffic-bypass-usage-for-chinese-users) er opdateret.
+[Klienteksemplet](/manual/proxy/client#traffic-bypass-usage-for-chinese-users) er opdateret.
 
 #### 1.8.5
 
@@ -3260,7 +3267,7 @@ Vigtige ændringer siden 1.7
 
 **1**:
 
-Se [Cachefil](/configuration/experimental/cache-file/) og [Migrering](/migration/#migrer-cachefil-fra-clash-api-til-selvstændige-indstillinger-migrate-cache-file-from-clash-api-to-independent-options).
+Se [Cachefil](/configuration/experimental/cache-file/) og [Migrering](/migration/#migrate-cache-file-from-clash-api-to-independent-options).
 
 **2**:
 
@@ -3268,7 +3275,7 @@ Regelsæt er selvstændige samlinger af regler, der kan kompileres til binærfil
 
 Se [Routing#rule_set](/configuration/route/#rule_set), [Routingregel](/configuration/route/rule/), [DNS-regel](/configuration/dns/rule/), [Regelsæt](/configuration/rule-set/), [Kildeformat](/configuration/rule-set/source-format/) og [Headless-regel](/configuration/rule-set/headless-rule/).
 
-Se [Migrer GeoIP til regelsæt](/migration/#migrer-geoip-til-regelsæt-migrate-geoip-to-rule-sets) og [Migrer Geosite til regelsæt](/migration/#migrer-geosite-til-regelsæt-migrate-geosite-to-rule-sets) for at få hjælp til migrering af GEO-ressourcer.
+Se [Migrer GeoIP til regelsæt](/migration/#migrate-geoip-to-rule-sets) og [Migrer Geosite til regelsæt](/migration/#migrate-geosite-to-rule-sets) for at få hjælp til migrering af GEO-ressourcer.
 
 **3**:
 
@@ -3280,7 +3287,7 @@ Logiske regler kan nu indlejres i hinanden i routingregler, DNS-regler og den ny
 
 **5**:
 
-Landet `private` har aldrig eksisteret i GeoIP. Funktionen var implementeret internt i V2Ray. Da GeoIP er forældet, har vi gjort denne regel selvstændig. Se [Migrering](/migration/#migrer-geoip-til-regelsæt-migrate-geoip-to-rule-sets).
+Landet `private` har aldrig eksisteret i GeoIP. Funktionen var implementeret internt i V2Ray. Da GeoIP er forældet, har vi gjort denne regel selvstændig. Se [Migrering](/migration/#migrate-geoip-to-rule-sets).
 
 **6**:
 
@@ -3469,7 +3476,7 @@ Reglerne i regelelementet `rule_set` kan nu logisk betragtes som en del af den r
 
 **1**:
 
-Landet `private` har aldrig eksisteret i GeoIP. Funktionen var implementeret internt i V2Ray. Da GeoIP er forældet, har vi gjort denne regel selvstændig. Se [Migrering](/migration/#migrer-geoip-til-regelsæt-migrate-geoip-to-rule-sets).
+Landet `private` har aldrig eksisteret i GeoIP. Funktionen var implementeret internt i V2Ray. Da GeoIP er forældet, har vi gjort denne regel selvstændig. Se [Migrering](/migration/#migrate-geoip-to-rule-sets).
 
 #### 1.8.0-alpha.1
 
@@ -3480,7 +3487,7 @@ Landet `private` har aldrig eksisteret i GeoIP. Funktionen var implementeret int
 
 **1**:
 
-Se [Cachefil](/configuration/experimental/cache-file/) og [Migrering](/migration/#migrer-cachefil-fra-clash-api-til-selvstændige-indstillinger-migrate-cache-file-from-clash-api-to-independent-options).
+Se [Cachefil](/configuration/experimental/cache-file/) og [Migrering](/migration/#migrate-cache-file-from-clash-api-to-independent-options).
 
 **2**:
 
@@ -3488,7 +3495,7 @@ Regelsæt er selvstændige samlinger af regler, der kan kompileres til binærfil
 
 Se [Routing#rule_set](/configuration/route/#rule_set), [Routingregel](/configuration/route/rule/), [DNS-regel](/configuration/dns/rule/), [Regelsæt](/configuration/rule-set/), [Kildeformat](/configuration/rule-set/source-format/) og [Headless-regel](/configuration/rule-set/headless-rule/).
 
-Se [Migrer GeoIP til regelsæt](/migration/#migrer-geoip-til-regelsæt-migrate-geoip-to-rule-sets) og [Migrer Geosite til regelsæt](/migration/#migrer-geosite-til-regelsæt-migrate-geosite-to-rule-sets) for at få hjælp til migrering af GEO-ressourcer.
+Se [Migrer GeoIP til regelsæt](/migration/#migrate-geoip-to-rule-sets) og [Migrer Geosite til regelsæt](/migration/#migrate-geosite-to-rule-sets) for at få hjælp til migrering af GEO-ressourcer.
 
 **3**:
 
@@ -3856,7 +3863,7 @@ Indstillingen påvirker kun indgående forbindelser. Interne forbindelser afbryd
 
 **5**:
 
-Kun `Alibaba Cloud DNS` og `Cloudflare` understøttes. Se [ACME-felter](/configuration/shared/tls#acme-felter-acme-fields) og [Felter til DNS01-udfordringer](/configuration/shared/dns01_challenge/).
+Kun `Alibaba Cloud DNS` og `Cloudflare` understøttes. Se [ACME-felter](/configuration/shared/tls#acme-fields) og [Felter til DNS01-udfordringer](/configuration/shared/dns01_challenge/).
 
 **6**:
 
@@ -3924,7 +3931,7 @@ Global Flags:
 
 **1**:
 
-Kun `Alibaba Cloud DNS` og `Cloudflare` understøttes. Se [ACME-felter](/configuration/shared/tls#acme-felter-acme-fields) og [Felter til DNS01-udfordringer](/configuration/shared/dns01_challenge/).
+Kun `Alibaba Cloud DNS` og `Cloudflare` understøttes. Se [ACME-felter](/configuration/shared/tls#acme-fields) og [Felter til DNS01-udfordringer](/configuration/shared/dns01_challenge/).
 
 #### 1.5.0-beta.10
 
@@ -4716,7 +4723,7 @@ Det er nu muligt at skifte tilstand via Clash API og bruge `store-selected`. Se 
 
 *2*:
 
-ECH (Encrypted Client Hello) er en TLS-udvidelse, der gør det muligt for klienten at kryptere den første del af sin ClientHello-meddelelse. Se [TLS#ECH](/configuration/shared/tls/#ech-felter-ech-fields).
+ECH (Encrypted Client Hello) er en TLS-udvidelse, der gør det muligt for klienten at kryptere den første del af sin ClientHello-meddelelse. Se [TLS#ECH](/configuration/shared/tls/#ech-fields).
 
 uTLS er en forgrening af “crypto/tls”, der gør det sværere at identificere klienten ud fra ClientHello-fingeraftrykket. Se [TLS#uTLS](/configuration/shared/tls#utls).
 

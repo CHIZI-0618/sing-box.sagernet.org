@@ -8,6 +8,7 @@ title: Өзгерістер тізімі
 * Tailscale соңғы нүктесі үшін арнаулы DERP және бөлек дайлер параметрлері қосылды **2**
 * MASQUE сервері үшін әр пайдаланушы бойынша маршруттарды авторизациялау қосылды **3**
 * OpenConnect үшін F5 SAML аутентификациясына қолдау қосылды **4**
+* MASQUE клиенті мен Tailcat параметрлері жаңартылды **5**
 * Түзетулер мен жақсартулар
 
 **1**:
@@ -29,6 +30,12 @@ WireGuard пирлеріндегі `allowed_ips` опциясы ескірді �
 **4**:
 
 [OpenConnect клиенті](/configuration/endpoint/openconnect/#external_auth_disabled) соңғы нүктесі енді sing-box графикалық клиенттері мен `sing-box api` арқылы F5 VPN серверлері үшін SAML аутентификациясын қолдайды.
+
+**5**:
+
+[MASQUE клиенті](/configuration/endpoint/masque-client/) соңғы нүктесіндегі `capsule_include_context_id` опциясы [`disable_capsule_context_id`](/configuration/endpoint/masque-client/#disable_capsule_context_id) опциясымен ауыстырылды.
+
+[Tailcat](/configuration/inbound/tailcat/#derp_servers) ішіндегі `derp_servers` енді `host`, `derp_port` және `cert_name` орнына `server`, `server_port` және `tls` пайдаланады. `ipv4` және `ipv6` жойылды.
 
 #### 1.14.11
 

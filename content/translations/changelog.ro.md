@@ -8,6 +8,7 @@ title: Jurnal de modificări
 * Adăugarea opțiunilor de DERP personalizat și dialere separate pentru punctul final Tailscale **2**
 * Adăugarea autorizării rutelor per utilizator pentru serverul MASQUE **3**
 * Adăugarea suportului de autentificare F5 SAML pentru OpenConnect **4**
+* Actualizarea opțiunilor clientului MASQUE și Tailcat **5**
 * Remedieri și îmbunătățiri
 
 **1**:
@@ -29,6 +30,12 @@ Punctul final [Tailscale](/configuration/endpoint/tailscale/) adaugă [`derp_reg
 **4**:
 
 Punctul final [Client OpenConnect](/configuration/endpoint/openconnect/#external_auth_disabled) acceptă acum autentificarea SAML pentru serverele VPN F5 prin clienții grafici sing-box și `sing-box api`.
+
+**5**:
+
+`capsule_include_context_id` din [Client MASQUE](/configuration/endpoint/masque-client/) este înlocuit cu [`disable_capsule_context_id`](/configuration/endpoint/masque-client/#disable_capsule_context_id).
+
+`derp_servers` din [Tailcat](/configuration/inbound/tailcat/#derp_servers) folosește acum `server`, `server_port` și `tls` în loc de `host`, `derp_port` și `cert_name`. `ipv4` și `ipv6` au fost eliminate.
 
 #### 1.14.11
 

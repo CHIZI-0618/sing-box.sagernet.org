@@ -70,15 +70,33 @@ DERP haritasındaki DERP bölge kimliği.
 
 #### derp_servers
 
-snake_case alan adlarıyla [DERPNode](https://pkg.go.dev/tailscale.com/tailcfg#DERPNode) biçiminde özel DERP sunucuları.
+Özel DERP sunucuları.
 
-`derp_map_url` ve `derp_region` ile çakışır.
-
-Dizi değerini `__HOST__` dizesine ayarlamak şunu yapılandırmakla eşdeğerdir:
+Nesne biçimi:
 
 ```json
-{ "host": __HOST__ }
+{
+  "server": "",
+  "server_port": 0,
+  "stun_port": 0,
+  "tls": {}
+}
 ```
+
+Nesne alanları:
+
+- `server`: **Zorunlu** DERP sunucusu adresi.
+- `server_port`: DERP sunucusu bağlantı noktası. Varsayılan olarak `443` kullanılır.
+- `stun_port`: STUN sunucusu bağlantı noktası. Varsayılan olarak `3478` kullanılır.
+- `tls`: [TLS](/configuration/shared/tls/#outbound)
+
+Dizi değerini `__SERVER__` dizesine ayarlamak şunu yapılandırmakla eşdeğerdir:
+
+```json
+{ "server": __SERVER__ }
+```
+
+`derp_map_url`, `derp_region` ve `http_client` ile çakışır.
 
 #### http_client
 

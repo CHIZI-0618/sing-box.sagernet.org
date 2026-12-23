@@ -72,16 +72,33 @@ DERP میپ میں DERP خطہ ID۔
 
 #### derp_servers
 
-snake_case فیلڈ ناموں کے ساتھ [DERPNode](https://pkg.go.dev/tailscale.com/tailcfg#DERPNode) فارمیٹ میں
 کسٹم DERP سرورز۔
 
-`derp_map_url` اور `derp_region` کے ساتھ متصادم۔
-
-ایرئے کی قدر کو `__HOST__` اسٹرنگ پر سیٹ کرنا درج ذیل کنفیگریشن کے برابر ہے:
+آبجیکٹ فارمیٹ:
 
 ```json
-{ "host": __HOST__ }
+{
+  "server": "",
+  "server_port": 0,
+  "stun_port": 0,
+  "tls": {}
+}
 ```
+
+آبجیکٹ فیلڈز:
+
+- `server`: **لازمی** DERP سرور کا پتہ۔
+- `server_port`: DERP سرور کا پورٹ۔ ڈیفالٹ طور پر `443` استعمال ہوتا ہے۔
+- `stun_port`: STUN سرور کا پورٹ۔ ڈیفالٹ طور پر `3478` استعمال ہوتا ہے۔
+- `tls`: [TLS](/configuration/shared/tls/#outbound)
+
+ایرئے کی قدر کو `__SERVER__` اسٹرنگ پر سیٹ کرنا درج ذیل کنفیگریشن کے برابر ہے:
+
+```json
+{ "server": __SERVER__ }
+```
+
+`derp_map_url`، `derp_region` اور `http_client` کے ساتھ متصادم۔
 
 #### http_client
 

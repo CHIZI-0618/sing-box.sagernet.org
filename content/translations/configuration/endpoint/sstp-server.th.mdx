@@ -6,7 +6,7 @@ title: เซิร์ฟเวอร์ SSTP
 
 ปลายทาง `sstp-server` คือเซิร์ฟเวอร์ [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/)
 
-## โครงสร้าง [#structure]
+### โครงสร้าง [#structure]
 
 ```json
 {
@@ -46,84 +46,98 @@ title: เซิร์ฟเวอร์ SSTP
 }
 ```
 
-## ฟิลด์ Listen [#listen-fields]
+### ฟิลด์ Listen [#listen-fields]
 
 ดูรายละเอียดที่[ฟิลด์ Listen](/configuration/shared/listen/)
 
 `listen_port` คือพอร์ต TCP สำหรับ SSTP ค่าเริ่มต้นคือ `443`
 
-## ฟิลด์ [#fields]
+### ฟิลด์ [#fields]
 
-### tls
+#### tls
 
 **จำเป็น**
 
-การกำหนดค่า TLS ดูที่ [TLS](/configuration/shared/tls/#inbound)
+การกำหนดค่า TLS ดู [TLS](/configuration/shared/tls/#inbound)
 
 EAP-TLS และ PEAP ใช้ใบรับรองเซิร์ฟเวอร์เดียวกันกับ SSTP
 
-### address
+#### address
 
 **จำเป็น**
 
-ที่อยู่อุโมงค์พร้อมความยาวคำนำหน้า เซิร์ฟเวอร์จะใช้แต่ละที่อยู่ที่ระบุ และกำหนดที่อยู่ให้ไคลเอนต์จากส่วนที่เหลือของคำนำหน้า
+รายการคำนำหน้า IP ของเครือข่ายอุโมงค์
 
-### users
+ที่อยู่ของคำนำหน้าจะถูกใช้โดยตัวเซิร์ฟเวอร์เอง ส่วนที่อยู่อื่นๆ ในคำนำหน้าจะถูกกำหนดให้ไคลเอนต์
+
+#### users
 
 ชื่อผู้ใช้และรหัสผ่านสำหรับการยืนยันตัวตน PPP ชื่อผู้ใช้ที่ยืนยันตัวตนแล้วจะใช้ได้กับกฎเส้นทาง [auth_user](/configuration/route/rule/#auth_user)
 
-### users.address
+#### users.address
 
 รายการ IP prefix ภายใน [address](#address) ที่สงวนไว้สำหรับผู้ใช้
 
-### auth_methods
+#### auth_methods
 
 [วิธีการยืนยันตัวตน PPP](/configuration/endpoint/sstp-client/#auth_methods) เรียงตามลำดับความต้องการ
 
 กำหนดค่า [users](#users) หรือ [eap_tls](#eap_tls) เพื่อบังคับใช้การยืนยันตัวตน PPP
 
-### eap_tls
+#### eap_tls
 
-#### client_certificate, client_certificate_path
+ยอมรับไคลเอนต์ที่ยืนยันตัวตนด้วย EAP-TLS
 
-ใบรับรอง CA ที่เชื่อถือได้สำหรับการยืนยันตัวตนไคลเอนต์ EAP-TLS ในรูปแบบ PEM หรือเส้นทางไปยังไฟล์ PEM
+จำเป็นต้องมี `eap_tls.client_certificate` หรือ `eap_tls.client_certificate_path` อย่างใดอย่างหนึ่ง
 
-จำเป็นเมื่อตั้งค่า `eap_tls`
+#### eap_tls.client_certificate
 
-### mppe
+อาร์เรย์บรรทัดใบรับรอง CA ที่เชื่อถือได้สำหรับตรวจสอบใบรับรองไคลเอนต์ในรูปแบบ PEM
+
+#### eap_tls.client_certificate_path
+
+รายการเส้นทางไปยังใบรับรอง CA ที่เชื่อถือได้สำหรับตรวจสอบใบรับรองไคลเอนต์ในรูปแบบ PEM
+
+#### mppe
 
 ขอใช้ Microsoft Point-to-Point Encryption (MPPE) ระหว่างการเจรจา PPP
 
-### advertise_routes
+#### advertise_routes
 
-รายการคำนำหน้า IP ที่จะประกาศให้ไคลเอนต์ทราบผ่านเส้นทางแบบคงที่ไร้คลาสของ DHCPv4 และ IPv6 Router Advertisement
+รายการคำนำหน้า IP ที่จะประกาศให้ไคลเอนต์ทราบ
 
-### dns
+#### dns
 
-ที่อยู่เซิร์ฟเวอร์ DNS ที่จะประกาศให้ไคลเอนต์ทราบ
+ที่อยู่เซิร์ฟเวอร์ DNS ที่จะส่งต่อไปให้ไคลเอนต์
 
-### search_domains
+#### search_domains
 
-โดเมนค้นหา DNS ที่จะประกาศให้ไคลเอนต์ทราบ
+โดเมนค้นหา DNS ที่จะส่งต่อไปให้ไคลเอนต์
 
-### wins
+#### wins
 
-ที่อยู่ IPv4 ของเซิร์ฟเวอร์ Windows Internet Name Service (WINS) ที่จะประกาศให้ไคลเอนต์ทราบ
+ที่อยู่ IPv4 ของเซิร์ฟเวอร์ Windows Internet Name Service (WINS) ที่จะส่งต่อไปให้ไคลเอนต์
 
-### system
+#### system
 
 ใช้อินเทอร์เฟซระบบ
 
-ต้องมีสิทธิ์ผู้ดูแลระบบ
+ต้องมีสิทธิ์ผู้ดูแลระบบและต้องไม่ซ้ำกับอินเทอร์เฟซระบบที่มีอยู่แล้ว
 
-### name
+หากปิดใช้งาน sing-box จะใช้สแต็กเครือข่ายภายใน
+
+#### name
 
 ชื่ออินเทอร์เฟซแบบกำหนดเองสำหรับอินเทอร์เฟซระบบ
 
-### mtu
+ค่าเริ่มต้นจะใช้ชื่ออินเทอร์เฟซ `sstp` ที่สร้างขึ้นโดยอัตโนมัติ
 
-ขนาดเพย์โหลด PPP สูงสุดเป็นไบต์
+#### mtu
 
-## ฟิลด์ UDP NAT [#udp-nat-fields]
+ค่า MTU ของอุโมงค์
+
+ค่าเริ่มต้นคือ `1500`
+
+### ฟิลด์ UDP NAT [#udp-nat-fields]
 
 ดูรายละเอียดที่[ฟิลด์ UDP NAT](/configuration/shared/udp-nat/)

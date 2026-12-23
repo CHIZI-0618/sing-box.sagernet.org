@@ -6,7 +6,7 @@ title: Client MASQUE
 
 L’endpoint `masque-client` è un client di proxy IP su HTTP ([RFC 9484](https://datatracker.ietf.org/doc/html/rfc9484), CONNECT-IP).
 
-## Struttura [#structure]
+### Struttura [#structure]
 
 ```json
 {
@@ -24,7 +24,7 @@ L’endpoint `masque-client` è un client di proxy IP su HTTP ([RFC 9484](https:
   "disable_version_fallback": false,
   "connection_rotation_interval": "",
   "http2_connect_mode": "extended",
-  "capsule_include_context_id": true,
+  "disable_capsule_context_id": false,
   "tls": {},
   "address": [],
   "advertise_routes": [],
@@ -45,45 +45,45 @@ Puoi omettere le parentesi dell’array JSON [] quando il contenuto è un solo e
 
 </Callout>
 
-## Campi [#fields]
+### Campi [#fields]
 
-### server
+#### server
 
 **Obbligatorio**
 
 L’indirizzo del server.
 
-### server_port
+#### server_port
 
 **Obbligatorio**
 
 La porta del server.
 
-### username
+#### username
 
 Nome utente per l’autenticazione Basic.
 
-### password
+#### password
 
 Password per l’autenticazione Basic.
 
-### protocol
+#### protocol
 
 Token del protocollo inviato nell’intestazione `Upgrade` di HTTP/1.1 o nella pseudo-intestazione `:protocol` dell’Extended CONNECT di HTTP/2 e HTTP/3.
 
-Il valore predefinito è `connect-ip`.
+Per impostazione predefinita viene usato `connect-ip`.
 
-### path
+#### path
 
 Percorso del modello URI della risorsa di proxy IP; può contenere le variabili `target` e `ipproto`.
 
 Per impostazione predefinita viene usato `/.well-known/masque/ip/{target}/{ipproto}/`.
 
-### headers
+#### headers
 
 Intestazioni aggiuntive della richiesta HTTP.
 
-### version
+#### version
 
 Versione HTTP.
 
@@ -93,44 +93,38 @@ Per impostazione predefinita viene usato `3`.
 
 Con `2`, i [Campi QUIC](#quic-fields) vengono sostituiti dai [Campi HTTP2](#http2-fields).
 
-### disable_version_fallback
+#### disable_version_fallback
 
 Disabilita il ripiego automatico su una versione HTTP inferiore.
 
-### connection_rotation_interval
+#### connection_rotation_interval
 
 Vedi [Client HTTP](/configuration/shared/http-client/#connection_rotation_interval) per la rotazione delle connessioni HTTP/2 e HTTP/3.
 
-### http2_connect_mode
+#### http2_connect_mode
 
 Seleziona il formato della richiesta CONNECT per HTTP/2, incluso il ripiego da HTTP/3.
 
 - `extended` (predefinito) usa Extended CONNECT con [protocol](#protocol) e [path](#path).
-- `plain` invia una normale richiesta CONNECT all’host e alla porta. Omette `:protocol`, `:scheme` e `:path` e non aggiunge l’intestazione `Capsule-Protocol`.
-  Usa [headers](#headers) per le eventuali intestazioni richieste dal server.
+- `plain` usa una normale richiesta CONNECT.
 
-### capsule_include_context_id
+#### disable_capsule_context_id
 
-Include il Context ID 0 prima di ogni pacchetto IP nelle capsule DATAGRAM. Abilitato per impostazione predefinita.
+Non include il Context ID nelle capsule DATAGRAM.
 
-Disabilita questa opzione per i server che inviano e ricevono pacchetti IP grezzi nelle capsule DATAGRAM.
-I datagrammi HTTP/3 nativi includono sempre il Context ID.
-
-### tls
+#### tls
 
 Configurazione TLS, vedi [TLS](/configuration/shared/tls/#outbound).
 
 Obbligatorio per HTTP/3.
 
-### address
+#### address
 
-Indirizzi locali statici del tunnel in notazione CIDR, ad esempio `192.0.2.2/32` e `2001:db8::2/128`.
+Elenco dei prefissi IP da assegnare all’interfaccia.
 
-Se vuoto, il client richiede gli indirizzi al server.
-Se configurati, il client usa questi indirizzi a ogni connessione e ignora le assegnazioni di indirizzi del server.
-Il client accetta i pacchetti destinati a questi prefissi oltre a quelli di [advertise_routes](#advertise_routes).
+Se vuoto, vengono richiesti al server.
 
-### advertise_routes
+#### advertise_routes
 
 Elenco dei prefissi IP da annunciare al server.
 
@@ -138,7 +132,7 @@ Il server instrada il traffico per i prefissi accettati verso questo endpoint, d
 
 I server sing-box accettano solo i prefissi consentiti da [users.allowed_routes](/configuration/endpoint/masque-server/#usersallowed_routes).
 
-### system
+#### system
 
 Usa un’interfaccia di sistema.
 
@@ -146,38 +140,38 @@ Richiede privilegi e non deve entrare in conflitto con le interfacce di sistema 
 
 Se disabilitato, sing-box usa lo stack di rete interno.
 
-### name
+#### name
 
 Nome personalizzato dell’interfaccia di sistema.
 
 Per impostazione predefinita viene usato un nome di interfaccia `masque` generato automaticamente.
 
-### mtu
+#### mtu
 
 MTU del tunnel.
 
 Per impostazione predefinita viene usato `1280`.
 
-### on_demand
+#### on_demand
 
 Consente di disconnettere l’endpoint quando necessario.
 
-## Campi HTTP2 [#http2-fields]
+### Campi HTTP2 [#http2-fields]
 
 Quando `version` è `2`.
 
 Consulta [Campi HTTP2](/configuration/shared/http2/) per i dettagli.
 
-## Campi QUIC [#quic-fields]
+### Campi QUIC [#quic-fields]
 
 Quando `version` è `3` (predefinito).
 
 Consulta [Campi QUIC](/configuration/shared/quic/) per i dettagli.
 
-## Campi NAT UDP [#udp-nat-fields]
+### Campi NAT UDP [#udp-nat-fields]
 
 Consulta [Campi NAT UDP](/configuration/shared/udp-nat/) per i dettagli.
 
-## Campi di connessione [#dial-fields]
+### Campi di connessione [#dial-fields]
 
 Consulta [Campi di connessione](/configuration/shared/dial/) per i dettagli.

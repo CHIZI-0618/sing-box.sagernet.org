@@ -72,16 +72,33 @@ Koliduje z `derp_servers`.
 
 #### derp_servers
 
-Własne serwery DERP w formacie [DERPNode](https://pkg.go.dev/tailscale.com/tailcfg#DERPNode), z
-nazwami pól w snake_case.
+Własne serwery DERP.
 
-Koliduje z `derp_map_url` i `derp_region`.
-
-Ustawienie wartości tablicy na ciąg `__HOST__` jest równoważne następującej konfiguracji:
+Format obiektu:
 
 ```json
-{ "host": __HOST__ }
+{
+  "server": "",
+  "server_port": 0,
+  "stun_port": 0,
+  "tls": {}
+}
 ```
+
+Pola obiektu:
+
+- `server`: **Wymagane** Adres serwera DERP.
+- `server_port`: Port serwera DERP. Domyślnie używane jest `443`.
+- `stun_port`: Port serwera STUN. Domyślnie używane jest `3478`.
+- `tls`: [TLS](/configuration/shared/tls/#outbound)
+
+Ustawienie wartości tablicy na ciąg `__SERVER__` jest równoważne następującej konfiguracji:
+
+```json
+{ "server": __SERVER__ }
+```
+
+Koliduje z `derp_map_url`, `derp_region` i `http_client`.
 
 #### http_client
 

@@ -35,15 +35,11 @@ Poizvedbe DNS se prek končne točke OpenConnect pošiljajo razreševalnikom, ki
 
 #### accept_default_resolvers
 
-Za neujemajoče se poizvedbe sprejme splošne razreševalnike, ki jih potisne strežnik VPN.
-
-Če je omogočeno, se splošni razreševalniki uporabijo kot privzeti samo, če strežnik zahteva ves DNS skozi tunel ali če ne zagotavlja pravil ali pripon split DNS. Sicer neujemajoče se poizvedbe vrnejo `NXDOMAIN`.
+Strežnike DNS omrežja VPN uporabi za poizvedbe zunaj oglaševanih iskalnih domen.
 
 #### accept_search_domain
 
-Če je omogočeno in so na voljo potisnjene iskalne domene, se poizvedbe z eno oznako (na primer `intranet`) ponovijo z vsako iskalno domeno, dokler se ena ne razreši.
-
-Če vsaka razširitev z iskalno domeno vrne `NXDOMAIN`, se izvirno nekvalificirano ime obravnava po običajnem vedenju privzetega razreševalnika.
+Pri razreševanju imena z eno oznako po vrsti poskusi vsako oglaševano iskalno domeno.
 
 ### Primeri
 

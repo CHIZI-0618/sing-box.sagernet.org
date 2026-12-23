@@ -6,7 +6,7 @@ title: Serveur IKEv2
 
 Le point de terminaison `ikev2-server` est un serveur IKEv2/IPsec ([RFC 7296](https://datatracker.ietf.org/doc/html/rfc7296)).
 
-## Structure
+### Structure
 
 ```json
 {
@@ -56,7 +56,7 @@ Le point de terminaison `ikev2-server` est un serveur IKEv2/IPsec ([RFC 7296](ht
 }
 ```
 
-## Champs d’écoute [#listen-fields]
+### Champs d’écoute [#listen-fields]
 
 Voir [Champs d’écoute](/configuration/shared/listen/) pour plus de détails. `udp_timeout` fait partie des [champs UDP NAT](#udp-nat-fields) ci-dessous.
 
@@ -75,55 +75,49 @@ Set-VpnConnectionIPsecConfiguration -ConnectionName <name> -AuthenticationTransf
 
 </Callout>
 
-## Champs [#fields]
+### Champs [#fields]
 
-### nat_traversal_port
+#### nat_traversal_port
 
-Port UDP de traversée de NAT ([RFC 3948](https://datatracker.ietf.org/doc/html/rfc3948)).
+Port UDP de traversée de NAT.
 
 `4500` est utilisé par défaut.
 
 S’il est égal à `listen_port`, seul ce port est utilisé, et les clients doivent utiliser le tramage de traversée de NAT dès le premier message.
 
-### tcp_encapsulation
+#### tcp_encapsulation
 
-Accepte également les connexions sur TCP ([RFC 9329](https://datatracker.ietf.org/doc/html/rfc9329)).
+Accepte également les connexions sur TCP.
 
-### tcp_port
+#### tcp_port
 
 Port TCP pour `tcp_encapsulation`.
 
 `4500` est utilisé par défaut.
 
-### local_id
+#### local_id
 
 Identité IKE du serveur ; voir [local_id](/configuration/endpoint/ikev2-client/#local_id) du client IKEv2 pour le format.
 
-L’identité du certificat est utilisée par défaut.
+Une identité est sélectionnée automatiquement par défaut.
 
-Sans certificat, l’adresse locale à laquelle le client se connecte est utilisée par défaut.
-
-Avec un certificat, elle doit correspondre au certificat.
-
-Les clients qui indiquent une identité distante doivent utiliser cette valeur.
-
-### certificate
+#### certificate
 
 Tableau de lignes de la chaîne de certificats du serveur, au format PEM.
 
-### certificate_path
+#### certificate_path
 
 Le chemin de la chaîne de certificats du serveur, au format PEM.
 
-### key
+#### key
 
 Tableau de lignes de la clé privée du serveur, au format PEM.
 
-### key_path
+#### key_path
 
 Le chemin de la clé privée du serveur, au format PEM.
 
-### certificate_provider
+#### certificate_provider
 
 Une chaîne ou un objet.
 
@@ -133,27 +127,23 @@ S’il s’agit d’un objet, un fournisseur de certificats intégré. Voir [Fou
 
 Incompatible avec `certificate`, `certificate_path`, `key` et `key_path`.
 
-Le certificat est demandé avec, comme nom de serveur, l’identité de nom de domaine demandée par le client (son `remote_id`).
-Lorsque le client ne demande aucune identité ou une identité qui n’est pas un nom de domaine, le nom de serveur est vide ;
-le fournisseur doit donc servir un certificat sans nom de serveur, par exemple avec [default_server_name](/configuration/shared/certificate-provider/acme/#default_server_name) du fournisseur ACME.
-
-### pre_shared_key
+#### pre_shared_key
 
 Accepte les clients authentifiés avec cette clé prépartagée.
 
 Au moins un des éléments suivants doit être défini : `pre_shared_key`, `users`, `client_certificate` ou `client_certificate_path`, et `eap_tls`.
 
-### users
+#### users
 
 Accepte les utilisateurs EAP-MSCHAPv2.
 
 Nécessite un certificat de serveur.
 
-### users.address
+#### users.address
 
 Liste des préfixes IP compris dans [address](#address) réservés à l’utilisateur.
 
-### client_certificate
+#### client_certificate
 
 Tableau de lignes de certificats d’AC de confiance servant à vérifier les certificats des clients, au format PEM.
 
@@ -161,11 +151,11 @@ Accepte les clients authentifiés par certificat IKEv2.
 
 Nécessite un certificat de serveur.
 
-### client_certificate_path
+#### client_certificate_path
 
 Le chemin des certificats d’AC de confiance servant à vérifier les certificats des clients, au format PEM.
 
-### eap_tls
+#### eap_tls
 
 Accepte les clients authentifiés avec EAP-TLS.
 
@@ -173,15 +163,15 @@ Le certificat du serveur est utilisé comme certificat du serveur TLS interne.
 
 Pour vérifier les certificats clients EAP-TLS, définissez `eap_tls.client_certificate` ou `eap_tls.client_certificate_path`.
 
-#### client_certificate
+#### eap_tls.client_certificate
 
 Tableau de lignes de certificats d’AC de confiance servant à vérifier les certificats des clients, au format PEM.
 
-#### client_certificate_path
+#### eap_tls.client_certificate_path
 
 Le chemin des certificats d’AC de confiance servant à vérifier les certificats des clients, au format PEM.
 
-### ike_proposals
+#### ike_proposals
 
 Propositions IKE SA au format strongSwan.
 
@@ -189,34 +179,40 @@ Pour les pairs plus anciens, les propositions IKE et ESP prennent en charge `sha
 
 Incompatible avec `post_quantum`.
 
-### esp_proposals
+#### esp_proposals
 
 Propositions ESP (Child SA) au format strongSwan. Les méthodes d’échange de clés de ces propositions s’appliquent lors du renouvellement de clés d’une Child SA.
 
-### post_quantum
+#### post_quantum
 
-Utilise ML-KEM comme échange de clés supplémentaire pour l’IKE SA ([RFC 9370](https://datatracker.ietf.org/doc/html/rfc9370)).
+Utilise ML-KEM comme échange de clés supplémentaire pour l’IKE SA.
 
 | Valeur      | Comportement |
 |-------------|----------|
 | `preferred` | Préfère l’échange de clés hybride et autorise l’échange de clés classique. |
 | `required`  | Exige l’échange de clés hybride. |
 
-Désactivé par défaut. Ce réglage ne modifie pas les propositions ESP.
+Désactivé par défaut.
 
-### dpd_interval
+#### dpd_interval
 
-Intervalle d’inactivité avant de sonder le pair. `2m` par défaut.
+Intervalle d’inactivité avant de sonder le pair.
 
-### ike_lifetime
+`2m` est utilisé par défaut.
 
-Durée de vie maximale d’une IKE SA. `4h` par défaut.
+#### ike_lifetime
 
-### child_lifetime
+Durée de vie maximale d’une IKE SA.
 
-Durée de vie maximale d’une Child SA. `2h` par défaut.
+`4h` est utilisé par défaut.
 
-### address
+#### child_lifetime
+
+Durée de vie maximale d’une Child SA.
+
+`2h` est utilisé par défaut.
+
+#### address
 
 **Obligatoire**
 
@@ -224,7 +220,7 @@ Liste de préfixes IP du réseau du tunnel.
 
 L’adresse du préfixe est utilisée par le serveur lui-même ; les autres adresses du préfixe sont attribuées aux clients.
 
-### advertise_routes
+#### advertise_routes
 
 Liste de préfixes IP à annoncer aux clients, en plus du réseau du tunnel.
 
@@ -232,45 +228,38 @@ Le trafic des clients vers d’autres destinations est rejeté.
 
 Toutes les adresses sont annoncées par défaut.
 
-### dns
+#### dns
 
 Adresses des serveurs DNS à envoyer aux clients.
 
-### split_dns_domains
+#### split_dns_domains
 
-Liste de domaines DNS fractionnés à envoyer aux clients ([RFC 8598](https://datatracker.ietf.org/doc/html/rfc8598)).
+Liste de domaines DNS fractionnés à envoyer aux clients.
 
 Les noms situés sous ces domaines sont résolus avec les serveurs DNS envoyés.
 
 Nécessite `dns`.
 
-### system
+#### system
 
 Utilise une interface système.
 
 Nécessite des privilèges et ne doit pas entrer en conflit avec des interfaces système existantes.
 
-Le point de terminaison configure les adresses et le MTU de l’interface, mais n’installe ni
-routes ni réglages DNS dans le système d’exploitation.
-
 Si cette option est désactivée, sing-box utilise la pile réseau interne.
 
-### name
+#### name
 
 Nom d’interface personnalisé pour l’interface système.
 
 Un nom d’interface `ikev2` généré automatiquement est utilisé par défaut.
 
-### mtu
+#### mtu
 
 MTU du tunnel.
 
-S’il est défini, il est utilisé même si un chemin de 1500 octets ne peut pas le transporter (par exemple sur des liaisons à trames jumbo).
+Le plus grand MTU compatible avec un chemin de 1500 octets est utilisé par défaut.
 
-Par défaut, le plus grand MTU compatible avec un chemin de 1500 octets est utilisé.
-
-Dans les deux cas, lorsqu’un MTU de chemin plus petit est détecté pour un client, il n’est réduit que pour ce client.
-
-## Champs UDP NAT [#udp-nat-fields]
+### Champs UDP NAT [#udp-nat-fields]
 
 Voir [Champs UDP NAT](/configuration/shared/udp-nat/) pour plus de détails.

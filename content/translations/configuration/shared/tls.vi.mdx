@@ -332,6 +332,8 @@ Các giá trị khả dụng, cũng là danh sách mặc định:
 
 Mảng dòng chuỗi chứng chỉ máy chủ, ở định dạng PEM.
 
+Xung đột với `certificate_path` trong inbound.
+
 #### certificate_path
 
 <Callout type="info">
@@ -341,6 +343,8 @@ Sẽ tự động tải lại nếu tệp thay đổi.
 </Callout>
 
 Đường dẫn đến chuỗi chứng chỉ máy chủ, ở định dạng PEM.
+
+Xung đột với `certificate` trong inbound.
 
 #### certificate_sha256
 
@@ -408,6 +412,8 @@ Mảng dòng khóa riêng tư ứng dụng khách, ở định dạng PEM.
 
 Mảng dòng khóa riêng tư máy chủ, ở định dạng PEM.
 
+Xung đột với `key_path`.
+
 #### key_path
 
 **Chỉ dành cho máy chủ**
@@ -419,6 +425,8 @@ Sẽ tự động tải lại nếu tệp thay đổi.
 </Callout>
 
 Đường dẫn đến khóa riêng tư máy chủ, ở định dạng PEM.
+
+Xung đột với `key`.
 
 #### client_authentication
 
@@ -443,6 +451,8 @@ nếu tùy chọn này được đặt thành `verify-if-given` hoặc `require-
 
 Mảng dòng chuỗi chứng chỉ ứng dụng khách, ở định dạng PEM.
 
+Xung đột với `client_certificate_path`.
+
 #### client_certificate_path
 
 **Chỉ dành cho máy chủ**
@@ -454,6 +464,8 @@ Sẽ tự động tải lại nếu tệp thay đổi.
 </Callout>
 
 Danh sách đường dẫn đến chuỗi chứng chỉ ứng dụng khách, ở định dạng PEM.
+
+Xung đột với `client_certificate`.
 
 #### client_certificate_sha256
 
@@ -636,6 +648,8 @@ Khi false, kích thước bản ghi TLS có thể được điều chỉnh nhằ
 
 Mảng dòng khóa ECH, ở định dạng PEM.
 
+Xung đột với `ech.key_path`.
+
 #### key_path
 
 **Chỉ dành cho máy chủ**
@@ -647,6 +661,8 @@ Sẽ tự động tải lại nếu tệp thay đổi.
 </Callout>
 
 Đường dẫn đến khóa ECH, ở định dạng PEM.
+
+Xung đột với `ech.key`.
 
 #### config
 

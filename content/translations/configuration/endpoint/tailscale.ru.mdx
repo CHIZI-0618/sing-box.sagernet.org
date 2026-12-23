@@ -155,8 +155,6 @@ URL сервера координации.
 
 [Поля подключения](/configuration/shared/dial/), используемые для подключения к DERP-серверам.
 
-Для `detour` требуется `derp_region` или `derp_servers`.
-
 #### derp_region
 
 <Callout type="info" title="Начиная с sing-box 1.15.0" />
@@ -173,9 +171,33 @@ URL сервера координации.
 
 Пользовательские DERP-серверы, используемые в качестве домашнего региона.
 
-Структуру см. в описании [derp_servers](/configuration/inbound/tailcat/#derp_servers) во входящем Tailcat.
+Формат объекта:
+
+```json
+{
+  "server": "",
+  "server_port": 0,
+  "stun_port": 0,
+  "tls": {}
+}
+```
+
+Поля объекта:
+
+- `server`: **Обязательно** Адрес DERP-сервера.
+- `server_port`: Порт DERP-сервера. По умолчанию используется `443`.
+- `stun_port`: Порт STUN-сервера. По умолчанию используется `3478`.
+- `tls`: [TLS](/configuration/shared/tls/#outbound)
+
+Указание строки `__SERVER__` в качестве значения массива равнозначно конфигурации:
+
+```json
+{ "server": __SERVER__ }
+```
 
 Другие узлы могут связаться с этим узлом через DERP, только если у них настроены те же серверы.
+
+Конфликтует с `derp_region`.
 
 #### disable_control_derp_servers
 
@@ -188,8 +210,6 @@ URL сервера координации.
 <Callout type="info" title="Начиная с sing-box 1.15.0" />
 
 [Поля подключения](/configuration/shared/dial/), используемые для прямых подключений к другим узлам.
-
-`detour` конфликтует с `listen_port` и `relay_server_port`.
 
 #### listen_port
 

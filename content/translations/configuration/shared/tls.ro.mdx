@@ -332,15 +332,19 @@ Valori disponibile, totodată lista implicită:
 
 Matrice de linii a lanțului de certificate ale serverului, în format PEM.
 
+Intră în conflict cu `certificate_path` în intrări.
+
 #### certificate_path
 
 <Callout type="info">
 
-Se reîncarcă automat dacă fișierul este modificat.
+Va fi reîncărcat automat dacă fișierul este modificat.
 
 </Callout>
 
-Calea către lanțul de certificate ale serverului, în format PEM.
+Calea către lanțul de certificate al serverului, în format PEM.
+
+Intră în conflict cu `certificate` în intrări.
 
 #### certificate_sha256
 
@@ -408,17 +412,21 @@ Calea către cheia privată a clientului, în format PEM.
 
 Matrice de linii a cheii private a serverului, în format PEM.
 
+Intră în conflict cu `key_path`.
+
 #### key_path
 
 **Doar server**
 
 <Callout type="info">
 
-Se reîncarcă automat dacă fișierul este modificat.
+Va fi reîncărcat automat dacă fișierul este modificat.
 
 </Callout>
 
 Calea către cheia privată a serverului, în format PEM.
+
+Intră în conflict cu `key`.
 
 #### client_authentication
 
@@ -443,17 +451,21 @@ dacă această opțiune este setată la `verify-if-given` sau `require-and-verif
 
 Matrice de linii a lanțului de certificate ale clientului, în format PEM.
 
+Intră în conflict cu `client_certificate_path`.
+
 #### client_certificate_path
 
 **Doar server**
 
 <Callout type="info">
 
-Se reîncarcă automat dacă fișierul este modificat.
+Va fi reîncărcat automat dacă fișierul este modificat.
 
 </Callout>
 
 Listă de căi către lanțul de certificate ale clientului, în format PEM.
+
+Intră în conflict cu `client_certificate`.
 
 #### client_certificate_sha256
 
@@ -636,17 +648,21 @@ Când este `false`, dimensiunea înregistrărilor TLS poate fi ajustată pentru 
 
 Matrice de linii a cheii ECH, în format PEM.
 
+Intră în conflict cu `ech.key_path`.
+
 #### key_path
 
 **Doar server**
 
 <Callout type="info">
 
-Se reîncarcă automat dacă fișierul este modificat.
+Va fi reîncărcat automat dacă fișierul este modificat.
 
 </Callout>
 
 Calea către cheia ECH, în format PEM.
+
+Intră în conflict cu `ech.key`.
 
 #### config
 
@@ -825,7 +841,7 @@ Consultați [Câmpuri provocare DNS01](/configuration/shared/dns01_challenge/) p
 
 **Obligatoriu**
 
-Adresa serverului de negociere și [Câmpuri de conectare](/configuration/shared/dial/).
+Adresa serverului de handshake și [Câmpuri de conectare](/configuration/shared/dial/).
 
 #### private_key
 

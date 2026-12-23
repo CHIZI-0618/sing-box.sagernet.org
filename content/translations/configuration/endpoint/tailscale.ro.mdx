@@ -154,8 +154,6 @@ Exemplu: `["tag:server"]`
 
 [Câmpuri de conectare](/configuration/shared/dial/) utilizate pentru conectarea la serverele DERP.
 
-`detour` necesită `derp_region` sau `derp_servers`.
-
 #### derp_region
 
 <Callout type="info" title="Începând cu sing-box 1.15.0" />
@@ -172,9 +170,33 @@ Intră în conflict cu `derp_servers` și `disable_control_derp_servers`.
 
 Servere DERP personalizate de utilizat ca regiune principală.
 
-Consultați [derp_servers](/configuration/inbound/tailcat/#derp_servers) din intrarea Tailcat pentru structură.
+Format obiect:
+
+```json
+{
+  "server": "",
+  "server_port": 0,
+  "stun_port": 0,
+  "tls": {}
+}
+```
+
+Câmpuri obiect:
+
+- `server`: **Obligatoriu** Adresa serverului DERP.
+- `server_port`: Portul serverului DERP. Implicit se folosește `443`.
+- `stun_port`: Portul serverului STUN. Implicit se folosește `3478`.
+- `tls`: [TLS](/configuration/shared/tls/#outbound)
+
+Setarea valorii matricei la un șir `__SERVER__` este echivalentă cu configurarea:
+
+```json
+{ "server": __SERVER__ }
+```
 
 Celelalte noduri pot ajunge la acest nod prin DERP doar dacă au configurate aceleași servere.
+
+Intră în conflict cu `derp_region`.
 
 #### disable_control_derp_servers
 
@@ -187,8 +209,6 @@ Ignoră regiunile DERP furnizate de serverul de coordonare.
 <Callout type="info" title="Începând cu sing-box 1.15.0" />
 
 [Câmpuri de conectare](/configuration/shared/dial/) utilizate pentru conexiunile directe către alte noduri.
-
-`detour` intră în conflict cu `listen_port` și `relay_server_port`.
 
 #### listen_port
 
@@ -220,9 +240,9 @@ Suprascrie valoarea MTU pentru TUN. Implicit se folosește MTU-ul propriu Tailsc
 
 #### udp_timeout
 
-Timpul de expirare pentru UDP NAT.
+Durata de expirare UDP NAT.
 
-Implicit se folosește `5m`.
+Implicit se utilizează `5m`.
 
 #### ssh_server
 
@@ -312,4 +332,4 @@ Numele sau adresa IP a nodului de ieșire utilizat.
 
 ### Autentificare interactivă [#interactive-authentication]
 
-Utilizați `Instrumente` > `Puncte finale` în tabloul de bord sing-box sau în orice client grafic sing-box pentru a autentifica și gestiona punctul final.
+Folosiți `Instrumente` > `Puncte finale` din tabloul de bord sing-box sau din orice client grafic sing-box pentru a autentifica și gestiona punctul final.

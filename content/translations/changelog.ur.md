@@ -8,6 +8,7 @@ title: تبدیلیوں کی فہرست
 * Tailscale اینڈ پوائنٹ کے لیے کسٹم DERP اور علیحدہ ڈائلر اختیارات شامل کیے گئے **2**
 * MASQUE سرور کے لیے فی صارف روٹ اجازت شامل کی گئی **3**
 * OpenConnect کے لیے F5 SAML توثیق کی سپورٹ شامل کی گئی **4**
+* MASQUE کلائنٹ اور Tailcat کے اختیارات اپ ڈیٹ کیے گئے **5**
 * اصلاحات اور بہتری
 
 **1**:
@@ -29,6 +30,12 @@ WireGuard پیئرز میں `allowed_ips` فرسودہ ہے اور sing-box 1.17
 **4**:
 
 [OpenConnect کلائنٹ](/configuration/endpoint/openconnect/#external_auth_disabled) اینڈ پوائنٹ اب sing-box گرافیکل کلائنٹس اور `sing-box api` کے ذریعے F5 VPN سرورز کے لیے SAML توثیق کو سپورٹ کرتا ہے۔
+
+**5**:
+
+[MASQUE کلائنٹ](/configuration/endpoint/masque-client/) میں `capsule_include_context_id` کی جگہ [`disable_capsule_context_id`](/configuration/endpoint/masque-client/#disable_capsule_context_id) نے لے لی ہے۔
+
+[Tailcat](/configuration/inbound/tailcat/#derp_servers) میں `derp_servers` اب `host`، `derp_port` اور `cert_name` کے بجائے `server`، `server_port` اور `tls` استعمال کرتا ہے۔ `ipv4` اور `ipv6` ہٹا دیے گئے ہیں۔
 
 #### 1.14.11
 

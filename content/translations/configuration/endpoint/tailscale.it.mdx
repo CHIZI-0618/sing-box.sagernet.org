@@ -154,8 +154,6 @@ Esempio: `["tag:server"]`
 
 [Campi di connessione](/configuration/shared/dial/) usati per connettersi ai server DERP.
 
-`detour` richiede `derp_region` o `derp_servers`.
-
 #### derp_region
 
 <Callout type="info" title="Da sing-box 1.15.0" />
@@ -172,9 +170,33 @@ In conflitto con `derp_servers` e `disable_control_derp_servers`.
 
 Server DERP personalizzati da usare come regione principale.
 
-Consulta [derp_servers](/configuration/inbound/tailcat/#derp_servers) nell’inbound Tailcat per la struttura.
+Formato dell’oggetto:
+
+```json
+{
+  "server": "",
+  "server_port": 0,
+  "stun_port": 0,
+  "tls": {}
+}
+```
+
+Campi dell’oggetto:
+
+- `server`: **Obbligatorio** Indirizzo del server DERP.
+- `server_port`: Porta del server DERP. Per impostazione predefinita viene usato `443`.
+- `stun_port`: Porta del server STUN. Per impostazione predefinita viene usato `3478`.
+- `tls`: [TLS](/configuration/shared/tls/#outbound)
+
+Impostare un valore dell’array su una stringa `__SERVER__` equivale a configurare:
+
+```json
+{ "server": __SERVER__ }
+```
 
 Gli altri nodi possono raggiungere questo nodo tramite DERP solo se hanno configurato gli stessi server.
+
+In conflitto con `derp_region`.
 
 #### disable_control_derp_servers
 
@@ -187,8 +209,6 @@ Ignora le regioni DERP fornite dal server di coordinamento.
 <Callout type="info" title="Da sing-box 1.15.0" />
 
 [Campi di connessione](/configuration/shared/dial/) usati per le connessioni dirette ad altri nodi.
-
-`detour` è in conflitto con `listen_port` e `relay_server_port`.
 
 #### listen_port
 

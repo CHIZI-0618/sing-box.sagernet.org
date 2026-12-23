@@ -154,8 +154,6 @@ title: Tailscale
 
 [Πεδία Dial](/configuration/shared/dial/) που χρησιμοποιούνται για τη σύνδεση στους διακομιστές DERP.
 
-Το `detour` απαιτεί `derp_region` ή `derp_servers`.
-
 #### derp_region
 
 <Callout type="info" title="Από το sing-box 1.15.0" />
@@ -172,9 +170,33 @@ title: Tailscale
 
 Προσαρμοσμένοι διακομιστές DERP που θα χρησιμοποιηθούν ως περιοχή βάσης.
 
-Για τη δομή, δείτε το [derp_servers](/configuration/inbound/tailcat/#derp_servers) στο inbound Tailcat.
+Μορφή αντικειμένου:
+
+```json
+{
+  "server": "",
+  "server_port": 0,
+  "stun_port": 0,
+  "tls": {}
+}
+```
+
+Πεδία αντικειμένου:
+
+- `server`: **Υποχρεωτικό** Διεύθυνση διακομιστή DERP.
+- `server_port`: Θύρα διακομιστή DERP. Από προεπιλογή χρησιμοποιείται `443`.
+- `stun_port`: Θύρα διακομιστή STUN. Από προεπιλογή χρησιμοποιείται `3478`.
+- `tls`: [TLS](/configuration/shared/tls/#outbound)
+
+Ο ορισμός μιας τιμής πίνακα στη συμβολοσειρά `__SERVER__` ισοδυναμεί με τη διαμόρφωση:
+
+```json
+{ "server": __SERVER__ }
+```
 
 Οι άλλοι κόμβοι μπορούν να φτάσουν σε αυτόν τον κόμβο μέσω DERP μόνο αν έχουν διαμορφωμένους τους ίδιους διακομιστές.
+
+Έρχεται σε διένεξη με το `derp_region`.
 
 #### disable_control_derp_servers
 
@@ -187,8 +209,6 @@ title: Tailscale
 <Callout type="info" title="Από το sing-box 1.15.0" />
 
 [Πεδία Dial](/configuration/shared/dial/) που χρησιμοποιούνται για άμεσες συνδέσεις με άλλους κόμβους.
-
-Το `detour` έρχεται σε διένεξη με τα `listen_port` και `relay_server_port`.
 
 #### listen_port
 

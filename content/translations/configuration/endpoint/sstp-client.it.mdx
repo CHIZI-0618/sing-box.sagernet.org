@@ -6,7 +6,7 @@ title: Client SSTP
 
 L’endpoint `sstp-client` è un client [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/).
 
-## Struttura [#structure]
+### Struttura [#structure]
 
 ```json
 {
@@ -44,37 +44,45 @@ L’endpoint `sstp-client` è un client [SSTP](https://learn.microsoft.com/en-us
 }
 ```
 
-## Campi [#fields]
+### Campi [#fields]
 
-### server
+#### server
 
 **Obbligatorio**
 
-Indirizzo del server SSTP.
+L’indirizzo del server.
 
-### server_port
+#### server_port
 
-Porta del server SSTP.
+La porta del server.
 
-### host
+Per impostazione predefinita viene usato `443`.
+
+#### host
 
 Intestazione HTTP `Host`.
 
-### tls
+#### tls
 
 **Obbligatorio**
 
 Configurazione TLS, vedi [TLS](/configuration/shared/tls/#outbound).
 
-### username, password
+#### username
 
-Credenziali per l’autenticazione PPP con password. Il nome utente può includere un dominio Windows.
+Nome utente per l’autenticazione PPP con password.
 
-### identity
+Può includere un dominio Windows.
+
+#### password
+
+Password per l’autenticazione PPP con password.
+
+#### identity
 
 Identità EAP esterna.
 
-### auth_methods
+#### auth_methods
 
 Metodi di autenticazione PPP in ordine di preferenza.
 
@@ -89,52 +97,80 @@ Metodi di autenticazione PPP in ordine di preferenza.
 | `eap-tls` | EAP-TLS |
 | `peap` | PEAPv0 con EAP-MSCHAPv2 o EAP-TLS |
 
-### eap_tls
+#### eap_tls
 
 Configurazione TLS per EAP-TLS e PEAP.
 
-#### server_name, insecure
+#### eap_tls.server_name
 
-Nome del server e impostazioni di verifica del certificato per la connessione TLS interna. Vedi [TLS](/configuration/shared/tls/#outbound).
+Nome del server per verificare il certificato del server TLS interno.
 
-#### certificate, certificate_path
+Per impostazione predefinita viene usato il nome del server di `tls`.
 
-Certificati delle CA attendibili in formato PEM o percorsi dei file PEM.
+#### eap_tls.insecure
 
-#### client_certificate, client_certificate_path
+Accetta qualsiasi certificato del server TLS interno.
 
-Catena di certificati del client in formato PEM o percorso del file della catena. Obbligatoria per EAP-TLS.
+#### eap_tls.certificate
 
-#### client_key, client_key_path
+Array di righe dei certificati CA attendibili per verificare il certificato del server TLS interno, in formato PEM.
 
-Chiave privata del client in formato PEM o percorso del file della chiave. Obbligatoria per EAP-TLS.
+#### eap_tls.certificate_path
 
-### mppe
+Percorso dei certificati CA attendibili per verificare il certificato del server TLS interno, in formato PEM.
+
+#### eap_tls.client_certificate
+
+Array di righe della catena di certificati del client, in formato PEM.
+
+Obbligatorio per EAP-TLS.
+
+#### eap_tls.client_certificate_path
+
+Il percorso della catena di certificati del client, in formato PEM.
+
+#### eap_tls.client_key
+
+Array di righe della chiave privata del client, in formato PEM.
+
+Obbligatorio per EAP-TLS.
+
+#### eap_tls.client_key_path
+
+Il percorso della chiave privata del client, in formato PEM.
+
+#### mppe
 
 Richiede la crittografia punto a punto di Microsoft (MPPE) durante la negoziazione PPP.
 
-### system
+#### system
 
 Usa un’interfaccia di sistema.
 
-Richiede privilegi.
+Richiede privilegi e non deve entrare in conflitto con le interfacce di sistema esistenti.
 
-### name
+Se disabilitato, sing-box usa lo stack di rete interno.
+
+#### name
 
 Nome personalizzato dell’interfaccia di sistema.
 
-### mtu
+Per impostazione predefinita viene usato un nome di interfaccia `sstp` generato automaticamente.
 
-Dimensione massima del payload PPP in byte.
+#### mtu
 
-### on_demand
+MTU del tunnel.
+
+Per impostazione predefinita viene usato `1500`.
+
+#### on_demand
 
 Consente di disconnettere l’endpoint quando necessario.
 
-## Campi NAT UDP [#udp-nat-fields]
+### Campi NAT UDP [#udp-nat-fields]
 
 Consulta [Campi NAT UDP](/configuration/shared/udp-nat/) per i dettagli.
 
-## Campi di connessione [#dial-fields]
+### Campi di connessione [#dial-fields]
 
 Consulta [Campi di connessione](/configuration/shared/dial/) per i dettagli.

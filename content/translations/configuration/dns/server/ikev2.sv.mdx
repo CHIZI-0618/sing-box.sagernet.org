@@ -31,23 +31,15 @@ title: IKEv2
 
 Taggen för [IKEv2-klientendpointen](/configuration/endpoint/ikev2-client/).
 
-Varje klientendpoint kan endast användas av en IKEv2-DNS-server.
-
-DNS-frågor skickas via endpointen till de DNS-servrar som IKEv2-servern skickar ut. Frågor under utskickade split DNS-domäner ([RFC 8598](https://datatracker.ietf.org/doc/html/rfc8598)) använder alltid dessa.
-
-Utskickade DNS-inställningar installeras inte i operativsystemet.
+DNS-frågor skickas via endpointen till de DNS-servrar som IKEv2-servern skickar ut. Frågor under utskickade split DNS-domäner använder alltid dessa.
 
 #### accept_default_resolvers
 
-Använd de utskickade DNS-servrarna som standardresolvrar när inga split DNS-domäner skickas ut.
-
-Annars returnerar frågor utanför de utskickade split DNS-domänerna `NXDOMAIN`.
+Använd VPN:ets DNS-servrar för frågor utanför de annonserade sökdomänerna.
 
 #### accept_search_domain
 
-När det är aktiverat används utskickade split DNS-domäner även som sökdomäner: frågor med en enda etikett (t.ex. `intranet`) görs om med var och en av dem tills någon ger ett svar.
-
-Om varje utökning returnerar `NXDOMAIN` hanteras den ursprungliga frågan med en enda etikett enligt standardresolverns vanliga beteende.
+Prova varje annonserad sökdomän i tur och ordning vid uppslagning av ett namn med en enda etikett.
 
 ### Exempel [#example]
 

@@ -70,15 +70,33 @@ DERP മാപ്പിലെ DERP റീജിയൻ ID.
 
 #### derp_servers
 
-snake_case ഫീൽഡ് നാമങ്ങളുള്ള, [DERPNode](https://pkg.go.dev/tailscale.com/tailcfg#DERPNode) ഫോർമാറ്റിലുള്ള ഇഷ്ടാനുസൃത DERP സെർവറുകൾ.
+ഇഷ്ടാനുസൃത DERP സെർവറുകൾ.
 
-`derp_map_url`, `derp_region` എന്നിവയുമായി വൈരുദ്ധ്യമുണ്ട്.
-
-അറേ മൂല്യം `__HOST__` എന്ന സ്ട്രിംഗായി സജ്ജീകരിക്കുന്നത് താഴെ പറയുന്നത് കോൺഫിഗർ ചെയ്യുന്നതിന് തുല്യമാണ്:
+ഒബ്ജക്റ്റ് ഫോർമാറ്റ്:
 
 ```json
-{ "host": __HOST__ }
+{
+  "server": "",
+  "server_port": 0,
+  "stun_port": 0,
+  "tls": {}
+}
 ```
+
+ഒബ്ജക്റ്റ് ഫീൽഡുകൾ:
+
+- `server`: **ആവശ്യമാണ്** DERP സെർവർ വിലാസം.
+- `server_port`: DERP സെർവർ പോർട്ട്. ഡിഫോൾട്ടായി `443` ഉപയോഗിക്കുന്നു.
+- `stun_port`: STUN സെർവർ പോർട്ട്. ഡിഫോൾട്ടായി `3478` ഉപയോഗിക്കുന്നു.
+- `tls`: [TLS](/configuration/shared/tls/#outbound)
+
+അറേ മൂല്യം `__SERVER__` എന്ന സ്ട്രിംഗായി സജ്ജീകരിക്കുന്നത് താഴെ പറയുന്നത് കോൺഫിഗർ ചെയ്യുന്നതിന് തുല്യമാണ്:
+
+```json
+{ "server": __SERVER__ }
+```
+
+`derp_map_url`, `derp_region`, `http_client` എന്നിവയുമായി വൈരുദ്ധ്യമുണ്ട്.
 
 #### http_client
 

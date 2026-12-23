@@ -332,6 +332,8 @@ Valors disponibles, que també formen la llista per defecte:
 
 Matriu de línies de la cadena de certificats del servidor, en format PEM.
 
+Entra en conflicte amb `certificate_path` a les entrades.
+
 #### certificate_path
 
 <Callout type="info">
@@ -341,6 +343,8 @@ Es torna a carregar automàticament si el fitxer es modifica.
 </Callout>
 
 El camí de la cadena de certificats del servidor, en format PEM.
+
+Entra en conflicte amb `certificate` a les entrades.
 
 #### certificate_sha256
 
@@ -408,6 +412,8 @@ El camí de la clau privada del client, en format PEM.
 
 Matriu de línies de la clau privada del servidor, en format PEM.
 
+Entra en conflicte amb `key_path`.
+
 #### key_path
 
 **Només servidor**
@@ -419,6 +425,8 @@ Es torna a carregar automàticament si el fitxer es modifica.
 </Callout>
 
 El camí de la clau privada del servidor, en format PEM.
+
+Entra en conflicte amb `key`.
 
 #### client_authentication
 
@@ -443,6 +451,8 @@ Si aquesta opció es defineix a `verify-if-given` o `require-and-verify`, cal un
 
 Matriu de línies de la cadena de certificats del client, en format PEM.
 
+Entra en conflicte amb `client_certificate_path`.
+
 #### client_certificate_path
 
 **Només servidor**
@@ -454,6 +464,8 @@ Es torna a carregar automàticament si el fitxer es modifica.
 </Callout>
 
 Llista de camins de les cadenes de certificats del client, en format PEM.
+
+Entra en conflicte amb `client_certificate`.
 
 #### client_certificate_sha256
 
@@ -637,6 +649,8 @@ Si és false, la mida dels registres TLS es pot ajustar per intentar millorar la
 
 Matriu de línies de la clau ECH, en format PEM.
 
+Entra en conflicte amb `ech.key_path`.
+
 #### key_path
 
 **Només servidor**
@@ -648,6 +662,8 @@ Es torna a carregar automàticament si el fitxer es modifica.
 </Callout>
 
 El camí de la clau ECH, en format PEM.
+
+Entra en conflicte amb `ech.key`.
 
 #### config
 

@@ -31,23 +31,15 @@ title: IKEv2
 
 De tag van het [IKEv2-clientendpoint](/configuration/endpoint/ikev2-client/).
 
-Slechts één IKEv2-DNS-server kan elk clientendpoint gebruiken.
-
-DNS-aanvragen worden via het endpoint verzonden naar de DNS-servers die door de IKEv2-server worden gepusht. Aanvragen onder gepushte split-DNS-domeinen ([RFC 8598](https://datatracker.ietf.org/doc/html/rfc8598)) gebruiken deze altijd.
-
-Gepushte DNS-instellingen worden niet in het besturingssysteem geïnstalleerd.
+DNS-aanvragen worden via het endpoint verzonden naar de DNS-servers die door de IKEv2-server worden gepusht. Aanvragen onder gepushte split-DNS-domeinen gebruiken deze altijd.
 
 #### accept_default_resolvers
 
-Gebruik de gepushte DNS-servers als standaardresolvers wanneer er geen split-DNS-domeinen worden gepusht.
-
-Anders retourneren aanvragen buiten de gepushte split-DNS-domeinen `NXDOMAIN`.
+Gebruik de DNS-servers van de VPN voor aanvragen buiten de aangekondigde zoekdomeinen.
 
 #### accept_search_domain
 
-Indien ingeschakeld worden gepushte split-DNS-domeinen ook als zoekdomeinen gebruikt: aanvragen met één label (bijvoorbeeld `intranet`) worden met elk domein opnieuw geprobeerd totdat er een wordt opgelost.
-
-Als elke uitbreiding `NXDOMAIN` retourneert, volgt de oorspronkelijke aanvraag met één label het normale standaardresolvergedrag.
+Probeer bij het omzetten van een naam met één label elk aangekondigd zoekdomein in volgorde.
 
 ### Voorbeeld [#example]
 

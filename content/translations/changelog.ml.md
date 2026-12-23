@@ -8,6 +8,7 @@ title: മാറ്റങ്ങളുടെ ലിസ്റ്റ്
 * Tailscale എൻഡ്‌പോയിന്റിനായി കസ്റ്റം DERP, പ്രത്യേക ഡയലർ ഓപ്ഷനുകൾ ചേർത്തു **2**
 * MASQUE സെർവറിനായി ഓരോ ഉപയോക്താവിനുമുള്ള റൂട്ട് അനുമതി ചേർത്തു **3**
 * OpenConnect-നായി F5 SAML പ്രാമാണീകരണ പിന്തുണ ചേർത്തു **4**
+* MASQUE ക്ലയന്റ്, Tailcat ഓപ്ഷനുകൾ പുതുക്കി **5**
 * തിരുത്തലുകളും മെച്ചപ്പെടുത്തലുകളും
 
 **1**:
@@ -29,6 +30,12 @@ DERP മേഖലകളോ സെർവറുകളോ ഇഷ്ടാനുസ�
 **4**:
 
 [OpenConnect ക്ലയന്റ്](/configuration/endpoint/openconnect/#external_auth_disabled) എൻഡ്‌പോയിന്റ് ഇപ്പോൾ sing-box ഗ്രാഫിക്കൽ ക്ലയന്റുകൾ, `sing-box api` എന്നിവ വഴി F5 VPN സെർവറുകൾക്കുള്ള SAML പ്രാമാണീകരണം പിന്തുണയ്ക്കുന്നു.
+
+**5**:
+
+[MASQUE ക്ലയന്റ്](/configuration/endpoint/masque-client/)-ൽ `capsule_include_context_id`-ന് പകരം ഇപ്പോൾ [`disable_capsule_context_id`](/configuration/endpoint/masque-client/#disable_capsule_context_id) ഉപയോഗിക്കുന്നു.
+
+[Tailcat](/configuration/inbound/tailcat/#derp_servers)-ലെ `derp_servers` ഇപ്പോൾ `host`, `derp_port`, `cert_name` എന്നിവയ്ക്ക് പകരം `server`, `server_port`, `tls` എന്നിവ ഉപയോഗിക്കുന്നു. `ipv4`, `ipv6` എന്നിവ നീക്കം ചെയ്തു.
 
 #### 1.14.11
 

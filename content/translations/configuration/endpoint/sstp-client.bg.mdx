@@ -6,7 +6,7 @@ title: SSTP клиент
 
 Крайната точка `sstp-client` е [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/) клиент.
 
-## Структура [#structure]
+### Структура [#structure]
 
 ```json
 {
@@ -44,37 +44,45 @@ title: SSTP клиент
 }
 ```
 
-## Полета [#fields]
+### Полета [#fields]
 
-### server
+#### server
 
 **Задължително**
 
-Адресът на SSTP сървъра.
+Адрес на сървъра.
 
-### server_port
+#### server_port
 
-Портът на SSTP сървъра.
+Порт на сървъра.
 
-### host
+По подразбиране се използва `443`.
+
+#### host
 
 HTTP заглавката `Host`.
 
-### tls
+#### tls
 
 **Задължително**
 
 TLS конфигурация, вижте [TLS](/configuration/shared/tls/#outbound).
 
-### username, password
+#### username
 
-Идентификационни данни за PPP удостоверяване с парола. Потребителското име може да включва Windows домейн.
+Потребителско име за PPP удостоверяване с парола.
 
-### identity
+Може да включва Windows домейн.
+
+#### password
+
+Парола за PPP удостоверяване с парола.
+
+#### identity
 
 Външна EAP идентичност.
 
-### auth_methods
+#### auth_methods
 
 Методи за PPP удостоверяване в реда на предпочитание.
 
@@ -89,52 +97,80 @@ TLS конфигурация, вижте [TLS](/configuration/shared/tls/#outbou
 | `eap-tls` | EAP-TLS |
 | `peap` | PEAPv0 с EAP-MSCHAPv2 или EAP-TLS |
 
-### eap_tls
+#### eap_tls
 
 TLS конфигурация за EAP-TLS и PEAP.
 
-#### server_name, insecure
+#### eap_tls.server_name
 
-Име на сървъра и настройки за проверка на сертификата за вътрешната TLS връзка, вижте [TLS](/configuration/shared/tls/#outbound).
+Име на сървъра за проверка на сертификата на вътрешния TLS сървър.
 
-#### certificate, certificate_path
+По подразбиране се използва името на сървъра от `tls`.
 
-Доверени CA сертификати във формат PEM или пътища до PEM файловете.
+#### eap_tls.insecure
 
-#### client_certificate, client_certificate_path
+Приема всеки сертификат на сървъра на вътрешния TLS.
 
-Веригата на клиентския сертификат във формат PEM или пътят до веригата. Задължително за EAP-TLS.
+#### eap_tls.certificate
 
-#### client_key, client_key_path
+Масив от редове на доверени CA сертификати за проверка на сертификата на вътрешния TLS сървър във формат PEM.
 
-Частният ключ на клиента във формат PEM или пътят до ключа. Задължително за EAP-TLS.
+#### eap_tls.certificate_path
 
-### mppe
+Пътят до доверени CA сертификати за проверка на сертификата на вътрешния TLS сървър във формат PEM.
+
+#### eap_tls.client_certificate
+
+Масив от редове на веригата от клиентски сертификати във формат PEM.
+
+Задължително за EAP-TLS.
+
+#### eap_tls.client_certificate_path
+
+Пътят до веригата от клиентски сертификати във формат PEM.
+
+#### eap_tls.client_key
+
+Масив от редове на частния ключ на клиента във формат PEM.
+
+Задължително за EAP-TLS.
+
+#### eap_tls.client_key_path
+
+Пътят до частния ключ на клиента във формат PEM.
+
+#### mppe
 
 Заявява Microsoft Point-to-Point Encryption (MPPE) по време на PPP договарянето.
 
-### system
+#### system
 
 Използва системен интерфейс.
 
-Изисква привилегии.
+Изисква привилегии и не може да е в конфликт със съществуващите системни интерфейси.
 
-### name
+Ако е деактивирано, sing-box използва вътрешния мрежов стек.
+
+#### name
 
 Персонализирано име на системния интерфейс.
 
-### mtu
+По подразбиране се използва автоматично генерирано име на интерфейс `sstp`.
 
-Максимален размер на PPP полезния товар в байтове.
+#### mtu
 
-### on_demand
+MTU на тунела.
+
+По подразбиране се използва `1500`.
+
+#### on_demand
 
 Позволява крайната точка да бъде прекъсната, когато е необходимо.
 
-## Полета за UDP NAT [#udp-nat-fields]
+### Полета за UDP NAT [#udp-nat-fields]
 
 Вижте [Полета за UDP NAT](/configuration/shared/udp-nat/) за подробности.
 
-## Полета за свързване [#dial-fields]
+### Полета за свързване [#dial-fields]
 
 Вижте [Полета за свързване](/configuration/shared/dial/) за подробности.

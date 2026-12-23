@@ -37,15 +37,11 @@ Baik opsi `dns` modern maupun opsi lama `dhcp-option DNS`/`DNS6` dan `DOMAIN-ROU
 
 #### accept_default_resolvers
 
-Gunakan resolver yang di-push untuk kueri yang tidak cocok dengan sufiks `resolve-domains`, `DOMAIN-ROUTE`, atau search domain yang di-push.
-
-Jika dinonaktifkan, kueri yang tidak cocok mengembalikan `NXDOMAIN`.
+Gunakan server DNS VPN untuk kueri di luar domain pencarian yang diiklankan.
 
 #### accept_search_domain
 
-Jika diaktifkan dan search domain yang di-push tersedia, kueri label tunggal (misalnya, `intranet`) dicoba ulang dengan setiap search domain hingga salah satunya berhasil di-resolve.
-
-Jika tidak ada search domain yang tersedia, kueri label tunggal asli mengikuti perilaku resolver default normal.
+Coba setiap domain pencarian yang diiklankan secara berurutan saat me-resolve nama label tunggal.
 
 ### Contoh
 

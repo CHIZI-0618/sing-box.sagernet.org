@@ -155,8 +155,6 @@ URL сервера координації.
 
 [Поля підключення](/configuration/shared/dial/), що використовуються для підключення до DERP-серверів.
 
-Для `detour` потрібен `derp_region` або `derp_servers`.
-
 #### derp_region
 
 <Callout type="info" title="Починаючи з sing-box 1.15.0" />
@@ -173,9 +171,33 @@ URL сервера координації.
 
 Користувацькі DERP-сервери, що використовуються як домашній регіон.
 
-Структуру див. в описі [derp_servers](/configuration/inbound/tailcat/#derp_servers) у вхідному Tailcat.
+Формат обʼєкта:
+
+```json
+{
+  "server": "",
+  "server_port": 0,
+  "stun_port": 0,
+  "tls": {}
+}
+```
+
+Поля обʼєкта:
+
+- `server`: **Обов’язково** Адреса DERP-сервера.
+- `server_port`: Порт DERP-сервера. За замовчуванням використовується `443`.
+- `stun_port`: Порт STUN-сервера. За замовчуванням використовується `3478`.
+- `tls`: [TLS](/configuration/shared/tls/#outbound)
+
+Зазначення рядка `__SERVER__` як значення масиву рівнозначне конфігурації:
+
+```json
+{ "server": __SERVER__ }
+```
 
 Інші вузли можуть звʼязатися з цим вузлом через DERP, лише якщо в них налаштовано ті самі сервери.
+
+Конфліктує з `derp_region`.
 
 #### disable_control_derp_servers
 
@@ -188,8 +210,6 @@ URL сервера координації.
 <Callout type="info" title="Починаючи з sing-box 1.15.0" />
 
 [Поля підключення](/configuration/shared/dial/), що використовуються для прямих підключень до інших вузлів.
-
-`detour` конфліктує з `listen_port` і `relay_server_port`.
 
 #### listen_port
 
@@ -221,7 +241,7 @@ UDP-порт для прослуховування трафіку WireGuard і �
 
 #### udp_timeout
 
-Час спливання UDP NAT.
+Час завершення UDP NAT.
 
 За замовчуванням використовується `5m`.
 

@@ -8,6 +8,7 @@ title: Nhật ký thay đổi
 * Thêm tùy chọn DERP tùy chỉnh và dialer riêng cho điểm cuối Tailscale **2**
 * Thêm phân quyền tuyến theo từng người dùng cho máy chủ MASQUE **3**
 * Thêm hỗ trợ xác thực SAML F5 cho OpenConnect **4**
+* Cập nhật tùy chọn của ứng dụng khách MASQUE và Tailcat **5**
 * Sửa lỗi và cải tiến
 
 **1**:
@@ -29,6 +30,12 @@ Các tham chiếu đầu ra và điểm cuối (như `outbound`, `final`, `detou
 **4**:
 
 Điểm cuối [Ứng dụng khách OpenConnect](/configuration/endpoint/openconnect/#external_auth_disabled) hiện hỗ trợ xác thực SAML cho máy chủ VPN F5 thông qua các ứng dụng khách đồ họa của sing-box và `sing-box api`.
+
+**5**:
+
+`capsule_include_context_id` trong [Ứng dụng khách MASQUE](/configuration/endpoint/masque-client/) được thay thế bằng [`disable_capsule_context_id`](/configuration/endpoint/masque-client/#disable_capsule_context_id).
+
+`derp_servers` trong [Tailcat](/configuration/inbound/tailcat/#derp_servers) hiện sử dụng `server`, `server_port` và `tls` thay cho `host`, `derp_port` và `cert_name`. `ipv4` và `ipv6` đã bị xóa.
 
 #### 1.14.11
 

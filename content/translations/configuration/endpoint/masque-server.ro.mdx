@@ -6,7 +6,7 @@ title: Server MASQUE
 
 Punctul final `masque-server` este un server de proxy IP prin HTTP ([RFC 9484](https://datatracker.ietf.org/doc/html/rfc9484), CONNECT-IP).
 
-## Structură
+### Structură
 
 ```json
 {
@@ -39,17 +39,17 @@ Punctul final `masque-server` este un server de proxy IP prin HTTP ([RFC 9484](h
 
 <Callout type="info">
 
-Puteți omite marcajul de tablou JSON [] când conținutul are un singur element
+Puteți omite eticheta de matrice JSON [] atunci când conținutul are un singur element
 
 </Callout>
 
-## Câmpuri de ascultare
+### Câmpuri de ascultare
 
 Consultați [Câmpuri de ascultare](/configuration/shared/listen/) pentru detalii. `udp_timeout` face parte din [câmpurile UDP NAT](#udp-nat-fields) de mai jos.
 
-## Câmpuri
+### Câmpuri
 
-### version
+#### version
 
 Listă de versiuni HTTP de servit.
 
@@ -59,17 +59,17 @@ Implicit se folosesc toate versiunile.
 
 TLS este necesar pentru `3`.
 
-### users
+#### users
 
 Utilizatori HTTP, verificați prin antetul `Authorization`.
 
-Dacă este gol, nu este necesară autentificarea.
+Nu este necesară autentificarea dacă este gol.
 
-### users.address
+#### users.address
 
 Lista prefixelor IP din [address](#address) rezervate pentru utilizator.
 
-### users.allowed_routes
+#### users.allowed_routes
 
 Lista prefixelor IP pe care utilizatorul are permisiunea să le anunțe serverului.
 
@@ -77,21 +77,19 @@ Rutele anunțate sunt limitate la aceste prefixe, cu excepția rețelei tunelulu
 
 În mod implicit, nu este acceptată nicio rută anunțată.
 
-Prefixele nu trebuie să se afle în [address](#address) și nici să se suprapună cu cele ale altor utilizatori.
+#### tls
 
-### tls
-
-Configurația TLS, consultați [TLS](/configuration/shared/tls/#inbound).
+Configurare TLS, consultați [TLS](/configuration/shared/tls/#inbound).
 
 Proxy-ul IP trebuie să funcționeze prin TLS sau QUIC. Lăsați-l dezactivat doar când serverul se află în spatele unui intermediar HTTP care termină TLS.
 
-### path
+#### path
 
 Calea șablonului URI a resursei de proxy IP; poate conține variabilele `target` și `ipproto`.
 
 Implicit se folosește `/.well-known/masque/ip/{target}/{ipproto}/`.
 
-### address
+#### address
 
 **Obligatoriu**
 
@@ -99,7 +97,7 @@ Listă de prefixe IP ale rețelei tunelului, cel mult unul pentru fiecare versiu
 
 Adresa prefixului este folosită de serverul însuși, celelalte adrese din prefix sunt atribuite clienților.
 
-### advertise_routes
+#### advertise_routes
 
 Listă de prefixe IP de anunțat clienților, pe lângă rețeaua tunelului.
 
@@ -107,7 +105,7 @@ Traficul clienților către alte destinații este respins.
 
 Implicit sunt anunțate toate adresele.
 
-### system
+#### system
 
 Folosește interfața de sistem.
 
@@ -115,30 +113,30 @@ Necesită privilegii și nu poate intra în conflict cu interfețele de sistem e
 
 Dacă este dezactivat, sing-box folosește stiva de rețea internă.
 
-### name
+#### name
 
 Nume personalizat pentru interfața de sistem.
 
 Implicit se folosește un nume de interfață `masque` generat automat.
 
-### mtu
+#### mtu
 
 MTU-ul tunelului.
 
 Implicit se folosește `1280`.
 
-## Câmpuri HTTP2 [#http2-fields]
+### Câmpuri HTTP2 [#http2-fields]
 
 Când `version` conține `2`.
 
 Consultați [Câmpuri HTTP2](/configuration/shared/http2/) pentru detalii.
 
-## Câmpuri QUIC [#quic-fields]
+### Câmpuri QUIC [#quic-fields]
 
 Când `version` conține `3` (implicit), [câmpurile HTTP2](#http2-fields) sunt înlocuite de câmpurile QUIC.
 
 Consultați [Câmpuri QUIC](/configuration/shared/quic/) pentru detalii.
 
-## Câmpuri UDP NAT [#udp-nat-fields]
+### Câmpuri UDP NAT [#udp-nat-fields]
 
 Consultați [Câmpuri UDP NAT](/configuration/shared/udp-nat/) pentru detalii.

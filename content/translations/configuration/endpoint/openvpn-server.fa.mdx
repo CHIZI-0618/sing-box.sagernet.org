@@ -10,7 +10,7 @@ title: سرور OpenVPN
 
 </Callout>
 
-## ساختار [#structure]
+### ساختار [#structure]
 
 ```json
 {
@@ -110,13 +110,13 @@ title: سرور OpenVPN
 
 </Callout>
 
-## فیلدهای Listen [#listen-fields]
+### فیلدهای Listen [#listen-fields]
 
 برای جزئیات، [فیلدهای Listen](/configuration/shared/listen/) را ببینید. `udp_timeout` بخشی از [فیلدهای UDP NAT](#udp-nat-fields) در ادامه است.
 
-## فیلدها [#fields]
+### فیلدها [#fields]
 
-### system
+#### system
 
 استفاده از رابط سیستمی.
 
@@ -124,19 +124,19 @@ title: سرور OpenVPN
 
 در صورت غیرفعال بودن، sing-box از پشتهٔ شبکهٔ داخلی استفاده می‌کند.
 
-### name
+#### name
 
 نام سفارشی برای رابط سیستمی.
 
 به‌طور پیش‌فرض از یک نام رابط `ovpn` که به‌صورت خودکار تولید می‌شود استفاده خواهد شد.
 
-### mtu
+#### mtu
 
 MTU رابط OpenVPN.
 
 به‌طور پیش‌فرض از `1500` استفاده می‌شود.
 
-### mode
+#### mode
 
 حالت نشست OpenVPN؛ یکی از `tls` یا `static_key`.
 
@@ -144,7 +144,7 @@ MTU رابط OpenVPN.
 
 `static_key` به یک همتا بدون کانال کنترل TLS و بدون محرمانگی پیشرو سرویس می‌دهد.
 
-### network
+#### network
 
 شبکهٔ انتقال OpenVPN؛ یکی از `udp` یا `tcp`.
 
@@ -153,19 +153,19 @@ MTU رابط OpenVPN.
 برای هر نقطهٔ پایانی فقط یک شبکهٔ انتقال ارائه می‌شود؛ برای ارائهٔ هم‌زمان TCP و UDP،
 دو نقطهٔ پایانی با زیرشبکه‌های `address` جداگانه پیکربندی کنید.
 
-### remote
+#### remote
 
 آدرس همتای راه دور ثابت برای یک سرور UDP از نوع `static_key`.
 
 همراه با `remote_port` در حالت UDP از نوع `static_key` الزامی است.
 
-### remote_port
+#### remote_port
 
 پورت همتای راه دور ثابت برای یک سرور UDP از نوع `static_key`.
 
 همراه با `remote` در حالت UDP از نوع `static_key` الزامی است.
 
-### max_clients
+#### max_clients
 
 حداکثر تعداد نشست‌های کلاینت TLS برقرارشده و در انتظار.
 
@@ -173,7 +173,7 @@ MTU رابط OpenVPN.
 
 در حالت `static_key` باید `0` یا `1` باشد.
 
-### address
+#### address
 
 **الزامی**
 
@@ -187,25 +187,25 @@ MTU رابط OpenVPN.
 
 در حالت `static_key` این‌ها به جای مخزن نشانی، پیشوندهای تونل محلی هستند.
 
-### peer_address
+#### peer_address
 
 نشانی همتای IPv4 تونل.
 
 هنگام پیکربندی یک `address` از نوع IPv4 در حالت `static_key` الزامی است.
 
-### peer_address_ipv6
+#### peer_address_ipv6
 
 نشانی همتای IPv6 تونل.
 
 هنگام پیکربندی یک `address` از نوع IPv6 در حالت `static_key` الزامی است.
 
-### topology
+#### topology
 
 توپولوژی OpenVPN ارسال‌شده به کلاینت‌ها؛ یکی از `subnet`، `p2p` یا `net30`.
 
 در حالت TLS به‌طور پیش‌فرض از `subnet` استفاده می‌شود. در حالت `static_key` به‌طور پیش‌فرض از `p2p` استفاده می‌شود.
 
-### duplicate_cn
+#### duplicate_cn
 
 اجازه دادن به چندین کلاینت فعال با نام مشترک (common name) گواهی یا نام کاربری احراز هویت‌شدهٔ یکسان.
 
@@ -215,7 +215,7 @@ MTU رابط OpenVPN.
 
 فقط در حالت TLS در دسترس است.
 
-### users
+#### users
 
 فهرست کاربران نام کاربری/گذرواژهٔ OpenVPN.
 
@@ -223,21 +223,21 @@ MTU رابط OpenVPN.
 
 فقط در حالت TLS در دسترس است.
 
-### users.username
+#### users.username
 
 نام کاربری.
 
-### users.password
+#### users.password
 
 گذرواژه.
 
-### users.address
+#### users.address
 
 <Callout type="info" title="از sing-box 1.15.0" />
 
 فهرست پیشوندهای IP در محدودهٔ [address](#address) که برای کاربر رزرو شده‌اند.
 
-### static_key
+#### static_key
 
 محتوای کلید ایستای OpenVPN.
 
@@ -245,7 +245,7 @@ MTU رابط OpenVPN.
 
 با `static_key_path` تداخل دارد.
 
-### static_key_path
+#### static_key_path
 
 مسیر کلید ایستای OpenVPN.
 
@@ -253,7 +253,7 @@ MTU رابط OpenVPN.
 
 با `static_key` تداخل دارد.
 
-### key_direction
+#### key_direction
 
 جهت کلید ایستا؛ یکی از `server` یا `client`.
 
@@ -261,13 +261,13 @@ MTU رابط OpenVPN.
 
 فقط در حالت `static_key` در دسترس است.
 
-### tls
+#### tls
 
 در حالت TLS الزامی است.
 
 پیکربندی TLS کانال کنترل OpenVPN.
 
-### tls.certificate
+#### tls.certificate
 
 محتوای گواهی سرور TLS.
 
@@ -275,7 +275,7 @@ MTU رابط OpenVPN.
 
 با `tls.certificate_path` تداخل دارد.
 
-### tls.certificate_path
+#### tls.certificate_path
 
 مسیر گواهی سرور TLS.
 
@@ -283,7 +283,7 @@ MTU رابط OpenVPN.
 
 با `tls.certificate` تداخل دارد.
 
-### tls.key
+#### tls.key
 
 محتوای کلید خصوصی سرور TLS.
 
@@ -291,7 +291,7 @@ MTU رابط OpenVPN.
 
 با `tls.key_path` تداخل دارد.
 
-### tls.key_path
+#### tls.key_path
 
 مسیر کلید خصوصی سرور TLS.
 
@@ -299,7 +299,7 @@ MTU رابط OpenVPN.
 
 با `tls.key` تداخل دارد.
 
-### tls.client_certificate
+#### tls.client_certificate
 
 محتوای گواهی CA مربوط به TLS، برای راستی‌آزمایی گواهی‌های کلاینت.
 
@@ -307,7 +307,7 @@ MTU رابط OpenVPN.
 
 با `tls.client_certificate_path` تداخل دارد.
 
-### tls.client_certificate_path
+#### tls.client_certificate_path
 
 مسیر گواهی CA مربوط به TLS، برای راستی‌آزمایی گواهی‌های کلاینت.
 
@@ -315,7 +315,7 @@ MTU رابط OpenVPN.
 
 با `tls.client_certificate` تداخل دارد.
 
-### tls.verify_client_certificate
+#### tls.verify_client_certificate
 
 سیاست گواهی کلاینت OpenVPN؛ یکی از `require`، `optional` یا `none`.
 
@@ -325,39 +325,39 @@ MTU رابط OpenVPN.
 
 در صورت تنظیم روی `none`، گواهی کلاینت درخواست نمی‌شود.
 
-### tls.client_name
+#### tls.client_name
 
 نام مورد انتظار گواهی کلاینت. در صورت خالی بودن غیرفعال است.
 
-### tls.client_name_type
+#### tls.client_name_type
 
 فیلد گواهی که با `tls.client_name` تطبیق داده می‌شود؛ یکی از `subject`، `name` یا `name-prefix`.
 
 هنگام پیکربندی `tls.client_name` به‌طور پیش‌فرض از `name` استفاده می‌شود.
 
-### tls.peer_fingerprint
+#### tls.peer_fingerprint
 
 اثرانگشت‌های SHA-256 مجاز برای گواهی‌های برگ (leaf) کلاینت. راستی‌آزمایی صرفاً بر پایهٔ اثرانگشت می‌تواند بدون CA کلاینت استفاده شود.
 
-### tls.crl_path
+#### tls.crl_path
 
 مسیر فهرست لغو گواهی (CRL) مورد استفاده برای رد گواهی‌های لغوشدهٔ کلاینت.
 
-### tls.remote_certificate_ku
+#### tls.remote_certificate_ku
 
 ماسک‌های الزامی کاربرد کلید گواهی کلاینت در قالب `remote-cert-ku` مربوط به OpenVPN.
 
-### tls.remote_certificate_eku
+#### tls.remote_certificate_eku
 
 کاربرد گستردهٔ کلید الزامی گواهی کلاینت. با `tls.remote_certificate_tls` که به‌صراحت پیکربندی شده باشد تداخل دارد.
 
-### tls.remote_certificate_tls
+#### tls.remote_certificate_tls
 
 بررسی هدف گواهی کلاینت؛ یکی از `server`، `client` یا `none`. به‌طور پیش‌فرض از `client` استفاده می‌شود.
 
-### tls.certificate_profile
+#### tls.certificate_profile
 
-نمایهٔ گواهی؛ یکی از `insecure`، `legacy`، `preferred` یا `suiteb`.
+نمایهٔ (profile) گواهی؛ یکی از `insecure`، `legacy`، `preferred` یا `suiteb`.
 
 به‌طور پیش‌فرض از `legacy` استفاده می‌شود.
 
@@ -365,25 +365,25 @@ MTU رابط OpenVPN.
 
 هنگام انتخاب `suiteb`، در صورت خالی بودن `tls.cipher` فهرست رمز TLS 1.2 به‌طور پیش‌فرض روی مجموعه‌های Suite B ECDHE-ECDSA AES-GCM قرار می‌گیرد و در صورت خالی بودن `tls.groups` گروه‌های TLS به‌طور پیش‌فرض برابر با `secp256r1` و `secp384r1` خواهند بود.
 
-### tls.ns_certificate_type
+#### tls.ns_certificate_type
 
 بررسی منسوخ‌شدهٔ نوع گواهی Netscape؛ یکی از `server` یا `client`.
 
-### tls.version_min
+#### tls.version_min
 
 حداقل نسخهٔ TLS. به‌طور پیش‌فرض از `1.2` استفاده می‌شود.
 
-### tls.version_max
+#### tls.version_max
 
 حداکثر نسخهٔ TLS. به‌طور پیش‌فرض از حداکثر نسخهٔ پشتیبانی‌شده استفاده می‌شود.
 
-### tls.cipher
+#### tls.cipher
 
 نام مجموعه‌های رمز OpenSSL یا IANA جداشده با دونقطه که برای TLS 1.2 و نسخه‌های پیش‌تر مجاز هستند، مانند `ECDHE-ECDSA-AES256-GCM-SHA384` یا `TLS-ECDHE-ECDSA-WITH-AES-256-GCM-SHA384`. ترتیب فهرست نادیده گرفته می‌شود.
 
 در صورت خالی بودن، از مجموعه‌های رمز پیش‌فرض TLS استفاده می‌شود.
 
-### tls.groups
+#### tls.groups
 
 گروه‌های تبادل کلید TLS جداشده با دونقطه. ترتیب فهرست نادیده گرفته می‌شود.
 
@@ -391,15 +391,15 @@ MTU رابط OpenVPN.
 
 در صورت خالی بودن، از گروه‌های پیش‌فرض TLS استفاده می‌شود.
 
-### tls.control_wrap
+#### tls.control_wrap
 
-پوشش کانال کنترل OpenVPN.
+پوشش (wrapping) کانال کنترل OpenVPN.
 
 معادل `tls-auth`، `tls-crypt` و `tls-crypt-v2` در OpenVPN.
 
 به‌طور پیش‌فرض غیرفعال است.
 
-### tls.control_wrap.type
+#### tls.control_wrap.type
 
 **الزامی**
 
@@ -407,7 +407,7 @@ MTU رابط OpenVPN.
 
 برای `tls_crypt_v2`، کلید همان کلید سرور است.
 
-### tls.control_wrap.key
+#### tls.control_wrap.key
 
 محتوای کلید پوشش کانال کنترل.
 
@@ -415,7 +415,7 @@ MTU رابط OpenVPN.
 
 با `tls.control_wrap.key_path` تداخل دارد.
 
-### tls.control_wrap.key_path
+#### tls.control_wrap.key_path
 
 مسیر کلید پوشش کانال کنترل.
 
@@ -423,7 +423,7 @@ MTU رابط OpenVPN.
 
 با `tls.control_wrap.key` تداخل دارد.
 
-### tls.control_wrap.direction
+#### tls.control_wrap.direction
 
 جهت کلید `tls-auth` در OpenVPN؛ یکی از `server` یا `client`.
 
@@ -433,7 +433,7 @@ MTU رابط OpenVPN.
 
 اگر خالی باشد، کلید به‌صورت دوطرفه استفاده می‌شود که مطابق با حذف `key-direction` در هر دو همتا است.
 
-### tls.control_wrap.force_cookie
+#### tls.control_wrap.force_cookie
 
 الزامی کردن پشتیبانی از کوکی‌های نشست بدون حالت برای کلاینت‌های `tls-crypt-v2` روی UDP.
 
@@ -442,7 +442,7 @@ MTU رابط OpenVPN.
 
 به‌طور پیش‌فرض غیرفعال است.
 
-### cipher
+#### cipher
 
 رمز کانال داده مورد استفاده در حالت `static_key`.
 
@@ -452,7 +452,7 @@ Blowfish-CBC، CAST5-CBC، و نیز `SEED-CBC`، `SM4-CBC` و `NONE` هستند
 
 فقط در حالت `static_key` در دسترس است.
 
-### data_ciphers
+#### data_ciphers
 
 رمزهای مجاز کانال دادهٔ OpenVPN.
 
@@ -465,7 +465,7 @@ CFB و OFB از SEED و SM4، و `NONE` هستند. CFB و OFB فقط
 
 فقط در حالت TLS در دسترس است.
 
-### data_ciphers_fallback
+#### data_ciphers_fallback
 
 رمز کانال دادهٔ OpenVPN برای کلاینت‌های قدیمی که از مذاکرهٔ رمز پشتیبانی نمی‌کنند.
 
@@ -475,69 +475,69 @@ CFB و OFB از SEED و SM4، و `NONE` هستند. CFB و OFB فقط
 
 فقط در حالت TLS در دسترس است.
 
-### auth
+#### auth
 
 چکیدهٔ احراز هویت کانال دادهٔ OpenVPN.
 
 به‌طور پیش‌فرض از `SHA1` استفاده می‌شود. فقط برای رمزهای دادهٔ غیر AEAD و `tls_auth` اعمال می‌شود.
 
-### mss_fix
+#### mss_fix
 
 حداکثر اندازهٔ بستهٔ کپسوله‌شده برای محدود کردن TCP MSS. محاسبهٔ پیش‌فرض بالادستی با MTU پیش‌فرض از `1492` استفاده می‌کند.
 
-### mss_fix_disabled
+#### mss_fix_disabled
 
 غیرفعال کردن محدودسازی MSS، از جمله محدودسازی پیش‌فرض.
 
-### mss_fix_mode
+#### mss_fix_mode
 
 حالت محاسبه برای یک `mss_fix` صریح؛ یکی از `mtu` یا `fixed`. نیازمند `mss_fix` است.
 
-### replay_window
+#### replay_window
 
 اندازهٔ پنجرهٔ بازپخش کانال دادهٔ UDP. به‌طور پیش‌فرض از `64` استفاده می‌شود.
 
-### replay_window_time
+#### replay_window_time
 
 مدت زمان پنجرهٔ بازپخش UDP. به‌طور پیش‌فرض از `15s` استفاده می‌شود. مقدار باید بر حسب ثانیه‌های کامل باشد.
 
-### push
+#### push
 
 گزینه‌های ارسال‌شده (pushed) به کلاینت‌ها.
 
-### push.routes
+#### push.routes
 
 مسیرهایی که به کلاینت‌ها ارسال می‌شوند.
 
 پیشوندهای IPv4 و IPv6 می‌توانند با هم ترکیب شوند.
 
-### push.dns
+#### push.dns
 
 نشانی‌های سرور DNS برای ارسال به کلاینت‌ها.
 
 از `dhcp-option DNS`/`DNS6` قدیمی استفاده می‌کند. یک گروه سرور DNS مدرن ارسال‌شده، در کلاینت‌های سازگار این نشانی‌ها را بازنویسی می‌کند.
 
-### push.dns_servers
+#### push.dns_servers
 
 گروه‌های مدرن سرور DNS در OpenVPN برای ارسال به کلاینت‌ها. هر ورودی شامل `priority`، `addresses` و فیلدهای اختیاری `resolve_domains`، `dnssec`، `transport` و `sni` است.
 
 `addresses` نشانی IP یا `IP:port` را می‌پذیرد (پورت‌های IPv6 به شکل `[IPv6]:port` هستند). `transport` یکی از `plain`، `dot` یا `doh` است؛ `dnssec` یکی از `yes`، `optional` یا `no` است. کلاینت‌های OpenVPN فقط گروهی را اعمال می‌کنند که کمترین عدد اولویت را داشته باشد.
 
-### push.search_domains
+#### push.search_domains
 
 دامنه‌های جستجوی مدرن OpenVPN برای ارسال به کلاینت‌ها.
 
-### push.dhcp_options
+#### push.dhcp_options
 
 مقادیر قدیمی `dhcp-option` اضافی برای ارسال، بدون پیشوند `dhcp-option`.
 
-### push.redirect_gateway
+#### push.redirect_gateway
 
 ارسال `redirect-gateway` به کلاینت‌ها که ترافیک کلاینت را مطابق با `push.redirect_gateway_flags` از طریق VPN مسیریابی می‌کند.
 
 هنگامی که `push.redirect_gateway_flags` خالی باشد، به‌طور پیش‌فرض از `def1` استفاده می‌شود.
 
-### push.redirect_gateway_flags
+#### push.redirect_gateway_flags
 
 پرچم‌های `redirect-gateway` در OpenVPN برای ارسال به کلاینت‌ها.
 
@@ -545,11 +545,11 @@ CFB و OFB از SEED و SM4، و `NONE` هستند. CFB و OFB فقط
 
 به‌طور پیش‌فرض از `def1` استفاده می‌شود.
 
-### push.block_outside_dns
+#### push.block_outside_dns
 
 ارسال `block-outside-dns` به کلاینت‌ها که پرس‌وجوهای DNS خارج از VPN را در کلاینت‌های Windows مسدود می‌کند.
 
-### push.ping_interval
+#### push.ping_interval
 
 فاصلهٔ زمانی `ping` در OpenVPN که به کلاینت‌ها ارسال می‌شود.
 
@@ -559,7 +559,7 @@ CFB و OFB از SEED و SM4، و `NONE` هستند. CFB و OFB فقط
 
 به‌طور پیش‌فرض غیرفعال است.
 
-### push.ping_restart
+#### push.ping_restart
 
 مهلت `ping-restart` در OpenVPN که به کلاینت‌ها ارسال می‌شود.
 
@@ -569,7 +569,7 @@ CFB و OFB از SEED و SM4، و `NONE` هستند. CFB و OFB فقط
 
 به‌طور پیش‌فرض غیرفعال است.
 
-### ping_interval
+#### ping_interval
 
 فاصلهٔ زمانی که پس از آن در صورت ارسال نشدن هیچ بسته‌ای به یک کلاینت، سرور یک پینگ کانال داده ارسال می‌کند.
 
@@ -579,7 +579,7 @@ CFB و OFB از SEED و SM4، و `NONE` هستند. CFB و OFB فقط
 
 به‌طور پیش‌فرض غیرفعال است.
 
-### ping_restart
+#### ping_restart
 
 مدت زمان بدون دریافت هیچ بسته‌ای که پس از آن سرور نشست کلاینت را می‌بندد.
 
@@ -589,7 +589,7 @@ CFB و OFB از SEED و SM4، و `NONE` هستند. CFB و OFB فقط
 
 به‌طور پیش‌فرض غیرفعال است.
 
-### renegotiate_interval
+#### renegotiate_interval
 
 فاصلهٔ زمانی مذاکرهٔ مجدد TLS در OpenVPN.
 
@@ -597,25 +597,25 @@ CFB و OFB از SEED و SM4، و `NONE` هستند. CFB و OFB فقط
 
 فقط در حالت TLS در دسترس است.
 
-### renegotiate_disabled
+#### renegotiate_disabled
 
 غیرفعال کردن مذاکرهٔ مجدد TLS مبتنی بر زمان، از جمله فاصلهٔ زمانی پیش‌فرض.
 
 فقط در حالت TLS در دسترس است.
 
-### renegotiate_bytes
+#### renegotiate_bytes
 
 مذاکرهٔ مجدد کلیدهای کانال داده پس از این تعداد بایت. `0` از پیش‌فرض وابسته به رمز در OpenVPN استفاده می‌کند.
 
 فقط در حالت TLS در دسترس است.
 
-### renegotiate_packets
+#### renegotiate_packets
 
 مذاکرهٔ مجدد کلیدهای کانال داده پس از این تعداد بسته. `0` از پیش‌فرض وابسته به رمز در OpenVPN استفاده می‌کند.
 
 فقط در حالت TLS در دسترس است.
 
-### handshake_window
+#### handshake_window
 
 حداکثر زمان مجاز برای دست‌دادن اولیهٔ TLS و هر مذاکرهٔ مجدد TLS.
 
@@ -623,7 +623,7 @@ CFB و OFB از SEED و SM4، و `NONE` هستند. CFB و OFB فقط
 
 فقط در حالت TLS در دسترس است.
 
-## فیلدهای UDP NAT [#udp-nat-fields]
+### فیلدهای UDP NAT [#udp-nat-fields]
 
 این فیلدها نشست‌های UDP را برای ترافیک عبوری از رابط OpenVPN پیکربندی می‌کنند.
 

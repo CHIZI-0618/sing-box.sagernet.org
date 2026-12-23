@@ -6,7 +6,7 @@ title: SSTP-server
 
 Endepunktet `sstp-server` er en [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/)-server.
 
-## Struktur [#structure]
+### Struktur [#structure]
 
 ```json
 {
@@ -46,15 +46,15 @@ Endepunktet `sstp-server` er en [SSTP](https://learn.microsoft.com/en-us/openspe
 }
 ```
 
-## Listen-felt [#listen-fields]
+### Listen-felt [#listen-fields]
 
 Se [Listen-felt](/configuration/shared/listen/) for mer informasjon.
 
 `listen_port` er TCP-porten for SSTP, som standard `443`.
 
-## Felt [#fields]
+### Felt [#fields]
 
-### tls
+#### tls
 
 **Påkrevd**
 
@@ -62,68 +62,82 @@ TLS-konfigurasjon, se [TLS](/configuration/shared/tls/#inbound).
 
 EAP-TLS og PEAP bruker det samme serversertifikatet som SSTP.
 
-### address
+#### address
 
 **Påkrevd**
 
-Tunneladresser med prefikslengder. Serveren bruker hver angitte adresse og tildeler klientadresser fra resten av prefikset.
+Liste over IP-prefikser for tunnelnettverket.
 
-### users
+Prefiksets adresse brukes av serveren selv, og de andre adressene i prefikset tildeles klienter.
+
+#### users
 
 Brukernavn og passord for PPP-autentisering. Det autentiserte brukernavnet er tilgjengelig for rutingsregelen [auth_user](/configuration/route/rule/#auth_user).
 
-### users.address
+#### users.address
 
 Liste over IP-prefikser innenfor [address](#address) som er reservert for brukeren.
 
-### auth_methods
+#### auth_methods
 
 [PPP-autentiseringsmetoder](/configuration/endpoint/sstp-client/#auth_methods) i prioritert rekkefølge.
 
 Konfigurer [users](#users) eller [eap_tls](#eap_tls) for å kreve PPP-autentisering.
 
-### eap_tls
+#### eap_tls
 
-#### client_certificate, client_certificate_path
+Godta klienter som er autentisert med EAP-TLS.
 
-Klarerte CA-sertifikater for EAP-TLS-klientautentisering, i PEM-format eller baner til PEM-filer.
+Enten `eap_tls.client_certificate` eller `eap_tls.client_certificate_path` er påkrevd.
 
-Påkrevd når `eap_tls` er angitt.
+#### eap_tls.client_certificate
 
-### mppe
+Klarerte CA-sertifikater som en matrise av linjer for å verifisere klientsertifikater, i PEM-format.
+
+#### eap_tls.client_certificate_path
+
+Liste over baner til klarerte CA-sertifikater for å verifisere klientsertifikater, i PEM-format.
+
+#### mppe
 
 Be om Microsoft Point-to-Point Encryption (MPPE) under PPP-forhandlingen.
 
-### advertise_routes
+#### advertise_routes
 
-Liste over IP-prefikser som annonseres til klienter via klasseløse statiske DHCPv4-ruter og IPv6 Router Advertisements.
+Liste over IP-prefikser som annonseres til klienter.
 
-### dns
+#### dns
 
-DNS-serveradresser som annonseres til klienter.
+DNS-serveradresser som sendes til klienter.
 
-### search_domains
+#### search_domains
 
-DNS-søkedomener som annonseres til klienter.
+DNS-søkedomener som sendes til klienter.
 
-### wins
+#### wins
 
-IPv4-adresser til WINS-servere (Windows Internet Name Service) som annonseres til klienter.
+IPv4-adresser til WINS-servere (Windows Internet Name Service) som sendes til klienter.
 
-### system
+#### system
 
-Bruk et systemgrensesnitt.
+Bruk systemgrensesnittet.
 
-Krever rettigheter.
+Krever rettigheter og kan ikke komme i konflikt med eksisterende systemgrensesnitt.
 
-### name
+Hvis det er deaktivert, bruker sing-box den interne nettverksstakken.
+
+#### name
 
 Egendefinert navn på systemgrensesnittet.
 
-### mtu
+Som standard brukes et automatisk generert grensesnittnavn for `sstp`.
 
-Maksimal størrelse på PPP-nyttelasten i byte.
+#### mtu
 
-## UDP NAT-felt [#udp-nat-fields]
+MTU for tunnelen.
+
+`1500` brukes som standard.
+
+### UDP NAT-felt [#udp-nat-fields]
 
 Se [UDP NAT-felt](/configuration/shared/udp-nat/) for mer informasjon.

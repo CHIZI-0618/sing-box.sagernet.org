@@ -155,8 +155,6 @@ Beispiel: `["tag:server"]`
 
 [Dial-Felder](/configuration/shared/dial/) zum Verbinden mit DERP-Servern.
 
-`detour` erfordert `derp_region` oder `derp_servers`.
-
 #### derp_region
 
 <Callout type="info" title="Seit sing-box 1.15.0" />
@@ -173,9 +171,33 @@ Nicht kombinierbar mit `derp_servers` und `disable_control_derp_servers`.
 
 Benutzerdefinierte DERP-Server, die als Heimatregion verwendet werden.
 
-Die Struktur findest du unter [derp_servers](/configuration/inbound/tailcat/#derp_servers) im Tailcat-Inbound.
+Objektformat:
+
+```json
+{
+  "server": "",
+  "server_port": 0,
+  "stun_port": 0,
+  "tls": {}
+}
+```
+
+Objektfelder:
+
+- `server`: **Erforderlich** Adresse des DERP-Servers.
+- `server_port`: Port des DERP-Servers. Standardmäßig wird `443` verwendet.
+- `stun_port`: Port des STUN-Servers. Standardmäßig wird `3478` verwendet.
+- `tls`: [TLS](/configuration/shared/tls/#outbound)
+
+Einen Array-Wert auf den String `__SERVER__` zu setzen, entspricht folgender Konfiguration:
+
+```json
+{ "server": __SERVER__ }
+```
 
 Andere Knoten können diesen Knoten nur dann über DERP erreichen, wenn bei ihnen dieselben Server konfiguriert sind.
+
+Nicht kombinierbar mit `derp_region`.
 
 #### disable_control_derp_servers
 
@@ -188,8 +210,6 @@ Ignoriert die vom Koordinationsserver bereitgestellten DERP-Regionen.
 <Callout type="info" title="Seit sing-box 1.15.0" />
 
 [Dial-Felder](/configuration/shared/dial/) für direkte Verbindungen zu anderen Knoten.
-
-`detour` ist nicht kombinierbar mit `listen_port` und `relay_server_port`.
 
 #### listen_port
 

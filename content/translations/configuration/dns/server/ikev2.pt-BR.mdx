@@ -31,23 +31,15 @@ title: IKEv2
 
 A tag do [endpoint cliente IKEv2](/configuration/endpoint/ikev2-client/).
 
-Cada endpoint cliente só pode ser usado por um servidor DNS IKEv2.
-
-As consultas DNS são enviadas pelo endpoint aos servidores DNS enviados pelo servidor IKEv2. Consultas sob os domínios de split DNS enviados ([RFC 8598](https://datatracker.ietf.org/doc/html/rfc8598)) sempre os usam.
-
-As configurações de DNS enviadas não são instaladas no sistema operacional.
+As consultas DNS são enviadas pelo endpoint aos servidores DNS enviados pelo servidor IKEv2. Consultas sob os domínios de split DNS enviados sempre os usam.
 
 #### accept_default_resolvers
 
-Usa os servidores DNS enviados como resolvedores padrão quando nenhum domínio de split DNS é enviado.
-
-Caso contrário, as consultas fora dos domínios de split DNS enviados retornam `NXDOMAIN`.
+Usa os servidores DNS da VPN para consultas fora dos domínios de pesquisa anunciados.
 
 #### accept_search_domain
 
-Quando ativado, os domínios de split DNS enviados também são usados como domínios de pesquisa: consultas de rótulo único (por exemplo, `intranet`) são repetidas com cada um deles até que uma seja resolvida.
-
-Se todas as expansões retornarem `NXDOMAIN`, a consulta original de rótulo único segue o comportamento normal do resolvedor padrão.
+Ao resolver um nome de rótulo único, tenta cada domínio de pesquisa anunciado em ordem.
 
 ### Exemplo
 

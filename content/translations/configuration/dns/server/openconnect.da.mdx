@@ -35,15 +35,11 @@ DNS-forespørgsler sendes via OpenConnect-endpointet til de resolvere, som VPN-s
 
 #### accept_default_resolvers
 
-Accepter de generelle resolvere, som VPN-serveren pusher, til forespørgsler, der ikke matcher.
-
-Når det er aktiveret, bruges de generelle resolvere kun som standard, hvis serveren kræver, at al DNS går gennem tunnelen, eller hvis den ikke leverer split-DNS-regler eller suffikser. Ellers returnerer forespørgsler, der ikke matcher, `NXDOMAIN`.
+Brug VPN’ens DNS-servere til forespørgsler uden for de annoncerede søgedomæner.
 
 #### accept_search_domain
 
-Når det er aktiveret, og der findes pushede søgedomæner, forsøges forespørgsler med én etiket (f.eks. `intranet`) igen med hvert søgedomæne, indtil et af dem giver et svar.
-
-Hvis hver udvidelse med søgedomæne returnerer `NXDOMAIN`, følger det oprindelige ukvalificerede navn standardresolverens normale adfærd.
+Prøv hvert annonceret søgedomæne i rækkefølge ved opslag af et navn med en enkelt etiket.
 
 ### Eksempler [#examples]
 

@@ -6,7 +6,7 @@ title: Klient SSTP
 
 Koncový bod `sstp-client` je klient [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/).
 
-## Struktura [#structure]
+### Struktura [#structure]
 
 ```json
 {
@@ -44,37 +44,45 @@ Koncový bod `sstp-client` je klient [SSTP](https://learn.microsoft.com/en-us/op
 }
 ```
 
-## Pole [#fields]
+### Pole [#fields]
 
-### server
+#### server
 
 **Povinné**
 
-Adresa serveru SSTP.
+Adresa serveru.
 
-### server_port
+#### server_port
 
-Port serveru SSTP.
+Port serveru.
 
-### host
+Ve výchozím stavu se používá `443`.
+
+#### host
 
 HTTP hlavička `Host`.
 
-### tls
+#### tls
 
 **Povinné**
 
 Konfigurace TLS, viz [TLS](/configuration/shared/tls/#outbound).
 
-### username, password
+#### username
 
-Přihlašovací údaje pro ověřování PPP heslem. Uživatelské jméno může obsahovat doménu Windows.
+Uživatelské jméno pro ověřování PPP heslem.
 
-### identity
+Může obsahovat doménu Windows.
+
+#### password
+
+Heslo pro ověřování PPP heslem.
+
+#### identity
 
 Vnější identita EAP.
 
-### auth_methods
+#### auth_methods
 
 Metody ověřování PPP v pořadí podle preference.
 
@@ -89,52 +97,80 @@ Metody ověřování PPP v pořadí podle preference.
 | `eap-tls` | EAP-TLS |
 | `peap` | PEAPv0 s EAP-MSCHAPv2 nebo EAP-TLS |
 
-### eap_tls
+#### eap_tls
 
 Konfigurace TLS pro EAP-TLS a PEAP.
 
-#### server_name, insecure
+#### eap_tls.server_name
 
-Název serveru a nastavení ověřování certifikátu pro vnitřní spojení TLS, viz [TLS](/configuration/shared/tls/#outbound).
+Název serveru pro ověření vnitřního TLS certifikátu serveru.
 
-#### certificate, certificate_path
+Ve výchozím stavu se používá název serveru z `tls`.
 
-Důvěryhodné certifikáty CA ve formátu PEM nebo cesty k souborům PEM.
+#### eap_tls.insecure
 
-#### client_certificate, client_certificate_path
+Přijímá jakýkoli certifikát serveru vnitřního TLS.
 
-Řetězec certifikátů klienta ve formátu PEM nebo cesta k řetězci. Vyžadováno pro EAP-TLS.
+#### eap_tls.certificate
 
-#### client_key, client_key_path
+Pole řádků důvěryhodných certifikátů CA pro ověření vnitřního TLS certifikátu serveru ve formátu PEM.
 
-Soukromý klíč klienta ve formátu PEM nebo cesta ke klíči. Vyžadováno pro EAP-TLS.
+#### eap_tls.certificate_path
 
-### mppe
+Cesta k důvěryhodným certifikátům CA pro ověření vnitřního TLS certifikátu serveru ve formátu PEM.
+
+#### eap_tls.client_certificate
+
+Pole řádků řetězu certifikátů klienta ve formátu PEM.
+
+Vyžadováno pro EAP-TLS.
+
+#### eap_tls.client_certificate_path
+
+Cesta k řetězu certifikátů klienta ve formátu PEM.
+
+#### eap_tls.client_key
+
+Pole řádků soukromého klíče klienta ve formátu PEM.
+
+Vyžadováno pro EAP-TLS.
+
+#### eap_tls.client_key_path
+
+Cesta k soukromému klíči klienta ve formátu PEM.
+
+#### mppe
 
 Během vyjednávání PPP požádá o Microsoft Point-to-Point Encryption (MPPE).
 
-### system
+#### system
 
 Použije systémové rozhraní.
 
-Vyžaduje oprávnění.
+Vyžaduje oprávnění a nesmí kolidovat s existujícími systémovými rozhraními.
 
-### name
+Pokud je zakázáno, sing-box používá interní síťový zásobník.
+
+#### name
 
 Vlastní název rozhraní pro systémové rozhraní.
 
-### mtu
+Ve výchozím stavu se používá automaticky vygenerovaný název rozhraní `sstp`.
 
-Maximální velikost datové části PPP v bajtech.
+#### mtu
 
-### on_demand
+MTU tunelu.
+
+Ve výchozím stavu se používá `1500`.
+
+#### on_demand
 
 Umožňuje v případě potřeby koncový bod odpojit.
 
-## Pole UDP NAT [#udp-nat-fields]
+### Pole UDP NAT [#udp-nat-fields]
 
 Podrobnosti viz [Pole UDP NAT](/configuration/shared/udp-nat/).
 
-## Pole vytáčení [#dial-fields]
+### Pole vytáčení [#dial-fields]
 
 Podrobnosti viz [Pole vytáčení](/configuration/shared/dial/).

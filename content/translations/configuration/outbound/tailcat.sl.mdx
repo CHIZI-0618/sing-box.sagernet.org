@@ -65,9 +65,33 @@ V sporu z `derp_servers`.
 
 #### derp_servers
 
-Strežniki DERP po meri, glejte [derp_servers](/configuration/inbound/tailcat/#derp_servers) v dohodni povezavi Tailcat.
+Strežniki DERP po meri.
 
-V sporu z `derp_map_url` in `derp_region`.
+Oblika objekta:
+
+```json
+{
+  "server": "",
+  "server_port": 0,
+  "stun_port": 0,
+  "tls": {}
+}
+```
+
+Polja objekta:
+
+- `server`: **Obvezno** Naslov strežnika DERP.
+- `server_port`: Vrata strežnika DERP. Privzeto se uporablja `443`.
+- `stun_port`: Vrata strežnika STUN. Privzeto se uporablja `3478`.
+- `tls`: [TLS](/configuration/shared/tls/#outbound)
+
+Nastavitev vrednosti polja na niz `__SERVER__` je enakovredna nastavitvi:
+
+```json
+{ "server": __SERVER__ }
+```
+
+V sporu z `derp_map_url`, `derp_region` in `http_client`.
 
 #### http_client
 

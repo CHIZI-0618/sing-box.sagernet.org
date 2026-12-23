@@ -154,8 +154,6 @@ Exempel: `["tag:server"]`
 
 [Dial-fält](/configuration/shared/dial/) som används för att ansluta till DERP-servrar.
 
-`detour` kräver `derp_region` eller `derp_servers`.
-
 #### derp_region
 
 <Callout type="info" title="Sedan sing-box 1.15.0" />
@@ -172,9 +170,33 @@ I konflikt med `derp_servers` och `disable_control_derp_servers`.
 
 Anpassade DERP-servrar som ska användas som hemregion.
 
-Se [derp_servers](/configuration/inbound/tailcat/#derp_servers) i Tailcat-inbound för strukturen.
+Objektformat:
+
+```json
+{
+  "server": "",
+  "server_port": 0,
+  "stun_port": 0,
+  "tls": {}
+}
+```
+
+Objektfält:
+
+- `server`: **Obligatoriskt** DERP-serveradress.
+- `server_port`: DERP-serverport. `443` används som standard.
+- `stun_port`: STUN-serverport. `3478` används som standard.
+- `tls`: [TLS](/configuration/shared/tls/#outbound)
+
+Att ange ett arrayvärde som strängen `__SERVER__` motsvarar att konfigurera:
+
+```json
+{ "server": __SERVER__ }
+```
 
 Andra noder kan bara nå den här noden via DERP om de har samma servrar konfigurerade.
+
+I konflikt med `derp_region`.
 
 #### disable_control_derp_servers
 
@@ -187,8 +209,6 @@ Ignorera de DERP-regioner som tillhandahålls av samordningsservern.
 <Callout type="info" title="Sedan sing-box 1.15.0" />
 
 [Dial-fält](/configuration/shared/dial/) som används för direkta anslutningar till andra noder.
-
-`detour` är i konflikt med `listen_port` och `relay_server_port`.
 
 #### listen_port
 

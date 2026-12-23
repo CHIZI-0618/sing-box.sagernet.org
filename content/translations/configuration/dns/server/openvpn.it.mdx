@@ -37,15 +37,11 @@ Sono supportate sia le opzioni `dns` moderne sia le opzioni legacy `dhcp-option 
 
 #### accept_default_resolvers
 
-Usa i risolutori ricevuti per le query che non corrispondono a un suffisso `resolve-domains`, `DOMAIN-ROUTE` o di dominio di ricerca ricevuto.
-
-Quando è disabilitato, le query non corrispondenti restituiscono `NXDOMAIN`.
+Usa i server DNS della VPN per le query al di fuori dei domini di ricerca annunciati.
 
 #### accept_search_domain
 
-Quando è abilitato e sono disponibili domini di ricerca ricevuti, le query a etichetta singola (ad esempio `intranet`) vengono ritentate con ciascun dominio di ricerca finché una non si risolve.
-
-Se non è disponibile alcun dominio di ricerca, la query originale a etichetta singola segue il normale comportamento del risolutore predefinito.
+Durante la risoluzione di un nome con una sola etichetta, prova in ordine ciascun dominio di ricerca annunciato.
 
 ### Esempio [#example]
 

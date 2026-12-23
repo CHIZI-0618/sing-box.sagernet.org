@@ -6,13 +6,14 @@ title: Klient OpenConnect
 
 <Callout type="info" title="Zmeny v sing-box 1.15.0">
 
+- ➕ [Overovanie F5 SAML](#external_auth_disabled)
 - ➕ [on_demand](#on_demand)
 
 </Callout>
 
 **Iba klient**
 
-## Štruktúra [#structure]
+### Štruktúra [#structure]
 
 ```json
 {
@@ -127,9 +128,9 @@ Zátvorky poľa JSON `[]` možno vynechať, ak obsah tvorí iba jedna položka.
 
 </Callout>
 
-## Polia [#fields]
+### Polia [#fields]
 
-### system
+#### system
 
 Použije systémové rozhranie.
 
@@ -137,13 +138,13 @@ Vyžaduje oprávnenia a nesmie kolidovať s existujúcimi systémovými rozhrani
 
 Ak je vypnuté, sing-box používa interný sieťový zásobník.
 
-### name
+#### name
 
 Vlastný názov rozhrania pre systémové rozhranie.
 
 Predvolene sa používa automaticky vygenerovaný názov rozhrania `oc`.
 
-### server
+#### server
 
 **Povinné**
 
@@ -151,25 +152,25 @@ HTTPS URL adresa servera VPN OpenConnect.
 
 Ak chýba schéma `https://`, automaticky sa pridá. Používateľské údaje v URL, parametre dopytu ani fragmenty nie sú podporované.
 
-### flavor
+#### flavor
 
 Variant protokolu OpenConnect, jedna z hodnôt `anyconnect`, `gp`, `fortinet`, `f5`, `pulse` alebo `nc`.
 
 Predvolene sa používa `anyconnect`.
 
-### username
+#### username
 
 Používateľské meno použité na vyplnenie zodpovedajúcich polí overovacieho formulára.
 
-### password
+#### password
 
 Heslo použité na vyplnenie zodpovedajúcich polí overovacieho formulára.
 
-### auth_group
+#### auth_group
 
 Overovacia skupina použitá na predvybranie zodpovedajúcej skupiny, oblasti (realm), domény alebo brány, ak to zvolený variant podporuje.
 
-### cookie
+#### cookie
 
 Existujúca overovacia relácia použitá na pripojenie bez predchádzajúcej výzvy na zadanie prihlasovacích údajov.
 
@@ -184,13 +185,13 @@ Prijímaný formát závisí od hodnoty `flavor`:
 
 Ak server zadanú reláciu odmietne, vykoná sa bežné overenie.
 
-### token
+#### token
 
 Konfigurácia tokenu na automatické vypĺňanie zodpovedajúcich polí tokenu alebo overenie HTTP Bearer.
 
 Vyžaduje sa jedno z polí `token.secret` alebo `token.secret_path`.
 
-### token.mode
+#### token.mode
 
 **Povinné**
 
@@ -201,7 +202,7 @@ Režim tokenu, jedna z hodnôt:
 - `stoken`: softvérový token RSA SecurID.
 - `oidc`: prístupový token OIDC použitý na overenie HTTP Bearer.
 
-### token.secret
+#### token.secret
 
 Tajomstvo softvérového tokenu.
 
@@ -213,31 +214,31 @@ Pre `oidc` ide o hodnotu prístupového tokenu.
 
 Koliduje s `token.secret_path`.
 
-### token.secret_path
+#### token.secret_path
 
 Cesta k tajomstvu softvérového tokenu alebo prístupovému tokenu OIDC.
 
 Koliduje s `token.secret`.
 
-### token.pin
+#### token.pin
 
 PIN RSA SecurID pre režim `stoken`.
 
-### token.password
+#### token.password
 
 Heslo na dešifrovanie heslom chráneného tokenu RSA SecurID v režime `stoken`.
 
-### token.device_id
+#### token.device_id
 
 ID zariadenia na dešifrovanie tokenu RSA SecurID viazaného na zariadenie v režime `stoken`.
 
-### token.counter
+#### token.counter
 
 Počiatočný čítač pre režim `hotp`.
 
 Ak je nula, použije sa čítač z URI `otpauth://`, ak je prítomný; inak čítač začína od nuly.
 
-### reported_os
+#### reported_os
 
 Identita operačného systému hlásená serveru VPN, ak to zvolený variant podporuje.
 
@@ -245,71 +246,71 @@ Pre `anyconnect`, `gp` a `pulse` sú podporované hodnoty `linux`, `linux-64`, `
 
 Predvolená hodnota sa zvolí podľa systémovej platformy: `win` vo Windows, `mac-intel` v macOS, `android` v Androide, `apple-ios` v iOS a `linux-64` alebo `linux` na ostatných 64-bitových či 32-bitových systémoch.
 
-### user_agent
+#### user_agent
 
 User agent hlásený serveru VPN, ak to zvolený variant podporuje.
 
 Predvolená hodnota závisí od variantu. AnyConnect, Network Connect, Pulse a F5 používajú `AnyConnect-compatible OpenConnect VPN Agent v9.21`; GlobalProtect používa `PAN GlobalProtect`; Fortinet používa `Mozilla/5.0 SV1`.
 
-### version
+#### version
 
 Verzia klienta hlásená oddelene od `user_agent`, ak to zvolený variant podporuje.
 
 Predvolene sa používa `v9.21`.
 
-### local_hostname
+#### local_hostname
 
 Lokálny názov hostiteľa hlásený serveru VPN, ak to zvolený variant podporuje.
 
 Predvolene sa použije systémový názov hostiteľa alebo `localhost`, ak nie je dostupný.
 
-### mobile
+#### mobile
 
 Identita mobilného klienta AnyConnect. Pri konfigurácii sú povinné všetky tri polia.
 
-### mobile.platform_version
+#### mobile.platform_version
 
 Verzia mobilného operačného systému hlásená serveru AnyConnect.
 
-### mobile.device_type
+#### mobile.device_type
 
 Model alebo typ mobilného zariadenia hlásený serveru AnyConnect.
 
-### mobile.device_unique_id
+#### mobile.device_unique_id
 
 Identifikátor mobilného zariadenia hlásený serveru AnyConnect.
 
-### csd
+#### csd
 
 Možnosti dodržiavania zásad CSD/kontroly hostiteľa AnyConnect.
 
 Predvolene sa na žiadosť servera používa vstavané spracovanie CSD.
 
-### csd.wrapper_path
+#### csd.wrapper_path
 
 Cesta k externému spustiteľnému wrapperu CSD pre AnyConnect.
 
 Ak je prázdna, použije sa vstavané spracovanie CSD.
 
-### hip
+#### hip
 
 Možnosti kontroly a hlásenia HIP pre GlobalProtect.
 
 Predvolene sa na žiadosť servera používa vstavané hlásenie HIP.
 
-### hip.wrapper_path
+#### hip.wrapper_path
 
 Cesta k externému spustiteľnému wrapperu hlásenia HIP pre GlobalProtect.
 
 Ak je prázdna, použije sa vstavané hlásenie HIP.
 
-### tncc
+#### tncc
 
 Možnosti dodržiavania zásad TNCC pre Network Connect.
 
 Predvolene sa na žiadosť servera používa vstavané spracovanie TNCC.
 
-### tncc.wrapper_path
+#### tncc.wrapper_path
 
 Cesta k externému spustiteľnému wrapperu TNCC pre Network Connect.
 
@@ -317,13 +318,13 @@ Ak je prázdna, použije sa vstavané spracovanie TNCC.
 
 Koliduje s `tncc.device_id`, `tncc.user_agent`, `tncc.machine_identification_enabled` a `tncc.certificates`.
 
-### tncc.device_id
+#### tncc.device_id
 
 ID zariadenia hlásené vstavanou obsluhou TNCC.
 
 Koliduje s `tncc.wrapper_path`.
 
-### tncc.user_agent
+#### tncc.user_agent
 
 User agent používaný vstavanou obsluhou TNCC.
 
@@ -331,13 +332,13 @@ Predvolene sa používa `Neoteris HC Http`.
 
 Koliduje s `tncc.wrapper_path`.
 
-### tncc.machine_identification_enabled
+#### tncc.machine_identification_enabled
 
 Zapne vstavanú identifikáciu stroja TNCC vrátane platformy, názvu hostiteľa a zistených MAC adries.
 
 Koliduje s `tncc.wrapper_path`.
 
-### tncc.certificates
+#### tncc.certificates
 
 Certifikáty stroja používané vstavanou obsluhou TNCC na zodpovedanie požiadaviek na certifikáty.
 
@@ -345,19 +346,19 @@ Vyžaduje `tncc.machine_identification_enabled`.
 
 Koliduje s `tncc.wrapper_path`.
 
-### tncc.certificates.certificate
+#### tncc.certificates.certificate
 
 Obsah certifikátu stroja TNCC vo formáte PEM.
 
 Koliduje s `tncc.certificates.certificate_path`.
 
-### tncc.certificates.certificate_path
+#### tncc.certificates.certificate_path
 
 Cesta k certifikátu stroja TNCC vo formáte PEM.
 
 Koliduje s `tncc.certificates.certificate`.
 
-### fortinet_host_check
+#### fortinet_host_check
 
 Prepísanie výsledku kontroly hostiteľa Fortinet odosielané na žiadosť servera.
 
@@ -365,29 +366,29 @@ Vypnuté, ak je `fortinet_host_check.hostcheck` prázdne.
 
 Niektoré servery Fortinet vyžadujú kontrolu hostiteľa iba od rozpoznaných user agentov FortiClient. Ak to vyžaduje zásada servera, nakonfigurujte `user_agent`.
 
-### fortinet_host_check.hostcheck
+#### fortinet_host_check.hostcheck
 
 Reťazec výsledku kontroly hostiteľa Fortinet.
 
 Bežný formát je `<security-status>,<os-version>`, napríklad `0100,10.0.19042`. `security-status` obsahuje štyri znaky `0` alebo `1` predstavujúce postupne firewall tretej strany, antivírus tretej strany, firewall FortiClient a antivírus FortiClient.
 
-### fortinet_host_check.check_virtual_desktop
+#### fortinet_host_check.check_virtual_desktop
 
 Reťazec výsledku kontroly virtuálnej plochy Fortinet.
 
 FortiClient bežne odosiela MAC adresy oddelené dvojbodkami a spojené znakom `|`, napríklad `74:78:27:4d:81:93|84:1b:77:3a:95:84`.
 
-### no_udp
+#### no_udp
 
 Vypne sekundárny dátový kanál DTLS alebo ESP a použije iba dátový kanál TLS.
 
-### dtls_local_port
+#### dtls_local_port
 
 Lokálny UDP port používaný priamym sekundárnym dátovým kanálom DTLS alebo ESP.
 
 Predvolene sa použije automaticky vybraný dočasný port.
 
-### compression_disabled
+#### compression_disabled
 
 Vypne vyjednávanie kompresie AnyConnect.
 
@@ -395,7 +396,7 @@ Predvolene sa pre CSTP a DTLS vyjednáva bezstavová kompresia `oc-lz4` a `lzs`,
 
 Koliduje s `compression_mode` nastaveným na `all`.
 
-### compression_mode
+#### compression_mode
 
 Režim kompresie AnyConnect, jedna z hodnôt:
 
@@ -404,27 +405,27 @@ Režim kompresie AnyConnect, jedna z hodnôt:
 
 Predvolene sa používa `stateless`.
 
-### ipv6_disabled
+#### ipv6_disabled
 
 Vypne vyžadovanie a používanie konfigurácie tunela IPv6.
 
-### http_keepalive_disabled
+#### http_keepalive_disabled
 
 Vypne opakované používanie HTTP spojení počas požiadaviek na overenie a konfiguráciu.
 
-### xml_post_disabled
+#### xml_post_disabled
 
 Vypne overovanie AnyConnect XML POST a spustí overovanie starším postupom GET.
 
-### external_auth_disabled
+#### external_auth_disabled
 
-Vypne externé overovanie v prehliadači, ako je SSO a SAML, pre AnyConnect, GlobalProtect a Fortinet.
+Vypne externé overovanie v prehliadači, ako je SSO a SAML, pre AnyConnect, GlobalProtect, F5 a Fortinet.
 
-### password_authentication_disabled
+#### password_authentication_disabled
 
 Preruší overovanie AnyConnect, ak server vráti neúspešný overovací formulár, čo zodpovedá správaniu parametra OpenConnect `--no-passwd`.
 
-### tcp_keep_alive_enabled
+#### tcp_keep_alive_enabled
 
 Zapne TCP keep-alive pre priame spojenia so serverom VPN.
 
@@ -432,11 +433,11 @@ Nastavenie `tcp_keep_alive` alebo `tcp_keep_alive_interval` túto voľbu tiež z
 
 Koliduje s `disable_tcp_keep_alive`.
 
-### pfs
+#### pfs
 
 Vyžaduje šifrovacie sady TLS s dopredným utajením (forward secrecy) pre TLS 1.2 a staršie.
 
-### mtu
+#### mtu
 
 Preferované MTU tunela.
 
@@ -444,7 +445,7 @@ Vyjednané MTU je obmedzené touto hodnotou.
 
 Nenulové hodnoty nižšie ako `576` sa považujú za `576`. Maximálna hodnota je `65535`.
 
-### base_mtu
+#### base_mtu
 
 Základné MTU cesty používané na výpočet MTU tunela pre AnyConnect, GlobalProtect, F5 a Fortinet po odpočítaní réžie vonkajšieho IP, prenosu a protokolu.
 
@@ -452,7 +453,7 @@ Predvolene sa používa `1406`.
 
 Tieto varianty považujú hodnoty nižšie ako `1280` za `1280`. Maximálna hodnota je `65535`.
 
-### dpd_interval
+#### dpd_interval
 
 Prepíše interval detekcie neaktívneho partnera (Dead Peer Detection).
 
@@ -460,7 +461,7 @@ Predvolene sa používa interval poskytnutý serverom alebo špecifický pre dan
 
 Kladné hodnoty nižšie ako `2s` sa považujú za `2s`. Hodnota nesmie byť záporná.
 
-### reconnect_timeout
+#### reconnect_timeout
 
 Maximálna kumulovaná doba čakania (backoff) po neúspešných pokusoch o opätovné pripojenie.
 
@@ -468,7 +469,7 @@ Predvolene sa používa `300s`.
 
 Hodnota nesmie byť záporná.
 
-### trojan_interval
+#### trojan_interval
 
 Prepíše interval medzi hláseniami HIP GlobalProtect alebo kontrolami TNCC Network Connect.
 
@@ -476,35 +477,35 @@ Predvolene sa používa interval poskytnutý serverom. GlobalProtect používa `
 
 Hodnota nesmie byť záporná.
 
-### queue_length
+#### queue_length
 
 Dĺžka frontu prichádzajúcich a odchádzajúcich paketov medzi prenosom VPN a rozhraním tunela.
 
 Predvolene sa používa `32`.
 
-### allow_insecure_crypto
+#### allow_insecure_crypto
 
 Zapne slabé šifrovacie sady TLS a DTLS a kompatibilitu s TLS 1.0 vyžadovanú staršími servermi VPN.
 
 Predvolene vypnuté; verzie TLS nižšie ako 1.2 sú inak odmietnuté.
 
-### tls
+#### tls
 
 Konfigurácia TLS pre OpenConnect.
 
-### tls.insecure
+#### tls.insecure
 
 Vypne overenie certifikátu a názvu hostiteľa servera VPN.
 
 Predvolene vypnuté. Kedykoľvek je to možné, uprednostnite `tls.certificate_authority` alebo `tls.peer_fingerprint`.
 
-### tls.server_name
+#### tls.server_name
 
 Názov servera použitý pre TLS SNI a overenie názvu hostiteľa v certifikáte.
 
 Predvolene sa použije názov hostiteľa z `server`.
 
-### tls.peer_fingerprint
+#### tls.peer_fingerprint
 
 Povolené odtlačky certifikátu servera. Možno zadať jeden reťazec alebo zoznam.
 
@@ -517,13 +518,13 @@ Podporované formáty:
 
 Zakódovaný odtlačok v každom formáte možno skrátiť na predponu dlhú aspoň štyri znaky. Pri konfigurácii musí certifikát partnera zodpovedať jednému z týchto odtlačkov; zhoda môže schváliť certifikát, ktorý inak nie je dôveryhodný.
 
-### tls.system_trust_disabled
+#### tls.system_trust_disabled
 
 Vypne systémovú sadu certifikátov CA.
 
 Pri zapnutí použite na nadviazanie dôvery `tls.certificate_authority` alebo `tls.peer_fingerprint`.
 
-### tls.certificate_authority
+#### tls.certificate_authority
 
 Obsah ďalších dôveryhodných certifikátov CA vo formáte PEM.
 
@@ -531,7 +532,7 @@ Certifikáty sa pridajú do systémovej sady certifikátov.
 
 Koliduje s `tls.certificate_authority_path`.
 
-### tls.certificate_authority_path
+#### tls.certificate_authority_path
 
 Cesta k ďalším dôveryhodným certifikátom CA vo formáte PEM.
 
@@ -539,25 +540,25 @@ Certifikáty sa pridajú do systémovej sady certifikátov.
 
 Koliduje s `tls.certificate_authority`.
 
-### tls.client_certificate
+#### tls.client_certificate
 
 Obsah reťazca klientského certifikátu vo formáte PEM.
 
 Koliduje s `tls.client_certificate_path`.
 
-### tls.client_certificate_path
+#### tls.client_certificate_path
 
 Cesta k reťazcu klientského certifikátu vo formáte PEM.
 
 Koliduje s `tls.client_certificate`.
 
-### tls.client_key
+#### tls.client_key
 
 Obsah súkromného kľúča klienta vo formáte PEM.
 
 Koliduje s `tls.client_key_path`.
 
-### tls.client_key_path
+#### tls.client_key_path
 
 Cesta k súkromnému kľúču klienta vo formáte PEM.
 
@@ -565,29 +566,29 @@ Koliduje s `tls.client_key`.
 
 Klientský certifikát aj kľúč musia byť buď oba nastavené, alebo oba prázdne.
 
-### tls.client_key_password
+#### tls.client_key_password
 
 Heslo k zašifrovanému súkromnému kľúču klienta.
 
-### tls.mca_certificate
+#### tls.mca_certificate
 
 Obsah reťazca certifikátov pre viacnásobné certifikátové overovanie AnyConnect (MCA) vo formáte PEM.
 
 Koliduje s `tls.mca_certificate_path`.
 
-### tls.mca_certificate_path
+#### tls.mca_certificate_path
 
 Cesta k reťazcu certifikátov pre viacnásobné certifikátové overovanie AnyConnect (MCA) vo formáte PEM.
 
 Koliduje s `tls.mca_certificate`.
 
-### tls.mca_key
+#### tls.mca_key
 
 Obsah súkromného kľúča pre viacnásobné certifikátové overovanie AnyConnect (MCA) vo formáte PEM.
 
 Koliduje s `tls.mca_key_path`.
 
-### tls.mca_key_path
+#### tls.mca_key_path
 
 Cesta k súkromnému kľúču pre viacnásobné certifikátové overovanie AnyConnect (MCA) vo formáte PEM.
 
@@ -595,60 +596,60 @@ Koliduje s `tls.mca_key`.
 
 Certifikát MCA aj kľúč musia byť buď oba nastavené, alebo oba prázdne.
 
-### tls.mca_key_password
+#### tls.mca_key_password
 
 Heslo k zašifrovanému súkromnému kľúču MCA.
 
-### form_entries
+#### form_entries
 
 Prepísanie polí overovacieho formulára.
 
 Položka sa priraďuje podľa `submission_key`, keď je nastavené, alebo podľa kombinácie `form_id` a `name`. Neskoršie zhodné položky majú prednosť.
 
-### form_entries.form_id
+#### form_entries.form_id
 
 Identifikátor overovacieho formulára použitý spoločne s `form_entries.name`, keď je `form_entries.submission_key` prázdne.
 
-### form_entries.submission_key
+#### form_entries.submission_key
 
 Kľúč odoslania overovacieho poľa.
 
 Vyžaduje sa buď `form_entries.submission_key`, alebo súčasne `form_entries.form_id` a `form_entries.name`.
 
-### form_entries.name
+#### form_entries.name
 
 Názov overovacieho poľa použitý spoločne s `form_entries.form_id`, keď je `form_entries.submission_key` prázdne.
 
-### form_entries.value
+#### form_entries.value
 
 Hodnota automaticky dodaná pre zodpovedajúce overovacie pole.
 
 Koliduje s `form_entries.promote`.
 
-### form_entries.promote
+#### form_entries.promote
 
 Vyžiada si zodpovedajúce overovacie pole interaktívne namiesto automatického dodania hodnoty.
 
 Koliduje s `form_entries.value`.
 
-### on_demand
+#### on_demand
 
 <Callout type="info" title="Od sing-box 1.15.0" />
 
 Umožňuje v prípade potreby koncový bod odpojiť.
 
-## Polia UDP NAT [#udp-nat-fields]
+### Polia UDP NAT [#udp-nat-fields]
 
 Podrobnosti pozrite v [Poliach UDP NAT](/configuration/shared/udp-nat/).
 
-## Polia vytáčania [#dial-fields]
+### Polia vytáčania [#dial-fields]
 
 Podrobnosti pozrite v [Poliach vytáčania](/configuration/shared/dial/).
 
-## Interaktívne overovanie [#interactive-authentication]
+### Interaktívne overovanie [#interactive-authentication]
 
 Na overenie a správu koncového bodu použite `Nástroje` > `Koncové body` v paneli sing-box alebo v akomkoľvek grafickom klientovi sing-box.
 
-## DNS
+### DNS
 
 Ak chcete použiť poskytnuté nastavenia DNS, nakonfigurujte [server DNS OpenConnect](/configuration/dns/server/openconnect/).

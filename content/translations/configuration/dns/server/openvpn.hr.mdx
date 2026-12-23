@@ -37,15 +37,11 @@ Podržane su i moderne opcije `dns` i naslijeđene opcije `dhcp-option DNS`/`DNS
 
 #### accept_default_resolvers
 
-Koristi poslane razrješivače za upite koji se ne podudaraju s poslanim sufiksom `resolve-domains`, `DOMAIN-ROUTE` ili domene pretraživanja.
-
-Kada je onemogućeno, nepodudarni upiti vraćaju `NXDOMAIN`.
+Koristi DNS poslužitelje VPN-a za upite izvan oglašenih domena pretraživanja.
 
 #### accept_search_domain
 
-Kada je omogućeno i dostupne su poslane domene pretraživanja, upiti s jednom oznakom (na primjer `intranet`) ponavljaju se sa svakom domenom pretraživanja dok se jedan ne razriješi.
-
-Ako nijedna domena pretraživanja nije dostupna, izvorni upit s jednom oznakom slijedi uobičajeno ponašanje zadanog razrješivača.
+Pri razrješavanju naziva s jednom oznakom redom isprobava svaku oglašenu domenu pretraživanja.
 
 ### Primjer
 

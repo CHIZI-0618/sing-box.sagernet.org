@@ -292,7 +292,7 @@ Kadar nabor pravil vsebuje samo eno privzeto pravilo brez `invert`, se njegova p
 
 #### inbound
 
-Oznake [vhodov](/configuration/inbound/).
+Oznake [dohodnih povezav](/configuration/inbound/).
 
 #### ip_version
 
@@ -302,7 +302,7 @@ To polje zdaj velja tudi, kadar se pravilo DNS ujema pri notranjem
 razreševanju domene, ki ne cilja na določen strežnik DNS, na primer pri
 dejanju pravila usmerjanja [`resolve`](/configuration/route/rule_action/#resolve) brez
 nastavljenega `server`. Glejte
-[Migracija](/migration/#ip_version-and-query_type-behavior-changes-in-dns-rules).
+[Selitev](/migration/#ip_version-and-query_type-behavior-changes-in-dns-rules).
 
 Če nastavite to polje, pravilo DNS v isti konfiguraciji DNS ni združljivo
 s starimi polji filtra naslovov v pravilih DNS, staro
@@ -325,7 +325,7 @@ To polje zdaj velja tudi, kadar se pravilo DNS ujema pri notranjem
 razreševanju domene, ki ne cilja na določen strežnik DNS, na primer pri
 dejanju pravila usmerjanja [`resolve`](/configuration/route/rule_action/#resolve) brez
 nastavljenega `server`. Glejte
-[Migracija](/migration/#ip_version-and-query_type-behavior-changes-in-dns-rules).
+[Selitev](/migration/#ip_version-and-query_type-behavior-changes-in-dns-rules).
 
 Če nastavite to polje, pravilo DNS v isti konfiguraciji DNS ni združljivo
 s starimi polji filtra naslovov v pravilih DNS, staro
@@ -386,7 +386,7 @@ Ujemanje z domeno po regularnem izrazu.
 
 <Callout type="error" title="Opuščeno v različici sing-box 1.8.0">
 
-Geosite je opuščen in bo odstranjen v različici sing-box 1.12.0, glejte [Migracija](/migration/#migrate-geosite-to-rule-sets).
+Geosite je opuščen in bo odstranjen v različici sing-box 1.12.0, glejte [Selitev](/migration/#migrate-geosite-to-rule-sets).
 
 </Callout>
 
@@ -396,7 +396,7 @@ Ujemanje z geosite.
 
 <Callout type="error" title="Opuščeno v različici sing-box 1.8.0">
 
-GeoIP je opuščen in bo odstranjen v različici sing-box 1.12.0, glejte [Migracija](/migration/#migrate-geoip-to-rule-sets).
+GeoIP je opuščen in bo odstranjen v različici sing-box 1.12.0, glejte [Selitev](/migration/#migrate-geoip-to-rule-sets).
 
 </Callout>
 
@@ -557,6 +557,12 @@ Ujemanje z naslovom privzetega vmesnika.
 
 <Callout type="info" title="Od različice sing-box 1.15.0" />
 
+<Callout type="info">
+
+Podprto samo v sistemih Linux, Windows in macOS.
+
+</Callout>
+
 Ujema naslov MAC privzetega prehoda.
 
 #### source_mac_address
@@ -702,7 +708,7 @@ Obrne rezultat ujemanja.
 
 <Callout type="error" title="Opuščeno v različici sing-box 1.12.0">
 
-Elementi pravil `outbound` so opuščeni in bodo odstranjeni v različici sing-box 1.14.0, glejte [Migracija](/migration/#migrate-outbound-dns-rule-items-to-domain-resolver). 
+Elementi pravil `outbound` so opuščeni in bodo odstranjeni v različici sing-box 1.14.0, glejte [Selitev](/migration/#migrate-outbound-dns-rule-items-to-domain-resolver). 
 
 </Callout>
 
@@ -753,7 +759,7 @@ Premaknjeno v [Dejanje pravila DNS](/configuration/dns/rule_action/#route).
 <Callout type="error" title="Opuščeno v različici sing-box 1.14.0">
 
 Stara polja filtra naslovov so opuščena in bodo odstranjena v različici sing-box 1.16.0,
-glejte [Migracija](/migration/#migrate-address-filter-fields-to-response-matching).
+glejte [Selitev](/migration/#migrate-address-filter-fields-to-response-matching).
 
 </Callout>
 
@@ -775,7 +781,7 @@ Za predpomnjenje rezultatov omogočite `experimental.cache_file.store_rdrc`.
 
 <Callout type="error" title="Odstranjeno v različici sing-box 1.12.0">
 
-GeoIP je opuščen v različici sing-box 1.8.0 in odstranjen v različici sing-box 1.12.0, glejte [Migracija](/migration/#migrate-geoip-to-rule-sets).
+GeoIP je opuščen v različici sing-box 1.8.0 in odstranjen v različici sing-box 1.12.0, glejte [Selitev](/migration/#migrate-geoip-to-rule-sets).
 
 </Callout>
 
@@ -786,21 +792,21 @@ Ujemanje GeoIP z odgovorom na poizvedbo.
 Ujemanje IP CIDR z odgovorom na poizvedbo.
 
 Kot staro polje filtra naslovov je opuščeno. Namesto tega ga uporabite z `match_response`,
-glejte [Migracija](/migration/#migrate-address-filter-fields-to-response-matching).
+glejte [Selitev](/migration/#migrate-address-filter-fields-to-response-matching).
 
 #### ip_is_private
 
 Ujemanje zasebnega naslova IP z odgovorom na poizvedbo.
 
 Kot staro polje filtra naslovov je opuščeno. Namesto tega ga uporabite z `match_response`,
-glejte [Migracija](/migration/#migrate-address-filter-fields-to-response-matching).
+glejte [Selitev](/migration/#migrate-address-filter-fields-to-response-matching).
 
 #### rule_set_ip_cidr_accept_empty
 
 <Callout type="error" title="Opuščeno v različici sing-box 1.14.0">
 
 `rule_set_ip_cidr_accept_empty` je opuščeno in bo odstranjeno v različici sing-box 1.16.0,
-glejte [Migracija](/migration/#migrate-address-filter-fields-to-response-matching).
+glejte [Selitev](/migration/#migrate-address-filter-fields-to-response-matching).
 
 </Callout>
 

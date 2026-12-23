@@ -332,6 +332,8 @@ Nilai yang tersedia, sekaligus daftar default:
 
 Array baris rantai sertifikat server, dalam format PEM.
 
+Bertentangan dengan `certificate_path` pada inbound.
+
 #### certificate_path
 
 <Callout type="info">
@@ -341,6 +343,8 @@ Akan dimuat ulang secara otomatis jika berkas dimodifikasi.
 </Callout>
 
 Jalur ke rantai sertifikat server, dalam format PEM.
+
+Bertentangan dengan `certificate` pada inbound.
 
 #### certificate_sha256
 
@@ -408,6 +412,8 @@ Jalur ke kunci privat klien, dalam format PEM.
 
 Array baris kunci privat server, dalam format PEM.
 
+Bertentangan dengan `key_path`.
+
 #### key_path
 
 **Khusus server**
@@ -419,6 +425,8 @@ Akan dimuat ulang secara otomatis jika berkas dimodifikasi.
 </Callout>
 
 Jalur ke kunci privat server, dalam format PEM.
+
+Bertentangan dengan `key`.
 
 #### client_authentication
 
@@ -437,13 +445,15 @@ Nilai yang tersedia:
 Salah satu dari `client_certificate`, `client_certificate_path`, `client_certificate_sha256`, atau `client_certificate_public_key_sha256` wajib diisi
 jika opsi ini diatur ke `verify-if-given` atau `require-and-verify`.
 
-#### client_certificate [#client_certificate-1]
+#### client_certificate
 
 **Khusus server**
 
 Array baris rantai sertifikat klien, dalam format PEM.
 
-#### client_certificate_path [#client_certificate_path-1]
+Bertentangan dengan `client_certificate_path`.
+
+#### client_certificate_path
 
 **Khusus server**
 
@@ -454,6 +464,8 @@ Akan dimuat ulang secara otomatis jika berkas dimodifikasi.
 </Callout>
 
 Daftar jalur ke rantai sertifikat klien, dalam format PEM.
+
+Bertentangan dengan `client_certificate`.
 
 #### client_certificate_sha256
 
@@ -630,13 +642,15 @@ Menonaktifkan penyesuaian ukuran adaptif untuk catatan TLS.
 Jika true, ukuran catatan TLS terbesar yang memungkinkan selalu digunakan.  
 Jika false, ukuran catatan TLS dapat disesuaikan untuk meningkatkan latensi.
 
-#### key [#key-1]
+#### key
 
 **Khusus server**
 
 Array baris kunci ECH, dalam format PEM.
 
-#### key_path [#key_path-1]
+Bertentangan dengan `ech.key_path`.
+
+#### key_path
 
 **Khusus server**
 
@@ -647,6 +661,8 @@ Akan dimuat ulang secara otomatis jika berkas dimodifikasi.
 </Callout>
 
 Jalur ke kunci ECH, dalam format PEM.
+
+Bertentangan dengan `ech.key`.
 
 #### config
 

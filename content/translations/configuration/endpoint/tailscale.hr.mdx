@@ -154,8 +154,6 @@ Primjer: `["tag:server"]`
 
 [Polja za povezivanje](/configuration/shared/dial/) koja se koriste za povezivanje s DERP poslužiteljima.
 
-`detour` zahtijeva `derp_region` ili `derp_servers`.
-
 #### derp_region
 
 <Callout type="info" title="Od verzije sing-box 1.15.0" />
@@ -172,9 +170,33 @@ U sukobu s `derp_servers` i `disable_control_derp_servers`.
 
 Prilagođeni DERP poslužitelji koji se koriste kao matična regija.
 
-Strukturu potražite u [derp_servers](/configuration/inbound/tailcat/#derp_servers) u dolaznoj vezi Tailcat.
+Format objekta:
+
+```json
+{
+  "server": "",
+  "server_port": 0,
+  "stun_port": 0,
+  "tls": {}
+}
+```
+
+Polja objekta:
+
+- `server`: **Obavezno** Adresa DERP poslužitelja.
+- `server_port`: Port DERP poslužitelja. Zadano se koristi `443`.
+- `stun_port`: Port STUN poslužitelja. Zadano se koristi `3478`.
+- `tls`: [TLS](/configuration/shared/tls/#outbound)
+
+Postavljanje vrijednosti polja na niz `__SERVER__` ekvivalentno je konfiguriranju:
+
+```json
+{ "server": __SERVER__ }
+```
 
 Drugi čvorovi mogu doći do ovog čvora putem DERP-a samo ako imaju konfigurirane iste poslužitelje.
+
+U sukobu s `derp_region`.
 
 #### disable_control_derp_servers
 
@@ -187,8 +209,6 @@ Zanemaruje DERP regije koje pruža koordinacijski poslužitelj.
 <Callout type="info" title="Od verzije sing-box 1.15.0" />
 
 [Polja za povezivanje](/configuration/shared/dial/) koja se koriste za izravne veze s drugim čvorovima.
-
-`detour` je u sukobu s `listen_port` i `relay_server_port`.
 
 #### listen_port
 
@@ -220,7 +240,7 @@ Nadjačava MTU za TUN sučelje. Zadano se koristi vlastiti MTU usluge Tailscale.
 
 #### udp_timeout
 
-Vrijeme isteka UDP NAT sesije.
+Vrijeme isteka UDP NAT-a.
 
 Zadano se koristi `5m`.
 
@@ -282,7 +302,7 @@ Zadano se koristi `Taildrop`.
 
 <Callout type="info" title="Od verzije sing-box 1.15.0" />
 
-Omogućuje odspajanje krajnje točke kada je potrebno.
+Dopušta prekid veze krajnje točke kada je potrebno.
 
 ### Polja za povezivanje [#dial-fields]
 

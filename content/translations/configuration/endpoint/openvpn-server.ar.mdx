@@ -10,7 +10,7 @@ title: خادم OpenVPN
 
 </Callout>
 
-## الهيكل [#structure]
+### الهيكل [#structure]
 
 ```json
 {
@@ -110,13 +110,13 @@ title: خادم OpenVPN
 
 </Callout>
 
-## حقول الاستماع [#listen-fields]
+### حقول الاستماع [#listen-fields]
 
 راجع [حقول الاستماع](/configuration/shared/listen/) للتفاصيل. يُعد `udp_timeout` جزءًا من [حقول UDP NAT](#udp-nat-fields) أدناه.
 
-## الحقول [#fields]
+### الحقول [#fields]
 
-### system
+#### system
 
 استخدام واجهة النظام.
 
@@ -124,19 +124,19 @@ title: خادم OpenVPN
 
 إذا كان معطّلًا، يستخدم sing-box مكدس الشبكة الداخلي.
 
-### name
+#### name
 
 اسم واجهة مخصص لواجهة النظام.
 
 يُستخدم اسم واجهة `ovpn` مُولَّد تلقائيًا افتراضيًا.
 
-### mtu
+#### mtu
 
 قيمة MTU لواجهة OpenVPN.
 
 يُستخدم `1500` افتراضيًا.
 
-### mode
+#### mode
 
 وضع جلسة OpenVPN، أحد `tls` أو `static_key`.
 
@@ -144,7 +144,7 @@ title: خادم OpenVPN
 
 يخدم `static_key` قرينًا واحدًا دون قناة تحكم TLS ودون سرية أمامية.
 
-### network
+#### network
 
 شبكة نقل OpenVPN، أحد `udp` أو `tcp`.
 
@@ -153,19 +153,19 @@ title: خادم OpenVPN
 تُقدَّم شبكة نقل واحدة فقط لكل نقطة نهاية؛ لتقديم كلٍ من TCP و UDP،
 هيّئ نقطتَي نهاية بشبكتَي `address` فرعيتين منفصلتين.
 
-### remote
+#### remote
 
 عنوان قرين بعيد ثابت لخادم UDP بوضع `static_key`.
 
 مطلوب مع `remote_port` في وضع UDP بـ `static_key`.
 
-### remote_port
+#### remote_port
 
 منفذ قرين بعيد ثابت لخادم UDP بوضع `static_key`.
 
 مطلوب مع `remote` في وضع UDP بـ `static_key`.
 
-### max_clients
+#### max_clients
 
 الحد الأقصى لعدد جلسات عملاء TLS القائمة والمعلّقة.
 
@@ -173,7 +173,7 @@ title: خادم OpenVPN
 
 يجب أن يكون `0` أو `1` في وضع `static_key`.
 
-### address
+#### address
 
 **مطلوب**
 
@@ -187,25 +187,25 @@ title: خادم OpenVPN
 
 في وضع `static_key` تكون هذه بادئات النفق المحلية وليست مجمعات عناوين.
 
-### peer_address
+#### peer_address
 
 عنوان قرين نفق IPv4.
 
 مطلوب عند تهيئة `address` من نوع IPv4 في وضع `static_key`.
 
-### peer_address_ipv6
+#### peer_address_ipv6
 
 عنوان قرين نفق IPv6.
 
 مطلوب عند تهيئة `address` من نوع IPv6 في وضع `static_key`.
 
-### topology
+#### topology
 
 طوبولوجيا OpenVPN المدفوعة للعملاء، أحد `subnet` أو `p2p` أو `net30`.
 
 يُستخدم `subnet` افتراضيًا في وضع TLS. ويُستخدم `p2p` افتراضيًا في وضع `static_key`.
 
-### duplicate_cn
+#### duplicate_cn
 
 السماح لعدة عملاء نشطين بالاسم الشائع (common name) نفسه للشهادة المصادَق عليها أو اسم المستخدم نفسه.
 
@@ -215,7 +215,7 @@ title: خادم OpenVPN
 
 متاح فقط في وضع TLS.
 
-### users
+#### users
 
 قائمة مستخدمي اسم المستخدم وكلمة المرور في OpenVPN.
 
@@ -223,21 +223,21 @@ title: خادم OpenVPN
 
 متاح فقط في وضع TLS.
 
-### users.username
+#### users.username
 
 اسم المستخدم.
 
-### users.password
+#### users.password
 
 كلمة المرور.
 
-### users.address
+#### users.address
 
 <Callout type="info" title="منذ sing-box 1.15.0" />
 
 قائمة ببادئات IP ضمن [address](#address) المحجوزة للمستخدم.
 
-### static_key
+#### static_key
 
 محتوى المفتاح الثابت لـ OpenVPN.
 
@@ -245,7 +245,7 @@ title: خادم OpenVPN
 
 يتعارض مع `static_key_path`.
 
-### static_key_path
+#### static_key_path
 
 مسار المفتاح الثابت لـ OpenVPN.
 
@@ -253,7 +253,7 @@ title: خادم OpenVPN
 
 يتعارض مع `static_key`.
 
-### key_direction
+#### key_direction
 
 اتجاه المفتاح الثابت، أحد `server` أو `client`.
 
@@ -261,13 +261,13 @@ title: خادم OpenVPN
 
 متاح فقط في وضع `static_key`.
 
-### tls
+#### tls
 
 مطلوب في وضع TLS.
 
 إعدادات TLS لقناة التحكم في OpenVPN.
 
-### tls.certificate
+#### tls.certificate
 
 محتوى شهادة خادم TLS.
 
@@ -275,7 +275,7 @@ title: خادم OpenVPN
 
 يتعارض مع `tls.certificate_path`.
 
-### tls.certificate_path
+#### tls.certificate_path
 
 مسار شهادة خادم TLS.
 
@@ -283,7 +283,7 @@ title: خادم OpenVPN
 
 يتعارض مع `tls.certificate`.
 
-### tls.key
+#### tls.key
 
 محتوى المفتاح الخاص لخادم TLS.
 
@@ -291,7 +291,7 @@ title: خادم OpenVPN
 
 يتعارض مع `tls.key_path`.
 
-### tls.key_path
+#### tls.key_path
 
 مسار المفتاح الخاص لخادم TLS.
 
@@ -299,7 +299,7 @@ title: خادم OpenVPN
 
 يتعارض مع `tls.key`.
 
-### tls.client_certificate
+#### tls.client_certificate
 
 محتوى شهادة CA لـ TLS المستخدمة للتحقق من شهادات العملاء.
 
@@ -307,7 +307,7 @@ title: خادم OpenVPN
 
 يتعارض مع `tls.client_certificate_path`.
 
-### tls.client_certificate_path
+#### tls.client_certificate_path
 
 مسار شهادة CA لـ TLS المستخدمة للتحقق من شهادات العملاء.
 
@@ -315,7 +315,7 @@ title: خادم OpenVPN
 
 يتعارض مع `tls.client_certificate`.
 
-### tls.verify_client_certificate
+#### tls.verify_client_certificate
 
 سياسة شهادة العميل في OpenVPN، أحد `require` أو `optional` أو `none`.
 
@@ -325,37 +325,37 @@ title: خادم OpenVPN
 
 إذا عُيِّنت إلى `none`، لا تُطلب شهادات العملاء.
 
-### tls.client_name
+#### tls.client_name
 
 اسم شهادة العميل المتوقع. معطّل عندما يكون فارغًا.
 
-### tls.client_name_type
+#### tls.client_name_type
 
 حقل الشهادة الذي يُطابَق مع `tls.client_name`، أحد `subject` أو `name` أو `name-prefix`.
 
 يُستخدم `name` افتراضيًا عند تهيئة `tls.client_name`.
 
-### tls.peer_fingerprint
+#### tls.peer_fingerprint
 
 بصمات SHA-256 المسموح بها لشهادات الورقة (leaf) للعملاء. يمكن استخدام التحقق بالبصمة فقط دون CA للعملاء.
 
-### tls.crl_path
+#### tls.crl_path
 
 مسار قائمة إبطال الشهادات المستخدمة لرفض شهادات العملاء المبطَلة.
 
-### tls.remote_certificate_ku
+#### tls.remote_certificate_ku
 
 أقنعة استخدام المفتاح المطلوبة لشهادة العميل بتنسيق `remote-cert-ku` في OpenVPN.
 
-### tls.remote_certificate_eku
+#### tls.remote_certificate_eku
 
 استخدام المفتاح الموسَّع المطلوب لشهادة العميل. يتعارض مع `tls.remote_certificate_tls` المهيَّأ صراحةً.
 
-### tls.remote_certificate_tls
+#### tls.remote_certificate_tls
 
 فحص غرض شهادة العميل، أحد `server` أو `client` أو `none`. يُستخدم `client` افتراضيًا.
 
-### tls.certificate_profile
+#### tls.certificate_profile
 
 ملف تعريف الشهادة، أحد `insecure` أو `legacy` أو `preferred` أو `suiteb`.
 
@@ -365,25 +365,25 @@ title: خادم OpenVPN
 
 عند اختيار `suiteb`، تكون قائمة تشفير TLS 1.2 الافتراضية هي مجموعات Suite B ECDHE-ECDSA AES-GCM عندما يكون `tls.cipher` فارغًا، وتكون مجموعات TLS الافتراضية هي `secp256r1` و `secp384r1` عندما يكون `tls.groups` فارغًا.
 
-### tls.ns_certificate_type
+#### tls.ns_certificate_type
 
 فحص نوع شهادة Netscape المُهمَل، أحد `server` أو `client`.
 
-### tls.version_min
+#### tls.version_min
 
 الحد الأدنى لإصدار TLS. يُستخدم `1.2` افتراضيًا.
 
-### tls.version_max
+#### tls.version_max
 
 الحد الأقصى لإصدار TLS. يُستخدم أعلى إصدار مدعوم افتراضيًا.
 
-### tls.cipher
+#### tls.cipher
 
 أسماء مجموعات تشفير OpenSSL أو IANA مفصولة بنقطتين رأسيتين والمسموح بها لـ TLS 1.2 وما قبله، مثل `ECDHE-ECDSA-AES256-GCM-SHA384` أو `TLS-ECDHE-ECDSA-WITH-AES-256-GCM-SHA384`. يُتجاهل ترتيب القائمة.
 
 تُستخدم مجموعات تشفير TLS الافتراضية عندما تكون فارغة.
 
-### tls.groups
+#### tls.groups
 
 مجموعات تبادل مفاتيح TLS مفصولة بنقطتين رأسيتين. يُتجاهل ترتيب القائمة.
 
@@ -391,7 +391,7 @@ title: خادم OpenVPN
 
 تُستخدم مجموعات TLS الافتراضية عندما تكون فارغة.
 
-### tls.control_wrap
+#### tls.control_wrap
 
 تغليف قناة التحكم في OpenVPN.
 
@@ -399,7 +399,7 @@ title: خادم OpenVPN
 
 معطّل افتراضيًا.
 
-### tls.control_wrap.type
+#### tls.control_wrap.type
 
 **مطلوب**
 
@@ -407,7 +407,7 @@ title: خادم OpenVPN
 
 بالنسبة إلى `tls_crypt_v2`، يكون المفتاح هو مفتاح الخادم.
 
-### tls.control_wrap.key
+#### tls.control_wrap.key
 
 محتوى مفتاح تغليف قناة التحكم.
 
@@ -415,7 +415,7 @@ title: خادم OpenVPN
 
 يتعارض مع `tls.control_wrap.key_path`.
 
-### tls.control_wrap.key_path
+#### tls.control_wrap.key_path
 
 مسار مفتاح تغليف قناة التحكم.
 
@@ -423,7 +423,7 @@ title: خادم OpenVPN
 
 يتعارض مع `tls.control_wrap.key`.
 
-### tls.control_wrap.direction
+#### tls.control_wrap.direction
 
 اتجاه مفتاح `tls-auth` في OpenVPN، أحد `server` أو `client`.
 
@@ -433,7 +433,7 @@ title: خادم OpenVPN
 
 إذا كان فارغًا، يُستخدم المفتاح ثنائي الاتجاه، بما يطابق حذف `key-direction` لدى كلا القرينين.
 
-### tls.control_wrap.force_cookie
+#### tls.control_wrap.force_cookie
 
 اشتراط دعم عملاء `tls-crypt-v2` عبر UDP لملفات تعريف ارتباط الجلسة عديمة الحالة.
 
@@ -442,7 +442,7 @@ title: خادم OpenVPN
 
 معطّل افتراضيًا.
 
-### cipher
+#### cipher
 
 خوارزمية تشفير قناة البيانات المستخدمة في وضع `static_key`.
 
@@ -450,7 +450,7 @@ title: خادم OpenVPN
 
 متاح فقط في وضع `static_key`.
 
-### data_ciphers
+#### data_ciphers
 
 خوارزميات تشفير قناة البيانات المسموح بها في OpenVPN.
 
@@ -460,7 +460,7 @@ title: خادم OpenVPN
 
 متاح فقط في وضع TLS.
 
-### data_ciphers_fallback
+#### data_ciphers_fallback
 
 خوارزمية تشفير قناة البيانات في OpenVPN للعملاء القدامى الذين لا يدعمون التفاوض على التشفير.
 
@@ -470,69 +470,69 @@ title: خادم OpenVPN
 
 متاح فقط في وضع TLS.
 
-### auth
+#### auth
 
 خلاصة مصادقة قناة البيانات في OpenVPN.
 
 يُستخدم `SHA1` افتراضيًا. ولا ينطبق إلا على خوارزميات تشفير البيانات غير AEAD وعلى `tls_auth`.
 
-### mss_fix
+#### mss_fix
 
 الحد الأقصى لحجم الحزمة المغلّفة المستخدم لتقييد TCP MSS. يستخدم الحساب الافتراضي الأصلي `1492` مع MTU الافتراضي.
 
-### mss_fix_disabled
+#### mss_fix_disabled
 
 تعطيل تقييد MSS، بما في ذلك التقييد الافتراضي.
 
-### mss_fix_mode
+#### mss_fix_mode
 
 وضع الحساب لقيمة `mss_fix` صريحة، أحد `mtu` أو `fixed`. يتطلب `mss_fix`.
 
-### replay_window
+#### replay_window
 
 حجم نافذة إعادة التشغيل لقناة بيانات UDP. يُستخدم `64` افتراضيًا.
 
-### replay_window_time
+#### replay_window_time
 
 مدة نافذة إعادة التشغيل لـ UDP. يُستخدم `15s` افتراضيًا. يجب أن تستخدم القيمة ثواني صحيحة.
 
-### push
+#### push
 
 الخيارات المدفوعة إلى العملاء.
 
-### push.routes
+#### push.routes
 
 المسارات المراد دفعها إلى العملاء.
 
 يمكن مزج بادئات IPv4 و IPv6.
 
-### push.dns
+#### push.dns
 
 عناوين خوادم DNS المراد دفعها إلى العملاء.
 
 يستخدم `dhcp-option DNS`/`DNS6` القديم. تتجاوز مجموعة خوادم DNS الحديثة المدفوعة هذه العناوين على العملاء المتوافقين.
 
-### push.dns_servers
+#### push.dns_servers
 
 مجموعات خوادم DNS الحديثة في OpenVPN المراد دفعها. يحتوي كل إدخال على `priority` و `addresses` واختياريًا `resolve_domains` و `dnssec` و `transport` و `sni`.
 
 تقبل `addresses` عنوان IP أو `IP:port` (تستخدم منافذ IPv6 الصيغة `[IPv6]:port`). ويكون `transport` أحد `plain` أو `dot` أو `doh`؛ ويكون `dnssec` أحد `yes` أو `optional` أو `no`. يطبق عملاء OpenVPN المجموعة ذات رقم الأولوية الأدنى فقط.
 
-### push.search_domains
+#### push.search_domains
 
 نطاقات البحث الحديثة في OpenVPN المراد دفعها.
 
-### push.dhcp_options
+#### push.dhcp_options
 
 قيم `dhcp-option` قديمة إضافية للدفع، دون البادئة `dhcp-option`.
 
-### push.redirect_gateway
+#### push.redirect_gateway
 
 دفع `redirect-gateway` إلى العملاء، مما يوجِّه حركة مرور العميل عبر VPN وفقًا لـ `push.redirect_gateway_flags`.
 
 عندما يكون `push.redirect_gateway_flags` فارغًا، يُستخدم `def1` افتراضيًا.
 
-### push.redirect_gateway_flags
+#### push.redirect_gateway_flags
 
 رايات `redirect-gateway` في OpenVPN المراد دفعها إلى العملاء.
 
@@ -540,11 +540,11 @@ title: خادم OpenVPN
 
 يُستخدم `def1` افتراضيًا.
 
-### push.block_outside_dns
+#### push.block_outside_dns
 
 دفع `block-outside-dns` إلى العملاء، مما يحظر استعلامات DNS خارج VPN على عملاء Windows.
 
-### push.ping_interval
+#### push.ping_interval
 
 الفاصل الزمني لـ `ping` في OpenVPN المدفوع إلى العملاء.
 
@@ -554,7 +554,7 @@ title: خادم OpenVPN
 
 معطّل افتراضيًا.
 
-### push.ping_restart
+#### push.ping_restart
 
 مهلة `ping-restart` في OpenVPN المدفوعة إلى العملاء.
 
@@ -564,7 +564,7 @@ title: خادم OpenVPN
 
 معطّل افتراضيًا.
 
-### ping_interval
+#### ping_interval
 
 الفاصل الزمني الذي يرسل الخادم بعده إشارة ping عبر قناة البيانات عند عدم إرسال أي حزمة إلى العميل.
 
@@ -574,7 +574,7 @@ title: خادم OpenVPN
 
 معطّل افتراضيًا.
 
-### ping_restart
+#### ping_restart
 
 المدة دون استلام أي حزمة التي يغلق الخادم بعدها جلسة العميل.
 
@@ -584,7 +584,7 @@ title: خادم OpenVPN
 
 معطّل افتراضيًا.
 
-### renegotiate_interval
+#### renegotiate_interval
 
 الفاصل الزمني لإعادة تفاوض TLS في OpenVPN.
 
@@ -592,25 +592,25 @@ title: خادم OpenVPN
 
 متاح فقط في وضع TLS.
 
-### renegotiate_disabled
+#### renegotiate_disabled
 
 تعطيل إعادة تفاوض TLS المبني على الوقت، بما في ذلك الفاصل الزمني الافتراضي.
 
 متاح فقط في وضع TLS.
 
-### renegotiate_bytes
+#### renegotiate_bytes
 
 إعادة التفاوض على مفاتيح قناة البيانات بعد هذا العدد من البايتات. تستخدم القيمة `0` الافتراضي المعتمد على الخوارزمية في OpenVPN.
 
 متاح فقط في وضع TLS.
 
-### renegotiate_packets
+#### renegotiate_packets
 
 إعادة التفاوض على مفاتيح قناة البيانات بعد هذا العدد من الحزم. تستخدم القيمة `0` الافتراضي المعتمد على الخوارزمية في OpenVPN.
 
 متاح فقط في وضع TLS.
 
-### handshake_window
+#### handshake_window
 
 الحد الأقصى للوقت المسموح به لمصافحة TLS الأولية ولكل إعادة تفاوض TLS.
 
@@ -618,7 +618,7 @@ title: خادم OpenVPN
 
 متاح فقط في وضع TLS.
 
-## حقول UDP NAT [#udp-nat-fields]
+### حقول UDP NAT [#udp-nat-fields]
 
 تهيئ هذه الحقول جلسات UDP لحركة المرور عبر واجهة OpenVPN.
 

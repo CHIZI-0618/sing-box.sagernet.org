@@ -35,15 +35,11 @@ Les consultes DNS s’envien als resolutors enviats pel servidor VPN a través d
 
 #### accept_default_resolvers
 
-Accepta els resolutors generals enviats pel servidor VPN per a les consultes sense coincidència.
-
-Quan s’activa, els resolutors generals s’utilitzen per defecte només si el servidor demana tot el DNS a través del túnel o si no proporciona regles ni sufixos split-DNS. En cas contrari, les consultes sense coincidència retornen `NXDOMAIN`.
+Utilitza els servidors DNS de la VPN per a consultes fora dels dominis de cerca anunciats.
 
 #### accept_search_domain
 
-Quan s’activa i hi ha dominis de cerca rebuts disponibles, les consultes d’una sola etiqueta (per exemple, `intranet`) es tornen a provar amb cada domini de cerca fins que alguna es resolgui.
-
-Si totes les expansions de domini de cerca retornen `NXDOMAIN`, el nom original sense qualificar segueix el comportament normal del resolutor per defecte.
+En resoldre un nom d’una sola etiqueta, prova en ordre cada domini de cerca anunciat.
 
 ### Exemples [#examples]
 

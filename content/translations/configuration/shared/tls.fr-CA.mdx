@@ -332,6 +332,8 @@ Valeurs disponibles, qui constituent aussi la liste par défaut :
 
 Tableau de lignes de la chaîne de certificats du serveur, au format PEM.
 
+Incompatible avec `certificate_path` dans les entrants.
+
 #### certificate_path
 
 <Callout type="info">
@@ -341,6 +343,8 @@ Rechargé automatiquement si le fichier est modifié.
 </Callout>
 
 Le chemin de la chaîne de certificats du serveur, au format PEM.
+
+Incompatible avec `certificate` dans les entrants.
 
 #### certificate_sha256
 
@@ -408,6 +412,8 @@ Le chemin de la clé privée du client, au format PEM.
 
 Tableau de lignes de la clé privée du serveur, au format PEM.
 
+Incompatible avec `key_path`.
+
 #### key_path
 
 **Serveur uniquement**
@@ -419,6 +425,8 @@ Rechargé automatiquement si le fichier est modifié.
 </Callout>
 
 Chemin de la clé privée du serveur, au format PEM.
+
+Incompatible avec `key`.
 
 #### client_authentication
 
@@ -443,6 +451,8 @@ si cette option vaut `verify-if-given` ou `require-and-verify`.
 
 Tableau de lignes de la chaîne de certificats du client, au format PEM.
 
+Incompatible avec `client_certificate_path`.
+
 #### client_certificate_path
 
 **Serveur uniquement**
@@ -454,6 +464,8 @@ Rechargé automatiquement si le fichier est modifié.
 </Callout>
 
 Liste des chemins de la chaîne de certificats client, au format PEM.
+
+Incompatible avec `client_certificate`.
 
 #### client_certificate_sha256
 
@@ -637,6 +649,8 @@ Si elle est false, la taille des enregistrements TLS peut être ajustée pour te
 
 Tableau de lignes de la clé ECH, au format PEM.
 
+Incompatible avec `ech.key_path`.
+
 #### key_path
 
 **Serveur uniquement**
@@ -648,6 +662,8 @@ Rechargé automatiquement si le fichier est modifié.
 </Callout>
 
 Chemin de la clé ECH, au format PEM.
+
+Incompatible avec `ech.key`.
 
 #### config
 

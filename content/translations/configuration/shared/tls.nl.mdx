@@ -332,6 +332,8 @@ Beschikbare waarden, tevens de standaardlijst:
 
 Array met regels van de certificaatketen van de server, in PEM-indeling.
 
+Conflicteert in inbound met `certificate_path`.
+
 #### certificate_path
 
 <Callout type="info">
@@ -341,6 +343,8 @@ Wordt automatisch opnieuw geladen als het bestand wordt gewijzigd.
 </Callout>
 
 Het pad naar de certificaatketen van de server, in PEM-indeling.
+
+Conflicteert in inbound met `certificate`.
 
 #### certificate_sha256
 
@@ -408,6 +412,8 @@ Het pad naar de privésleutel van de client, in PEM-indeling.
 
 Array met regels van de privésleutel van de server, in PEM-indeling.
 
+Conflicteert met `key_path`.
+
 #### key_path
 
 **Alleen server**
@@ -419,6 +425,8 @@ Wordt automatisch opnieuw geladen als het bestand wordt gewijzigd.
 </Callout>
 
 Het pad naar de privésleutel van de server, in PEM-indeling.
+
+Conflicteert met `key`.
 
 #### client_authentication
 
@@ -443,6 +451,8 @@ Als deze optie is ingesteld op `verify-if-given` of `require-and-verify`, is een
 
 Array met regels van de certificaatketen van de client, in PEM-indeling.
 
+Conflicteert met `client_certificate_path`.
+
 #### client_certificate_path
 
 **Alleen server**
@@ -454,6 +464,8 @@ Wordt automatisch opnieuw geladen als het bestand wordt gewijzigd.
 </Callout>
 
 Lijst met paden naar certificaatketens van clients, in PEM-indeling.
+
+Conflicteert met `client_certificate`.
 
 #### client_certificate_sha256
 
@@ -637,6 +649,8 @@ Bij false kan de grootte van TLS-records worden aangepast om de latentie te verb
 
 Array met regels van de ECH-sleutel, in PEM-indeling.
 
+Conflicteert met `ech.key_path`.
+
 #### key_path
 
 **Alleen server**
@@ -648,6 +662,8 @@ Wordt automatisch opnieuw geladen als het bestand wordt gewijzigd.
 </Callout>
 
 Het pad naar de ECH-sleutel, in PEM-indeling.
+
+Conflicteert met `ech.key`.
 
 #### config
 

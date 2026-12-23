@@ -6,7 +6,7 @@ title: سرور MASQUE
 
 نقطهٔ پایانی از نوع `masque-server` یک سرور پراکسی IP روی HTTP ([RFC 9484](https://datatracker.ietf.org/doc/html/rfc9484)،‏ CONNECT-IP) است.
 
-## ساختار [#structure]
+### ساختار [#structure]
 
 ```json
 {
@@ -43,13 +43,13 @@ title: سرور MASQUE
 
 </Callout>
 
-## فیلدهای Listen [#listen-fields]
+### فیلدهای Listen [#listen-fields]
 
 برای جزئیات، [فیلدهای Listen](/configuration/shared/listen/) را ببینید. `udp_timeout` بخشی از [فیلدهای UDP NAT](#udp-nat-fields) در ادامه است.
 
-## فیلدها [#fields]
+### فیلدها [#fields]
 
-### version
+#### version
 
 فهرست نسخه‌های HTTP برای سرویس‌دهی.
 
@@ -59,17 +59,17 @@ title: سرور MASQUE
 
 برای `3` وجود TLS الزامی است.
 
-### users
+#### users
 
 کاربران HTTP که با سرآیند `Authorization` راستی‌آزمایی می‌شوند.
 
-در صورت خالی بودن، نیازی به احراز هویت نیست.
+اگر خالی باشد، احراز هویت لازم نیست.
 
-### users.address
+#### users.address
 
 فهرست پیشوندهای IP در محدودهٔ [address](#address) که برای کاربر رزرو شده‌اند.
 
-### users.allowed_routes
+#### users.allowed_routes
 
 فهرست پیشوندهای IP که کاربر مجاز است به سرور اعلان کند.
 
@@ -77,21 +77,19 @@ title: سرور MASQUE
 
 به‌طور پیش‌فرض هیچ مسیر اعلان‌شده‌ای پذیرفته نمی‌شود.
 
-پیشوندها نباید در محدودهٔ [address](#address) باشند یا با پیشوندهای کاربران دیگر هم‌پوشانی داشته باشند.
-
-### tls
+#### tls
 
 پیکربندی TLS؛ [TLS](/configuration/shared/tls/#inbound) را ببینید.
 
 پراکسی IP باید روی TLS یا QUIC اجرا شود. آن را فقط زمانی غیرفعال بگذارید که سرور پشت یک واسط HTTP قرار دارد که TLS را خاتمه می‌دهد.
 
-### path
+#### path
 
 الگوی مسیر URI منبع پراکسی IP؛ می‌تواند شامل متغیرهای `target` و `ipproto` باشد.
 
 به‌طور پیش‌فرض از `/.well-known/masque/ip/{target}/{ipproto}/` استفاده می‌شود.
 
-### address
+#### address
 
 **الزامی**
 
@@ -99,7 +97,7 @@ title: سرور MASQUE
 
 نشانی خود پیشوند توسط خود سرور استفاده می‌شود و سایر نشانی‌های درون پیشوند به کلاینت‌ها اختصاص می‌یابند.
 
-### advertise_routes
+#### advertise_routes
 
 فهرست پیشوندهای IP برای اعلان به کلاینت‌ها، علاوه بر شبکهٔ تونل.
 
@@ -107,7 +105,7 @@ title: سرور MASQUE
 
 به‌طور پیش‌فرض همهٔ نشانی‌ها اعلان می‌شوند.
 
-### system
+#### system
 
 استفاده از رابط سیستمی.
 
@@ -115,30 +113,30 @@ title: سرور MASQUE
 
 در صورت غیرفعال بودن، sing-box از پشتهٔ شبکهٔ داخلی استفاده می‌کند.
 
-### name
+#### name
 
 نام سفارشی برای رابط سیستمی.
 
 به‌طور پیش‌فرض از یک نام رابط `masque` که به‌صورت خودکار تولید می‌شود استفاده خواهد شد.
 
-### mtu
+#### mtu
 
 MTU تونل.
 
 به‌طور پیش‌فرض از `1280` استفاده می‌شود.
 
-## فیلدهای HTTP2 [#http2-fields]
+### فیلدهای HTTP2 [#http2-fields]
 
 وقتی `version` شامل `2` باشد.
 
 برای جزئیات، [فیلدهای HTTP2](/configuration/shared/http2/) را ببینید.
 
-## فیلدهای QUIC [#quic-fields]
+### فیلدهای QUIC [#quic-fields]
 
 وقتی `version` شامل `3` باشد (پیش‌فرض)، [فیلدهای HTTP2](#http2-fields) با فیلدهای QUIC جایگزین می‌شوند.
 
 برای جزئیات، [فیلدهای QUIC](/configuration/shared/quic/) را ببینید.
 
-## فیلدهای UDP NAT [#udp-nat-fields]
+### فیلدهای UDP NAT [#udp-nat-fields]
 
 برای جزئیات، [فیلدهای UDP NAT](/configuration/shared/udp-nat/) را ببینید.

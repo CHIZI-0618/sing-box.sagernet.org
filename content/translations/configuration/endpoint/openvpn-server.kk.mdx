@@ -10,7 +10,7 @@ title: OpenVPN сервері
 
 </Callout>
 
-## Құрылым [#structure]
+### Құрылым [#structure]
 
 ```json
 {
@@ -110,13 +110,13 @@ title: OpenVPN сервері
 
 </Callout>
 
-## Listen өрістері [#listen-fields]
+### Listen өрістері [#listen-fields]
 
 Толығырақ: [Listen өрістері](/configuration/shared/listen/). `udp_timeout` төмендегі [UDP NAT өрістерінің](#udp-nat-fields) бөлігі болып табылады.
 
-## Өрістер [#fields]
+### Өрістер [#fields]
 
-### system
+#### system
 
 Жүйелік интерфейсті пайдалану.
 
@@ -124,19 +124,19 @@ title: OpenVPN сервері
 
 Өшірулі болса, sing-box ішкі желілік стекті пайдаланады.
 
-### name
+#### name
 
 Жүйелік интерфейстің теңшелетін атауы.
 
 Әдепкі бойынша автоматты түрде жасалған `ovpn` интерфейс атауы қолданылады.
 
-### mtu
+#### mtu
 
 OpenVPN интерфейсінің MTU мәні.
 
 Әдепкі бойынша `1500` қолданылады.
 
-### mode
+#### mode
 
 OpenVPN сеанс режимі: `tls` немесе `static_key`.
 
@@ -144,7 +144,7 @@ OpenVPN сеанс режимі: `tls` немесе `static_key`.
 
 `static_key` TLS басқару арнасынсыз және алға құпиялылығынсыз бір пирге қызмет көрсетеді.
 
-### network
+#### network
 
 OpenVPN тасымалдау желісі: `udp` немесе `tcp`.
 
@@ -152,19 +152,19 @@ OpenVPN тасымалдау желісі: `udp` немесе `tcp`.
 
 Бір соңғы нүктеде тек бір тасымалдау желісіне қызмет көрсетіледі; TCP және UDP екеуіне де қызмет көрсету үшін бөлек `address` ішкі желілері бар екі соңғы нүктені баптаңыз.
 
-### remote
+#### remote
 
 UDP `static_key` серверіне арналған бекітілген қашықтағы пир мекенжайы.
 
 UDP `static_key` режимінде `remote_port` өрісімен бірге міндетті.
 
-### remote_port
+#### remote_port
 
 UDP `static_key` серверіне арналған бекітілген қашықтағы пир порты.
 
 UDP `static_key` режимінде `remote` өрісімен бірге міндетті.
 
-### max_clients
+#### max_clients
 
 Орнатылған және күтудегі TLS клиент сеанстарының ең үлкен саны.
 
@@ -172,7 +172,7 @@ UDP `static_key` режимінде `remote` өрісімен бірге мін�
 
 `static_key` режимінде `0` немесе `1` болуы керек.
 
-### address
+#### address
 
 **Міндетті**
 
@@ -186,25 +186,25 @@ OpenVPN серверінің мекенжай префикстерінің ті�
 
 `static_key` режимінде бұлар мекенжай пулы емес, жергілікті туннель префикстері болып табылады.
 
-### peer_address
+#### peer_address
 
 IPv4 туннель пирінің мекенжайы.
 
 `static_key` режимінде IPv4 `address` бапталған кезде міндетті.
 
-### peer_address_ipv6
+#### peer_address_ipv6
 
 IPv6 туннель пирінің мекенжайы.
 
 `static_key` режимінде IPv6 `address` бапталған кезде міндетті.
 
-### topology
+#### topology
 
 Клиенттерге берілетін OpenVPN топологиясы: `subnet`, `p2p` немесе `net30`.
 
 TLS режимінде әдепкі бойынша `subnet`, `static_key` режимінде әдепкі бойынша `p2p` қолданылады.
 
-### duplicate_cn
+#### duplicate_cn
 
 Бірдей аутентификацияланған сертификат жалпы атауы (CN) немесе пайдаланушы аты бар бірнеше белсенді клиентке рұқсат беру.
 
@@ -214,7 +214,7 @@ TLS режимінде әдепкі бойынша `subnet`, `static_key` реж
 
 Тек TLS режимінде қолжетімді.
 
-### users
+#### users
 
 OpenVPN пайдаланушы аты/құпиясөз пайдаланушыларының тізімі.
 
@@ -222,21 +222,21 @@ OpenVPN пайдаланушы аты/құпиясөз пайдаланушыл�
 
 Тек TLS режимінде қолжетімді.
 
-### users.username
+#### users.username
 
 Пайдаланушы аты.
 
-### users.password
+#### users.password
 
 Құпиясөз.
 
-### users.address
+#### users.address
 
 <Callout type="info" title="sing-box 1.15.0 нұсқасынан бастап" />
 
 Пайдаланушыға сақталған, [address](#address) ішіндегі IP префикстерінің тізімі.
 
-### static_key
+#### static_key
 
 OpenVPN статикалық кілтінің мазмұны.
 
@@ -244,7 +244,7 @@ OpenVPN статикалық кілтінің мазмұны.
 
 `static_key_path` өрісімен үйлеспейді.
 
-### static_key_path
+#### static_key_path
 
 OpenVPN статикалық кілтінің жолы.
 
@@ -252,7 +252,7 @@ OpenVPN статикалық кілтінің жолы.
 
 `static_key` өрісімен үйлеспейді.
 
-### key_direction
+#### key_direction
 
 Статикалық кілт бағыты: `server` немесе `client`.
 
@@ -260,13 +260,13 @@ OpenVPN статикалық кілтінің жолы.
 
 Тек `static_key` режимінде қолжетімді.
 
-### tls
+#### tls
 
 TLS режимінде міндетті.
 
 OpenVPN басқару арнасының TLS конфигурациясы.
 
-### tls.certificate
+#### tls.certificate
 
 TLS сервер сертификатының мазмұны.
 
@@ -274,7 +274,7 @@ TLS сервер сертификатының мазмұны.
 
 `tls.certificate_path` өрісімен үйлеспейді.
 
-### tls.certificate_path
+#### tls.certificate_path
 
 TLS сервер сертификатының жолы.
 
@@ -282,7 +282,7 @@ TLS сервер сертификатының жолы.
 
 `tls.certificate` өрісімен үйлеспейді.
 
-### tls.key
+#### tls.key
 
 TLS серверінің жеке кілтінің мазмұны.
 
@@ -290,7 +290,7 @@ TLS серверінің жеке кілтінің мазмұны.
 
 `tls.key_path` өрісімен үйлеспейді.
 
-### tls.key_path
+#### tls.key_path
 
 TLS серверінің жеке кілтінің жолы.
 
@@ -298,7 +298,7 @@ TLS серверінің жеке кілтінің жолы.
 
 `tls.key` өрісімен үйлеспейді.
 
-### tls.client_certificate
+#### tls.client_certificate
 
 Клиент сертификаттарын тексеруге пайдаланылатын TLS CA сертификатының мазмұны.
 
@@ -306,7 +306,7 @@ TLS серверінің жеке кілтінің жолы.
 
 `tls.client_certificate_path` өрісімен үйлеспейді.
 
-### tls.client_certificate_path
+#### tls.client_certificate_path
 
 Клиент сертификаттарын тексеруге пайдаланылатын TLS CA сертификатының жолы.
 
@@ -314,7 +314,7 @@ TLS серверінің жеке кілтінің жолы.
 
 `tls.client_certificate` өрісімен үйлеспейді.
 
-### tls.verify_client_certificate
+#### tls.verify_client_certificate
 
 OpenVPN клиент сертификатының саясаты: `require`, `optional` немесе `none`.
 
@@ -324,37 +324,37 @@ OpenVPN клиент сертификатының саясаты: `require`, `op
 
 `none` орнатылса, клиент сертификаттары сұралмайды.
 
-### tls.client_name
+#### tls.client_name
 
 Күтілетін клиент сертификатының атауы. Бос болса өшіріледі.
 
-### tls.client_name_type
+#### tls.client_name_type
 
 `tls.client_name` сәйкестендірілетін сертификат өрісі: `subject`, `name` немесе `name-prefix`.
 
 `tls.client_name` бапталғанда әдепкі бойынша `name` қолданылады.
 
-### tls.peer_fingerprint
+#### tls.peer_fingerprint
 
 Клиенттің түпкі (leaf) сертификаттарының рұқсат етілген SHA-256 саусақ іздері. Тек саусақ ізі бойынша тексеруді клиент CA сертификатынсыз пайдалануға болады.
 
-### tls.crl_path
+#### tls.crl_path
 
 Кері қайтарылған клиент сертификаттарын қабылдамау үшін пайдаланылатын сертификаттарды кері қайтару тізімінің (CRL) жолы.
 
-### tls.remote_certificate_ku
+#### tls.remote_certificate_ku
 
 OpenVPN `remote-cert-ku` пішіміндегі клиент сертификаты кілтін пайдалану маскалары.
 
-### tls.remote_certificate_eku
+#### tls.remote_certificate_eku
 
 Клиент сертификаты кілтін кеңейтілген пайдалану талабы. Анық бапталған `tls.remote_certificate_tls` өрісімен үйлеспейді.
 
-### tls.remote_certificate_tls
+#### tls.remote_certificate_tls
 
 Клиент сертификатының мақсатын тексеру: `server`, `client` немесе `none`. Әдепкі бойынша `client` қолданылады.
 
-### tls.certificate_profile
+#### tls.certificate_profile
 
 Сертификат профилі: `insecure`, `legacy`, `preferred` немесе `suiteb`.
 
@@ -364,25 +364,25 @@ OpenVPN `remote-cert-ku` пішіміндегі клиент сертифика�
 
 `suiteb` таңдалғанда, `tls.cipher` бос болса, TLS 1.2 шифрлар тізімі әдепкі бойынша Suite B ECDHE-ECDSA AES-GCM жиынтықтарына, ал `tls.groups` бос болса, TLS топтары әдепкі бойынша `secp256r1` және `secp384r1` топтарына орнатылады.
 
-### tls.ns_certificate_type
+#### tls.ns_certificate_type
 
 Ескірген Netscape сертификат түрін тексеру: `server` немесе `client`.
 
-### tls.version_min
+#### tls.version_min
 
 Ең төменгі TLS нұсқасы. Әдепкі бойынша `1.2` қолданылады.
 
-### tls.version_max
+#### tls.version_max
 
 Ең жоғарғы TLS нұсқасы. Әдепкі бойынша қолдау көрсетілетін ең жоғарғы нұсқа қолданылады.
 
-### tls.cipher
+#### tls.cipher
 
 TLS 1.2 және одан ерте нұсқалар үшін рұқсат етілген қос нүктемен бөлінген OpenSSL немесе IANA шифр жиынтығы атаулары, мысалы `ECDHE-ECDSA-AES256-GCM-SHA384` немесе `TLS-ECDHE-ECDSA-WITH-AES-256-GCM-SHA384`. Тізім реті еленбейді.
 
 Бос болса, әдепкі TLS шифр жиынтықтары қолданылады.
 
-### tls.groups
+#### tls.groups
 
 Қос нүктемен бөлінген TLS кілт алмасу топтары. Тізім реті еленбейді.
 
@@ -390,7 +390,7 @@ TLS 1.2 және одан ерте нұсқалар үшін рұқсат еті
 
 Бос болса, әдепкі TLS топтары қолданылады.
 
-### tls.control_wrap
+#### tls.control_wrap
 
 OpenVPN басқару арнасын орау (wrapping).
 
@@ -398,7 +398,7 @@ OpenVPN `tls-auth`, `tls-crypt` және `tls-crypt-v2` баламасы.
 
 Әдепкі бойынша өшірулі.
 
-### tls.control_wrap.type
+#### tls.control_wrap.type
 
 **Міндетті**
 
@@ -406,7 +406,7 @@ OpenVPN `tls-auth`, `tls-crypt` және `tls-crypt-v2` баламасы.
 
 `tls_crypt_v2` үшін кілт – сервер кілті.
 
-### tls.control_wrap.key
+#### tls.control_wrap.key
 
 Басқару арнасын орау кілтінің мазмұны.
 
@@ -414,7 +414,7 @@ OpenVPN `tls-auth`, `tls-crypt` және `tls-crypt-v2` баламасы.
 
 `tls.control_wrap.key_path` өрісімен үйлеспейді.
 
-### tls.control_wrap.key_path
+#### tls.control_wrap.key_path
 
 Басқару арнасын орау кілтінің жолы.
 
@@ -422,7 +422,7 @@ OpenVPN `tls-auth`, `tls-crypt` және `tls-crypt-v2` баламасы.
 
 `tls.control_wrap.key` өрісімен үйлеспейді.
 
-### tls.control_wrap.direction
+#### tls.control_wrap.direction
 
 OpenVPN `tls-auth` кілт бағыты: `server` немесе `client`.
 
@@ -432,7 +432,7 @@ OpenVPN `tls-auth` кілт бағыты: `server` немесе `client`.
 
 Бос болса, екі пирде де `key-direction` көрсетілмегендей кілт екі бағытта да қолданылады.
 
-### tls.control_wrap.force_cookie
+#### tls.control_wrap.force_cookie
 
 UDP арқылы `tls-crypt-v2` клиенттерінен күйсіз сеанс cookie-лерін қолдауды талап ету.
 
@@ -440,7 +440,7 @@ UDP арқылы `tls-crypt-v2` клиенттерінен күйсіз сеан
 
 Әдепкі бойынша өшірулі.
 
-### cipher
+#### cipher
 
 `static_key` режимінде пайдаланылатын деректер арнасының шифры.
 
@@ -448,7 +448,7 @@ UDP арқылы `tls-crypt-v2` клиенттерінен күйсіз сеан
 
 Тек `static_key` режимінде қолжетімді.
 
-### data_ciphers
+#### data_ciphers
 
 Рұқсат етілген OpenVPN деректер арнасының шифрлары.
 
@@ -458,7 +458,7 @@ AES-GCM тұқымдасына `AES-192-GCM` кіреді. Сақталған ш
 
 Тек TLS режимінде қолжетімді.
 
-### data_ciphers_fallback
+#### data_ciphers_fallback
 
 Шифр келісуін қолдамайтын ескі клиенттерге арналған OpenVPN деректер арнасының шифры.
 
@@ -468,69 +468,69 @@ OpenVPN `data-ciphers-fallback` баламасы.
 
 Тек TLS режимінде қолжетімді.
 
-### auth
+#### auth
 
 OpenVPN деректер арнасының аутентификация дайджесті.
 
 Әдепкі бойынша `SHA1` қолданылады. Тек AEAD емес деректер шифрларына және `tls_auth` режиміне қолданылады.
 
-### mss_fix
+#### mss_fix
 
 TCP MSS мәнін шектеуге пайдаланылатын ең үлкен инкапсуляцияланған пакет өлшемі. Upstream әдепкі есептеуі әдепкі MTU кезінде `1492` пайдаланады.
 
-### mss_fix_disabled
+#### mss_fix_disabled
 
 Әдепкі шектеуді қоса алғанда, MSS шектеуін өшіру.
 
-### mss_fix_mode
+#### mss_fix_mode
 
 Анық `mss_fix` үшін есептеу режимі: `mtu` немесе `fixed`. `mss_fix` өрісін қажет етеді.
 
-### replay_window
+#### replay_window
 
 UDP деректер арнасының қайта ойнату терезесінің өлшемі. Әдепкі бойынша `64` қолданылады.
 
-### replay_window_time
+#### replay_window_time
 
 UDP қайта ойнату терезесінің ұзақтығы. Әдепкі бойынша `15s` қолданылады. Мән бүтін секундтармен берілуі керек.
 
-### push
+#### push
 
 Клиенттерге берілетін параметрлер.
 
-### push.routes
+#### push.routes
 
 Клиенттерге берілетін маршруттар.
 
 IPv4 және IPv6 префикстерін араластыруға болады.
 
-### push.dns
+#### push.dns
 
 Клиенттерге берілетін DNS сервер мекенжайлары.
 
 Ескі `dhcp-option DNS`/`DNS6` пайдаланады. Жіберілген заманауи DNS серверлер тобы үйлесімді клиенттерде бұл мекенжайларды қайта анықтайды.
 
-### push.dns_servers
+#### push.dns_servers
 
 Берілетін заманауи OpenVPN DNS серверлер топтары. Әр жазбада `priority`, `addresses`, міндетті емес `resolve_domains`, `dnssec`, `transport` және `sni` бар.
 
 Мекенжайлар IP мекенжайын немесе `IP:port` пішімін қабылдайды (IPv6 порттары `[IPv6]:port` пайдаланады). `transport` мәні `plain`, `dot` немесе `doh`; `dnssec` мәні `yes`, `optional` немесе `no` болады. OpenVPN клиенттері тек ең төменгі басымдық нөмірі бар топты қолданады.
 
-### push.search_domains
+#### push.search_domains
 
 Берілетін заманауи OpenVPN іздеу домендері.
 
-### push.dhcp_options
+#### push.dhcp_options
 
 `dhcp-option` префиксінсіз берілетін қосымша ескі `dhcp-option` мәндері.
 
-### push.redirect_gateway
+#### push.redirect_gateway
 
 `push.redirect_gateway_flags` сәйкес клиент трафигін VPN арқылы бағыттайтын `redirect-gateway` параметрін клиенттерге жіберу.
 
 `push.redirect_gateway_flags` бос болса, әдепкі бойынша `def1` қолданылады.
 
-### push.redirect_gateway_flags
+#### push.redirect_gateway_flags
 
 Клиенттерге берілетін OpenVPN `redirect-gateway` жалаушалары.
 
@@ -538,11 +538,11 @@ IPv4 және IPv6 префикстерін араластыруға болад�
 
 Әдепкі бойынша `def1` қолданылады.
 
-### push.block_outside_dns
+#### push.block_outside_dns
 
 Windows клиенттерінде VPN-нен тыс DNS сұрауларын бұғаттайтын `block-outside-dns` параметрін клиенттерге жіберу.
 
-### push.ping_interval
+#### push.ping_interval
 
 Клиенттерге берілетін OpenVPN `ping` аралығы.
 
@@ -552,7 +552,7 @@ Windows клиенттерінде VPN-нен тыс DNS сұрауларын б
 
 Әдепкі бойынша өшірулі.
 
-### push.ping_restart
+#### push.ping_restart
 
 Клиенттерге берілетін OpenVPN `ping-restart` күту уақыты.
 
@@ -562,7 +562,7 @@ Windows клиенттерінде VPN-нен тыс DNS сұрауларын б
 
 Әдепкі бойынша өшірулі.
 
-### ping_interval
+#### ping_interval
 
 Клиентке пакет жіберілмеген кезде сервер деректер арнасына ping жіберетін аралық.
 
@@ -572,7 +572,7 @@ Windows клиенттерінде VPN-нен тыс DNS сұрауларын б
 
 Әдепкі бойынша өшірулі.
 
-### ping_restart
+#### ping_restart
 
 Пакет алмағаннан кейін сервер клиент сеансын жабатын уақыт.
 
@@ -582,7 +582,7 @@ Windows клиенттерінде VPN-нен тыс DNS сұрауларын б
 
 Әдепкі бойынша өшірулі.
 
-### renegotiate_interval
+#### renegotiate_interval
 
 OpenVPN TLS қайта келісу аралығы.
 
@@ -590,25 +590,25 @@ OpenVPN TLS қайта келісу аралығы.
 
 Тек TLS режимінде қолжетімді.
 
-### renegotiate_disabled
+#### renegotiate_disabled
 
 Әдепкі аралықты қоса алғанда, уақытқа негізделген TLS қайта келісуін өшіру.
 
 Тек TLS режимінде қолжетімді.
 
-### renegotiate_bytes
+#### renegotiate_bytes
 
 Осынша байттан кейін деректер арнасының кілттерін қайта келісу. `0` шифрға байланысты OpenVPN әдепкі мәнін пайдаланады.
 
 Тек TLS режимінде қолжетімді.
 
-### renegotiate_packets
+#### renegotiate_packets
 
 Осынша пакеттен кейін деректер арнасының кілттерін қайта келісу. `0` шифрға байланысты OpenVPN әдепкі мәнін пайдаланады.
 
 Тек TLS режимінде қолжетімді.
 
-### handshake_window
+#### handshake_window
 
 Бастапқы TLS қол алысу және әр TLS қайта келісуі үшін рұқсат етілген ең ұзақ уақыт.
 
@@ -616,7 +616,7 @@ OpenVPN TLS қайта келісу аралығы.
 
 Тек TLS режимінде қолжетімді.
 
-## UDP NAT өрістері [#udp-nat-fields]
+### UDP NAT өрістері [#udp-nat-fields]
 
 Бұл өрістер OpenVPN интерфейсі арқылы өтетін трафиктің UDP сеанстарын баптайды.
 

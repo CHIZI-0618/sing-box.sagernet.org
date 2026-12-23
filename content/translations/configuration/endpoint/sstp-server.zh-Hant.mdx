@@ -6,7 +6,7 @@ title: SSTP 伺服器
 
 `sstp-server` 端點是 [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/) 伺服器。
 
-## 結構
+### 結構
 
 ```json
 {
@@ -46,15 +46,15 @@ title: SSTP 伺服器
 }
 ```
 
-## 監聽欄位
+### 監聽欄位
 
-詳情請參閱[監聽欄位](/configuration/shared/listen/)。
+請參閱[監聽欄位](/configuration/shared/listen/)了解詳情。
 
 `listen_port` 是 SSTP 使用的 TCP 連接埠，預設為 `443`。
 
-## 欄位
+### 欄位
 
-### tls
+#### tls
 
 **必填**
 
@@ -62,68 +62,82 @@ TLS 設定，請參閱 [TLS](/configuration/shared/tls/#入站)。
 
 EAP-TLS 與 PEAP 使用與 SSTP 相同的伺服器憑證。
 
-### address
+#### address
 
 **必填**
 
-帶有前綴長度的通道位址。伺服器使用每個指定的位址，並從前綴內的其餘位址指派用戶端位址。
+通道網路的 IP 前綴清單。
 
-### users
+前綴本身的位址由伺服器使用，前綴內的其他位址會指派給用戶端。
+
+#### users
 
 用於 PPP 驗證的使用者名稱與密碼。驗證後的使用者名稱可供 [auth_user](/configuration/route/rule/#auth_user) 路由規則使用。
 
-### users.address
+#### users.address
 
-為該使用者保留、位於 [address](#address) 範圍內的 IP 前綴清單。
+為該使用者保留的 [address](#address) 範圍內 IP 前綴清單。
 
-### auth_methods
+#### auth_methods
 
 依偏好順序排列的 [PPP 驗證方式](/configuration/endpoint/sstp-client/#auth_methods)。
 
 設定 [users](#users) 或 [eap_tls](#eap_tls) 以要求 PPP 驗證。
 
-### eap_tls
+#### eap_tls
 
-#### client_certificate, client_certificate_path
+接受以 EAP-TLS 驗證的用戶端。
 
-用於 EAP-TLS 用戶端驗證的受信任 CA 憑證，PEM 格式，或 PEM 檔案路徑。
+`eap_tls.client_certificate` 或 `eap_tls.client_certificate_path` 必填其一。
 
-設定 `eap_tls` 時必填。
+#### eap_tls.client_certificate
 
-### mppe
+用於驗證用戶端憑證的受信任 CA 憑證行陣列，PEM 格式。
+
+#### eap_tls.client_certificate_path
+
+用於驗證用戶端憑證的受信任 CA 憑證路徑清單，PEM 格式。
+
+#### mppe
 
 在 PPP 協商期間要求 Microsoft 點對點加密（MPPE）。
 
-### advertise_routes
+#### advertise_routes
 
-透過 DHCPv4 無類別靜態路由與 IPv6 路由器通告向用戶端通告的 IP 前綴清單。
+向用戶端通告的 IP 前綴清單。
 
-### dns
+#### dns
 
-向用戶端通告的 DNS 伺服器位址。
+要推送給用戶端的 DNS 伺服器位址。
 
-### search_domains
+#### search_domains
 
-向用戶端通告的 DNS 搜尋網域。
+要推送給用戶端的 DNS 搜尋網域。
 
-### wins
+#### wins
 
-向用戶端通告的 Windows 網際網路名稱服務（WINS）伺服器 IPv4 位址。
+要推送給用戶端的 Windows 網際網路名稱服務（WINS）伺服器 IPv4 位址。
 
-### system
+#### system
 
 使用系統介面。
 
-需要特權。
+需要特權，且不能與現有的系統介面衝突。
 
-### name
+若停用，sing-box 會使用內部網路堆疊。
+
+#### name
 
 系統介面的自訂介面名稱。
 
-### mtu
+預設使用自動產生的 `sstp` 介面名稱。
 
-PPP 酬載的最大位元組數。
+#### mtu
 
-## UDP NAT 欄位
+通道 MTU。
+
+預設使用 `1500`。
+
+### UDP NAT 欄位
 
 詳情請參閱 [UDP NAT 欄位](/configuration/shared/udp-nat/)。

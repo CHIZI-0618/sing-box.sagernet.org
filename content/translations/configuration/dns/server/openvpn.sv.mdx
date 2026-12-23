@@ -37,15 +37,11 @@ Både moderna `dns`-alternativ och äldre alternativ som `dhcp-option DNS`/`DNS6
 
 #### accept_default_resolvers
 
-Använd utskickade resolvrar för frågor som inte matchar ett utskickat `resolve-domains`, `DOMAIN-ROUTE` eller sökdomänsuffix.
-
-När det är inaktiverat returnerar frågor som inte matchar `NXDOMAIN`.
+Använd VPN:ets DNS-servrar för frågor utanför de annonserade sökdomänerna.
 
 #### accept_search_domain
 
-När det är aktiverat och utskickade sökdomäner finns görs frågor med en enda etikett (t.ex. `intranet`) om med varje sökdomän tills någon ger ett svar.
-
-Om ingen sökdomän finns hanteras den ursprungliga frågan med en enda etikett enligt standardresolverns vanliga beteende.
+Prova varje annonserad sökdomän i tur och ordning vid uppslagning av ett namn med en enda etikett.
 
 ### Exempel [#example]
 

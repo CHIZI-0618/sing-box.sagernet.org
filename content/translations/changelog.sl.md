@@ -8,6 +8,7 @@ title: Seznam sprememb
 * Dodane možnosti prilagojenega DERP in ločenih dialerjev za končno točko Tailscale **2**
 * Dodana avtorizacija poti za posamezne uporabnike strežnika MASQUE **3**
 * Dodana podpora za preverjanje pristnosti F5 SAML za OpenConnect **4**
+* Posodobljene možnosti odjemalca MASQUE in Tailcat **5**
 * Popravki in izboljšave
 
 **1**:
@@ -29,6 +30,12 @@ Končna točka [Tailscale](/configuration/endpoint/tailscale/) dodaja možnosti 
 **4**:
 
 Končna točka [Odjemalec OpenConnect](/configuration/endpoint/openconnect/#external_auth_disabled) zdaj podpira preverjanje pristnosti SAML za strežnike F5 VPN prek grafičnih odjemalcev sing-box in `sing-box api`.
+
+**5**:
+
+Možnost `capsule_include_context_id` v končni točki [Odjemalec MASQUE](/configuration/endpoint/masque-client/) je nadomeščena z možnostjo [`disable_capsule_context_id`](/configuration/endpoint/masque-client/#disable_capsule_context_id).
+
+Možnost `derp_servers` v [Tailcat](/configuration/inbound/tailcat/#derp_servers) zdaj uporablja `server`, `server_port` in `tls` namesto `host`, `derp_port` in `cert_name`. Možnosti `ipv4` in `ipv6` sta odstranjeni.
 
 #### 1.14.11
 

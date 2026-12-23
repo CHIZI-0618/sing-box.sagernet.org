@@ -35,15 +35,11 @@ DNS sorguları, OpenConnect endpoint’i üzerinden VPN sunucusunun gönderdiği
 
 #### accept_default_resolvers
 
-Eşleşmeyen sorgular için VPN sunucusunun gönderdiği genel çözümleyicileri kabul eder.
-
-Etkinleştirildiğinde genel çözümleyiciler yalnızca sunucu tüm DNS trafiğinin tünelden geçmesini istiyorsa veya split DNS kuralları ya da sonekleri sağlamıyorsa varsayılan olarak kullanılır. Aksi hâlde eşleşmeyen sorgular `NXDOMAIN` döndürür.
+Duyurulan arama etki alanları dışındaki sorgular için VPN’in DNS sunucularını kullanır.
 
 #### accept_search_domain
 
-Etkinleştirildiğinde ve gönderilmiş arama alan adları varsa tek etiketli sorgular (örneğin `intranet`), biri çözümlenene kadar her arama alan adıyla yeniden denenir.
-
-Her arama alan adı genişletmesi `NXDOMAIN` döndürürse özgün, nitelenmemiş ad normal varsayılan çözümleyici davranışını izler.
+Tek etiketli bir adı çözümlerken duyurulan arama etki alanlarını sırayla dener.
 
 ### Örnekler [#examples]
 

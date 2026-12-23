@@ -49,7 +49,7 @@ Serverens offentlige disco-nøgle.
 
 #### pre_shared_key
 
-Foruddelt nøgle (pre-shared key).
+Foruddelt nøgle.
 
 #### derp_map_url
 
@@ -61,13 +61,37 @@ URL til [DERP-kortet](https://pkg.go.dev/tailscale.com/tailcfg#DERPMap).
 
 DERP-regions-id i DERP-kortet.
 
-Er i konflikt med `derp_servers`.
+Konflikt med `derp_servers`.
 
 #### derp_servers
 
-Tilpassede DERP-servere, se [derp_servers](/configuration/inbound/tailcat/#derp_servers) i Tailcat-inbound.
+Tilpassede DERP-servere.
 
-Er i konflikt med `derp_map_url` og `derp_region`.
+Objektformat:
+
+```json
+{
+  "server": "",
+  "server_port": 0,
+  "stun_port": 0,
+  "tls": {}
+}
+```
+
+Objektfelter:
+
+- `server`: **Påkrævet** DERP-serveradresse.
+- `server_port`: DERP-serverport. `443` bruges som standard.
+- `stun_port`: STUN-serverport. `3478` bruges som standard.
+- `tls`: [TLS](/configuration/shared/tls/#outbound)
+
+At angive en arrayværdi som strengen `__SERVER__` svarer til at konfigurere:
+
+```json
+{ "server": __SERVER__ }
+```
+
+Konflikt med `derp_map_url`, `derp_region` og `http_client`.
 
 #### http_client
 

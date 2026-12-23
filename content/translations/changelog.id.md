@@ -8,6 +8,7 @@ title: Log Perubahan
 * Menambahkan opsi DERP kustom dan dialer terpisah untuk endpoint Tailscale **2**
 * Menambahkan otorisasi rute per pengguna untuk server MASQUE **3**
 * Menambahkan dukungan autentikasi SAML F5 untuk OpenConnect **4**
+* Memperbarui opsi klien MASQUE dan Tailcat **5**
 * Perbaikan dan penyempurnaan
 
 **1**:
@@ -29,6 +30,12 @@ Endpoint [Tailscale](/configuration/endpoint/tailscale/) menambahkan [`derp_regi
 **4**:
 
 Endpoint [Klien OpenConnect](/configuration/endpoint/openconnect/#external_auth_disabled) kini mendukung autentikasi SAML untuk server VPN F5 melalui klien grafis sing-box dan `sing-box api`.
+
+**5**:
+
+`capsule_include_context_id` pada [Klien MASQUE](/configuration/endpoint/masque-client/) digantikan oleh [`disable_capsule_context_id`](/configuration/endpoint/masque-client/#disable_capsule_context_id).
+
+`derp_servers` pada [Tailcat](/configuration/inbound/tailcat/#derp_servers) kini menggunakan `server`, `server_port`, dan `tls` sebagai pengganti `host`, `derp_port`, dan `cert_name`. `ipv4` dan `ipv6` dihapus.
 
 #### 1.14.11
 

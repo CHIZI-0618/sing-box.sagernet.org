@@ -37,15 +37,11 @@ Både moderne `dns`-indstillinger og ældre indstillinger som `dhcp-option DNS`/
 
 #### accept_default_resolvers
 
-Brug pushede resolvere til forespørgsler, der ikke matcher et pushet `resolve-domains`, `DOMAIN-ROUTE` eller søgedomænesuffiks.
-
-Når det er deaktiveret, returnerer forespørgsler, der ikke matcher, `NXDOMAIN`.
+Brug VPN’ens DNS-servere til forespørgsler uden for de annoncerede søgedomæner.
 
 #### accept_search_domain
 
-Når det er aktiveret, og der findes pushede søgedomæner, forsøges forespørgsler med én etiket (f.eks. `intranet`) igen med hvert søgedomæne, indtil et af dem giver et svar.
-
-Hvis der ikke findes noget søgedomæne, følger den oprindelige forespørgsel med én etiket standardresolverens normale adfærd.
+Prøv hvert annonceret søgedomæne i rækkefølge ved opslag af et navn med en enkelt etiket.
 
 ### Eksempel [#example]
 

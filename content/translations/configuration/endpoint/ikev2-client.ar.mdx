@@ -6,7 +6,7 @@ title: عميل IKEv2
 
 نقطة النهاية `ikev2-client` هي عميل IKEv2/IPsec ([RFC 7296](https://datatracker.ietf.org/doc/html/rfc7296)).
 
-## الهيكل [#structure]
+### الهيكل [#structure]
 
 ```json
 {
@@ -56,45 +56,51 @@ title: عميل IKEv2
 }
 ```
 
-## الحقول [#fields]
+### الحقول [#fields]
 
-### server
+#### server
 
 **مطلوب**
 
 عنوان الخادم.
 
-### server_port
+#### server_port
 
-المنفذ الأولي للنقل المحدد. القيمة الافتراضية هي `500` لـ `udp` و `4500` لـ `udp_encapsulation` و `tcp`.
+منفذ الخادم.
 
-### transport
+يُستخدم `500` افتراضيًا، أو `4500` إذا كان `transport` هو `udp_encapsulation` أو `tcp`.
+
+#### transport
 
 | القيمة              | السلوك |
 |---------------------|--------|
-| `udp`               | البدء على `server_port` ثم التبديل إلى `nat_traversal_port` ([RFC 3948](https://datatracker.ietf.org/doc/html/rfc3948)). |
+| `udp`               | البدء على `server_port` ثم التبديل إلى `nat_traversal_port`. |
 | `udp_encapsulation` | استخدام تغليف UDP على `server_port` منذ الرسالة الأولى. |
-| `tcp`               | استخدام تغليف TCP على `server_port` ([RFC 9329](https://datatracker.ietf.org/doc/html/rfc9329)). |
+| `tcp`               | استخدام تغليف TCP على `server_port`. |
 
-القيمة الافتراضية هي `udp`.
+يُستخدم `udp` افتراضيًا.
 
-### nat_traversal_port
+#### nat_traversal_port
 
-منفذ UDP لاجتياز NAT. متاح فقط مع `udp`. القيمة الافتراضية هي `4500`.
+منفذ UDP لاجتياز NAT.
 
-إذا عُيِّن إلى نفس منفذ `server_port`، يبدأ تغليف UDP من الرسالة الأولى.
+متاح فقط عندما يكون `transport` هو `udp`.
 
-### tcp_fallback
+يُستخدم `4500` افتراضيًا.
+
+#### tcp_fallback
 
 إعادة المحاولة عبر TCP إذا فشل النقل `udp` أو `udp_encapsulation` أثناء إعداد الاتصال.
 
 معطّل افتراضيًا.
 
-### tcp_fallback_port
+#### tcp_fallback_port
 
-منفذ TCP المستخدم عند تمكين `tcp_fallback`. القيمة الافتراضية هي `4500`.
+منفذ TCP المستخدم عند تمكين `tcp_fallback`.
 
-### local_id
+يُستخدم `4500` افتراضيًا.
+
+#### local_id
 
 هوية IKE للعميل.
 
@@ -109,19 +115,17 @@ title: عميل IKEv2
 
 يُكتب الاسم المميز بترتيب موضوع الشهادة كما يطبعه `openssl x509 -subject`، على سبيل المثال `dn:C=US, O=Example, CN=client`.
 
-القيمة الافتراضية هي هوية الشهادة لمصادقة الشهادات، وهوية EAP لـ EAP-TLS، و `username` لـ EAP-MSCHAPv2، ومعرّف مفتاح عشوائي للمفتاح المشترك مسبقًا.
+تُحدَّد الهوية تلقائيًا بشكل افتراضي.
 
-عند المصادقة باستخدام شهادة، يجب أن تتطابق مع الشهادة.
-
-### remote_id
+#### remote_id
 
 هوية IKE للخادم، بنفس تنسيق `local_id`.
 
-عند تعيينها، يجب على الخادم المصادقة بهذه الهوية.
+عند تعيينها، يجب على الخادم المصادقة بهذه الهوية، أو بشهادة صالحة لها.
 
 افتراضيًا، يجب أن تكون شهادة الخادم صالحة لـ `server`.
 
-### certificate
+#### certificate
 
 مصفوفة أسطر لشهادات المرجع المصدِّق (CA) الموثوقة للتحقق من شهادة الخادم، بتنسيق PEM.
 
@@ -129,11 +133,11 @@ title: عميل IKEv2
 
 لا يُتحقَّق من شهادة الخادم عند استخدام مفتاح مشترك مسبقًا.
 
-### certificate_path
+#### certificate_path
 
 المسار إلى شهادات CA الموثوقة للتحقق من شهادة الخادم، بتنسيق PEM.
 
-### pre_shared_key
+#### pre_shared_key
 
 المصادقة باستخدام مفتاح مشترك مسبقًا.
 
@@ -141,141 +145,143 @@ title: عميل IKEv2
 
 يجب تعيين واحد بالضبط من: `pre_shared_key`، `username`، `client_certificate` أو `client_certificate_path`، و `eap_tls`.
 
-### username
+#### username
 
 اسم مستخدم EAP-MSCHAPv2.
 
-### password
+#### password
 
 كلمة مرور EAP-MSCHAPv2.
 
-### client_certificate
+#### client_certificate
 
 مصفوفة أسطر لسلسلة شهادة العميل لمصادقة شهادات IKEv2، بتنسيق PEM.
 
-### client_certificate_path
+#### client_certificate_path
 
 المسار إلى سلسلة شهادة العميل لمصادقة شهادات IKEv2، بتنسيق PEM.
 
-### client_key
+#### client_key
 
 مصفوفة أسطر للمفتاح الخاص للعميل لمصادقة شهادات IKEv2، بتنسيق PEM.
 
-### client_key_path
+#### client_key_path
 
 المسار إلى المفتاح الخاص للعميل لمصادقة شهادات IKEv2، بتنسيق PEM.
 
-### eap_tls
+#### eap_tls
 
 المصادقة باستخدام EAP-TLS.
 
 عيّن إما `client_certificate` أو `client_certificate_path` وإما `client_key` أو `client_key_path` داخل `eap_tls`.
 
-#### identity
+#### eap_tls.identity
 
 هوية EAP.
 
 تُستخدم هوية شهادة العميل افتراضيًا.
 
-#### server_name
+#### eap_tls.server_name
 
 اسم الخادم للتحقق من شهادة خادم TLS الداخلية.
 
 يُستخدم `remote_id` أو `server` افتراضيًا.
 
-#### certificate
+#### eap_tls.certificate
 
 مصفوفة أسطر لشهادات CA الموثوقة للتحقق من شهادة خادم TLS الداخلية، بتنسيق PEM.
 
 تُستخدم شهادات CA الموثوقة الخارجية افتراضيًا.
 
-#### certificate_path
+#### eap_tls.certificate_path
 
 المسار إلى شهادات CA الموثوقة للتحقق من شهادة خادم TLS الداخلية، بتنسيق PEM.
 
-#### client_certificate
+#### eap_tls.client_certificate
 
 مصفوفة أسطر لسلسلة شهادة العميل، بتنسيق PEM.
 
-#### client_certificate_path
+#### eap_tls.client_certificate_path
 
 المسار إلى سلسلة شهادة العميل، بتنسيق PEM.
 
-#### client_key
+#### eap_tls.client_key
 
 مصفوفة أسطر للمفتاح الخاص للعميل، بتنسيق PEM.
 
-#### client_key_path
+#### eap_tls.client_key_path
 
 المسار إلى المفتاح الخاص للعميل، بتنسيق PEM.
 
-### ike_proposals
+#### ike_proposals
 
 مقترحات IKE SA بتنسيق strongSwan.
 
 للأقران الأقدم، تدعم مقترحات IKE و ESP خوارزميتَي `sha1` و `modp1024`. كما تدعم مقترحات IKE أيضًا `prfsha1`. هذه الخوارزميات معطّلة افتراضيًا.
 
-يتعارض مع `post_quantum` ولا يمكن الجمع بينهما.
+يتعارض مع `post_quantum`.
 
-### esp_proposals
+#### esp_proposals
 
 مقترحات ESP (Child SA) بتنسيق strongSwan. تُطبَّق طرق تبادل المفاتيح في هذه المقترحات عند إعادة توليد مفاتيح Child SA.
 
-### post_quantum
+#### post_quantum
 
-استخدام ML-KEM كتبادل مفاتيح إضافي لـ IKE SA ([RFC 9370](https://datatracker.ietf.org/doc/html/rfc9370)).
+استخدام ML-KEM كتبادل مفاتيح إضافي لـ IKE SA.
 
 | القيمة      | السلوك |
 |-------------|--------|
 | `preferred` | تفضيل تبادل المفاتيح الهجين والسماح بتبادل المفاتيح التقليدي. |
 | `required`  | اشتراط تبادل المفاتيح الهجين. |
 
-معطّل افتراضيًا. لا يغيّر هذا الإعداد مقترحات ESP.
+معطّل افتراضيًا.
 
-### dpd_interval
+#### dpd_interval
 
-فترة الخمول قبل فحص القرين. القيمة الافتراضية هي `2m`.
+فترة الخمول قبل فحص القرين.
 
-### ike_lifetime
+يُستخدم `2m` افتراضيًا.
 
-الحد الأقصى لمدة بقاء IKE SA. القيمة الافتراضية هي `4h`.
+#### ike_lifetime
 
-### child_lifetime
+الحد الأقصى لمدة بقاء IKE SA.
 
-الحد الأقصى لمدة بقاء Child SA. القيمة الافتراضية هي `2h`.
+يُستخدم `4h` افتراضيًا.
 
-### system
+#### child_lifetime
+
+الحد الأقصى لمدة بقاء Child SA.
+
+يُستخدم `2h` افتراضيًا.
+
+#### system
 
 استخدام واجهة النظام.
 
 يتطلب صلاحيات مرتفعة ولا يمكن أن يتعارض مع واجهات النظام الموجودة.
 
-تهيئ نقطة النهاية عناوين الواجهة و MTU لكنها لا تثبّت مسارات نظام التشغيل أو إعدادات DNS.
-
 إذا كان معطّلًا، يستخدم sing-box مكدس الشبكة الداخلي.
 
-### name
+#### name
 
 اسم واجهة مخصص لواجهة النظام.
 
 يُستخدم اسم واجهة `ikev2` مُولَّد تلقائيًا افتراضيًا.
 
-### mtu
+#### mtu
 
 قيمة MTU للنفق.
 
-عند تعيينه، يُستخدم حتى إذا تعذّر على مسار بسعة 1500 بايت حمله (مثلًا على وصلات jumbo-frame)، ولا يُخفَّض إلا عند اكتشاف path MTU أصغر.
+يُستخدم افتراضيًا أكبر MTU يتناسب مع مسار بسعة 1500 بايت.
 
-افتراضيًا، يُستخدم أكبر MTU يتناسب مع مسار بسعة 1500 بايت، ويُخفَّض عند اكتشاف path MTU أصغر.
-
-### on_demand
+#### on_demand
 
 السماح بفصل نقطة النهاية (endpoint) عند الضرورة.
 
-## حقول UDP NAT [#udp-nat-fields]
+### حقول UDP NAT [#udp-nat-fields]
 
 راجع [حقول UDP NAT](/configuration/shared/udp-nat/) للتفاصيل.
 
-## حقول الاتصال [#dial-fields]
+### حقول الاتصال [#dial-fields]
 
 راجع [حقول الاتصال](/configuration/shared/dial/) للتفاصيل.

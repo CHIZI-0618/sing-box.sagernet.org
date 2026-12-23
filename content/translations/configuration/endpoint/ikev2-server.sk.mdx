@@ -6,7 +6,7 @@ title: Server IKEv2
 
 Koncový bod `ikev2-server` je server IKEv2/IPsec ([RFC 7296](https://datatracker.ietf.org/doc/html/rfc7296)).
 
-## Štruktúra [#structure]
+### Štruktúra [#structure]
 
 ```json
 {
@@ -56,7 +56,7 @@ Koncový bod `ikev2-server` je server IKEv2/IPsec ([RFC 7296](https://datatracke
 }
 ```
 
-## Polia počúvania [#listen-fields]
+### Polia počúvania [#listen-fields]
 
 Podrobnosti pozrite v [Poliach počúvania](/configuration/shared/listen/). Pole `udp_timeout` je súčasťou [Polí UDP NAT](#udp-nat-fields) nižšie.
 
@@ -75,85 +75,75 @@ Set-VpnConnectionIPsecConfiguration -ConnectionName <name> -AuthenticationTransf
 
 </Callout>
 
-## Polia [#fields]
+### Polia [#fields]
 
-### nat_traversal_port
+#### nat_traversal_port
 
-UDP port na prechod cez NAT ([RFC 3948](https://datatracker.ietf.org/doc/html/rfc3948)).
+UDP port na prechod cez NAT.
 
 Predvolene sa používa `4500`.
 
 Ak sa rovná `listen_port`, použije sa iba tento port a klienti musia používať rámcovanie NAT traversal od prvej správy.
 
-### tcp_encapsulation
+#### tcp_encapsulation
 
-Prijíma aj spojenia cez TCP ([RFC 9329](https://datatracker.ietf.org/doc/html/rfc9329)).
+Prijíma aj spojenia cez TCP.
 
-### tcp_port
+#### tcp_port
 
 TCP port pre `tcp_encapsulation`.
 
 Predvolene sa používa `4500`.
 
-### local_id
+#### local_id
 
 Identita IKE servera, formát pozrite v [local_id](/configuration/endpoint/ikev2-client/#local_id) klienta IKEv2.
 
-Predvolene sa použije identita certifikátu.
+Predvolene sa identita vyberá automaticky.
 
-Bez certifikátu sa predvolene použije lokálna adresa, na ktorú sa klient pripája.
-
-S certifikátom sa musí zhodovať s certifikátom.
-
-Klienti, ktorí zadávajú vzdialenú identitu, musia použiť túto hodnotu.
-
-### certificate
+#### certificate
 
 Pole riadkov reťazca certifikátu servera vo formáte PEM.
 
-### certificate_path
+#### certificate_path
 
-Cesta k reťazcu certifikátu servera vo formáte PEM.
+Cesta k reťazcu certifikátov servera vo formáte PEM.
 
-### key
+#### key
 
 Pole riadkov súkromného kľúča servera vo formáte PEM.
 
-### key_path
+#### key_path
 
 Cesta k súkromnému kľúču servera vo formáte PEM.
 
-### certificate_provider
+#### certificate_provider
 
 Reťazec alebo objekt.
 
-Ako reťazec predstavuje značku zdieľaného [poskytovateľa certifikátov](/configuration/shared/certificate-provider/).
+V prípade reťazca ide o tag zdieľaného [poskytovateľa certifikátov](/configuration/shared/certificate-provider/).
 
-Ako objekt predstavuje vloženého poskytovateľa certifikátov. Dostupné typy a polia pozrite v [Poskytovateľovi certifikátov](/configuration/shared/certificate-provider/).
+V prípade objektu ide o vložený poskytovateľ certifikátov. Dostupné typy a polia sú uvedené v časti [Poskytovateľ certifikátov](/configuration/shared/certificate-provider/).
 
 Koliduje s `certificate`, `certificate_path`, `key` a `key_path`.
 
-Certifikát sa vyžiada s doménovou identitou požadovanou klientom (jeho `remote_id`) ako názvom servera.
-Keď klient nepožaduje žiadnu identitu alebo požaduje nedoménovú identitu, názov servera je prázdny,
-takže poskytovateľ musí poskytnúť certifikát bez neho, napríklad pomocou [default_server_name](/configuration/shared/certificate-provider/acme/#default_server_name) poskytovateľa ACME.
-
-### pre_shared_key
+#### pre_shared_key
 
 Prijíma klientov overených týmto predzdieľaným kľúčom.
 
 Musí byť nastavené aspoň jedno z polí `pre_shared_key`, `users`, `client_certificate` alebo `client_certificate_path` a `eap_tls`.
 
-### users
+#### users
 
 Prijíma používateľov EAP-MSCHAPv2.
 
 Vyžaduje certifikát servera.
 
-### users.address
+#### users.address
 
 Zoznam IP prefixov v rámci [address](#address) vyhradených pre používateľa.
 
-### client_certificate
+#### client_certificate
 
 Pole riadkov dôveryhodných certifikátov CA na overenie klientských certifikátov vo formáte PEM.
 
@@ -161,11 +151,11 @@ Prijíma klientov overených certifikátom IKEv2.
 
 Vyžaduje certifikát servera.
 
-### client_certificate_path
+#### client_certificate_path
 
 Cesta k dôveryhodným certifikátom CA na overenie klientských certifikátov vo formáte PEM.
 
-### eap_tls
+#### eap_tls
 
 Prijíma klientov overených pomocou EAP-TLS.
 
@@ -173,50 +163,56 @@ Certifikát servera sa používa ako vnútorný TLS certifikát servera.
 
 Na overenie klientských certifikátov EAP-TLS nastavte buď `eap_tls.client_certificate`, alebo `eap_tls.client_certificate_path`.
 
-#### client_certificate
+#### eap_tls.client_certificate
 
 Pole riadkov dôveryhodných certifikátov CA na overenie klientských certifikátov vo formáte PEM.
 
-#### client_certificate_path
+#### eap_tls.client_certificate_path
 
 Cesta k dôveryhodným certifikátom CA na overenie klientských certifikátov vo formáte PEM.
 
-### ike_proposals
+#### ike_proposals
 
 Návrhy IKE SA vo formáte strongSwan.
 
 Pre starších partnerov podporujú návrhy IKE a ESP algoritmy `sha1` a `modp1024`. Návrhy IKE podporujú aj `prfsha1`. Tieto algoritmy sú predvolene vypnuté.
 
-Vzájomne sa vylučuje s `post_quantum`.
+Koliduje s `post_quantum`.
 
-### esp_proposals
+#### esp_proposals
 
 Návrhy ESP (Child SA) vo formáte strongSwan. Metódy výmeny kľúčov v týchto návrhoch sa uplatnia pri obnove kľúčov Child SA.
 
-### post_quantum
+#### post_quantum
 
-Použije ML-KEM ako dodatočnú výmenu kľúčov pre IKE SA ([RFC 9370](https://datatracker.ietf.org/doc/html/rfc9370)).
+Použije ML-KEM ako dodatočnú výmenu kľúčov pre IKE SA.
 
 | Hodnota | Správanie |
 |---|---|
 | `preferred` | Uprednostňuje hybridnú výmenu kľúčov a povoľuje klasickú výmenu kľúčov. |
 | `required` | Vyžaduje hybridnú výmenu kľúčov. |
 
-Predvolene je vypnuté. Toto nastavenie nemení návrhy ESP.
+Predvolene je vypnuté.
 
-### dpd_interval
+#### dpd_interval
 
-Interval nečinnosti pred overením dostupnosti partnera. Predvolená hodnota je `2m`.
+Interval nečinnosti pred overením dostupnosti partnera.
 
-### ike_lifetime
+Predvolene sa používa `2m`.
 
-Maximálna doba životnosti IKE SA. Predvolená hodnota je `4h`.
+#### ike_lifetime
 
-### child_lifetime
+Maximálna doba životnosti IKE SA.
 
-Maximálna doba životnosti Child SA. Predvolená hodnota je `2h`.
+Predvolene sa používa `4h`.
 
-### address
+#### child_lifetime
+
+Maximálna doba životnosti Child SA.
+
+Predvolene sa používa `2h`.
+
+#### address
 
 **Povinné**
 
@@ -224,7 +220,7 @@ Zoznam IP prefixov tunelovej siete.
 
 Adresu z prefixu používa samotný server, ostatné adresy v prefixe sa prideľujú klientom.
 
-### advertise_routes
+#### advertise_routes
 
 Zoznam IP prefixov oznamovaných klientom navyše k tunelovej sieti.
 
@@ -232,45 +228,38 @@ Prevádzka od klientov k iným cieľom je odmietnutá.
 
 Predvolene sú oznamované všetky adresy.
 
-### dns
+#### dns
 
 Adresy serverov DNS poskytované klientom.
 
-### split_dns_domains
+#### split_dns_domains
 
-Zoznam domén split DNS poskytovaných klientom ([RFC 8598](https://datatracker.ietf.org/doc/html/rfc8598)).
+Zoznam domén split DNS poskytovaných klientom.
 
 Názvy pod týmito doménami sa prekladajú pomocou poskytnutých serverov DNS.
 
 Vyžaduje `dns`.
 
-### system
+#### system
 
 Použije systémové rozhranie.
 
 Vyžaduje oprávnenia a nesmie kolidovať s existujúcimi systémovými rozhraniami.
 
-Koncový bod nakonfiguruje adresy rozhrania a MTU, ale neinštaluje
-trasy ani nastavenia DNS operačného systému.
-
 Ak je vypnuté, sing-box používa interný sieťový zásobník.
 
-### name
+#### name
 
 Vlastný názov rozhrania pre systémové rozhranie.
 
 Predvolene sa používa automaticky vygenerovaný názov rozhrania `ikev2`.
 
-### mtu
+#### mtu
 
 MTU tunela.
 
-Keď je nastavené, použije sa aj vtedy, ak ho 1500-bajtová cesta neunesie (napríklad na linkách s jumbo rámcami).
-
 Predvolene sa použije najväčšie MTU, ktoré sa zmestí do 1500-bajtovej cesty.
 
-V oboch prípadoch sa pri detekcii menšieho MTU cesty pre konkrétneho klienta zníži iba pre tohto klienta.
-
-## Polia UDP NAT [#udp-nat-fields]
+### Polia UDP NAT [#udp-nat-fields]
 
 Podrobnosti pozrite v [Poliach UDP NAT](/configuration/shared/udp-nat/).

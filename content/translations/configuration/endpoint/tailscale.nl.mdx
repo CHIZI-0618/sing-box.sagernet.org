@@ -154,8 +154,6 @@ Voorbeeld: `["tag:server"]`
 
 [Verbindingsvelden](/configuration/shared/dial/) die worden gebruikt om verbinding te maken met DERP-servers.
 
-`detour` vereist `derp_region` of `derp_servers`.
-
 #### derp_region
 
 <Callout type="info" title="Sinds sing-box 1.15.0" />
@@ -172,9 +170,33 @@ Conflicteert met `derp_servers` en `disable_control_derp_servers`.
 
 Aangepaste DERP-servers die als thuisregio worden gebruikt.
 
-Zie [derp_servers](/configuration/inbound/tailcat/#derp_servers) in de Tailcat-inbound voor de structuur.
+Objectindeling:
+
+```json
+{
+  "server": "",
+  "server_port": 0,
+  "stun_port": 0,
+  "tls": {}
+}
+```
+
+Objectvelden:
+
+- `server`: **Vereist** Adres van de DERP-server.
+- `server_port`: Poort van de DERP-server. Standaard wordt `443` gebruikt.
+- `stun_port`: Poort van de STUN-server. Standaard wordt `3478` gebruikt.
+- `tls`: [TLS](/configuration/shared/tls/#outbound)
+
+Een arraywaarde instellen op de tekenreeks `__SERVER__` staat gelijk aan het configureren van:
+
+```json
+{ "server": __SERVER__ }
+```
 
 Andere knooppunten kunnen dit knooppunt alleen via DERP bereiken als bij hen dezelfde servers zijn geconfigureerd.
+
+Conflicteert met `derp_region`.
 
 #### disable_control_derp_servers
 
@@ -187,8 +209,6 @@ Negeer de DERP-regio's die door de coördinatieserver worden verstrekt.
 <Callout type="info" title="Sinds sing-box 1.15.0" />
 
 [Verbindingsvelden](/configuration/shared/dial/) die worden gebruikt voor directe verbindingen met andere knooppunten.
-
-`detour` conflicteert met `listen_port` en `relay_server_port`.
 
 #### listen_port
 

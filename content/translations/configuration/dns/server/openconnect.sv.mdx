@@ -35,15 +35,11 @@ DNS-frågor skickas via OpenConnect-endpointen till de resolvrar som VPN-servern
 
 #### accept_default_resolvers
 
-Acceptera de allmänna resolvrar som VPN-servern skickar ut för frågor som inte matchar.
-
-När det är aktiverat används de allmänna resolvrarna som standard endast om servern begär att all DNS ska gå genom tunneln eller om den inte tillhandahåller några split-DNS-regler eller suffix. Annars returnerar frågor som inte matchar `NXDOMAIN`.
+Använd VPN:ets DNS-servrar för frågor utanför de annonserade sökdomänerna.
 
 #### accept_search_domain
 
-När det är aktiverat och utskickade sökdomäner finns görs frågor med en enda etikett (t.ex. `intranet`) om med varje sökdomän tills någon ger ett svar.
-
-Om varje utökning med sökdomän returnerar `NXDOMAIN` hanteras det ursprungliga okvalificerade namnet enligt standardresolverns vanliga beteende.
+Prova varje annonserad sökdomän i tur och ordning vid uppslagning av ett namn med en enda etikett.
 
 ### Exempel [#examples]
 

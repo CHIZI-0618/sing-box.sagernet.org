@@ -10,7 +10,7 @@ title: OpenVPN സെർവർ
 
 </Callout>
 
-## ഘടന [#structure]
+### ഘടന [#structure]
 
 ```json
 {
@@ -106,17 +106,17 @@ title: OpenVPN സെർവർ
 
 <Callout type="info">
 
-ഒരു ഇനം മാത്രമുള്ളപ്പോൾ JSON അറേയുടെ ചതുര ബ്രാക്കറ്റുകൾ `[]` ഒഴിവാക്കാം.
+ഉള്ളടക്കം ഒരു ഇനം മാത്രമാകുമ്പോൾ നിങ്ങൾക്ക് JSON Array [] ടാഗ് ഒഴിവാക്കാം
 
 </Callout>
 
-## ലിസൺ ഫീൽഡുകൾ [#listen-fields]
+### ലിസൺ ഫീൽഡുകൾ [#listen-fields]
 
 വിശദാംശങ്ങൾക്ക് [ലിസൺ ഫീൽഡുകൾ](/configuration/shared/listen/) കാണുക. `udp_timeout` താഴെയുള്ള [UDP NAT ഫീൽഡുകളുടെ](#udp-nat-fields) ഭാഗമാണ്.
 
-## ഫീൽഡുകൾ [#fields]
+### ഫീൽഡുകൾ [#fields]
 
-### system
+#### system
 
 സിസ്റ്റം ഇന്റർഫേസ് ഉപയോഗിക്കുക.
 
@@ -124,19 +124,19 @@ title: OpenVPN സെർവർ
 
 പ്രവർത്തനരഹിതമാണെങ്കിൽ, sing-box ആന്തരിക നെറ്റ്‌വർക്ക് സ്റ്റാക്ക് ഉപയോഗിക്കുന്നു.
 
-### name
+#### name
 
 സിസ്റ്റം ഇന്റർഫേസിനായുള്ള ഇഷ്ടാനുസൃത ഇന്റർഫേസ് നാമം.
 
 ഡിഫോൾട്ടായി സ്വയമേവ സൃഷ്ടിച്ച `ovpn` ഇന്റർഫേസ് നാമം ഉപയോഗിക്കുന്നു.
 
-### mtu
+#### mtu
 
 OpenVPN ഇന്റർഫേസ് MTU.
 
 ഡിഫോൾട്ടായി `1500` ഉപയോഗിക്കുന്നു.
 
-### mode
+#### mode
 
 OpenVPN സെഷൻ മോഡ്, `tls` അല്ലെങ്കിൽ `static_key` എന്നിവയിലൊന്ന്.
 
@@ -144,7 +144,7 @@ OpenVPN സെഷൻ മോഡ്, `tls` അല്ലെങ്കിൽ `static_
 
 `static_key` TLS കൺട്രോൾ ചാനലോ ഫോർവേഡ് സീക്രസിയോ ഇല്ലാതെ ഒരു പിയറിന് സേവനം നൽകുന്നു.
 
-### network
+#### network
 
 OpenVPN ട്രാൻസ്പോർട്ട് നെറ്റ്‌വർക്ക്, `udp` അല്ലെങ്കിൽ `tcp` എന്നിവയിലൊന്ന്.
 
@@ -152,19 +152,19 @@ OpenVPN ട്രാൻസ്പോർട്ട് നെറ്റ്‌വർ�
 
 ഒരു എൻഡ്‌പോയിന്റിന് ഒരു ട്രാൻസ്പോർട്ട് നെറ്റ്‌വർക്ക് മാത്രമേ സേവനം നൽകൂ; TCP, UDP എന്നിവ രണ്ടും നൽകാൻ, വ്യത്യസ്ത `address` സബ്നെറ്റുകളുള്ള രണ്ട് എൻഡ്‌പോയിന്റുകൾ കോൺഫിഗർ ചെയ്യുക.
 
-### remote
+#### remote
 
 ഒരു UDP `static_key` സെർവറിനായുള്ള നിശ്ചിത റിമോട്ട് പിയർ വിലാസം.
 
 UDP `static_key` മോഡിൽ `remote_port`-നൊപ്പം ആവശ്യമാണ്.
 
-### remote_port
+#### remote_port
 
 ഒരു UDP `static_key` സെർവറിനായുള്ള നിശ്ചിത റിമോട്ട് പിയർ പോർട്ട്.
 
 UDP `static_key` മോഡിൽ `remote`-നൊപ്പം ആവശ്യമാണ്.
 
-### max_clients
+#### max_clients
 
 സ്ഥാപിതമായതും കാത്തിരിക്കുന്നതുമായ TLS ക്ലയന്റ് സെഷനുകളുടെ പരമാവധി എണ്ണം.
 
@@ -172,7 +172,7 @@ UDP `static_key` മോഡിൽ `remote`-നൊപ്പം ആവശ്യമ�
 
 `static_key` മോഡിൽ `0` അല്ലെങ്കിൽ `1` ആയിരിക്കണം.
 
-### address
+#### address
 
 **ആവശ്യമാണ്**
 
@@ -186,25 +186,25 @@ OpenVPN സെർവർ വിലാസ പ്രിഫിക്സുകളു�
 
 `static_key` മോഡിൽ ഇവ വിലാസ പൂളുകൾക്ക് പകരം ലോക്കൽ ടണൽ പ്രിഫിക്സുകളാണ്.
 
-### peer_address
+#### peer_address
 
 IPv4 ടണൽ പിയർ വിലാസം.
 
 `static_key` മോഡിൽ ഒരു IPv4 `address` കോൺഫിഗർ ചെയ്യുമ്പോൾ ആവശ്യമാണ്.
 
-### peer_address_ipv6
+#### peer_address_ipv6
 
 IPv6 ടണൽ പിയർ വിലാസം.
 
 `static_key` മോഡിൽ ഒരു IPv6 `address` കോൺഫിഗർ ചെയ്യുമ്പോൾ ആവശ്യമാണ്.
 
-### topology
+#### topology
 
 ക്ലയന്റുകളിലേക്ക് പുഷ് ചെയ്യുന്ന OpenVPN ടോപ്പോളജി, `subnet`, `p2p`, അല്ലെങ്കിൽ `net30` എന്നിവയിലൊന്ന്.
 
 TLS മോഡിൽ ഡിഫോൾട്ടായി `subnet` ഉപയോഗിക്കുന്നു. `static_key` മോഡിൽ ഡിഫോൾട്ടായി `p2p` ഉപയോഗിക്കുന്നു.
 
-### duplicate_cn
+#### duplicate_cn
 
 ഒരേ പ്രാമാണീകരിച്ച സർട്ടിഫിക്കറ്റ് കോമൺ നെയിമോ ഉപയോക്തൃനാമമോ ഉള്ള ഒന്നിലധികം സജീവ ക്ലയന്റുകളെ അനുവദിക്കുക.
 
@@ -214,7 +214,7 @@ TLS മോഡിൽ ഡിഫോൾട്ടായി `subnet` ഉപയോഗ�
 
 TLS മോഡിൽ മാത്രം ലഭ്യം.
 
-### users
+#### users
 
 OpenVPN ഉപയോക്തൃനാമം/പാസ്‌വേഡ് ഉപയോക്താക്കളുടെ ലിസ്റ്റ്.
 
@@ -222,21 +222,21 @@ OpenVPN ഉപയോക്തൃനാമം/പാസ്‌വേഡ് ഉപ�
 
 TLS മോഡിൽ മാത്രം ലഭ്യം.
 
-### users.username
+#### users.username
 
 ഉപയോക്തൃനാമം.
 
-### users.password
+#### users.password
 
 പാസ്‌വേഡ്.
 
-### users.address
+#### users.address
 
 <Callout type="info" title="sing-box 1.15.0 മുതൽ" />
 
 ഉപയോക്താവിനായി റിസർവ് ചെയ്ത, [address](#address)-നുള്ളിലെ IP പ്രിഫിക്സുകളുടെ ലിസ്റ്റ്.
 
-### static_key
+#### static_key
 
 OpenVPN സ്റ്റാറ്റിക് കീ ഉള്ളടക്കം.
 
@@ -244,7 +244,7 @@ OpenVPN സ്റ്റാറ്റിക് കീ ഉള്ളടക്കം.
 
 `static_key_path`-മായി വൈരുദ്ധ്യമുണ്ട്.
 
-### static_key_path
+#### static_key_path
 
 OpenVPN സ്റ്റാറ്റിക് കീ പാത.
 
@@ -252,7 +252,7 @@ OpenVPN സ്റ്റാറ്റിക് കീ പാത.
 
 `static_key`-മായി വൈരുദ്ധ്യമുണ്ട്.
 
-### key_direction
+#### key_direction
 
 സ്റ്റാറ്റിക് കീ ദിശ, `server` അല്ലെങ്കിൽ `client` എന്നിവയിലൊന്ന്.
 
@@ -260,13 +260,13 @@ OpenVPN സ്റ്റാറ്റിക് കീ പാത.
 
 `static_key` മോഡിൽ മാത്രം ലഭ്യം.
 
-### tls
+#### tls
 
 TLS മോഡിൽ ആവശ്യമാണ്.
 
 OpenVPN കൺട്രോൾ ചാനൽ TLS കോൺഫിഗറേഷൻ.
 
-### tls.certificate
+#### tls.certificate
 
 TLS സെർവർ സർട്ടിഫിക്കറ്റ് ഉള്ളടക്കം.
 
@@ -274,7 +274,7 @@ TLS സെർവർ സർട്ടിഫിക്കറ്റ് ഉള്ള�
 
 `tls.certificate_path`-മായി വൈരുദ്ധ്യമുണ്ട്.
 
-### tls.certificate_path
+#### tls.certificate_path
 
 TLS സെർവർ സർട്ടിഫിക്കറ്റ് പാത.
 
@@ -282,7 +282,7 @@ TLS സെർവർ സർട്ടിഫിക്കറ്റ് പാത.
 
 `tls.certificate`-മായി വൈരുദ്ധ്യമുണ്ട്.
 
-### tls.key
+#### tls.key
 
 TLS സെർവർ പ്രൈവറ്റ് കീ ഉള്ളടക്കം.
 
@@ -290,7 +290,7 @@ TLS സെർവർ പ്രൈവറ്റ് കീ ഉള്ളടക്ക�
 
 `tls.key_path`-മായി വൈരുദ്ധ്യമുണ്ട്.
 
-### tls.key_path
+#### tls.key_path
 
 TLS സെർവർ പ്രൈവറ്റ് കീ പാത.
 
@@ -298,7 +298,7 @@ TLS സെർവർ പ്രൈവറ്റ് കീ പാത.
 
 `tls.key`-മായി വൈരുദ്ധ്യമുണ്ട്.
 
-### tls.client_certificate
+#### tls.client_certificate
 
 ക്ലയന്റ് സർട്ടിഫിക്കറ്റുകൾ പരിശോധിക്കാൻ ഉപയോഗിക്കുന്ന TLS CA സർട്ടിഫിക്കറ്റ് ഉള്ളടക്കം.
 
@@ -306,7 +306,7 @@ TLS സെർവർ പ്രൈവറ്റ് കീ പാത.
 
 `tls.client_certificate_path`-മായി വൈരുദ്ധ്യമുണ്ട്.
 
-### tls.client_certificate_path
+#### tls.client_certificate_path
 
 ക്ലയന്റ് സർട്ടിഫിക്കറ്റുകൾ പരിശോധിക്കാൻ ഉപയോഗിക്കുന്ന TLS CA സർട്ടിഫിക്കറ്റ് പാത.
 
@@ -314,7 +314,7 @@ TLS സെർവർ പ്രൈവറ്റ് കീ പാത.
 
 `tls.client_certificate`-മായി വൈരുദ്ധ്യമുണ്ട്.
 
-### tls.verify_client_certificate
+#### tls.verify_client_certificate
 
 OpenVPN ക്ലയന്റ് സർട്ടിഫിക്കറ്റ് നയം, `require`, `optional`, അല്ലെങ്കിൽ `none` എന്നിവയിലൊന്ന്.
 
@@ -324,37 +324,37 @@ OpenVPN ക്ലയന്റ് സർട്ടിഫിക്കറ്റ് �
 
 `none` ആയി സജ്ജീകരിച്ചാൽ, ക്ലയന്റ് സർട്ടിഫിക്കറ്റുകൾ അഭ്യർത്ഥിക്കുന്നില്ല.
 
-### tls.client_name
+#### tls.client_name
 
 പ്രതീക്ഷിക്കുന്ന ക്ലയന്റ് സർട്ടിഫിക്കറ്റ് നാമം. ശൂന്യമാകുമ്പോൾ പ്രവർത്തനരഹിതമാണ്.
 
-### tls.client_name_type
+#### tls.client_name_type
 
 `tls.client_name` പൊരുത്തപ്പെടുത്തുന്ന സർട്ടിഫിക്കറ്റ് ഫീൽഡ്, `subject`, `name`, അല്ലെങ്കിൽ `name-prefix` എന്നിവയിലൊന്ന്.
 
 `tls.client_name` കോൺഫിഗർ ചെയ്യുമ്പോൾ ഡിഫോൾട്ടായി `name` ഉപയോഗിക്കുന്നു.
 
-### tls.peer_fingerprint
+#### tls.peer_fingerprint
 
 ക്ലയന്റ് ലീഫ് സർട്ടിഫിക്കറ്റുകളുടെ അനുവദനീയമായ SHA-256 ഫിംഗർപ്രിന്റുകൾ. ക്ലയന്റ് CA ഇല്ലാതെ ഫിംഗർപ്രിന്റ്-മാത്രമുള്ള പരിശോധന ഉപയോഗിക്കാം.
 
-### tls.crl_path
+#### tls.crl_path
 
 റദ്ദാക്കിയ ക്ലയന്റ് സർട്ടിഫിക്കറ്റുകൾ നിരസിക്കാൻ ഉപയോഗിക്കുന്ന സർട്ടിഫിക്കറ്റ് റിവോക്കേഷൻ ലിസ്റ്റിലേക്കുള്ള പാത.
 
-### tls.remote_certificate_ku
+#### tls.remote_certificate_ku
 
 OpenVPN `remote-cert-ku` ഫോർമാറ്റിലുള്ള ആവശ്യമായ ക്ലയന്റ് സർട്ടിഫിക്കറ്റ് കീ ഉപയോഗ മാസ്ക്കുകൾ.
 
-### tls.remote_certificate_eku
+#### tls.remote_certificate_eku
 
 ആവശ്യമായ ക്ലയന്റ് സർട്ടിഫിക്കറ്റ് എക്സ്റ്റെൻഡഡ് കീ ഉപയോഗം. വ്യക്തമായി കോൺഫിഗർ ചെയ്ത `tls.remote_certificate_tls`-മായി വൈരുദ്ധ്യമുണ്ട്.
 
-### tls.remote_certificate_tls
+#### tls.remote_certificate_tls
 
 ക്ലയന്റ് സർട്ടിഫിക്കറ്റ് ഉദ്ദേശ്യ പരിശോധന, `server`, `client`, അല്ലെങ്കിൽ `none` എന്നിവയിലൊന്ന്. ഡിഫോൾട്ടായി `client` ഉപയോഗിക്കുന്നു.
 
-### tls.certificate_profile
+#### tls.certificate_profile
 
 സർട്ടിഫിക്കറ്റ് പ്രൊഫൈൽ, `insecure`, `legacy`, `preferred`, അല്ലെങ്കിൽ `suiteb` എന്നിവയിലൊന്ന്.
 
@@ -364,25 +364,25 @@ OpenVPN `remote-cert-ku` ഫോർമാറ്റിലുള്ള ആവശ്
 
 `suiteb` തിരഞ്ഞെടുക്കുമ്പോൾ, `tls.cipher` ശൂന്യമാണെങ്കിൽ TLS 1.2 സൈഫർ ലിസ്റ്റ് ഡിഫോൾട്ടായി Suite B ECDHE-ECDSA AES-GCM സ്യൂട്ടുകളാകും, കൂടാതെ `tls.groups` ശൂന്യമാണെങ്കിൽ TLS ഗ്രൂപ്പുകൾ ഡിഫോൾട്ടായി `secp256r1`, `secp384r1` എന്നിവയാകും.
 
-### tls.ns_certificate_type
+#### tls.ns_certificate_type
 
 ഒഴിവാക്കിയ Netscape സർട്ടിഫിക്കറ്റ് തര പരിശോധന, `server` അല്ലെങ്കിൽ `client` എന്നിവയിലൊന്ന്.
 
-### tls.version_min
+#### tls.version_min
 
 കുറഞ്ഞ TLS പതിപ്പ്. ഡിഫോൾട്ടായി `1.2` ഉപയോഗിക്കുന്നു.
 
-### tls.version_max
+#### tls.version_max
 
 പരമാവധി TLS പതിപ്പ്. ഡിഫോൾട്ടായി പിന്തുണയ്ക്കുന്ന പരമാവധി പതിപ്പ് ഉപയോഗിക്കുന്നു.
 
-### tls.cipher
+#### tls.cipher
 
 TLS 1.2-നും അതിനുമുമ്പുള്ള പതിപ്പുകൾക്കും അനുവദനീയമായ കോളൻ-വേർതിരിച്ച OpenSSL അല്ലെങ്കിൽ IANA സൈഫർ സ്യൂട്ട് പേരുകൾ, ഉദാഹരണത്തിന് `ECDHE-ECDSA-AES256-GCM-SHA384` അല്ലെങ്കിൽ `TLS-ECDHE-ECDSA-WITH-AES-256-GCM-SHA384`. ലിസ്റ്റിന്റെ ക്രമം അവഗണിക്കപ്പെടുന്നു.
 
 ശൂന്യമാകുമ്പോൾ ഡിഫോൾട്ട് TLS സൈഫർ സ്യൂട്ടുകൾ ഉപയോഗിക്കുന്നു.
 
-### tls.groups
+#### tls.groups
 
 കോളൻ-വേർതിരിച്ച TLS കീ എക്സ്ചേഞ്ച് ഗ്രൂപ്പുകൾ. ലിസ്റ്റിന്റെ ക്രമം അവഗണിക്കപ്പെടുന്നു.
 
@@ -390,7 +390,7 @@ TLS 1.2-നും അതിനുമുമ്പുള്ള പതിപ്പ�
 
 ശൂന്യമാകുമ്പോൾ ഡിഫോൾട്ട് TLS ഗ്രൂപ്പുകൾ ഉപയോഗിക്കുന്നു.
 
-### tls.control_wrap
+#### tls.control_wrap
 
 OpenVPN കൺട്രോൾ ചാനൽ റാപ്പിംഗ്.
 
@@ -398,7 +398,7 @@ OpenVPN `tls-auth`, `tls-crypt`, `tls-crypt-v2` എന്നിവയ്ക്�
 
 ഡിഫോൾട്ടായി പ്രവർത്തനരഹിതമാണ്.
 
-### tls.control_wrap.type
+#### tls.control_wrap.type
 
 **ആവശ്യമാണ്**
 
@@ -406,7 +406,7 @@ OpenVPN `tls-auth`, `tls-crypt`, `tls-crypt-v2` എന്നിവയ്ക്�
 
 `tls_crypt_v2`-ന്, കീ സെർവർ കീ ആണ്.
 
-### tls.control_wrap.key
+#### tls.control_wrap.key
 
 കൺട്രോൾ ചാനൽ റാപ്പിംഗ് കീ ഉള്ളടക്കം.
 
@@ -414,7 +414,7 @@ OpenVPN `tls-auth`, `tls-crypt`, `tls-crypt-v2` എന്നിവയ്ക്�
 
 `tls.control_wrap.key_path`-മായി വൈരുദ്ധ്യമുണ്ട്.
 
-### tls.control_wrap.key_path
+#### tls.control_wrap.key_path
 
 കൺട്രോൾ ചാനൽ റാപ്പിംഗ് കീ പാത.
 
@@ -422,7 +422,7 @@ OpenVPN `tls-auth`, `tls-crypt`, `tls-crypt-v2` എന്നിവയ്ക്�
 
 `tls.control_wrap.key`-മായി വൈരുദ്ധ്യമുണ്ട്.
 
-### tls.control_wrap.direction
+#### tls.control_wrap.direction
 
 OpenVPN `tls-auth` കീ ദിശ, `server` അല്ലെങ്കിൽ `client` എന്നിവയിലൊന്ന്.
 
@@ -432,7 +432,7 @@ OpenVPN `tls-auth` കീ ദിശ, `server` അല്ലെങ്കിൽ `cl
 
 ശൂന്യമാണെങ്കിൽ, രണ്ട് പിയറുകളിലും `key-direction` ഒഴിവാക്കിയതിന് സമാനമായി കീ ഇരുദിശകളിലും ഉപയോഗിക്കുന്നു.
 
-### tls.control_wrap.force_cookie
+#### tls.control_wrap.force_cookie
 
 UDP വഴിയുള്ള `tls-crypt-v2` ക്ലയന്റുകൾ സ്റ്റേറ്റ്‌ലെസ് സെഷൻ കുക്കികൾ പിന്തുണയ്ക്കണമെന്ന് നിർബന്ധമാക്കുക.
 
@@ -440,7 +440,7 @@ UDP വഴിയുള്ള `tls-crypt-v2` ക്ലയന്റുകൾ സ�
 
 ഡിഫോൾട്ടായി പ്രവർത്തനരഹിതമാണ്.
 
-### cipher
+#### cipher
 
 `static_key` മോഡിൽ ഉപയോഗിക്കുന്ന ഡാറ്റ-ചാനൽ സൈഫർ.
 
@@ -448,7 +448,7 @@ UDP വഴിയുള്ള `tls-crypt-v2` ക്ലയന്റുകൾ സ�
 
 `static_key` മോഡിൽ മാത്രം ലഭ്യം.
 
-### data_ciphers
+#### data_ciphers
 
 അനുവദനീയമായ OpenVPN ഡാറ്റ ചാനൽ സൈഫറുകൾ.
 
@@ -458,7 +458,7 @@ AES-GCM കുടുംബത്തിൽ `AES-192-GCM` ഉൾപ്പെടു
 
 TLS മോഡിൽ മാത്രം ലഭ്യം.
 
-### data_ciphers_fallback
+#### data_ciphers_fallback
 
 സൈഫർ നെഗോസിയേഷൻ പിന്തുണയ്ക്കാത്ത ലെഗസി ക്ലയന്റുകൾക്കുള്ള OpenVPN ഡാറ്റ ചാനൽ സൈഫർ.
 
@@ -468,69 +468,69 @@ OpenVPN `data-ciphers-fallback`-ന് തുല്യമാണ്.
 
 TLS മോഡിൽ മാത്രം ലഭ്യം.
 
-### auth
+#### auth
 
 OpenVPN ഡാറ്റ ചാനൽ പ്രാമാണീകരണ ഡൈജസ്റ്റ്.
 
 ഡിഫോൾട്ടായി `SHA1` ഉപയോഗിക്കുന്നു. ഇത് AEAD ഇതര ഡാറ്റ സൈഫറുകൾക്കും `tls_auth`-നും മാത്രമേ ബാധകമാകൂ.
 
-### mss_fix
+#### mss_fix
 
 TCP MSS ക്ലാമ്പ് ചെയ്യാൻ ഉപയോഗിക്കുന്ന പരമാവധി എൻകാപ്സുലേറ്റ് ചെയ്ത പാക്കറ്റ് വലിപ്പം. അപ്‌സ്ട്രീം ഡിഫോൾട്ട് കണക്കുകൂട്ടൽ ഡിഫോൾട്ട് MTU-നൊപ്പം `1492` ഉപയോഗിക്കുന്നു.
 
-### mss_fix_disabled
+#### mss_fix_disabled
 
 ഡിഫോൾട്ട് ക്ലാമ്പ് ഉൾപ്പെടെ MSS ക്ലാമ്പിംഗ് പ്രവർത്തനരഹിതമാക്കുക.
 
-### mss_fix_mode
+#### mss_fix_mode
 
 വ്യക്തമായ `mss_fix`-നുള്ള കണക്കുകൂട്ടൽ മോഡ്, `mtu` അല്ലെങ്കിൽ `fixed` എന്നിവയിലൊന്ന്. `mss_fix` ആവശ്യമാണ്.
 
-### replay_window
+#### replay_window
 
 UDP ഡാറ്റ-ചാനൽ റീപ്ലേ വിൻഡോ വലിപ്പം. ഡിഫോൾട്ടായി `64` ഉപയോഗിക്കുന്നു.
 
-### replay_window_time
+#### replay_window_time
 
 UDP റീപ്ലേ വിൻഡോ കാലയളവ്. ഡിഫോൾട്ടായി `15s` ഉപയോഗിക്കുന്നു. മൂല്യം പൂർണ്ണ സെക്കൻഡുകൾ ഉപയോഗിക്കണം.
 
-### push
+#### push
 
 ക്ലയന്റുകളിലേക്ക് പുഷ് ചെയ്യുന്ന ഓപ്ഷനുകൾ.
 
-### push.routes
+#### push.routes
 
 ക്ലയന്റുകളിലേക്ക് പുഷ് ചെയ്യേണ്ട റൂട്ടുകൾ.
 
 IPv4, IPv6 പ്രിഫിക്സുകൾ കലർത്തി ഉപയോഗിക്കാം.
 
-### push.dns
+#### push.dns
 
 ക്ലയന്റുകളിലേക്ക് പുഷ് ചെയ്യേണ്ട DNS സെർവർ വിലാസങ്ങൾ.
 
 ലെഗസി `dhcp-option DNS`/`DNS6` ഉപയോഗിക്കുന്നു. പുഷ് ചെയ്ത ആധുനിക DNS സെർവർ ഗ്രൂപ്പ് അനുയോജ്യമായ ക്ലയന്റുകളിൽ ഈ വിലാസങ്ങളെ ഓവർറൈഡ് ചെയ്യുന്നു.
 
-### push.dns_servers
+#### push.dns_servers
 
 പുഷ് ചെയ്യേണ്ട ആധുനിക OpenVPN DNS സെർവർ ഗ്രൂപ്പുകൾ. ഓരോ എൻട്രിയിലും `priority`, `addresses`, ഓപ്ഷണലായ `resolve_domains`, `dnssec`, `transport`, `sni` എന്നിവ അടങ്ങിയിരിക്കുന്നു.
 
 വിലാസങ്ങൾ ഒരു IP വിലാസമോ `IP:port`-ഓ സ്വീകരിക്കുന്നു (IPv6 പോർട്ടുകൾ `[IPv6]:port` ഉപയോഗിക്കുന്നു). `transport` എന്നത് `plain`, `dot`, അല്ലെങ്കിൽ `doh` എന്നിവയിലൊന്നാണ്; `dnssec` എന്നത് `yes`, `optional`, അല്ലെങ്കിൽ `no` എന്നിവയിലൊന്നാണ്. OpenVPN ക്ലയന്റുകൾ ഏറ്റവും കുറഞ്ഞ മുൻഗണനാ നമ്പറുള്ള ഗ്രൂപ്പ് മാത്രമേ ബാധകമാക്കൂ.
 
-### push.search_domains
+#### push.search_domains
 
 പുഷ് ചെയ്യേണ്ട ആധുനിക OpenVPN തിരയൽ ഡൊമെയ്നുകൾ.
 
-### push.dhcp_options
+#### push.dhcp_options
 
 `dhcp-option` പ്രിഫിക്സ് ഇല്ലാതെ പുഷ് ചെയ്യേണ്ട അധിക ലെഗസി `dhcp-option` മൂല്യങ്ങൾ.
 
-### push.redirect_gateway
+#### push.redirect_gateway
 
 ക്ലയന്റുകളിലേക്ക് `redirect-gateway` പുഷ് ചെയ്യുക, ഇത് `push.redirect_gateway_flags` അനുസരിച്ച് ക്ലയന്റ് ട്രാഫിക് VPN വഴി റൂട്ട് ചെയ്യുന്നു.
 
 `push.redirect_gateway_flags` ശൂന്യമാകുമ്പോൾ, ഡിഫോൾട്ടായി `def1` ഉപയോഗിക്കുന്നു.
 
-### push.redirect_gateway_flags
+#### push.redirect_gateway_flags
 
 ക്ലയന്റുകളിലേക്ക് പുഷ് ചെയ്യേണ്ട OpenVPN `redirect-gateway` ഫ്ലാഗുകൾ.
 
@@ -538,11 +538,11 @@ IPv4, IPv6 പ്രിഫിക്സുകൾ കലർത്തി ഉപയ�
 
 ഡിഫോൾട്ടായി `def1` ഉപയോഗിക്കുന്നു.
 
-### push.block_outside_dns
+#### push.block_outside_dns
 
 ക്ലയന്റുകളിലേക്ക് `block-outside-dns` പുഷ് ചെയ്യുക, ഇത് Windows ക്ലയന്റുകളിൽ VPN-ന് പുറത്തുള്ള DNS അന്വേഷണങ്ങൾ ബ്ലോക്ക് ചെയ്യുന്നു.
 
-### push.ping_interval
+#### push.ping_interval
 
 ക്ലയന്റുകളിലേക്ക് പുഷ് ചെയ്യുന്ന OpenVPN `ping` ഇടവേള.
 
@@ -552,7 +552,7 @@ IPv4, IPv6 പ്രിഫിക്സുകൾ കലർത്തി ഉപയ�
 
 ഡിഫോൾട്ടായി പ്രവർത്തനരഹിതമാണ്.
 
-### push.ping_restart
+#### push.ping_restart
 
 ക്ലയന്റുകളിലേക്ക് പുഷ് ചെയ്യുന്ന OpenVPN `ping-restart` ടൈംഔട്ട്.
 
@@ -562,7 +562,7 @@ IPv4, IPv6 പ്രിഫിക്സുകൾ കലർത്തി ഉപയ�
 
 ഡിഫോൾട്ടായി പ്രവർത്തനരഹിതമാണ്.
 
-### ping_interval
+#### ping_interval
 
 ഒരു ക്ലയന്റിലേക്ക് പാക്കറ്റ് ഒന്നും അയയ്ക്കാത്തപ്പോൾ സെർവർ ഡാറ്റ-ചാനൽ പിംഗ് അയയ്ക്കുന്ന ഇടവേള.
 
@@ -572,7 +572,7 @@ IPv4, IPv6 പ്രിഫിക്സുകൾ കലർത്തി ഉപയ�
 
 ഡിഫോൾട്ടായി പ്രവർത്തനരഹിതമാണ്.
 
-### ping_restart
+#### ping_restart
 
 പാക്കറ്റ് ലഭിക്കാതെ ഈ സമയത്തിന് ശേഷം സെർവർ ക്ലയന്റ് സെഷൻ അടയ്ക്കുന്നു.
 
@@ -582,7 +582,7 @@ IPv4, IPv6 പ്രിഫിക്സുകൾ കലർത്തി ഉപയ�
 
 ഡിഫോൾട്ടായി പ്രവർത്തനരഹിതമാണ്.
 
-### renegotiate_interval
+#### renegotiate_interval
 
 OpenVPN TLS റീനെഗോസിയേഷൻ ഇടവേള.
 
@@ -590,25 +590,25 @@ OpenVPN TLS റീനെഗോസിയേഷൻ ഇടവേള.
 
 TLS മോഡിൽ മാത്രം ലഭ്യം.
 
-### renegotiate_disabled
+#### renegotiate_disabled
 
 ഡിഫോൾട്ട് ഇടവേള ഉൾപ്പെടെ സമയ-അധിഷ്ഠിത TLS റീനെഗോസിയേഷൻ പ്രവർത്തനരഹിതമാക്കുക.
 
 TLS മോഡിൽ മാത്രം ലഭ്യം.
 
-### renegotiate_bytes
+#### renegotiate_bytes
 
 ഇത്രയും ബൈറ്റുകൾക്ക് ശേഷം ഡാറ്റ-ചാനൽ കീകൾ റീനെഗോസിയേറ്റ് ചെയ്യുക. `0` സൈഫർ-ആശ്രിത OpenVPN ഡിഫോൾട്ട് ഉപയോഗിക്കുന്നു.
 
 TLS മോഡിൽ മാത്രം ലഭ്യം.
 
-### renegotiate_packets
+#### renegotiate_packets
 
 ഇത്രയും പാക്കറ്റുകൾക്ക് ശേഷം ഡാറ്റ-ചാനൽ കീകൾ റീനെഗോസിയേറ്റ് ചെയ്യുക. `0` സൈഫർ-ആശ്രിത OpenVPN ഡിഫോൾട്ട് ഉപയോഗിക്കുന്നു.
 
 TLS മോഡിൽ മാത്രം ലഭ്യം.
 
-### handshake_window
+#### handshake_window
 
 പ്രാരംഭ TLS ഹാൻഡ്‌ഷെയ്ക്കിനും ഓരോ TLS റീനെഗോസിയേഷനും അനുവദനീയമായ പരമാവധി സമയം.
 
@@ -616,7 +616,7 @@ TLS മോഡിൽ മാത്രം ലഭ്യം.
 
 TLS മോഡിൽ മാത്രം ലഭ്യം.
 
-## UDP NAT ഫീൽഡുകൾ [#udp-nat-fields]
+### UDP NAT ഫീൽഡുകൾ [#udp-nat-fields]
 
 ഈ ഫീൽഡുകൾ OpenVPN ഇന്റർഫേസ് വഴിയുള്ള ട്രാഫിക്കിനായി UDP സെഷനുകൾ കോൺഫിഗർ ചെയ്യുന്നു.
 

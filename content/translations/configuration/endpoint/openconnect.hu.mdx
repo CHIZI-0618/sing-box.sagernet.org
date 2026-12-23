@@ -6,13 +6,14 @@ title: OpenConnect-kliens
 
 <Callout type="info" title="Változások a sing-box 1.15.0 verziójában">
 
+- ➕ [F5 SAML-hitelesítés](#external_auth_disabled)
 - ➕ [on_demand](#on_demand)
 
 </Callout>
 
 **Csak kliens**
 
-## Szerkezet [#structure]
+### Szerkezet [#structure]
 
 ```json
 {
@@ -127,9 +128,9 @@ A JSON-tömb [] jelölése elhagyható, ha a tartalom csak egyetlen elemből ál
 
 </Callout>
 
-## Mezők [#fields]
+### Mezők [#fields]
 
-### system
+#### system
 
 Rendszerinterfész használata.
 
@@ -137,13 +138,13 @@ Rendszergazdai jogosultságot igényel, és nem ütközhet meglévő rendszerint
 
 Ha le van tiltva, a sing-box a belső hálózati vermet használja.
 
-### name
+#### name
 
 Egyéni interfésznév a rendszerinterfészhez.
 
 Alapértelmezés szerint automatikusan generált `oc` interfésznév kerül felhasználásra.
 
-### server
+#### server
 
 **Kötelező**
 
@@ -151,25 +152,25 @@ Az OpenConnect VPN-szerver HTTPS URL-címe.
 
 Ha a `https://` séma hiányzik, automatikusan hozzáadásra kerül. Az URL felhasználói adatai, lekérdezési paraméterei és töredékei nem támogatottak.
 
-### flavor
+#### flavor
 
 OpenConnect-protokollváltozat: `anyconnect`, `gp`, `fortinet`, `f5`, `pulse` vagy `nc`.
 
 Alapértelmezés szerint `anyconnect`.
 
-### username
+#### username
 
 Az egyező hitelesítési űrlapmezők kitöltéséhez használt felhasználónév.
 
-### password
+#### password
 
 Az egyező hitelesítési űrlapmezők kitöltéséhez használt jelszó.
 
-### auth_group
+#### auth_group
 
 Hitelesítési csoport az egyező csoport-, tartomány- (realm/domain) vagy átjáróválasztás előzetes kijelöléséhez, ha a kiválasztott változat támogatja.
 
-### cookie
+#### cookie
 
 Meglévő hitelesítési munkamenet a hitelesítő adatok újbóli bekérése nélküli csatlakozáshoz.
 
@@ -184,13 +185,13 @@ Az elfogadott formátum a `flavor` értéktől függ:
 
 Ha a szerver elutasítja a megadott munkamenetet, a rendszer normál hitelesítést kísérel meg.
 
-### token
+#### token
 
 Tokenkonfiguráció az egyező tokenmezők vagy a HTTP Bearer hitelesítés automatikus megválaszolásához.
 
 A `token.secret` vagy a `token.secret_path` egyikének megadása kötelező.
 
-### token.mode
+#### token.mode
 
 **Kötelező**
 
@@ -201,7 +202,7 @@ Tokenmód, az alábbiak egyike:
 - `stoken`: RSA SecurID szoftvertoken.
 - `oidc`: HTTP Bearer hitelesítéshez használt OIDC hozzáférési token.
 
-### token.secret
+#### token.secret
 
 Szoftvertoken titkos kulcsa.
 
@@ -213,31 +214,31 @@ Szoftvertoken titkos kulcsa.
 
 Ütközik a `token.secret_path` mezővel.
 
-### token.secret_path
+#### token.secret_path
 
 A szoftvertoken titkos kulcsának vagy az OIDC hozzáférési tokennek az elérési útja.
 
 Ütközik a `token.secret` mezővel.
 
-### token.pin
+#### token.pin
 
 RSA SecurID PIN-kód `stoken` módhoz.
 
-### token.password
+#### token.password
 
 Jelszó a jelszóval védett RSA SecurID token visszafejtéséhez `stoken` módban.
 
-### token.device_id
+#### token.device_id
 
 Eszközazonosító az eszközhöz kötött RSA SecurID token visszafejtéséhez `stoken` módban.
 
-### token.counter
+#### token.counter
 
 Kezdő számláló `hotp` módhoz.
 
 Ha nulla, a rendszer az `otpauth://` URI-ban szereplő számlálót használja, ha az jelen van; ellenkező esetben a számláló nulláról indul.
 
-### reported_os
+#### reported_os
 
 A VPN-szerver felé jelentett operációsrendszer-azonosító, ha a kiválasztott változat támogatja.
 
@@ -245,71 +246,71 @@ A VPN-szerver felé jelentett operációsrendszer-azonosító, ha a kiválasztot
 
 Az alapértelmezett érték a rendszerplatform alapján kerül kiválasztásra: `win` Windows rendszeren, `mac-intel` macOS rendszeren, `android` Android rendszeren, `apple-ios` iOS rendszeren, valamint `linux-64` vagy `linux` más 64 bites vagy 32 bites rendszereken.
 
-### user_agent
+#### user_agent
 
 A VPN-szerver felé jelentett User-Agent, ha a kiválasztott változat támogatja.
 
 Az alapértelmezett érték változattól függő. Az AnyConnect, a Network Connect, a Pulse és az F5 az `AnyConnect-compatible OpenConnect VPN Agent v9.21` értéket használja; a GlobalProtect a `PAN GlobalProtect` értéket; a Fortinet pedig a `Mozilla/5.0 SV1` értéket.
 
-### version
+#### version
 
 A `user_agent` mezőtől külön jelentett kliensverzió, ha a kiválasztott változat támogatja.
 
 Alapértelmezés szerint `v9.21`.
 
-### local_hostname
+#### local_hostname
 
 A VPN-szerver felé jelentett helyi állomásnév, ha a kiválasztott változat támogatja.
 
 Alapértelmezés szerint a rendszer állomásneve, vagy `localhost`, ha nem érhető el.
 
-### mobile
+#### mobile
 
 AnyConnect mobilkliens-azonosító. Ha be van állítva, mindhárom mező megadása kötelező.
 
-### mobile.platform_version
+#### mobile.platform_version
 
 Az AnyConnect szerver felé jelentett mobil operációsrendszer-verzió.
 
-### mobile.device_type
+#### mobile.device_type
 
 Az AnyConnect szerver felé jelentett mobileszköz-modell vagy -típus.
 
-### mobile.device_unique_id
+#### mobile.device_unique_id
 
 Az AnyConnect szerver felé jelentett mobileszköz-azonosító.
 
-### csd
+#### csd
 
 AnyConnect CSD/állomásvizsgálati megfelelőségi beállítások.
 
 Ha a szerver kéri, alapértelmezés szerint a beépített CSD-kezelés kerül felhasználásra.
 
-### csd.wrapper_path
+#### csd.wrapper_path
 
 Külső AnyConnect CSD wrapper futtatható fájl elérési útja.
 
 Ha üres, a beépített CSD-kezelés kerül felhasználásra.
 
-### hip
+#### hip
 
 GlobalProtect HIP ellenőrzési és jelentési beállítások.
 
 Ha a szerver kéri, alapértelmezés szerint a beépített HIP-jelentés kerül felhasználásra.
 
-### hip.wrapper_path
+#### hip.wrapper_path
 
 Külső GlobalProtect HIP-jelentési wrapper futtatható fájl elérési útja.
 
 Ha üres, a beépített HIP-jelentés kerül felhasználásra.
 
-### tncc
+#### tncc
 
 Network Connect TNCC megfelelőségi beállítások.
 
 Ha a szerver kéri, alapértelmezés szerint a beépített TNCC-kezelés kerül felhasználásra.
 
-### tncc.wrapper_path
+#### tncc.wrapper_path
 
 Külső Network Connect TNCC wrapper futtatható fájl elérési útja.
 
@@ -317,13 +318,13 @@ Ha üres, a beépített TNCC-kezelés kerül felhasználásra.
 
 Ütközik a `tncc.device_id`, `tncc.user_agent`, `tncc.machine_identification_enabled` és `tncc.certificates` mezőkkel.
 
-### tncc.device_id
+#### tncc.device_id
 
 A beépített TNCC-kezelő által jelentett eszközazonosító.
 
 Ütközik a `tncc.wrapper_path` mezővel.
 
-### tncc.user_agent
+#### tncc.user_agent
 
 A beépített TNCC-kezelő által használt User-Agent.
 
@@ -331,13 +332,13 @@ Alapértelmezés szerint `Neoteris HC Http`.
 
 Ütközik a `tncc.wrapper_path` mezővel.
 
-### tncc.machine_identification_enabled
+#### tncc.machine_identification_enabled
 
 A beépített TNCC gépazonosítás engedélyezése, beleértve a platformot, az állomásnevet és az észlelt MAC-címeket.
 
 Ütközik a `tncc.wrapper_path` mezővel.
 
-### tncc.certificates
+#### tncc.certificates
 
 A beépített TNCC-kezelő által a tanúsítványkérelmek megválaszolásához használt géptanúsítványok.
 
@@ -345,19 +346,19 @@ Igényli a `tncc.machine_identification_enabled` beállítást.
 
 Ütközik a `tncc.wrapper_path` mezővel.
 
-### tncc.certificates.certificate
+#### tncc.certificates.certificate
 
 TNCC géptanúsítvány tartalma PEM formátumban.
 
 Ütközik a `tncc.certificates.certificate_path` mezővel.
 
-### tncc.certificates.certificate_path
+#### tncc.certificates.certificate_path
 
 TNCC géptanúsítvány elérési útja PEM formátumban.
 
 Ütközik a `tncc.certificates.certificate` mezővel.
 
-### fortinet_host_check
+#### fortinet_host_check
 
 Fortinet hostcheck-eredmény felülbírálása, amely a szerver kérésére kerül elküldésre.
 
@@ -365,29 +366,29 @@ Letiltva, ha a `fortinet_host_check.hostcheck` üres.
 
 Egyes Fortinet szerverek csak felismert FortiClient User-Agent esetén kérnek hostcheck-vizsgálatot. Állítsa be a `user_agent` mezőt, ha a szerver szabályzata ezt megköveteli.
 
-### fortinet_host_check.hostcheck
+#### fortinet_host_check.hostcheck
 
 Fortinet hostcheck-eredmény karakterlánc.
 
 A szokásos formátum `<security-status>,<os-version>`, például `0100,10.0.19042`. A `security-status` négy `0` vagy `1` karakterből áll, amelyek sorrendben a harmadik féltől származó tűzfalat, a harmadik féltől származó víruskeresőt, a FortiClient tűzfalat és a FortiClient víruskeresőt jelölik.
 
-### fortinet_host_check.check_virtual_desktop
+#### fortinet_host_check.check_virtual_desktop
 
 Fortinet virtuális asztali ellenőrzés eredményének karakterlánca.
 
 A FortiClient hagyományosan kettősponttal elválasztott MAC-címeket küld `|` jellel összefűzve, például `74:78:27:4d:81:93|84:1b:77:3a:95:84`.
 
-### no_udp
+#### no_udp
 
 A másodlagos DTLS vagy ESP adatcsatorna letiltása és kizárólag a TLS adatcsatorna használata.
 
-### dtls_local_port
+#### dtls_local_port
 
 A közvetlen másodlagos DTLS vagy ESP adatcsatorna által használt helyi UDP-port.
 
 Alapértelmezés szerint automatikusan választott ideiglenes port kerül felhasználásra.
 
-### compression_disabled
+#### compression_disabled
 
 Az AnyConnect tömörítés-egyeztetésének letiltása.
 
@@ -395,7 +396,7 @@ Alapértelmezés szerint állapotmentes `oc-lz4` és `lzs` tömörítés kerül 
 
 Ütközik az `all` értékre állított `compression_mode` mezővel.
 
-### compression_mode
+#### compression_mode
 
 AnyConnect tömörítési mód, az alábbiak egyike:
 
@@ -404,27 +405,27 @@ AnyConnect tömörítési mód, az alábbiak egyike:
 
 Alapértelmezés szerint `stateless`.
 
-### ipv6_disabled
+#### ipv6_disabled
 
 Az IPv6 alagútkonfiguráció lekérésének és használatának letiltása.
 
-### http_keepalive_disabled
+#### http_keepalive_disabled
 
 A HTTP-kapcsolatok újrafelhasználásának letiltása a hitelesítési és konfigurációs kérések során.
 
-### xml_post_disabled
+#### xml_post_disabled
 
 Az AnyConnect XML POST hitelesítés letiltása, és a hitelesítés indítása a régi GET folyamattal.
 
-### external_auth_disabled
+#### external_auth_disabled
 
 A külső böngészős hitelesítés (például SSO és SAML) letiltása AnyConnect, GlobalProtect és Fortinet esetén.
 
-### password_authentication_disabled
+#### password_authentication_disabled
 
 Az AnyConnect hitelesítés megszakítása, ha a szerver nem sikeres hitelesítési űrlapot ad vissza, az OpenConnect `--no-passwd` viselkedésének megfelelően.
 
-### tcp_keep_alive_enabled
+#### tcp_keep_alive_enabled
 
 TCP keep-alive engedélyezése a közvetlen VPN-szerverkapcsolatokhoz.
 
@@ -432,11 +433,11 @@ A `tcp_keep_alive` vagy a `tcp_keep_alive_interval` beállítása szintén enged
 
 Ütközik a `disable_tcp_keep_alive` mezővel.
 
-### pfs
+#### pfs
 
 Forward-secret TLS titkosítási csomagok megkövetelése TLS 1.2 és korábbi verziók esetén.
 
-### mtu
+#### mtu
 
 Előnyben részesített alagút MTU.
 
@@ -444,7 +445,7 @@ Az egyeztetett MTU erre az értékre korlátozódik.
 
 Az `576` alatti nem nulla értékek `576` értékként kezelődnek. A maximális érték `65535`.
 
-### base_mtu
+#### base_mtu
 
 Az alap path MTU, amely az AnyConnect, GlobalProtect, F5 és Fortinet alagút MTU kiszámításához használatos a külső IP-, szállítási és protokoll-többletterhelés levonása után.
 
@@ -452,7 +453,7 @@ Alapértelmezés szerint `1406`.
 
 Ezek a változatok az `1280` alatti értékeket `1280` értékként kezelik. A maximális érték `65535`.
 
-### dpd_interval
+#### dpd_interval
 
 A Dead Peer Detection (DPD) intervallum felülbírálása.
 
@@ -460,7 +461,7 @@ Alapértelmezés szerint a szerver által megadott vagy a változatnak megfelel�
 
 A `2s` alatti pozitív értékek `2s` értékként kezelődnek. Az érték nem lehet negatív.
 
-### reconnect_timeout
+#### reconnect_timeout
 
 Maximális felhalmozott visszalépési (backoff) idő sikertelen újracsatlakozási kísérletek után.
 
@@ -468,7 +469,7 @@ Alapértelmezés szerint `300s`.
 
 Az érték nem lehet negatív.
 
-### trojan_interval
+#### trojan_interval
 
 A GlobalProtect HIP-jelentések vagy a Network Connect TNCC-ellenőrzések közötti intervallum felülbírálása.
 
@@ -476,35 +477,35 @@ Alapértelmezés szerint a szerver által megadott intervallum kerül felhaszná
 
 Az érték nem lehet negatív.
 
-### queue_length
+#### queue_length
 
 Bejövő és kimenő csomagsorkapacitás a VPN-átvitel és az alagútinterfész között.
 
 Alapértelmezés szerint `32`.
 
-### allow_insecure_crypto
+#### allow_insecure_crypto
 
 Gyenge TLS- és DTLS-titkosítási csomagok, valamint a régi VPN-szerverek által megkövetelt TLS 1.0 kompatibilitás engedélyezése.
 
 Alapértelmezés szerint le van tiltva; ellenkező esetben az 1.2 alatti TLS-verziók elutasításra kerülnek.
 
-### tls
+#### tls
 
 OpenConnect TLS-konfiguráció.
 
-### tls.insecure
+#### tls.insecure
 
 A VPN-szerver tanúsítványának és állomásnevének ellenőrzésének letiltása.
 
 Alapértelmezés szerint le van tiltva. Lehetőség szerint használja a `tls.certificate_authority` vagy a `tls.peer_fingerprint` mezőt.
 
-### tls.server_name
+#### tls.server_name
 
 TLS SNI-hez és a tanúsítvány állomásnevének ellenőrzéséhez használt szervernév.
 
 Alapértelmezés szerint a `server` mezőből származó állomásnév.
 
-### tls.peer_fingerprint
+#### tls.peer_fingerprint
 
 Engedélyezett szervertanúsítvány-ujjlenyomatok. Egyetlen karakterlánc vagy lista is megadható.
 
@@ -517,13 +518,13 @@ Támogatott formátumok:
 
 A kódolt ujjlenyomat minden formátumban rövidíthető legalább négy karakteres előtagra. Ha be van állítva, a partner tanúsítványának egyeznie kell ezen ujjlenyomatok egyikével; az egyezés engedélyezhet egy egyébként nem megbízható tanúsítványt is.
 
-### tls.system_trust_disabled
+#### tls.system_trust_disabled
 
 A rendszer hitelesítésszolgáltatói (CA) tanúsítványtárának letiltása.
 
 Ha engedélyezve van, a bizalom létrehozásához használja a `tls.certificate_authority` vagy a `tls.peer_fingerprint` mezőt.
 
-### tls.certificate_authority
+#### tls.certificate_authority
 
 További megbízható CA-tanúsítvány tartalma PEM formátumban.
 
@@ -531,7 +532,7 @@ A tanúsítványok hozzáadásra kerülnek a rendszer tanúsítványtárához.
 
 Ütközik a `tls.certificate_authority_path` mezővel.
 
-### tls.certificate_authority_path
+#### tls.certificate_authority_path
 
 További megbízható CA-tanúsítványok elérési útja PEM formátumban.
 
@@ -539,55 +540,55 @@ A tanúsítványok hozzáadásra kerülnek a rendszer tanúsítványtárához.
 
 Ütközik a `tls.certificate_authority` mezővel.
 
-### tls.client_certificate
+#### tls.client_certificate
 
-Klientanúsítvány-lánc tartalma PEM formátumban.
+Klienstanúsítvány-lánc tartalma PEM formátumban.
 
 Ütközik a `tls.client_certificate_path` mezővel.
 
-### tls.client_certificate_path
+#### tls.client_certificate_path
 
-Klientanúsítvány-lánc elérési útja PEM formátumban.
+Klienstanúsítvány-lánc elérési útja PEM formátumban.
 
 Ütközik a `tls.client_certificate` mezővel.
 
-### tls.client_key
+#### tls.client_key
 
 Kliens privát kulcs tartalma PEM formátumban.
 
 Ütközik a `tls.client_key_path` mezővel.
 
-### tls.client_key_path
+#### tls.client_key_path
 
 Kliens privát kulcs elérési útja PEM formátumban.
 
 Ütközik a `tls.client_key` mezővel.
 
-A klientanúsítványt és a kulcsot együtt kell megadni, vagy mindkettőnek üresnek kell lennie.
+A klienstanúsítványt és a kulcsot együtt kell megadni, vagy mindkettőnek üresnek kell lennie.
 
-### tls.client_key_password
+#### tls.client_key_password
 
 Jelszó a titkosított kliens privát kulcshoz.
 
-### tls.mca_certificate
+#### tls.mca_certificate
 
 AnyConnect többtanúsítványos hitelesítés (MCA) tanúsítványláncának tartalma PEM formátumban.
 
 Ütközik a `tls.mca_certificate_path` mezővel.
 
-### tls.mca_certificate_path
+#### tls.mca_certificate_path
 
 AnyConnect többtanúsítványos hitelesítés (MCA) tanúsítványláncának elérési útja PEM formátumban.
 
 Ütközik a `tls.mca_certificate` mezővel.
 
-### tls.mca_key
+#### tls.mca_key
 
 AnyConnect többtanúsítványos hitelesítés (MCA) privát kulcsának tartalma PEM formátumban.
 
 Ütközik a `tls.mca_key_path` mezővel.
 
-### tls.mca_key_path
+#### tls.mca_key_path
 
 AnyConnect többtanúsítványos hitelesítés (MCA) privát kulcsának elérési útja PEM formátumban.
 
@@ -595,60 +596,60 @@ AnyConnect többtanúsítványos hitelesítés (MCA) privát kulcsának elérés
 
 Az MCA-tanúsítványt és a kulcsot együtt kell megadni, vagy mindkettőnek üresnek kell lennie.
 
-### tls.mca_key_password
+#### tls.mca_key_password
 
 Jelszó a titkosított MCA privát kulcshoz.
 
-### form_entries
+#### form_entries
 
 Hitelesítési űrlapmezők felülbírálásai.
 
 Egy bejegyzés a `submission_key` alapján egyezik, ha az meg van adva, különben a `form_id` és a `name` kombinációja alapján. A későbbi egyező bejegyzések elsőbbséget élveznek.
 
-### form_entries.form_id
+#### form_entries.form_id
 
 A `form_entries.name` mezővel együtt használt hitelesítési űrlapazonosító, ha a `form_entries.submission_key` üres.
 
-### form_entries.submission_key
+#### form_entries.submission_key
 
 Hitelesítési mező beküldési kulcsa.
 
 Vagy a `form_entries.submission_key`, vagy a `form_entries.form_id` és a `form_entries.name` együttes megadása kötelező.
 
-### form_entries.name
+#### form_entries.name
 
 A `form_entries.form_id` mezővel együtt használt hitelesítési mezőnév, ha a `form_entries.submission_key` üres.
 
-### form_entries.value
+#### form_entries.value
 
 Az egyező hitelesítési mezőhöz automatikusan megadott érték.
 
 Ütközik a `form_entries.promote` mezővel.
 
-### form_entries.promote
+#### form_entries.promote
 
 Az egyező hitelesítési mező interaktív bekérése automatikus érték megadása helyett.
 
 Ütközik a `form_entries.value` mezővel.
 
-### on_demand
+#### on_demand
 
 <Callout type="info" title="A sing-box 1.15.0 verziója óta" />
 
 Lehetővé teszi a végpont bontását, amikor szükséges.
 
-## UDP NAT-mezők [#udp-nat-fields]
+### UDP NAT-mezők [#udp-nat-fields]
 
 Részletekért lásd: [UDP NAT-mezők](/configuration/shared/udp-nat/).
 
-## Dial-mezők [#dial-fields]
+### Dial-mezők [#dial-fields]
 
 Részletekért lásd: [Dial-mezők](/configuration/shared/dial/).
 
-## Interaktív hitelesítés [#interactive-authentication]
+### Interaktív hitelesítés [#interactive-authentication]
 
 A végpont hitelesítéséhez és kezeléséhez használja a sing-box vezérlőpult vagy bármely grafikus sing-box kliens `Eszközök` > `Végpontok` menüjét.
 
-## DNS
+### DNS
 
 A szerver által küldött DNS-beállítások használatához konfiguráljon egy [OpenConnect DNS-kiszolgálót](/configuration/dns/server/openconnect/).

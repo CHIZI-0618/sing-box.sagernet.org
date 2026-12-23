@@ -6,7 +6,7 @@ title: Server IKEv2
 
 Punctul final `ikev2-server` este un server IKEv2/IPsec ([RFC 7296](https://datatracker.ietf.org/doc/html/rfc7296)).
 
-## Structură
+### Structură
 
 ```json
 {
@@ -56,7 +56,7 @@ Punctul final `ikev2-server` este un server IKEv2/IPsec ([RFC 7296](https://data
 }
 ```
 
-## Câmpuri de ascultare
+### Câmpuri de ascultare
 
 Consultați [Câmpuri de ascultare](/configuration/shared/listen/) pentru detalii. `udp_timeout` face parte din [câmpurile UDP NAT](#udp-nat-fields) de mai jos.
 
@@ -75,85 +75,75 @@ Set-VpnConnectionIPsecConfiguration -ConnectionName <name> -AuthenticationTransf
 
 </Callout>
 
-## Câmpuri
+### Câmpuri
 
-### nat_traversal_port
+#### nat_traversal_port
 
-Portul UDP pentru traversarea NAT ([RFC 3948](https://datatracker.ietf.org/doc/html/rfc3948)).
+Portul UDP pentru traversarea NAT.
 
 Implicit se folosește `4500`.
 
 Dacă este egal cu `listen_port`, se folosește doar acel port, iar clienții trebuie să folosească încadrarea pentru traversarea NAT de la primul mesaj.
 
-### tcp_encapsulation
+#### tcp_encapsulation
 
-Acceptă și conexiuni prin TCP ([RFC 9329](https://datatracker.ietf.org/doc/html/rfc9329)).
+Acceptă și conexiuni prin TCP.
 
-### tcp_port
+#### tcp_port
 
 Portul TCP pentru `tcp_encapsulation`.
 
 Implicit se folosește `4500`.
 
-### local_id
+#### local_id
 
 Identitatea IKE a serverului; consultați [local_id](/configuration/endpoint/ikev2-client/#local_id) al clientului IKEv2 pentru format.
 
-Implicit se folosește identitatea certificatului.
+Implicit se selectează automat o identitate.
 
-Fără certificat, implicit se folosește adresa locală la care se conectează clientul.
-
-Cu certificat, trebuie să corespundă certificatului.
-
-Clienții care specifică o identitate la distanță trebuie să folosească această valoare.
-
-### certificate
+#### certificate
 
 Tabloul de linii ale lanțului de certificate al serverului, în format PEM.
 
-### certificate_path
+#### certificate_path
 
 Calea către lanțul de certificate al serverului, în format PEM.
 
-### key
+#### key
 
 Tabloul de linii ale cheii private a serverului, în format PEM.
 
-### key_path
+#### key_path
 
 Calea către cheia privată a serverului, în format PEM.
 
-### certificate_provider
+#### certificate_provider
 
 Un șir sau un obiect.
 
-Când este șir, eticheta unui [furnizor de certificate](/configuration/shared/certificate-provider/) partajat.
+Când este un șir, reprezintă eticheta unui [furnizor de certificate](/configuration/shared/certificate-provider/) partajat.
 
-Când este obiect, un furnizor de certificate inline. Consultați [Furnizor de certificate](/configuration/shared/certificate-provider/) pentru tipurile și câmpurile disponibile.
+Când este un obiect, reprezintă un furnizor de certificate integrat. Consultați [Furnizor de certificate](/configuration/shared/certificate-provider/) pentru tipurile și câmpurile disponibile.
 
 Intră în conflict cu `certificate`, `certificate_path`, `key` și `key_path`.
 
-Certificatul este solicitat cu identitatea de nume de domeniu cerută de client (`remote_id` al acestuia) ca nume de server.
-Când clientul nu solicită nicio identitate sau solicită o identitate care nu este un domeniu, numele serverului este gol,
-așa că furnizorul trebuie să servească un certificat fără acesta, de exemplu [default_server_name](/configuration/shared/certificate-provider/acme/#default_server_name) al furnizorului ACME.
-
-### pre_shared_key
+#### pre_shared_key
 
 Acceptă clienții autentificați cu această cheie prepartajată.
 
 Trebuie setat cel puțin unul dintre `pre_shared_key`, `users`, `client_certificate` sau `client_certificate_path` și `eap_tls`.
 
-### users
+#### users
 
 Acceptă utilizatori EAP-MSCHAPv2.
 
 Necesită un certificat de server.
 
-### users.address
+#### users.address
 
 Lista prefixelor IP din [address](#address) rezervate pentru utilizator.
 
-### client_certificate
+#### client_certificate
 
 Tabloul de linii ale certificatelor CA de încredere pentru verificarea certificatelor client, în format PEM.
 
@@ -161,11 +151,11 @@ Acceptă clienții autentificați cu autentificarea cu certificat IKEv2.
 
 Necesită un certificat de server.
 
-### client_certificate_path
+#### client_certificate_path
 
 Calea către certificatele CA de încredere pentru verificarea certificatelor client, în format PEM.
 
-### eap_tls
+#### eap_tls
 
 Acceptă clienții autentificați cu EAP-TLS.
 
@@ -173,50 +163,56 @@ Certificatul serverului este folosit ca certificat al serverului TLS interior.
 
 Pentru a verifica certificatele client EAP-TLS, setați fie `eap_tls.client_certificate`, fie `eap_tls.client_certificate_path`.
 
-#### client_certificate
+#### eap_tls.client_certificate
 
 Tabloul de linii ale certificatelor CA de încredere pentru verificarea certificatelor client, în format PEM.
 
-#### client_certificate_path
+#### eap_tls.client_certificate_path
 
 Calea către certificatele CA de încredere pentru verificarea certificatelor client, în format PEM.
 
-### ike_proposals
+#### ike_proposals
 
 Propuneri IKE SA în format strongSwan.
 
 Pentru omologii mai vechi, propunerile IKE și ESP acceptă `sha1` și `modp1024`. Propunerile IKE acceptă și `prfsha1`. Acești algoritmi sunt dezactivați implicit.
 
-Se exclude reciproc cu `post_quantum`.
+Intră în conflict cu `post_quantum`.
 
-### esp_proposals
+#### esp_proposals
 
 Propuneri ESP (Child SA) în format strongSwan. Metodele de schimb de chei din aceste propuneri se aplică la reînnoirea cheilor unui Child SA.
 
-### post_quantum
+#### post_quantum
 
-Folosește ML-KEM ca schimb de chei suplimentar pentru IKE SA ([RFC 9370](https://datatracker.ietf.org/doc/html/rfc9370)).
+Folosește ML-KEM ca schimb de chei suplimentar pentru IKE SA.
 
 | Valoare     | Comportament |
 |-------------|----------|
 | `preferred` | Preferă schimbul de chei hibrid și permite schimbul de chei clasic. |
 | `required`  | Necesită schimbul de chei hibrid. |
 
-Dezactivat implicit. Această setare nu modifică propunerile ESP.
+Dezactivat implicit.
 
-### dpd_interval
+#### dpd_interval
 
-Intervalul de inactivitate înainte de sondarea omologului. Implicit `2m`.
+Intervalul de inactivitate înainte de sondarea omologului.
 
-### ike_lifetime
+Implicit se folosește `2m`.
 
-Durata maximă de viață a unui IKE SA. Implicit `4h`.
+#### ike_lifetime
 
-### child_lifetime
+Durata maximă de viață a unui IKE SA.
 
-Durata maximă de viață a unui Child SA. Implicit `2h`.
+Implicit se folosește `4h`.
 
-### address
+#### child_lifetime
+
+Durata maximă de viață a unui Child SA.
+
+Implicit se folosește `2h`.
+
+#### address
 
 **Obligatoriu**
 
@@ -224,7 +220,7 @@ Listă de prefixe IP ale rețelei tunelului.
 
 Adresa prefixului este folosită de serverul însuși, celelalte adrese din prefix sunt atribuite clienților.
 
-### advertise_routes
+#### advertise_routes
 
 Listă de prefixe IP de anunțat clienților, pe lângă rețeaua tunelului.
 
@@ -232,45 +228,38 @@ Traficul clienților către alte destinații este respins.
 
 Implicit sunt anunțate toate adresele.
 
-### dns
+#### dns
 
 Adresele serverelor DNS de trimis clienților.
 
-### split_dns_domains
+#### split_dns_domains
 
-Listă de domenii split DNS de trimis clienților ([RFC 8598](https://datatracker.ietf.org/doc/html/rfc8598)).
+Listă de domenii split DNS de trimis clienților.
 
 Numele din aceste domenii sunt rezolvate cu serverele DNS trimise.
 
 Necesită `dns`.
 
-### system
+#### system
 
 Folosește interfața de sistem.
 
 Necesită privilegii și nu poate intra în conflict cu interfețele de sistem existente.
 
-Punctul final configurează adresele interfeței și MTU-ul, dar nu instalează
-rute sau setări DNS ale sistemului de operare.
-
 Dacă este dezactivat, sing-box folosește stiva de rețea internă.
 
-### name
+#### name
 
 Nume personalizat pentru interfața de sistem.
 
 Implicit se folosește un nume de interfață `ikev2` generat automat.
 
-### mtu
+#### mtu
 
 MTU-ul tunelului.
 
-Când este setat, este folosit chiar dacă o cale de 1500 de octeți nu îl poate transporta (de exemplu, pe legături cu cadre jumbo).
-
 Implicit, se folosește cel mai mare MTU care încape într-o cale de 1500 de octeți.
 
-În ambele cazuri, când se detectează un MTU de cale mai mic pentru un client, acesta este redus doar pentru acel client.
-
-## Câmpuri UDP NAT [#udp-nat-fields]
+### Câmpuri UDP NAT [#udp-nat-fields]
 
 Consultați [Câmpuri UDP NAT](/configuration/shared/udp-nat/) pentru detalii.

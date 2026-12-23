@@ -35,15 +35,11 @@ Le query DNS vengono inviate ai risolutori forniti dal server VPN tramite l’en
 
 #### accept_default_resolvers
 
-Accetta i risolutori generici forniti dal server VPN per le query non corrispondenti.
-
-Quando è abilitato, i risolutori generici vengono usati come predefiniti solo se il server richiede tutto il DNS attraverso il tunnel o se non fornisce regole o suffissi split-DNS. In caso contrario, le query non corrispondenti restituiscono `NXDOMAIN`.
+Usa i server DNS della VPN per le query al di fuori dei domini di ricerca annunciati.
 
 #### accept_search_domain
 
-Quando è abilitato e sono disponibili domini di ricerca ricevuti, le query a etichetta singola (ad esempio `intranet`) vengono ritentate con ciascun dominio di ricerca finché una non si risolve.
-
-Se ogni espansione del dominio di ricerca restituisce `NXDOMAIN`, il nome originale non qualificato segue il normale comportamento del risolutore predefinito.
+Durante la risoluzione di un nome con una sola etichetta, prova in ordine ciascun dominio di ricerca annunciato.
 
 ### Esempi [#examples]
 

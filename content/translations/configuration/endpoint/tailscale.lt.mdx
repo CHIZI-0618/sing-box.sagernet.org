@@ -154,8 +154,6 @@ Pavyzdys: `["tag:server"]`
 
 [Dial laukai](/configuration/shared/dial/), naudojami jungiantis prie DERP serverių.
 
-`detour` reikalauja `derp_region` arba `derp_servers`.
-
 #### derp_region
 
 <Callout type="info" title="Nuo sing-box 1.15.0" />
@@ -172,9 +170,33 @@ Nesuderinama su `derp_servers` ir `disable_control_derp_servers`.
 
 Pasirinktiniai DERP serveriai, naudojami kaip namų regionas.
 
-Struktūrą žr. [derp_servers](/configuration/inbound/tailcat/#derp_servers) Tailcat įeinančiojo ryšio dokumentacijoje.
+Objekto formatas:
+
+```json
+{
+  "server": "",
+  "server_port": 0,
+  "stun_port": 0,
+  "tls": {}
+}
+```
+
+Objekto laukai:
+
+- `server`: **Privaloma** DERP serverio adresas.
+- `server_port`: DERP serverio prievadas. Numatytoji reikšmė – `443`.
+- `stun_port`: STUN serverio prievadas. Numatytoji reikšmė – `3478`.
+- `tls`: [TLS](/configuration/shared/tls/#outbound)
+
+Masyvo reikšmės nustatymas į eilutę `__SERVER__` atitinka tokią konfigūraciją:
+
+```json
+{ "server": __SERVER__ }
+```
 
 Kiti mazgai gali pasiekti šį mazgą per DERP tik tuo atveju, jei jiems sukonfigūruoti tie patys serveriai.
+
+Nesuderinama su `derp_region`.
 
 #### disable_control_derp_servers
 
@@ -187,8 +209,6 @@ Ignoruoti koordinavimo serverio pateikiamus DERP regionus.
 <Callout type="info" title="Nuo sing-box 1.15.0" />
 
 [Dial laukai](/configuration/shared/dial/), naudojami tiesioginiams ryšiams su kitais mazgais.
-
-`detour` nesuderinama su `listen_port` ir `relay_server_port`.
 
 #### listen_port
 

@@ -6,7 +6,7 @@ title: Server IKEv2
 
 Endpoint `ikev2-server` adalah server IKEv2/IPsec ([RFC 7296](https://datatracker.ietf.org/doc/html/rfc7296)).
 
-## Struktur [#structure]
+### Struktur [#structure]
 
 ```json
 {
@@ -56,7 +56,7 @@ Endpoint `ikev2-server` adalah server IKEv2/IPsec ([RFC 7296](https://datatracke
 }
 ```
 
-## Field Listen [#listen-fields]
+### Field Listen [#listen-fields]
 
 Lihat [Field Listen](/configuration/shared/listen/) untuk detailnya. `udp_timeout` adalah bagian dari [Field UDP NAT](#udp-nat-fields) di bawah.
 
@@ -75,55 +75,49 @@ Set-VpnConnectionIPsecConfiguration -ConnectionName <name> -AuthenticationTransf
 
 </Callout>
 
-## Field [#fields]
+### Field [#fields]
 
-### nat_traversal_port
+#### nat_traversal_port
 
-Port UDP untuk penjelajahan NAT ([RFC 3948](https://datatracker.ietf.org/doc/html/rfc3948)).
+Port UDP untuk penjelajahan NAT.
 
 `4500` digunakan secara default.
 
 Jika sama dengan `listen_port`, hanya port tersebut yang digunakan, dan klien harus menggunakan pembingkaian penjelajahan NAT sejak pesan pertama.
 
-### tcp_encapsulation
+#### tcp_encapsulation
 
-Juga menerima koneksi melalui TCP ([RFC 9329](https://datatracker.ietf.org/doc/html/rfc9329)).
+Juga menerima koneksi melalui TCP.
 
-### tcp_port
+#### tcp_port
 
 Port TCP untuk `tcp_encapsulation`.
 
 `4500` digunakan secara default.
 
-### local_id
+#### local_id
 
 Identitas IKE server, lihat [local_id](/configuration/endpoint/ikev2-client/#local_id) klien IKEv2 untuk formatnya.
 
-Identitas sertifikat digunakan secara default.
+Identitas dipilih secara otomatis secara default.
 
-Tanpa sertifikat, alamat lokal yang dihubungi klien digunakan secara default.
-
-Dengan sertifikat, nilai ini harus cocok dengan sertifikat.
-
-Klien yang menentukan identitas jarak jauh harus menggunakan nilai ini.
-
-### certificate
+#### certificate
 
 Array baris rantai sertifikat server, dalam format PEM.
 
-### certificate_path
+#### certificate_path
 
 Jalur ke rantai sertifikat server, dalam format PEM.
 
-### key
+#### key
 
 Array baris kunci privat server, dalam format PEM.
 
-### key_path
+#### key_path
 
 Jalur ke kunci privat server, dalam format PEM.
 
-### certificate_provider
+#### certificate_provider
 
 Berupa string atau objek.
 
@@ -133,27 +127,23 @@ Jika objek, merupakan penyedia sertifikat inline. Lihat [Penyedia Sertifikat](/c
 
 Bertentangan dengan `certificate`, `certificate_path`, `key`, dan `key_path`.
 
-Sertifikat diminta dengan identitas nama domain yang diminta klien (`remote_id`-nya) sebagai nama server.
-Saat klien tidak meminta identitas atau meminta identitas non-domain, nama server kosong,
-sehingga penyedia harus menyajikan sertifikat tanpa nama server, misalnya [default_server_name](/configuration/shared/certificate-provider/acme/#default_server_name) pada penyedia ACME.
-
-### pre_shared_key
+#### pre_shared_key
 
 Menerima klien yang diautentikasi dengan kunci pra-berbagi ini.
 
 Setidaknya satu dari `pre_shared_key`, `users`, `client_certificate` atau `client_certificate_path`, dan `eap_tls` harus diatur.
 
-### users
+#### users
 
 Menerima pengguna EAP-MSCHAPv2.
 
 Memerlukan sertifikat server.
 
-### users.address
+#### users.address
 
 Daftar prefiks IP dalam [address](#address) yang dicadangkan untuk pengguna.
 
-### client_certificate
+#### client_certificate
 
 Array baris sertifikat CA tepercaya untuk memverifikasi sertifikat klien, dalam format PEM.
 
@@ -161,11 +151,11 @@ Menerima klien yang diautentikasi dengan autentikasi sertifikat IKEv2.
 
 Memerlukan sertifikat server.
 
-### client_certificate_path
+#### client_certificate_path
 
 Jalur ke sertifikat CA tepercaya untuk memverifikasi sertifikat klien, dalam format PEM.
 
-### eap_tls
+#### eap_tls
 
 Menerima klien yang diautentikasi dengan EAP-TLS.
 
@@ -173,50 +163,56 @@ Sertifikat server digunakan sebagai sertifikat server TLS bagian dalam.
 
 Untuk memverifikasi sertifikat klien EAP-TLS, atur `eap_tls.client_certificate` atau `eap_tls.client_certificate_path`.
 
-#### client_certificate [#client_certificate-1]
+#### eap_tls.client_certificate
 
 Array baris sertifikat CA tepercaya untuk memverifikasi sertifikat klien, dalam format PEM.
 
-#### client_certificate_path [#client_certificate_path-1]
+#### eap_tls.client_certificate_path
 
 Jalur ke sertifikat CA tepercaya untuk memverifikasi sertifikat klien, dalam format PEM.
 
-### ike_proposals
+#### ike_proposals
 
 Proposal IKE SA dalam format strongSwan.
 
 Untuk peer yang lebih lama, proposal IKE dan ESP mendukung `sha1` dan `modp1024`. Proposal IKE juga mendukung `prfsha1`. Algoritma ini dinonaktifkan secara default.
 
-Saling eksklusif dengan `post_quantum`.
+Bertentangan dengan `post_quantum`.
 
-### esp_proposals
+#### esp_proposals
 
 Proposal ESP (Child SA) dalam format strongSwan. Metode pertukaran kunci dalam proposal ini berlaku saat melakukan rekey Child SA.
 
-### post_quantum
+#### post_quantum
 
-Menggunakan ML-KEM sebagai pertukaran kunci tambahan untuk IKE SA ([RFC 9370](https://datatracker.ietf.org/doc/html/rfc9370)).
+Menggunakan ML-KEM sebagai pertukaran kunci tambahan untuk IKE SA.
 
 | Nilai       | Perilaku |
 |-------------|----------|
 | `preferred` | Mengutamakan pertukaran kunci hibrida dan mengizinkan pertukaran kunci klasik. |
 | `required`  | Mewajibkan pertukaran kunci hibrida. |
 
-Dinonaktifkan secara default. Pengaturan ini tidak mengubah proposal ESP.
+Dinonaktifkan secara default.
 
-### dpd_interval
+#### dpd_interval
 
-Interval diam (idle) sebelum memeriksa peer. Defaultnya `2m`.
+Interval diam (idle) sebelum memeriksa peer.
 
-### ike_lifetime
+`2m` digunakan secara default.
 
-Masa berlaku maksimum IKE SA. Defaultnya `4h`.
+#### ike_lifetime
 
-### child_lifetime
+Masa berlaku maksimum IKE SA.
 
-Masa berlaku maksimum Child SA. Defaultnya `2h`.
+`4h` digunakan secara default.
 
-### address
+#### child_lifetime
+
+Masa berlaku maksimum Child SA.
+
+`2h` digunakan secara default.
+
+#### address
 
 **Wajib**
 
@@ -224,7 +220,7 @@ Daftar prefiks IP jaringan terowongan.
 
 Alamat pada prefiks digunakan oleh server itu sendiri, alamat lain dalam prefiks ditetapkan kepada klien.
 
-### advertise_routes
+#### advertise_routes
 
 Daftar prefiks IP yang diiklankan ke klien, selain jaringan terowongan.
 
@@ -232,45 +228,38 @@ Lalu lintas dari klien ke tujuan lain akan ditolak.
 
 Semua alamat diiklankan secara default.
 
-### dns
+#### dns
 
 Alamat server DNS untuk didorong ke klien.
 
-### split_dns_domains
+#### split_dns_domains
 
-Daftar domain split DNS untuk didorong ke klien ([RFC 8598](https://datatracker.ietf.org/doc/html/rfc8598)).
+Daftar domain split DNS untuk didorong ke klien.
 
 Nama di bawah domain ini di-resolve menggunakan server DNS yang didorong.
 
 Memerlukan `dns`.
 
-### system
+#### system
 
 Menggunakan antarmuka sistem.
 
 Memerlukan hak akses dan tidak boleh bertentangan dengan antarmuka sistem yang ada.
 
-Endpoint mengonfigurasi alamat antarmuka dan MTU tetapi tidak memasang
-rute sistem operasi atau pengaturan DNS.
-
 Jika dinonaktifkan, sing-box menggunakan stack jaringan internal.
 
-### name
+#### name
 
 Nama antarmuka kustom untuk antarmuka sistem.
 
 Nama antarmuka `ikev2` yang dibuat otomatis digunakan secara default.
 
-### mtu
+#### mtu
 
 MTU terowongan.
 
-Jika diatur, nilai ini digunakan bahkan jika jalur 1500 byte tidak dapat membawanya (misalnya pada tautan jumbo-frame).
+MTU terbesar yang muat pada jalur 1500 byte digunakan secara default.
 
-Secara default, MTU terbesar yang muat pada jalur 1500 byte digunakan.
-
-Dalam kedua kasus, saat MTU jalur yang lebih kecil terdeteksi untuk suatu klien, nilainya hanya diturunkan untuk klien tersebut.
-
-## Field UDP NAT [#udp-nat-fields]
+### Field UDP NAT [#udp-nat-fields]
 
 Lihat [Field UDP NAT](/configuration/shared/udp-nat/) untuk detailnya.

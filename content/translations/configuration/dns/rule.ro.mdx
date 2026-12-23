@@ -271,7 +271,7 @@ title: Regulă DNS
 
 <Callout type="info">
 
-Puteți omite marcajul de tablou JSON [] când conținutul are un singur element
+Puteți omite eticheta de matrice JSON [] atunci când conținutul are un singur element
 
 </Callout>
 
@@ -376,17 +376,17 @@ Potrivește sufixul domeniului.
 
 #### domain_keyword
 
-Potrivește domeniul după cuvânt cheie.
+Potrivește domeniul folosind un cuvânt cheie.
 
 #### domain_regex
 
-Potrivește domeniul după expresie regulată.
+Potrivește domeniul folosind o expresie regulată.
 
 #### geosite
 
 <Callout type="error" title="Depreciat în sing-box 1.8.0">
 
-Geosite este depreciat și va fi eliminat în sing-box 1.12.0, consultați [Migrare](/migration/#migrate-geosite-to-rule-sets).
+Geosite este învechit și va fi eliminat în sing-box 1.12.0; consultați [Migrare](/migration/#migrate-geosite-to-rule-sets).
 
 </Callout>
 
@@ -396,7 +396,7 @@ Potrivește geosite.
 
 <Callout type="error" title="Depreciat în sing-box 1.8.0">
 
-GeoIP este depreciat și va fi eliminat în sing-box 1.12.0, consultați [Migrare](/migration/#migrate-geoip-to-rule-sets).
+GeoIP este învechit și va fi eliminat în sing-box 1.12.0; consultați [Migrare](/migration/#migrate-geoip-to-rule-sets).
 
 </Callout>
 
@@ -404,7 +404,7 @@ Potrivește geoip-ul sursei.
 
 #### source_ip_cidr
 
-Potrivește IP CIDR-ul sursei.
+Potrivește IP CIDR sursă.
 
 #### source_ip_is_private
 
@@ -454,7 +454,7 @@ Acceptat doar pe Linux, Windows și macOS.
 
 </Callout>
 
-Potrivește calea procesului după expresie regulată.
+Potrivește calea procesului folosind o expresie regulată.
 
 #### package_name
 
@@ -464,7 +464,7 @@ Potrivește numele pachetului Android.
 
 <Callout type="info" title="Începând cu sing-box 1.14.0" />
 
-Potrivește numele pachetului Android după expresie regulată.
+Potrivește numele pachetului Android folosind o expresie regulată.
 
 #### user
 
@@ -498,7 +498,7 @@ Acceptat doar în clienții grafici de pe Android și platformele Apple.
 
 </Callout>
 
-Potrivește tipul rețelei.
+Potrivește tipul de rețea.
 
 Valori disponibile: `wifi`, `cellular`, `ethernet` și `other`.
 
@@ -521,7 +521,7 @@ Acceptat doar în clienții grafici de pe platformele Apple.
 
 </Callout>
 
-Se potrivește dacă rețeaua este în modul de date reduse.
+Potrivește dacă rețeaua este în modul de consum redus de date (Low Data Mode).
 
 #### interface_address
 
@@ -556,6 +556,12 @@ Potrivește adresa interfeței implicite.
 #### gateway_mac_address
 
 <Callout type="info" title="Începând cu sing-box 1.15.0" />
+
+<Callout type="info">
+
+Acceptat doar pe Linux, Windows și macOS.
+
+</Callout>
 
 Potrivește adresa MAC a gateway-ului implicit.
 
@@ -643,7 +649,7 @@ Acceptat doar în clienții grafici de pe Android și platformele Apple sau pe L
 
 </Callout>
 
-Potrivește SSID-ul WiFi.
+Potrivește SSID-ul Wi-Fi.
 
 #### wifi_bssid
 
@@ -653,7 +659,7 @@ Acceptat doar în clienții grafici de pe Android și platformele Apple sau pe L
 
 </Callout>
 
-Potrivește BSSID-ul WiFi.
+Potrivește BSSID-ul Wi-Fi.
 
 #### rule_set
 
@@ -851,4 +857,4 @@ Formatul înregistrărilor este același ca în [extra al acțiunii predefinite]
 
 #### rules
 
-Regulile incluse.
+Reguli incluse.

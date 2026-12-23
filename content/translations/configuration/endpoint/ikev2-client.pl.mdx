@@ -6,7 +6,7 @@ title: Klient IKEv2
 
 Punkt końcowy `ikev2-client` to klient IKEv2/IPsec ([RFC 7296](https://datatracker.ietf.org/doc/html/rfc7296)).
 
-## Struktura [#structure]
+### Struktura [#structure]
 
 ```json
 {
@@ -56,45 +56,51 @@ Punkt końcowy `ikev2-client` to klient IKEv2/IPsec ([RFC 7296](https://datatrac
 }
 ```
 
-## Pola [#fields]
+### Pola [#fields]
 
-### server
+#### server
 
 **Wymagane**
 
 Adres serwera.
 
-### server_port
+#### server_port
 
-Początkowy port dla wybranego transportu. Domyślnie `500` dla `udp` oraz `4500` dla `udp_encapsulation` i `tcp`.
+Port serwera.
 
-### transport
+Domyślnie używane jest `500` albo `4500`, jeśli `transport` ma wartość `udp_encapsulation` lub `tcp`.
+
+#### transport
 
 | Wartość | Zachowanie |
 |---|---|
-| `udp` | Rozpoczyna na `server_port`, a następnie przełącza się na `nat_traversal_port` ([RFC 3948](https://datatracker.ietf.org/doc/html/rfc3948)). |
+| `udp` | Rozpoczyna na `server_port`, a następnie przełącza się na `nat_traversal_port`. |
 | `udp_encapsulation` | Używa enkapsulacji UDP na `server_port` od pierwszego komunikatu. |
-| `tcp` | Używa enkapsulacji TCP na `server_port` ([RFC 9329](https://datatracker.ietf.org/doc/html/rfc9329)). |
+| `tcp` | Używa enkapsulacji TCP na `server_port`. |
 
-Domyślnie `udp`.
+Domyślnie używane jest `udp`.
 
-### nat_traversal_port
+#### nat_traversal_port
 
-Port UDP do przechodzenia przez NAT (NAT traversal). Dostępne wyłącznie z `udp`. Domyślnie `4500`.
+Port UDP do przechodzenia przez NAT.
 
-Jeśli ustawiono taki sam port jak `server_port`, enkapsulacja UDP rozpoczyna się od pierwszego komunikatu.
+Dostępne wyłącznie, gdy `transport` ma wartość `udp`.
 
-### tcp_fallback
+Domyślnie używana jest wartość `4500`.
+
+#### tcp_fallback
 
 Ponawia próbę przez TCP, jeśli transport `udp` lub `udp_encapsulation` zawiedzie podczas nawiązywania połączenia.
 
 Domyślnie wyłączone.
 
-### tcp_fallback_port
+#### tcp_fallback_port
 
-Port TCP używany, gdy `tcp_fallback` jest włączone. Domyślnie `4500`.
+Port TCP używany, gdy `tcp_fallback` jest włączone.
 
-### local_id
+Domyślnie używana jest wartość `4500`.
+
+#### local_id
 
 Tożsamość IKE klienta.
 
@@ -109,19 +115,17 @@ Tożsamość IKE klienta.
 
 Nazwę wyróżniającą zapisuje się w kolejności podmiotu certyfikatu, tak jak wypisuje ją `openssl x509 -subject`, np. `dn:C=US, O=Example, CN=client`.
 
-Domyślnie używana jest tożsamość certyfikatu przy uwierzytelnianiu certyfikatem, tożsamość EAP dla EAP-TLS, `username` dla EAP-MSCHAPv2 oraz losowy identyfikator klucza dla klucza współdzielonego.
+Domyślnie tożsamość jest wybierana automatycznie.
 
-Podczas uwierzytelniania certyfikatem wartość ta musi odpowiadać certyfikatowi.
-
-### remote_id
+#### remote_id
 
 Tożsamość IKE serwera w takim samym formacie jak `local_id`.
 
-Gdy ustawiono, serwer musi uwierzytelnić się za pomocą tej tożsamości.
+Gdy ustawiono, serwer musi uwierzytelnić się za pomocą tej tożsamości lub certyfikatu, który jest dla niej ważny.
 
 Domyślnie certyfikat serwera musi być ważny dla `server`.
 
-### certificate
+#### certificate
 
 Tablica wierszy zaufanych certyfikatów CA do weryfikacji certyfikatu serwera w formacie PEM.
 
@@ -129,11 +133,11 @@ Jeśli puste, używane są zaufane certyfikaty CA skonfigurowane w [Certyfikacie
 
 Przy użyciu klucza współdzielonego certyfikat serwera nie jest weryfikowany.
 
-### certificate_path
+#### certificate_path
 
 Ścieżka do zaufanych certyfikatów CA do weryfikacji certyfikatu serwera w formacie PEM.
 
-### pre_shared_key
+#### pre_shared_key
 
 Uwierzytelnianie za pomocą klucza współdzielonego (pre-shared key).
 
@@ -141,142 +145,143 @@ Serwer jest uwierzytelniany tym samym kluczem.
 
 Należy ustawić dokładnie jedno z pól: `pre_shared_key`, `username`, `client_certificate` lub `client_certificate_path` albo `eap_tls`.
 
-### username
+#### username
 
 Nazwa użytkownika EAP-MSCHAPv2.
 
-### password
+#### password
 
 Hasło EAP-MSCHAPv2.
 
-### client_certificate
+#### client_certificate
 
 Tablica wierszy łańcucha certyfikatów klienta do uwierzytelniania certyfikatem IKEv2 w formacie PEM.
 
-### client_certificate_path
+#### client_certificate_path
 
 Ścieżka do łańcucha certyfikatów klienta do uwierzytelniania certyfikatem IKEv2 w formacie PEM.
 
-### client_key
+#### client_key
 
 Tablica wierszy klucza prywatnego klienta do uwierzytelniania certyfikatem IKEv2 w formacie PEM.
 
-### client_key_path
+#### client_key_path
 
 Ścieżka do klucza prywatnego klienta do uwierzytelniania certyfikatem IKEv2 w formacie PEM.
 
-### eap_tls
+#### eap_tls
 
 Uwierzytelnianie za pomocą EAP-TLS.
 
 Wewnątrz `eap_tls` ustaw `client_certificate` lub `client_certificate_path` oraz `client_key` lub `client_key_path`.
 
-#### identity
+#### eap_tls.identity
 
 Tożsamość EAP.
 
 Domyślnie używana jest tożsamość certyfikatu klienta.
 
-#### server_name
+#### eap_tls.server_name
 
 Nazwa serwera do weryfikacji wewnętrznego certyfikatu serwera TLS.
 
 Domyślnie używane jest `remote_id` lub `server`.
 
-#### certificate
+#### eap_tls.certificate
 
 Tablica wierszy zaufanych certyfikatów CA do weryfikacji wewnętrznego certyfikatu serwera TLS w formacie PEM.
 
 Domyślnie używane są zewnętrzne zaufane certyfikaty CA.
 
-#### certificate_path
+#### eap_tls.certificate_path
 
 Ścieżka do zaufanych certyfikatów CA do weryfikacji wewnętrznego certyfikatu serwera TLS w formacie PEM.
 
-#### client_certificate
+#### eap_tls.client_certificate
 
 Tablica wierszy łańcucha certyfikatów klienta w formacie PEM.
 
-#### client_certificate_path
+#### eap_tls.client_certificate_path
 
 Ścieżka do łańcucha certyfikatów klienta w formacie PEM.
 
-#### client_key
+#### eap_tls.client_key
 
 Tablica wierszy klucza prywatnego klienta w formacie PEM.
 
-#### client_key_path
+#### eap_tls.client_key_path
 
 Ścieżka do klucza prywatnego klienta w formacie PEM.
 
-### ike_proposals
+#### ike_proposals
 
 Propozycje IKE SA w formacie strongSwan.
 
 Dla starszych peerów propozycje IKE i ESP obsługują `sha1` oraz `modp1024`. Propozycje IKE obsługują również `prfsha1`. Te algorytmy są domyślnie wyłączone.
 
-Wzajemnie wykluczające się z `post_quantum`.
+Koliduje z `post_quantum`.
 
-### esp_proposals
+#### esp_proposals
 
 Propozycje ESP (Child SA) w formacie strongSwan. Metody wymiany kluczy w tych propozycjach mają zastosowanie przy renegocjacji kluczy Child SA.
 
-### post_quantum
+#### post_quantum
 
-Używa ML-KEM jako dodatkowej wymiany kluczy dla IKE SA ([RFC 9370](https://datatracker.ietf.org/doc/html/rfc9370)).
+Używa ML-KEM jako dodatkowej wymiany kluczy dla IKE SA.
 
 | Wartość | Zachowanie |
 |---|---|
 | `preferred` | Preferuje hybrydową wymianę kluczy i dopuszcza klasyczną wymianę kluczy. |
 | `required` | Wymaga hybrydowej wymiany kluczy. |
 
-Domyślnie wyłączone. To ustawienie nie zmienia propozycji ESP.
+Domyślnie wyłączone.
 
-### dpd_interval
+#### dpd_interval
 
-Czas bezczynności przed sprawdzeniem dostępności peera. Domyślnie `2m`.
+Czas bezczynności przed sprawdzeniem dostępności peera.
 
-### ike_lifetime
+Domyślnie używane jest `2m`.
 
-Maksymalny czas życia IKE SA. Domyślnie `4h`.
+#### ike_lifetime
 
-### child_lifetime
+Maksymalny czas życia IKE SA.
 
-Maksymalny czas życia Child SA. Domyślnie `2h`.
+Domyślnie używane jest `4h`.
 
-### system
+#### child_lifetime
+
+Maksymalny czas życia Child SA.
+
+Domyślnie używane jest `2h`.
+
+#### system
 
 Używa interfejsu systemowego.
 
 Wymaga uprawnień administratora i nie może kolidować z istniejącymi interfejsami systemowymi.
 
-Punkt końcowy konfiguruje adresy interfejsu oraz MTU, ale nie instaluje
-tras ani ustawień DNS w systemie operacyjnym.
-
 Jeśli wyłączone, sing-box używa wewnętrznego stosu sieciowego.
 
-### name
+#### name
 
 Niestandardowa nazwa interfejsu dla interfejsu systemowego.
 
 Domyślnie używana jest automatycznie wygenerowana nazwa interfejsu `ikev2`.
 
-### mtu
+#### mtu
 
 MTU tunelu.
 
-Gdy ustawiono, wartość ta jest używana nawet wtedy, gdy ścieżka 1500-bajtowa nie może jej obsłużyć (np. na łączach jumbo-frame), i jest obniżana dopiero po wykryciu mniejszego MTU ścieżki.
+Domyślnie używane jest największe MTU mieszczące się w ścieżce 1500-bajtowej.
 
-Domyślnie używane jest największe MTU mieszczące się w ścieżce 1500-bajtowej i obniżane po wykryciu mniejszego MTU ścieżki.
-
-### on_demand
+#### on_demand
 
 Pozwala na rozłączenie punktu końcowego w razie potrzeby.
 
-## Pola UDP NAT [#udp-nat-fields]
+### Pola UDP NAT [#udp-nat-fields]
 
 Szczegóły znajdziesz w [Polach UDP NAT](/configuration/shared/udp-nat/).
 
-## Pola wybierania [#dial-fields]
+### Pola wybierania [#dial-fields]
 
 Szczegóły znajdziesz w [Polach wybierania](/configuration/shared/dial/).

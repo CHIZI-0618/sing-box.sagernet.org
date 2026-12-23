@@ -6,7 +6,7 @@ title: SSTP-klient
 
 Slutpunktet `sstp-client` er en [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/)-klient.
 
-## Struktur [#structure]
+### Struktur [#structure]
 
 ```json
 {
@@ -44,37 +44,45 @@ Slutpunktet `sstp-client` er en [SSTP](https://learn.microsoft.com/en-us/openspe
 }
 ```
 
-## Felter [#fields]
+### Felter [#fields]
 
-### server
+#### server
 
 **Påkrævet**
 
-SSTP-serverens adresse.
+Serveradressen.
 
-### server_port
+#### server_port
 
-SSTP-serverens port.
+Serverporten.
 
-### host
+`443` bruges som standard.
+
+#### host
 
 HTTP-headeren `Host`.
 
-### tls
+#### tls
 
 **Påkrævet**
 
 TLS-konfiguration, se [TLS](/configuration/shared/tls/#outbound).
 
-### username, password
+#### username
 
-Legitimationsoplysninger til adgangskodebaseret PPP-godkendelse. Brugernavnet kan indeholde et Windows-domæne.
+Brugernavn til adgangskodebaseret PPP-godkendelse.
 
-### identity
+Kan indeholde et Windows-domæne.
+
+#### password
+
+Adgangskode til adgangskodebaseret PPP-godkendelse.
+
+#### identity
 
 Ydre EAP-identitet.
 
-### auth_methods
+#### auth_methods
 
 PPP-godkendelsesmetoder i prioriteret rækkefølge.
 
@@ -89,52 +97,80 @@ PPP-godkendelsesmetoder i prioriteret rækkefølge.
 | `eap-tls` | EAP-TLS |
 | `peap` | PEAPv0 med EAP-MSCHAPv2 eller EAP-TLS |
 
-### eap_tls
+#### eap_tls
 
 TLS-konfiguration for EAP-TLS og PEAP.
 
-#### server_name, insecure
+#### eap_tls.server_name
 
-Servernavn og indstillinger for certifikatkontrol for den indre TLS-forbindelse, se [TLS](/configuration/shared/tls/#outbound).
+Servernavn til at verificere det indre TLS-servercertifikat.
 
-#### certificate, certificate_path
+Servernavnet fra `tls` bruges som standard.
 
-Certifikater fra betroede nøglecentre i PEM-format eller stier til PEM-filerne.
+#### eap_tls.insecure
 
-#### client_certificate, client_certificate_path
+Accepterer ethvert indre TLS-servercertifikat.
 
-Klientens certifikatkæde i PEM-format eller stien til kæden. Påkrævet for EAP-TLS.
+#### eap_tls.certificate
 
-#### client_key, client_key_path
+Betroede CA-certifikater som et array af linjer til at verificere det indre TLS-servercertifikat, i PEM-format.
 
-Klientens private nøgle i PEM-format eller stien til nøglen. Påkrævet for EAP-TLS.
+#### eap_tls.certificate_path
 
-### mppe
+Stien til betroede CA-certifikater til at verificere det indre TLS-servercertifikat, i PEM-format.
+
+#### eap_tls.client_certificate
+
+Klientcertifikatkæden som et array af linjer i PEM-format.
+
+Påkrævet for EAP-TLS.
+
+#### eap_tls.client_certificate_path
+
+Stien til klientcertifikatkæden i PEM-format.
+
+#### eap_tls.client_key
+
+Klientens private nøgle som et array af linjer i PEM-format.
+
+Påkrævet for EAP-TLS.
+
+#### eap_tls.client_key_path
+
+Stien til klientens private nøgle i PEM-format.
+
+#### mppe
 
 Anmod om Microsoft Point-to-Point Encryption (MPPE) under PPP-forhandlingen.
 
-### system
+#### system
 
 Brug systemgrænsefladen.
 
-Kræver udvidede rettigheder.
+Kræver rettigheder og må ikke være i konflikt med eksisterende systemgrænseflader.
 
-### name
+Hvis det er deaktiveret, bruger sing-box den interne netværksstak.
+
+#### name
 
 Brugerdefineret navn på systemgrænsefladen.
 
-### mtu
+Som standard bruges et automatisk genereret grænsefladenavn til `sstp`.
 
-Maksimal størrelse af PPP-nyttelasten i byte.
+#### mtu
 
-### on_demand
+Tunnelens MTU.
+
+`1500` bruges som standard.
+
+#### on_demand
 
 Tillad, at slutpunktet afbrydes, når det er nødvendigt.
 
-## UDP NAT-felter [#udp-nat-fields]
+### UDP NAT-felter [#udp-nat-fields]
 
 Se [UDP NAT-felter](/configuration/shared/udp-nat/) for flere oplysninger.
 
-## Dial-felter [#dial-fields]
+### Dial-felter [#dial-fields]
 
-Se [Dial-felter](/configuration/shared/dial/) for flere oplysninger.
+Se [Dial-felter](/configuration/shared/dial/) for detaljer.

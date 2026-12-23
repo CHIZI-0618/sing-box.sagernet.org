@@ -8,6 +8,7 @@ title: ਤਬਦੀਲੀਆਂ ਦੀ ਸੂਚੀ
 * Tailscale ਐਂਡਪੁਆਇੰਟ ਲਈ ਕਸਟਮ DERP ਅਤੇ ਵੱਖਰੇ ਡਾਇਲਰ ਵਿਕਲਪ ਸ਼ਾਮਲ ਕੀਤੇ ਗਏ **2**
 * MASQUE ਸਰਵਰ ਲਈ ਪ੍ਰਤੀ-ਵਰਤੋਂਕਾਰ ਰੂਟ ਅਧਿਕਾਰੀਕਰਨ ਸ਼ਾਮਲ ਕੀਤਾ ਗਿਆ **3**
 * OpenConnect ਲਈ F5 SAML ਪ੍ਰਮਾਣੀਕਰਨ ਸਮਰਥਨ ਸ਼ਾਮਲ ਕੀਤਾ ਗਿਆ **4**
+* MASQUE ਕਲਾਇੰਟ ਅਤੇ Tailcat ਵਿਕਲਪ ਅੱਪਡੇਟ ਕੀਤੇ ਗਏ **5**
 * ਬੱਗ ਠੀਕ ਕੀਤੇ ਗਏ ਅਤੇ ਸੁਧਾਰ
 
 **1**:
@@ -29,6 +30,12 @@ WireGuard ਪੀਅਰਾਂ ਵਿੱਚ `allowed_ips` ਬੰਦ ਕੀਤੇ �
 **4**:
 
 [OpenConnect ਕਲਾਇੰਟ](/configuration/endpoint/openconnect/#external_auth_disabled) ਐਂਡਪੁਆਇੰਟ ਹੁਣ sing-box ਗ੍ਰਾਫਿਕਲ ਕਲਾਇੰਟਾਂ ਅਤੇ `sing-box api` ਰਾਹੀਂ F5 VPN ਸਰਵਰਾਂ ਲਈ SAML ਪ੍ਰਮਾਣੀਕਰਨ ਦਾ ਸਮਰਥਨ ਕਰਦਾ ਹੈ।
+
+**5**:
+
+[MASQUE ਕਲਾਇੰਟ](/configuration/endpoint/masque-client/) ਵਿੱਚ `capsule_include_context_id` ਦੀ ਥਾਂ [`disable_capsule_context_id`](/configuration/endpoint/masque-client/#disable_capsule_context_id) ਨੇ ਲੈ ਲਈ ਹੈ।
+
+[Tailcat](/configuration/inbound/tailcat/#derp_servers) ਵਿੱਚ `derp_servers` ਹੁਣ `host`, `derp_port` ਅਤੇ `cert_name` ਦੀ ਬਜਾਏ `server`, `server_port` ਅਤੇ `tls` ਵਰਤਦਾ ਹੈ। `ipv4` ਅਤੇ `ipv6` ਹਟਾ ਦਿੱਤੇ ਗਏ ਹਨ।
 
 #### 1.14.11
 

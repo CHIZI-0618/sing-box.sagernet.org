@@ -54,7 +54,7 @@ title: Tailcat
 
 [DERP 맵](https://pkg.go.dev/tailscale.com/tailcfg#DERPMap)의 URL입니다.
 
-기본적으로 `https://tailcat.dev/derpmap.json`이 사용됩니다.
+기본값은 `https://tailcat.dev/derpmap.json`입니다.
 
 #### derp_region
 
@@ -64,13 +64,37 @@ DERP 맵의 DERP 리전 ID입니다.
 
 #### derp_servers
 
-사용자 지정 DERP 서버입니다. Tailcat 인바운드의 [derp_servers](/configuration/inbound/tailcat/#derp_servers)를 참조하세요.
+사용자 지정 DERP 서버입니다.
 
-`derp_map_url` 및 `derp_region`과 충돌합니다.
+객체 형식:
+
+```json
+{
+  "server": "",
+  "server_port": 0,
+  "stun_port": 0,
+  "tls": {}
+}
+```
+
+객체 필드:
+
+- `server`: **필수** DERP 서버 주소입니다.
+- `server_port`: DERP 서버 포트입니다. 기본적으로 `443`이 사용됩니다.
+- `stun_port`: STUN 서버 포트입니다. 기본적으로 `3478`이 사용됩니다.
+- `tls`: [TLS](/configuration/shared/tls/#아웃바운드)
+
+배열 항목을 문자열 `__SERVER__`로 설정하는 것은 다음과 같이 구성하는 것과 같습니다.
+
+```json
+{ "server": __SERVER__ }
+```
+
+`derp_map_url`, `derp_region` 및 `http_client`와 충돌합니다.
 
 #### http_client
 
-DERP 맵을 가져오는 데 사용되는 HTTP 클라이언트입니다.
+DERP 맵을 가져오는 데 사용하는 HTTP 클라이언트입니다.
 
 자세한 내용은 [HTTP 클라이언트](/configuration/shared/http-client/)를 참조하세요.
 

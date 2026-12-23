@@ -6,7 +6,7 @@ title: Servidor MASQUE
 
 El punt final `masque-server` és un servidor intermediari IP sobre HTTP ([RFC 9484](https://datatracker.ietf.org/doc/html/rfc9484), CONNECT-IP).
 
-## Estructura [#structure]
+### Estructura [#structure]
 
 ```json
 {
@@ -43,13 +43,13 @@ Pots ometre els claudàtors [] de la matriu JSON quan el contingut és un sol el
 
 </Callout>
 
-## Camps d’escolta [#listen-fields]
+### Camps d’escolta [#listen-fields]
 
 Consulta [Camps d’escolta](/configuration/shared/listen/) per a més detalls. `udp_timeout` forma part dels [Camps de NAT UDP](#udp-nat-fields) que trobaràs més avall.
 
-## Camps [#fields]
+### Camps [#fields]
 
-### version
+#### version
 
 Llista de versions d’HTTP que se serveixen.
 
@@ -59,17 +59,17 @@ Per defecte s’utilitzen totes les versions.
 
 `3` requereix TLS.
 
-### users
+#### users
 
 Usuaris HTTP, verificats mitjançant la capçalera `Authorization`.
 
 Si és buit, no cal autenticació.
 
-### users.address
+#### users.address
 
 Llista de prefixos IP dins d’[address](#address) reservats per a l’usuari.
 
-### users.allowed_routes
+#### users.allowed_routes
 
 Llista de prefixos IP que l’usuari pot anunciar al servidor.
 
@@ -77,21 +77,19 @@ Les rutes anunciades es limiten a aquests prefixos, excloent-ne la xarxa del tú
 
 Per defecte, no s’accepta cap ruta anunciada.
 
-Els prefixos no poden estar dins d’[address](#address) ni encavalcar-se amb els d’altres usuaris.
-
-### tls
+#### tls
 
 Configuració TLS; consulta [TLS](/configuration/shared/tls/#inbound).
 
 El servidor intermediari IP ha de funcionar sobre TLS o QUIC. Deixa-ho desactivat només quan el servidor estigui darrere d’un intermediari HTTP que finalitzi el TLS.
 
-### path
+#### path
 
 Camí de la plantilla d’URI del recurs de servidor intermediari IP; pot contenir les variables `target` i `ipproto`.
 
 Per defecte s’utilitza `/.well-known/masque/ip/{target}/{ipproto}/`.
 
-### address
+#### address
 
 **Obligatori**
 
@@ -99,7 +97,7 @@ Llista de prefixos IP de la xarxa del túnel, com a màxim un per versió d’IP
 
 L’adreça del prefix la utilitza el mateix servidor; les altres adreces del prefix s’assignen als clients.
 
-### advertise_routes
+#### advertise_routes
 
 Llista de prefixos IP que s’anuncien als clients, a més de la xarxa del túnel.
 
@@ -107,7 +105,7 @@ Es rebutja el trànsit dels clients cap a altres destinacions.
 
 Per defecte s’anuncien totes les adreces.
 
-### system
+#### system
 
 Utilitza una interfície del sistema.
 
@@ -115,30 +113,30 @@ Requereix privilegis i no pot entrar en conflicte amb les interfícies del siste
 
 Si està desactivat, sing-box utilitza la pila de xarxa interna.
 
-### name
+#### name
 
 Nom personalitzat de la interfície del sistema.
 
 Per defecte s’utilitza un nom d’interfície `masque` generat automàticament.
 
-### mtu
+#### mtu
 
 MTU del túnel.
 
 Per defecte s’utilitza `1280`.
 
-## Camps HTTP2 [#http2-fields]
+### Camps HTTP2 [#http2-fields]
 
 Quan `version` conté `2`.
 
 Consulta [Camps HTTP2](/configuration/shared/http2/) per a més detalls.
 
-## Camps QUIC [#quic-fields]
+### Camps QUIC [#quic-fields]
 
 Quan `version` conté `3` (per defecte), els [Camps HTTP2](#http2-fields) se substitueixen pels camps QUIC.
 
 Consulta [Camps QUIC](/configuration/shared/quic/) per a més detalls.
 
-## Camps de NAT UDP [#udp-nat-fields]
+### Camps de NAT UDP [#udp-nat-fields]
 
 Consulta [Camps de NAT UDP](/configuration/shared/udp-nat/) per a més detalls.

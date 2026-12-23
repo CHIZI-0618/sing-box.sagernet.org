@@ -70,15 +70,33 @@ DERP map இல் உள்ள DERP பகுதி ஐடி.
 
 #### derp_servers
 
-snake_case புலப் பெயர்களுடன் [DERPNode](https://pkg.go.dev/tailscale.com/tailcfg#DERPNode) வடிவத்தில் தனிப்பயன் DERP சர்வர்கள்.
+தனிப்பயன் DERP சர்வர்கள்.
 
-`derp_map_url` மற்றும் `derp_region` உடன் முரண்படுகிறது.
-
-அணி மதிப்பை `__HOST__` என்ற சரமாக அமைப்பது பின்வருமாறு உள்ளமைப்பதற்குச் சமம்:
+பொருள் வடிவம்:
 
 ```json
-{ "host": __HOST__ }
+{
+  "server": "",
+  "server_port": 0,
+  "stun_port": 0,
+  "tls": {}
+}
 ```
+
+பொருள் புலங்கள்:
+
+- `server`: **அவசியம்** DERP சர்வர் முகவரி.
+- `server_port`: DERP சர்வர் போர்ட். இயல்புநிலையாக `443` பயன்படுத்தப்படும்.
+- `stun_port`: STUN சர்வர் போர்ட். இயல்புநிலையாக `3478` பயன்படுத்தப்படும்.
+- `tls`: [TLS](/configuration/shared/tls/#outbound)
+
+அணி மதிப்பை `__SERVER__` என்ற சரமாக அமைப்பது பின்வருமாறு உள்ளமைப்பதற்குச் சமம்:
+
+```json
+{ "server": __SERVER__ }
+```
+
+`derp_map_url`, `derp_region` மற்றும் `http_client` ஆகியவற்றுடன் முரண்படுகிறது.
 
 #### http_client
 

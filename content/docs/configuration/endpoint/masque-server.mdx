@@ -6,7 +6,7 @@ title: MASQUE Server
 
 `masque-server` endpoint is an IP proxying over HTTP ([RFC 9484](https://datatracker.ietf.org/doc/html/rfc9484), CONNECT-IP) server.
 
-## Structure
+### Structure
 
 ```json
 {
@@ -43,13 +43,13 @@ You can ignore the JSON Array [] tag when the content is only one item
 
 </Callout>
 
-## Listen Fields
+### Listen Fields
 
 See [Listen Fields](/configuration/shared/listen/) for details. `udp_timeout` is part of the [UDP NAT Fields](#udp-nat-fields) below.
 
-## Fields
+### Fields
 
-### version
+#### version
 
 List of HTTP versions to serve.
 
@@ -59,17 +59,17 @@ All versions are used by default.
 
 TLS is required for `3`.
 
-### users
+#### users
 
 HTTP users, verified by the `Authorization` header.
 
 No authentication required if empty.
 
-### users.address
+#### users.address
 
 List of IP prefixes within [address](#address) reserved for the user.
 
-### users.allowed_routes
+#### users.allowed_routes
 
 List of IP prefixes the user is allowed to advertise to the server.
 
@@ -77,21 +77,19 @@ Advertised routes are restricted to these prefixes, excluding the tunnel network
 
 No advertised routes are accepted by default.
 
-Prefixes must not be within [address](#address) or overlap with those of other users.
-
-### tls
+#### tls
 
 TLS configuration, see [TLS](/configuration/shared/tls/#inbound).
 
 IP proxying must be operated over TLS or QUIC. Leave it disabled only when the server is placed behind an HTTP intermediary that terminates TLS.
 
-### path
+#### path
 
 URI template path of the IP proxying resource, may contain the `target` and `ipproto` variables.
 
 `/.well-known/masque/ip/{target}/{ipproto}/` is used by default.
 
-### address
+#### address
 
 **Required**
 
@@ -99,7 +97,7 @@ List of IP prefixes of the tunnel network, at most one for each IP version.
 
 The address of the prefix is used by the server itself, other addresses in the prefix are assigned to clients.
 
-### advertise_routes
+#### advertise_routes
 
 List of IP prefixes to advertise to clients, in addition to the tunnel network.
 
@@ -107,7 +105,7 @@ Traffic from clients to other destinations is rejected.
 
 All addresses are advertised by default.
 
-### system
+#### system
 
 Use system interface.
 
@@ -115,30 +113,30 @@ Requires privilege and cannot conflict with existing system interfaces.
 
 If disabled, sing-box uses the internal network stack.
 
-### name
+#### name
 
 Custom interface name for system interface.
 
 An automatically generated `masque` interface name is used by default.
 
-### mtu
+#### mtu
 
 Tunnel MTU.
 
 `1280` will be used by default.
 
-## HTTP2 Fields
+### HTTP2 Fields
 
 When `version` contains `2`.
 
 See [HTTP2 Fields](/configuration/shared/http2/) for details.
 
-## QUIC Fields
+### QUIC Fields
 
 When `version` contains `3` (default), [HTTP2 Fields](#http2-fields) are replaced by QUIC Fields.
 
 See [QUIC Fields](/configuration/shared/quic/) for details.
 
-## UDP NAT Fields
+### UDP NAT Fields
 
 See [UDP NAT Fields](/configuration/shared/udp-nat/) for details.

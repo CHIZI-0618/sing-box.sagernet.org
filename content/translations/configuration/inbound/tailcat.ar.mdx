@@ -72,16 +72,33 @@ title: Tailcat
 
 #### derp_servers
 
-خوادم DERP مخصصة بتنسيق [DERPNode](https://pkg.go.dev/tailscale.com/tailcfg#DERPNode)، مع
-أسماء حقول بنمط snake_case.
+خوادم DERP مخصصة.
 
-يتعارض مع `derp_map_url` و`derp_region`.
-
-تعيين قيمة المصفوفة إلى السلسلة `__HOST__` يعادل الإعداد التالي:
+تنسيق الكائن:
 
 ```json
-{ "host": __HOST__ }
+{
+  "server": "",
+  "server_port": 0,
+  "stun_port": 0,
+  "tls": {}
+}
 ```
+
+حقول الكائن:
+
+- `server`: **مطلوب** عنوان خادم DERP.
+- `server_port`: منفذ خادم DERP. يُستخدم `443` افتراضيًا.
+- `stun_port`: منفذ خادم STUN. يُستخدم `3478` افتراضيًا.
+- `tls`: [TLS](/configuration/shared/tls/#outbound)
+
+تعيين قيمة المصفوفة إلى السلسلة `__SERVER__` يعادل الإعداد التالي:
+
+```json
+{ "server": __SERVER__ }
+```
+
+يتعارض مع `derp_map_url` و`derp_region` و`http_client`.
 
 #### http_client
 

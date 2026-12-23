@@ -72,16 +72,33 @@ Bercanggah dengan `derp_servers`.
 
 #### derp_servers
 
-Pelayan DERP tersuai dalam format [DERPNode](https://pkg.go.dev/tailscale.com/tailcfg#DERPNode), dengan
-nama medan snake_case.
+Pelayan DERP tersuai.
 
-Bercanggah dengan `derp_map_url` dan `derp_region`.
-
-Menetapkan nilai Array kepada rentetan `__HOST__` adalah bersamaan dengan mengkonfigurasi:
+Format objek:
 
 ```json
-{ "host": __HOST__ }
+{
+  "server": "",
+  "server_port": 0,
+  "stun_port": 0,
+  "tls": {}
+}
 ```
+
+Medan objek:
+
+- `server`: **Wajib** Alamat pelayan DERP.
+- `server_port`: Port pelayan DERP. `443` digunakan secara lalai.
+- `stun_port`: Port pelayan STUN. `3478` digunakan secara lalai.
+- `tls`: [TLS](/configuration/shared/tls/#outbound)
+
+Menetapkan nilai Array kepada rentetan `__SERVER__` adalah bersamaan dengan mengkonfigurasi:
+
+```json
+{ "server": __SERVER__ }
+```
+
+Bercanggah dengan `derp_map_url`, `derp_region` dan `http_client`.
 
 #### http_client
 

@@ -8,6 +8,7 @@ title: บันทึกการเปลี่ยนแปลง
 * เพิ่มตัวเลือก DERP แบบกำหนดเองและไดอัลเลอร์แยกสำหรับเอนด์พอยต์ Tailscale **2**
 * เพิ่มการอนุญาตเส้นทางแยกตามผู้ใช้สำหรับเซิร์ฟเวอร์ MASQUE **3**
 * เพิ่มการรองรับการยืนยันตัวตน F5 SAML สำหรับ OpenConnect **4**
+* อัปเดตตัวเลือกของไคลเอนต์ MASQUE และ Tailcat **5**
 * แก้ไขข้อบกพร่องและปรับปรุงการทำงาน
 
 **1**:
@@ -29,6 +30,12 @@ title: บันทึกการเปลี่ยนแปลง
 **4**:
 
 เอนด์พอยต์[ไคลเอนต์ OpenConnect](/configuration/endpoint/openconnect/#external_auth_disabled) ตอนนี้รองรับการยืนยันตัวตนแบบ SAML สำหรับเซิร์ฟเวอร์ F5 VPN ผ่านไคลเอนต์แบบกราฟิกของ sing-box และ `sing-box api`
+
+**5**:
+
+`capsule_include_context_id` ใน[ไคลเอนต์ MASQUE](/configuration/endpoint/masque-client/) ถูกแทนที่ด้วย [`disable_capsule_context_id`](/configuration/endpoint/masque-client/#disable_capsule_context_id)
+
+`derp_servers` ใน [Tailcat](/configuration/inbound/tailcat/#derp_servers) ตอนนี้ใช้ `server`, `server_port` และ `tls` แทน `host`, `derp_port` และ `cert_name` ส่วน `ipv4` และ `ipv6` ถูกลบออกแล้ว
 
 #### 1.14.11
 

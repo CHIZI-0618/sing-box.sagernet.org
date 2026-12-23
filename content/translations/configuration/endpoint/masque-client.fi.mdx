@@ -6,7 +6,7 @@ title: MASQUE-asiakas
 
 `masque-client`-päätepiste on IP-välityksen HTTP:n yli toteuttava asiakas ([RFC 9484](https://datatracker.ietf.org/doc/html/rfc9484), CONNECT-IP).
 
-## Rakenne [#structure]
+### Rakenne [#structure]
 
 ```json
 {
@@ -24,7 +24,7 @@ title: MASQUE-asiakas
   "disable_version_fallback": false,
   "connection_rotation_interval": "",
   "http2_connect_mode": "extended",
-  "capsule_include_context_id": true,
+  "disable_capsule_context_id": false,
   "tls": {},
   "address": [],
   "advertise_routes": [],
@@ -45,45 +45,45 @@ Voit jättää JSON-taulukon []-merkit pois, kun sisältönä on vain yksi kohde
 
 </Callout>
 
-## Kentät [#fields]
+### Kentät [#fields]
 
-### server
+#### server
 
 **Pakollinen**
 
 Palvelimen osoite.
 
-### server_port
+#### server_port
 
 **Pakollinen**
 
 Palvelimen portti.
 
-### username
+#### username
 
 Basic-valtuutuksen käyttäjänimi.
 
-### password
+#### password
 
 Basic-valtuutuksen salasana.
 
-### protocol
+#### protocol
 
 Protokollatunnus, joka lähetetään HTTP/1.1:n `Upgrade`-otsakkeessa tai HTTP/2:n ja HTTP/3:n Extended CONNECT -pyynnön `:protocol`-pseudo-otsakkeessa.
 
-Oletusarvo on `connect-ip`.
+Oletuksena käytetään arvoa `connect-ip`.
 
-### path
+#### path
 
 IP-välitysresurssin URI-mallipolku, voi sisältää muuttujat `target` ja `ipproto`.
 
 Oletuksena käytetään arvoa `/.well-known/masque/ip/{target}/{ipproto}/`.
 
-### headers
+#### headers
 
 HTTP-pyynnön lisäotsakkeet.
 
-### version
+#### version
 
 HTTP-versio.
 
@@ -93,44 +93,38 @@ Oletuksena käytetään arvoa `3`.
 
 Kun arvo on `2`, [QUIC-kentät](#quic-fields) korvataan [HTTP2-kentillä](#http2-fields).
 
-### disable_version_fallback
+#### disable_version_fallback
 
 Poista käytöstä automaattinen paluu alempaan HTTP-versioon.
 
-### connection_rotation_interval
+#### connection_rotation_interval
 
 Katso HTTP/2- ja HTTP/3-yhteyksien kierrätyksestä kohdasta [HTTP-asiakas](/configuration/shared/http-client/#connection_rotation_interval).
 
-### http2_connect_mode
+#### http2_connect_mode
 
 Valitsee HTTP/2:n CONNECT-pyynnön muodon, myös HTTP/3:sta palattaessa.
 
 - `extended` (oletus) käyttää Extended CONNECT -pyyntöä kenttien [protocol](#protocol) ja [path](#path) kanssa.
-- `plain` lähettää tavallisen CONNECT-pyynnön isäntään ja porttiin. Se jättää pois kentät `:protocol`, `:scheme` ja `:path` eikä lisää `Capsule-Protocol`-otsaketta.
-  Käytä kenttää [headers](#headers) palvelimen vaatimille otsakkeille.
+- `plain` käyttää tavallista CONNECT-pyyntöä.
 
-### capsule_include_context_id
+#### disable_capsule_context_id
 
-Sisällytä Context ID 0 ennen jokaista IP-pakettia DATAGRAM-kapseleissa. Oletuksena käytössä.
+Älä sisällytä Context ID:tä DATAGRAM-kapseleihin.
 
-Poista tämä asetus käytöstä palvelimilla, jotka lähettävät ja vastaanottavat raakoja IP-paketteja DATAGRAM-kapseleissa.
-Natiivit HTTP/3-datagrammit sisältävät aina Context ID:n.
-
-### tls
+#### tls
 
 TLS-määritykset, katso [TLS](/configuration/shared/tls/#outbound).
 
 Pakollinen HTTP/3:lle.
 
-### address
+#### address
 
-Staattiset paikalliset tunneliosoitteet CIDR-merkinnällä, esimerkiksi `192.0.2.2/32` ja `2001:db8::2/128`.
+Luettelo liitännälle määritettävistä IP-etuliitteistä.
 
-Jos kenttä on tyhjä, asiakas pyytää osoitteet palvelimelta.
-Kun kenttä on määritetty, asiakas käyttää näitä osoitteita jokaisessa yhteydessä ja ohittaa palvelimen osoitemääritykset.
-Asiakas hyväksyy näihin etuliitteisiin osoitetut paketit [advertise_routes](#advertise_routes)-kentän lisäksi.
+Jos kenttä on tyhjä, ne pyydetään palvelimelta.
 
-### advertise_routes
+#### advertise_routes
 
 Luettelo palvelimelle mainostettavista IP-etuliitteistä.
 
@@ -138,7 +132,7 @@ Palvelin reitittää hyväksyttyjen etuliitteiden liikenteen tähän päätepist
 
 sing-box-palvelimet hyväksyvät vain etuliitteet, jotka [users.allowed_routes](/configuration/endpoint/masque-server/#usersallowed_routes) sallii.
 
-### system
+#### system
 
 Käytä järjestelmän liitäntää.
 
@@ -146,38 +140,38 @@ Vaatii käyttöoikeudet, eikä se saa olla ristiriidassa olemassa olevien järje
 
 Jos tämä ei ole käytössä, sing-box käyttää sisäistä verkkopinoa.
 
-### name
+#### name
 
 Järjestelmäliitännän mukautettu nimi.
 
 Oletuksena käytetään automaattisesti luotua `masque`-liitännän nimeä.
 
-### mtu
+#### mtu
 
 Tunnelin MTU.
 
 Oletuksena käytetään arvoa `1280`.
 
-### on_demand
+#### on_demand
 
 Salli päätepisteen yhteyden katkaiseminen tarvittaessa.
 
-## HTTP2-kentät [#http2-fields]
+### HTTP2-kentät [#http2-fields]
 
 Kun `version` on `2`.
 
 Katso lisätietoja kohdasta [HTTP2-kentät](/configuration/shared/http2/).
 
-## QUIC-kentät [#quic-fields]
+### QUIC-kentät [#quic-fields]
 
 Kun `version` on `3` (oletus).
 
 Katso lisätietoja kohdasta [QUIC-kentät](/configuration/shared/quic/).
 
-## UDP NAT -kentät [#udp-nat-fields]
+### UDP NAT -kentät [#udp-nat-fields]
 
 Katso lisätietoja kohdasta [UDP NAT -kentät](/configuration/shared/udp-nat/).
 
-## Dial-kentät [#dial-fields]
+### Dial-kentät [#dial-fields]
 
 Katso lisätietoja kohdasta [Dial-kentät](/configuration/shared/dial/).

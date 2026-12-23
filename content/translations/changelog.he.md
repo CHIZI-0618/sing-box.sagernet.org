@@ -8,6 +8,7 @@ title: יומן שינויים
 * הוספת אפשרויות DERP מותאמות אישית ואפשרויות dialer נפרדות לנקודת הקצה Tailscale **2**
 * הוספת הרשאת נתיבים לכל משתמש בשרת MASQUE **3**
 * הוספת תמיכה באימות F5 SAML עבור OpenConnect **4**
+* עדכון אפשרויות לקוח MASQUE ו-Tailcat **5**
 * תיקונים ושיפורים
 
 **1**:
@@ -29,6 +30,12 @@ title: יומן שינויים
 **4**:
 
 נקודת הקצה [לקוח OpenConnect](/configuration/endpoint/openconnect/#external_auth_disabled) תומכת כעת באימות SAML עבור שרתי F5 VPN באמצעות הלקוחות הגרפיים של sing-box ו-`sing-box api`.
+
+**5**:
+
+האפשרות `capsule_include_context_id` ב[לקוח MASQUE](/configuration/endpoint/masque-client/) הוחלפה ב-[`disable_capsule_context_id`](/configuration/endpoint/masque-client/#disable_capsule_context_id).
+
+האפשרות `derp_servers` ב-[Tailcat](/configuration/inbound/tailcat/#derp_servers) משתמשת כעת ב-`server`, `server_port` ו-`tls` במקום `host`, `derp_port` ו-`cert_name`. האפשרויות `ipv4` ו-`ipv6` הוסרו.
 
 #### 1.14.11
 

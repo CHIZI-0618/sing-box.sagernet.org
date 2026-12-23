@@ -332,6 +332,8 @@ Golangの内部の優先順位に従ってこのリストから選択されま�
 
 PEM形式のサーバ証明書チェーンの行配列。
 
+インバウンドでは`certificate_path`と競合します。
+
 #### certificate_path
 
 <Callout type="info">
@@ -341,6 +343,8 @@ PEM形式のサーバ証明書チェーンの行配列。
 </Callout>
 
 PEM形式のサーバ証明書チェーンのパス。
+
+インバウンドでは`certificate`と競合します。
 
 #### certificate_sha256
 
@@ -408,6 +412,8 @@ PEM形式のクライアント秘密鍵のパス。
 
 PEM形式のサーバ秘密鍵の行配列。
 
+`key_path`と競合します。
+
 #### key_path
 
 **サーバのみ**
@@ -419,6 +425,8 @@ PEM形式のサーバ秘密鍵の行配列。
 </Callout>
 
 PEM形式のサーバ秘密鍵のパス。
+
+`key`と競合します。
 
 #### client_authentication
 
@@ -443,6 +451,8 @@ PEM形式のサーバ秘密鍵のパス。
 
 PEM形式のクライアント証明書チェーンの行配列。
 
+`client_certificate_path`と競合します。
+
 #### client_certificate_path
 
 **サーバのみ**
@@ -454,6 +464,8 @@ PEM形式のクライアント証明書チェーンの行配列。
 </Callout>
 
 PEM形式のクライアント証明書チェーンのパスのリスト。
+
+`client_certificate`と競合します。
 
 #### client_certificate_sha256
 
@@ -635,6 +647,8 @@ falseの場合、レイテンシを改善するためにTLSレコードのサイ
 
 PEM形式のECH鍵の行配列。
 
+`ech.key_path`と競合します。
+
 #### key_path
 
 **サーバのみ**
@@ -646,6 +660,8 @@ PEM形式のECH鍵の行配列。
 </Callout>
 
 PEM形式のECH鍵のパス。
+
+`ech.key`と競合します。
 
 #### config
 

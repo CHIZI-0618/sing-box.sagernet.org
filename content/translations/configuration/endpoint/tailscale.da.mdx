@@ -154,8 +154,6 @@ Eksempel: `["tag:server"]`
 
 [Dial-felter](/configuration/shared/dial/), der bruges til at oprette forbindelse til DERP-servere.
 
-`detour` kræver `derp_region` eller `derp_servers`.
-
 #### derp_region
 
 <Callout type="info" title="Siden sing-box 1.15.0" />
@@ -172,9 +170,33 @@ Konflikt med `derp_servers` og `disable_control_derp_servers`.
 
 Tilpassede DERP-servere, der bruges som hjemmeregion.
 
-Se [derp_servers](/configuration/inbound/tailcat/#derp_servers) i Tailcat-inbound for strukturen.
+Objektformat:
+
+```json
+{
+  "server": "",
+  "server_port": 0,
+  "stun_port": 0,
+  "tls": {}
+}
+```
+
+Objektfelter:
+
+- `server`: **Påkrævet** DERP-serveradresse.
+- `server_port`: DERP-serverport. `443` bruges som standard.
+- `stun_port`: STUN-serverport. `3478` bruges som standard.
+- `tls`: [TLS](/configuration/shared/tls/#outbound)
+
+At angive en arrayværdi som strengen `__SERVER__` svarer til at konfigurere:
+
+```json
+{ "server": __SERVER__ }
+```
 
 Andre noder kan kun nå denne node via DERP, hvis de har de samme servere konfigureret.
+
+Konflikt med `derp_region`.
 
 #### disable_control_derp_servers
 
@@ -187,8 +209,6 @@ Ignorer de DERP-regioner, som koordineringsserveren leverer.
 <Callout type="info" title="Siden sing-box 1.15.0" />
 
 [Dial-felter](/configuration/shared/dial/), der bruges til direkte forbindelser til andre noder.
-
-`detour` er i konflikt med `listen_port` og `relay_server_port`.
 
 #### listen_port
 
@@ -282,7 +302,7 @@ Relative stier opløses i forhold til arbejdsmappen ligesom [state_directory](#s
 
 <Callout type="info" title="Siden sing-box 1.15.0" />
 
-Tillad, at slutpunktet afbrydes efter behov.
+Tillad, at slutpunktet afbrydes, når det er nødvendigt.
 
 ### Dial-felter [#dial-fields]
 

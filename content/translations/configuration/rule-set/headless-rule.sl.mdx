@@ -156,7 +156,7 @@ in staro postavko pravila DNS `rule_set_ip_cidr_accept_empty`.
 
 </Callout>
 
-Vrsta poizvedbe DNS. Vrednosti so lahko cela števila ali nizi imen vrst.
+Vrsta poizvedbe DNS. Vrednosti so lahko cela števila ali nizi z imeni vrst.
 
 #### network
 
@@ -164,23 +164,23 @@ Vrsta poizvedbe DNS. Vrednosti so lahko cela števila ali nizi imen vrst.
 
 #### domain
 
-Ujema se s celotno domeno.
+Ujemanje s celotno domeno.
 
 #### domain_suffix
 
-Ujema se s pripono domene.
+Ujemanje s pripono domene.
 
 #### domain_keyword
 
-Ujema se z domeno po ključni besedi.
+Ujemanje z domeno po ključni besedi.
 
 #### domain_regex
 
-Ujema se z domeno z regularnim izrazom.
+Ujemanje z domeno po regularnem izrazu.
 
 #### source_ip_cidr
 
-Ujema se z izvornim IP CIDR.
+Ujemanje z izvornim IP CIDR.
 
 #### ip_cidr
 
@@ -190,23 +190,23 @@ Ujema se z izvornim IP CIDR.
 
 </Callout>
 
-Ujema se z IP CIDR.
+Ujemanje z IP CIDR.
 
 #### source_port
 
-Ujema se z izvornimi vrati.
+Ujemanje z izvornimi vrati.
 
 #### source_port_range
 
-Ujema se z razponom izvornih vrat.
+Ujemanje z obsegom izvornih vrat.
 
 #### port
 
-Ujema se z vrati.
+Ujemanje z vrati.
 
 #### port_range
 
-Ujema se z razponom vrat.
+Ujemanje z obsegom vrat.
 
 #### process_name
 
@@ -216,7 +216,7 @@ Podprto samo v sistemih Linux, Windows in macOS.
 
 </Callout>
 
-Ujema se z imenom procesa.
+Ujemanje z imenom procesa.
 
 #### process_path
 
@@ -226,7 +226,7 @@ Podprto samo v sistemih Linux, Windows in macOS.
 
 </Callout>
 
-Ujema se s potjo procesa.
+Ujemanje s potjo procesa.
 
 #### process_path_regex
 
@@ -236,17 +236,17 @@ Podprto samo v sistemih Linux, Windows in macOS.
 
 </Callout>
 
-Ujema se s potjo procesa z regularnim izrazom.
+Ujemanje s potjo procesa po regularnem izrazu.
 
 #### package_name
 
-Ujema se z imenom paketa Android.
+Ujemanje z imenom paketa za Android.
 
 #### package_name_regex
 
 <Callout type="info" title="Od različice sing-box 1.14.0" />
 
-Ujema se z imenom paketa Android z regularnim izrazom.
+Ujemanje z imenom paketa za Android po regularnem izrazu.
 
 #### network_type
 
@@ -256,7 +256,7 @@ Podprto samo v grafičnih odjemalcih za Android in platforme Apple.
 
 </Callout>
 
-Ujema se z vrsto omrežja.
+Ujemanje z vrsto omrežja.
 
 Razpoložljive vrednosti: `wifi`, `cellular`, `ethernet` in `other`.
 
@@ -268,7 +268,7 @@ Podprto samo v grafičnih odjemalcih za Android in platforme Apple.
 
 </Callout>
 
-Ujema se, če se omrežje šteje za merjeno (v sistemu Android) ali dražje,
+Ujema se, če se omrežje šteje za omrežje z omejenim prenosom podatkov (v Androidu) ali za drago,
 na primer mobilno omrežje ali osebna dostopna točka (na platformah Apple).
 
 #### network_is_constrained
@@ -289,7 +289,7 @@ Podprto samo v grafičnih odjemalcih za Android in platforme Apple.
 
 </Callout>
 
-Ujema se z naslovom omrežnega vmesnika (enake vrednosti kot za `network_type`).
+Ujemanje z naslovom omrežnega vmesnika (enake vrednosti kot `network_type`).
 
 #### default_interface_address
 
@@ -299,7 +299,7 @@ Podprto samo v sistemih Linux, Windows in macOS.
 
 </Callout>
 
-Ujema se z naslovom privzetega vmesnika.
+Ujemanje z naslovom privzetega vmesnika.
 
 #### wifi_ssid
 
@@ -309,7 +309,7 @@ Podprto samo v grafičnih odjemalcih za Android in platforme Apple.
 
 </Callout>
 
-Ujema se z Wi-Fi SSID.
+Ujemanje s SSID omrežja WiFi.
 
 #### wifi_bssid
 
@@ -319,7 +319,7 @@ Podprto samo v grafičnih odjemalcih za Android in platforme Apple.
 
 </Callout>
 
-Ujema se z Wi-Fi BSSID.
+Ujemanje z BSSID omrežja WiFi.
 
 #### invert
 

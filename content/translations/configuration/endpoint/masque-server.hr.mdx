@@ -6,7 +6,7 @@ title: MASQUE poslužitelj
 
 Krajnja točka `masque-server` je poslužitelj za IP proxy preko HTTP-a ([RFC 9484](https://datatracker.ietf.org/doc/html/rfc9484), CONNECT-IP).
 
-## Struktura
+### Struktura
 
 ```json
 {
@@ -43,13 +43,13 @@ Oznaku JSON polja [] možete izostaviti kada sadržaj ima samo jednu stavku
 
 </Callout>
 
-## Polja za osluškivanje
+### Polja za osluškivanje
 
 Pojedinosti potražite u [Polja za osluškivanje](/configuration/shared/listen/). `udp_timeout` dio je [polja za UDP NAT](#udp-nat-fields) u nastavku.
 
-## Polja
+### Polja
 
-### version
+#### version
 
 Popis verzija HTTP-a koje se poslužuju.
 
@@ -59,17 +59,17 @@ Zadano se koriste sve verzije.
 
 Za `3` potreban je TLS.
 
-### users
+#### users
 
 HTTP korisnici, provjeravaju se putem zaglavlja `Authorization`.
 
-Ako je prazno, autentifikacija nije potrebna.
+Ako je prazno, provjera autentičnosti nije potrebna.
 
-### users.address
+#### users.address
 
 Popis IP prefiksa unutar [address](#address) rezerviranih za korisnika.
 
-### users.allowed_routes
+#### users.allowed_routes
 
 Popis IP prefiksa koje korisnik smije oglašavati poslužitelju.
 
@@ -77,21 +77,19 @@ Oglašene rute ograničene su na te prefikse, uz izuzetak mreže tunela.
 
 Prema zadanim postavkama ne prihvaća se nijedna oglašena ruta.
 
-Prefiksi ne smiju biti unutar [address](#address) niti se preklapati s prefiksima drugih korisnika.
-
-### tls
+#### tls
 
 TLS konfiguracija, pogledajte [TLS](/configuration/shared/tls/#inbound).
 
 IP proxy mora raditi preko TLS-a ili QUIC-a. Ostavite ga onemogućenim samo kada je poslužitelj iza HTTP posrednika koji završava TLS.
 
-### path
+#### path
 
 Putanja URI predloška resursa za IP proxy; može sadržavati varijable `target` i `ipproto`.
 
 Zadano se koristi `/.well-known/masque/ip/{target}/{ipproto}/`.
 
-### address
+#### address
 
 **Obavezno**
 
@@ -99,7 +97,7 @@ Popis IP prefiksa mreže tunela, najviše jedan za svaku verziju IP-a.
 
 Adresu prefiksa koristi sam poslužitelj, a ostale adrese u prefiksu dodjeljuju se klijentima.
 
-### advertise_routes
+#### advertise_routes
 
 Popis IP prefiksa koji se oglašavaju klijentima uz mrežu tunela.
 
@@ -107,7 +105,7 @@ Promet klijenata prema drugim odredištima se odbija.
 
 Zadano se oglašavaju sve adrese.
 
-### system
+#### system
 
 Koristi sustavsko sučelje.
 
@@ -115,30 +113,30 @@ Zahtijeva privilegije i ne smije biti u sukobu s postojećim sustavskim sučelji
 
 Ako je onemogućeno, sing-box koristi interni mrežni stog.
 
-### name
+#### name
 
 Prilagođeni naziv sustavskog sučelja.
 
 Zadano se koristi automatski generirani naziv sučelja `masque`.
 
-### mtu
+#### mtu
 
 MTU tunela.
 
 Zadano se koristi `1280`.
 
-## Polja za HTTP2 [#http2-fields]
+### Polja za HTTP2 [#http2-fields]
 
 Kada `version` sadrži `2`.
 
 Pojedinosti potražite u [Polja za HTTP2](/configuration/shared/http2/).
 
-## Polja za QUIC [#quic-fields]
+### Polja za QUIC [#quic-fields]
 
 Kada `version` sadrži `3` (zadano), [polja za HTTP2](#http2-fields) zamjenjuju se poljima za QUIC.
 
 Pojedinosti potražite u [Polja za QUIC](/configuration/shared/quic/).
 
-## Polja za UDP NAT [#udp-nat-fields]
+### Polja za UDP NAT [#udp-nat-fields]
 
 Pojedinosti potražite u [Polja za UDP NAT](/configuration/shared/udp-nat/).

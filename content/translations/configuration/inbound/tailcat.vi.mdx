@@ -72,16 +72,33 @@ Xung đột với `derp_servers`.
 
 #### derp_servers
 
-Các máy chủ DERP tùy chỉnh theo định dạng [DERPNode](https://pkg.go.dev/tailscale.com/tailcfg#DERPNode), với
-tên trường dạng snake_case.
+Các máy chủ DERP tùy chỉnh.
 
-Xung đột với `derp_map_url` và `derp_region`.
-
-Đặt giá trị mảng thành một chuỗi `__HOST__` tương đương với việc cấu hình:
+Định dạng đối tượng:
 
 ```json
-{ "host": __HOST__ }
+{
+  "server": "",
+  "server_port": 0,
+  "stun_port": 0,
+  "tls": {}
+}
 ```
+
+Các trường đối tượng:
+
+- `server`: **Bắt buộc** Địa chỉ máy chủ DERP.
+- `server_port`: Cổng máy chủ DERP. Mặc định sử dụng `443`.
+- `stun_port`: Cổng máy chủ STUN. Mặc định sử dụng `3478`.
+- `tls`: [TLS](/configuration/shared/tls/#outbound)
+
+Đặt giá trị mảng thành một chuỗi `__SERVER__` tương đương với việc cấu hình:
+
+```json
+{ "server": __SERVER__ }
+```
+
+Xung đột với `derp_map_url`, `derp_region` và `http_client`.
 
 #### http_client
 

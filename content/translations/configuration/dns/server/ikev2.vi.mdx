@@ -31,23 +31,15 @@ title: IKEv2
 
 Tag của [Điểm cuối máy khách IKEv2](/configuration/endpoint/ikev2-client/).
 
-Mỗi điểm cuối máy khách chỉ có thể được một máy chủ DNS IKEv2 sử dụng.
-
-Truy vấn DNS được gửi qua điểm cuối đến các máy chủ DNS do máy chủ IKEv2 đẩy xuống. Các truy vấn thuộc các tên miền split DNS được đẩy xuống ([RFC 8598](https://datatracker.ietf.org/doc/html/rfc8598)) luôn sử dụng chúng.
-
-Các cài đặt DNS được đẩy xuống không được cài vào hệ điều hành.
+Truy vấn DNS được gửi qua điểm cuối tới các máy chủ DNS do máy chủ IKEv2 đẩy xuống. Các truy vấn thuộc các tên miền split DNS được đẩy xuống luôn sử dụng các máy chủ này.
 
 #### accept_default_resolvers
 
-Sử dụng các máy chủ DNS được đẩy xuống làm bộ phân giải mặc định khi không có tên miền split DNS nào được đẩy xuống.
-
-Ngược lại, các truy vấn nằm ngoài các tên miền split DNS được đẩy xuống sẽ trả về `NXDOMAIN`.
+Sử dụng các máy chủ DNS của VPN cho các truy vấn nằm ngoài các tên miền tìm kiếm được quảng bá.
 
 #### accept_search_domain
 
-Khi bật, các tên miền split DNS được đẩy xuống cũng được dùng làm tên miền tìm kiếm: các truy vấn một nhãn (ví dụ `intranet`) sẽ được thử lại với từng tên miền cho đến khi phân giải được.
-
-Nếu mọi lần mở rộng đều trả về `NXDOMAIN`, truy vấn một nhãn ban đầu sẽ tuân theo hành vi bộ phân giải mặc định thông thường.
+Thử lần lượt từng tên miền tìm kiếm được quảng bá khi phân giải tên một nhãn.
 
 ### Ví dụ
 

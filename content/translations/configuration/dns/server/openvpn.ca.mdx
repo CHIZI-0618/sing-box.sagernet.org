@@ -37,15 +37,11 @@ S’admeten tant les opcions `dns` modernes com les opcions antigues `dhcp-optio
 
 #### accept_default_resolvers
 
-Utilitza els resolutors rebuts per a consultes que no coincideixin amb cap sufix rebut de `resolve-domains`, `DOMAIN-ROUTE` o domini de cerca.
-
-Quan està desactivat, les consultes sense coincidència retornen `NXDOMAIN`.
+Utilitza els servidors DNS de la VPN per a consultes fora dels dominis de cerca anunciats.
 
 #### accept_search_domain
 
-Quan s’activa i hi ha dominis de cerca rebuts disponibles, les consultes d’una sola etiqueta (per exemple, `intranet`) es tornen a provar amb cada domini de cerca fins que alguna es resolgui.
-
-Si no hi ha cap domini de cerca disponible, la consulta original d’una sola etiqueta segueix el comportament normal del resolutor per defecte.
+En resoldre un nom d’una sola etiqueta, prova en ordre cada domini de cerca anunciat.
 
 ### Exemple [#example]
 

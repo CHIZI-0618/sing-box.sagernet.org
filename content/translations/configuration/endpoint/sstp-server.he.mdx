@@ -6,7 +6,7 @@ title: שרת SSTP
 
 נקודת הקצה ‏`sstp-server` היא שרת [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/).
 
-## מבנה [#structure]
+### מבנה [#structure]
 
 ```json
 {
@@ -46,84 +46,98 @@ title: שרת SSTP
 }
 ```
 
-## שדות האזנה [#listen-fields]
+### שדות האזנה [#listen-fields]
 
 לפרטים ראו [שדות האזנה](/configuration/shared/listen/).
 
-‏`listen_port` הוא פורט ה־TCP של SSTP. ברירת המחדל היא `443`.
+‏`listen_port` הוא פורט ה-TCP של SSTP. ברירת המחדל היא `443`.
 
-## שדות [#fields]
+### שדות [#fields]
 
-### tls
+#### tls
 
 **חובה**
 
 תצורת TLS, ראו [TLS](/configuration/shared/tls/#inbound).
 
-‏EAP-TLS ו־PEAP משתמשים באותה תעודת שרת כמו SSTP.
+‏EAP-TLS ו-PEAP משתמשים באותה תעודת שרת כמו SSTP.
 
-### address
+#### address
 
 **חובה**
 
-כתובות המנהרה עם אורכי הקידומות. השרת משתמש בכל כתובת שצוינה ומקצה ללקוחות כתובות מתוך שאר הכתובות בקידומת.
+רשימת קידומות IP של רשת המנהרה.
 
-### users
+כתובת הקידומת משמשת את השרת עצמו, וכתובות אחרות בקידומת מוקצות ללקוחות.
+
+#### users
 
 שמות משתמש וסיסמאות לאימות PPP. כלל הניתוב [auth_user](/configuration/route/rule/#auth_user) יכול להשתמש בשם המשתמש שאומת.
 
-### users.address
+#### users.address
 
 רשימת קידומות IP בתוך [address](#address) השמורות למשתמש.
 
-### auth_methods
+#### auth_methods
 
 [שיטות אימות PPP](/configuration/endpoint/sstp-client/#auth_methods) לפי סדר העדיפות.
 
 כדי לדרוש אימות PPP, יש להגדיר את [users](#users) או את [eap_tls](#eap_tls).
 
-### eap_tls
+#### eap_tls
 
-#### client_certificate, client_certificate_path
+קבלת לקוחות המאומתים באמצעות EAP-TLS.
 
-תעודות CA מהימנות לאימות לקוח ב־EAP-TLS בתבנית PEM או נתיבים לקובצי PEM.
+נדרש `eap_tls.client_certificate` או `eap_tls.client_certificate_path`.
 
-חובה כאשר `eap_tls` מוגדר.
+#### eap_tls.client_certificate
 
-### mppe
+מערך שורות של תעודות CA מהימנות לאימות תעודות לקוח, בפורמט PEM.
+
+#### eap_tls.client_certificate_path
+
+רשימת נתיבים לתעודות CA מהימנות לאימות תעודות לקוח, בפורמט PEM.
+
+#### mppe
 
 בקשת הצפנה מנקודה לנקודה של Microsoft ‏(MPPE) במהלך המשא ומתן של PPP.
 
-### advertise_routes
+#### advertise_routes
 
-רשימת קידומות IP לפרסום ללקוחות באמצעות נתיבים סטטיים ללא מחלקות של DHCPv4 והודעות נתב IPv6.
+רשימת קידומות IP לפרסום ללקוחות.
 
-### dns
+#### dns
 
-כתובות שרתי DNS לפרסום ללקוחות.
+כתובות שרתי DNS לדחיפה ללקוחות.
 
-### search_domains
+#### search_domains
 
-תחומי חיפוש DNS לפרסום ללקוחות.
+דומייני חיפוש DNS לדחיפה ללקוחות.
 
-### wins
+#### wins
 
-כתובות IPv4 של שרתי Windows Internet Name Service ‏(WINS) לפרסום ללקוחות.
+כתובות IPv4 של שרתי Windows Internet Name Service ‏(WINS) לדחיפה ללקוחות.
 
-### system
+#### system
 
 שימוש בממשק מערכת.
 
-נדרשות הרשאות מיוחדות.
+דורש הרשאות מוגברות ואינו יכול להתנגש עם ממשקי מערכת קיימים.
 
-### name
+אם מושבת, sing-box משתמש במחסנית הרשת הפנימית.
+
+#### name
 
 שם ממשק מותאם אישית עבור ממשק המערכת.
 
-### mtu
+כברירת מחדל נעשה שימוש בשם ממשק `sstp` שנוצר אוטומטית.
 
-הגודל המרבי של מטען ה־PPP בבתים.
+#### mtu
 
-## שדות UDP NAT [#udp-nat-fields]
+‏MTU של המנהרה.
+
+כברירת מחדל נעשה שימוש ב-`1500`.
+
+### שדות UDP NAT [#udp-nat-fields]
 
 לפרטים ראו [שדות UDP NAT](/configuration/shared/udp-nat/).

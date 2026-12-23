@@ -6,7 +6,7 @@ title: Servidor MASQUE
 
 O endpoint `masque-server` é um servidor de proxy IP sobre HTTP ([RFC 9484](https://datatracker.ietf.org/doc/html/rfc9484), CONNECT-IP).
 
-## Estrutura
+### Estrutura
 
 ```json
 {
@@ -43,13 +43,13 @@ Você pode omitir os colchetes de array JSON [] quando o conteúdo tiver apenas 
 
 </Callout>
 
-## Campos de escuta
+### Campos de escuta
 
 Consulte [Campos de escuta](/configuration/shared/listen/) para mais detalhes. `udp_timeout` faz parte dos [campos de UDP NAT](#udp-nat-fields) abaixo.
 
-## Campos
+### Campos
 
-### version
+#### version
 
 Lista de versões do HTTP a serem servidas.
 
@@ -59,17 +59,17 @@ Todas as versões são usadas por padrão.
 
 `3` requer TLS.
 
-### users
+#### users
 
 Usuários HTTP, verificados pelo cabeçalho `Authorization`.
 
 Se estiver vazio, nenhuma autenticação será exigida.
 
-### users.address
+#### users.address
 
 Lista de prefixos IP dentro de [address](#address) reservados para o usuário.
 
-### users.allowed_routes
+#### users.allowed_routes
 
 Lista de prefixos IP que o usuário tem permissão para anunciar ao servidor.
 
@@ -77,21 +77,19 @@ As rotas anunciadas são limitadas a esses prefixos, excluindo a rede do túnel.
 
 Por padrão, nenhuma rota anunciada é aceita.
 
-Os prefixos não podem estar dentro de [address](#address) nem se sobrepor aos de outros usuários.
-
-### tls
+#### tls
 
 Configuração de TLS; consulte [TLS](/configuration/shared/tls/#inbound).
 
 O proxy IP deve operar sobre TLS ou QUIC. Deixe-o desativado apenas quando o servidor estiver atrás de um intermediário HTTP que termine o TLS.
 
-### path
+#### path
 
 Caminho de modelo de URI do recurso de proxy IP; pode conter as variáveis `target` e `ipproto`.
 
 `/.well-known/masque/ip/{target}/{ipproto}/` é usado por padrão.
 
-### address
+#### address
 
 **Obrigatório**
 
@@ -99,7 +97,7 @@ Lista de prefixos IP da rede do túnel, no máximo um por versão de IP.
 
 O endereço do prefixo é usado pelo próprio servidor; os outros endereços do prefixo são atribuídos aos clientes.
 
-### advertise_routes
+#### advertise_routes
 
 Lista de prefixos IP a anunciar aos clientes, além da rede do túnel.
 
@@ -107,38 +105,38 @@ O tráfego dos clientes para outros destinos é rejeitado.
 
 Por padrão, todos os endereços são anunciados.
 
-### system
+#### system
 
 Usa a interface do sistema.
 
-Requer privilégios e não pode conflitar com as interfaces do sistema existentes.
+Requer privilégios e não pode conflitar com interfaces do sistema existentes.
 
 Se desativado, o sing-box usa a pilha de rede interna.
 
-### name
+#### name
 
 Nome personalizado da interface do sistema.
 
 Por padrão, é usado um nome de interface `masque` gerado automaticamente.
 
-### mtu
+#### mtu
 
 MTU do túnel.
 
 `1280` é usado por padrão.
 
-## Campos do HTTP2 [#http2-fields]
+### Campos do HTTP2 [#http2-fields]
 
 Quando `version` contém `2`.
 
 Consulte [Campos do HTTP2](/configuration/shared/http2/) para mais detalhes.
 
-## Campos do QUIC
+### Campos do QUIC
 
 Quando `version` contém `3` (padrão), os [campos do HTTP2](#http2-fields) são substituídos pelos campos do QUIC.
 
 Consulte [Campos do QUIC](/configuration/shared/quic/) para mais detalhes.
 
-## Campos de UDP NAT [#udp-nat-fields]
+### Campos de UDP NAT [#udp-nat-fields]
 
 Consulte [Campos de UDP NAT](/configuration/shared/udp-nat/) para mais detalhes.

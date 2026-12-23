@@ -6,7 +6,7 @@ title: IKEv2 klijent
 
 Krajnja točka `ikev2-client` je IKEv2/IPsec ([RFC 7296](https://datatracker.ietf.org/doc/html/rfc7296)) klijent.
 
-## Struktura
+### Struktura
 
 ```json
 {
@@ -56,45 +56,51 @@ Krajnja točka `ikev2-client` je IKEv2/IPsec ([RFC 7296](https://datatracker.iet
 }
 ```
 
-## Polja
+### Polja
 
-### server
+#### server
 
 **Obavezno**
 
 Adresa poslužitelja.
 
-### server_port
+#### server_port
 
-Početni port za odabrani prijenos. Zadano je `500` za `udp` i `4500` za `udp_encapsulation` i `tcp`.
+Port poslužitelja.
 
-### transport
+Zadano se koristi `500`, odnosno `4500` ako je `transport` postavljen na `udp_encapsulation` ili `tcp`.
+
+#### transport
 
 | Vrijednost          | Ponašanje |
 |---------------------|----------|
-| `udp`               | Započinje na `server_port`, zatim prelazi na `nat_traversal_port` ([RFC 3948](https://datatracker.ietf.org/doc/html/rfc3948)). |
+| `udp`               | Započinje na `server_port`, zatim prelazi na `nat_traversal_port`. |
 | `udp_encapsulation` | Koristi UDP enkapsulaciju na `server_port` od prve poruke. |
-| `tcp`               | Koristi TCP enkapsulaciju na `server_port` ([RFC 9329](https://datatracker.ietf.org/doc/html/rfc9329)). |
+| `tcp`               | Koristi TCP enkapsulaciju na `server_port`. |
 
-Zadano je `udp`.
+Zadano se koristi `udp`.
 
-### nat_traversal_port
+#### nat_traversal_port
 
-UDP port za NAT traversal. Dostupno samo s `udp`. Zadano je `4500`.
+UDP port za NAT traversal.
 
-Ako je postavljen na isti port kao `server_port`, UDP enkapsulacija počinje od prve poruke.
+Dostupno samo kada je `transport` postavljen na `udp`.
 
-### tcp_fallback
+Zadano se koristi `4500`.
+
+#### tcp_fallback
 
 Ponovni pokušaj preko TCP-a ako prijenos `udp` ili `udp_encapsulation` ne uspije tijekom uspostave veze.
 
 Zadano je onemogućeno.
 
-### tcp_fallback_port
+#### tcp_fallback_port
 
-TCP port koji se koristi kada je `tcp_fallback` omogućeno. Zadano je `4500`.
+TCP port koji se koristi kada je `tcp_fallback` omogućeno.
 
-### local_id
+Zadano se koristi `4500`.
+
+#### local_id
 
 IKE identitet klijenta.
 
@@ -109,19 +115,17 @@ IKE identitet klijenta.
 
 Razlikovno ime piše se redoslijedom subjekta certifikata, kako ga ispisuje `openssl x509 -subject`, na primjer `dn:C=US, O=Example, CN=client`.
 
-Zadano je identitet certifikata za autentifikaciju certifikatom, EAP identitet za EAP-TLS, `username` za EAP-MSCHAPv2 i nasumični ID ključa za unaprijed dijeljeni ključ.
+Zadano se identitet odabire automatski.
 
-Pri autentifikaciji certifikatom mora odgovarati certifikatu.
-
-### remote_id
+#### remote_id
 
 IKE identitet poslužitelja, u istom formatu kao `local_id`.
 
-Kada je postavljeno, poslužitelj se mora autentificirati tim identitetom.
+Kada je postavljeno, poslužitelj se mora autentificirati tim identitetom ili certifikatom koji je za njega valjan.
 
 Prema zadanim postavkama certifikat poslužitelja mora biti valjan za `server`.
 
-### certificate
+#### certificate
 
 Polje redaka pouzdanih CA certifikata za provjeru certifikata poslužitelja, u formatu PEM.
 
@@ -129,11 +133,11 @@ Ako je prazno, koriste se pouzdani CA certifikati konfigurirani u [Certifikat](/
 
 Certifikat poslužitelja ne provjerava se kod unaprijed dijeljenog ključa.
 
-### certificate_path
+#### certificate_path
 
 Putanja do pouzdanih CA certifikata za provjeru certifikata poslužitelja, u formatu PEM.
 
-### pre_shared_key
+#### pre_shared_key
 
 Autentifikacija unaprijed dijeljenim ključem.
 
@@ -141,142 +145,143 @@ Poslužitelj se autentificira istim ključem.
 
 Mora biti postavljeno točno jedno od `pre_shared_key`, `username`, `client_certificate` ili `client_certificate_path` te `eap_tls`.
 
-### username
+#### username
 
 Korisničko ime za EAP-MSCHAPv2.
 
-### password
+#### password
 
 Lozinka za EAP-MSCHAPv2.
 
-### client_certificate
+#### client_certificate
 
 Polje redaka lanca klijentskog certifikata za IKEv2 autentifikaciju certifikatom, u formatu PEM.
 
-### client_certificate_path
+#### client_certificate_path
 
 Putanja do lanca klijentskog certifikata za IKEv2 autentifikaciju certifikatom, u formatu PEM.
 
-### client_key
+#### client_key
 
 Polje redaka privatnog ključa klijenta za IKEv2 autentifikaciju certifikatom, u formatu PEM.
 
-### client_key_path
+#### client_key_path
 
 Putanja do privatnog ključa klijenta za IKEv2 autentifikaciju certifikatom, u formatu PEM.
 
-### eap_tls
+#### eap_tls
 
 Autentifikacija putem EAP-TLS.
 
 Unutar `eap_tls` postavite `client_certificate` ili `client_certificate_path` te `client_key` ili `client_key_path`.
 
-#### identity
+#### eap_tls.identity
 
 EAP identitet.
 
 Zadano se koristi identitet klijentskog certifikata.
 
-#### server_name
+#### eap_tls.server_name
 
 Naziv poslužitelja za provjeru certifikata unutarnjeg TLS poslužitelja.
 
 Zadano se koristi `remote_id` ili `server`.
 
-#### certificate
+#### eap_tls.certificate
 
 Polje redaka pouzdanih CA certifikata za provjeru certifikata unutarnjeg TLS poslužitelja, u formatu PEM.
 
 Zadano se koriste vanjski pouzdani CA certifikati.
 
-#### certificate_path
+#### eap_tls.certificate_path
 
 Putanja do pouzdanih CA certifikata za provjeru certifikata unutarnjeg TLS poslužitelja, u formatu PEM.
 
-#### client_certificate
+#### eap_tls.client_certificate
 
-Polje redaka lanca klijentskog certifikata, u formatu PEM.
+Polje redaka lanca certifikata klijenta u PEM formatu.
 
-#### client_certificate_path
+#### eap_tls.client_certificate_path
 
-Putanja do lanca klijentskog certifikata, u formatu PEM.
+Putanja do lanca certifikata klijenta u PEM formatu.
 
-#### client_key
+#### eap_tls.client_key
 
-Polje redaka privatnog ključa klijenta, u formatu PEM.
+Polje redaka privatnog ključa klijenta u PEM formatu.
 
-#### client_key_path
+#### eap_tls.client_key_path
 
-Putanja do privatnog ključa klijenta, u formatu PEM.
+Putanja do privatnog ključa klijenta u PEM formatu.
 
-### ike_proposals
+#### ike_proposals
 
 Prijedlozi za IKE SA u formatu strongSwan.
 
 Za starije peerove IKE i ESP prijedlozi podržavaju `sha1` i `modp1024`. IKE prijedlozi podržavaju i `prfsha1`. Ti su algoritmi zadano onemogućeni.
 
-Međusobno se isključuje s `post_quantum`.
+U sukobu s `post_quantum`.
 
-### esp_proposals
+#### esp_proposals
 
 Prijedlozi za ESP (Child SA) u formatu strongSwan. Metode razmjene ključeva u tim prijedlozima primjenjuju se pri ponovnom generiranju ključeva za Child SA.
 
-### post_quantum
+#### post_quantum
 
-Koristi ML-KEM kao dodatnu razmjenu ključeva za IKE SA ([RFC 9370](https://datatracker.ietf.org/doc/html/rfc9370)).
+Koristi ML-KEM kao dodatnu razmjenu ključeva za IKE SA.
 
 | Vrijednost  | Ponašanje |
 |-------------|----------|
 | `preferred` | Preferira hibridnu razmjenu ključeva i dopušta klasičnu razmjenu ključeva. |
 | `required`  | Zahtijeva hibridnu razmjenu ključeva. |
 
-Zadano je onemogućeno. Ova postavka ne mijenja ESP prijedloge.
+Zadano je onemogućeno.
 
-### dpd_interval
+#### dpd_interval
 
-Interval neaktivnosti prije provjere peera. Zadano je `2m`.
+Interval neaktivnosti prije provjere peera.
 
-### ike_lifetime
+Zadano se koristi `2m`.
 
-Najdulji vijek trajanja IKE SA. Zadano je `4h`.
+#### ike_lifetime
 
-### child_lifetime
+Najdulji vijek trajanja IKE SA.
 
-Najdulji vijek trajanja Child SA. Zadano je `2h`.
+Zadano se koristi `4h`.
 
-### system
+#### child_lifetime
+
+Najdulji vijek trajanja Child SA.
+
+Zadano se koristi `2h`.
+
+#### system
 
 Koristi sustavsko sučelje.
 
 Zahtijeva privilegije i ne smije biti u sukobu s postojećim sustavskim sučeljima.
 
-Krajnja točka konfigurira adrese sučelja i MTU, ali ne instalira
-rute ni DNS postavke operacijskog sustava.
-
 Ako je onemogućeno, sing-box koristi interni mrežni stog.
 
-### name
+#### name
 
 Prilagođeni naziv sustavskog sučelja.
 
 Zadano se koristi automatski generirani naziv sučelja `ikev2`.
 
-### mtu
+#### mtu
 
 MTU tunela.
 
-Kada je postavljen, koristi se čak i ako ga putanja od 1500 bajtova ne može prenijeti (na primjer na vezama s jumbo okvirima) i smanjuje se samo kada se otkrije manji MTU putanje.
+Zadano se koristi najveći MTU koji stane u putanju od 1500 bajtova.
 
-Prema zadanim postavkama koristi se najveći MTU koji stane u putanju od 1500 bajtova i smanjuje se kada se otkrije manji MTU putanje.
-
-### on_demand
+#### on_demand
 
 Dopušta prekid veze krajnje točke kada je potrebno.
 
-## Polja za UDP NAT
+### Polja za UDP NAT
 
 Pojedinosti potražite u [Polja za UDP NAT](/configuration/shared/udp-nat/).
 
-## Polja za povezivanje
+### Polja za povezivanje
 
 Pojedinosti potražite u [Polja za povezivanje](/configuration/shared/dial/).

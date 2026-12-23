@@ -8,6 +8,7 @@ title: बदलांची यादी
 * Tailscale एंडपॉइंटसाठी कस्टम DERP आणि स्वतंत्र डायलर पर्याय जोडा **2**
 * MASQUE सर्व्हरसाठी प्रति-वापरकर्ता राउट अधिकृतता जोडा **3**
 * OpenConnect साठी F5 SAML प्रमाणीकरण समर्थन जोडा **4**
+* MASQUE क्लायंट आणि Tailcat पर्याय अद्ययावत करा **5**
 * दुरुस्त्या आणि सुधारणा
 
 **1**:
@@ -29,6 +30,12 @@ WireGuard पीअरमधील `allowed_ips` कालबाह्य आह
 **4**:
 
 [OpenConnect क्लायंट](/configuration/endpoint/openconnect/#external_auth_disabled) एंडपॉइंट आता sing-box ग्राफिकल क्लायंट आणि `sing-box api` द्वारे F5 VPN सर्व्हरसाठी SAML प्रमाणीकरणाला समर्थन देतो.
+
+**5**:
+
+[MASQUE क्लायंट](/configuration/endpoint/masque-client/) मधील `capsule_include_context_id` ची जागा आता [`disable_capsule_context_id`](/configuration/endpoint/masque-client/#disable_capsule_context_id) ने घेतली आहे.
+
+[Tailcat](/configuration/inbound/tailcat/#derp_servers) मधील `derp_servers` आता `host`, `derp_port` आणि `cert_name` ऐवजी `server`, `server_port` आणि `tls` वापरते. `ipv4` आणि `ipv6` काढून टाकले आहेत.
 
 #### 1.14.11
 

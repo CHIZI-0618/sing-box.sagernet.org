@@ -10,7 +10,7 @@ title: Server OpenVPN
 
 </Callout>
 
-## Struktura [#structure]
+### Struktura [#structure]
 
 ```json
 {
@@ -110,13 +110,13 @@ Závorky pole JSON `[]` lze vynechat, pokud obsah tvoří pouze jedna položka
 
 </Callout>
 
-## Pole naslouchání [#listen-fields]
+### Pole naslouchání [#listen-fields]
 
 Podrobnosti viz [Pole naslouchání](/configuration/shared/listen/). Pole `udp_timeout` je součástí [Polí UDP NAT](#udp-nat-fields) níže.
 
-## Pole [#fields]
+### Pole [#fields]
 
-### system
+#### system
 
 Použije systémové rozhraní.
 
@@ -124,19 +124,19 @@ Vyžaduje oprávnění a nesmí kolidovat s existujícími systémovými rozhran
 
 Pokud je zakázáno, sing-box používá interní síťový zásobník.
 
-### name
+#### name
 
 Vlastní název rozhraní pro systémové rozhraní.
 
 Ve výchozím stavu se používá automaticky vygenerovaný název rozhraní `ovpn`.
 
-### mtu
+#### mtu
 
 MTU rozhraní OpenVPN.
 
 Ve výchozím stavu se používá `1500`.
 
-### mode
+#### mode
 
 Režim relace OpenVPN, jedna z hodnot `tls` nebo `static_key`.
 
@@ -144,7 +144,7 @@ Ve výchozím stavu se používá `tls`.
 
 `static_key` obsluhuje jeden protějšek bez řídicího kanálu TLS a bez dopředného utajení (forward secrecy).
 
-### network
+#### network
 
 Přenosová síť OpenVPN, jedna z hodnot `udp` nebo `tcp`.
 
@@ -153,19 +153,19 @@ Ve výchozím stavu se používá `udp`.
 Jeden koncový bod obsluhuje pouze jednu přenosovou síť; chcete-li obsluhovat TCP i UDP,
 nakonfigurujte dva koncové body se samostatnými podsítěmi `address`.
 
-### remote
+#### remote
 
 Pevná adresa vzdáleného protějšku pro UDP server v režimu `static_key`.
 
 Vyžadováno společně s `remote_port` v režimu UDP `static_key`.
 
-### remote_port
+#### remote_port
 
 Pevný port vzdáleného protějšku pro UDP server v režimu `static_key`.
 
 Vyžadováno společně s `remote` v režimu UDP `static_key`.
 
-### max_clients
+#### max_clients
 
 Maximální počet navázaných a čekajících klientských relací TLS.
 
@@ -173,7 +173,7 @@ Ve výchozím stavu se používá `1024`. Maximální hodnota je `16777215`.
 
 V režimu `static_key` musí být `0` nebo `1`.
 
-### address
+#### address
 
 **Povinné**
 
@@ -187,26 +187,26 @@ První adresy prefixů IPv4 a IPv6 se používají jako místní adresy koncové
 
 V režimu `static_key` jde o místní prefixy tunelu, nikoli o fondy adres.
 
-### peer_address
+#### peer_address
 
 IPv4 adresa protějšku tunelu.
 
 Vyžadováno, pokud je v režimu `static_key` nakonfigurována IPv4 hodnota `address`.
 
-### peer_address_ipv6
+#### peer_address_ipv6
 
 IPv6 adresa protějšku tunelu.
 
 Vyžadováno, pokud je v režimu `static_key` nakonfigurována IPv6 hodnota `address`.
 
-### topology
+#### topology
 
 Topologie OpenVPN předávaná klientům, jedna z hodnot `subnet`, `p2p` nebo `net30`.
 
 V režimu TLS se ve výchozím stavu používá `subnet`. V režimu
 `static_key` se ve výchozím stavu používá `p2p`.
 
-### duplicate_cn
+#### duplicate_cn
 
 Povolí více aktivních klientů se stejným ověřeným běžným názvem (common name) certifikátu nebo uživatelským jménem.
 
@@ -216,7 +216,7 @@ Ve výchozím stavu je zakázáno.
 
 Dostupné pouze v režimu TLS.
 
-### users
+#### users
 
 Seznam uživatelů OpenVPN ověřovaných jménem a heslem.
 
@@ -224,21 +224,21 @@ Pokud je nastaveno, klienti musí projít ověřením jménem a heslem navíc k 
 
 Dostupné pouze v režimu TLS.
 
-### users.username
+#### users.username
 
 Uživatelské jméno.
 
-### users.password
+#### users.password
 
 Heslo.
 
-### users.address
+#### users.address
 
 <Callout type="info" title="Od sing-box 1.15.0" />
 
 Seznam IP prefixů v rámci [address](#address) vyhrazených pro uživatele.
 
-### static_key
+#### static_key
 
 Obsah statického klíče OpenVPN.
 
@@ -246,7 +246,7 @@ Vyžadováno v režimu `static_key`.
 
 Koliduje se `static_key_path`.
 
-### static_key_path
+#### static_key_path
 
 Cesta ke statickému klíči OpenVPN.
 
@@ -254,7 +254,7 @@ Vyžadováno v režimu `static_key`, pokud není nastaveno `static_key`.
 
 Koliduje se `static_key`.
 
-### key_direction
+#### key_direction
 
 Směr statického klíče, jedna z hodnot `server` nebo `client`.
 
@@ -263,13 +263,13 @@ Pokud je prázdná, klíč se používá obousměrně. Podle konvence server pou
 
 Dostupné pouze v režimu `static_key`.
 
-### tls
+#### tls
 
 Vyžadováno v režimu TLS.
 
 Konfigurace TLS řídicího kanálu OpenVPN.
 
-### tls.certificate
+#### tls.certificate
 
 Obsah certifikátu serveru TLS.
 
@@ -277,7 +277,7 @@ Je vyžadováno buď `tls.certificate`, nebo `tls.certificate_path`.
 
 Koliduje s `tls.certificate_path`.
 
-### tls.certificate_path
+#### tls.certificate_path
 
 Cesta k certifikátu serveru TLS.
 
@@ -285,7 +285,7 @@ Je vyžadováno buď `tls.certificate`, nebo `tls.certificate_path`.
 
 Koliduje s `tls.certificate`.
 
-### tls.key
+#### tls.key
 
 Obsah soukromého klíče serveru TLS.
 
@@ -293,7 +293,7 @@ Je vyžadováno buď `tls.key`, nebo `tls.key_path`.
 
 Koliduje s `tls.key_path`.
 
-### tls.key_path
+#### tls.key_path
 
 Cesta k soukromému klíči serveru TLS.
 
@@ -301,7 +301,7 @@ Je vyžadováno buď `tls.key`, nebo `tls.key_path`.
 
 Koliduje s `tls.key`.
 
-### tls.client_certificate
+#### tls.client_certificate
 
 Obsah CA certifikátu TLS používaného k ověřování klientských certifikátů.
 
@@ -309,7 +309,7 @@ Je vyžadováno jedno z polí `tls.client_certificate`, `tls.client_certificate_
 
 Koliduje s `tls.client_certificate_path`.
 
-### tls.client_certificate_path
+#### tls.client_certificate_path
 
 Cesta k CA certifikátu TLS používanému k ověřování klientských certifikátů.
 
@@ -317,7 +317,7 @@ Je vyžadováno jedno z polí `tls.client_certificate`, `tls.client_certificate_
 
 Koliduje s `tls.client_certificate`.
 
-### tls.verify_client_certificate
+#### tls.verify_client_certificate
 
 Zásada klientských certifikátů OpenVPN, jedna z hodnot `require`, `optional` nebo `none`.
 
@@ -327,37 +327,37 @@ Při nastavení `optional` je klientský certifikát ověřen, pokud je poskytnu
 
 Při nastavení `none` nejsou klientské certifikáty vyžadovány.
 
-### tls.client_name
+#### tls.client_name
 
 Očekávaný název klientského certifikátu. Zakázáno, pokud je prázdné.
 
-### tls.client_name_type
+#### tls.client_name_type
 
 Pole certifikátu porovnávané pomocí `tls.client_name`, jedna z hodnot `subject`, `name` nebo `name-prefix`.
 
 Při nakonfigurovaném `tls.client_name` se ve výchozím stavu používá `name`.
 
-### tls.peer_fingerprint
+#### tls.peer_fingerprint
 
 Povolené otisky SHA-256 koncových (leaf) certifikátů klientů. Ověřování pouze podle otisku lze použít bez klientské CA.
 
-### tls.crl_path
+#### tls.crl_path
 
 Cesta k seznamu zneplatněných certifikátů (CRL) použitému k odmítnutí zneplatněných klientských certifikátů.
 
-### tls.remote_certificate_ku
+#### tls.remote_certificate_ku
 
 Požadované masky použití klíče (key usage) klientského certifikátu ve formátu `remote-cert-ku` OpenVPN.
 
-### tls.remote_certificate_eku
+#### tls.remote_certificate_eku
 
 Požadované rozšířené použití klíče (extended key usage) klientského certifikátu. Koliduje s explicitně nakonfigurovaným `tls.remote_certificate_tls`.
 
-### tls.remote_certificate_tls
+#### tls.remote_certificate_tls
 
 Kontrola účelu klientského certifikátu, jedna z hodnot `server`, `client` nebo `none`. Ve výchozím stavu se používá `client`.
 
-### tls.certificate_profile
+#### tls.certificate_profile
 
 Profil certifikátu, jedna z hodnot `insecure`, `legacy`, `preferred` nebo `suiteb`.
 
@@ -370,25 +370,25 @@ vyžaduje silnější podpisy a klíče.
 
 Při volbě `suiteb` se seznam šifer TLS 1.2 ve výchozím stavu nastaví na sady Suite B ECDHE-ECDSA AES-GCM, pokud je `tls.cipher` prázdné, a skupiny TLS se ve výchozím stavu nastaví na `secp256r1` a `secp384r1`, pokud je `tls.groups` prázdné.
 
-### tls.ns_certificate_type
+#### tls.ns_certificate_type
 
 Zastaralá kontrola typu certifikátu Netscape, jedna z hodnot `server` nebo `client`.
 
-### tls.version_min
+#### tls.version_min
 
 Minimální verze TLS. Ve výchozím stavu se používá `1.2`.
 
-### tls.version_max
+#### tls.version_max
 
 Maximální verze TLS. Ve výchozím stavu se používá nejvyšší podporovaná verze.
 
-### tls.cipher
+#### tls.cipher
 
 Dvojtečkou oddělené názvy šifrovacích sad OpenSSL nebo IANA povolené pro TLS 1.2 a starší, například `ECDHE-ECDSA-AES256-GCM-SHA384` nebo `TLS-ECDHE-ECDSA-WITH-AES-256-GCM-SHA384`. Pořadí v seznamu se ignoruje.
 
 Pokud je prázdné, použijí se výchozí šifrovací sady TLS.
 
-### tls.groups
+#### tls.groups
 
 Dvojtečkou oddělené skupiny pro výměnu klíčů TLS. Pořadí v seznamu se ignoruje.
 
@@ -396,7 +396,7 @@ Podporované skupiny jsou `X25519`, `X25519MLKEM768`, `secp256r1`, `secp384r1` a
 
 Pokud je prázdné, použijí se výchozí skupiny TLS.
 
-### tls.control_wrap
+#### tls.control_wrap
 
 Obalení řídicího kanálu OpenVPN.
 
@@ -404,7 +404,7 @@ Ekvivalent voleb OpenVPN `tls-auth`, `tls-crypt` a `tls-crypt-v2`.
 
 Ve výchozím stavu je zakázáno.
 
-### tls.control_wrap.type
+#### tls.control_wrap.type
 
 **Povinné**
 
@@ -412,7 +412,7 @@ Typ obalení řídicího kanálu, jedna z hodnot `tls_auth`, `tls_crypt` nebo `t
 
 Pro `tls_crypt_v2` je klíčem klíč serveru.
 
-### tls.control_wrap.key
+#### tls.control_wrap.key
 
 Obsah klíče obalení řídicího kanálu.
 
@@ -420,7 +420,7 @@ Je vyžadováno buď `tls.control_wrap.key`, nebo `tls.control_wrap.key_path`.
 
 Koliduje s `tls.control_wrap.key_path`.
 
-### tls.control_wrap.key_path
+#### tls.control_wrap.key_path
 
 Cesta ke klíči obalení řídicího kanálu.
 
@@ -428,7 +428,7 @@ Je vyžadováno buď `tls.control_wrap.key`, nebo `tls.control_wrap.key_path`.
 
 Koliduje s `tls.control_wrap.key`.
 
-### tls.control_wrap.direction
+#### tls.control_wrap.direction
 
 Směr klíče `tls-auth` OpenVPN, jedna z hodnot `server` nebo `client`.
 
@@ -438,7 +438,7 @@ Dostupné pouze tehdy, když `tls.control_wrap.type` je `tls_auth`.
 
 Pokud je prázdný, klíč se používá obousměrně, což odpovídá vynechání `key-direction` na obou stranách.
 
-### tls.control_wrap.force_cookie
+#### tls.control_wrap.force_cookie
 
 Vyžaduje od klientů `tls-crypt-v2` přes UDP podporu bezstavových cookies relace.
 
@@ -447,7 +447,7 @@ klienti bez podpory cookies jsou přijímáni pomocí výchozího chování `all
 
 Ve výchozím stavu je zakázáno.
 
-### cipher
+#### cipher
 
 Šifra datového kanálu použitá v režimu `static_key`.
 
@@ -457,7 +457,7 @@ Blowfish-CBC, CAST5-CBC, `SEED-CBC`, `SM4-CBC` a `NONE`.
 
 Dostupné pouze v režimu `static_key`.
 
-### data_ciphers
+#### data_ciphers
 
 Povolené šifry datového kanálu OpenVPN.
 
@@ -470,7 +470,7 @@ v režimu TLS.
 
 Dostupné pouze v režimu TLS.
 
-### data_ciphers_fallback
+#### data_ciphers_fallback
 
 Šifra datového kanálu OpenVPN pro starší klienty, kteří nepodporují vyjednávání šifer.
 
@@ -480,69 +480,69 @@ Ve výchozím stavu je zakázáno.
 
 Dostupné pouze v režimu TLS.
 
-### auth
+#### auth
 
 Ověřovací hash datového kanálu OpenVPN.
 
 Ve výchozím stavu se používá `SHA1`. Platí pouze pro ne-AEAD datové šifry a `tls_auth`.
 
-### mss_fix
+#### mss_fix
 
 Maximální velikost zapouzdřeného paketu použitá k omezení MSS TCP. Výchozí výpočet OpenVPN používá `1492` při výchozím MTU.
 
-### mss_fix_disabled
+#### mss_fix_disabled
 
 Zakáže omezování MSS, včetně výchozího omezení.
 
-### mss_fix_mode
+#### mss_fix_mode
 
 Režim výpočtu pro explicitně zadané `mss_fix`, jedna z hodnot `mtu` nebo `fixed`. Vyžaduje `mss_fix`.
 
-### replay_window
+#### replay_window
 
 Velikost okna ochrany proti přehrání (replay window) datového kanálu UDP. Ve výchozím stavu se používá `64`.
 
-### replay_window_time
+#### replay_window_time
 
 Doba trvání okna ochrany proti přehrání UDP. Ve výchozím stavu se používá `15s`. Hodnota musí být v celých sekundách.
 
-### push
+#### push
 
 Volby předávané klientům.
 
-### push.routes
+#### push.routes
 
 Trasy předávané klientům.
 
 Prefixy IPv4 a IPv6 lze kombinovat.
 
-### push.dns
+#### push.dns
 
 Adresy DNS serverů předávané klientům.
 
 Používá starší volby `dhcp-option DNS`/`DNS6`. Předaná moderní skupina DNS serverů tyto adresy na kompatibilních klientech přepíše.
 
-### push.dns_servers
+#### push.dns_servers
 
 Moderní skupiny DNS serverů OpenVPN k předání. Každá položka obsahuje `priority`, `addresses`, volitelné `resolve_domains`, `dnssec`, `transport` a `sni`.
 
 Pole `addresses` přijímá IP adresu nebo `IP:port` (porty IPv6 používají `[IPv6]:port`). `transport` je jedna z hodnot `plain`, `dot` nebo `doh`; `dnssec` je jedna z hodnot `yes`, `optional` nebo `no`. Klienti OpenVPN použijí pouze skupinu s nejnižším číslem priority.
 
-### push.search_domains
+#### push.search_domains
 
 Moderní vyhledávací domény OpenVPN k předání.
 
-### push.dhcp_options
+#### push.dhcp_options
 
 Další starší hodnoty `dhcp-option` k předání bez předpony `dhcp-option`.
 
-### push.redirect_gateway
+#### push.redirect_gateway
 
 Předá klientům volbu `redirect-gateway`, která směruje provoz klientů přes VPN podle `push.redirect_gateway_flags`.
 
 Pokud je `push.redirect_gateway_flags` prázdné, ve výchozím stavu se použije `def1`.
 
-### push.redirect_gateway_flags
+#### push.redirect_gateway_flags
 
 Příznaky `redirect-gateway` OpenVPN předávané klientům.
 
@@ -550,11 +550,11 @@ Dostupné pouze při povoleném `push.redirect_gateway`.
 
 Ve výchozím stavu se používá `def1`.
 
-### push.block_outside_dns
+#### push.block_outside_dns
 
 Předá klientům `block-outside-dns`, což na klientech Windows zablokuje DNS dotazy mimo VPN.
 
-### push.ping_interval
+#### push.ping_interval
 
 Interval `ping` OpenVPN předávaný klientům.
 
@@ -564,7 +564,7 @@ Hodnota musí být v celých sekundách.
 
 Ve výchozím stavu je zakázáno.
 
-### push.ping_restart
+#### push.ping_restart
 
 Časový limit `ping-restart` OpenVPN předávaný klientům.
 
@@ -574,7 +574,7 @@ Hodnota musí být v celých sekundách.
 
 Ve výchozím stavu je zakázáno.
 
-### ping_interval
+#### ping_interval
 
 Interval, po kterém server odešle ping v datovém kanálu, pokud klientovi nebyl odeslán žádný paket.
 
@@ -584,7 +584,7 @@ Hodnota musí být v celých sekundách.
 
 Ve výchozím stavu je zakázáno.
 
-### ping_restart
+#### ping_restart
 
 Doba bez přijatého paketu, po které server ukončí klientskou relaci.
 
@@ -594,7 +594,7 @@ Hodnota musí být v celých sekundách.
 
 Ve výchozím stavu je zakázáno.
 
-### renegotiate_interval
+#### renegotiate_interval
 
 Interval opětovného vyjednávání TLS OpenVPN.
 
@@ -602,25 +602,25 @@ Pokud je prázdný, použije se výchozí hodnota OpenVPN `1h`.
 
 Dostupné pouze v režimu TLS.
 
-### renegotiate_disabled
+#### renegotiate_disabled
 
 Zakáže časově řízené opětovné vyjednávání TLS, včetně výchozího intervalu.
 
 Dostupné pouze v režimu TLS.
 
-### renegotiate_bytes
+#### renegotiate_bytes
 
 Znovu vyjedná klíče datového kanálu po přenosu tohoto počtu bajtů. `0` používá výchozí hodnotu OpenVPN závislou na šifře.
 
 Dostupné pouze v režimu TLS.
 
-### renegotiate_packets
+#### renegotiate_packets
 
 Znovu vyjedná klíče datového kanálu po přenosu tohoto počtu paketů. `0` používá výchozí hodnotu OpenVPN závislou na šifře.
 
 Dostupné pouze v režimu TLS.
 
-### handshake_window
+#### handshake_window
 
 Maximální doba povolená pro počáteční TLS handshake a každé opětovné vyjednávání TLS.
 
@@ -628,7 +628,7 @@ Ve výchozím stavu se používá `1m`.
 
 Dostupné pouze v režimu TLS.
 
-## Pole UDP NAT [#udp-nat-fields]
+### Pole UDP NAT [#udp-nat-fields]
 
 Tato pole konfigurují relace UDP pro provoz procházející rozhraním OpenVPN.
 

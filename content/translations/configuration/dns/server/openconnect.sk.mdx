@@ -35,15 +35,11 @@ Dopyty DNS sa odosielajú cez koncový bod OpenConnect na prekladače poskytnut�
 
 #### accept_default_resolvers
 
-Prijme všeobecné prekladače poskytnuté serverom VPN pre dopyty, ktoré sa nezhodujú so žiadnym pravidlom.
-
-Keď je zapnuté, všeobecné prekladače sa použijú ako predvolené iba vtedy, ak server vyžaduje všetku prevádzku DNS cez tunel alebo ak neposkytuje pravidlá ani prípony split-DNS. V opačnom prípade nezhodujúce sa dopyty vrátia `NXDOMAIN`.
+Pre dopyty mimo ohlásených vyhľadávacích domén použije servery DNS siete VPN.
 
 #### accept_search_domain
 
-Keď je zapnuté a k dispozícii sú poskytnuté vyhľadávacie domény, jednoslovné dopyty (napr. `intranet`) sa postupne opakujú s každou vyhľadávacou doménou, kým sa niektorý nepreloží.
-
-Ak každé rozšírenie vyhľadávacou doménou vráti `NXDOMAIN`, pôvodný nekvalifikovaný názov sa riadi bežným správaním predvoleného prekladača.
+Pri preklade jednoslovného názvu postupne vyskúša každú ohlásenú vyhľadávaciu doménu.
 
 ### Príklady [#examples]
 

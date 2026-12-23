@@ -10,7 +10,7 @@ title: Διακομιστής OpenVPN
 
 </Callout>
 
-## Δομή [#structure]
+### Δομή [#structure]
 
 ```json
 {
@@ -110,13 +110,13 @@ title: Διακομιστής OpenVPN
 
 </Callout>
 
-## Πεδία Listen [#listen-fields]
+### Πεδία Listen [#listen-fields]
 
 Για λεπτομέρειες, ανατρέξτε στα [Πεδία Listen](/configuration/shared/listen/). Το `udp_timeout` αποτελεί μέρος των [Πεδίων UDP NAT](#udp-nat-fields) παρακάτω.
 
-## Πεδία [#fields]
+### Πεδία [#fields]
 
-### system
+#### system
 
 Χρήση διεπαφής συστήματος.
 
@@ -124,19 +124,19 @@ title: Διακομιστής OpenVPN
 
 Αν είναι απενεργοποιημένο, το sing-box χρησιμοποιεί την εσωτερική στοίβα δικτύου.
 
-### name
+#### name
 
 Προσαρμοσμένο όνομα διεπαφής για τη διεπαφή συστήματος.
 
 Από προεπιλογή χρησιμοποιείται ένα αυτόματα δημιουργημένο όνομα διεπαφής `ovpn`.
 
-### mtu
+#### mtu
 
 MTU διεπαφής OpenVPN.
 
 Από προεπιλογή χρησιμοποιείται `1500`.
 
-### mode
+#### mode
 
 Λειτουργία συνεδρίας OpenVPN, μία από τις `tls` ή `static_key`.
 
@@ -144,7 +144,7 @@ MTU διεπαφής OpenVPN.
 
 Το `static_key` εξυπηρετεί έναν κόμβο χωρίς κανάλι ελέγχου TLS ή forward secrecy.
 
-### network
+#### network
 
 Δίκτυο μεταφοράς OpenVPN, ένα από τα `udp` ή `tcp`.
 
@@ -152,19 +152,19 @@ MTU διεπαφής OpenVPN.
 
 Εξυπηρετείται μόνο ένα δίκτυο μεταφοράς ανά τελικό σημείο· για εξυπηρέτηση τόσο TCP όσο και UDP, διαμορφώστε δύο τελικά σημεία με ξεχωριστά υποδίκτυα `address`.
 
-### remote
+#### remote
 
 Σταθερή διεύθυνση απομακρυσμένου κόμβου για έναν διακομιστή UDP `static_key`.
 
 Απαιτείται μαζί με το `remote_port` στη λειτουργία UDP `static_key`.
 
-### remote_port
+#### remote_port
 
 Σταθερή θύρα απομακρυσμένου κόμβου για έναν διακομιστή UDP `static_key`.
 
 Απαιτείται μαζί με το `remote` στη λειτουργία UDP `static_key`.
 
-### max_clients
+#### max_clients
 
 Μέγιστος αριθμός εγκαθιδρυμένων και εκκρεμών συνεδριών πελατών TLS.
 
@@ -172,7 +172,7 @@ MTU διεπαφής OpenVPN.
 
 Στη λειτουργία `static_key` πρέπει να είναι `0` ή `1`.
 
-### address
+#### address
 
 **Υποχρεωτικό**
 
@@ -186,25 +186,25 @@ MTU διεπαφής OpenVPN.
 
 Στη λειτουργία `static_key`, αυτά είναι τα τοπικά προθέματα σήραγγας και όχι δεξαμενές διευθύνσεων.
 
-### peer_address
+#### peer_address
 
 Διεύθυνση απομακρυσμένου κόμβου σήραγγας IPv4.
 
 Απαιτείται όταν έχει διαμορφωθεί μια διεύθυνση IPv4 στο `address` στη λειτουργία `static_key`.
 
-### peer_address_ipv6
+#### peer_address_ipv6
 
 Διεύθυνση απομακρυσμένου κόμβου σήραγγας IPv6.
 
 Απαιτείται όταν έχει διαμορφωθεί μια διεύθυνση IPv6 στο `address` στη λειτουργία `static_key`.
 
-### topology
+#### topology
 
 Τοπολογία OpenVPN που προωθείται στα προγράμματα-πελάτες, μία από τις `subnet`, `p2p` ή `net30`.
 
 Στη λειτουργία TLS χρησιμοποιείται από προεπιλογή `subnet`. Στη λειτουργία `static_key` χρησιμοποιείται από προεπιλογή `p2p`.
 
-### duplicate_cn
+#### duplicate_cn
 
 Επιτρέπει πολλαπλά ενεργά προγράμματα-πελάτες με το ίδιο επαληθευμένο κοινό όνομα (common name) πιστοποιητικού ή όνομα χρήστη.
 
@@ -214,7 +214,7 @@ MTU διεπαφής OpenVPN.
 
 Διαθέσιμο μόνο στη λειτουργία TLS.
 
-### users
+#### users
 
 Λίστα χρηστών OpenVPN με όνομα χρήστη/κωδικό πρόσβασης.
 
@@ -222,21 +222,21 @@ MTU διεπαφής OpenVPN.
 
 Διαθέσιμο μόνο στη λειτουργία TLS.
 
-### users.username
+#### users.username
 
 Όνομα χρήστη.
 
-### users.password
+#### users.password
 
 Κωδικός πρόσβασης.
 
-### users.address
+#### users.address
 
 <Callout type="info" title="Από το sing-box 1.15.0" />
 
 Λίστα προθεμάτων IP εντός του [address](#address) που δεσμεύονται για τον χρήστη.
 
-### static_key
+#### static_key
 
 Περιεχόμενο στατικού κλειδιού OpenVPN.
 
@@ -244,7 +244,7 @@ MTU διεπαφής OpenVPN.
 
 Έρχεται σε διένεξη με το `static_key_path`.
 
-### static_key_path
+#### static_key_path
 
 Διαδρομή στατικού κλειδιού OpenVPN.
 
@@ -252,7 +252,7 @@ MTU διεπαφής OpenVPN.
 
 Έρχεται σε διένεξη με το `static_key`.
 
-### key_direction
+#### key_direction
 
 Κατεύθυνση στατικού κλειδιού, μία από τις `server` ή `client`.
 
@@ -260,13 +260,13 @@ MTU διεπαφής OpenVPN.
 
 Διαθέσιμο μόνο στη λειτουργία `static_key`.
 
-### tls
+#### tls
 
 Απαιτείται στη λειτουργία TLS.
 
 Διαμόρφωση TLS του καναλιού ελέγχου OpenVPN.
 
-### tls.certificate
+#### tls.certificate
 
 Περιεχόμενο πιστοποιητικού διακομιστή TLS.
 
@@ -274,7 +274,7 @@ MTU διεπαφής OpenVPN.
 
 Έρχεται σε διένεξη με το `tls.certificate_path`.
 
-### tls.certificate_path
+#### tls.certificate_path
 
 Διαδρομή πιστοποιητικού διακομιστή TLS.
 
@@ -282,7 +282,7 @@ MTU διεπαφής OpenVPN.
 
 Έρχεται σε διένεξη με το `tls.certificate`.
 
-### tls.key
+#### tls.key
 
 Περιεχόμενο ιδιωτικού κλειδιού διακομιστή TLS.
 
@@ -290,7 +290,7 @@ MTU διεπαφής OpenVPN.
 
 Έρχεται σε διένεξη με το `tls.key_path`.
 
-### tls.key_path
+#### tls.key_path
 
 Διαδρομή ιδιωτικού κλειδιού διακομιστή TLS.
 
@@ -298,7 +298,7 @@ MTU διεπαφής OpenVPN.
 
 Έρχεται σε διένεξη με το `tls.key`.
 
-### tls.client_certificate
+#### tls.client_certificate
 
 Περιεχόμενο πιστοποιητικού CA TLS, που χρησιμοποιείται για την επαλήθευση πιστοποιητικών πελάτη.
 
@@ -306,7 +306,7 @@ MTU διεπαφής OpenVPN.
 
 Έρχεται σε διένεξη με το `tls.client_certificate_path`.
 
-### tls.client_certificate_path
+#### tls.client_certificate_path
 
 Διαδρομή πιστοποιητικού CA TLS, που χρησιμοποιείται για την επαλήθευση πιστοποιητικών πελάτη.
 
@@ -314,7 +314,7 @@ MTU διεπαφής OpenVPN.
 
 Έρχεται σε διένεξη με το `tls.client_certificate`.
 
-### tls.verify_client_certificate
+#### tls.verify_client_certificate
 
 Πολιτική πιστοποιητικού πελάτη OpenVPN, μία από τις `require`, `optional` ή `none`.
 
@@ -324,37 +324,37 @@ MTU διεπαφής OpenVPN.
 
 Αν οριστεί σε `none`, δεν ζητούνται πιστοποιητικά πελάτη.
 
-### tls.client_name
+#### tls.client_name
 
 Αναμενόμενο όνομα πιστοποιητικού πελάτη. Απενεργοποιημένο όταν είναι κενό.
 
-### tls.client_name_type
+#### tls.client_name_type
 
 Πεδίο πιστοποιητικού που αντιστοιχίζεται από το `tls.client_name`, ένα από τα `subject`, `name` ή `name-prefix`.
 
 Όταν έχει διαμορφωθεί το `tls.client_name`, χρησιμοποιείται από προεπιλογή `name`.
 
-### tls.peer_fingerprint
+#### tls.peer_fingerprint
 
 Επιτρεπόμενα αποτυπώματα SHA-256 τελικών (leaf) πιστοποιητικών πελάτη. Η επαλήθευση μόνο με αποτύπωμα μπορεί να χρησιμοποιηθεί χωρίς CA πελάτη.
 
-### tls.crl_path
+#### tls.crl_path
 
 Διαδρομή προς λίστα ανάκλησης πιστοποιητικών που χρησιμοποιείται για την απόρριψη ανακληθέντων πιστοποιητικών πελάτη.
 
-### tls.remote_certificate_ku
+#### tls.remote_certificate_ku
 
 Απαιτούμενες μάσκες χρήσης κλειδιού πιστοποιητικού πελάτη σε μορφή OpenVPN `remote-cert-ku`.
 
-### tls.remote_certificate_eku
+#### tls.remote_certificate_eku
 
 Απαιτούμενη εκτεταμένη χρήση κλειδιού πιστοποιητικού πελάτη. Έρχεται σε διένεξη με ένα ρητά διαμορφωμένο `tls.remote_certificate_tls`.
 
-### tls.remote_certificate_tls
+#### tls.remote_certificate_tls
 
 Έλεγχος σκοπού πιστοποιητικού πελάτη, ένας από τους `server`, `client` ή `none`. Από προεπιλογή χρησιμοποιείται `client`.
 
-### tls.certificate_profile
+#### tls.certificate_profile
 
 Προφίλ πιστοποιητικού, ένα από τα `insecure`, `legacy`, `preferred` ή `suiteb`.
 
@@ -364,25 +364,25 @@ MTU διεπαφής OpenVPN.
 
 Όταν επιλέγεται `suiteb`, η λίστα κρυπτογράφησης TLS 1.2 έχει από προεπιλογή τις σουίτες Suite B ECDHE-ECDSA AES-GCM όταν το `tls.cipher` είναι κενό, και οι ομάδες TLS έχουν από προεπιλογή `secp256r1` και `secp384r1` όταν το `tls.groups` είναι κενό.
 
-### tls.ns_certificate_type
+#### tls.ns_certificate_type
 
 Καταργημένος έλεγχος τύπου πιστοποιητικού Netscape, ένας από τους `server` ή `client`.
 
-### tls.version_min
+#### tls.version_min
 
 Ελάχιστη έκδοση TLS. Από προεπιλογή χρησιμοποιείται `1.2`.
 
-### tls.version_max
+#### tls.version_max
 
 Μέγιστη έκδοση TLS. Από προεπιλογή χρησιμοποιείται η μέγιστη υποστηριζόμενη έκδοση.
 
-### tls.cipher
+#### tls.cipher
 
 Ονόματα σουιτών κρυπτογράφησης OpenSSL ή IANA χωρισμένα με άνω και κάτω τελεία που επιτρέπονται για TLS 1.2 και παλαιότερες εκδόσεις, όπως `ECDHE-ECDSA-AES256-GCM-SHA384` ή `TLS-ECDHE-ECDSA-WITH-AES-256-GCM-SHA384`. Η σειρά της λίστας αγνοείται.
 
 Όταν είναι κενό, χρησιμοποιούνται οι προεπιλεγμένες σουίτες κρυπτογράφησης TLS.
 
-### tls.groups
+#### tls.groups
 
 Ομάδες ανταλλαγής κλειδιών TLS χωρισμένες με άνω και κάτω τελεία. Η σειρά της λίστας αγνοείται.
 
@@ -390,7 +390,7 @@ MTU διεπαφής OpenVPN.
 
 Όταν είναι κενό, χρησιμοποιούνται οι προεπιλεγμένες ομάδες TLS.
 
-### tls.control_wrap
+#### tls.control_wrap
 
 Περιτύλιξη καναλιού ελέγχου OpenVPN.
 
@@ -398,7 +398,7 @@ MTU διεπαφής OpenVPN.
 
 Απενεργοποιημένο από προεπιλογή.
 
-### tls.control_wrap.type
+#### tls.control_wrap.type
 
 **Υποχρεωτικό**
 
@@ -406,7 +406,7 @@ MTU διεπαφής OpenVPN.
 
 Για `tls_crypt_v2`, το κλειδί είναι το κλειδί του διακομιστή.
 
-### tls.control_wrap.key
+#### tls.control_wrap.key
 
 Περιεχόμενο κλειδιού περιτύλιξης καναλιού ελέγχου.
 
@@ -414,7 +414,7 @@ MTU διεπαφής OpenVPN.
 
 Έρχεται σε διένεξη με το `tls.control_wrap.key_path`.
 
-### tls.control_wrap.key_path
+#### tls.control_wrap.key_path
 
 Διαδρομή κλειδιού περιτύλιξης καναλιού ελέγχου.
 
@@ -422,7 +422,7 @@ MTU διεπαφής OpenVPN.
 
 Έρχεται σε διένεξη με το `tls.control_wrap.key`.
 
-### tls.control_wrap.direction
+#### tls.control_wrap.direction
 
 Κατεύθυνση κλειδιού `tls-auth` OpenVPN, μία από τις `server` ή `client`.
 
@@ -432,7 +432,7 @@ MTU διεπαφής OpenVPN.
 
 Αν είναι κενό, το κλειδί χρησιμοποιείται αμφίδρομα, αντίστοιχα με παράλειψη του `key-direction` και στους δύο κόμβους.
 
-### tls.control_wrap.force_cookie
+#### tls.control_wrap.force_cookie
 
 Απαίτηση τα προγράμματα-πελάτες `tls-crypt-v2` μέσω UDP να υποστηρίζουν cookies συνεδρίας χωρίς κατάσταση.
 
@@ -440,7 +440,7 @@ MTU διεπαφής OpenVPN.
 
 Απενεργοποιημένο από προεπιλογή.
 
-### cipher
+#### cipher
 
 Κρυπτογράφηση καναλιού δεδομένων που χρησιμοποιείται στη λειτουργία `static_key`.
 
@@ -448,7 +448,7 @@ MTU διεπαφής OpenVPN.
 
 Διαθέσιμο μόνο στη λειτουργία `static_key`.
 
-### data_ciphers
+#### data_ciphers
 
 Επιτρεπόμενες κρυπτογραφήσεις καναλιού δεδομένων OpenVPN.
 
@@ -458,7 +458,7 @@ MTU διεπαφής OpenVPN.
 
 Διαθέσιμο μόνο στη λειτουργία TLS.
 
-### data_ciphers_fallback
+#### data_ciphers_fallback
 
 Κρυπτογράφηση καναλιού δεδομένων OpenVPN για παλαιά προγράμματα-πελάτες που δεν υποστηρίζουν διαπραγμάτευση κρυπτογράφησης.
 
@@ -468,69 +468,69 @@ MTU διεπαφής OpenVPN.
 
 Διαθέσιμο μόνο στη λειτουργία TLS.
 
-### auth
+#### auth
 
 Σύνοψη (digest) ελέγχου ταυτότητας καναλιού δεδομένων OpenVPN.
 
 Από προεπιλογή χρησιμοποιείται `SHA1`. Εφαρμόζεται μόνο σε μη-AEAD κρυπτογραφήσεις δεδομένων και σε `tls_auth`.
 
-### mss_fix
+#### mss_fix
 
 Μέγιστο μέγεθος ενθυλακωμένου πακέτου που χρησιμοποιείται για τον περιορισμό TCP MSS. Ο προεπιλεγμένος υπολογισμός του OpenVPN χρησιμοποιεί `1492` με το προεπιλεγμένο MTU.
 
-### mss_fix_disabled
+#### mss_fix_disabled
 
 Απενεργοποίηση περιορισμού MSS, συμπεριλαμβανομένου του προεπιλεγμένου περιορισμού.
 
-### mss_fix_mode
+#### mss_fix_mode
 
 Λειτουργία υπολογισμού για ένα ρητό `mss_fix`, μία από τις `mtu` ή `fixed`. Απαιτεί `mss_fix`.
 
-### replay_window
+#### replay_window
 
 Μέγεθος παραθύρου επανάληψης καναλιού δεδομένων UDP. Από προεπιλογή χρησιμοποιείται `64`.
 
-### replay_window_time
+#### replay_window_time
 
 Διάρκεια παραθύρου επανάληψης UDP. Από προεπιλογή χρησιμοποιείται `15s`. Η τιμή πρέπει να χρησιμοποιεί ακέραια δευτερόλεπτα.
 
-### push
+#### push
 
 Επιλογές που προωθούνται στα προγράμματα-πελάτες.
 
-### push.routes
+#### push.routes
 
 Διαδρομές που προωθούνται στα προγράμματα-πελάτες.
 
 Τα προθέματα IPv4 και IPv6 μπορούν να συνδυαστούν.
 
-### push.dns
+#### push.dns
 
 Διευθύνσεις διακομιστών DNS που προωθούνται στα προγράμματα-πελάτες.
 
 Χρησιμοποιεί το παλιό `dhcp-option DNS`/`DNS6`. Μια προωθημένη σύγχρονη ομάδα διακομιστών DNS υπερισχύει αυτών των διευθύνσεων σε συμβατά προγράμματα-πελάτες.
 
-### push.dns_servers
+#### push.dns_servers
 
 Σύγχρονες ομάδες διακομιστών DNS OpenVPN για προώθηση. Κάθε καταχώριση περιέχει `priority`, `addresses`, προαιρετικά `resolve_domains`, `dnssec`, `transport` και `sni`.
 
 Οι διευθύνσεις δέχονται διεύθυνση IP ή `IP:port` (οι θύρες IPv6 χρησιμοποιούν `[IPv6]:port`). Το `transport` είναι ένα από τα `plain`, `dot` ή `doh`· το `dnssec` είναι ένα από τα `yes`, `optional` ή `no`. Τα προγράμματα-πελάτες OpenVPN εφαρμόζουν μόνο την ομάδα με τον μικρότερο αριθμό προτεραιότητας.
 
-### push.search_domains
+#### push.search_domains
 
 Σύγχρονοι τομείς αναζήτησης OpenVPN για προώθηση.
 
-### push.dhcp_options
+#### push.dhcp_options
 
 Πρόσθετες παλαιές τιμές `dhcp-option` για προώθηση, χωρίς το πρόθεμα `dhcp-option`.
 
-### push.redirect_gateway
+#### push.redirect_gateway
 
 Προώθηση του `redirect-gateway` στα προγράμματα-πελάτες, το οποίο δρομολογεί την κίνηση των πελατών μέσω του VPN σύμφωνα με το `push.redirect_gateway_flags`.
 
 Όταν το `push.redirect_gateway_flags` είναι κενό, χρησιμοποιείται από προεπιλογή `def1`.
 
-### push.redirect_gateway_flags
+#### push.redirect_gateway_flags
 
 Σημαίες `redirect-gateway` του OpenVPN που προωθούνται στα προγράμματα-πελάτες.
 
@@ -538,11 +538,11 @@ MTU διεπαφής OpenVPN.
 
 Από προεπιλογή χρησιμοποιείται `def1`.
 
-### push.block_outside_dns
+#### push.block_outside_dns
 
 Προώθηση του `block-outside-dns` στα προγράμματα-πελάτες, το οποίο αποκλείει ερωτήματα DNS εκτός του VPN σε προγράμματα-πελάτες Windows.
 
-### push.ping_interval
+#### push.ping_interval
 
 Διάστημα `ping` OpenVPN που προωθείται στα προγράμματα-πελάτες.
 
@@ -552,7 +552,7 @@ MTU διεπαφής OpenVPN.
 
 Απενεργοποιημένο από προεπιλογή.
 
-### push.ping_restart
+#### push.ping_restart
 
 Χρονικό όριο `ping-restart` OpenVPN που προωθείται στα προγράμματα-πελάτες.
 
@@ -562,7 +562,7 @@ MTU διεπαφής OpenVPN.
 
 Απενεργοποιημένο από προεπιλογή.
 
-### ping_interval
+#### ping_interval
 
 Διάστημα μετά το οποίο ο διακομιστής αποστέλλει ένα ping καναλιού δεδομένων όταν δεν έχει σταλεί κανένα πακέτο σε ένα πρόγραμμα-πελάτης.
 
@@ -572,7 +572,7 @@ MTU διεπαφής OpenVPN.
 
 Απενεργοποιημένο από προεπιλογή.
 
-### ping_restart
+#### ping_restart
 
 Χρόνος χωρίς λήψη πακέτου μετά τον οποίο ο διακομιστής κλείνει τη συνεδρία του προγράμματος-πελάτη.
 
@@ -582,7 +582,7 @@ MTU διεπαφής OpenVPN.
 
 Απενεργοποιημένο από προεπιλογή.
 
-### renegotiate_interval
+#### renegotiate_interval
 
 Διάστημα επαναδιαπραγμάτευσης TLS του OpenVPN.
 
@@ -590,25 +590,25 @@ MTU διεπαφής OpenVPN.
 
 Διαθέσιμο μόνο στη λειτουργία TLS.
 
-### renegotiate_disabled
+#### renegotiate_disabled
 
 Απενεργοποίηση χρονικά καθορισμένης επαναδιαπραγμάτευσης TLS, συμπεριλαμβανομένου του προεπιλεγμένου διαστήματος.
 
 Διαθέσιμο μόνο στη λειτουργία TLS.
 
-### renegotiate_bytes
+#### renegotiate_bytes
 
 Επαναδιαπραγμάτευση κλειδιών καναλιού δεδομένων μετά από αυτόν τον αριθμό byte. Το `0` χρησιμοποιεί την προεπιλογή του OpenVPN ανάλογα με την κρυπτογράφηση.
 
 Διαθέσιμο μόνο στη λειτουργία TLS.
 
-### renegotiate_packets
+#### renegotiate_packets
 
 Επαναδιαπραγμάτευση κλειδιών καναλιού δεδομένων μετά από αυτόν τον αριθμό πακέτων. Το `0` χρησιμοποιεί την προεπιλογή του OpenVPN ανάλογα με την κρυπτογράφηση.
 
 Διαθέσιμο μόνο στη λειτουργία TLS.
 
-### handshake_window
+#### handshake_window
 
 Μέγιστος επιτρεπόμενος χρόνος για την αρχική χειραψία TLS και κάθε επαναδιαπραγμάτευση TLS.
 
@@ -616,7 +616,7 @@ MTU διεπαφής OpenVPN.
 
 Διαθέσιμο μόνο στη λειτουργία TLS.
 
-## Πεδία UDP NAT [#udp-nat-fields]
+### Πεδία UDP NAT [#udp-nat-fields]
 
 Αυτά τα πεδία διαμορφώνουν τις συνεδρίες UDP για την κίνηση μέσω της διεπαφής OpenVPN.
 

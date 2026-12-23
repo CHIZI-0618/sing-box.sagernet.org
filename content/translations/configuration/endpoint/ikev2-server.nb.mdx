@@ -6,7 +6,7 @@ title: IKEv2-server
 
 Endepunktet `ikev2-server` er en IKEv2/IPsec-server ([RFC 7296](https://datatracker.ietf.org/doc/html/rfc7296)).
 
-## Struktur [#structure]
+### Struktur [#structure]
 
 ```json
 {
@@ -56,7 +56,7 @@ Endepunktet `ikev2-server` er en IKEv2/IPsec-server ([RFC 7296](https://datatrac
 }
 ```
 
-## Listen-felt [#listen-fields]
+### Listen-felt [#listen-fields]
 
 Se [Listen-felt](/configuration/shared/listen/) for mer informasjon. `udp_timeout` er en del av [UDP NAT-felt](#udp-nat-fields) nedenfor.
 
@@ -75,55 +75,49 @@ Set-VpnConnectionIPsecConfiguration -ConnectionName <name> -AuthenticationTransf
 
 </Callout>
 
-## Felt [#fields]
+### Felt [#fields]
 
-### nat_traversal_port
+#### nat_traversal_port
 
-UDP-port for NAT-traversering ([RFC 3948](https://datatracker.ietf.org/doc/html/rfc3948)).
+UDP-port for NAT-traversering.
 
 `4500` brukes som standard.
 
 Hvis den er lik `listen_port`, brukes bare den porten, og klienter må bruke NAT-traverseringsinnramming fra den første meldingen.
 
-### tcp_encapsulation
+#### tcp_encapsulation
 
-Godta også tilkoblinger over TCP ([RFC 9329](https://datatracker.ietf.org/doc/html/rfc9329)).
+Godta også tilkoblinger over TCP.
 
-### tcp_port
+#### tcp_port
 
 TCP-port for `tcp_encapsulation`.
 
 `4500` brukes som standard.
 
-### local_id
+#### local_id
 
 Serverens IKE-identitet, se [local_id](/configuration/endpoint/ikev2-client/#local_id) for IKEv2-klienten for formatet.
 
-Sertifikatets identitet brukes som standard.
+Som standard velges en identitet automatisk.
 
-Uten sertifikat brukes som standard den lokale adressen klienten kobler til.
-
-Med sertifikat må den samsvare med sertifikatet.
-
-Klienter som angir en ekstern identitet, må bruke denne verdien.
-
-### certificate
+#### certificate
 
 Serversertifikatkjeden som en matrise av linjer i PEM-format.
 
-### certificate_path
+#### certificate_path
 
 Banen til serversertifikatkjeden i PEM-format.
 
-### key
+#### key
 
 Serverens private nøkkel som en matrise av linjer i PEM-format.
 
-### key_path
+#### key_path
 
 Banen til serverens private nøkkel i PEM-format.
 
-### certificate_provider
+#### certificate_provider
 
 En streng eller et objekt.
 
@@ -131,29 +125,25 @@ Som streng: taggen til en delt [sertifikatleverandør](/configuration/shared/cer
 
 Som objekt: en innebygd sertifikatleverandør. Se [Sertifikatleverandør](/configuration/shared/certificate-provider/) for tilgjengelige typer og felt.
 
-Kan ikke kombineres med `certificate`, `certificate_path`, `key` og `key_path`.
+I konflikt med `certificate`, `certificate_path`, `key` og `key_path`.
 
-Sertifikatet forespørres med domenenavnsidentiteten klienten ber om (dens `remote_id`) som servernavn.
-Når klienten ikke ber om noen identitet eller ber om en identitet som ikke er et domene, er servernavnet tomt,
-så leverandøren må levere et sertifikat uten servernavn, for eksempel [default_server_name](/configuration/shared/certificate-provider/acme/#default_server_name) for ACME-leverandøren.
-
-### pre_shared_key
+#### pre_shared_key
 
 Godta klienter som er autentisert med denne forhåndsdelte nøkkelen.
 
 Minst ett av `pre_shared_key`, `users`, `client_certificate` eller `client_certificate_path` og `eap_tls` må angis.
 
-### users
+#### users
 
 Godta EAP-MSCHAPv2-brukere.
 
 Krever et serversertifikat.
 
-### users.address
+#### users.address
 
 Liste over IP-prefikser innenfor [address](#address) som er reservert for brukeren.
 
-### client_certificate
+#### client_certificate
 
 Klarerte CA-sertifikater som en matrise av linjer for å verifisere klientsertifikater, i PEM-format.
 
@@ -161,11 +151,11 @@ Godta klienter som er autentisert med IKEv2-sertifikatautentisering.
 
 Krever et serversertifikat.
 
-### client_certificate_path
+#### client_certificate_path
 
 Banen til klarerte CA-sertifikater for å verifisere klientsertifikater, i PEM-format.
 
-### eap_tls
+#### eap_tls
 
 Godta klienter som er autentisert med EAP-TLS.
 
@@ -173,50 +163,56 @@ Serversertifikatet brukes som det indre TLS-serversertifikatet.
 
 Angi enten `eap_tls.client_certificate` eller `eap_tls.client_certificate_path` for å verifisere EAP-TLS-klientsertifikater.
 
-#### client_certificate
+#### eap_tls.client_certificate
 
 Klarerte CA-sertifikater som en matrise av linjer for å verifisere klientsertifikater, i PEM-format.
 
-#### client_certificate_path
+#### eap_tls.client_certificate_path
 
 Banen til klarerte CA-sertifikater for å verifisere klientsertifikater, i PEM-format.
 
-### ike_proposals
+#### ike_proposals
 
 IKE SA-forslag i strongSwan-format.
 
 For eldre motparter støtter IKE- og ESP-forslag `sha1` og `modp1024`. IKE-forslag støtter også `prfsha1`. Disse algoritmene er deaktivert som standard.
 
-Kan ikke kombineres med `post_quantum`.
+I konflikt med `post_quantum`.
 
-### esp_proposals
+#### esp_proposals
 
 ESP-forslag (Child SA) i strongSwan-format. Nøkkelutvekslingsmetodene i disse forslagene brukes ved nøkkelfornyelse av en Child SA.
 
-### post_quantum
+#### post_quantum
 
-Bruk ML-KEM som ytterligere nøkkelutveksling for IKE SA ([RFC 9370](https://datatracker.ietf.org/doc/html/rfc9370)).
+Bruk ML-KEM som ytterligere nøkkelutveksling for IKE SA.
 
 | Verdi | Atferd |
 |-------------|----------|
 | `preferred` | Foretrekk hybrid nøkkelutveksling og tillat klassisk nøkkelutveksling. |
 | `required` | Krev hybrid nøkkelutveksling. |
 
-Deaktivert som standard. Innstillingen endrer ikke ESP-forslagene.
+Deaktivert som standard.
 
-### dpd_interval
+#### dpd_interval
 
-Inaktivitetsintervall før motparten undersøkes. Standardverdien er `2m`.
+Inaktivitetsintervall før motparten undersøkes.
 
-### ike_lifetime
+`2m` brukes som standard.
 
-Maksimal levetid for en IKE SA. Standardverdien er `4h`.
+#### ike_lifetime
 
-### child_lifetime
+Maksimal levetid for en IKE SA.
 
-Maksimal levetid for en Child SA. Standardverdien er `2h`.
+`4h` brukes som standard.
 
-### address
+#### child_lifetime
+
+Maksimal levetid for en Child SA.
+
+`2h` brukes som standard.
+
+#### address
 
 **Påkrevd**
 
@@ -224,7 +220,7 @@ Liste over IP-prefikser for tunnelnettverket.
 
 Prefiksets adresse brukes av serveren selv, og de andre adressene i prefikset tildeles klienter.
 
-### advertise_routes
+#### advertise_routes
 
 Liste over IP-prefikser som annonseres til klienter i tillegg til tunnelnettverket.
 
@@ -232,45 +228,38 @@ Trafikk fra klienter til andre mål avvises.
 
 Alle adresser annonseres som standard.
 
-### dns
+#### dns
 
 DNS-serveradresser som sendes til klienter.
 
-### split_dns_domains
+#### split_dns_domains
 
-Liste over domener for delt DNS som sendes til klienter ([RFC 8598](https://datatracker.ietf.org/doc/html/rfc8598)).
+Liste over domener for delt DNS som sendes til klienter.
 
 Navn under disse domenene slås opp med de sendte DNS-serverne.
 
 Krever `dns`.
 
-### system
+#### system
 
 Bruk systemgrensesnittet.
 
 Krever rettigheter og kan ikke komme i konflikt med eksisterende systemgrensesnitt.
 
-Endepunktet konfigurerer grensesnittadresser og MTU, men installerer ikke
-operativsystemets ruter eller DNS-innstillinger.
-
 Hvis det er deaktivert, bruker sing-box den interne nettverksstakken.
 
-### name
+#### name
 
 Egendefinert navn på systemgrensesnittet.
 
 Som standard brukes et automatisk generert grensesnittnavn for `ikev2`.
 
-### mtu
+#### mtu
 
 MTU for tunnelen.
 
-Hvis den er angitt, brukes den selv om en bane på 1500 byte ikke kan bære den (for eksempel på koblinger med jumborammer).
+Som standard brukes den største MTU-en som passer til en bane på 1500 byte.
 
-Som standard brukes den største MTU-en som passer i en bane på 1500 byte.
-
-Når en mindre bane-MTU oppdages for en klient, senkes den i begge tilfeller bare for den klienten.
-
-## UDP NAT-felt [#udp-nat-fields]
+### UDP NAT-felt [#udp-nat-fields]
 
 Se [UDP NAT-felt](/configuration/shared/udp-nat/) for mer informasjon.

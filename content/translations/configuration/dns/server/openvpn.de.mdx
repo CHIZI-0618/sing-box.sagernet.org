@@ -37,15 +37,11 @@ Sowohl moderne `dns`-Optionen als auch die alten Optionen `dhcp-option DNS`/`DNS
 
 #### accept_default_resolvers
 
-Verwendet übermittelte Resolver für Anfragen, die keinem übermittelten Suffix aus `resolve-domains`, `DOMAIN-ROUTE` oder den Suchdomains entsprechen.
-
-Wenn deaktiviert, geben nicht zugeordnete Anfragen `NXDOMAIN` zurück.
+Verwendet die DNS-Server des VPN für Anfragen außerhalb der bekannt gegebenen Suchdomänen.
 
 #### accept_search_domain
 
-Wenn aktiviert und übermittelte Suchdomains verfügbar sind, werden Anfragen mit nur einem Label (zum Beispiel `intranet`) mit jeder Suchdomain wiederholt, bis eine aufgelöst wird.
-
-Wenn keine Suchdomain verfügbar ist, folgt die ursprüngliche Anfrage mit nur einem Label dem normalen Verhalten des Standard-Resolvers.
+Probiert beim Auflösen eines einteiligen Namens die bekannt gegebenen Suchdomänen der Reihe nach aus.
 
 ### Beispiel [#example]
 

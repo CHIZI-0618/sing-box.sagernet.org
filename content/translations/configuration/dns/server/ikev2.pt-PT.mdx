@@ -31,23 +31,15 @@ title: IKEv2
 
 A etiqueta do [ponto final cliente IKEv2](/configuration/endpoint/ikev2-client/).
 
-Cada ponto final cliente só pode ser utilizado por um servidor DNS IKEv2.
-
-As consultas DNS são enviadas através do ponto final para os servidores DNS enviados pelo servidor IKEv2. As consultas nos domínios de DNS dividido enviados ([RFC 8598](https://datatracker.ietf.org/doc/html/rfc8598)) utilizam-nos sempre.
-
-As definições de DNS enviadas não são instaladas no sistema operativo.
+As consultas DNS são enviadas através do ponto final para os servidores DNS enviados pelo servidor IKEv2. As consultas nos domínios de DNS dividido enviados utilizam-nos sempre.
 
 #### accept_default_resolvers
 
-Utiliza os servidores DNS enviados como resolvedores predefinidos quando não é enviado nenhum domínio de DNS dividido.
-
-Caso contrário, as consultas fora dos domínios de DNS dividido enviados devolvem `NXDOMAIN`.
+Utiliza os servidores DNS da VPN para consultas fora dos domínios de pesquisa anunciados.
 
 #### accept_search_domain
 
-Quando ativado, os domínios de DNS dividido enviados também são utilizados como domínios de pesquisa: as consultas de etiqueta única (por exemplo, `intranet`) são repetidas com cada um deles até que uma seja resolvida.
-
-Se todas as expansões devolverem `NXDOMAIN`, a consulta original de etiqueta única segue o comportamento normal do resolvedor predefinido.
+Ao resolver um nome com um único rótulo, tenta cada domínio de pesquisa anunciado por ordem.
 
 ### Exemplo
 

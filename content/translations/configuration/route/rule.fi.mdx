@@ -232,7 +232,7 @@ title: Reitityssääntö
 
 <Callout type="info">
 
-Voit jättää JSON-taulukon hakasulkeet `[]` pois, kun sisältönä on vain yksi kohde
+Voit jättää JSON-taulukon []-merkit pois, kun sisältönä on vain yksi kohde
 
 </Callout>
 
@@ -253,13 +253,13 @@ Kun sääntöjoukko sisältää vain yhden oletussäännön ilman `invert`-kentt
 
 #### inbound
 
-[Inboundin](/configuration/inbound/) tunnisteet.
+[Inboundien](/configuration/inbound/) tunnisteet.
 
 #### ip_version
 
 4 tai 6.
 
-Ei rajoitettu, jos kenttä on tyhjä.
+Ei rajoitusta, jos kenttä on tyhjä.
 
 #### auth_user
 
@@ -283,25 +283,25 @@ Tällainen liikenne on peräisin `TUN`-, `WireGuard`- ja `Tailscale`-inboundeist
 
 </Callout>
 
-Täsmää verkkotyyppi.
+Täsmää verkon tyyppiin.
 
 `tcp`, `udp` tai `icmp`.
 
 #### domain
 
-Täsmää koko verkkotunnus.
+Täsmää koko verkkotunnukseen.
 
 #### domain_suffix
 
-Täsmää verkkotunnuksen pääte.
+Täsmää verkkotunnuksen jälkiliitteeseen.
 
 #### domain_keyword
 
-Täsmää verkkotunnus avainsanalla.
+Täsmää verkkotunnukseen avainsanan avulla.
 
 #### domain_regex
 
-Täsmää verkkotunnus säännöllisellä lausekkeella.
+Täsmää verkkotunnukseen säännöllisen lausekkeen avulla.
 
 #### geosite
 
@@ -311,7 +311,7 @@ Geosite on vanhentunut ja se poistetaan sing-box 1.12.0:ssa, katso [Siirtyminen]
 
 </Callout>
 
-Täsmää geosite.
+Täsmää geositeen.
 
 #### source_geoip
 
@@ -321,7 +321,7 @@ GeoIP on vanhentunut ja se poistetaan sing-box 1.12.0:ssa, katso [Siirtyminen](/
 
 </Callout>
 
-Täsmää lähde-GeoIP.
+Täsmää lähteen geoip-tietoon.
 
 #### geoip
 
@@ -335,7 +335,7 @@ Täsmää GeoIP.
 
 #### source_ip_cidr
 
-Täsmää lähde-IP-CIDR.
+Täsmää lähteen IP CIDR -alueeseen.
 
 #### ip_is_private
 
@@ -347,23 +347,23 @@ Täsmää IP-CIDR.
 
 #### source_ip_is_private
 
-Täsmää ei-julkinen lähde-IP-osoite.
+Täsmää muuhun kuin julkiseen lähde-IP:hen.
 
 #### source_port
 
-Täsmää lähdeportti.
+Täsmää lähdeporttiin.
 
 #### source_port_range
 
-Täsmää lähdeporttiväli.
+Täsmää lähdeporttialueeseen.
 
 #### port
 
-Täsmää portti.
+Täsmää porttiin.
 
 #### port_range
 
-Täsmää porttiväli.
+Täsmää porttialueeseen.
 
 #### process_name
 
@@ -373,7 +373,7 @@ Tuettu vain Linuxissa, Windowsissa ja macOS:ssä.
 
 </Callout>
 
-Täsmää prosessin nimi.
+Täsmää prosessin nimeen.
 
 #### process_path
 
@@ -383,7 +383,7 @@ Tuettu vain Linuxissa, Windowsissa ja macOS:ssä.
 
 </Callout>
 
-Täsmää prosessin polku.
+Täsmää prosessin polkuun.
 
 #### process_path_regex
 
@@ -393,17 +393,17 @@ Tuettu vain Linuxissa, Windowsissa ja macOS:ssä.
 
 </Callout>
 
-Täsmää prosessin polku säännöllisellä lausekkeella.
+Täsmää prosessin polkuun säännöllisen lausekkeen avulla.
 
 #### package_name
 
-Täsmää Android-paketin nimi.
+Täsmää Android-paketin nimeen.
 
 #### package_name_regex
 
 <Callout type="info" title="sing-box 1.14.0:sta alkaen" />
 
-Täsmää Android-paketin nimi säännöllisellä lausekkeella.
+Täsmää Android-paketin nimeen säännöllisen lausekkeen avulla.
 
 #### user
 
@@ -413,7 +413,7 @@ Tuettu vain Linuxissa.
 
 </Callout>
 
-Täsmää käyttäjänimi.
+Täsmää käyttäjänimeen.
 
 #### user_id
 
@@ -423,21 +423,21 @@ Tuettu vain Linuxissa.
 
 </Callout>
 
-Täsmää käyttäjätunniste.
+Täsmää käyttäjätunnukseen (ID).
 
 #### clash_mode
 
-Täsmää Clash-tila.
+Täsmää Clash-tilaan.
 
 #### network_type
 
 <Callout type="info">
 
-Tuettu vain graafisissa asiakasohjelmissa Androidissa ja Apple-alustoilla.
+Tuettu vain Androidin ja Apple-alustojen graafisissa asiakasohjelmissa.
 
 </Callout>
 
-Täsmää verkkotyyppi.
+Täsmää verkon tyyppiin.
 
 Käytettävissä olevat arvot: `wifi`, `cellular`, `ethernet` ja `other`.
 
@@ -445,22 +445,22 @@ Käytettävissä olevat arvot: `wifi`, `cellular`, `ethernet` ja `other`.
 
 <Callout type="info">
 
-Tuettu vain graafisissa asiakasohjelmissa Androidissa ja Apple-alustoilla.
+Tuettu vain Androidin ja Apple-alustojen graafisissa asiakasohjelmissa.
 
 </Callout>
 
-Täsmää, jos verkkoa pidetään käytön mukaan laskutettavana (Androidissa) tai kalliina,
-kuten mobiiliverkkona tai Oma hotspot -yhteytenä (Apple-alustoilla).
+Täsmää, jos verkko katsotaan käytön mukaan laskutettavaksi (Androidissa) tai kalliiksi,
+kuten mobiiliverkko tai oma yhteyspiste (Apple-alustoilla).
 
 #### network_is_constrained
 
 <Callout type="info">
 
-Tuettu vain graafisissa asiakasohjelmissa Apple-alustoilla.
+Tuettu vain Apple-alustojen graafisissa asiakasohjelmissa.
 
 </Callout>
 
-Täsmää, jos verkko on Vähäinen datankäyttö -tilassa.
+Täsmää, jos verkko on vähäisen datan tilassa.
 
 #### interface_address
 
@@ -470,17 +470,17 @@ Tuettu vain Linuxissa, Windowsissa ja macOS:ssä.
 
 </Callout>
 
-Täsmää liitännän osoite.
+Täsmää liitännän osoitteeseen.
 
 #### network_interface_address
 
 <Callout type="info">
 
-Tuettu vain graafisissa asiakasohjelmissa Androidissa ja Apple-alustoilla.
+Tuettu vain Androidin ja Apple-alustojen graafisissa asiakasohjelmissa.
 
 </Callout>
 
-Täsmää verkkoliitännän osoitteen (samat arvot kuin `network_type`).
+Täsmää verkkoliitännän (samat arvot kuin `network_type`) osoitteeseen.
 
 #### default_interface_address
 
@@ -490,23 +490,29 @@ Tuettu vain Linuxissa, Windowsissa ja macOS:ssä.
 
 </Callout>
 
-Täsmää oletusliitännän osoite.
+Täsmää oletusliitännän osoitteeseen.
 
 #### gateway_mac_address
 
 <Callout type="info" title="sing-box 1.15.0:sta alkaen" />
 
+<Callout type="info">
+
+Tuettu vain Linuxissa, Windowsissa ja macOS:ssä.
+
+</Callout>
+
 Täsmää oletusyhdyskäytävän MAC-osoite.
 
 #### wifi_ssid
 
-Täsmää Wi-Fi-SSID.
+Täsmää Wi-Fi-verkon SSID:hen.
 
 Katso lisätietoja kohdasta [Wi-Fi-tila](/configuration/shared/wifi-state/).
 
 #### wifi_bssid
 
-Täsmää Wi-Fi-BSSID.
+Täsmää Wi-Fi-verkon BSSID:hen.
 
 Katso lisätietoja kohdasta [Wi-Fi-tila](/configuration/shared/wifi-state/).
 
@@ -532,35 +538,35 @@ Täsmää määritettyjen outboundien ensisijaiset reitit.
 
 <Callout type="info" title="sing-box 1.15.0:sta alkaen" />
 
-Täsmää määritettyjen DNS-palvelinten palvelinosoitteet.
+Täsmää määritettyjen DNS-palvelimien palvelinosoitteisiin.
 
-| Tyyppi | Täsmäys |
+| Tyyppi | Täsmää |
 |---------------|-----------------------------------------------|
-| `local` | Täsmää järjestelmän DNS-palvelimet |
-| `dhcp` | Täsmää DHCP:ltä saadut DNS-palvelimet |
-| `resolved` | Täsmää systemd-resolved-linkkien DNS-palvelimet |
-| `tailscale` | Täsmää tailnetin DNS-selvittäjät |
-| `openvpn` | Täsmää VPN-palvelimen lähettämät DNS-palvelimet |
-| `openconnect` | Täsmää VPN-palvelimen lähettämät DNS-palvelimet |
-| `ikev2` | Täsmää VPN-palvelimen lähettämät DNS-palvelimet |
-| `sstp` | Täsmää SSTP:n kautta neuvotellut DNS-palvelimet |
+| `local` | Täsmää järjestelmän DNS-palvelimiin |
+| `dhcp` | Täsmää DHCP:stä saatuihin DNS-palvelimiin |
+| `resolved` | Täsmää systemd-resolved-linkkien DNS-palvelimiin |
+| `tailscale` | Täsmää tailnetin DNS-selvittimiin |
+| `openvpn` | Täsmää VPN-palvelimen välittämiin DNS-palvelimiin |
+| `openconnect` | Täsmää VPN-palvelimen välittämiin DNS-palvelimiin |
+| `ikev2` | Täsmää VPN-palvelimen välittämiin DNS-palvelimiin |
+| `sstp` | Täsmää SSTP:n kautta neuvoteltuihin DNS-palvelimiin |
 
 #### dns_search_domain
 
 <Callout type="info" title="sing-box 1.15.0:sta alkaen" />
 
-Täsmää määritettyjen DNS-palvelinten hakuverkkotunnukset.
+Täsmää määritettyjen DNS-palvelimien hakuverkkotunnuksiin.
 
-| Tyyppi | Täsmäys |
+| Tyyppi | Täsmää |
 |---------------|--------------------------------------------------|
-| `local` | Täsmää järjestelmän hakuverkkotunnukset |
-| `dhcp` | Täsmää DHCP:ltä saadut hakuverkkotunnukset |
-| `resolved` | Täsmää systemd-resolved-linkkien hakuverkkotunnukset |
-| `tailscale` | Täsmää tailnetin hakuverkkotunnukset |
-| `openvpn` | Täsmää VPN-palvelimen lähettämät hakuverkkotunnukset |
-| `openconnect` | Täsmää VPN-palvelimen lähettämät hakuverkkotunnukset |
-| `ikev2` | Täsmää VPN-palvelimen lähettämät split DNS -verkkotunnukset |
-| `sstp` | Täsmää VPN-palvelimen ilmoittamat hakuverkkotunnukset |
+| `local` | Täsmää järjestelmän hakuverkkotunnuksiin |
+| `dhcp` | Täsmää DHCP:stä saatuihin hakuverkkotunnuksiin |
+| `resolved` | Täsmää systemd-resolved-linkkien hakuverkkotunnuksiin |
+| `tailscale` | Täsmää tailnetin hakuverkkotunnuksiin |
+| `openvpn` | Täsmää VPN-palvelimen välittämiin hakuverkkotunnuksiin |
+| `openconnect` | Täsmää VPN-palvelimen välittämiin hakuverkkotunnuksiin |
+| `ikev2` | Täsmää VPN-palvelimen välittämiin split DNS -verkkotunnuksiin |
+| `sstp` | Täsmää VPN-palvelimen ilmoittamiin hakuverkkotunnuksiin |
 
 #### source_mac_address
 
@@ -568,11 +574,11 @@ Täsmää määritettyjen DNS-palvelinten hakuverkkotunnukset.
 
 <Callout type="info">
 
-Tuettu vain Linuxissa, macOS:ssä tai graafisissa asiakasohjelmissa Androidissa ja macOS:ssä. Katso määritysohjeet kohdasta [Naapuriselvitys](/configuration/shared/neighbor/).
+Tuettu vain Linuxissa ja macOS:ssä tai Androidin ja macOS:n graafisissa asiakasohjelmissa. Katso määritysohjeet kohdasta [Naapurien selvitys](/configuration/shared/neighbor/).
 
 </Callout>
 
-Täsmää lähdelaitteen MAC-osoite.
+Täsmää lähdelaitteen MAC-osoitteeseen.
 
 #### source_hostname
 
@@ -580,11 +586,11 @@ Täsmää lähdelaitteen MAC-osoite.
 
 <Callout type="info">
 
-Tuettu vain Linuxissa, macOS:ssä tai graafisissa asiakasohjelmissa Androidissa ja macOS:ssä. Katso määritysohjeet kohdasta [Naapuriselvitys](/configuration/shared/neighbor/).
+Tuettu vain Linuxissa ja macOS:ssä tai Androidin ja macOS:n graafisissa asiakasohjelmissa. Katso määritysohjeet kohdasta [Naapurien selvitys](/configuration/shared/neighbor/).
 
 </Callout>
 
-Täsmää lähdelaitteen isäntänimi DHCP-vuokrista.
+Täsmää lähdelaitteen isäntänimeen DHCP-vuokrista.
 
 #### rule_set
 
@@ -606,7 +612,7 @@ Aseta sääntöjoukkojen `ip_cidr`-kenttä täsmäämään lähde-IP-osoitteesee
 
 #### invert
 
-Käännä täsmäystulos käänteiseksi.
+Käännä täsmäyksen tulos.
 
 #### action
 

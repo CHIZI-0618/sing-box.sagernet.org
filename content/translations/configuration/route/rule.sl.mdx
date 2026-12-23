@@ -259,7 +259,7 @@ Oznake [dohodnih povezav](/configuration/inbound/).
 
 4 ali 6.
 
-Ni omejeno, če je prazno.
+Če je prazno, ni omejeno.
 
 #### auth_user
 
@@ -289,39 +289,39 @@ Ujema vrsto omrežja.
 
 #### domain
 
-Ujema celotno domeno.
+Ujemanje s celotno domeno.
 
 #### domain_suffix
 
-Ujema pripono domene.
+Ujemanje s pripono domene.
 
 #### domain_keyword
 
-Ujema domeno po ključni besedi.
+Ujemanje z domeno po ključni besedi.
 
 #### domain_regex
 
-Ujema domeno z regularnim izrazom.
+Ujemanje z domeno po regularnem izrazu.
 
 #### geosite
 
 <Callout type="error" title="Opuščeno v različici sing-box 1.8.0">
 
-Geosite je opuščen in bo odstranjen v različici sing-box 1.12.0; glejte [Selitev](/migration/#migrate-geosite-to-rule-sets).
+Geosite je opuščen in bo odstranjen v različici sing-box 1.12.0, glejte [Selitev](/migration/#migrate-geosite-to-rule-sets).
 
 </Callout>
 
-Ujema geosite.
+Ujemanje z geosite.
 
 #### source_geoip
 
 <Callout type="error" title="Opuščeno v različici sing-box 1.8.0">
 
-GeoIP je opuščen in bo odstranjen v različici sing-box 1.12.0; glejte [Selitev](/migration/#migrate-geoip-to-rule-sets).
+GeoIP je opuščen in bo odstranjen v različici sing-box 1.12.0, glejte [Selitev](/migration/#migrate-geoip-to-rule-sets).
 
 </Callout>
 
-Ujema izvorni geoip.
+Ujemanje z izvornim geoip.
 
 #### geoip
 
@@ -335,7 +335,7 @@ Ujema geoip.
 
 #### source_ip_cidr
 
-Ujema izvorni IP CIDR.
+Ujemanje z izvornim IP CIDR.
 
 #### ip_is_private
 
@@ -343,27 +343,27 @@ Ujema nejavni naslov IP.
 
 #### ip_cidr
 
-Ujema IP CIDR.
+Ujemanje z IP CIDR.
 
 #### source_ip_is_private
 
-Ujema nejavni izvorni naslov IP.
+Ujemanje z nejavnim izvornim naslovom IP.
 
 #### source_port
 
-Ujema izvorna vrata.
+Ujemanje z izvornimi vrati.
 
 #### source_port_range
 
-Ujema obseg izvornih vrat.
+Ujemanje z obsegom izvornih vrat.
 
 #### port
 
-Ujema vrata.
+Ujemanje z vrati.
 
 #### port_range
 
-Ujema obseg vrat.
+Ujemanje z obsegom vrat.
 
 #### process_name
 
@@ -373,7 +373,7 @@ Podprto samo v sistemih Linux, Windows in macOS.
 
 </Callout>
 
-Ujema ime procesa.
+Ujemanje z imenom procesa.
 
 #### process_path
 
@@ -383,7 +383,7 @@ Podprto samo v sistemih Linux, Windows in macOS.
 
 </Callout>
 
-Ujema pot procesa.
+Ujemanje s potjo procesa.
 
 #### process_path_regex
 
@@ -393,17 +393,17 @@ Podprto samo v sistemih Linux, Windows in macOS.
 
 </Callout>
 
-Ujema pot procesa z regularnim izrazom.
+Ujemanje s potjo procesa po regularnem izrazu.
 
 #### package_name
 
-Ujema ime paketa Android.
+Ujemanje z imenom paketa za Android.
 
 #### package_name_regex
 
 <Callout type="info" title="Od različice sing-box 1.14.0" />
 
-Ujema ime paketa Android z regularnim izrazom.
+Ujemanje z imenom paketa za Android po regularnem izrazu.
 
 #### user
 
@@ -413,7 +413,7 @@ Podprto samo v sistemu Linux.
 
 </Callout>
 
-Ujema uporabniško ime.
+Ujemanje z uporabniškim imenom.
 
 #### user_id
 
@@ -423,21 +423,21 @@ Podprto samo v sistemu Linux.
 
 </Callout>
 
-Ujema ID uporabnika.
+Ujemanje z ID-jem uporabnika.
 
 #### clash_mode
 
-Ujema način Clash.
+Ujemanje z načinom Clash.
 
 #### network_type
 
 <Callout type="info">
 
-Podprto samo v grafičnih odjemalcih na platformah Android in Apple.
+Podprto samo v grafičnih odjemalcih za Android in platforme Apple.
 
 </Callout>
 
-Ujema vrsto omrežja.
+Ujemanje z vrsto omrežja.
 
 Razpoložljive vrednosti: `wifi`, `cellular`, `ethernet` in `other`.
 
@@ -445,22 +445,22 @@ Razpoložljive vrednosti: `wifi`, `cellular`, `ethernet` in `other`.
 
 <Callout type="info">
 
-Podprto samo v grafičnih odjemalcih na platformah Android in Apple.
+Podprto samo v grafičnih odjemalcih za Android in platforme Apple.
 
 </Callout>
 
-Ujema, če je omrežje merjeno (Metered v sistemu Android) ali velja za plačljivo,
-kot je mobilno omrežje ali osebna dostopna točka (na platformah Apple).
+Ujema se, če se omrežje šteje za omrežje z omejenim prenosom podatkov (v Androidu) ali za drago,
+na primer mobilno omrežje ali osebna dostopna točka (na platformah Apple).
 
 #### network_is_constrained
 
 <Callout type="info">
 
-Podprto samo v grafičnih odjemalcih na platformah Apple.
+Podprto samo v grafičnih odjemalcih za platforme Apple.
 
 </Callout>
 
-Ujema, če je omrežje v načinu nizke porabe podatkov (Low Data Mode).
+Ujema se, če je omrežje v načinu nizke porabe podatkov.
 
 #### interface_address
 
@@ -470,17 +470,17 @@ Podprto samo v sistemih Linux, Windows in macOS.
 
 </Callout>
 
-Ujema naslov vmesnika.
+Ujemanje z naslovom vmesnika.
 
 #### network_interface_address
 
 <Callout type="info">
 
-Podprto samo v grafičnih odjemalcih na platformah Android in Apple.
+Podprto samo v grafičnih odjemalcih za Android in platforme Apple.
 
 </Callout>
 
-Ujema naslov omrežnega vmesnika (enake vrednosti kot `network_type`).
+Ujemanje z naslovom omrežnega vmesnika (enake vrednosti kot `network_type`).
 
 #### default_interface_address
 
@@ -490,23 +490,29 @@ Podprto samo v sistemih Linux, Windows in macOS.
 
 </Callout>
 
-Ujema naslov privzetega vmesnika.
+Ujemanje z naslovom privzetega vmesnika.
 
 #### gateway_mac_address
 
 <Callout type="info" title="Od različice sing-box 1.15.0" />
 
+<Callout type="info">
+
+Podprto samo v sistemih Linux, Windows in macOS.
+
+</Callout>
+
 Ujema naslov MAC privzetega prehoda.
 
 #### wifi_ssid
 
-Ujema Wi-Fi SSID.
+Ujemanje s SSID omrežja WiFi.
 
 Podrobnosti so v [Stanje omrežja Wi-Fi](/configuration/shared/wifi-state/).
 
 #### wifi_bssid
 
-Ujema Wi-Fi BSSID.
+Ujemanje z BSSID omrežja WiFi.
 
 Podrobnosti so v [Stanje omrežja Wi-Fi](/configuration/shared/wifi-state/).
 
@@ -532,35 +538,35 @@ Ujema prednostne poti določenih odhodnih povezav.
 
 <Callout type="info" title="Od različice sing-box 1.15.0" />
 
-Ujema naslove strežnikov določenih strežnikov DNS.
+Ujemanje z naslovi strežnikov navedenih strežnikov DNS.
 
-| Vrsta | Ujemanje |
-|---|---|
-| `local` | Ujema sistemske strežnike DNS |
-| `dhcp` | Ujema strežnike DNS iz DHCP |
-| `resolved` | Ujema strežnike DNS iz povezav systemd-resolved |
-| `tailscale` | Ujema razreševalnike DNS omrežja tailnet |
-| `openvpn` | Ujema strežnike DNS, ki jih posreduje strežnik VPN |
-| `openconnect` | Ujema strežnike DNS, ki jih posreduje strežnik VPN |
-| `ikev2` | Ujema strežnike DNS, ki jih posreduje strežnik VPN |
-| `sstp` | Ujema strežnike DNS, dogovorjene prek SSTP |
+| Vrsta         | Ujemanje                                      |
+|---------------|-----------------------------------------------|
+| `local`       | Ujema sistemske strežnike DNS                 |
+| `dhcp`        | Ujema strežnike DNS iz DHCP                   |
+| `resolved`    | Ujema strežnike DNS iz povezav systemd-resolved |
+| `tailscale`   | Ujema razreševalnike DNS omrežja tailnet      |
+| `openvpn`     | Ujema strežnike DNS, ki jih potisne strežnik VPN |
+| `openconnect` | Ujema strežnike DNS, ki jih potisne strežnik VPN |
+| `ikev2`       | Ujema strežnike DNS, ki jih potisne strežnik VPN |
+| `sstp`        | Ujema strežnike DNS, dogovorjene prek SSTP |
 
 #### dns_search_domain
 
 <Callout type="info" title="Od različice sing-box 1.15.0" />
 
-Ujema iskalne domene določenih strežnikov DNS.
+Ujemanje z iskalnimi domenami navedenih strežnikov DNS.
 
-| Vrsta | Ujemanje |
-|---|---|
-| `local` | Ujema sistemske iskalne domene |
-| `dhcp` | Ujema iskalne domene iz DHCP |
-| `resolved` | Ujema iskalne domene iz povezav systemd-resolved |
-| `tailscale` | Ujema iskalne domene omrežja tailnet |
-| `openvpn` | Ujema iskalne domene, ki jih posreduje strežnik VPN |
-| `openconnect` | Ujema iskalne domene, ki jih posreduje strežnik VPN |
-| `ikev2` | Ujema domene deljenega DNS, ki jih posreduje strežnik VPN |
-| `sstp` | Ujema iskalne domene, ki jih oglašuje strežnik VPN |
+| Vrsta         | Ujemanje                                         |
+|---------------|--------------------------------------------------|
+| `local`       | Ujema sistemske iskalne domene                   |
+| `dhcp`        | Ujema iskalne domene iz DHCP                     |
+| `resolved`    | Ujema iskalne domene iz povezav systemd-resolved |
+| `tailscale`   | Ujema iskalne domene omrežja tailnet             |
+| `openvpn`     | Ujema iskalne domene, ki jih potisne strežnik VPN |
+| `openconnect` | Ujema iskalne domene, ki jih potisne strežnik VPN |
+| `ikev2`       | Ujema domene split DNS, ki jih potisne strežnik VPN |
+| `sstp`        | Ujema iskalne domene, ki jih oglašuje strežnik VPN |
 
 #### source_mac_address
 
@@ -568,11 +574,11 @@ Ujema iskalne domene določenih strežnikov DNS.
 
 <Callout type="info">
 
-Podprto samo v sistemih Linux, macOS ali v grafičnih odjemalcih v sistemih Android in macOS. Za nastavitev glejte [Razreševanje sosedov](/configuration/shared/neighbor/).
+Podprto samo v sistemih Linux in macOS ali v grafičnih odjemalcih za Android in macOS. Za nastavitev glejte [Razreševanje sosedov](/configuration/shared/neighbor/).
 
 </Callout>
 
-Ujema naslov MAC izvorne naprave.
+Ujemanje z naslovom MAC izvorne naprave.
 
 #### source_hostname
 
@@ -580,15 +586,15 @@ Ujema naslov MAC izvorne naprave.
 
 <Callout type="info">
 
-Podprto samo v sistemih Linux, macOS ali v grafičnih odjemalcih v sistemih Android in macOS. Za nastavitev glejte [Razreševanje sosedov](/configuration/shared/neighbor/).
+Podprto samo v sistemih Linux in macOS ali v grafičnih odjemalcih za Android in macOS. Za nastavitev glejte [Razreševanje sosedov](/configuration/shared/neighbor/).
 
 </Callout>
 
-Ujema ime gostitelja izvorne naprave iz zakupov DHCP.
+Ujemanje z imenom gostitelja izvorne naprave iz zakupov DHCP.
 
 #### rule_set
 
-Ujema [nabor pravil](/configuration/route/#rule_set).
+Ujemanje z [naborom pravil](/configuration/route/#rule_set).
 
 #### rule_set_ipcidr_match_source
 

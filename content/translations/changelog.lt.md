@@ -8,6 +8,7 @@ title: Pakeitimų žurnalas
 * Pridėtos pasirinktinio DERP ir atskirų ryšio užmezgėjų parinktys Tailscale galiniam taškui **2**
 * Pridėtas MASQUE serverio maršrutų autorizavimas kiekvienam naudotojui **3**
 * Pridėtas F5 SAML autentifikavimo palaikymas OpenConnect **4**
+* Atnaujintos MASQUE kliento ir Tailcat parinktys **5**
 * Pataisymai ir patobulinimai
 
 **1**:
@@ -29,6 +30,12 @@ Parinktis `allowed_ips` WireGuard lygiaverčiuose mazguose pasenusi ir bus paša
 **4**:
 
 Galinis taškas [OpenConnect klientas](/configuration/endpoint/openconnect/#external_auth_disabled) dabar palaiko F5 VPN serverių SAML autentifikavimą per sing-box grafinius klientus ir `sing-box api`.
+
+**5**:
+
+[MASQUE klientas](/configuration/endpoint/masque-client/): `capsule_include_context_id` pakeista į [`disable_capsule_context_id`](/configuration/endpoint/masque-client/#disable_capsule_context_id).
+
+[Tailcat](/configuration/inbound/tailcat/#derp_servers) lauke `derp_servers` dabar naudojami `server`, `server_port` ir `tls` vietoj `host`, `derp_port` ir `cert_name`. `ipv4` ir `ipv6` pašalinti.
 
 #### 1.14.11
 
@@ -300,7 +307,7 @@ DERP paslauga gali tikrinti Tailcat klientus naudodama naujas parinktis `verify_
 
 Nuo 1.15.0 versijos sing-tun naudoja nuosavą TCP/IP protokolų steką. Palyginti su visomis ankstesnėmis realizacijomis, gerokai padidėjo didžiausias pasiekiamas našumas, sumažėjo energijos ir atminties sąnaudos. Norėdami juo naudotis, pašalinkite parinktį `stack`.
 
-Parinktis `stack` pasenusi ir bus pašalinta iš sing-box 1.17.0. Žr. [Perkėlimas](/migration/#tun-steko-perkėlimas-migrate-tun-stack).
+Parinktis `stack` pasenusi ir bus pašalinta iš sing-box 1.17.0. Žr. [Perkėlimas](/migration/#migrate-tun-stack).
 
 #### 1.15.0-alpha.1
 
@@ -383,7 +390,7 @@ Svarbiausi pakeitimai nuo 1.13 versijos
 
 „Apple“ platformų programos perkeltos į naują „Apple“ kūrėjo paskyrą. iOS ir tvOS programos vėl pasiekiamos „App Store“ pavadinimu „sing-box MT“. Ankstesnės „App Store“ versijos („sing-box VT“) naudotojams reikia įdiegti naują programą.
 
-Dėl programos teisių apribojimų SFM nebėra „macOS App Store“. Naudokite [atskirą versiją](/clients/apple/#atsisiuntimas-savarankiška-macos-versija-download-macos-standalone-version). Ji nepaveldi ankstesnės programos profilių ir nustatymų. Žr. [Perkėlimas](/migration/#savarankiško-macos-kliento-duomenų-perkėlimas-migrate-the-macos-standalone-client-data).
+Dėl programos teisių apribojimų SFM nebėra „macOS App Store“. Naudokite [atskirą versiją](/clients/apple/#download-macos-standalone-version). Ji nepaveldi ankstesnės programos profilių ir nustatymų. Žr. [Perkėlimas](/migration/#migrate-the-macos-standalone-client-data).
 
 **2**:
 
@@ -415,7 +422,7 @@ Pasirinkus tipą [`unshare`](/configuration/network-namespace/unshare/), tinklo 
 
 **7**:
 
-Naujoji [sing-box API paslauga](/configuration/service/api/) yra gRPC serveris, skirtas veikiančiam sing-box egzemplioriui stebėti ir valdyti. Ji teikia tą pačią sąsają, kurią vietoje naudoja grafinės programos. Galima stebėti paslaugos būseną, peržiūrėti žurnalus, valdyti išeinančių ryšių grupes (pasirinkti ryšį ir tikrinti URL) bei Clash režimą, sekti ryšius, tikrinti tinklo kokybę ir STUN, atlikti Tailscale operacijas. Naudojant parinktį [`dashboard`](/configuration/service/api/#dashboard), paslauga taip pat gali atsisiųsti, atnaujinti ir tiesiogiai per savo klausyklą pateikti [sing-box-dashboard](/configuration/service/api/#dashboard).
+Naujoji [sing-box API paslauga](/configuration/service/api/) yra gRPC serveris, skirtas veikiančiam sing-box egzemplioriui stebėti ir valdyti. Ji teikia tą pačią sąsają, kurią vietoje naudoja grafinės programos. Galima stebėti paslaugos būseną, peržiūrėti žurnalus, valdyti išeinančių ryšių grupes (pasirinkti ryšį ir tikrinti URL) bei Clash režimą, sekti ryšius, tikrinti tinklo kokybę ir STUN, atlikti Tailscale operacijas. Naudojant parinktį [`dashboard`](/configuration/service/api/#dashboard), paslauga taip pat gali atsisiųsti, atnaujinti ir tiesiogiai per savo klausyklą pateikti [sing-box-dashboard](https://github.com/SagerNet/sing-box-dashboard).
 
 Grafinėmis programomis galima valdyti nuotolinius sing-box egzempliorius, kuriuose veikia API paslauga. [sing-box Dashboard](https://github.com/SagerNet/sing-box-dashboard) – naujas šios paslaugos žiniatinklio klientas, teikiantis beveik tas pačias galimybes kaip ir grafinės programos. Viešasis egzempliorius pasiekiamas adresu <http://sing-box-dashboard.sagernet.org> (trumpasis adresas dash.sing-box.app).
 
@@ -443,11 +450,11 @@ Atsakymo tikrinimo laukai ([`response_rcode`](/configuration/dns/rule/#response_
 
 Veiksmu `evaluate` kiekvienam atsakymui galima priskirti `tag`. Taip galima vienu metu turėti kelis įvertintus atsakymus ir pasirinkti juos pagal `match_response` taisyklėse nurodytas žymes. Naujasis laukas [`race`](/configuration/dns/rule_action/#race) leidžia lygiagrečiai tikrinti nuo atsakymų priklausančias taisykles. Pritaikoma pirmoji atitikusi taisyklė, o likusios užklausos atšaukiamos. Parinktis `speculative` leidžia pradėti `evaluate` ir `route` užklausas dar laukiant lygiagrečiai tikrinamų taisyklių rezultatų.
 
-Pasenusiais laikomi ankstesni adresų filtravimo laukai DNS taisyklėse (`ip_cidr` ir `ip_is_private` be `match_response`), DNS taisyklės veiksmo parinktis `strategy` ir DNS taisyklės elementas `rule_set_ip_cidr_accept_empty`. Visi trys bus pašalinti iš sing-box 1.16.0. Žr. [Perkėlimas](/migration/#adresų-filtrų-laukų-perkėlimas-į-atsakymų-atitikimą-migrate-address-filter-fields-to-response-matching).
+Pasenusiais laikomi ankstesni adresų filtravimo laukai DNS taisyklėse (`ip_cidr` ir `ip_is_private` be `match_response`), DNS taisyklės veiksmo parinktis `strategy` ir DNS taisyklės elementas `rule_set_ip_cidr_accept_empty`. Visi trys bus pašalinti iš sing-box 1.16.0. Žr. [Perkėlimas](/migration/#migrate-address-filter-fields-to-response-matching).
 
 **13**:
 
-DNS taisyklių laukai `ip_version` ir `query_type` bei nurodytų taisyklių rinkinių laukas `query_type` dabar taikomi kiekvieną kartą tikrinant DNS taisykles, įskaitant vidines domenų vardų užklausas, neskirtas konkrečiam DNS serveriui (pvz., maršrutizavimo taisyklės veiksmą `resolve` be nustatyto `server`). Šių laukų nebegalima derinti su jokiais **12** punkte pasenusiais paskelbtais DNS laukais toje pačioje DNS konfigūracijoje. Tokia konfigūracija atmetama paleidžiant programą. Žr. [Perkėlimas](/migration/#ip_version-ir-query_type-veikimo-pakeitimai-dns-taisyklėse-ip_version-and-query_type-behavior-changes-in-dns-rules).
+DNS taisyklių laukai `ip_version` ir `query_type` bei nurodytų taisyklių rinkinių laukas `query_type` dabar taikomi kiekvieną kartą tikrinant DNS taisykles, įskaitant vidines domenų vardų užklausas, neskirtas konkrečiam DNS serveriui (pvz., maršrutizavimo taisyklės veiksmą `resolve` be nustatyto `server`). Šių laukų nebegalima derinti su jokiais **12** punkte pasenusiais paskelbtais DNS laukais toje pačioje DNS konfigūracijoje. Tokia konfigūracija atmetama paleidžiant programą. Žr. [Perkėlimas](/migration/#ip_version-and-query_type-behavior-changes-in-dns-rules).
 
 **14**:
 
@@ -457,7 +464,7 @@ Taisyklių rinkinių tikrinimas visada buvo apibūdinamas kaip sujungimas – la
 
 Optimistinė DNS talpykla iškart grąžina nebegaliojantį atsakymą ir atnaujina jį fone. Taip sutrumpėja ilgiausiai trunkančių pakartotinių užklausų delsa. Šią funkciją įjungia DNS parinktis [`optimistic`](/configuration/dns/#optimistic). Naujoji talpyklos failo parinktis [`store_dns`](/configuration/experimental/cache-file/#store_dns) leidžia išsaugoti talpyklą tarp paleidimų. DNS taisyklių veiksmuose ir maršrutizavimo taisyklės veiksme `resolve` kiekvienai užklausai galima nustatyti lauką [`disable_optimistic_cache`](/configuration/dns/rule_action/#disable_optimistic_cache).
 
-DNS parinktis `independent_cache` ir talpyklos failo parinktis `store_rdrc` (ją pakeitė `store_dns`) laikomos pasenusiomis. Abi bus pašalintos iš sing-box 1.16.0. Žr. [Perkėlimas](/migration/#nepriklausomo-dns-podėlio-perkėlimas-migrate-independent-dns-cache).
+DNS parinktis `independent_cache` ir talpyklos failo parinktis `store_rdrc` (ją pakeitė `store_dns`) laikomos pasenusiomis. Abi bus pašalintos iš sing-box 1.16.0. Žr. [Perkėlimas](/migration/#migrate-independent-dns-cache).
 
 **16**:
 
@@ -503,7 +510,7 @@ Hysteria v1 derinimo laukai `recv_window_conn`, `recv_window`, `recv_window_clie
 
 **24**:
 
-Tiesiogiai TLS nustatymuose nurodomos ACME parinktys paseno. Jas pakeitė [sertifikatų teikėjų](/configuration/shared/certificate-provider/) sistema, į kurią nurodo naujasis TLS laukas [`certificate_provider`](/configuration/shared/tls/#certificate_provider). [ACME](/configuration/shared/certificate-provider/acme/) teikėjui pridėtos parinktys `account_key`, `key_type`, `profile` (įskaitant IP adresų sertifikatus) ir `http_client`, o [DNS-01 patikros](/configuration/shared/dns01_challenge/) teikėjams – `ttl`, `propagation_delay`, `propagation_timeout`, `resolvers` ir `override_domain`. Žr. [Perkėlimas](/migration/#įterptojo-acme-perkėlimas-į-sertifikatų-teikėją-migrate-inline-acme-to-certificate-provider).
+Tiesiogiai TLS nustatymuose nurodomos ACME parinktys paseno. Jas pakeitė [sertifikatų teikėjų](/configuration/shared/certificate-provider/) sistema, į kurią nurodo naujasis TLS laukas [`certificate_provider`](/configuration/shared/tls/#certificate_provider). [ACME](/configuration/shared/certificate-provider/acme/) teikėjui pridėtos parinktys `account_key`, `key_type`, `profile` (įskaitant IP adresų sertifikatus) ir `http_client`, o [DNS-01 patikros](/configuration/shared/dns01_challenge/) teikėjams – `ttl`, `propagation_delay`, `propagation_timeout`, `resolvers` ir `override_domain`. Žr. [Perkėlimas](/migration/#migrate-inline-acme-to-certificate-provider).
 
 **25**:
 
@@ -572,7 +579,7 @@ Dėl priežiūros sunkumų sing-box 1.14.0 kompiliuoti reikia bent Go 1.25.
 
 **1**:
 
-Atskira macOS programa nepaveldi profilių ir nustatymų, žr. [Perkėlimas](/migration/#savarankiško-macos-kliento-duomenų-perkėlimas-migrate-the-macos-standalone-client-data).
+Atskira macOS programa nepaveldi profilių ir nustatymų, žr. [Perkėlimas](/migration/#migrate-the-macos-standalone-client-data).
 
 #### 1.14.0-rc.1
 
@@ -912,7 +919,7 @@ Pridėtas `gecko` kaip naujas QUIC srauto maskavimo tipas [Hysteria2 įeinančia
 
 **1**:
 
-Pašalintas `1.14.0-alpha.13` versijoje pridėtas [Tailscale](/configuration/endpoint/tailscale/) galinių taškų laukas `control_http_client`. [Ryšio užmezgimo laukai](/configuration/endpoint/tailscale/#dial-laukai-dial-fields) nebelaikomi pasenusiais.
+Pašalintas `1.14.0-alpha.13` versijoje pridėtas [Tailscale](/configuration/endpoint/tailscale/) galinių taškų laukas `control_http_client`. [Ryšio užmezgimo laukai](/configuration/endpoint/tailscale/#dial-fields) nebelaikomi pasenusiais.
 
 #### 1.13.12
 
@@ -1071,7 +1078,7 @@ Pridėti išeinančio TLS ryšio laukai [`spoof`](/configuration/shared/tls/#spo
 
 Optimistinė DNS talpykla iškart grąžina nebegaliojantį atsakymą ir atnaujina jį fone. Taip sutrumpėja ilgiausiai trunkančių pakartotinių užklausų delsa. Šią funkciją įjungia DNS parinktis [`optimistic`](/configuration/dns/#optimistic). Naujoji talpyklos failo parinktis [`store_dns`](/configuration/experimental/cache-file/#store_dns) leidžia išsaugoti talpyklą tarp paleidimų. DNS taisyklių veiksmuose ir maršrutizavimo taisyklės veiksme `resolve` kiekvienai užklausai galima nustatyti lauką [`disable_optimistic_cache`](/configuration/dns/rule_action/#disable_optimistic_cache).
 
-DNS parinktis `independent_cache` ir talpyklos failo parinktis `store_rdrc` (ją pakeitė `store_dns`) laikomos pasenusiomis. Abi bus pašalintos iš sing-box 1.16.0. Žr. [Perkėlimas](/migration/#nepriklausomo-dns-podėlio-perkėlimas-migrate-independent-dns-cache).
+DNS parinktis `independent_cache` ir talpyklos failo parinktis `store_rdrc` (ją pakeitė `store_dns`) laikomos pasenusiomis. Abi bus pašalintos iš sing-box 1.16.0. Žr. [Perkėlimas](/migration/#migrate-independent-dns-cache).
 
 #### 1.14.0-alpha.10
 
@@ -1085,11 +1092,11 @@ DNS parinktis `independent_cache` ir talpyklos failo parinktis `store_rdrc` (ją
 
 Atsakymo tikrinimo laukai ([`response_rcode`](/configuration/dns/rule/#response_rcode), [`response_answer`](/configuration/dns/rule/#response_answer), [`response_ns`](/configuration/dns/rule/#response_ns) ir [`response_extra`](/configuration/dns/rule/#response_extra)) naudojami įvertintam DNS atsakymui tikrinti. Juos įjungia naujasis laukas [`match_response`](/configuration/dns/rule/#match_response), o duomenis pateikia ankstesnis DNS taisyklės veiksmas [`evaluate`](/configuration/dns/rule_action/#evaluate). Veiksmu [`respond`](/configuration/dns/rule_action/#respond) įvertintą atsakymą taip pat galima grąžinti tiesiogiai.
 
-Pasenusiais laikomi ankstesni adresų filtravimo laukai DNS taisyklėse (`ip_cidr` ir `ip_is_private` be `match_response`), DNS taisyklės veiksmo parinktis `strategy` ir DNS taisyklės elementas `rule_set_ip_cidr_accept_empty`. Visi trys bus pašalinti iš sing-box 1.16.0. Žr. [Perkėlimas](/migration/#adresų-filtrų-laukų-perkėlimas-į-atsakymų-atitikimą-migrate-address-filter-fields-to-response-matching).
+Pasenusiais laikomi ankstesni adresų filtravimo laukai DNS taisyklėse (`ip_cidr` ir `ip_is_private` be `match_response`), DNS taisyklės veiksmo parinktis `strategy` ir DNS taisyklės elementas `rule_set_ip_cidr_accept_empty`. Visi trys bus pašalinti iš sing-box 1.16.0. Žr. [Perkėlimas](/migration/#migrate-address-filter-fields-to-response-matching).
 
 **2**:
 
-DNS taisyklių laukai `ip_version` ir `query_type` bei nurodytų taisyklių rinkinių laukas `query_type` dabar taikomi kiekvieną kartą tikrinant DNS taisykles, įskaitant vidines domenų vardų užklausas, neskirtas konkrečiam DNS serveriui (pvz., maršrutizavimo taisyklės veiksmą `resolve` be nustatyto `server`). Šių laukų nebegalima derinti su jokiais **1** punkte pasenusiais paskelbtais DNS laukais toje pačioje DNS konfigūracijoje. Tokia konfigūracija atmetama paleidžiant programą. Žr. [Perkėlimas](/migration/#ip_version-ir-query_type-veikimo-pakeitimai-dns-taisyklėse-ip_version-and-query_type-behavior-changes-in-dns-rules).
+DNS taisyklių laukai `ip_version` ir `query_type` bei nurodytų taisyklių rinkinių laukas `query_type` dabar taikomi kiekvieną kartą tikrinant DNS taisykles, įskaitant vidines domenų vardų užklausas, neskirtas konkrečiam DNS serveriui (pvz., maršrutizavimo taisyklės veiksmą `resolve` be nustatyto `server`). Šių laukų nebegalima derinti su jokiais **1** punkte pasenusiais paskelbtais DNS laukais toje pačioje DNS konfigūracijoje. Tokia konfigūracija atmetama paleidžiant programą. Žr. [Perkėlimas](/migration/#ip_version-and-query_type-behavior-changes-in-dns-rules).
 
 **3**:
 
@@ -1137,7 +1144,7 @@ DNS taisyklių laukai `ip_version` ir `query_type` bei nurodytų taisyklių rink
 
 **1**:
 
-Žr. [Sertifikatų teikėjas](/configuration/shared/certificate-provider/) ir [Perkėlimas](/migration/#įterptojo-acme-perkėlimas-į-sertifikatų-teikėją-migrate-inline-acme-to-certificate-provider).
+Žr. [Sertifikatų teikėjas](/configuration/shared/certificate-provider/) ir [Perkėlimas](/migration/#migrate-inline-acme-to-certificate-provider).
 
 **2**:
 
@@ -1801,7 +1808,7 @@ DNS serveriai pertvarkyti siekiant didesnio našumo ir geresnių plėtimo galimy
 
 Žr. [DNS serveris](/configuration/dns/server/).
 
-Perkėlimo instrukcijas rasite skiltyje [Perėjimas prie naujų DNS serverių formatų](/migration/#perkėlimas-į-naujus-dns-serverių-formatus-migrate-to-new-dns-server-formats).
+Perkėlimo instrukcijas rasite skiltyje [Perėjimas prie naujų DNS serverių formatų](/migration/#migrate-to-new-dns-server-formats).
 
 Seni formatai nebebus palaikomi nuo sing-box 1.14.0.
 
@@ -1811,7 +1818,7 @@ Senosios DNS taisyklės su `outbound` laikomos pasenusiomis. Jas galima pakeisti
 
 Žr. [Ryšio užmezgimo laukai](/configuration/shared/dial/#domain_resolver) ir [Maršrutizavimas](/configuration/route/#default_domain_resolver).
 
-Perkėlimo instrukcijas rasite skiltyje [Išeinančio ryšio DNS taisyklių elementų perkėlimas į domenų vardų sprendiklį](/migration/#išeinančiųjų-dns-taisyklių-elementų-perkėlimas-į-domenų-skyriklį-migrate-outbound-dns-rule-items-to-domain-resolver).
+Perkėlimo instrukcijas rasite skiltyje [Išeinančio ryšio DNS taisyklių elementų perkėlimas į domenų vardų sprendiklį](/migration/#migrate-outbound-dns-rule-items-to-domain-resolver).
 
 **3**:
 
@@ -2245,7 +2252,7 @@ DNS serveriai pertvarkyti siekiant didesnio našumo ir geresnių plėtimo galimy
 
 Žr. [DNS serveris](/configuration/dns/server/).
 
-Perkėlimo instrukcijas rasite skiltyje [Perėjimas prie naujų DNS serverių formatų](/migration/#perkėlimas-į-naujus-dns-serverių-formatus-migrate-to-new-dns-server-formats).
+Perkėlimo instrukcijas rasite skiltyje [Perėjimas prie naujų DNS serverių formatų](/migration/#migrate-to-new-dns-server-formats).
 
 Seni formatai nebebus palaikomi nuo sing-box 1.14.0.
 
@@ -2255,7 +2262,7 @@ Senosios DNS taisyklės su `outbound` laikomos pasenusiomis. Jas galima pakeisti
 
 Žr. [Ryšio užmezgimo laukai](/configuration/shared/dial/#domain_resolver) ir [Maršrutizavimas](/configuration/route/#default_domain_resolver).
 
-Perkėlimo instrukcijas rasite skiltyje [Išeinančio ryšio DNS taisyklių elementų perkėlimas į domenų vardų sprendiklį](/migration/#išeinančiųjų-dns-taisyklių-elementų-perkėlimas-į-domenų-skyriklį-migrate-outbound-dns-rule-items-to-domain-resolver).
+Perkėlimo instrukcijas rasite skiltyje [Išeinančio ryšio DNS taisyklių elementų perkėlimas į domenų vardų sprendiklį](/migration/#migrate-outbound-dns-rule-items-to-domain-resolver).
 
 **3**:
 
@@ -2303,7 +2310,7 @@ Naujieji taisyklių veiksmai pakeičia senuosius įeinančių ryšių laukus ir 
 
 Žr. [Taisyklė](/configuration/route/rule/), [Taisyklės veiksmas](/configuration/route/rule_action/), [DNS taisyklė](/configuration/dns/rule/) ir [DNS taisyklės veiksmas](/configuration/dns/rule_action/).
 
-Perkėlimo instrukcijas rasite skiltyse [Senųjų specialiųjų išeinančių ryšių keitimas taisyklių veiksmais](/migration/#senųjų-specialių-išeinančiųjų-ryšių-perkėlimas-į-taisyklių-veiksmus-migrate-legacy-special-outbounds-to-rule-actions), [Senųjų įeinančių ryšių laukų keitimas taisyklių veiksmais](/migration/#senųjų-įeinančiųjų-ryšių-laukų-perkėlimas-į-taisyklių-veiksmus-migrate-legacy-inbound-fields-to-rule-actions) ir [Senųjų DNS maršrutizavimo parinkčių keitimas taisyklių veiksmais](https://github.com/SagerNet/sing-box/blob/05ea0ca00effea4a8e58acdc6c239e153218acfe/docs/migration.md#migrate-legacy-dns-route-options-to-rule-actions).
+Perkėlimo instrukcijas rasite skiltyse [Senųjų specialiųjų išeinančių ryšių keitimas taisyklių veiksmais](/migration/#migrate-legacy-special-outbounds-to-rule-actions), [Senųjų įeinančių ryšių laukų keitimas taisyklių veiksmais](/migration/#migrate-legacy-inbound-fields-to-rule-actions) ir [Senųjų DNS maršrutizavimo parinkčių keitimas taisyklių veiksmais](https://github.com/SagerNet/sing-box/blob/05ea0ca00effea4a8e58acdc6c239e153218acfe/docs/migration.md#migrate-legacy-dns-route-options-to-rule-actions).
 
 **2**:
 
@@ -2343,19 +2350,19 @@ Naujos parinktys leidžia jungtis per kelias tinklo sąsajas, teikti pirmenybę 
 
 **8**:
 
-Žr. [Taisyklės veiksmas](/configuration/route/rule_action/#override_address) ir [Paskirties pakeitimo laukų perkėlimas į maršrutizavimo parinktis](/migration/#paskirties-perrašymo-laukų-perkėlimas-į-route-options-migrate-destination-override-fields-to-route-options).
+Žr. [Taisyklės veiksmas](/configuration/route/rule_action/#override_address) ir [Paskirties pakeitimo laukų perkėlimas į maršrutizavimo parinktis](/migration/#migrate-destination-override-fields-to-route-options).
 
 **9**:
 
 Naujasis WireGuard galinis taškas apima įeinančių ir išeinančių ryšių funkcijas. Senasis išeinantis ryšys bus pašalintas iš sing-box 1.13.0.
 
-Žr. [Galinis taškas](/configuration/endpoint/), [WireGuard galinis taškas](/configuration/endpoint/wireguard/) ir [Išeinančio WireGuard ryšio laukų perkėlimas į maršrutizavimo parinktis](/migration/#wireguard-išeinančiojo-ryšio-perkėlimas-į-galinį-tašką-migrate-wireguard-outbound-to-endpoint).
+Žr. [Galinis taškas](/configuration/endpoint/), [WireGuard galinis taškas](/configuration/endpoint/wireguard/) ir [Išeinančio WireGuard ryšio laukų perkėlimas į maršrutizavimo parinktis](/migration/#migrate-wireguard-outbound-to-endpoint).
 
 **10**:
 
 Jei GSO prieinamas, jis bus automatiškai įjungtas išeinančiam WireGuard ryšiui ir galiniam taškui. Žr. [Išeinantis WireGuard ryšys](/configuration/outbound/wireguard/#gso).
 
-TUN nebepalaiko GSO. Žr. [Pasenusios funkcijos](/deprecated/#gso-parinktis-tun-sąsajoje-gso-option-in-tun).
+TUN nebepalaiko GSO. Žr. [Pasenusios funkcijos](/deprecated/#gso-option-in-tun).
 
 **11**:
 
@@ -2447,7 +2454,7 @@ Atkreipkite dėmesį, kad **Android grafinėje programoje tai neveikia**, nes An
 
 Jei GSO prieinamas, jis bus automatiškai įjungtas išeinančiam WireGuard ryšiui ir galiniam taškui. Žr. [Išeinantis WireGuard ryšys](/configuration/outbound/wireguard/#gso).
 
-TUN nebepalaiko GSO. Žr. [Pasenusios funkcijos](/deprecated/#gso-parinktis-tun-sąsajoje-gso-option-in-tun).
+TUN nebepalaiko GSO. Žr. [Pasenusios funkcijos](/deprecated/#gso-option-in-tun).
 
 #### 1.11.0-alpha.19
 
@@ -2458,7 +2465,7 @@ TUN nebepalaiko GSO. Žr. [Pasenusios funkcijos](/deprecated/#gso-parinktis-tun-
 
 Naujasis WireGuard galinis taškas apima įeinančių ir išeinančių ryšių funkcijas. Senasis išeinantis ryšys bus pašalintas iš sing-box 1.13.0.
 
-Žr. [Galinis taškas](/configuration/endpoint/), [WireGuard galinis taškas](/configuration/endpoint/wireguard/) ir [Išeinančio WireGuard ryšio laukų perkėlimas į maršrutizavimo parinktis](/migration/#wireguard-išeinančiojo-ryšio-perkėlimas-į-galinį-tašką-migrate-wireguard-outbound-to-endpoint).
+Žr. [Galinis taškas](/configuration/endpoint/), [WireGuard galinis taškas](/configuration/endpoint/wireguard/) ir [Išeinančio WireGuard ryšio laukų perkėlimas į maršrutizavimo parinktis](/migration/#migrate-wireguard-outbound-to-endpoint).
 
 ### 1.10.2
 
@@ -2482,7 +2489,7 @@ Naujasis WireGuard galinis taškas apima įeinančių ir išeinančių ryšių f
 
 **2**:
 
-Žr. [Taisyklės veiksmas](/configuration/route/rule_action/#override_address) ir [Paskirties pakeitimo laukų perkėlimas į maršrutizavimo parinktis](/migration/#paskirties-perrašymo-laukų-perkėlimas-į-route-options-migrate-destination-override-fields-to-route-options).
+Žr. [Taisyklės veiksmas](/configuration/route/rule_action/#override_address) ir [Paskirties pakeitimo laukų perkėlimas į maršrutizavimo parinktis](/migration/#migrate-destination-override-fields-to-route-options).
 
 #### 1.11.0-alpha.15
 
@@ -2549,7 +2556,7 @@ Naujieji taisyklių veiksmai pakeičia senuosius įeinančių ryšių laukus ir 
 
 Žr. [Taisyklė](/configuration/route/rule/), [Taisyklės veiksmas](/configuration/route/rule_action/), [DNS taisyklė](/configuration/dns/rule/) ir [DNS taisyklės veiksmas](/configuration/dns/rule_action/).
 
-Perkėlimo instrukcijas rasite skiltyse [Senųjų specialiųjų išeinančių ryšių keitimas taisyklių veiksmais](/migration/#senųjų-specialių-išeinančiųjų-ryšių-perkėlimas-į-taisyklių-veiksmus-migrate-legacy-special-outbounds-to-rule-actions), [Senųjų įeinančių ryšių laukų keitimas taisyklių veiksmais](/migration/#senųjų-įeinančiųjų-ryšių-laukų-perkėlimas-į-taisyklių-veiksmus-migrate-legacy-inbound-fields-to-rule-actions) ir [Senųjų DNS maršrutizavimo parinkčių keitimas taisyklių veiksmais](https://github.com/SagerNet/sing-box/blob/05ea0ca00effea4a8e58acdc6c239e153218acfe/docs/migration.md#migrate-legacy-dns-route-options-to-rule-actions).
+Perkėlimo instrukcijas rasite skiltyse [Senųjų specialiųjų išeinančių ryšių keitimas taisyklių veiksmais](/migration/#migrate-legacy-special-outbounds-to-rule-actions), [Senųjų įeinančių ryšių laukų keitimas taisyklių veiksmais](/migration/#migrate-legacy-inbound-fields-to-rule-actions) ir [Senųjų DNS maršrutizavimo parinkčių keitimas taisyklių veiksmais](https://github.com/SagerNet/sing-box/blob/05ea0ca00effea4a8e58acdc6c239e153218acfe/docs/migration.md#migrate-legacy-dns-route-options-to-rule-actions).
 
 **2**:
 
@@ -2619,7 +2626,7 @@ Naujoji funkcija leidžia naudoti „AdGuard DNS Filter“ sąrašus programoje 
 
 **3**:
 
-Žr. [Perkėlimas](/migration/#sujungti-tun-adresų-laukai-tun-address-fields-are-merged).
+Žr. [Perkėlimas](/migration/#tun-address-fields-are-merged).
 
 **4**:
 
@@ -2701,7 +2708,7 @@ _Atskiros sing-box versijos, skirtos macOS (>=1.9.5/<1.10.0-beta.11), dabar nepa
 
 **1**:
 
-Žr. [Perkėlimas](/migration/#bundle-identifier-atnaujinimai-apple-platformų-klientuose-bundle-identifier-updates-in-apple-platform-clients).
+Žr. [Perkėlimas](/migration/#bundle-identifier-updates-in-apple-platform-clients).
 
 Vis dar siekiame grąžinti visas sing-box programas į „App Store“. Tikimės tai padaryti per savaitę (SFI jau pasiekiama „App Store“, kitos programos – per „TestFlight“).
 
@@ -2853,7 +2860,7 @@ Maršrutizavimo ir DNS taisyklių elementai `rule_set_ipcidr_match_source` perva
 
 **1**:
 
-Žr. [Perkėlimas](/migration/#sujungti-tun-adresų-laukai-tun-address-fields-are-merged).
+Žr. [Perkėlimas](/migration/#tun-address-fields-are-merged).
 
 **2**:
 
@@ -2974,29 +2981,29 @@ Svarbiausi pakeitimai nuo 1.8 versijos
 
 **1**:
 
-Žr. [Perkėlimas](/migration/#domain_suffix-veikimo-atnaujinimas-domain_suffix-behavior-update).
+Žr. [Perkėlimas](/migration/#domain_suffix-behavior-update).
 
 **2**:
 
-Žr. [Perkėlimas](/migration/#process_path-formato-atnaujinimas-windows-sistemoje-process_path-format-update-on-windows).
+Žr. [Perkėlimas](/migration/#process_path-format-update-on-windows).
 
 **3**:
 
 Naujoji DNS funkcija leidžia tiksliau parinkti Kinijos svetaines, kurios bus pasiekiamos tiesiogiai, pasinaudojant **DNS užklausų nutekėjimu**. Taikydami šį būdą nenaudokite nešifruoto vietinio DNS.
 
-Žr. [Senieji adresų filtravimo laukai](/configuration/dns/rule#senieji-adresų-filtravimo-laukai-legacy-address-filter-fields).
+Žr. [Senieji adresų filtravimo laukai](/configuration/dns/rule#legacy-address-filter-fields).
 
-Atnaujintas [kliento konfigūracijos pavyzdys](/manual/proxy/client#srauto-apėjimo-naudojimas-naudotojams-kinijoje-traffic-bypass-usage-for-chinese-users).
+Atnaujintas [kliento konfigūracijos pavyzdys](/manual/proxy/client#traffic-bypass-usage-for-chinese-users).
 
 **4**:
 
 Žr. [DNS](/configuration/dns), [DNS serveris](/configuration/dns/server) ir [DNS taisyklės](/configuration/dns/rule).
 
-Kadangi naudojant šią funkciją `alpha.1` versijoje minėtu atveju DNS užklausos nebenuteka, atnaujintas [kliento konfigūracijos pavyzdys](/manual/proxy/client#srauto-apėjimo-naudojimas-naudotojams-kinijoje-traffic-bypass-usage-for-chinese-users).
+Kadangi naudojant šią funkciją `alpha.1` versijoje minėtu atveju DNS užklausos nebenuteka, atnaujintas [kliento konfigūracijos pavyzdys](/manual/proxy/client#traffic-bypass-usage-for-chinese-users).
 
 **5**:
 
-Naujoji funkcija leidžia saugoti [senųjų adresų filtravimo laukų](/configuration/dns/rule/#senieji-adresų-filtravimo-laukai-legacy-address-filter-fields) patikros rezultatus talpykloje, kol baigsis jų galiojimo laikas.
+Naujoji funkcija leidžia saugoti [senųjų adresų filtravimo laukų](/configuration/dns/rule/#legacy-address-filter-fields) patikros rezultatus talpykloje, kol baigsis jų galiojimo laikas.
 
 **6**:
 
@@ -3173,7 +3180,7 @@ Ištaisyta klaida, dėl kurios tam tikromis aplinkybėmis DNS adresų filtravimo
 
 **1**:
 
-Naujoji funkcija leidžia saugoti [senųjų adresų filtravimo laukų](/configuration/dns/rule/#senieji-adresų-filtravimo-laukai-legacy-address-filter-fields) patikros rezultatus talpykloje, kol baigsis jų galiojimo laikas.
+Naujoji funkcija leidžia saugoti [senųjų adresų filtravimo laukų](/configuration/dns/rule/#legacy-address-filter-fields) patikros rezultatus talpykloje, kol baigsis jų galiojimo laikas.
 
 #### 1.9.0-alpha.7
 
@@ -3198,7 +3205,7 @@ Naujoji funkcija leidžia saugoti [senųjų adresų filtravimo laukų](/configur
 
 Žr. [DNS](/configuration/dns), [DNS serveris](/configuration/dns/server) ir [DNS taisyklės](/configuration/dns/rule).
 
-Kadangi naudojant šią funkciją `alpha.1` versijoje minėtu atveju DNS užklausos nebenuteka, atnaujintas [kliento konfigūracijos pavyzdys](/manual/proxy/client#srauto-apėjimo-naudojimas-naudotojams-kinijoje-traffic-bypass-usage-for-chinese-users).
+Kadangi naudojant šią funkciją `alpha.1` versijoje minėtu atveju DNS užklausos nebenuteka, atnaujintas [kliento konfigūracijos pavyzdys](/manual/proxy/client#traffic-bypass-usage-for-chinese-users).
 
 #### 1.9.0-alpha.1
 
@@ -3208,19 +3215,19 @@ Kadangi naudojant šią funkciją `alpha.1` versijoje minėtu atveju DNS užklau
 
 **1**:
 
-Žr. [Perkėlimas](/migration/#domain_suffix-veikimo-atnaujinimas-domain_suffix-behavior-update).
+Žr. [Perkėlimas](/migration/#domain_suffix-behavior-update).
 
 **2**:
 
-Žr. [Perkėlimas](/migration/#process_path-formato-atnaujinimas-windows-sistemoje-process_path-format-update-on-windows).
+Žr. [Perkėlimas](/migration/#process_path-format-update-on-windows).
 
 **3**:
 
 Naujoji DNS funkcija leidžia tiksliau parinkti Kinijos svetaines, kurios bus pasiekiamos tiesiogiai, pasinaudojant **DNS užklausų nutekėjimu**. Taikydami šį būdą nenaudokite nešifruoto vietinio DNS.
 
-Žr. [Senieji adresų filtravimo laukai](/configuration/dns/rule#senieji-adresų-filtravimo-laukai-legacy-address-filter-fields).
+Žr. [Senieji adresų filtravimo laukai](/configuration/dns/rule#legacy-address-filter-fields).
 
-Atnaujintas [kliento konfigūracijos pavyzdys](/manual/proxy/client#srauto-apėjimo-naudojimas-naudotojams-kinijoje-traffic-bypass-usage-for-chinese-users).
+Atnaujintas [kliento konfigūracijos pavyzdys](/manual/proxy/client#traffic-bypass-usage-for-chinese-users).
 
 #### 1.8.5
 
@@ -3260,7 +3267,7 @@ Svarbiausi pakeitimai nuo 1.7 versijos
 
 **1**:
 
-Žr. [Talpyklos failas](/configuration/experimental/cache-file/) ir [Perkėlimas](/migration/#podėlio-failo-perkėlimas-iš-clash-api-į-atskiras-parinktis-migrate-cache-file-from-clash-api-to-independent-options).
+Žr. [Talpyklos failas](/configuration/experimental/cache-file/) ir [Perkėlimas](/migration/#migrate-cache-file-from-clash-api-to-independent-options).
 
 **2**:
 
@@ -3268,7 +3275,7 @@ Taisyklių rinkinys – savarankiška taisyklių grupė, kurią galima sukompili
 
 Žr. [Maršrutizavimas#rule_set](/configuration/route/#rule_set), [Maršrutizavimo taisyklė](/configuration/route/rule/), [DNS taisyklė](/configuration/dns/rule/), [Taisyklių rinkinys](/configuration/rule-set/), [Pirminis formatas](/configuration/rule-set/source-format/) ir [Taisyklė be veiksmo](/configuration/rule-set/headless-rule/).
 
-Kaip perkelti GEO išteklius, žr. [GeoIP perkėlimas į taisyklių rinkinius](/migration/#geoip-perkėlimas-į-taisyklių-rinkinius-migrate-geoip-to-rule-sets) ir [Geosite perkėlimas į taisyklių rinkinius](/migration/#geosite-perkėlimas-į-taisyklių-rinkinius-migrate-geosite-to-rule-sets).
+Kaip perkelti GEO išteklius, žr. [GeoIP perkėlimas į taisyklių rinkinius](/migration/#migrate-geoip-to-rule-sets) ir [Geosite perkėlimas į taisyklių rinkinius](/migration/#migrate-geosite-to-rule-sets).
 
 **3**:
 
@@ -3280,7 +3287,7 @@ Maršrutizavimo ir DNS taisyklių bei naujosios taisyklės be veiksmo loginėse 
 
 **5**:
 
-GeoIP šalies `private` niekada nebuvo. Ši funkcija iš tiesų buvo įgyvendinta pačioje V2Ray. Kadangi GeoIP laikoma pasenusia, šią taisyklę padarėme savarankišką. Žr. [Perkėlimas](/migration/#geoip-perkėlimas-į-taisyklių-rinkinius-migrate-geoip-to-rule-sets).
+GeoIP šalies `private` niekada nebuvo. Ši funkcija iš tiesų buvo įgyvendinta pačioje V2Ray. Kadangi GeoIP laikoma pasenusia, šią taisyklę padarėme savarankišką. Žr. [Perkėlimas](/migration/#migrate-geoip-to-rule-sets).
 
 **6**:
 
@@ -3469,7 +3476,7 @@ Dabar galima laikyti, kad elemento `rule_set` taisyklės logiškai sujungiamos s
 
 **1**:
 
-GeoIP šalies `private` niekada nebuvo. Ši funkcija iš tiesų buvo įgyvendinta pačioje V2Ray. Kadangi GeoIP laikoma pasenusia, šią taisyklę padarėme savarankišką. Žr. [Perkėlimas](/migration/#geoip-perkėlimas-į-taisyklių-rinkinius-migrate-geoip-to-rule-sets).
+GeoIP šalies `private` niekada nebuvo. Ši funkcija iš tiesų buvo įgyvendinta pačioje V2Ray. Kadangi GeoIP laikoma pasenusia, šią taisyklę padarėme savarankišką. Žr. [Perkėlimas](/migration/#migrate-geoip-to-rule-sets).
 
 #### 1.8.0-alpha.1
 
@@ -3480,7 +3487,7 @@ GeoIP šalies `private` niekada nebuvo. Ši funkcija iš tiesų buvo įgyvendint
 
 **1**:
 
-Žr. [Talpyklos failas](/configuration/experimental/cache-file/) ir [Perkėlimas](/migration/#podėlio-failo-perkėlimas-iš-clash-api-į-atskiras-parinktis-migrate-cache-file-from-clash-api-to-independent-options).
+Žr. [Talpyklos failas](/configuration/experimental/cache-file/) ir [Perkėlimas](/migration/#migrate-cache-file-from-clash-api-to-independent-options).
 
 **2**:
 
@@ -3488,7 +3495,7 @@ Taisyklių rinkinys – savarankiška taisyklių grupė, kurią galima sukompili
 
 Žr. [Maršrutizavimas#rule_set](/configuration/route/#rule_set), [Maršrutizavimo taisyklė](/configuration/route/rule/), [DNS taisyklė](/configuration/dns/rule/), [Taisyklių rinkinys](/configuration/rule-set/), [Pirminis formatas](/configuration/rule-set/source-format/) ir [Taisyklė be veiksmo](/configuration/rule-set/headless-rule/).
 
-Kaip perkelti GEO išteklius, žr. [GeoIP perkėlimas į taisyklių rinkinius](/migration/#geoip-perkėlimas-į-taisyklių-rinkinius-migrate-geoip-to-rule-sets) ir [Geosite perkėlimas į taisyklių rinkinius](/migration/#geosite-perkėlimas-į-taisyklių-rinkinius-migrate-geosite-to-rule-sets).
+Kaip perkelti GEO išteklius, žr. [GeoIP perkėlimas į taisyklių rinkinius](/migration/#migrate-geoip-to-rule-sets) ir [Geosite perkėlimas į taisyklių rinkinius](/migration/#migrate-geosite-to-rule-sets).
 
 **3**:
 
@@ -3856,7 +3863,7 @@ Pasikeitus pasirinktam išeinančiam ryšiui, nutraukiami esami ryšiai.
 
 **5**:
 
-Palaikomi tik `Alibaba Cloud DNS` ir `Cloudflare`. Žr. [ACME laukai](/configuration/shared/tls#acme-laukai-acme-fields) ir [DNS01 patikros laukai](/configuration/shared/dns01_challenge/).
+Palaikomi tik `Alibaba Cloud DNS` ir `Cloudflare`. Žr. [ACME laukai](/configuration/shared/tls#acme-fields) ir [DNS01 patikros laukai](/configuration/shared/dns01_challenge/).
 
 **6**:
 
@@ -3924,7 +3931,7 @@ Global Flags:
 
 **1**:
 
-Palaikomi tik `Alibaba Cloud DNS` ir `Cloudflare`. Žr. [ACME laukai](/configuration/shared/tls#acme-laukai-acme-fields) ir [DNS01 patikros laukai](/configuration/shared/dns01_challenge/).
+Palaikomi tik `Alibaba Cloud DNS` ir `Cloudflare`. Žr. [ACME laukai](/configuration/shared/tls#acme-fields) ir [DNS01 patikros laukai](/configuration/shared/dns01_challenge/).
 
 #### 1.5.0-beta.10
 
@@ -4716,7 +4723,7 @@ Dabar galima perjungti režimus per Clash API ir naudoti `store-selected`. Žr. 
 
 *2*:
 
-ECH (Encrypted Client Hello) – TLS plėtinys, leidžiantis klientui užšifruoti pirmąją ClientHello pranešimo dalį. Žr. [TLS#ECH](/configuration/shared/tls/#ech-laukai-ech-fields).
+ECH (Encrypted Client Hello) – TLS plėtinys, leidžiantis klientui užšifruoti pirmąją ClientHello pranešimo dalį. Žr. [TLS#ECH](/configuration/shared/tls/#ech-fields).
 
 uTLS – „crypto/tls“ atšaka, padedanti apsisaugoti nuo atpažinimo pagal ClientHello atspaudą. Žr. [TLS#uTLS](/configuration/shared/tls#utls).
 

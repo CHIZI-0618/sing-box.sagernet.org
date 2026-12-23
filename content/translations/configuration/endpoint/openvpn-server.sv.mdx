@@ -10,7 +10,7 @@ title: OpenVPN-server
 
 </Callout>
 
-## Struktur [#structure]
+### Struktur [#structure]
 
 ```json
 {
@@ -106,37 +106,37 @@ title: OpenVPN-server
 
 <Callout type="info">
 
-Du kan utelämna JSON-arrayklamrarna `[]` när innehållet bara består av ett enda objekt.
+Du kan utelämna JSON-arrayens [] när innehållet bara består av ett element
 
 </Callout>
 
-## Listen-fält [#listen-fields]
+### Listen-fält [#listen-fields]
 
-Se [Listen-fält](/configuration/shared/listen/) för mer information. `udp_timeout` är en del av [UDP NAT-fält](#udp-nat-fields) nedan.
+Se [Listen-fält](/configuration/shared/listen/) för mer information. `udp_timeout` ingår i [UDP NAT-fält](#udp-nat-fields) nedan.
 
-## Fält [#fields]
+### Fält [#fields]
 
-### system
+#### system
 
-Använd systemgränssnitt.
+Använd systemgränssnittet.
 
-Kräver särskilda behörigheter och får inte komma i konflikt med befintliga systemgränssnitt.
+Kräver behörighet och får inte krocka med befintliga systemgränssnitt.
 
-Om fältet är inaktiverat använder sing-box den interna nätverksstacken.
+Om det är inaktiverat använder sing-box den interna nätverksstacken.
 
-### name
+#### name
 
-Anpassat gränssnittsnamn för systemgränssnitt.
+Anpassat gränssnittsnamn för systemgränssnittet.
 
 Ett automatiskt genererat `ovpn`-gränssnittsnamn används som standard.
 
-### mtu
+#### mtu
 
 MTU för OpenVPN-gränssnittet.
 
 `1500` används som standard.
 
-### mode
+#### mode
 
 OpenVPN-sessionsläge, antingen `tls` eller `static_key`.
 
@@ -144,7 +144,7 @@ OpenVPN-sessionsläge, antingen `tls` eller `static_key`.
 
 `static_key` betjänar en motpart utan TLS-kontrollkanal eller framåtsekretess.
 
-### network
+#### network
 
 Transportnätverk för OpenVPN, antingen `udp` eller `tcp`.
 
@@ -153,19 +153,19 @@ Transportnätverk för OpenVPN, antingen `udp` eller `tcp`.
 Endast ett transportnätverk betjänas per slutpunkt. För att betjäna både TCP och UDP,
 konfigurera två slutpunkter med separata `address`-subnät.
 
-### remote
+#### remote
 
 Fast fjärradress för motparten på en UDP `static_key`-server.
 
 Krävs tillsammans med `remote_port` i läget UDP `static_key`.
 
-### remote_port
+#### remote_port
 
 Fast fjärrport för motparten på en UDP `static_key`-server.
 
 Krävs tillsammans med `remote` i läget UDP `static_key`.
 
-### max_clients
+#### max_clients
 
 Maximalt antal etablerade och väntande TLS-klientsessioner.
 
@@ -173,7 +173,7 @@ Maximalt antal etablerade och väntande TLS-klientsessioner.
 
 Måste vara `0` eller `1` i läget `static_key`.
 
-### address
+#### address
 
 **Obligatoriskt**
 
@@ -187,26 +187,26 @@ De första IPv4- och IPv6-prefixadresserna används som slutpunktens lokala adre
 
 I läget `static_key` är dessa lokala tunnelprefix snarare än adresspooler.
 
-### peer_address
+#### peer_address
 
 IPv4-adress för tunnelmotpart.
 
 Krävs när en IPv4-`address` är konfigurerad i läget `static_key`.
 
-### peer_address_ipv6
+#### peer_address_ipv6
 
 IPv6-adress för tunnelmotpart.
 
 Krävs när en IPv6-`address` är konfigurerad i läget `static_key`.
 
-### topology
+#### topology
 
 OpenVPN-topologi som skickas till klienter, något av `subnet`, `p2p` eller `net30`.
 
 `subnet` används som standard i TLS-läge. `p2p` används som standard i
 läget `static_key`.
 
-### duplicate_cn
+#### duplicate_cn
 
 Tillåt flera aktiva klienter med samma autentiserade certifikats allmänna namn (common name) eller användarnamn.
 
@@ -216,7 +216,7 @@ Inaktiverat som standard.
 
 Endast tillgängligt i TLS-läge.
 
-### users
+#### users
 
 Lista över OpenVPN-användare med användarnamn och lösenord.
 
@@ -224,21 +224,21 @@ Om fältet är angivet måste klienter klara autentisering med användarnamn och
 
 Endast tillgängligt i TLS-läge.
 
-### users.username
+#### users.username
 
 Användarnamn.
 
-### users.password
+#### users.password
 
 Lösenord.
 
-### users.address
+#### users.address
 
 <Callout type="info" title="Sedan sing-box 1.15.0" />
 
 Lista över IP-prefix inom [address](#address) som är reserverade för användaren.
 
-### static_key
+#### static_key
 
 Innehåll för statisk OpenVPN-nyckel.
 
@@ -246,7 +246,7 @@ Krävs i läget `static_key`.
 
 I konflikt med `static_key_path`.
 
-### static_key_path
+#### static_key_path
 
 Sökväg till statisk OpenVPN-nyckel.
 
@@ -254,7 +254,7 @@ Krävs i läget `static_key` när `static_key` inte är angivet.
 
 I konflikt med `static_key`.
 
-### key_direction
+#### key_direction
 
 Riktning för statisk nyckel, antingen `server` eller `client`.
 
@@ -263,13 +263,13 @@ Nyckeln används dubbelriktat om fältet är tomt. Enligt konvention använder s
 
 Endast tillgängligt i läget `static_key`.
 
-### tls
+#### tls
 
 Krävs i TLS-läge.
 
 TLS-konfiguration för OpenVPN:s kontrollkanal.
 
-### tls.certificate
+#### tls.certificate
 
 Innehåll för TLS-servercertifikat.
 
@@ -277,7 +277,7 @@ Antingen `tls.certificate` eller `tls.certificate_path` krävs.
 
 I konflikt med `tls.certificate_path`.
 
-### tls.certificate_path
+#### tls.certificate_path
 
 Sökväg till TLS-servercertifikat.
 
@@ -285,7 +285,7 @@ Antingen `tls.certificate` eller `tls.certificate_path` krävs.
 
 I konflikt med `tls.certificate`.
 
-### tls.key
+#### tls.key
 
 Innehåll för TLS-serverns privata nyckel.
 
@@ -293,7 +293,7 @@ Antingen `tls.key` eller `tls.key_path` krävs.
 
 I konflikt med `tls.key_path`.
 
-### tls.key_path
+#### tls.key_path
 
 Sökväg till TLS-serverns privata nyckel.
 
@@ -301,7 +301,7 @@ Antingen `tls.key` eller `tls.key_path` krävs.
 
 I konflikt med `tls.key`.
 
-### tls.client_certificate
+#### tls.client_certificate
 
 Innehåll för TLS CA-certifikat som används för att verifiera klientcertifikat.
 
@@ -309,7 +309,7 @@ Ett av `tls.client_certificate`, `tls.client_certificate_path` eller `tls.peer_f
 
 I konflikt med `tls.client_certificate_path`.
 
-### tls.client_certificate_path
+#### tls.client_certificate_path
 
 Sökväg till TLS CA-certifikat som används för att verifiera klientcertifikat.
 
@@ -317,7 +317,7 @@ Ett av `tls.client_certificate`, `tls.client_certificate_path` eller `tls.peer_f
 
 I konflikt med `tls.client_certificate`.
 
-### tls.verify_client_certificate
+#### tls.verify_client_certificate
 
 Policy för OpenVPN-klientcertifikat, något av `require`, `optional` eller `none`.
 
@@ -327,37 +327,37 @@ Om värdet är `optional` verifieras ett klientcertifikat när det skickas, men 
 
 Om värdet är `none` begärs inga klientcertifikat.
 
-### tls.client_name
+#### tls.client_name
 
 Förväntat namn i klientcertifikatet. Inaktiverat när fältet är tomt.
 
-### tls.client_name_type
+#### tls.client_name_type
 
 Certifikatfält som matchas av `tls.client_name`, något av `subject`, `name` eller `name-prefix`.
 
 `name` används som standard när `tls.client_name` är konfigurerat.
 
-### tls.peer_fingerprint
+#### tls.peer_fingerprint
 
 Tillåtna SHA-256-fingeravtryck för klienters lövcertifikat. Verifiering med enbart fingeravtryck kan användas utan klient-CA.
 
-### tls.crl_path
+#### tls.crl_path
 
 Sökväg till en certifikatspärrlista (CRL) som används för att avvisa återkallade klientcertifikat.
 
-### tls.remote_certificate_ku
+#### tls.remote_certificate_ku
 
 Krävda nyckelanvändningsmasker för klientcertifikat i OpenVPN:s format `remote-cert-ku`.
 
-### tls.remote_certificate_eku
+#### tls.remote_certificate_eku
 
 Krävd utökad nyckelanvändning (EKU) för klientcertifikat. I konflikt med ett explicit konfigurerat `tls.remote_certificate_tls`.
 
-### tls.remote_certificate_tls
+#### tls.remote_certificate_tls
 
 Syfteskontroll för klientcertifikat, något av `server`, `client` eller `none`. `client` används som standard.
 
-### tls.certificate_profile
+#### tls.certificate_profile
 
 Certifikatprofil, något av `insecure`, `legacy`, `preferred` eller `suiteb`.
 
@@ -370,25 +370,25 @@ kräver starkare signaturer och nycklar.
 
 När `suiteb` väljs används Suite B ECDHE-ECDSA AES-GCM-sviterna som standard för TLS 1.2 när `tls.cipher` är tomt, och TLS-grupperna använder `secp256r1` och `secp384r1` som standard när `tls.groups` är tomt.
 
-### tls.ns_certificate_type
+#### tls.ns_certificate_type
 
 Föråldrad Netscape-certifikattypskontroll, antingen `server` eller `client`.
 
-### tls.version_min
+#### tls.version_min
 
 Minsta TLS-version. `1.2` används som standard.
 
-### tls.version_max
+#### tls.version_max
 
 Högsta TLS-version. Den högsta version som stöds används som standard.
 
-### tls.cipher
+#### tls.cipher
 
 Kolonseparerade namn på OpenSSL- eller IANA-chiffersviter som tillåts för TLS 1.2 och tidigare, t.ex. `ECDHE-ECDSA-AES256-GCM-SHA384` eller `TLS-ECDHE-ECDSA-WITH-AES-256-GCM-SHA384`. Ordningen i listan ignoreras.
 
 Standardchiffersviterna för TLS används när fältet är tomt.
 
-### tls.groups
+#### tls.groups
 
 Kolonseparerade TLS-nyckelutbytesgrupper. Ordningen i listan ignoreras.
 
@@ -396,7 +396,7 @@ Grupper som stöds är `X25519`, `X25519MLKEM768`, `secp256r1`, `secp384r1` och 
 
 Standardgrupperna för TLS används när fältet är tomt.
 
-### tls.control_wrap
+#### tls.control_wrap
 
 Omslutning för OpenVPN:s kontrollkanal.
 
@@ -404,7 +404,7 @@ Motsvarar OpenVPN:s `tls-auth`, `tls-crypt` och `tls-crypt-v2`.
 
 Inaktiverat som standard.
 
-### tls.control_wrap.type
+#### tls.control_wrap.type
 
 **Obligatoriskt**
 
@@ -412,7 +412,7 @@ Typ av omslutning för kontrollkanalen, något av `tls_auth`, `tls_crypt` eller 
 
 För `tls_crypt_v2` är nyckeln servernyckeln.
 
-### tls.control_wrap.key
+#### tls.control_wrap.key
 
 Nyckelinnehåll för omslutning av kontrollkanalen.
 
@@ -420,7 +420,7 @@ Antingen `tls.control_wrap.key` eller `tls.control_wrap.key_path` krävs.
 
 I konflikt med `tls.control_wrap.key_path`.
 
-### tls.control_wrap.key_path
+#### tls.control_wrap.key_path
 
 Sökväg till nyckel för omslutning av kontrollkanalen.
 
@@ -428,7 +428,7 @@ Antingen `tls.control_wrap.key` eller `tls.control_wrap.key_path` krävs.
 
 I konflikt med `tls.control_wrap.key`.
 
-### tls.control_wrap.direction
+#### tls.control_wrap.direction
 
 Nyckelriktning för OpenVPN `tls-auth`, antingen `server` eller `client`.
 
@@ -438,7 +438,7 @@ Endast tillgängligt när `tls.control_wrap.type` är `tls_auth`.
 
 Om fältet är tomt används nyckeln dubbelriktat, vilket motsvarar att `key-direction` utelämnas på båda motparterna.
 
-### tls.control_wrap.force_cookie
+#### tls.control_wrap.force_cookie
 
 Kräv att `tls-crypt-v2`-klienter över UDP stöder tillståndslösa sessionskakor.
 
@@ -447,7 +447,7 @@ accepteras klienter utan kakstöd med uppströmsbeteendet `allow-noncookie`.
 
 Inaktiverat som standard.
 
-### cipher
+#### cipher
 
 Datakanalschiffer som används i läget `static_key`.
 
@@ -457,7 +457,7 @@ Blowfish-CBC och CAST5-CBC, `SEED-CBC`, `SM4-CBC` samt `NONE`.
 
 Endast tillgängligt i läget `static_key`.
 
-### data_ciphers
+#### data_ciphers
 
 Tillåtna datakanalschiffer för OpenVPN.
 
@@ -470,7 +470,7 @@ i TLS-läge.
 
 Endast tillgängligt i TLS-läge.
 
-### data_ciphers_fallback
+#### data_ciphers_fallback
 
 Datakanalschiffer för äldre OpenVPN-klienter som inte stöder chifferförhandling.
 
@@ -480,69 +480,69 @@ Inaktiverat som standard.
 
 Endast tillgängligt i TLS-läge.
 
-### auth
+#### auth
 
 Autentiseringssammandrag (digest) för OpenVPN:s datakanal.
 
 `SHA1` används som standard. Gäller endast för datachiffer utan AEAD och för `tls_auth`.
 
-### mss_fix
+#### mss_fix
 
 Maximal storlek på inkapslade paket som används för att begränsa TCP MSS. Uppströms standardberäkning använder `1492` med standard-MTU.
 
-### mss_fix_disabled
+#### mss_fix_disabled
 
 Inaktivera MSS-begränsning, inklusive standardbegränsningen.
 
-### mss_fix_mode
+#### mss_fix_mode
 
 Beräkningsläge för ett explicit `mss_fix`, antingen `mtu` eller `fixed`. Kräver `mss_fix`.
 
-### replay_window
+#### replay_window
 
 Storlek på reprissskyddsfönstret för UDP-datakanalen. `64` används som standard.
 
-### replay_window_time
+#### replay_window_time
 
 Varaktighet för UDP-reprissskyddsfönstret. `15s` används som standard. Värdet måste anges i hela sekunder.
 
-### push
+#### push
 
 Alternativ som skickas till klienter.
 
-### push.routes
+#### push.routes
 
 Rutter som ska skickas till klienter.
 
 IPv4- och IPv6-prefix kan blandas.
 
-### push.dns
+#### push.dns
 
-DNS-serveradresser som ska skickas till klienter.
+DNS-serveradresser som skickas till klienter.
 
 Använder äldre `dhcp-option DNS`/`DNS6`. En skickad modern DNS-servergrupp åsidosätter dessa adresser på kompatibla klienter.
 
-### push.dns_servers
+#### push.dns_servers
 
 Moderna OpenVPN DNS-servergrupper att skicka. Varje post innehåller `priority`, `addresses` samt valfritt `resolve_domains`, `dnssec`, `transport` och `sni`.
 
 Adresser accepterar en IP-adress eller `IP:port` (IPv6-portar använder `[IPv6]:port`). `transport` är något av `plain`, `dot` eller `doh`; `dnssec` är något av `yes`, `optional` eller `no`. OpenVPN-klienter tillämpar endast den grupp som har lägst prioritetstal.
 
-### push.search_domains
+#### push.search_domains
 
 Moderna OpenVPN-sökdomäner att skicka.
 
-### push.dhcp_options
+#### push.dhcp_options
 
 Ytterligare äldre `dhcp-option`-värden att skicka, utan prefixet `dhcp-option`.
 
-### push.redirect_gateway
+#### push.redirect_gateway
 
 Skicka `redirect-gateway` till klienter, vilket routar klienttrafik genom VPN-tunneln enligt `push.redirect_gateway_flags`.
 
 När `push.redirect_gateway_flags` är tomt används `def1` som standard.
 
-### push.redirect_gateway_flags
+#### push.redirect_gateway_flags
 
 Flaggor för OpenVPN `redirect-gateway` att skicka till klienter.
 
@@ -550,11 +550,11 @@ Endast tillgängligt när `push.redirect_gateway` är aktiverat.
 
 `def1` används som standard.
 
-### push.block_outside_dns
+#### push.block_outside_dns
 
 Skicka `block-outside-dns` till klienter, vilket blockerar DNS-frågor utanför VPN-tunneln på Windows-klienter.
 
-### push.ping_interval
+#### push.ping_interval
 
 OpenVPN `ping`-intervall som skickas till klienter.
 
@@ -564,7 +564,7 @@ Värdet måste anges i hela sekunder.
 
 Inaktiverat som standard.
 
-### push.ping_restart
+#### push.ping_restart
 
 OpenVPN `ping-restart`-tidsgräns som skickas till klienter.
 
@@ -574,7 +574,7 @@ Värdet måste anges i hela sekunder.
 
 Inaktiverat som standard.
 
-### ping_interval
+#### ping_interval
 
 Intervall efter vilket servern skickar en datakanal-ping när inget paket har skickats till en klient.
 
@@ -584,7 +584,7 @@ Värdet måste anges i hela sekunder.
 
 Inaktiverat som standard.
 
-### ping_restart
+#### ping_restart
 
 Tid utan mottaget paket efter vilken servern stänger klientsessionen.
 
@@ -594,7 +594,7 @@ Värdet måste anges i hela sekunder.
 
 Inaktiverat som standard.
 
-### renegotiate_interval
+#### renegotiate_interval
 
 Intervall för TLS-omförhandling i OpenVPN.
 
@@ -602,25 +602,25 @@ När fältet är tomt används OpenVPN-standarden `1h`.
 
 Endast tillgängligt i TLS-läge.
 
-### renegotiate_disabled
+#### renegotiate_disabled
 
 Inaktivera tidsbaserad TLS-omförhandling, inklusive standardintervallet.
 
 Endast tillgängligt i TLS-läge.
 
-### renegotiate_bytes
+#### renegotiate_bytes
 
 Omförhandla datakanalnycklar efter detta antal byte. `0` använder OpenVPN:s chifferberoende standard.
 
 Endast tillgängligt i TLS-läge.
 
-### renegotiate_packets
+#### renegotiate_packets
 
 Omförhandla datakanalnycklar efter detta antal paket. `0` använder OpenVPN:s chifferberoende standard.
 
 Endast tillgängligt i TLS-läge.
 
-### handshake_window
+#### handshake_window
 
 Maximal tillåten tid för den inledande TLS-handskakningen och varje TLS-omförhandling.
 
@@ -628,7 +628,7 @@ Maximal tillåten tid för den inledande TLS-handskakningen och varje TLS-omför
 
 Endast tillgängligt i TLS-läge.
 
-## UDP NAT-fält [#udp-nat-fields]
+### UDP NAT-fält [#udp-nat-fields]
 
 Dessa fält konfigurerar UDP-sessioner för trafik genom OpenVPN-gränssnittet.
 

@@ -332,6 +332,8 @@ Golang च्या अंतर्गत प्राधान्यक्र�
 
 सर्व्हर प्रमाणपत्र साखळी ओळ ॲरे, PEM फॉरमॅटमध्ये.
 
+इनबाउंडमध्ये `certificate_path` सोबत विसंगत.
+
 #### certificate_path
 
 <Callout type="info">
@@ -341,6 +343,8 @@ Golang च्या अंतर्गत प्राधान्यक्र�
 </Callout>
 
 सर्व्हर प्रमाणपत्र साखळीचा पाथ, PEM फॉरमॅटमध्ये.
+
+इनबाउंडमध्ये `certificate` सोबत विसंगत.
 
 #### certificate_sha256
 
@@ -408,6 +412,8 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 
 सर्व्हर खाजगी की ओळ ॲरे, PEM फॉरमॅटमध्ये.
 
+`key_path` सोबत विसंगत.
+
 #### key_path
 
 **फक्त सर्व्हर**
@@ -419,6 +425,8 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 </Callout>
 
 सर्व्हर खाजगी की चा पाथ, PEM फॉरमॅटमध्ये.
+
+`key` सोबत विसंगत.
 
 #### client_authentication
 
@@ -443,6 +451,8 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 
 क्लायंट प्रमाणपत्र साखळी ओळ ॲरे, PEM फॉरमॅटमध्ये.
 
+`client_certificate_path` सोबत विसंगत.
+
 #### client_certificate_path
 
 **फक्त सर्व्हर**
@@ -454,6 +464,8 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 </Callout>
 
 क्लायंट प्रमाणपत्र साखळीच्या पाथची यादी, PEM फॉरमॅटमध्ये.
+
+`client_certificate` सोबत विसंगत.
 
 #### client_certificate_sha256
 
@@ -637,6 +649,8 @@ false असताना, लेटन्सी सुधारण्यास�
 
 ECH की ओळ ॲरे, PEM फॉरमॅटमध्ये.
 
+`ech.key_path` सोबत विसंगत.
+
 #### key_path
 
 **फक्त सर्व्हर**
@@ -648,6 +662,8 @@ ECH की ओळ ॲरे, PEM फॉरमॅटमध्ये.
 </Callout>
 
 ECH की चा पाथ, PEM फॉरमॅटमध्ये.
+
+`ech.key` सोबत विसंगत.
 
 #### config
 

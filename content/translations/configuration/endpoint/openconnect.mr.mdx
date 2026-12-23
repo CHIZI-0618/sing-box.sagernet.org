@@ -6,13 +6,14 @@ title: OpenConnect क्लायंट
 
 <Callout type="info" title="sing-box 1.15.0 मधील बदल">
 
+- ➕ [F5 SAML प्रमाणीकरण](#external_auth_disabled)
 - ➕ [on_demand](#on_demand)
 
 </Callout>
 
 **फक्त क्लायंट**
 
-## रचना [#structure]
+### रचना [#structure]
 
 ```json
 {
@@ -123,13 +124,13 @@ title: OpenConnect क्लायंट
 
 <Callout type="info">
 
-फक्त एकच आयटम असल्यास JSON अ‍ॅरेचे चौकोनी कंस `[]` वगळता येतात.
+मजकुरात फक्त एकच आयटम असल्यास तुम्ही JSON Array [] टॅग वगळू शकता.
 
 </Callout>
 
-## फील्ड [#fields]
+### फील्ड [#fields]
 
-### system
+#### system
 
 सिस्टम इंटरफेस वापरा.
 
@@ -137,13 +138,13 @@ title: OpenConnect क्लायंट
 
 अक्षम असल्यास, sing-box अंतर्गत नेटवर्क स्टॅक वापरतो.
 
-### name
+#### name
 
 सिस्टम इंटरफेससाठी कस्टम इंटरफेस नाव.
 
 डिफॉल्टनुसार आपोआप तयार केलेले `oc` इंटरफेस नाव वापरले जाते.
 
-### server
+#### server
 
 **आवश्यक**
 
@@ -151,25 +152,25 @@ OpenConnect VPN सर्व्हरची HTTPS URL.
 
 वगळल्यास `https://` स्कीम जोडली जाते. URL वापरकर्ता माहिती, क्वेरी आणि फ्रॅगमेंट समर्थित नाहीत.
 
-### flavor
+#### flavor
 
 OpenConnect प्रोटोकॉल फ्लेवर : `anyconnect`, `gp`, `fortinet`, `f5`, `pulse`, किंवा `nc` पैकी एक.
 
 डिफॉल्टनुसार `anyconnect` वापरले जाते.
 
-### username
+#### username
 
 जुळणारे प्रमाणीकरण फॉर्म फील्ड भरण्यासाठी वापरकर्तानाव.
 
-### password
+#### password
 
 जुळणारे प्रमाणीकरण फॉर्म फील्ड भरण्यासाठी पासवर्ड.
 
-### auth_group
+#### auth_group
 
 निवडलेल्या फ्लेवरद्वारे समर्थित असल्यास जुळणारा ग्रुप, रेल्म, डोमेन किंवा गेटवे पर्याय आधीच निवडण्यासाठी प्रमाणीकरण ग्रुप.
 
-### cookie
+#### cookie
 
 आधी क्रेडेन्शियल न विचारता कनेक्ट करण्यासाठी विद्यमान प्रमाणीकरण सत्र.
 
@@ -184,13 +185,13 @@ OpenConnect प्रोटोकॉल फ्लेवर : `anyconnect`, `gp`,
 
 सर्व्हरने दिलेले सत्र नाकारल्यास, सामान्य प्रमाणीकरणाचा प्रयत्न केला जातो.
 
-### token
+#### token
 
 जुळणारे टोकन फील्ड किंवा HTTP Bearer प्रमाणीकरणाला आपोआप उत्तर देण्यासाठी टोकन कॉन्फिगरेशन.
 
 `token.secret` किंवा `token.secret_path` पैकी एक आवश्यक आहे.
 
-### token.mode
+#### token.mode
 
 **आवश्यक**
 
@@ -201,7 +202,7 @@ OpenConnect प्रोटोकॉल फ्लेवर : `anyconnect`, `gp`,
 - `stoken`: RSA SecurID सॉफ्टवेअर टोकन.
 - `oidc`: HTTP Bearer प्रमाणीकरणासाठी वापरले जाणारे OIDC ॲक्सेस टोकन.
 
-### token.secret
+#### token.secret
 
 सॉफ्टवेअर टोकन सीक्रेट.
 
@@ -213,31 +214,31 @@ OpenConnect प्रोटोकॉल फ्लेवर : `anyconnect`, `gp`,
 
 `token.secret_path` सोबत विसंगत.
 
-### token.secret_path
+#### token.secret_path
 
 सॉफ्टवेअर टोकन सीक्रेट किंवा OIDC ॲक्सेस टोकनचा पाथ.
 
 `token.secret` सोबत विसंगत.
 
-### token.pin
+#### token.pin
 
 `stoken` मोडसाठी RSA SecurID PIN.
 
-### token.password
+#### token.password
 
 `stoken` मोडमध्ये पासवर्ड-संरक्षित RSA SecurID टोकन डिक्रिप्ट करण्यासाठी पासवर्ड.
 
-### token.device_id
+#### token.device_id
 
 `stoken` मोडमध्ये डिव्हाइस-बाउंड RSA SecurID टोकन डिक्रिप्ट करण्यासाठी डिव्हाइस ID.
 
-### token.counter
+#### token.counter
 
 `hotp` मोडसाठी प्रारंभिक काउंटर.
 
 शून्य असल्यास, उपलब्ध असल्यास `otpauth://` URI मधील काउंटर वापरला जातो; अन्यथा काउंटर शून्यापासून सुरू होतो.
 
-### reported_os
+#### reported_os
 
 निवडलेल्या फ्लेवरद्वारे समर्थित असल्यास VPN सर्व्हरला कळवलेली ऑपरेटिंग सिस्टम ओळख.
 
@@ -245,71 +246,71 @@ OpenConnect प्रोटोकॉल फ्लेवर : `anyconnect`, `gp`,
 
 डिफॉल्ट सिस्टम प्लॅटफॉर्मवरून निवडला जातो : Windows वर `win`, macOS वर `mac-intel`, Android वर `android`, iOS वर `apple-ios`, आणि इतर 64-बिट किंवा 32-बिट सिस्टमवर `linux-64` किंवा `linux`.
 
-### user_agent
+#### user_agent
 
 निवडलेल्या फ्लेवरद्वारे समर्थित असल्यास VPN सर्व्हरला कळवलेला यूजर एजंट.
 
 डिफॉल्ट फ्लेवर-विशिष्ट असतो. AnyConnect, Network Connect, Pulse, आणि F5 `AnyConnect-compatible OpenConnect VPN Agent v9.21` वापरतात; GlobalProtect `PAN GlobalProtect` वापरते; Fortinet `Mozilla/5.0 SV1` वापरते.
 
-### version
+#### version
 
 निवडलेल्या फ्लेवरद्वारे समर्थित असल्यास `user_agent` पासून स्वतंत्रपणे कळवली जाणारी क्लायंट आवृत्ती.
 
 डिफॉल्टनुसार `v9.21` वापरले जाते.
 
-### local_hostname
+#### local_hostname
 
 निवडलेल्या फ्लेवरद्वारे समर्थित असल्यास VPN सर्व्हरला कळवलेले लोकल होस्टनेम.
 
 डिफॉल्टनुसार सिस्टम होस्टनेम वापरले जाते, किंवा ते उपलब्ध नसल्यास `localhost`.
 
-### mobile
+#### mobile
 
 AnyConnect मोबाइल क्लायंट ओळख. कॉन्फिगर केल्यावर तिन्ही फील्ड आवश्यक आहेत.
 
-### mobile.platform_version
+#### mobile.platform_version
 
 AnyConnect सर्व्हरला कळवली जाणारी मोबाइल ऑपरेटिंग सिस्टम आवृत्ती.
 
-### mobile.device_type
+#### mobile.device_type
 
 AnyConnect सर्व्हरला कळवलेले मोबाइल डिव्हाइस मॉडेल किंवा प्रकार.
 
-### mobile.device_unique_id
+#### mobile.device_unique_id
 
 AnyConnect सर्व्हरला कळवला जाणारा मोबाइल डिव्हाइस आयडेंटिफायर.
 
-### csd
+#### csd
 
 AnyConnect CSD/होस्ट स्कॅन अनुपालन पर्याय.
 
 सर्व्हरने विनंती केल्यावर डिफॉल्टनुसार अंगभूत CSD हाताळणी वापरली जाते.
 
-### csd.wrapper_path
+#### csd.wrapper_path
 
 बाह्य AnyConnect CSD रॅपर एक्झिक्युटेबलचा पाथ.
 
 रिकामा असल्यास अंगभूत CSD हाताळणी वापरली जाते.
 
-### hip
+#### hip
 
 GlobalProtect HIP तपासणी आणि अहवाल पर्याय.
 
 सर्व्हरने विनंती केल्यावर डिफॉल्टनुसार अंगभूत HIP अहवाल वापरला जातो.
 
-### hip.wrapper_path
+#### hip.wrapper_path
 
 बाह्य GlobalProtect HIP अहवाल रॅपर एक्झिक्युटेबलचा पाथ.
 
 रिकामा असल्यास अंगभूत HIP अहवाल वापरला जातो.
 
-### tncc
+#### tncc
 
 Network Connect TNCC अनुपालन पर्याय.
 
 सर्व्हरने विनंती केल्यावर डिफॉल्टनुसार अंगभूत TNCC हाताळणी वापरली जाते.
 
-### tncc.wrapper_path
+#### tncc.wrapper_path
 
 बाह्य Network Connect TNCC रॅपर एक्झिक्युटेबलचा पाथ.
 
@@ -317,13 +318,13 @@ Network Connect TNCC अनुपालन पर्याय.
 
 `tncc.device_id`, `tncc.user_agent`, `tncc.machine_identification_enabled`, आणि `tncc.certificates` सोबत विसंगत.
 
-### tncc.device_id
+#### tncc.device_id
 
 अंगभूत TNCC हँडलरने कळवलेला डिव्हाइस ID.
 
 `tncc.wrapper_path` सोबत विसंगत.
 
-### tncc.user_agent
+#### tncc.user_agent
 
 अंगभूत TNCC हँडलरने वापरलेला यूजर एजंट.
 
@@ -331,13 +332,13 @@ Network Connect TNCC अनुपालन पर्याय.
 
 `tncc.wrapper_path` सोबत विसंगत.
 
-### tncc.machine_identification_enabled
+#### tncc.machine_identification_enabled
 
 प्लॅटफॉर्म, होस्टनेम आणि आढळलेले MAC ॲड्रेस यांसह अंगभूत TNCC मशीन ओळख सक्षम करा.
 
 `tncc.wrapper_path` सोबत विसंगत.
 
-### tncc.certificates
+#### tncc.certificates
 
 प्रमाणपत्र विनंत्यांना उत्तर देण्यासाठी अंगभूत TNCC हँडलरने वापरलेली मशीन प्रमाणपत्रे.
 
@@ -345,19 +346,19 @@ Network Connect TNCC अनुपालन पर्याय.
 
 `tncc.wrapper_path` सोबत विसंगत.
 
-### tncc.certificates.certificate
+#### tncc.certificates.certificate
 
 PEM फॉरमॅटमधील TNCC मशीन प्रमाणपत्र मजकूर.
 
 `tncc.certificates.certificate_path` सोबत विसंगत.
 
-### tncc.certificates.certificate_path
+#### tncc.certificates.certificate_path
 
 PEM फॉरमॅटमधील TNCC मशीन प्रमाणपत्र पाथ.
 
 `tncc.certificates.certificate` सोबत विसंगत.
 
-### fortinet_host_check
+#### fortinet_host_check
 
 Fortinet hostcheck निकाल ओव्हरराइड, सर्व्हरने विनंती केल्यावर सादर केला जातो.
 
@@ -365,29 +366,29 @@ Fortinet hostcheck निकाल ओव्हरराइड, सर्व्�
 
 काही Fortinet सर्व्हर फक्त ओळखल्या गेलेल्या FortiClient यूजर एजंटकडूनच hostcheck ची विनंती करतात. सर्व्हर धोरणानुसार आवश्यक असल्यास `user_agent` कॉन्फिगर करा.
 
-### fortinet_host_check.hostcheck
+#### fortinet_host_check.hostcheck
 
 Fortinet hostcheck निकाल स्ट्रिंग.
 
 पारंपरिक फॉरमॅट `<security-status>,<os-version>` आहे, उदाहरणार्थ `0100,10.0.19042`. `security-status` मध्ये चार `0` किंवा `1` वर्ण असतात जे अनुक्रमे थर्ड-पार्टी फायरवॉल, थर्ड-पार्टी अँटीव्हायरस, FortiClient फायरवॉल आणि FortiClient अँटीव्हायरस दर्शवतात.
 
-### fortinet_host_check.check_virtual_desktop
+#### fortinet_host_check.check_virtual_desktop
 
 Fortinet व्हर्च्युअल डेस्कटॉप तपासणी निकाल स्ट्रिंग.
 
 FortiClient पारंपरिकपणे `|` ने जोडलेले कोलन-विभक्त MAC ॲड्रेस पाठवते, उदाहरणार्थ `74:78:27:4d:81:93|84:1b:77:3a:95:84`.
 
-### no_udp
+#### no_udp
 
 DTLS किंवा ESP दुय्यम डेटा चॅनेल अक्षम करा आणि फक्त TLS डेटा चॅनेल वापरा.
 
-### dtls_local_port
+#### dtls_local_port
 
 थेट DTLS किंवा ESP दुय्यम डेटा चॅनेलने वापरलेला लोकल UDP पोर्ट.
 
 डिफॉल्टनुसार आपोआप निवडलेला तात्पुरता (ephemeral) पोर्ट वापरला जातो.
 
-### compression_disabled
+#### compression_disabled
 
 AnyConnect कॉम्प्रेशन नेगोशिएशन अक्षम करा.
 
@@ -395,7 +396,7 @@ AnyConnect कॉम्प्रेशन नेगोशिएशन अक्�
 
 `compression_mode` हे `all` सेट करण्यासोबत विसंगत.
 
-### compression_mode
+#### compression_mode
 
 AnyConnect कॉम्प्रेशन मोड, यापैकी एक :
 
@@ -404,27 +405,27 @@ AnyConnect कॉम्प्रेशन मोड, यापैकी एक :
 
 डिफॉल्टनुसार `stateless` वापरले जाते.
 
-### ipv6_disabled
+#### ipv6_disabled
 
 IPv6 टनेल कॉन्फिगरेशनची विनंती करणे आणि वापरणे अक्षम करा.
 
-### http_keepalive_disabled
+#### http_keepalive_disabled
 
 प्रमाणीकरण आणि कॉन्फिगरेशन विनंत्यांदरम्यान HTTP कनेक्शनचा पुनर्वापर अक्षम करा.
 
-### xml_post_disabled
+#### xml_post_disabled
 
 AnyConnect XML POST प्रमाणीकरण अक्षम करा आणि लेगसी GET फ्लो सह प्रमाणीकरण सुरू करा.
 
-### external_auth_disabled
+#### external_auth_disabled
 
-AnyConnect, GlobalProtect आणि Fortinet साठी SSO आणि SAML सारखे बाह्य ब्राउझर प्रमाणीकरण अक्षम करा.
+AnyConnect, GlobalProtect, F5 आणि Fortinet साठी SSO आणि SAML सारखे बाह्य ब्राउझर प्रमाणीकरण अक्षम करा.
 
-### password_authentication_disabled
+#### password_authentication_disabled
 
 सर्व्हरने अयशस्वी प्रमाणीकरण फॉर्म परत केल्यास AnyConnect प्रमाणीकरण रद्द करा, जे OpenConnect `--no-passwd` वर्तनाशी जुळते.
 
-### tcp_keep_alive_enabled
+#### tcp_keep_alive_enabled
 
 थेट VPN सर्व्हर कनेक्शनसाठी TCP keep alive सक्षम करा.
 
@@ -432,11 +433,11 @@ AnyConnect, GlobalProtect आणि Fortinet साठी SSO आणि SAML स
 
 `disable_tcp_keep_alive` सोबत विसंगत.
 
-### pfs
+#### pfs
 
 TLS 1.2 आणि त्यापूर्वीच्या आवृत्त्यांसाठी फॉरवर्ड-सीक्रेट TLS सायफर सूट आवश्यक करा.
 
-### mtu
+#### mtu
 
 पसंतीचा टनेल MTU.
 
@@ -444,7 +445,7 @@ TLS 1.2 आणि त्यापूर्वीच्या आवृत्त�
 
 `576` पेक्षा लहान शून्येतर मूल्ये `576` मानली जातात. कमाल मूल्य `65535` आहे.
 
-### base_mtu
+#### base_mtu
 
 बाह्य IP, ट्रान्सपोर्ट आणि प्रोटोकॉल ओव्हरहेडनंतर AnyConnect, GlobalProtect, F5 आणि Fortinet टनेल MTU मोजण्यासाठी बेस पाथ MTU.
 
@@ -452,7 +453,7 @@ TLS 1.2 आणि त्यापूर्वीच्या आवृत्त�
 
 हे फ्लेवर `1280` पेक्षा कमी मूल्यांना `1280` मानतात. कमाल मूल्य `65535` आहे.
 
-### dpd_interval
+#### dpd_interval
 
 Dead Peer Detection कालावधी ओव्हरराइड करा.
 
@@ -460,7 +461,7 @@ Dead Peer Detection कालावधी ओव्हरराइड करा.
 
 `2s` पेक्षा लहान धन मूल्ये `2s` मानली जातात. मूल्य ऋण असू नये.
 
-### reconnect_timeout
+#### reconnect_timeout
 
 अयशस्वी रीकनेक्ट प्रयत्नांनंतर कमाल संचित बॅकऑफ वेळ.
 
@@ -468,7 +469,7 @@ Dead Peer Detection कालावधी ओव्हरराइड करा.
 
 मूल्य ऋण असू नये.
 
-### trojan_interval
+#### trojan_interval
 
 GlobalProtect HIP अहवाल किंवा Network Connect TNCC तपासण्यांमधील अंतर ओव्हरराइड करा.
 
@@ -476,35 +477,35 @@ GlobalProtect HIP अहवाल किंवा Network Connect TNCC तपा
 
 मूल्य ऋण असू नये.
 
-### queue_length
+#### queue_length
 
 VPN ट्रान्सपोर्ट आणि टनेल इंटरफेसमधील इनबाउंड आणि आउटबाउंड पॅकेट रांगेची लांबी.
 
 डिफॉल्टनुसार `32` वापरले जाते.
 
-### allow_insecure_crypto
+#### allow_insecure_crypto
 
 लेगसी VPN सर्व्हरसाठी आवश्यक असलेले कमकुवत TLS आणि DTLS सायफर सूट आणि TLS 1.0 सुसंगतता सक्षम करा.
 
 डिफॉल्टनुसार अक्षम; अन्यथा 1.2 पेक्षा कमी TLS आवृत्त्या नाकारल्या जातात.
 
-### tls
+#### tls
 
 OpenConnect TLS कॉन्फिगरेशन.
 
-### tls.insecure
+#### tls.insecure
 
 VPN सर्व्हर प्रमाणपत्र आणि होस्टनेम पडताळणी अक्षम करा.
 
 डिफॉल्टनुसार अक्षम. शक्य असल्यास `tls.certificate_authority` किंवा `tls.peer_fingerprint` ला प्राधान्य द्या.
 
-### tls.server_name
+#### tls.server_name
 
 TLS SNI आणि प्रमाणपत्र होस्टनेम पडताळणीसाठी वापरलेले सर्व्हर नाव.
 
 डिफॉल्टनुसार `server` मधील होस्टनेम वापरले जाते.
 
-### tls.peer_fingerprint
+#### tls.peer_fingerprint
 
 अनुमत सर्व्हर प्रमाणपत्र फिंगरप्रिंट. एकच स्ट्रिंग किंवा यादी नमूद केली जाऊ शकते.
 
@@ -517,13 +518,13 @@ TLS SNI आणि प्रमाणपत्र होस्टनेम पड
 
 प्रत्येक फॉरमॅटमधील एन्कोड केलेला फिंगरप्रिंट किमान चार वर्णांच्या प्रीफिक्सपर्यंत संक्षिप्त केला जाऊ शकतो. कॉन्फिगर केल्यावर, पीअर प्रमाणपत्र यांपैकी एका फिंगरप्रिंटशी जुळले पाहिजे; जुळल्यास इतरथा अविश्वसनीय असलेले प्रमाणपत्रही अधिकृत ठरू शकते.
 
-### tls.system_trust_disabled
+#### tls.system_trust_disabled
 
 सिस्टम CA प्रमाणपत्र पूल अक्षम करा.
 
 सक्षम केल्यावर विश्वास प्रस्थापित करण्यासाठी `tls.certificate_authority` किंवा `tls.peer_fingerprint` वापरा.
 
-### tls.certificate_authority
+#### tls.certificate_authority
 
 PEM फॉरमॅटमधील अतिरिक्त विश्वसनीय CA प्रमाणपत्र मजकूर.
 
@@ -531,7 +532,7 @@ PEM फॉरमॅटमधील अतिरिक्त विश्वस�
 
 `tls.certificate_authority_path` सोबत विसंगत.
 
-### tls.certificate_authority_path
+#### tls.certificate_authority_path
 
 PEM फॉरमॅटमधील अतिरिक्त विश्वसनीय CA प्रमाणपत्रांचा पाथ.
 
@@ -539,25 +540,25 @@ PEM फॉरमॅटमधील अतिरिक्त विश्वस�
 
 `tls.certificate_authority` सोबत विसंगत.
 
-### tls.client_certificate
+#### tls.client_certificate
 
 PEM फॉरमॅटमधील क्लायंट प्रमाणपत्र साखळी मजकूर.
 
 `tls.client_certificate_path` सोबत विसंगत.
 
-### tls.client_certificate_path
+#### tls.client_certificate_path
 
 PEM फॉरमॅटमधील क्लायंट प्रमाणपत्र साखळीचा पाथ.
 
 `tls.client_certificate` सोबत विसंगत.
 
-### tls.client_key
+#### tls.client_key
 
 PEM फॉरमॅटमधील क्लायंट खाजगी की मजकूर.
 
 `tls.client_key_path` सोबत विसंगत.
 
-### tls.client_key_path
+#### tls.client_key_path
 
 PEM फॉरमॅटमधील क्लायंट खाजगी की चा पाथ.
 
@@ -565,29 +566,29 @@ PEM फॉरमॅटमधील क्लायंट खाजगी की 
 
 क्लायंट प्रमाणपत्र आणि की दोन्ही सेट केलेले असले पाहिजेत किंवा दोन्ही रिकामे असले पाहिजेत.
 
-### tls.client_key_password
+#### tls.client_key_password
 
 एन्क्रिप्ट केलेल्या क्लायंट खाजगी की साठी पासवर्ड.
 
-### tls.mca_certificate
+#### tls.mca_certificate
 
 PEM फॉरमॅटमधील AnyConnect मल्टीपल-प्रमाणपत्र प्रमाणीकरण (MCA) प्रमाणपत्र साखळी मजकूर.
 
 `tls.mca_certificate_path` सोबत विसंगत.
 
-### tls.mca_certificate_path
+#### tls.mca_certificate_path
 
 PEM फॉरमॅटमधील AnyConnect मल्टीपल-प्रमाणपत्र प्रमाणीकरण (MCA) प्रमाणपत्र साखळीचा पाथ.
 
 `tls.mca_certificate` सोबत विसंगत.
 
-### tls.mca_key
+#### tls.mca_key
 
 PEM फॉरमॅटमधील AnyConnect मल्टीपल-प्रमाणपत्र प्रमाणीकरण (MCA) खाजगी की मजकूर.
 
 `tls.mca_key_path` सोबत विसंगत.
 
-### tls.mca_key_path
+#### tls.mca_key_path
 
 PEM फॉरमॅटमधील AnyConnect मल्टीपल-प्रमाणपत्र प्रमाणीकरण (MCA) खाजगी की चा पाथ.
 
@@ -595,60 +596,60 @@ PEM फॉरमॅटमधील AnyConnect मल्टीपल-प्रम
 
 MCA प्रमाणपत्र आणि की दोन्ही सेट केलेले असले पाहिजेत किंवा दोन्ही रिकामे असले पाहिजेत.
 
-### tls.mca_key_password
+#### tls.mca_key_password
 
 एन्क्रिप्ट केलेल्या MCA खाजगी की साठी पासवर्ड.
 
-### form_entries
+#### form_entries
 
 प्रमाणीकरण फॉर्म फील्ड ओव्हरराइड.
 
 नोंद सेट असल्यास `submission_key` द्वारे, किंवा `form_id` आणि `name` च्या संयोजनाद्वारे जुळते. नंतरच्या जुळणाऱ्या नोंदींना प्राधान्य मिळते.
 
-### form_entries.form_id
+#### form_entries.form_id
 
 `form_entries.submission_key` रिकामे असताना `form_entries.name` सोबत वापरलेला प्रमाणीकरण फॉर्म आयडेंटिफायर.
 
-### form_entries.submission_key
+#### form_entries.submission_key
 
 प्रमाणीकरण फील्ड सबमिशन की.
 
 `form_entries.submission_key` किंवा `form_entries.form_id` आणि `form_entries.name` दोन्ही आवश्यक आहेत.
 
-### form_entries.name
+#### form_entries.name
 
 `form_entries.submission_key` रिकामे असताना `form_entries.form_id` सोबत वापरलेले प्रमाणीकरण फील्ड नाव.
 
-### form_entries.value
+#### form_entries.value
 
 जुळणाऱ्या प्रमाणीकरण फील्डसाठी आपोआप दिलेले मूल्य.
 
 `form_entries.promote` सोबत विसंगत.
 
-### form_entries.promote
+#### form_entries.promote
 
 आपोआप मूल्य देण्याऐवजी जुळणाऱ्या प्रमाणीकरण फील्डसाठी परस्परसंवादाने विचारा.
 
 `form_entries.value` सोबत विसंगत.
 
-### on_demand
+#### on_demand
 
 <Callout type="info" title="sing-box 1.15.0 पासून" />
 
 आवश्यक असल्यास एंडपॉइंट डिस्कनेक्ट करण्याची परवानगी द्या.
 
-## UDP NAT फील्ड [#udp-nat-fields]
+### UDP NAT फील्ड [#udp-nat-fields]
 
 तपशीलांसाठी [UDP NAT फील्ड](/configuration/shared/udp-nat/) पहा.
 
-## डायल फील्ड [#dial-fields]
+### डायल फील्ड [#dial-fields]
 
 तपशीलांसाठी [डायल फील्ड](/configuration/shared/dial/) पहा.
 
-## परस्परसंवादी प्रमाणीकरण [#interactive-authentication]
+### परस्परसंवादी प्रमाणीकरण [#interactive-authentication]
 
 एंडपॉइंट प्रमाणित आणि व्यवस्थापित करण्यासाठी sing-box डॅशबोर्ड किंवा कोणत्याही sing-box ग्राफिकल क्लायंटमध्ये `साधने` > `एंडपॉइंट` वापरा.
 
-## DNS
+### DNS
 
 पुश केलेल्या DNS सेटिंग्ज वापरण्यासाठी [OpenConnect DNS सर्व्हर](/configuration/dns/server/openconnect/) कॉन्फिगर करा.

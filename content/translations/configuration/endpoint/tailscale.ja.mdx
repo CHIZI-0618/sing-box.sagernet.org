@@ -154,8 +154,6 @@ ACLの適用を目的として、このノードにアドバタイズするタ�
 
 DERPサーバへの接続に使用する[ダイヤルフィールド](/configuration/shared/dial/)。
 
-`detour`には`derp_region`または`derp_servers`が必要です。
-
 #### derp_region
 
 <Callout type="info" title="sing-box 1.15.0以降" />
@@ -172,9 +170,33 @@ DERPサーバへの接続に使用する[ダイヤルフィールド](/configura
 
 ホームリージョンとして使用するカスタムDERPサーバ。
 
-構造については、Tailcatインバウンドの[derp_servers](/configuration/inbound/tailcat/#derp_servers)を参照してください。
+オブジェクト形式:
+
+```json
+{
+  "server": "",
+  "server_port": 0,
+  "stun_port": 0,
+  "tls": {}
+}
+```
+
+オブジェクトのフィールド:
+
+- `server`: **必須** DERPサーバアドレス。
+- `server_port`: DERPサーバポート。デフォルトでは`443`が使用されます。
+- `stun_port`: STUNサーバポート。デフォルトでは`3478`が使用されます。
+- `tls`: [TLS](/configuration/shared/tls/#アウトバウンド)
+
+配列の要素に文字列`__SERVER__`を設定することは、次のように設定することと同じです:
+
+```json
+{ "server": __SERVER__ }
+```
 
 ほかのノードは、同じサーバが設定されている場合にのみ、DERP経由でこのノードに到達できます。
+
+`derp_region`と競合します。
 
 #### disable_control_derp_servers
 
@@ -187,8 +209,6 @@ DERPサーバへの接続に使用する[ダイヤルフィールド](/configura
 <Callout type="info" title="sing-box 1.15.0以降" />
 
 ほかのノードへの直接接続に使用する[ダイヤルフィールド](/configuration/shared/dial/)。
-
-`detour`は`listen_port`および`relay_server_port`と競合します。
 
 #### listen_port
 

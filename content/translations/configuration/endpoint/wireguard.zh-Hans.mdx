@@ -58,7 +58,7 @@ title: WireGuard
 
 <Callout type="info">
 
-当内容只有一项时，可以忽略 JSON 数组 [] 标签
+当内容只有一项时，可以忽略 JSON 数组 [] 标签。
 
 </Callout>
 
@@ -66,13 +66,13 @@ title: WireGuard
 
 #### system
 
-使用系统设备。
+使用系统接口。
 
 需要特权且不能与已有系统接口冲突。
 
 #### name
 
-为系统接口自定义设备名称。
+系统接口的自定义接口名称。
 
 #### mtu
 
@@ -90,7 +90,7 @@ WireGuard MTU。
 
 **必填**
 
-WireGuard 需要 base64 编码的公钥和私钥。可以使用 wg(8) 工具生成：
+WireGuard 需要 base64 编码的公钥和私钥。这些可以使用 wg(8) 实用程序生成：
 
 ```shell
 wg genkey
@@ -140,7 +140,7 @@ WireGuard 对等方的列表。
 
 </Callout>
 
-对等方的允许 IP 地址。
+WireGuard 允许的 IP。
 
 #### peers.persistent_keepalive_interval
 
@@ -150,11 +150,11 @@ WireGuard 对等方的列表。
 
 #### peers.reserved
 
-对等方的保留字段字节。
+WireGuard 保留字段字节。
 
 #### workers
 
-WireGuard 工作协程数。
+WireGuard worker 数量。
 
 默认使用 CPU 数量。
 

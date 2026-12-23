@@ -332,6 +332,8 @@ Tilgængelige værdier, som også er standardlisten:
 
 Servercertifikatkæden som et array af linjer i PEM-format.
 
+Konflikt med `certificate_path` i inbound.
+
 #### certificate_path
 
 <Callout type="info">
@@ -341,6 +343,8 @@ Indlæses automatisk igen, hvis filen ændres.
 </Callout>
 
 Stien til servercertifikatkæden i PEM-format.
+
+Konflikt med `certificate` i inbound.
 
 #### certificate_sha256
 
@@ -408,6 +412,8 @@ Stien til klientens private nøgle i PEM-format.
 
 Serverens private nøgle som et array af linjer i PEM-format.
 
+Konflikt med `key_path`.
+
 #### key_path
 
 **Kun server**
@@ -419,6 +425,8 @@ Indlæses automatisk igen, hvis filen ændres.
 </Callout>
 
 Stien til serverens private nøgle i PEM-format.
+
+Konflikt med `key`.
 
 #### client_authentication
 
@@ -443,6 +451,8 @@ hvis denne indstilling er sat til `verify-if-given` eller `require-and-verify`.
 
 Klientcertifikatkæden som et array af linjer i PEM-format.
 
+Konflikt med `client_certificate_path`.
+
 #### client_certificate_path
 
 **Kun server**
@@ -454,6 +464,8 @@ Indlæses automatisk igen, hvis filen ændres.
 </Callout>
 
 Liste over stier til klientcertifikatkæder i PEM-format.
+
+Konflikt med `client_certificate`.
 
 #### client_certificate_sha256
 
@@ -637,6 +649,8 @@ Hvis false, kan størrelsen på TLS-records justeres for at forsøge at forbedre
 
 ECH-nøglen som et array af linjer i PEM-format.
 
+Konflikt med `ech.key_path`.
+
 #### key_path
 
 **Kun server**
@@ -648,6 +662,8 @@ Indlæses automatisk igen, hvis filen ændres.
 </Callout>
 
 Stien til ECH-nøglen i PEM-format.
+
+Konflikt med `ech.key`.
 
 #### config
 

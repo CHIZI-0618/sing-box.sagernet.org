@@ -6,7 +6,7 @@ title: Strežnik MASQUE
 
 Končna točka `masque-server` je strežnik za posredovanje IP prek HTTP ([RFC 9484](https://datatracker.ietf.org/doc/html/rfc9484), CONNECT-IP).
 
-## Struktura
+### Struktura
 
 ```json
 {
@@ -43,13 +43,13 @@ Oznako polja JSON [] lahko izpustite, kadar vsebina vsebuje samo en element
 
 </Callout>
 
-## Polja za poslušanje
+### Polja za poslušanje
 
 Podrobnosti so v [Polja za poslušanje](/configuration/shared/listen/). `udp_timeout` je del spodnjih [polj UDP NAT](#udp-nat-fields).
 
-## Polja
+### Polja
 
-### version
+#### version
 
 Seznam različic HTTP, ki se strežejo.
 
@@ -59,17 +59,17 @@ Privzeto se uporabijo vse različice.
 
 Za `3` je potreben TLS.
 
-### users
+#### users
 
 Uporabniki HTTP, preverjeni z glavo `Authorization`.
 
-Če je prazno, overjanje ni potrebno.
+Če je prazno, preverjanje pristnosti ni potrebno.
 
-### users.address
+#### users.address
 
 Seznam predpon IP znotraj [address](#address), rezerviranih za uporabnika.
 
-### users.allowed_routes
+#### users.allowed_routes
 
 Seznam predpon IP, ki jih uporabnik sme oglaševati strežniku.
 
@@ -77,21 +77,19 @@ Oglaševane poti so omejene na te predpone, pri čemer je omrežje tunela izklju
 
 Privzeto se ne sprejme nobena oglaševana pot.
 
-Predpone ne smejo biti znotraj [address](#address) in se ne smejo prekrivati s predponami drugih uporabnikov.
-
-### tls
+#### tls
 
 Konfiguracija TLS, glejte [TLS](/configuration/shared/tls/#inbound).
 
 Posredovanje IP mora potekati prek TLS ali QUIC. Onemogočeno ga pustite samo, če je strežnik za posrednikom HTTP, ki zaključi TLS.
 
-### path
+#### path
 
 Pot predloge URI vira za posredovanje IP; lahko vsebuje spremenljivki `target` in `ipproto`.
 
 Privzeto se uporabi `/.well-known/masque/ip/{target}/{ipproto}/`.
 
-### address
+#### address
 
 **Obvezno**
 
@@ -99,7 +97,7 @@ Seznam predpon IP omrežja tunela, največ ena za vsako različico IP.
 
 Naslov predpone uporablja strežnik sam, drugi naslovi v predponi se dodelijo odjemalcem.
 
-### advertise_routes
+#### advertise_routes
 
 Seznam predpon IP, ki se poleg omrežja tunela oglašujejo odjemalcem.
 
@@ -107,7 +105,7 @@ Promet odjemalcev do drugih ciljev se zavrne.
 
 Privzeto se oglašujejo vsi naslovi.
 
-### system
+#### system
 
 Uporabi sistemski vmesnik.
 
@@ -115,30 +113,30 @@ Zahteva privilegije in ne sme biti v sporu z obstoječimi sistemskimi vmesniki.
 
 Če je onemogočeno, sing-box uporablja notranji omrežni sklad.
 
-### name
+#### name
 
 Ime sistemskega vmesnika po meri.
 
 Privzeto se uporabi samodejno ustvarjeno ime vmesnika `masque`.
 
-### mtu
+#### mtu
 
 MTU tunela.
 
 Privzeto se uporabi `1280`.
 
-## Polja HTTP2 [#http2-fields]
+### Polja HTTP2 [#http2-fields]
 
 Kadar `version` vsebuje `2`.
 
 Podrobnosti so v [Polja HTTP2](/configuration/shared/http2/).
 
-## Polja QUIC [#quic-fields]
+### Polja QUIC [#quic-fields]
 
 Kadar `version` vsebuje `3` (privzeto), se [polja HTTP2](#http2-fields) zamenjajo s polji QUIC.
 
 Podrobnosti so v [Polja QUIC](/configuration/shared/quic/).
 
-## Polja UDP NAT [#udp-nat-fields]
+### Polja UDP NAT [#udp-nat-fields]
 
 Podrobnosti so v [Polja UDP NAT](/configuration/shared/udp-nat/).

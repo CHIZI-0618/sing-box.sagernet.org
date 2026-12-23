@@ -286,7 +286,7 @@ Varsayılan kural aşağıdaki eşleştirme mantığını kullanır:
 (`source_port` || `source_port_range`) &&  
 `diğer alanlar`
 
-Bir rule-set, `invert` içermeyen tek bir varsayılan kuraldan oluşuyorsa alanları yukarıdaki mantığa göre dış kurala birleştirilmiş kabul edilir; aksi hâlde `other field` olarak eşleştirilir. Farklı rule-set’ler her zaman VEYA anlamını korur.
+Bir kural seti `invert` olmadan yalnızca tek bir varsayılan kural içerdiğinde alanları yukarıdaki mantığa göre dış kuralla birleştirilmiş kabul edilir; aksi hâlde bir `diğer alan` olarak eşleştirilir; farklı kural setleri her zaman VEYA anlamını korur.
 
 </Callout>
 
@@ -382,7 +382,7 @@ Alan adını düzenli ifadeyle eşleştirir.
 
 <Callout type="error" title="sing-box 1.8.0 sürümünde kullanımdan kaldırıldı">
 
-Geosite kullanımdan kaldırılmıştır ve sing-box 1.12.0 sürümünde tamamen kaldırılacaktır; bkz. [Geçiş](/migration/#migrate-geosite-to-rule-sets).
+Geosite kullanımdan kaldırıldı ve sing-box 1.12.0 sürümünde kaldırılacak; [Geçiş](/migration/#migrate-geosite-to-rule-sets) bölümüne bakın.
 
 </Callout>
 
@@ -392,7 +392,7 @@ Geosite eşleştirir.
 
 <Callout type="error" title="sing-box 1.8.0 sürümünde kullanımdan kaldırıldı">
 
-GeoIP kullanımdan kaldırılmıştır ve sing-box 1.12.0 sürümünde tamamen kaldırılacaktır; bkz. [Geçiş](/migration/#migrate-geoip-to-rule-sets).
+GeoIP kullanımdan kaldırıldı ve sing-box 1.12.0 sürümünde kaldırılacak; [Geçiş](/migration/#migrate-geoip-to-rule-sets) bölümüne bakın.
 
 </Callout>
 
@@ -553,6 +553,12 @@ Varsayılan arayüz adresini eşleştirir.
 
 <Callout type="info" title="sing-box 1.15.0 sürümünden itibaren" />
 
+<Callout type="info">
+
+Yalnızca Linux, Windows ve macOS’ta desteklenir.
+
+</Callout>
+
 Varsayılan ağ geçidinin MAC adresini eşleştirir.
 
 #### source_mac_address
@@ -561,7 +567,7 @@ Varsayılan ağ geçidinin MAC adresini eşleştirir.
 
 <Callout type="info">
 
-Yalnızca Linux’ta, macOS’ta veya Android ve macOS’taki grafik istemcilerde desteklenir. Kurulum için [Komşu çözümleme](/configuration/shared/neighbor/) bölümüne bakın.
+Yalnızca Linux, macOS veya Android ve macOS’teki grafik istemcilerde desteklenir. Kurulum için [Komşu Çözümlemesi](/configuration/shared/neighbor/) bölümüne bakın.
 
 </Callout>
 
@@ -573,7 +579,7 @@ Kaynak cihazın MAC adresini eşleştirir.
 
 <Callout type="info">
 
-Yalnızca Linux’ta, macOS’ta veya Android ve macOS’taki grafik istemcilerde desteklenir. Kurulum için [Komşu çözümleme](/configuration/shared/neighbor/) bölümüne bakın.
+Yalnızca Linux, macOS veya Android ve macOS’teki grafik istemcilerde desteklenir. Kurulum için [Komşu Çözümlemesi](/configuration/shared/neighbor/) bölümüne bakın.
 
 </Callout>
 
@@ -653,7 +659,7 @@ WiFi BSSID’sini eşleştirir.
 
 #### rule_set
 
-[Rule-set](/configuration/route/#rule_set) eşleştirir.
+[Kural seti](/configuration/route/#rule_set) eşleştirir.
 
 #### rule_set_ipcidr_match_source
 
@@ -846,4 +852,4 @@ Kayıt biçimi [predefined eylemi extra](/configuration/dns/rule_action/#extra) 
 
 #### rules
 
-Dahil edilen kurallar.
+Dâhil edilen kurallar.

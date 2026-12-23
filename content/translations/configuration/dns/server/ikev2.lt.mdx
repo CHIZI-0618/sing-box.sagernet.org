@@ -31,23 +31,15 @@ title: IKEv2
 
 [IKEv2 kliento endpoint](/configuration/endpoint/ikev2-client/) žymė.
 
-Kiekvieną kliento endpoint gali naudoti tik vienas IKEv2 DNS serveris.
-
-DNS užklausos per endpoint siunčiamos IKEv2 serverio perduotiems DNS serveriams. Užklausos, patenkančios į perduotus split DNS domenus ([RFC 8598](https://datatracker.ietf.org/doc/html/rfc8598)), visada juos naudoja.
-
-Perduoti DNS nustatymai į operacinę sistemą neįdiegiami.
+DNS užklausos per endpoint siunčiamos IKEv2 serverio perduotiems DNS serveriams. Užklausos, patenkančios į perduotus split DNS domenus, visada juos naudoja.
 
 #### accept_default_resolvers
 
-Naudoti perduotus DNS serverius kaip numatytuosius sprendiklius, kai split DNS domenai neperduodami.
-
-Kitu atveju užklausoms už perduotų split DNS domenų ribų grąžinamas `NXDOMAIN`.
+Naudoti VPN DNS serverius užklausoms už skelbiamų paieškos domenų ribų.
 
 #### accept_search_domain
 
-Įjungus, perduoti split DNS domenai naudojami ir kaip paieškos domenai: vienos žymės užklausos (pavyzdžiui, `intranet`) kartojamos su kiekvienu iš jų, kol kuri nors išsprendžiama.
-
-Jei kiekvienas papildymas grąžina `NXDOMAIN`, pradinė vienos žymės užklausa apdorojama įprasta numatytojo sprendiklio elgsena.
+Sprendžiant vienos žymės vardą, iš eilės bandyti kiekvieną skelbiamą paieškos domeną.
 
 ### Pavyzdys [#example]
 

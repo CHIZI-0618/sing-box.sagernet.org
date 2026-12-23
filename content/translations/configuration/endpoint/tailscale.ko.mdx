@@ -154,8 +154,6 @@ ACL 적용을 위해 이 노드에 알릴 태그입니다.
 
 DERP 서버에 연결하는 데 사용하는 [다이얼 필드](/configuration/shared/dial/)입니다.
 
-`detour`에는 `derp_region` 또는 `derp_servers`가 필요합니다.
-
 #### derp_region
 
 <Callout type="info" title="sing-box 1.15.0부터" />
@@ -172,9 +170,33 @@ DERP 서버에 연결하는 데 사용하는 [다이얼 필드](/configuration/s
 
 홈 리전으로 사용할 사용자 지정 DERP 서버입니다.
 
-구조는 Tailcat 인바운드의 [derp_servers](/configuration/inbound/tailcat/#derp_servers)를 참조하십시오.
+객체 형식:
+
+```json
+{
+  "server": "",
+  "server_port": 0,
+  "stun_port": 0,
+  "tls": {}
+}
+```
+
+객체 필드:
+
+- `server`: **필수** DERP 서버 주소입니다.
+- `server_port`: DERP 서버 포트입니다. 기본적으로 `443`이 사용됩니다.
+- `stun_port`: STUN 서버 포트입니다. 기본적으로 `3478`이 사용됩니다.
+- `tls`: [TLS](/configuration/shared/tls/#아웃바운드)
+
+배열 항목을 문자열 `__SERVER__`로 설정하는 것은 다음과 같이 구성하는 것과 같습니다.
+
+```json
+{ "server": __SERVER__ }
+```
 
 다른 노드는 동일한 서버가 구성된 경우에만 DERP를 통해 이 노드에 도달할 수 있습니다.
+
+`derp_region`과 충돌합니다.
 
 #### disable_control_derp_servers
 
@@ -187,8 +209,6 @@ DERP 서버에 연결하는 데 사용하는 [다이얼 필드](/configuration/s
 <Callout type="info" title="sing-box 1.15.0부터" />
 
 다른 노드와의 직접 연결에 사용하는 [다이얼 필드](/configuration/shared/dial/)입니다.
-
-`detour`는 `listen_port` 및 `relay_server_port`와 충돌합니다.
 
 #### listen_port
 
@@ -222,7 +242,7 @@ TUN MTU를 재정의합니다. 기본적으로 Tailscale 자체 MTU가 사용됩
 
 UDP NAT 만료 시간입니다.
 
-기본적으로 `5m`이 사용됩니다.
+기본값은 `5m`입니다.
 
 #### ssh_server
 
@@ -292,7 +312,7 @@ Tailscale 엔드포인트의 다이얼 필드는 컨트롤 플레인에 연결�
 
 </Callout>
 
-자세한 내용은 [다이얼 필드](/configuration/shared/dial/)를 참조하십시오.
+자세한 내용은 [다이얼 필드](/configuration/shared/dial/)를 참조하세요.
 
 ### 태그 옵션 [#tag-options]
 

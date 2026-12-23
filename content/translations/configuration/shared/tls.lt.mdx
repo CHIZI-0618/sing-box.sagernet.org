@@ -332,6 +332,8 @@ Galimos reikšmės (taip pat ir numatytasis sąrašas):
 
 Serverio sertifikatų grandinės eilučių masyvas PEM formatu.
 
+Įeinančiajame ryšyje nesuderinama su `certificate_path`.
+
 #### certificate_path
 
 <Callout type="info">
@@ -341,6 +343,8 @@ Bus automatiškai įkeltas iš naujo, jei failas pakeistas.
 </Callout>
 
 Kelias iki serverio sertifikatų grandinės PEM formatu.
+
+Įeinančiajame ryšyje nesuderinama su `certificate`.
 
 #### certificate_sha256
 
@@ -408,6 +412,8 @@ Kelias iki kliento privačiojo rakto PEM formatu.
 
 Serverio privačiojo rakto eilučių masyvas PEM formatu.
 
+Nesuderinama su `key_path`.
+
 #### key_path
 
 **Tik serveris**
@@ -419,6 +425,8 @@ Bus automatiškai įkeltas iš naujo, jei failas pakeistas.
 </Callout>
 
 Kelias iki serverio privačiojo rakto PEM formatu.
+
+Nesuderinama su `key`.
 
 #### client_authentication
 
@@ -443,6 +451,8 @@ Jei ši parinktis nustatyta į `verify-if-given` arba `require-and-verify`, priv
 
 Kliento sertifikatų grandinės eilučių masyvas PEM formatu.
 
+Nesuderinama su `client_certificate_path`.
+
 #### client_certificate_path
 
 **Tik serveris**
@@ -454,6 +464,8 @@ Bus automatiškai įkeltas iš naujo, jei failas pakeistas.
 </Callout>
 
 Kelių iki kliento sertifikatų grandinių sąrašas PEM formatu.
+
+Nesuderinama su `client_certificate`.
 
 #### client_certificate_sha256
 
@@ -637,6 +649,8 @@ Kai `false`, TLS įrašų dydis gali būti koreguojamas siekiant sumažinti dels
 
 ECH rakto eilučių masyvas PEM formatu.
 
+Nesuderinama su `ech.key_path`.
+
 #### key_path
 
 **Tik serveris**
@@ -648,6 +662,8 @@ Bus automatiškai įkeltas iš naujo, jei failas pakeistas.
 </Callout>
 
 Kelias iki ECH rakto PEM formatu.
+
+Nesuderinama su `ech.key`.
 
 #### config
 

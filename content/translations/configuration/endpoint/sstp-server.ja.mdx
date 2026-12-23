@@ -6,7 +6,7 @@ title: SSTPサーバ
 
 `sstp-server`エンドポイントは、[SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/)サーバです。
 
-## 構造
+### 構造
 
 ```json
 {
@@ -46,15 +46,15 @@ title: SSTPサーバ
 }
 ```
 
-## リッスンフィールド
+### リッスンフィールド
 
 詳細は[リッスンフィールド](/configuration/shared/listen/)を参照してください。
 
 `listen_port`はSSTP用のTCPポートで、デフォルトは`443`です。
 
-## フィールド
+### フィールド
 
-### tls
+#### tls
 
 **必須**
 
@@ -62,68 +62,82 @@ TLS設定。[TLS](/configuration/shared/tls/#インバウンド)を参照して�
 
 EAP-TLSとPEAPは、SSTPと同じサーバ証明書を使用します。
 
-### address
+#### address
 
 **必須**
 
-プレフィックス長付きのトンネルアドレス。サーバは指定された各アドレスを使用し、プレフィックス内の残りのアドレスをクライアントに割り当てます。
+トンネルネットワークのIPプレフィックスのリスト。
 
-### users
+プレフィックスのアドレスはサーバ自身が使用し、プレフィックス内のその他のアドレスはクライアントに割り当てられます。
+
+#### users
 
 PPP認証用のユーザ名とパスワード。認証されたユーザ名は、[auth_user](/configuration/route/rule/#auth_user)ルートルールで使用できます。
 
-### users.address
+#### users.address
 
 このユーザ用に予約する[address](#address)内のIPプレフィックスのリスト。
 
-### auth_methods
+#### auth_methods
 
 優先順に並べた[PPP認証方式](/configuration/endpoint/sstp-client/#auth_methods)。
 
 PPP認証を必須にするには、[users](#users)または[eap_tls](#eap_tls)を設定します。
 
-### eap_tls
+#### eap_tls
 
-#### client_certificate, client_certificate_path
+EAP-TLSで認証されたクライアントを受け付けます。
 
-EAP-TLSクライアント認証用の信頼されたCA証明書（PEM形式）、またはPEMファイルへのパス。
+`eap_tls.client_certificate`または`eap_tls.client_certificate_path`のいずれかが必須です。
 
-`eap_tls`を設定する場合は必須です。
+#### eap_tls.client_certificate
 
-### mppe
+クライアント証明書の検証に使用する、信頼されたCA証明書の行配列（PEM形式）。
+
+#### eap_tls.client_certificate_path
+
+クライアント証明書の検証に使用する、信頼されたCA証明書のパスのリスト（PEM形式）。
+
+#### mppe
 
 PPPネゴシエーション中にMicrosoft Point-to-Point Encryption（MPPE）を要求します。
 
-### advertise_routes
+#### advertise_routes
 
-DHCPv4クラスレス静的ルートおよびIPv6ルータ広告を通じてクライアントにアドバタイズするIPプレフィックスのリスト。
+クライアントにアドバタイズするIPプレフィックスのリスト。
 
-### dns
+#### dns
 
-クライアントにアドバタイズするDNSサーバのアドレス。
+クライアントにプッシュするDNSサーバのアドレス。
 
-### search_domains
+#### search_domains
 
-クライアントにアドバタイズするDNS検索ドメイン。
+クライアントにプッシュするDNS検索ドメイン。
 
-### wins
+#### wins
 
-クライアントにアドバタイズするWindows Internet Name Service（WINS）サーバのIPv4アドレス。
+クライアントにプッシュするWindows Internet Name Service（WINS）サーバのIPv4アドレス。
 
-### system
+#### system
 
 システムインターフェイスを使用します。
 
-特権が必要です。
+特権が必要で、既存のシステムインターフェイスと競合してはなりません。
 
-### name
+無効の場合、sing-boxは内部ネットワークスタックを使用します。
+
+#### name
 
 システムインターフェイスのカスタムインターフェイス名。
 
-### mtu
+デフォルトでは自動生成された`sstp`インターフェイス名が使用されます。
 
-PPPペイロードの最大サイズ（バイト）。
+#### mtu
 
-## UDP NATフィールド
+トンネルのMTU。
+
+デフォルトでは`1500`が使用されます。
+
+### UDP NATフィールド
 
 詳細は[UDP NATフィールド](/configuration/shared/udp-nat/)を参照してください。

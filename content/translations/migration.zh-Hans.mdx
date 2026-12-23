@@ -1160,15 +1160,15 @@ DNS 服务器已重构，以提升性能和可扩展性。
 
 ### 迁移出站域名策略选项到域名解析器
 
-拨号字段中的 `domain_strategy` 选项已被弃用，可以用新的域名解析器选项替代。
-
-请注意，由于 sing-box 1.12 中引入的一些新 DNS 服务器使用了拨号字段，一些人错误地认为 `domain_strategy` 与旧 DNS 服务器中的功能相同。
-
 <Callout type="info" title="参考">
 
 [拨号字段](/configuration/shared/dial/#domain_strategy)
 
 </Callout>
+
+拨号字段中的 `domain_strategy` 选项已被弃用，可以用新的域名解析器选项替代。
+
+请注意，由于 sing-box 1.12 中引入的一些新 DNS 服务器使用了拨号字段，一些人错误地认为 `domain_strategy` 与旧 DNS 服务器中的功能相同。
 
 <Tabs items={["弃用的", "新的"]}>
 <Tab value="弃用的">

@@ -31,23 +31,15 @@ title: IKEv2
 
 [IKEv2 用戶端端點](/configuration/endpoint/ikev2-client/)的標籤。
 
-每個用戶端端點只能由一個 IKEv2 DNS 伺服器使用。
-
-DNS 查詢會透過此端點，傳送至 IKEv2 伺服器推送的 DNS 伺服器。推送的分割 DNS 網域（[RFC 8598](https://datatracker.ietf.org/doc/html/rfc8598)）下的查詢一律使用這些伺服器。
-
-推送的 DNS 設定不會安裝到作業系統中。
+DNS 查詢會透過此端點，傳送至 IKEv2 伺服器推送的 DNS 伺服器。推送的分割 DNS 網域下的查詢一律使用這些伺服器。
 
 #### accept_default_resolvers
 
-未推送分割 DNS 網域時，將推送的 DNS 伺服器用作預設解析器。
-
-否則，推送的分割 DNS 網域以外的查詢會傳回 `NXDOMAIN`。
+將 VPN 的 DNS 伺服器用於通告的搜尋網域以外的查詢。
 
 #### accept_search_domain
 
-啟用後，推送的分割 DNS 網域也會用作搜尋網域：單標籤查詢（例如 `intranet`）會依序搭配每個網域重試，直到其中一個解析成功。
-
-若所有展開都傳回 `NXDOMAIN`，原始的單標籤查詢會依照一般的預設解析器行為處理。
+解析單標籤名稱時，依序嘗試每個通告的搜尋網域。
 
 ### 範例
 

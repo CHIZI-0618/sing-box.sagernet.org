@@ -6,7 +6,7 @@ title: Servidor SSTP
 
 El punt final `sstp-server` és un servidor [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/).
 
-## Estructura [#structure]
+### Estructura [#structure]
 
 ```json
 {
@@ -46,15 +46,15 @@ El punt final `sstp-server` és un servidor [SSTP](https://learn.microsoft.com/e
 }
 ```
 
-## Camps d’escolta [#listen-fields]
+### Camps d’escolta [#listen-fields]
 
 Consulta [Camps d’escolta](/configuration/shared/listen/) per a més detalls.
 
 `listen_port` és el port TCP de l’SSTP. El valor per defecte és `443`.
 
-## Camps [#fields]
+### Camps [#fields]
 
-### tls
+#### tls
 
 **Obligatori**
 
@@ -62,68 +62,82 @@ Configuració TLS; consulta [TLS](/configuration/shared/tls/#inbound).
 
 EAP-TLS i PEAP utilitzen el mateix certificat de servidor que SSTP.
 
-### address
+#### address
 
 **Obligatori**
 
-Adreces del túnel amb les longituds de prefix. El servidor utilitza cada adreça indicada i assigna als clients les altres adreces del prefix.
+Llista de prefixos IP de la xarxa del túnel.
 
-### users
+L’adreça del prefix la utilitza el mateix servidor; les altres adreces del prefix s’assignen als clients.
+
+#### users
 
 Noms d’usuari i contrasenyes per a l’autenticació PPP. La regla d’encaminament [auth_user](/configuration/route/rule/#auth_user) pot utilitzar el nom de l’usuari autenticat.
 
-### users.address
+#### users.address
 
 Llista de prefixos IP dins d’[address](#address) reservats per a l’usuari.
 
-### auth_methods
+#### auth_methods
 
 [Mètodes d’autenticació PPP](/configuration/endpoint/sstp-client/#auth_methods) per ordre de preferència.
 
 Configura [users](#users) o [eap_tls](#eap_tls) per exigir l’autenticació PPP.
 
-### eap_tls
+#### eap_tls
 
-#### client_certificate, client_certificate_path
+Accepta els clients autenticats amb EAP-TLS.
 
-Certificats de CA de confiança per a l’autenticació del client amb EAP-TLS, en format PEM o com a rutes als fitxers PEM.
+Cal `eap_tls.client_certificate` o `eap_tls.client_certificate_path`.
 
-Obligatori si es configura `eap_tls`.
+#### eap_tls.client_certificate
 
-### mppe
+Matriu de línies de certificats de CA de confiança per verificar els certificats dels clients, en format PEM.
+
+#### eap_tls.client_certificate_path
+
+Llista de camins dels certificats de CA de confiança per verificar els certificats dels clients, en format PEM.
+
+#### mppe
 
 Sol·licita el xifratge punt a punt de Microsoft (MPPE) durant la negociació PPP.
 
-### advertise_routes
+#### advertise_routes
 
-Llista de prefixos IP que s’anuncien als clients mitjançant rutes estàtiques sense classe de DHCPv4 i anuncis d’encaminador IPv6.
+Llista de prefixos IP que s’anuncien als clients.
 
-### dns
+#### dns
 
-Adreces dels servidors DNS que s’anuncien als clients.
+Adreces de servidors DNS que s’envien als clients.
 
-### search_domains
+#### search_domains
 
-Dominis de cerca DNS que s’anuncien als clients.
+Dominis de cerca DNS que s’envien als clients.
 
-### wins
+#### wins
 
-Adreces IPv4 dels servidors del servei de noms d’Internet del Windows (WINS) que s’anuncien als clients.
+Adreces IPv4 dels servidors del servei de noms d’Internet del Windows (WINS) que s’envien als clients.
 
-### system
+#### system
 
 Utilitza una interfície del sistema.
 
-Requereix privilegis.
+Requereix privilegis i no pot entrar en conflicte amb les interfícies del sistema existents.
 
-### name
+Si està desactivat, sing-box utilitza la pila de xarxa interna.
+
+#### name
 
 Nom personalitzat de la interfície del sistema.
 
-### mtu
+Per defecte s’utilitza un nom d’interfície `sstp` generat automàticament.
 
-Mida màxima de la càrrega útil PPP en bytes.
+#### mtu
 
-## Camps de NAT UDP [#udp-nat-fields]
+MTU del túnel.
+
+Per defecte s’utilitza `1500`.
+
+### Camps de NAT UDP [#udp-nat-fields]
 
 Consulta [Camps de NAT UDP](/configuration/shared/udp-nat/) per a més detalls.

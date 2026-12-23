@@ -8,6 +8,7 @@ title: سجل التغييرات
 * إضافة خيارات DERP مخصصة وخيارات مُنشئ اتصال منفصلة لنقطة نهاية Tailscale **2**
 * إضافة تفويض المسارات لكل مستخدم في خادم MASQUE **3**
 * إضافة دعم مصادقة F5 SAML لـ OpenConnect **4**
+* تحديث خيارات عميل MASQUE وTailcat **5**
 * إصلاحات وتحسينات
 
 **1**:
@@ -29,6 +30,12 @@ title: سجل التغييرات
 **4**:
 
 تدعم نقطة نهاية [عميل OpenConnect](/configuration/endpoint/openconnect/#external_auth_disabled) الآن مصادقة SAML لخوادم F5 VPN عبر عملاء sing-box الرسوميين و`sing-box api`.
+
+**5**:
+
+استُبدل `capsule_include_context_id` في [عميل MASQUE](/configuration/endpoint/masque-client/) بـ [`disable_capsule_context_id`](/configuration/endpoint/masque-client/#disable_capsule_context_id).
+
+يستخدم `derp_servers` في [Tailcat](/configuration/inbound/tailcat/#derp_servers) الآن `server` و`server_port` و`tls` بدلًا من `host` و`derp_port` و`cert_name`. أُزيل `ipv4` و`ipv6`.
 
 #### 1.14.11
 

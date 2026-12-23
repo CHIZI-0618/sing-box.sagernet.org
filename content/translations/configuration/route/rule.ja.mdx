@@ -232,7 +232,7 @@ title: ルートルール
 
 <Callout type="info">
 
-内容が1項目のみの場合は、JSON配列[]タグを省略できます。
+内容が1項目のみの場合は、JSON配列の[]を省略できます。
 
 </Callout>
 
@@ -247,7 +247,7 @@ title: ルートルール
 (`source_port` || `source_port_range`) &&  
 `その他のフィールド`
 
-ルールセットに`invert`のない単一のデフォルトルールのみが含まれる場合、そのフィールドは上記のロジックに従って外側のルールにマージされたものとみなされます。それ以外の場合は`other field`としてマッチングされます。異なるルールセット同士は常にORのセマンティクスを維持します。
+ルールセットに`invert`のないデフォルトルールが1つだけ含まれる場合、そのフィールドは上記のロジックに従って外側のルールにマージされたものとみなされます。それ以外の場合は`その他のフィールド`としてマッチングされます。異なるルールセット同士は常にORのセマンティクスを維持します。
 
 </Callout>
 
@@ -297,11 +297,11 @@ title: ルートルール
 
 #### domain_keyword
 
-キーワードでドメインにマッチします。
+キーワードを使用してドメインにマッチします。
 
 #### domain_regex
 
-正規表現でドメインにマッチします。
+正規表現を使用してドメインにマッチします。
 
 #### geosite
 
@@ -311,7 +311,7 @@ Geositeは非推奨であり、sing-box 1.12.0で削除される予定です。[
 
 </Callout>
 
-geositeにマッチします。
+Geositeにマッチします。
 
 #### source_geoip
 
@@ -321,7 +321,7 @@ GeoIPは非推奨であり、sing-box 1.12.0で削除される予定です。[�
 
 </Callout>
 
-送信元のgeoipにマッチします。
+送信元のGeoIPにマッチします。
 
 #### geoip
 
@@ -347,7 +347,7 @@ IP CIDRにマッチします。
 
 #### source_ip_is_private
 
-非パブリックな送信元IPにマッチします。
+非パブリックの送信元IPにマッチします。
 
 #### source_port
 
@@ -393,7 +393,7 @@ Linux、Windows、およびmacOSでのみサポートされています。
 
 </Callout>
 
-正規表現でプロセスパスにマッチします。
+正規表現を使用してプロセスパスにマッチします。
 
 #### package_name
 
@@ -449,7 +449,8 @@ AndroidおよびAppleプラットフォームのグラフィカルクライア�
 
 </Callout>
 
-ネットワークが従量制（Android）とみなされる場合、またはモバイル通信やインターネット共有などの高コストなネットワーク（Appleプラットフォーム）とみなされる場合にマッチします。
+ネットワークが従量制（Android）とみなされる場合、またはモバイル通信やインターネット共有など
+高コスト（Appleプラットフォーム）とみなされる場合にマッチします。
 
 #### network_is_constrained
 
@@ -494,6 +495,12 @@ Linux、Windows、およびmacOSでのみサポートされています。
 #### gateway_mac_address
 
 <Callout type="info" title="sing-box 1.15.0以降" />
+
+<Callout type="info">
+
+Linux、Windows、およびmacOSでのみサポートされています。
+
+</Callout>
 
 デフォルトゲートウェイのMACアドレスにマッチします。
 
@@ -567,7 +574,7 @@ Wi-Fi BSSIDにマッチします。
 
 <Callout type="info">
 
-Linux、macOS、またはAndroidおよびmacOSのグラフィカルクライアントでのみサポートされています。設定方法については[近隣解決](/configuration/shared/neighbor/)を参照してください。
+Linux、macOS、またはAndroidとmacOSのグラフィカルクライアントでのみサポートされています。設定については[ネイバー解決](/configuration/shared/neighbor/)を参照してください。
 
 </Callout>
 
@@ -579,7 +586,7 @@ Linux、macOS、またはAndroidおよびmacOSのグラフィカルクライア�
 
 <Callout type="info">
 
-Linux、macOS、またはAndroidおよびmacOSのグラフィカルクライアントでのみサポートされています。設定方法については[近隣解決](/configuration/shared/neighbor/)を参照してください。
+Linux、macOS、またはAndroidとmacOSのグラフィカルクライアントでのみサポートされています。設定については[ネイバー解決](/configuration/shared/neighbor/)を参照してください。
 
 </Callout>
 

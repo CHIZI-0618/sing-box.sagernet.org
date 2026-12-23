@@ -6,7 +6,7 @@ title: שרת IKEv2
 
 נקודת הקצה ‏`ikev2-server` היא שרת IKEv2/IPsec (‏[RFC 7296](https://datatracker.ietf.org/doc/html/rfc7296)).
 
-## מבנה [#structure]
+### מבנה [#structure]
 
 ```json
 {
@@ -56,7 +56,7 @@ title: שרת IKEv2
 }
 ```
 
-## שדות האזנה [#listen-fields]
+### שדות האזנה [#listen-fields]
 
 לפרטים ראו [שדות האזנה](/configuration/shared/listen/). ‏`udp_timeout` הוא חלק מ[שדות UDP NAT](#udp-nat-fields) להלן.
 
@@ -75,55 +75,49 @@ Set-VpnConnectionIPsecConfiguration -ConnectionName <name> -AuthenticationTransf
 
 </Callout>
 
-## שדות [#fields]
+### שדות [#fields]
 
-### nat_traversal_port
+#### nat_traversal_port
 
-פורט UDP לחציית NAT (‏[RFC 3948](https://datatracker.ietf.org/doc/html/rfc3948)).
+פורט UDP לחציית NAT.
 
 כברירת מחדל נעשה שימוש ב-`4500`.
 
 אם זהה ל-`listen_port`, נעשה שימוש בפורט זה בלבד, ולקוחות חייבים להשתמש במסגור חציית NAT מההודעה הראשונה.
 
-### tcp_encapsulation
+#### tcp_encapsulation
 
-קבלת חיבורים גם דרך TCP (‏[RFC 9329](https://datatracker.ietf.org/doc/html/rfc9329)).
+קבלת חיבורים גם דרך TCP.
 
-### tcp_port
+#### tcp_port
 
 פורט TCP עבור `tcp_encapsulation`.
 
 כברירת מחדל נעשה שימוש ב-`4500`.
 
-### local_id
+#### local_id
 
 זהות IKE של השרת; לפורמט ראו [local_id](/configuration/endpoint/ikev2-client/#local_id) של לקוח IKEv2.
 
-כברירת מחדל נעשה שימוש בזהות התעודה.
+כברירת מחדל, הזהות נבחרת אוטומטית.
 
-ללא תעודה, נעשה שימוש כברירת מחדל בכתובת המקומית שאליה הלקוח מתחבר.
-
-עם תעודה, הערך חייב להתאים לתעודה.
-
-לקוחות המציינים זהות מרוחקת חייבים להשתמש בערך זה.
-
-### certificate
+#### certificate
 
 מערך שורות של שרשרת תעודת השרת, בפורמט PEM.
 
-### certificate_path
+#### certificate_path
 
 הנתיב לשרשרת תעודת השרת, בפורמט PEM.
 
-### key
+#### key
 
 מערך שורות של המפתח הפרטי של השרת, בפורמט PEM.
 
-### key_path
+#### key_path
 
 הנתיב למפתח הפרטי של השרת, בפורמט PEM.
 
-### certificate_provider
+#### certificate_provider
 
 מחרוזת או אובייקט.
 
@@ -133,27 +127,23 @@ Set-VpnConnectionIPsecConfiguration -ConnectionName <name> -AuthenticationTransf
 
 מתנגש עם `certificate`, `certificate_path`, `key` ו-`key_path`.
 
-התעודה מבוקשת עם זהות שם הדומיין שמבקש הלקוח (ה-`remote_id` שלו) כשם השרת.
-כאשר הלקוח אינו מבקש זהות או מבקש זהות שאינה דומיין, שם השרת ריק,
-ולכן הספק חייב להגיש תעודה בלעדיו, לדוגמה באמצעות [default_server_name](/configuration/shared/certificate-provider/acme/#default_server_name) של ספק ACME.
-
-### pre_shared_key
+#### pre_shared_key
 
 קבלת לקוחות המאומתים באמצעות מפתח משותף מראש זה.
 
 יש להגדיר לפחות אחד מבין: `pre_shared_key`, `users`, `client_certificate` או `client_certificate_path`, ו-`eap_tls`.
 
-### users
+#### users
 
 קבלת משתמשי EAP-MSCHAPv2.
 
 דורש תעודת שרת.
 
-### users.address
+#### users.address
 
 רשימת קידומות IP בתוך [address](#address) השמורות למשתמש.
 
-### client_certificate
+#### client_certificate
 
 מערך שורות של תעודות CA מהימנות לאימות תעודות לקוח, בפורמט PEM.
 
@@ -161,11 +151,11 @@ Set-VpnConnectionIPsecConfiguration -ConnectionName <name> -AuthenticationTransf
 
 דורש תעודת שרת.
 
-### client_certificate_path
+#### client_certificate_path
 
 הנתיב לתעודות CA מהימנות לאימות תעודות לקוח, בפורמט PEM.
 
-### eap_tls
+#### eap_tls
 
 קבלת לקוחות המאומתים באמצעות EAP-TLS.
 
@@ -173,50 +163,56 @@ Set-VpnConnectionIPsecConfiguration -ConnectionName <name> -AuthenticationTransf
 
 לאימות תעודות לקוח של EAP-TLS, יש להגדיר `eap_tls.client_certificate` או `eap_tls.client_certificate_path`.
 
-#### client_certificate
+#### eap_tls.client_certificate
 
 מערך שורות של תעודות CA מהימנות לאימות תעודות לקוח, בפורמט PEM.
 
-#### client_certificate_path
+#### eap_tls.client_certificate_path
 
 הנתיב לתעודות CA מהימנות לאימות תעודות לקוח, בפורמט PEM.
 
-### ike_proposals
+#### ike_proposals
 
 הצעות IKE SA בפורמט strongSwan.
 
 עבור עמיתים ישנים יותר, הצעות IKE ו-ESP תומכות ב-`sha1` וב-`modp1024`. הצעות IKE תומכות גם ב-`prfsha1`. אלגוריתמים אלו מושבתים כברירת מחדל.
 
-אינו ניתן לשילוב עם `post_quantum`.
+מתנגש עם `post_quantum`.
 
-### esp_proposals
+#### esp_proposals
 
 הצעות ESP (‏Child SA) בפורמט strongSwan. שיטות החלפת המפתחות בהצעות אלו חלות בעת חידוש מפתחות (rekeying) של Child SA.
 
-### post_quantum
+#### post_quantum
 
-שימוש ב-ML-KEM כהחלפת מפתחות נוספת עבור IKE SA (‏[RFC 9370](https://datatracker.ietf.org/doc/html/rfc9370)).
+שימוש ב-ML-KEM כהחלפת מפתחות נוספת עבור IKE SA.
 
 | ערך         | התנהגות |
 |-------------|---------|
 | `preferred` | העדפת החלפת מפתחות היברידית ואפשור החלפת מפתחות קלאסית. |
 | `required`  | חיוב החלפת מפתחות היברידית. |
 
-מושבת כברירת מחדל. הגדרה זו אינה משנה את הצעות ה-ESP.
+מושבת כברירת מחדל.
 
-### dpd_interval
+#### dpd_interval
 
-מרווח חוסר פעילות לפני בדיקת העמית. ברירת המחדל היא `2m`.
+מרווח חוסר פעילות לפני בדיקת העמית.
 
-### ike_lifetime
+כברירת מחדל נעשה שימוש ב-`2m`.
 
-משך חיים מרבי של IKE SA. ברירת המחדל היא `4h`.
+#### ike_lifetime
 
-### child_lifetime
+משך חיים מרבי של IKE SA.
 
-משך חיים מרבי של Child SA. ברירת המחדל היא `2h`.
+כברירת מחדל נעשה שימוש ב-`4h`.
 
-### address
+#### child_lifetime
+
+משך חיים מרבי של Child SA.
+
+כברירת מחדל נעשה שימוש ב-`2h`.
+
+#### address
 
 **חובה**
 
@@ -224,7 +220,7 @@ Set-VpnConnectionIPsecConfiguration -ConnectionName <name> -AuthenticationTransf
 
 כתובת הקידומת משמשת את השרת עצמו, וכתובות אחרות בקידומת מוקצות ללקוחות.
 
-### advertise_routes
+#### advertise_routes
 
 רשימת קידומות IP לפרסום ללקוחות, בנוסף לרשת המנהרה.
 
@@ -232,45 +228,38 @@ Set-VpnConnectionIPsecConfiguration -ConnectionName <name> -AuthenticationTransf
 
 כברירת מחדל מפורסמות כל הכתובות.
 
-### dns
+#### dns
 
 כתובות שרתי DNS לדחיפה ללקוחות.
 
-### split_dns_domains
+#### split_dns_domains
 
-רשימת דומייני split DNS לדחיפה ללקוחות (‏[RFC 8598](https://datatracker.ietf.org/doc/html/rfc8598)).
+רשימת דומייני split DNS לדחיפה ללקוחות.
 
 שמות תחת דומיינים אלו נפתרים באמצעות שרתי ה-DNS שנדחפו.
 
 דורש `dns`.
 
-### system
+#### system
 
 שימוש בממשק מערכת.
 
 דורש הרשאות מוגברות ואינו יכול להתנגש עם ממשקי מערכת קיימים.
 
-נקודת הקצה מגדירה את כתובות הממשק ואת ה-MTU, אך אינה מתקינה
-נתיבי מערכת הפעלה או הגדרות DNS.
-
 אם מושבת, sing-box משתמש במחסנית הרשת הפנימית.
 
-### name
+#### name
 
 שם ממשק מותאם אישית עבור ממשק המערכת.
 
 כברירת מחדל נעשה שימוש בשם ממשק `ikev2` שנוצר אוטומטית.
 
-### mtu
+#### mtu
 
 ‏MTU של המנהרה.
 
-כאשר מוגדר, נעשה בו שימוש גם אם נתיב של 1500 בתים אינו יכול לשאת אותו (לדוגמה, בקישורי jumbo-frame).
+כברירת מחדל נעשה שימוש ב-MTU הגדול ביותר המתאים לנתיב של 1500 בתים.
 
-כברירת מחדל, נעשה שימוש ב-MTU הגדול ביותר המתאים לנתיב של 1500 בתים.
-
-בשני המקרים, כאשר מזוהה path MTU קטן יותר עבור לקוח, הוא מונמך עבור אותו לקוח בלבד.
-
-## שדות UDP NAT [#udp-nat-fields]
+### שדות UDP NAT [#udp-nat-fields]
 
 לפרטים ראו [שדות UDP NAT](/configuration/shared/udp-nat/).

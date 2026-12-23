@@ -332,15 +332,19 @@ Golang द्वारा आंतरिक प्राथमिकता क�
 
 सर्वर सर्टिफ़िकेट चेन लाइन ऐरे, PEM फ़ॉर्मैट में।
 
+इनबाउंड में `certificate_path` के साथ असंगत।
+
 #### certificate_path
 
 <Callout type="info">
 
-फ़ाइल में बदलाव होने पर अपने आप रीलोड हो जाएगा।
+फ़ाइल बदलने पर अपने आप फिर से लोड हो जाएगा।
 
 </Callout>
 
 सर्वर सर्टिफ़िकेट चेन का पाथ, PEM फ़ॉर्मैट में।
+
+इनबाउंड में `certificate` के साथ असंगत।
 
 #### certificate_sha256
 
@@ -408,17 +412,21 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 
 सर्वर प्राइवेट की लाइन ऐरे, PEM फ़ॉर्मैट में।
 
+`key_path` के साथ असंगत।
+
 #### key_path
 
 **केवल सर्वर**
 
 <Callout type="info">
 
-फ़ाइल में बदलाव होने पर अपने आप रीलोड हो जाएगा।
+फ़ाइल बदलने पर अपने आप फिर से लोड हो जाएगा।
 
 </Callout>
 
 सर्वर प्राइवेट की का पाथ, PEM फ़ॉर्मैट में।
+
+`key` के साथ असंगत।
 
 #### client_authentication
 
@@ -443,17 +451,21 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 
 क्लाइंट सर्टिफ़िकेट चेन लाइन ऐरे, PEM फ़ॉर्मैट में।
 
+`client_certificate_path` के साथ असंगत।
+
 #### client_certificate_path
 
 **केवल सर्वर**
 
 <Callout type="info">
 
-फ़ाइल में बदलाव होने पर अपने आप रीलोड हो जाएगा।
+फ़ाइल बदलने पर अपने आप फिर से लोड हो जाएगा।
 
 </Callout>
 
 क्लाइंट सर्टिफ़िकेट चेन के पाथ की सूची, PEM फ़ॉर्मैट में।
+
+`client_certificate` के साथ असंगत।
 
 #### client_certificate_sha256
 
@@ -637,17 +649,21 @@ false होने पर, लेटेंसी सुधारने के �
 
 ECH की लाइन ऐरे, PEM फ़ॉर्मैट में।
 
+`ech.key_path` के साथ असंगत।
+
 #### key_path
 
 **केवल सर्वर**
 
 <Callout type="info">
 
-फ़ाइल में बदलाव होने पर अपने आप रीलोड हो जाएगा।
+फ़ाइल बदलने पर अपने आप फिर से लोड हो जाएगा।
 
 </Callout>
 
 ECH की का पाथ, PEM फ़ॉर्मैट में।
+
+`ech.key` के साथ असंगत।
 
 #### config
 

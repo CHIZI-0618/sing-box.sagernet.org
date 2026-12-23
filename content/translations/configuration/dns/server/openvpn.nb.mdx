@@ -37,15 +37,11 @@ Både moderne `dns`-alternativer og eldre alternativer som `dhcp-option DNS`/`DN
 
 #### accept_default_resolvers
 
-Bruk utsendte resolvere for forespørsler som ikke samsvarer med et utsendt `resolve-domains`, `DOMAIN-ROUTE` eller søkedomenesuffiks.
-
-Når det er deaktivert, returnerer forespørsler som ikke samsvarer, `NXDOMAIN`.
+Bruk VPN-ets DNS-servere for forespørsler utenfor de annonserte søkedomenene.
 
 #### accept_search_domain
 
-Når det er aktivert og utsendte søkedomener er tilgjengelige, prøves forespørsler med én etikett (for eksempel `intranet`) på nytt med hvert søkedomene til ett av dem gir svar.
-
-Hvis ingen søkedomener er tilgjengelige, følger den opprinnelige forespørselen med én etikett den vanlige oppførselen til standardresolveren.
+Prøv hvert annonserte søkedomene i rekkefølge ved oppslag av et navn med én etikett.
 
 ### Eksempel [#example]
 

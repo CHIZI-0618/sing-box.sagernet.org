@@ -8,6 +8,7 @@ title: ପରିବର୍ତ୍ତନ ତାଲିକା
 * Tailscale ଏଣ୍ଡପଏଣ୍ଟ ପାଇଁ କଷ୍ଟମ୍ DERP ଓ ଅଲଗା ଡାୟଲର୍ ବିକଳ୍ପ ଯୋଗ କରାଯାଇଛି **2**
 * MASQUE ସର୍ଭର ପାଇଁ ପ୍ରତି-ବ୍ୟବହାରକାରୀ ରାଉଟ୍ ଅନୁମତି ଯୋଗ କରାଯାଇଛି **3**
 * OpenConnect ପାଇଁ F5 SAML ପ୍ରମାଣୀକରଣ ସମର୍ଥନ ଯୋଗ କରାଯାଇଛି **4**
+* MASQUE କ୍ଲାଏଣ୍ଟ ଓ Tailcat ବିକଳ୍ପ ଅପଡେଟ୍ କରାଯାଇଛି **5**
 * ତ୍ରୁଟି ସୁଧାର ଓ ଉନ୍ନତି
 
 **1**:
@@ -29,6 +30,12 @@ DERP ଅଞ୍ଚଳ କିମ୍ବା ସର୍ଭରଗୁଡ଼ିକୁ କ
 **4**:
 
 [OpenConnect କ୍ଲାଏଣ୍ଟ](/configuration/endpoint/openconnect/#external_auth_disabled) ଏଣ୍ଡପଏଣ୍ଟ ବର୍ତ୍ତମାନ sing-box ଗ୍ରାଫିକାଲ୍ କ୍ଲାଏଣ୍ଟଗୁଡ଼ିକ ଓ `sing-box api` ମାଧ୍ୟମରେ F5 VPN ସର୍ଭରଗୁଡ଼ିକ ପାଇଁ SAML ପ୍ରମାଣୀକରଣକୁ ସମର୍ଥନ କରେ।
+
+**5**:
+
+[MASQUE କ୍ଲାଏଣ୍ଟ](/configuration/endpoint/masque-client/) ରେ `capsule_include_context_id` ବଦଳରେ ଏବେ [`disable_capsule_context_id`](/configuration/endpoint/masque-client/#disable_capsule_context_id) ବ୍ୟବହୃତ ହୁଏ।
+
+[Tailcat](/configuration/inbound/tailcat/#derp_servers) ରେ `derp_servers` ଏବେ `host`, `derp_port` ଓ `cert_name` ବଦଳରେ `server`, `server_port` ଓ `tls` ବ୍ୟବହାର କରେ। `ipv4` ଓ `ipv6` ହଟାଯାଇଛି।
 
 #### 1.14.11
 

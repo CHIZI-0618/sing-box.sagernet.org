@@ -144,9 +144,9 @@ title: 規則動作
 
 #### no_drop
 
-若未啟用，在 30 秒內觸發 50 次後，`method` 將被暫時覆寫為 `drop`。
+若未啟用，30 秒內觸發 50 次後，`method` 會暫時被覆寫為 `drop`。
 
-當 `method` 設為 drop 時無法使用。
+`method` 設為 drop 時無法使用。
 
 ### hijack-dns
 
@@ -182,15 +182,15 @@ title: 規則動作
 }
 ```
 
-`route-options` 用於設定路由選項。
+`route-options` 為路由設定選項。
 
 #### override_address
 
-覆寫連線的目標位址。
+覆寫連線的目的地位址。
 
 #### override_port
 
-覆寫連線的目標連接埠。
+覆寫連線的目的地連接埠。
 
 #### network_strategy
 
@@ -354,12 +354,12 @@ DNS 解析策略，可用值為：`prefer_ipv4`、`prefer_ipv6`、`ipv4_only`、
 
 覆寫此次查詢的 DNS 查詢逾時時間。
 
-將覆寫 `dns.timeout`。
+會覆寫 `dns.timeout`。
 
 #### client_subnet
 
-預設為每個查詢附加帶有指定 IP 前綴的 `edns0-subnet` OPT 額外記錄。
+預設為每個查詢附加含有指定 IP 前綴的 `edns0-subnet` OPT 額外記錄。
 
-若值為 IP 位址而非前綴，將自動附加 `/32` 或 `/128`。
+若值為 IP 位址而非前綴，會自動附加 `/32` 或 `/128`。
 
-將覆寫 `dns.client_subnet`。
+會覆寫 `dns.client_subnet`。

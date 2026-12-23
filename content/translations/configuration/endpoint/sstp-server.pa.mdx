@@ -6,7 +6,7 @@ title: SSTP ਸਰਵਰ
 
 `sstp-server` ਐਂਡਪੁਆਇੰਟ ਇੱਕ [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/) ਸਰਵਰ ਹੈ।
 
-## ਢਾਂਚਾ [#structure]
+### ਢਾਂਚਾ [#structure]
 
 ```json
 {
@@ -46,84 +46,98 @@ title: SSTP ਸਰਵਰ
 }
 ```
 
-## ਲਿਸਨ ਫ਼ੀਲਡ [#listen-fields]
+### ਲਿਸਨ ਫ਼ੀਲਡ [#listen-fields]
 
 ਵੇਰਵਿਆਂ ਲਈ [ਲਿਸਨ ਫ਼ੀਲਡ](/configuration/shared/listen/) ਦੇਖੋ।
 
 `listen_port` SSTP ਲਈ TCP ਪੋਰਟ ਹੈ। ਇਸ ਦਾ ਡਿਫਾਲਟ ਮੁੱਲ `443` ਹੈ।
 
-## ਫ਼ੀਲਡ [#fields]
+### ਫ਼ੀਲਡ [#fields]
 
-### tls
+#### tls
 
 **ਲੋੜੀਂਦਾ**
 
 TLS ਸੰਰਚਨਾ, [TLS](/configuration/shared/tls/#inbound) ਦੇਖੋ।
 
-EAP-TLS ਅਤੇ PEAP ਉਹੀ ਸਰਵਰ ਸਰਟੀਫਿਕੇਟ ਵਰਤਦੇ ਹਨ ਜੋ SSTP ਵਰਤਦਾ ਹੈ।
+EAP-TLS ਅਤੇ PEAP ਉਹੀ ਸਰਵਰ ਸਰਟੀਫ਼ਿਕੇਟ ਵਰਤਦੇ ਹਨ ਜੋ SSTP ਵਰਤਦਾ ਹੈ।
 
-### address
+#### address
 
 **ਲੋੜੀਂਦਾ**
 
-ਪ੍ਰੀਫਿਕਸ ਦੀ ਲੰਬਾਈ ਸਮੇਤ ਟਨਲ ਦੇ ਪਤੇ। ਸਰਵਰ ਹਰੇਕ ਦਿੱਤਾ ਪਤਾ ਆਪ ਵਰਤਦਾ ਹੈ ਅਤੇ ਉਸ ਪ੍ਰੀਫਿਕਸ ਦੇ ਬਾਕੀ ਪਤਿਆਂ ਵਿੱਚੋਂ ਕਲਾਇੰਟਾਂ ਨੂੰ ਪਤੇ ਦਿੰਦਾ ਹੈ।
+ਟਨਲ ਨੈੱਟਵਰਕ ਦੇ IP ਪ੍ਰੀਫ਼ਿਕਸਾਂ ਦੀ ਸੂਚੀ।
 
-### users
+ਪ੍ਰੀਫ਼ਿਕਸ ਦਾ ਪਤਾ ਸਰਵਰ ਖ਼ੁਦ ਵਰਤਦਾ ਹੈ, ਪ੍ਰੀਫ਼ਿਕਸ ਵਿਚਲੇ ਹੋਰ ਪਤੇ ਕਲਾਇੰਟਾਂ ਨੂੰ ਨਿਰਧਾਰਤ ਕੀਤੇ ਜਾਂਦੇ ਹਨ।
 
-PPP ਪ੍ਰਮਾਣੀਕਰਨ ਲਈ ਵਰਤੋਂਕਾਰ ਨਾਂ ਅਤੇ ਪਾਸਵਰਡ। ਪ੍ਰਮਾਣਿਤ ਵਰਤੋਂਕਾਰ ਦਾ ਨਾਂ [auth_user](/configuration/route/rule/#auth_user) ਰੂਟਿੰਗ ਨਿਯਮ ਵਿੱਚ ਵਰਤਿਆ ਜਾ ਸਕਦਾ ਹੈ।
+#### users
 
-### users.address
+PPP ਪ੍ਰਮਾਣੀਕਰਨ ਲਈ ਵਰਤੋਂਕਾਰ ਨਾਮ ਅਤੇ ਪਾਸਵਰਡ। ਪ੍ਰਮਾਣਿਤ ਵਰਤੋਂਕਾਰ ਦਾ ਨਾਮ [auth_user](/configuration/route/rule/#auth_user) ਰੂਟਿੰਗ ਨਿਯਮ ਵਿੱਚ ਵਰਤਿਆ ਜਾ ਸਕਦਾ ਹੈ।
 
-ਵਰਤੋਂਕਾਰ ਲਈ ਰਾਖਵੇਂ, [address](#address) ਦੇ ਅੰਦਰਲੇ IP ਪ੍ਰੀਫਿਕਸਾਂ ਦੀ ਸੂਚੀ।
+#### users.address
 
-### auth_methods
+ਵਰਤੋਂਕਾਰ ਲਈ ਰਾਖਵੇਂ, [address](#address) ਦੇ ਅੰਦਰਲੇ IP ਪ੍ਰੀਫ਼ਿਕਸਾਂ ਦੀ ਸੂਚੀ।
+
+#### auth_methods
 
 ਤਰਜੀਹ ਦੇ ਕ੍ਰਮ ਵਿੱਚ [PPP ਪ੍ਰਮਾਣੀਕਰਨ ਦੇ ਤਰੀਕੇ](/configuration/endpoint/sstp-client/#auth_methods)।
 
 PPP ਪ੍ਰਮਾਣੀਕਰਨ ਲਾਜ਼ਮੀ ਕਰਨ ਲਈ [users](#users) ਜਾਂ [eap_tls](#eap_tls) ਸੈੱਟ ਕਰੋ।
 
-### eap_tls
+#### eap_tls
 
-#### client_certificate, client_certificate_path
+EAP-TLS ਨਾਲ ਪ੍ਰਮਾਣਿਤ ਕਲਾਇੰਟ ਸਵੀਕਾਰ ਕਰੋ।
 
-EAP-TLS ਰਾਹੀਂ ਕਲਾਇੰਟ ਦੇ ਪ੍ਰਮਾਣੀਕਰਨ ਲਈ PEM ਫਾਰਮੈਟ ਵਿੱਚ ਭਰੋਸੇਯੋਗ CA ਸਰਟੀਫਿਕੇਟ ਜਾਂ PEM ਫਾਈਲਾਂ ਦੇ ਪਾਥ।
+`eap_tls.client_certificate` ਜਾਂ `eap_tls.client_certificate_path` ਵਿੱਚੋਂ ਇੱਕ ਲੋੜੀਂਦਾ ਹੈ।
 
-`eap_tls` ਸੈੱਟ ਹੋਣ ’ਤੇ ਲੋੜੀਂਦਾ ਹੈ।
+#### eap_tls.client_certificate
 
-### mppe
+ਕਲਾਇੰਟ ਸਰਟੀਫ਼ਿਕੇਟਾਂ ਦੀ ਪੁਸ਼ਟੀ ਕਰਨ ਲਈ PEM ਫ਼ਾਰਮੈਟ ਵਿੱਚ ਭਰੋਸੇਯੋਗ CA ਸਰਟੀਫ਼ਿਕੇਟ ਲਾਈਨ ਐਰੇ।
+
+#### eap_tls.client_certificate_path
+
+ਕਲਾਇੰਟ ਸਰਟੀਫ਼ਿਕੇਟਾਂ ਦੀ ਪੁਸ਼ਟੀ ਕਰਨ ਲਈ PEM ਫ਼ਾਰਮੈਟ ਵਿੱਚ ਭਰੋਸੇਯੋਗ CA ਸਰਟੀਫ਼ਿਕੇਟਾਂ ਦੇ ਪਾਥਾਂ ਦੀ ਸੂਚੀ।
+
+#### mppe
 
 PPP ਗੱਲਬਾਤ ਦੌਰਾਨ Microsoft ਪੁਆਇੰਟ-ਟੂ-ਪੁਆਇੰਟ ਇਨਕ੍ਰਿਪਸ਼ਨ (MPPE) ਦੀ ਬੇਨਤੀ ਕਰੋ।
 
-### advertise_routes
+#### advertise_routes
 
-DHCPv4 ਕਲਾਸਲੈੱਸ ਸਥਿਰ ਰੂਟਾਂ ਅਤੇ IPv6 ਰਾਊਟਰ ਐਲਾਨਾਂ ਰਾਹੀਂ ਕਲਾਇੰਟਾਂ ਨੂੰ ਦੱਸੇ ਜਾਣ ਵਾਲੇ IP ਪ੍ਰੀਫਿਕਸਾਂ ਦੀ ਸੂਚੀ।
+ਕਲਾਇੰਟਾਂ ਨੂੰ ਇਸ਼ਤਿਹਾਰ ਦੇਣ ਲਈ IP ਪ੍ਰੀਫ਼ਿਕਸਾਂ ਦੀ ਸੂਚੀ।
 
-### dns
+#### dns
 
-ਕਲਾਇੰਟਾਂ ਨੂੰ ਦੱਸੇ ਜਾਣ ਵਾਲੇ DNS ਸਰਵਰਾਂ ਦੇ ਪਤੇ।
+ਕਲਾਇੰਟਾਂ ਨੂੰ ਪੁਸ਼ ਕਰਨ ਲਈ DNS ਸਰਵਰ ਪਤੇ।
 
-### search_domains
+#### search_domains
 
-ਕਲਾਇੰਟਾਂ ਨੂੰ ਦੱਸੇ ਜਾਣ ਵਾਲੇ DNS ਖੋਜ ਡੋਮੇਨ।
+ਕਲਾਇੰਟਾਂ ਨੂੰ ਪੁਸ਼ ਕਰਨ ਲਈ DNS ਖੋਜ ਡੋਮੇਨ।
 
-### wins
+#### wins
 
-ਕਲਾਇੰਟਾਂ ਨੂੰ ਦੱਸੇ ਜਾਣ ਵਾਲੇ Windows Internet Name Service (WINS) ਸਰਵਰਾਂ ਦੇ IPv4 ਪਤੇ।
+ਕਲਾਇੰਟਾਂ ਨੂੰ ਪੁਸ਼ ਕਰਨ ਲਈ Windows Internet Name Service (WINS) ਸਰਵਰਾਂ ਦੇ IPv4 ਪਤੇ।
 
-### system
+#### system
 
 ਸਿਸਟਮ ਇੰਟਰਫ਼ੇਸ ਵਰਤੋ।
 
-ਵਿਸ਼ੇਸ਼ ਅਧਿਕਾਰਾਂ ਦੀ ਲੋੜ ਹੈ।
+ਵਿਸ਼ੇਸ਼ ਅਧਿਕਾਰਾਂ ਦੀ ਲੋੜ ਹੁੰਦੀ ਹੈ ਅਤੇ ਮੌਜੂਦਾ ਸਿਸਟਮ ਇੰਟਰਫ਼ੇਸਾਂ ਨਾਲ ਟਕਰਾਅ ਨਹੀਂ ਹੋ ਸਕਦਾ।
 
-### name
+ਜੇ ਅਸਮਰੱਥ ਹੋਵੇ, ਤਾਂ sing-box ਅੰਦਰੂਨੀ ਨੈੱਟਵਰਕ ਸਟੈਕ ਵਰਤਦਾ ਹੈ।
+
+#### name
 
 ਸਿਸਟਮ ਇੰਟਰਫ਼ੇਸ ਲਈ ਕਸਟਮ ਇੰਟਰਫ਼ੇਸ ਨਾਮ।
 
-### mtu
+ਡਿਫ਼ੌਲਟ ਤੌਰ 'ਤੇ ਆਪਣੇ ਆਪ ਤਿਆਰ ਕੀਤਾ `sstp` ਇੰਟਰਫ਼ੇਸ ਨਾਮ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ।
 
-ਬਾਈਟਾਂ ਵਿੱਚ PPP ਪੇਲੋਡ ਦਾ ਵੱਧ ਤੋਂ ਵੱਧ ਆਕਾਰ।
+#### mtu
 
-## UDP NAT ਫ਼ੀਲਡ [#udp-nat-fields]
+ਟਨਲ MTU।
+
+ਡਿਫ਼ੌਲਟ ਤੌਰ 'ਤੇ `1500` ਵਰਤਿਆ ਜਾਵੇਗਾ।
+
+### UDP NAT ਫ਼ੀਲਡ [#udp-nat-fields]
 
 ਵੇਰਵਿਆਂ ਲਈ [UDP NAT ਫ਼ੀਲਡ](/configuration/shared/udp-nat/) ਦੇਖੋ।

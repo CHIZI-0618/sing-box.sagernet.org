@@ -154,8 +154,6 @@ title: Tailscale
 
 [فیلدهای Dial](/configuration/shared/dial/) مورد استفاده برای اتصال به سرورهای DERP.
 
-`detour` به `derp_region` یا `derp_servers` نیاز دارد.
-
 #### derp_region
 
 <Callout type="info" title="از sing-box 1.15.0" />
@@ -172,9 +170,33 @@ title: Tailscale
 
 سرورهای DERP سفارشی برای استفاده به‌عنوان منطقهٔ اصلی.
 
-برای ساختار، [derp_servers](/configuration/inbound/tailcat/#derp_servers) را در ورودی Tailcat ببینید.
+قالب شیء:
+
+```json
+{
+  "server": "",
+  "server_port": 0,
+  "stun_port": 0,
+  "tls": {}
+}
+```
+
+فیلدهای شیء:
+
+- `server`: **الزامی** آدرس سرور DERP.
+- `server_port`: پورت سرور DERP. به‌طور پیش‌فرض از `443` استفاده می‌شود.
+- `stun_port`: پورت سرور STUN. به‌طور پیش‌فرض از `3478` استفاده می‌شود.
+- `tls`: [TLS](/configuration/shared/tls/#outbound)
+
+تنظیم مقدار آرایه به رشتهٔ `__SERVER__` معادل پیکربندی زیر است:
+
+```json
+{ "server": __SERVER__ }
+```
 
 گره‌های دیگر فقط در صورتی می‌توانند از طریق DERP به این گره دسترسی پیدا کنند که همین سرورها را پیکربندی کرده باشند.
+
+با `derp_region` تداخل دارد.
 
 #### disable_control_derp_servers
 
@@ -187,8 +209,6 @@ title: Tailscale
 <Callout type="info" title="از sing-box 1.15.0" />
 
 [فیلدهای Dial](/configuration/shared/dial/) مورد استفاده برای اتصال‌های مستقیم به گره‌های دیگر.
-
-`detour` با `listen_port` و `relay_server_port` تداخل دارد.
 
 #### listen_port
 

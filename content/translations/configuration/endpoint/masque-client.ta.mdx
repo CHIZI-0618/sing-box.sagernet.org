@@ -6,7 +6,7 @@ title: MASQUE கிளையன்ட்
 
 `masque-client` எண்ட்பாயின்ட் என்பது HTTP வழியாக IP ப்ராக்ஸி செய்யும் ([RFC 9484](https://datatracker.ietf.org/doc/html/rfc9484), CONNECT-IP) கிளையன்ட் ஆகும்.
 
-## கட்டமைப்பு [#structure]
+### கட்டமைப்பு [#structure]
 
 ```json
 {
@@ -24,7 +24,7 @@ title: MASQUE கிளையன்ட்
   "disable_version_fallback": false,
   "connection_rotation_interval": "",
   "http2_connect_mode": "extended",
-  "capsule_include_context_id": true,
+  "disable_capsule_context_id": false,
   "tls": {},
   "address": [],
   "advertise_routes": [],
@@ -45,45 +45,45 @@ title: MASQUE கிளையன்ட்
 
 </Callout>
 
-## புலங்கள் [#fields]
+### புலங்கள் [#fields]
 
-### server
+#### server
 
 **அவசியம்**
 
 சர்வர் முகவரி.
 
-### server_port
+#### server_port
 
 **அவசியம்**
 
 சர்வர் போர்ட்.
 
-### username
+#### username
 
 அடிப்படை அங்கீகாரப் பயனர்பெயர்.
 
-### password
+#### password
 
 அடிப்படை அங்கீகாரக் கடவுச்சொல்.
 
-### protocol
+#### protocol
 
 HTTP/1.1 `Upgrade` தலைப்பு அல்லது HTTP/2 மற்றும் HTTP/3 Extended CONNECT `:protocol` போலித் தலைப்பில் அனுப்பப்படும் நெறிமுறை டோக்கன்.
 
-இயல்புநிலை `connect-ip`.
+இயல்புநிலையாக `connect-ip` பயன்படுத்தப்படும்.
 
-### path
+#### path
 
 IP ப்ராக்ஸி வளத்தின் URI வார்ப்புருப் பாதை; `target` மற்றும் `ipproto` மாறிகளைக் கொண்டிருக்கலாம்.
 
 இயல்புநிலையாக `/.well-known/masque/ip/{target}/{ipproto}/` பயன்படுத்தப்படும்.
 
-### headers
+#### headers
 
 HTTP கோரிக்கையின் கூடுதல் தலைப்புகள்.
 
-### version
+#### version
 
 HTTP பதிப்பு.
 
@@ -93,41 +93,38 @@ HTTP பதிப்பு.
 
 `2` ஆக இருக்கும்போது, [QUIC புலங்கள்](#quic-fields) என்பதற்குப் பதிலாக [HTTP2 புலங்கள்](#http2-fields) பயன்படுத்தப்படும்.
 
-### disable_version_fallback
+#### disable_version_fallback
 
 குறைந்த HTTP பதிப்பிற்கு தானாகத் திரும்புவதை முடக்கு.
 
-### connection_rotation_interval
+#### connection_rotation_interval
 
 HTTP/2 மற்றும் HTTP/3 இணைப்புச் சுழற்சிக்கு [HTTP கிளையன்ட்](/configuration/shared/http-client/#connection_rotation_interval) ஐப் பார்க்கவும்.
 
-### http2_connect_mode
+#### http2_connect_mode
 
 HTTP/3 இலிருந்து திரும்புவது உட்பட, HTTP/2 க்கான CONNECT கோரிக்கை வடிவத்தைத் தேர்ந்தெடுக்கிறது.
 
 - `extended` (இயல்புநிலை) என்பது [protocol](#protocol) மற்றும் [path](#path) உடன் Extended CONNECT ஐப் பயன்படுத்துகிறது.
-- `plain` என்பது ஹோஸ்ட் மற்றும் போர்ட்டுக்கு வழக்கமான CONNECT கோரிக்கையை அனுப்புகிறது. இது `:protocol`, `:scheme` மற்றும் `:path` ஐத் தவிர்த்து, `Capsule-Protocol` தலைப்பைச் சேர்க்காது.
-  சர்வருக்குத் தேவையான தலைப்புகளுக்கு [headers](#headers) ஐப் பயன்படுத்தவும்.
+- `plain` என்பது வழக்கமான CONNECT கோரிக்கையைப் பயன்படுத்துகிறது.
 
-### capsule_include_context_id
+#### disable_capsule_context_id
 
-DATAGRAM காப்சூல்களில் ஒவ்வொரு IP பாக்கெட்டுக்கும் முன் Context ID 0 ஐச் சேர். இயல்புநிலையாக இயக்கப்பட்டுள்ளது.
+DATAGRAM காப்சூல்களில் Context ID ஐச் சேர்க்க வேண்டாம்.
 
-DATAGRAM காப்சூல்களில் மூல IP பாக்கெட்டுகளை அனுப்பிப் பெறும் சர்வர்களுக்கு இந்த விருப்பத்தை முடக்கவும். இயல்பு HTTP/3 டேட்டாகிராம்கள் எப்போதும் Context ID ஐ உள்ளடக்கும்.
-
-### tls
+#### tls
 
 TLS உள்ளமைவு; [TLS](/configuration/shared/tls/#outbound) ஐப் பார்க்கவும்.
 
 HTTP/3 க்கு அவசியம்.
 
-### address
+#### address
 
-CIDR குறியீட்டில் நிலையான உள்ளூர் சுரங்கப்பாதை முகவரிகள், எடுத்துக்காட்டாக `192.0.2.2/32` மற்றும் `2001:db8::2/128`.
+இடைமுகத்திற்கு ஒதுக்கப்பட வேண்டிய IP முன்னொட்டுகளின் பட்டியல்.
 
-காலியாக இருந்தால், கிளையன்ட் சர்வரிடமிருந்து முகவரிகளைக் கோரும். உள்ளமைக்கப்பட்டால், கிளையன்ட் ஒவ்வொரு இணைப்பிலும் இந்த முகவரிகளைப் பயன்படுத்தி சர்வரின் முகவரி ஒதுக்கீடுகளைப் புறக்கணிக்கும். [advertise_routes](#advertise_routes) உடன் கூடுதலாக இந்த முன்னொட்டுகளுக்கு அனுப்பப்படும் பாக்கெட்டுகளையும் கிளையன்ட் ஏற்றுக்கொள்ளும்.
+காலியாக இருந்தால் சர்வரிடமிருந்து கோரப்படும்.
 
-### advertise_routes
+#### advertise_routes
 
 சர்வருக்கு விளம்பரப்படுத்த வேண்டிய IP முன்னொட்டுகளின் பட்டியல்.
 
@@ -135,7 +132,7 @@ CIDR குறியீட்டில் நிலையான உள்ளூ�
 
 sing-box சர்வர்கள் [users.allowed_routes](/configuration/endpoint/masque-server/#usersallowed_routes) அனுமதிக்கும் முன்னொட்டுகளை மட்டுமே ஏற்கும்.
 
-### system
+#### system
 
 கணினி இடைமுகத்தைப் பயன்படுத்து.
 
@@ -143,38 +140,38 @@ sing-box சர்வர்கள் [users.allowed_routes](/configuration/endpo
 
 முடக்கப்பட்டால், sing-box உள்ளகப் பிணைய அடுக்கைப் (internal network stack) பயன்படுத்தும்.
 
-### name
+#### name
 
 கணினி இடைமுகத்திற்கான தனிப்பயன் இடைமுகப் பெயர்.
 
 இயல்புநிலையாக தானாக உருவாக்கப்பட்ட `masque` இடைமுகப் பெயர் பயன்படுத்தப்படும்.
 
-### mtu
+#### mtu
 
 சுரங்கப்பாதை (Tunnel) MTU.
 
 இயல்புநிலையாக `1280` பயன்படுத்தப்படும்.
 
-### on_demand
+#### on_demand
 
 தேவைப்படும்போது எண்ட்பாயின்ட் துண்டிக்கப்பட அனுமதி.
 
-## HTTP2 புலங்கள் [#http2-fields]
+### HTTP2 புலங்கள் [#http2-fields]
 
 `version` மதிப்பு `2` ஆக இருக்கும்போது.
 
 விவரங்களுக்கு [HTTP2 புலங்கள்](/configuration/shared/http2/) ஐப் பார்க்கவும்.
 
-## QUIC புலங்கள் [#quic-fields]
+### QUIC புலங்கள் [#quic-fields]
 
 `version` மதிப்பு `3` (இயல்புநிலை) ஆக இருக்கும்போது.
 
 விவரங்களுக்கு [QUIC புலங்கள்](/configuration/shared/quic/) ஐப் பார்க்கவும்.
 
-## UDP NAT புலங்கள் [#udp-nat-fields]
+### UDP NAT புலங்கள் [#udp-nat-fields]
 
 விவரங்களுக்கு [UDP NAT புலங்கள்](/configuration/shared/udp-nat/) ஐப் பார்க்கவும்.
 
-## டயல் புலங்கள் [#dial-fields]
+### டயல் புலங்கள் [#dial-fields]
 
 விவரங்களுக்கு [டயல் புலங்கள்](/configuration/shared/dial/) ஐப் பார்க்கவும்.

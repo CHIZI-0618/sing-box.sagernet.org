@@ -6,7 +6,7 @@ title: MASQUE serveris
 
 `masque-server` galinis taškas yra IP tarpinio perdavimo per HTTP ([RFC 9484](https://datatracker.ietf.org/doc/html/rfc9484), CONNECT-IP) serveris.
 
-## Struktūra [#structure]
+### Struktūra [#structure]
 
 ```json
 {
@@ -43,13 +43,13 @@ Kai turinys yra tik vienas elementas, JSON masyvo [] žymės galima nenurodyti
 
 </Callout>
 
-## Listen laukai [#listen-fields]
+### Listen laukai [#listen-fields]
 
-Išsamiau žr. [Listen laukai](/configuration/shared/listen/). `udp_timeout` priklauso toliau aprašytiems [UDP NAT laukams](#udp-nat-fields).
+Išsamiau žr. [Listen laukai](/configuration/shared/listen/). `udp_timeout` yra žemiau esančių [UDP NAT laukų](#udp-nat-fields) dalis.
 
-## Laukai [#fields]
+### Laukai [#fields]
 
-### version
+#### version
 
 Aptarnaujamų HTTP versijų sąrašas.
 
@@ -59,17 +59,17 @@ Pagal numatytuosius nustatymus naudojamos visos versijos.
 
 Versijai `3` reikalingas TLS.
 
-### users
+#### users
 
 HTTP naudotojai, tikrinami pagal antraštę `Authorization`.
 
 Jei tuščia, autentifikacija nereikalinga.
 
-### users.address
+#### users.address
 
 Naudotojui rezervuotų IP prefiksų, esančių [address](#address) ribose, sąrašas.
 
-### users.allowed_routes
+#### users.allowed_routes
 
 IP prefiksų, kuriuos naudotojui leidžiama skelbti serveriui, sąrašas.
 
@@ -77,21 +77,19 @@ Skelbiami maršrutai apribojami šiais prefiksais, išskyrus tunelio tinklą.
 
 Pagal numatytuosius nustatymus skelbiami maršrutai nepriimami.
 
-Prefiksai negali būti [address](#address) ribose arba persidengti su kitų naudotojų prefiksais.
-
-### tls
+#### tls
 
 TLS konfigūracija, žr. [TLS](/configuration/shared/tls/#inbound).
 
 IP tarpinis perdavimas turi veikti per TLS arba QUIC. Palikite išjungtą tik tada, kai serveris yra už HTTP tarpininko, kuris nutraukia TLS.
 
-### path
+#### path
 
 IP tarpinio perdavimo išteklio URI šablono kelias; jame gali būti kintamieji `target` ir `ipproto`.
 
 Numatytoji reikšmė – `/.well-known/masque/ip/{target}/{ipproto}/`.
 
-### address
+#### address
 
 **Privaloma**
 
@@ -99,46 +97,46 @@ Tunelio tinklo IP prefiksų sąrašas, ne daugiau kaip vienas kiekvienai IP vers
 
 Prefikso adresą naudoja pats serveris, kiti prefikso adresai priskiriami klientams.
 
-### advertise_routes
+#### advertise_routes
 
-Klientams, be tunelio tinklo, skelbiamų IP prefiksų sąrašas.
+IP prefiksų, skelbiamų klientams be tunelio tinklo, sąrašas.
 
 Klientų srautas į kitas paskirties vietas atmetamas.
 
 Pagal numatytuosius nustatymus skelbiami visi adresai.
 
-### system
+#### system
 
 Naudoti sistemos sąsają.
 
 Reikia privilegijų, be to, ji negali konfliktuoti su esamomis sistemos sąsajomis.
 
-Išjungus, sing-box naudoja vidinį tinklo steką.
+Jei išjungta, sing-box naudoja vidinį tinklo steką.
 
-### name
+#### name
 
 Pasirinktinis sistemos sąsajos pavadinimas.
 
 Pagal numatytuosius nustatymus naudojamas automatiškai sugeneruotas `masque` sąsajos pavadinimas.
 
-### mtu
+#### mtu
 
 Tunelio MTU.
 
 Numatytoji reikšmė – `1280`.
 
-## HTTP2 laukai [#http2-fields]
+### HTTP2 laukai [#http2-fields]
 
 Kai `version` apima `2`.
 
 Išsamiau žr. [HTTP2 laukai](/configuration/shared/http2/).
 
-## QUIC laukai [#quic-fields]
+### QUIC laukai [#quic-fields]
 
 Kai `version` apima `3` (numatytasis), [HTTP2 laukai](#http2-fields) pakeičiami QUIC laukais.
 
 Išsamiau žr. [QUIC laukai](/configuration/shared/quic/).
 
-## UDP NAT laukai [#udp-nat-fields]
+### UDP NAT laukai [#udp-nat-fields]
 
 Išsamiau žr. [UDP NAT laukai](/configuration/shared/udp-nat/).

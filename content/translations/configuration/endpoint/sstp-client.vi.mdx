@@ -6,7 +6,7 @@ title: Ứng dụng khách SSTP
 
 Điểm cuối `sstp-client` là ứng dụng khách [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/).
 
-## Cấu trúc [#structure]
+### Cấu trúc [#structure]
 
 ```json
 {
@@ -44,37 +44,45 @@ title: Ứng dụng khách SSTP
 }
 ```
 
-## Các trường [#fields]
+### Các trường [#fields]
 
-### server
+#### server
 
 **Bắt buộc**
 
-Địa chỉ máy chủ SSTP.
+Địa chỉ máy chủ.
 
-### server_port
+#### server_port
 
-Cổng máy chủ SSTP.
+Cổng máy chủ.
 
-### host
+Mặc định sử dụng `443`.
+
+#### host
 
 Header HTTP `Host`.
 
-### tls
+#### tls
 
 **Bắt buộc**
 
 Cấu hình TLS, xem [TLS](/configuration/shared/tls/#outbound).
 
-### username, password
+#### username
 
-Thông tin xác thực cho xác thực PPP dựa trên mật khẩu. Tên người dùng có thể bao gồm tên miền Windows.
+Tên người dùng cho xác thực PPP dựa trên mật khẩu.
 
-### identity
+Có thể bao gồm tên miền Windows.
+
+#### password
+
+Mật khẩu cho xác thực PPP dựa trên mật khẩu.
+
+#### identity
 
 Định danh EAP bên ngoài.
 
-### auth_methods
+#### auth_methods
 
 Các phương thức xác thực PPP theo thứ tự ưu tiên.
 
@@ -89,52 +97,80 @@ Các phương thức xác thực PPP theo thứ tự ưu tiên.
 | `eap-tls` | EAP-TLS |
 | `peap` | PEAPv0 với EAP-MSCHAPv2 hoặc EAP-TLS |
 
-### eap_tls
+#### eap_tls
 
 Cấu hình TLS cho EAP-TLS và PEAP.
 
-#### server_name, insecure
+#### eap_tls.server_name
 
-Tên máy chủ và cài đặt xác minh chứng chỉ cho kết nối TLS bên trong, xem [TLS](/configuration/shared/tls/#outbound).
+Tên máy chủ để xác minh chứng chỉ máy chủ TLS bên trong.
 
-#### certificate, certificate_path
+Mặc định sử dụng tên máy chủ của `tls`.
 
-Các chứng chỉ CA đáng tin cậy ở định dạng PEM hoặc đường dẫn đến các tệp PEM.
+#### eap_tls.insecure
 
-#### client_certificate, client_certificate_path
+Chấp nhận mọi chứng chỉ máy chủ TLS bên trong.
 
-Chuỗi chứng chỉ ứng dụng khách ở định dạng PEM hoặc đường dẫn đến chuỗi chứng chỉ. Bắt buộc cho EAP-TLS.
+#### eap_tls.certificate
 
-#### client_key, client_key_path
+Mảng dòng chứng chỉ CA đáng tin cậy để xác minh chứng chỉ máy chủ TLS bên trong, ở định dạng PEM.
 
-Khóa riêng tư ứng dụng khách ở định dạng PEM hoặc đường dẫn đến khóa. Bắt buộc cho EAP-TLS.
+#### eap_tls.certificate_path
 
-### mppe
+Đường dẫn đến các chứng chỉ CA đáng tin cậy để xác minh chứng chỉ máy chủ TLS bên trong, ở định dạng PEM.
+
+#### eap_tls.client_certificate
+
+Mảng dòng chuỗi chứng chỉ ứng dụng khách, ở định dạng PEM.
+
+Bắt buộc cho EAP-TLS.
+
+#### eap_tls.client_certificate_path
+
+Đường dẫn đến chuỗi chứng chỉ ứng dụng khách, ở định dạng PEM.
+
+#### eap_tls.client_key
+
+Mảng dòng khóa riêng tư ứng dụng khách, ở định dạng PEM.
+
+Bắt buộc cho EAP-TLS.
+
+#### eap_tls.client_key_path
+
+Đường dẫn đến khóa riêng tư ứng dụng khách, ở định dạng PEM.
+
+#### mppe
 
 Yêu cầu Microsoft Point-to-Point Encryption (MPPE) trong quá trình thương lượng PPP.
 
-### system
+#### system
 
 Sử dụng giao diện hệ thống.
 
-Yêu cầu quyền nâng cao.
+Yêu cầu quyền nâng cao và không thể xung đột với các giao diện hệ thống hiện có.
 
-### name
+Nếu tắt, sing-box sử dụng ngăn xếp mạng nội bộ.
+
+#### name
 
 Tên giao diện tùy chỉnh cho giao diện hệ thống.
 
-### mtu
+Mặc định sử dụng tên giao diện `sstp` được tạo tự động.
 
-Kích thước payload PPP tối đa tính bằng byte.
+#### mtu
 
-### on_demand
+MTU của đường hầm.
+
+Mặc định sử dụng `1500`.
+
+#### on_demand
 
 Cho phép ngắt kết nối điểm cuối khi cần thiết.
 
-## Trường UDP NAT [#udp-nat-fields]
+### Trường UDP NAT [#udp-nat-fields]
 
 Xem [Trường UDP NAT](/configuration/shared/udp-nat/) để biết chi tiết.
 
-## Trường Dial [#dial-fields]
+### Trường Dial [#dial-fields]
 
 Xem [Trường Dial](/configuration/shared/dial/) để biết chi tiết.

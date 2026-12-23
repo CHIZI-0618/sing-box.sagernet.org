@@ -10,7 +10,7 @@ title: OpenVPN ಕ್ಲೈಂಟ್
 
 </Callout>
 
-## ರಚನೆ [#structure]
+### ರಚನೆ [#structure]
 
 ```json
 {
@@ -118,13 +118,13 @@ title: OpenVPN ಕ್ಲೈಂಟ್
 
 <Callout type="info">
 
-ಒಂದೇ ಒಂದು ಐಟಂ ಇದ್ದರೆ, JSON ಅರೇಯ ಚೌಕ ಬ್ರಾಕೆಟ್‌ಗಳನ್ನು `[]` ಬಿಟ್ಟುಬಿಡಬಹುದು.
+ವಿಷಯವು ಕೇವಲ ಒಂದು ಐಟಂ ಆಗಿದ್ದಾಗ ನೀವು JSON Array [] ಟ್ಯಾಗ್ ಅನ್ನು ನಿರ್ಲಕ್ಷಿಸಬಹುದು.
 
 </Callout>
 
-## ಕ್ಷೇತ್ರಗಳು [#fields]
+### ಕ್ಷೇತ್ರಗಳು [#fields]
 
-### mode
+#### mode
 
 OpenVPN ಸೆಶನ್ ಮೋಡ್, `tls` ಅಥವಾ `static_key` ಗಳಲ್ಲಿ ಒಂದು.
 
@@ -132,7 +132,7 @@ OpenVPN ಸೆಶನ್ ಮೋಡ್, `tls` ಅಥವಾ `static_key` ಗಳಲ�
 
 `static_key` ಎಂಬುದು TLS ನಿಯಂತ್ರಣ ಚಾನಲ್ ಅಥವಾ ಫಾರ್ವರ್ಡ್ ಸೀಕ್ರೆಸಿ ಇಲ್ಲದ ಅಸಮ್ಮತಗೊಳಿಸಿದ OpenVPN ಮೋಡ್ ಆಗಿದೆ.
 
-### server
+#### server
 
 OpenVPN ಸರ್ವರ್ ವಿಳಾಸ.
 
@@ -140,13 +140,13 @@ OpenVPN ಸರ್ವರ್ ವಿಳಾಸ.
 
 `servers` ಜೊತೆಗೆ ಸಂಘರ್ಷಿಸುತ್ತದೆ.
 
-### server_port
+#### server_port
 
 OpenVPN ಸರ್ವರ್ ಪೋರ್ಟ್.
 
 `server` ಹೊಂದಿಸಿದಾಗ ಅಗತ್ಯವಿದೆ.
 
-### servers
+#### servers
 
 OpenVPN ಸರ್ವರ್‌ಗಳ ಪಟ್ಟಿ.
 
@@ -156,31 +156,31 @@ OpenVPN ಸರ್ವರ್‌ಗಳ ಪಟ್ಟಿ.
 
 `server` ಜೊತೆಗೆ ಸಂಘರ್ಷಿಸುತ್ತದೆ.
 
-### servers.server
+#### servers.server
 
 **ಅಗತ್ಯವಿದೆ**
 
 OpenVPN ಸರ್ವರ್ ವಿಳಾಸ.
 
-### servers.server_port
+#### servers.server_port
 
 **ಅಗತ್ಯವಿದೆ**
 
 OpenVPN ಸರ್ವರ್ ಪೋರ್ಟ್.
 
-### servers.network
+#### servers.network
 
 ಈ ಸರ್ವರ್‌ಗಾಗಿ OpenVPN ಟ್ರಾನ್ಸ್‌ಪೋರ್ಟ್ ನೆಟ್‌ವರ್ಕ್, `udp` ಅಥವಾ `tcp` ಗಳಲ್ಲಿ ಒಂದು.
 
 ಡೀಫಾಲ್ಟ್ ಆಗಿ ಟಾಪ್-ಲೆವೆಲ್ `network` ಬಳಸಲಾಗುತ್ತದೆ.
 
-### remote_random
+#### remote_random
 
 ಸಂಪರ್ಕಿಸುವ ಮೊದಲು `servers` ಕ್ರಮವನ್ನು ಯಾದೃಚ್ಛಿಕಗೊಳಿಸಿ.
 
 ಡೀಫಾಲ್ಟ್ ಆಗಿ ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಲಾಗಿದೆ.
 
-### network
+#### network
 
 ಡೀಫಾಲ್ಟ್ OpenVPN ಟ್ರಾನ್ಸ್‌ಪೋರ್ಟ್ ನೆಟ್‌ವರ್ಕ್, `udp` ಅಥವಾ `tcp` ಗಳಲ್ಲಿ ಒಂದು.
 
@@ -188,41 +188,41 @@ OpenVPN ಸರ್ವರ್ ಪೋರ್ಟ್.
 
 ಈ ಮೌಲ್ಯವು `server` ಗೆ ಮತ್ತು ತಮ್ಮದೇ ಆದ `network` ಇಲ್ಲದ `servers` ನಮೂದುಗಳಿಗೆ ಅನ್ವಯಿಸುತ್ತದೆ.
 
-### address
+#### address
 
 ಸ್ಥಳೀಯ IPv4 ಮತ್ತು IPv6 ಸುರಂಗ ಪೂರ್ವಪ್ರತ್ಯಯಗಳು.
 
 `static_key` ಮೋಡ್‌ನಲ್ಲಿ ಕನಿಷ್ಠ ಒಂದು ವಿಳಾಸದ ಅಗತ್ಯವಿದೆ. TLS ಮೋಡ್‌ನಲ್ಲಿ ಈ ವಿಳಾಸಗಳು ಐಚ್ಛಿಕವಾಗಿರುತ್ತವೆ ಮತ್ತು ಸರ್ವರ್‌ನಿಂದ ಪಡೆದ ವಿಳಾಸಗಳಿಂದ ಬದಲಾಯಿಸಬಹುದು.
 
-### peer_address
+#### peer_address
 
 IPv4 ಸುರಂಗ ಪೀರ್ ವಿಳಾಸ ಮತ್ತು VPN ಗೇಟ್‌ವೇ.
 
 `static_key` ಮೋಡ್‌ನಲ್ಲಿ IPv4 `address` ಕಾನ್ಫಿಗರ್ ಮಾಡಿದಾಗ ಅಗತ್ಯವಿದೆ.
 
-### peer_address_ipv6
+#### peer_address_ipv6
 
 IPv6 ಸುರಂಗ ಪೀರ್ ವಿಳಾಸ ಮತ್ತು VPN ಗೇಟ್‌ವೇ.
 
 `static_key` ಮೋಡ್‌ನಲ್ಲಿ IPv6 `address` ಕಾನ್ಫಿಗರ್ ಮಾಡಿದಾಗ ಅಗತ್ಯವಿದೆ.
 
-### topology
+#### topology
 
 ಸುರಂಗ ಟೋಪಾಲಜಿ, `net30`, `p2p` ಅಥವಾ `subnet` ಗಳಲ್ಲಿ ಒಂದು.
 
 TLS ಮೋಡ್‌ನಲ್ಲಿ ಖಾಲಿಯಾಗಿದ್ದಾಗ ಸರ್ವರ್‌ನಿಂದ ಪಡೆದ ಟೋಪಾಲಜಿಯನ್ನು ಬಳಸಲಾಗುತ್ತದೆ.
 
-### username
+#### username
 
 OpenVPN ಬಳಕೆದಾರರ ಹೆಸರು/ಪಾಸ್‌ವರ್ಡ್ ದೃಢೀಕರಣಕ್ಕಾಗಿ ಬಳಕೆದಾರರ ಹೆಸರು.
 
 TLS ಮೋಡ್‌ನಲ್ಲಿ ಮಾತ್ರ ಲಭ್ಯವಿದೆ.
 
-### password
+#### password
 
 OpenVPN ಬಳಕೆದಾರರ ಹೆಸರು/ಪಾಸ್‌ವರ್ಡ್ ದೃಢೀಕರಣಕ್ಕಾಗಿ ಪಾಸ್‌ವರ್ಡ್.
 
-### auth_retry
+#### auth_retry
 
 ಬಳಕೆದಾರರ ಹೆಸರು/ಪಾಸ್‌ವರ್ಡ್ ದೃಢೀಕರಣ ವಿಫಲವಾದ ನಂತರದ ವರ್ತನೆ, `none`, `nointeract` ಅಥವಾ `interact` ಗಳಲ್ಲಿ ಒಂದು.
 
@@ -230,15 +230,15 @@ OpenVPN ಬಳಕೆದಾರರ ಹೆಸರು/ಪಾಸ್‌ವರ್ಡ್ 
 
 `nointeract` ಮತ್ತು `interact` ದೃಢೀಕರಣ ಮರುಪ್ರಯತ್ನಗಳನ್ನು ಅನುಮತಿಸುತ್ತವೆ.
 
-### static_challenge
+#### static_challenge
 
 ದೃಢೀಕರಣ ಪ್ರತಿಕ್ರಿಯೆಯನ್ನು ವಿನಂತಿಸುವಾಗ ತೋರಿಸಲಾಗುವ ಸ್ಥಿರ ಚಾಲೆಂಜ್ ಪಠ್ಯ.
 
-### static_challenge_echo
+#### static_challenge_echo
 
 ಸ್ಥಿರ ಚಾಲೆಂಜ್ ಪ್ರತಿಕ್ರಿಯೆಯನ್ನು ಸರಳ ಪಠ್ಯವಾಗಿ ತೋರಿಸಿ.
 
-### static_key
+#### static_key
 
 OpenVPN ಸ್ಥಿರ ಕೀ ವಿಷಯ.
 
@@ -246,7 +246,7 @@ OpenVPN ಸ್ಥಿರ ಕೀ ವಿಷಯ.
 
 `static_key_path` ಜೊತೆಗೆ ಸಂಘರ್ಷಿಸುತ್ತದೆ.
 
-### static_key_path
+#### static_key_path
 
 OpenVPN ಸ್ಥಿರ ಕೀ ಮಾರ್ಗ.
 
@@ -254,25 +254,25 @@ OpenVPN ಸ್ಥಿರ ಕೀ ಮಾರ್ಗ.
 
 `static_key` ಜೊತೆಗೆ ಸಂಘರ್ಷಿಸುತ್ತದೆ.
 
-### key_direction
+#### key_direction
 
 ಸ್ಥಿರ ಕೀ ದಿಕ್ಕು, `server` ಅಥವಾ `client` ಗಳಲ್ಲಿ ಒಂದು.
 
 ಖಾಲಿಯಾಗಿದ್ದರೆ ಕೀಯನ್ನು ದ್ವಿಮುಖವಾಗಿ ಬಳಸಲಾಗುತ್ತದೆ. `static_key` ಮೋಡ್‌ನಲ್ಲಿ ಮಾತ್ರ ಲಭ್ಯವಿದೆ.
 
-### tls
+#### tls
 
 TLS ಮೋಡ್‌ನಲ್ಲಿ ಅಗತ್ಯವಿದೆ.
 
 OpenVPN ನಿಯಂತ್ರಣ ಚಾನಲ್ TLS ಕಾನ್ಫಿಗರೇಶನ್.
 
-### tls.server_name
+#### tls.server_name
 
 ನಿರೀಕ್ಷಿತ ಸರ್ವರ್ ಪ್ರಮಾಣಪತ್ರದ ಹೆಸರು.
 
 ಖಾಲಿಯಾಗಿದ್ದರೆ ಪ್ರಮಾಣಪತ್ರದ ಹೆಸರು ಪರಿಶೀಲನೆಯನ್ನು ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಲಾಗುತ್ತದೆ.
 
-### tls.server_name_type
+#### tls.server_name_type
 
 `tls.server_name` ನಿಂದ ಹೊಂದಾಣಿಕೆಯಾಗುವ ಪ್ರಮಾಣಪತ್ರ ಕ್ಷೇತ್ರ, `subject`, `name` ಅಥವಾ `name-prefix` ಗಳಲ್ಲಿ ಒಂದು.
 
@@ -280,7 +280,7 @@ OpenVPN ನಿಯಂತ್ರಣ ಚಾನಲ್ TLS ಕಾನ್ಫಿಗರೇ
 
 `subject` ಪೂರ್ಣ ಪ್ರಮಾಣಪತ್ರದ ವಿಷಯಕ್ಕೆ ಹೊಂದಿಕೆಯಾಗುತ್ತದೆ, `name` ಸಾಮಾನ್ಯ ಹೆಸರಿಗೆ ನಿಖರವಾಗಿ ಹೊಂದಿಕೆಯಾಗುತ್ತದೆ ಮತ್ತು `name-prefix` ಸಾಮಾನ್ಯ ಹೆಸರಿನ ಪೂರ್ವಪ್ರತ್ಯಯಕ್ಕೆ ಹೊಂದಿಕೆಯಾಗುತ್ತದೆ.
 
-### tls.certificate
+#### tls.certificate
 
 ವಿಶ್ವಾಸಾರ್ಹ CA ಪ್ರಮಾಣಪತ್ರ ವಿಷಯ.
 
@@ -288,7 +288,7 @@ OpenVPN ನಿಯಂತ್ರಣ ಚಾನಲ್ TLS ಕಾನ್ಫಿಗರೇ
 
 `tls.certificate_path` ಜೊತೆಗೆ ಸಂಘರ್ಷಿಸುತ್ತದೆ.
 
-### tls.certificate_path
+#### tls.certificate_path
 
 ವಿಶ್ವಾಸಾರ್ಹ CA ಪ್ರಮಾಣಪತ್ರ ಮಾರ್ಗ.
 
@@ -296,25 +296,25 @@ OpenVPN ನಿಯಂತ್ರಣ ಚಾನಲ್ TLS ಕಾನ್ಫಿಗರೇ
 
 `tls.certificate` ಜೊತೆಗೆ ಸಂಘರ್ಷಿಸುತ್ತದೆ.
 
-### tls.client_certificate
+#### tls.client_certificate
 
 ಕ್ಲೈಂಟ್ ಪ್ರಮಾಣಪತ್ರ ವಿಷಯ.
 
 `tls.client_certificate_path` ಜೊತೆಗೆ ಸಂಘರ್ಷಿಸುತ್ತದೆ.
 
-### tls.client_certificate_path
+#### tls.client_certificate_path
 
 ಕ್ಲೈಂಟ್ ಪ್ರಮಾಣಪತ್ರ ಮಾರ್ಗ.
 
 `tls.client_certificate` ಜೊತೆಗೆ ಸಂಘರ್ಷಿಸುತ್ತದೆ.
 
-### tls.client_key
+#### tls.client_key
 
 ಕ್ಲೈಂಟ್ ಖಾಸಗಿ ಕೀ ವಿಷಯ.
 
 `tls.client_key_path` ಜೊತೆಗೆ ಸಂಘರ್ಷಿಸುತ್ತದೆ.
 
-### tls.client_key_path
+#### tls.client_key_path
 
 ಕ್ಲೈಂಟ್ ಖಾಸಗಿ ಕೀ ಮಾರ್ಗ.
 
@@ -322,19 +322,19 @@ OpenVPN ನಿಯಂತ್ರಣ ಚಾನಲ್ TLS ಕಾನ್ಫಿಗರೇ
 
 ಕ್ಲೈಂಟ್ ಪ್ರಮಾಣಪತ್ರ ಮತ್ತು ಕೀ ಎರಡನ್ನೂ ಹೊಂದಿಸಿರಬೇಕು ಅಥವಾ ಎರಡೂ ಖಾಲಿಯಾಗಿರಬೇಕು.
 
-### tls.peer_fingerprint
+#### tls.peer_fingerprint
 
 ಸರ್ವರ್ ಲೀಫ್ ಪ್ರಮಾಣಪತ್ರದ ಅನುಮತಿಸಲಾದ SHA-256 ಫಿಂಗರ್‌ಪ್ರಿಂಟ್‌ಗಳು.
 
 ಪ್ರತಿ ಫಿಂಗರ್‌ಪ್ರಿಂಟ್ ವಿಭಜಕಗಳಿಲ್ಲದ 64 ಲೋವರ್‌ಕೇಸ್ ಹೆಕ್ಸಾಡೆಸಿಮಲ್ ಅಕ್ಷರಗಳಾಗಿರಬೇಕು.
 
-### tls.crl_path
+#### tls.crl_path
 
 ರದ್ದುಗೊಳಿಸಿದ ಸರ್ವರ್ ಪ್ರಮಾಣಪತ್ರಗಳನ್ನು ತಿರಸ್ಕರಿಸಲು ಬಳಸುವ PEM ಅಥವಾ DER ಪ್ರಮಾಣಪತ್ರ ರದ್ದತಿ ಪಟ್ಟಿಯ ಮಾರ್ಗ.
 
 ಡೀಫಾಲ್ಟ್ ಆಗಿ ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಲಾಗಿದೆ.
 
-### tls.remote_certificate_ku
+#### tls.remote_certificate_ku
 
 OpenVPN `remote-cert-ku` ಫಾರ್ಮ್ಯಾಟ್‌ನಲ್ಲಿ ಹೆಕ್ಸಾಡೆಸಿಮಲ್ ಮೌಲ್ಯಗಳಾಗಿ ಬರೆಯಲಾದ ಅಗತ್ಯವಿರುವ ಸರ್ವರ್ ಪ್ರಮಾಣಪತ್ರ ಕೀ ಬಳಕೆ ಮಾಸ್ಕ್‌ಗಳು.
 
@@ -342,7 +342,7 @@ OpenVPN `remote-cert-ku` ಫಾರ್ಮ್ಯಾಟ್‌ನಲ್ಲಿ ಹೆ
 
 ಡೀಫಾಲ್ಟ್ ಆಗಿ ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಲಾಗಿದೆ.
 
-### tls.remote_certificate_eku
+#### tls.remote_certificate_eku
 
 ಅಗತ್ಯವಿರುವ ಸರ್ವರ್ ಪ್ರಮಾಣಪತ್ರ ವಿಸ್ತೃತ ಕೀ ಬಳಕೆ.
 
@@ -352,7 +352,7 @@ OpenSSL ಹೆಸರುಗಳು, ಆಬ್ಜೆಕ್ಟ್ ಐಡೆಂಟಿ
 
 ಸ್ಪಷ್ಟವಾಗಿ ಕಾನ್ಫಿಗರ್ ಮಾಡಲಾದ `tls.remote_certificate_tls` ಜೊತೆಗೆ ಸಂಘರ್ಷಿಸುತ್ತದೆ.
 
-### tls.remote_certificate_tls
+#### tls.remote_certificate_tls
 
 ಪೀರ್ ಪ್ರಮಾಣಪತ್ರ ಉದ್ದೇಶ ಪರಿಶೀಲನೆ, `server`, `client` ಅಥವಾ `none` ಗಳಲ್ಲಿ ಒಂದು.
 
@@ -362,7 +362,7 @@ OpenSSL ಹೆಸರುಗಳು, ಆಬ್ಜೆಕ್ಟ್ ಐಡೆಂಟಿ
 
 `tls.remote_certificate_eku` ಜೊತೆಗೆ ಸಂಘರ್ಷಿಸುತ್ತದೆ.
 
-### tls.certificate_profile
+#### tls.certificate_profile
 
 ಪ್ರಮಾಣಪತ್ರ ಪ್ರೊಫೈಲ್, `insecure`, `legacy`, `preferred` ಅಥವಾ `suiteb` ಗಳಲ್ಲಿ ಒಂದು.
 
@@ -372,19 +372,19 @@ OpenSSL ಹೆಸರುಗಳು, ಆಬ್ಜೆಕ್ಟ್ ಐಡೆಂಟಿ
 
 `suiteb` ಆಯ್ಕೆಮಾಡಿದಾಗ, `tls.cipher` ಖಾಲಿಯಾಗಿದ್ದರೆ TLS 1.2 ಸೈಫರ್ ಪಟ್ಟಿಯು ಡೀಫಾಲ್ಟ್ ಆಗಿ Suite B ECDHE-ECDSA AES-GCM ಸೂಟ್‌ಗಳಿಗೆ ಹೊಂದಿಸಲ್ಪಡುತ್ತದೆ ಮತ್ತು `tls.groups` ಖಾಲಿಯಾಗಿದ್ದರೆ TLS ಗುಂಪುಗಳು ಡೀಫಾಲ್ಟ್ ಆಗಿ `secp256r1` ಮತ್ತು `secp384r1` ಗೆ ಹೊಂದಿಸಲ್ಪಡುತ್ತವೆ.
 
-### tls.ns_certificate_type
+#### tls.ns_certificate_type
 
 ಅಸಮ್ಮತಗೊಳಿಸಿದ Netscape ಪ್ರಮಾಣಪತ್ರ ಪ್ರಕಾರ ಪರಿಶೀಲನೆ, `server` ಅಥವಾ `client` ಗಳಲ್ಲಿ ಒಂದು.
 
 ಡೀಫಾಲ್ಟ್ ಆಗಿ ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಲಾಗಿದೆ. `tls.remote_certificate_tls` ಗೆ ಆದ್ಯತೆ ನೀಡಿ.
 
-### tls.version_min
+#### tls.version_min
 
 ಕನಿಷ್ಠ TLS ಆವೃತ್ತಿ, `1.0`, `1.1`, `1.2` ಅಥವಾ `1.3` ಗಳಲ್ಲಿ ಒಂದು.
 
 ಡೀಫಾಲ್ಟ್ ಆಗಿ `1.2` ಬಳಸಲಾಗುತ್ತದೆ.
 
-### tls.version_max
+#### tls.version_max
 
 ಗರಿಷ್ಠ TLS ಆವೃತ್ತಿ, `1.0`, `1.1`, `1.2` ಅಥವಾ `1.3` ಗಳಲ್ಲಿ ಒಂದು.
 
@@ -392,13 +392,13 @@ OpenSSL ಹೆಸರುಗಳು, ಆಬ್ಜೆಕ್ಟ್ ಐಡೆಂಟಿ
 
 ಮೌಲ್ಯವು `tls.version_min` ಗಿಂತ ಕಡಿಮೆ ಇರಬಾರದು.
 
-### tls.cipher
+#### tls.cipher
 
 TLS 1.2 ಮತ್ತು ಅದಕ್ಕಿಂತ ಹಿಂದಿನ ಆವೃತ್ತಿಗಳಿಗೆ ಅನುಮತಿಸಲಾದ ಕೋಲನ್-ಬೇರ್ಪಡಿಸಿದ OpenSSL ಅಥವಾ IANA ಸೈಫರ್ ಸೂಟ್ ಹೆಸರುಗಳು, ಉದಾಹರಣೆಗೆ `ECDHE-ECDSA-AES256-GCM-SHA384` ಅಥವಾ `TLS-ECDHE-ECDSA-WITH-AES-256-GCM-SHA384`. ಪಟ್ಟಿಯ ಕ್ರಮವನ್ನು ನಿರ್ಲಕ್ಷಿಸಲಾಗುತ್ತದೆ.
 
 ಖಾಲಿಯಾಗಿದ್ದಾಗ ಡೀಫಾಲ್ಟ್ TLS ಸೈಫರ್ ಸೂಟ್‌ಗಳನ್ನು ಬಳಸಲಾಗುತ್ತದೆ.
 
-### tls.groups
+#### tls.groups
 
 ಕೋಲನ್-ಬೇರ್ಪಡಿಸಿದ TLS ಕೀ ವಿನಿಮಯ ಗುಂಪುಗಳು. ಪಟ್ಟಿಯ ಕ್ರಮವನ್ನು ನಿರ್ಲಕ್ಷಿಸಲಾಗುತ್ತದೆ.
 
@@ -406,7 +406,7 @@ TLS 1.2 ಮತ್ತು ಅದಕ್ಕಿಂತ ಹಿಂದಿನ ಆವೃತ
 
 ಖಾಲಿಯಾಗಿದ್ದಾಗ ಡೀಫಾಲ್ಟ್ TLS ಗುಂಪುಗಳನ್ನು ಬಳಸಲಾಗುತ್ತದೆ.
 
-### tls.control_wrap
+#### tls.control_wrap
 
 OpenVPN ನಿಯಂತ್ರಣ ಚಾನಲ್ ರ‍್ಯಾಪಿಂಗ್.
 
@@ -414,29 +414,29 @@ OpenVPN `tls-auth`, `tls-crypt` ಮತ್ತು `tls-crypt-v2` ಗೆ ಸಮಾ�
 
 ಖಾಲಿಯಾಗಿದ್ದರೆ ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಲಾಗಿದೆ.
 
-### tls.control_wrap.type
+#### tls.control_wrap.type
 
 ನಿಯಂತ್ರಣ ಚಾನಲ್ ರ‍್ಯಾಪಿಂಗ್ ಪ್ರಕಾರ, `tls_auth`, `tls_crypt` ಅಥವಾ `tls_crypt_v2` ಗಳಲ್ಲಿ ಒಂದು.
 
-### tls.control_wrap.key
+#### tls.control_wrap.key
 
 ನಿಯಂತ್ರಣ ಚಾನಲ್ ರ‍್ಯಾಪಿಂಗ್ ಕೀ ವಿಷಯ.
 
 `tls.control_wrap.key_path` ಜೊತೆಗೆ ಸಂಘರ್ಷಿಸುತ್ತದೆ.
 
-### tls.control_wrap.key_path
+#### tls.control_wrap.key_path
 
 ನಿಯಂತ್ರಣ ಚಾನಲ್ ರ‍್ಯಾಪಿಂಗ್ ಕೀ ಮಾರ್ಗ.
 
 `tls.control_wrap.key` ಜೊತೆಗೆ ಸಂಘರ್ಷಿಸುತ್ತದೆ.
 
-### tls.control_wrap.direction
+#### tls.control_wrap.direction
 
 `tls-auth` ಕೀ ದಿಕ್ಕು, `server` ಅಥವಾ `client` ಗಳಲ್ಲಿ ಒಂದು.
 
 `tls.control_wrap.type` ಎಂಬುದು `tls_auth` ಆದಾಗ ಮಾತ್ರ ಲಭ್ಯವಿದೆ. ಖಾಲಿಯಾಗಿದ್ದರೆ ಕೀಯನ್ನು ದ್ವಿಮುಖವಾಗಿ ಬಳಸಲಾಗುತ್ತದೆ.
 
-### cipher
+#### cipher
 
 `static_key` ಮೋಡ್‌ನಲ್ಲಿ ಬಳಸುವ ಡೇಟಾ-ಚಾನಲ್ ಸೈಫರ್.
 
@@ -444,7 +444,7 @@ OpenVPN `tls-auth`, `tls-crypt` ಮತ್ತು `tls-crypt-v2` ಗೆ ಸಮಾ�
 
 `static_key` ಮೋಡ್‌ನಲ್ಲಿ ಮಾತ್ರ ಲಭ್ಯವಿದೆ.
 
-### data_ciphers
+#### data_ciphers
 
 ಅನುಮತಿಸಲಾದ OpenVPN ಡೇಟಾ ಚಾನಲ್ ಸೈಫರ್‌ಗಳು.
 
@@ -454,7 +454,7 @@ TLS ಮೋಡ್‌ನಲ್ಲಿ ಮಾತ್ರ ಲಭ್ಯವಿದೆ.
 
 AES-GCM ಕುಟುಂಬವು `AES-192-GCM` ಅನ್ನು ಒಳಗೊಂಡಿದೆ. ಉಳಿಸಿಕೊಂಡಿರುವ ಸೈಫರ್‌ಗಳಲ್ಲಿ AES, ARIA, Camellia, DES, Blowfish ಮತ್ತು CAST5 ನ CBC, CFB ಮತ್ತು OFB ರೂಪಗಳು, SEED ಮತ್ತು SM4 ನ CBC, CFB ಮತ್ತು OFB ರೂಪಗಳು ಮತ್ತು `NONE` ಸೇರಿವೆ. CFB ಮತ್ತು OFB TLS ಮೋಡ್‌ನಲ್ಲಿ ಮಾತ್ರ ಲಭ್ಯವಿದೆ.
 
-### data_ciphers_fallback
+#### data_ciphers_fallback
 
 ಸೈಫರ್ ನೆಗೋಶಿಯೇಶನ್ ಬೆಂಬಲಿಸದ ಪೀರ್‌ಗಳಿಗಾಗಿ ಡೇಟಾ ಚಾನಲ್ ಸೈಫರ್.
 
@@ -462,25 +462,25 @@ AES-GCM ಕುಟುಂಬವು `AES-192-GCM` ಅನ್ನು ಒಳಗೊಂ�
 
 TLS ಮೋಡ್‌ನಲ್ಲಿ ಮಾತ್ರ ಲಭ್ಯವಿದೆ.
 
-### auth
+#### auth
 
 OpenVPN ಡೇಟಾ ಚಾನಲ್ ದೃಢೀಕರಣ ಡೈಜೆಸ್ಟ್.
 
 ಡೀಫಾಲ್ಟ್ ಆಗಿ `SHA1` ಬಳಸಲಾಗುತ್ತದೆ. ಇದು AEAD ಅಲ್ಲದ ಡೇಟಾ ಸೈಫರ್‌ಗಳು ಮತ್ತು `tls_auth` ಗೆ ಮಾತ್ರ ಅನ್ವಯಿಸುತ್ತದೆ.
 
-### mss_fix
+#### mss_fix
 
 ಸುರಂಗದ ಮೂಲಕ ಕಳುಹಿಸಲಾದ TCP ಸಂಪರ್ಕಗಳ MSS ಅನ್ನು ಕ್ಲ್ಯಾಂಪ್ ಮಾಡಲು ಬಳಸುವ ಗರಿಷ್ಠ OpenVPN UDP ಪ್ಯಾಕೆಟ್ ಗಾತ್ರ.
 
 ಖಾಲಿಯಾಗಿದ್ದಾಗ, ಅಪ್‌ಸ್ಟ್ರೀಮ್ OpenVPN ಡೀಫಾಲ್ಟ್ ಬಳಸಲಾಗುತ್ತದೆ: ಕಾನ್ಫಿಗರ್ ಮಾಡಿದಾಗ `fragment`, ಇಲ್ಲದಿದ್ದರೆ ಡೀಫಾಲ್ಟ್ ಸುರಂಗ MTU ಗಾಗಿ `1492` ಅಥವಾ ಕಾನ್ಫಿಗರ್ ಮಾಡಿದ ಸುರಂಗ MTU.
 
-### mss_fix_disabled
+#### mss_fix_disabled
 
 ಡೀಫಾಲ್ಟ್ ಕ್ಲ್ಯಾಂಪ್ ಸೇರಿದಂತೆ MSS ಕ್ಲ್ಯಾಂಪಿಂಗ್ ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಿ.
 
 `mss_fix` ಮತ್ತು `mss_fix_mode` ಜೊತೆಗೆ ಸಂಘರ್ಷಿಸುತ್ತದೆ.
 
-### mss_fix_mode
+#### mss_fix_mode
 
 ಸ್ಪಷ್ಟವಾದ `mss_fix` ಗಾಗಿ OpenVPN MSS ಲೆಕ್ಕಾಚಾರ ಮೋಡ್, `mtu` ಅಥವಾ `fixed` ಗಳಲ್ಲಿ ಒಂದು.
 
@@ -488,7 +488,7 @@ OpenVPN ಡೇಟಾ ಚಾನಲ್ ದೃಢೀಕರಣ ಡೈಜೆಸ್ಟ
 
 `mss_fix` ಅಗತ್ಯವಿದೆ.
 
-### fragment
+#### fragment
 
 OpenVPN ಡೇಟಾ ಚಾನಲ್ ಫ್ರಾಗ್ಮೆಂಟೇಶನ್‌ಗಾಗಿ ಬಳಸುವ ಗರಿಷ್ಠ OpenVPN UDP ಪ್ಯಾಕೆಟ್ ಗಾತ್ರ.
 
@@ -496,29 +496,29 @@ OpenVPN ಡೇಟಾ ಚಾನಲ್ ಫ್ರಾಗ್ಮೆಂಟೇಶನ್�
 
 TCP ಟ್ರಾನ್ಸ್‌ಪೋರ್ಟ್ ಜೊತೆಗೆ ಸಂಘರ್ಷಿಸುತ್ತದೆ.
 
-### replay_window
+#### replay_window
 
 UDP ಡೇಟಾ-ಚಾನಲ್ ರೀಪ್ಲೇ ವಿಂಡೋ ಗಾತ್ರ. ಡೀಫಾಲ್ಟ್ ಆಗಿ `64` ಬಳಸಲಾಗುತ್ತದೆ. ಗರಿಷ್ಠ `65536` ಆಗಿದೆ.
 
-### replay_window_time
+#### replay_window_time
 
 UDP ಡೇಟಾ-ಚಾನಲ್ ರೀಪ್ಲೇ ವಿಂಡೋ ಅವಧಿ. ಡೀಫಾಲ್ಟ್ ಆಗಿ `15s` ಬಳಸಲಾಗುತ್ತದೆ ಮತ್ತು ಗರಿಷ್ಠ `10m` ಆಗಿದೆ.
 
 ಮೌಲ್ಯವು ಪೂರ್ಣ ಸೆಕೆಂಡುಗಳನ್ನು ಬಳಸಬೇಕು.
 
-### compression
+#### compression
 
 OpenVPN `compress` ಫ್ರೇಮಿಂಗ್ ಮೋಡ್, `none`, `no`, `lz4`, `lz4-v2`, `stub`, `stub-v2`, `disabled` ಅಥವಾ `off` ಗಳಲ್ಲಿ ಒಂದು.
 
 ಡೀಫಾಲ್ಟ್ ಆಗಿ ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಲಾಗಿದೆ.
 
-### compression_lzo
+#### compression_lzo
 
 OpenVPN `comp-lzo` ಮೋಡ್, `none`, `no`, `yes`, `adaptive`, `asym`, `disabled` ಅಥವಾ `off` ಗಳಲ್ಲಿ ಒಂದು.
 
 ಡೀಫಾಲ್ಟ್ ಆಗಿ ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಲಾಗಿದೆ.
 
-### allow_compression
+#### allow_compression
 
 ಸರ್ವರ್ ಪುಶ್ ಮಾಡಿದ ಕಂಪ್ರೆಶನ್‌ಗಾಗಿ ನೀತಿ, `no`, `asym` ಅಥವಾ `yes` ಗಳಲ್ಲಿ ಒಂದು.
 
@@ -526,19 +526,19 @@ OpenVPN `comp-lzo` ಮೋಡ್, `none`, `no`, `yes`, `adaptive`, `asym`, `disab
 
 `no` ಗೆ ಹೊಂದಿಸಿದಾಗ `compression` ಅಥವಾ `compression_lzo` ಮೂಲಕ ಸಕ್ರಿಯಗೊಳಿಸಲಾದ ನಾನ್-ಸ್ಟಬ್ ಕಂಪ್ರೆಶನ್ ಜೊತೆಗೆ ಸಂಘರ್ಷಿಸುತ್ತದೆ.
 
-### route_no_pull
+#### route_no_pull
 
 ಸರ್ವರ್ ಪುಶ್ ಮಾಡಿದ ರೂಟ್‌ಗಳು, DNS ಮತ್ತು DHCP ಸೆಟ್ಟಿಂಗ್‌ಗಳು, ರೂಟ್ ಮೆಟ್ರಿಕ್‌ಗಳು, `redirect-gateway`, `redirect-private`, `block-ipv6` ಮತ್ತು `block-outside-dns` ಅನ್ನು ನಿರ್ಲಕ್ಷಿಸಿ.
 
 ಡೀಫಾಲ್ಟ್ ಆಗಿ ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಲಾಗಿದೆ.
 
-### pull_filters
+#### pull_filters
 
 ಸರ್ವರ್ ಪುಶ್ ಮಾಡಿದ ಆಯ್ಕೆಗಳಿಗಾಗಿ ಕ್ರಮಬದ್ಧ ಫಿಲ್ಟರ್‌ಗಳು.
 
 ಸಂಪೂರ್ಣ ಪುಶ್ ಮಾಡಿದ ಆಯ್ಕೆಯ ಕೇಸ್-ಸೆನ್ಸಿಟಿವ್ ಪೂರ್ವಪ್ರತ್ಯಯವಾಗಿರುವ `text` ಹೊಂದಿರುವ ಮೊದಲ ಫಿಲ್ಟರ್ ಅನ್ನು ಅನ್ವಯಿಸಲಾಗುತ್ತದೆ. ಯಾವುದೇ ಫಿಲ್ಟರ್‌ಗೆ ಹೊಂದಿಕೆಯಾಗದ ಆಯ್ಕೆಗಳನ್ನು ಸ್ವೀಕರಿಸಲಾಗುತ್ತದೆ.
 
-### pull_filters.action
+#### pull_filters.action
 
 **ಅಗತ್ಯವಿದೆ**
 
@@ -546,7 +546,7 @@ OpenVPN `comp-lzo` ಮೋಡ್, `none`, `no`, `yes`, `adaptive`, `asym`, `disab
 
 `accept` ಆಯ್ಕೆಯನ್ನು ಅನ್ವಯಿಸುತ್ತದೆ, `ignore` ಅದನ್ನು ತಿರಸ್ಕರಿಸುತ್ತದೆ ಮತ್ತು `reject` ಸಂಪರ್ಕವನ್ನು ಕೊನೆಗೊಳಿಸುತ್ತದೆ.
 
-### pull_filters.text
+#### pull_filters.text
 
 **ಅಗತ್ಯವಿದೆ**
 
@@ -554,31 +554,31 @@ OpenVPN `comp-lzo` ಮೋಡ್, `none`, `no`, `yes`, `adaptive`, `asym`, `disab
 
 ಉದಾಹರಣೆಗೆ, `route ` ಎಂಬುದು `route-gateway` ಅನ್ನು ಹೊಂದಿಸದೆಯೇ ಪುಶ್ ಮಾಡಿದ IPv4 ರೂಟ್ ಆಯ್ಕೆಗಳನ್ನು ಹೊಂದಿಸುತ್ತದೆ.
 
-### routes
+#### routes
 
 ಈ OpenVPN ಎಂಡ್‌ಪಾಯಿಂಟ್‌ಗಾಗಿ sing-box ರೂಟಿಂಗ್ ಆದ್ಯತೆ ನೀಡುವ IPv4 ಮತ್ತು IPv6 ಪೂರ್ವಪ್ರತ್ಯಯಗಳು.
 
 ಸರ್ವರ್‌ನಿಂದ ಸ್ವೀಕರಿಸಿದ ರೂಟ್‌ಗಳ ಜೊತೆಗೆ ಈ ರೂಟ್‌ಗಳನ್ನು ಬಳಸಲಾಗುತ್ತದೆ.
 
-### route_gateway
+#### route_gateway
 
 OpenVPN ಎಂಡ್‌ಪಾಯಿಂಟ್ ಮೂಲಕ ರೂಟ್‌ಗಳಿಗಾಗಿ IPv4 ಗೇಟ್‌ವೇ.
 
 ಖಾಲಿಯಾಗಿದ್ದಾಗ, ಸರ್ವರ್‌ನಿಂದ ಸ್ವೀಕರಿಸಿದ VPN ಗೇಟ್‌ವೇ ಬಳಸಲಾಗುತ್ತದೆ.
 
-### route_metric
+#### route_metric
 
 OpenVPN ಎಂಡ್‌ಪಾಯಿಂಟ್ ಮೂಲಕ ರೂಟ್‌ಗಳಿಗಾಗಿ ಡೀಫಾಲ್ಟ್ ಮೆಟ್ರಿಕ್.
 
 `0` ಆದಾಗ ಪ್ಲಾಟ್‌ಫಾರ್ಮ್ ಡೀಫಾಲ್ಟ್ ಬಳಸಲಾಗುತ್ತದೆ.
 
-### redirect_gateway
+#### redirect_gateway
 
 sing-box ರೂಟಿಂಗ್‌ನಲ್ಲಿ ಎಲ್ಲಾ IPv4 ಗಮ್ಯಸ್ಥಾನಗಳಿಗೆ OpenVPN ಎಂಡ್‌ಪಾಯಿಂಟ್‌ಗೆ ಆದ್ಯತೆ ನೀಡಿ.
 
 ಡೀಫಾಲ್ಟ್ ಆಗಿ ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಲಾಗಿದೆ.
 
-### redirect_gateway_flags
+#### redirect_gateway_flags
 
 OpenVPN `redirect-gateway` ಫ್ಲ್ಯಾಗ್‌ಗಳು.
 
@@ -586,19 +586,19 @@ OpenVPN `redirect-gateway` ಫ್ಲ್ಯಾಗ್‌ಗಳು.
 
 ಡೀಫಾಲ್ಟ್ ಆಗಿ ಖಾಲಿಯಾಗಿರುತ್ತದೆ.
 
-### redirect_private
+#### redirect_private
 
 ಡೀಫಾಲ್ಟ್-ರೂಟ್ ಆದ್ಯತೆಯನ್ನು ಸೇರಿಸದೆಯೇ `redirect_gateway_flags` ಅನ್ನು ಸ್ವೀಕರಿಸಿ.
 
 ಡೀಫಾಲ್ಟ್ ಆಗಿ ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಲಾಗಿದೆ.
 
-### block_ipv6
+#### block_ipv6
 
 IPv6 ಟ್ರಾಫಿಕ್ ಅನ್ನು VPN ಮೂಲಕ ಕಳುಹಿಸುವ ಬದಲು ಸ್ಥಳೀಯವಾಗಿ ತಿರಸ್ಕರಿಸಿ.
 
 ಡೀಫಾಲ್ಟ್ ಆಗಿ ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಲಾಗಿದೆ.
 
-### ping_interval
+#### ping_interval
 
 ಸರ್ವರ್‌ಗೆ ಯಾವುದೇ ಪ್ಯಾಕೆಟ್ ಕಳುಹಿಸದಿದ್ದಾಗ ಕ್ಲೈಂಟ್ ಡೇಟಾ-ಚಾನಲ್ ಪಿಂಗ್ ಕಳುಹಿಸುವ ಮಧ್ಯಂತರ.
 
@@ -608,7 +608,7 @@ IPv6 ಟ್ರಾಫಿಕ್ ಅನ್ನು VPN ಮೂಲಕ ಕಳುಹಿ�
 
 ಡೀಫಾಲ್ಟ್ ಆಗಿ ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಲಾಗಿದೆ.
 
-### ping_restart
+#### ping_restart
 
 ಪ್ಯಾಕೆಟ್ ಸ್ವೀಕರಿಸದೆ ಈ ಸಮಯದ ನಂತರ ಕ್ಲೈಂಟ್ ಸರ್ವರ್‌ಗೆ ಮರುಸಂಪರ್ಕಿಸುತ್ತದೆ.
 
@@ -618,47 +618,47 @@ IPv6 ಟ್ರಾಫಿಕ್ ಅನ್ನು VPN ಮೂಲಕ ಕಳುಹಿ�
 
 ಖಾಲಿಯಾಗಿದ್ದಾಗ, ಸರ್ವರ್ ಮತ್ತೊಂದು ಮೌಲ್ಯವನ್ನು ಪುಶ್ ಮಾಡುವವರೆಗೆ ಪುಲ್ ಸಕ್ರಿಯಗೊಳಿಸಿದ UDP ಸಂಪರ್ಕಗಳಿಗೆ `120s` ಬಳಸಲಾಗುತ್ತದೆ. TCP ಗಾಗಿ ಯಾವುದೇ ಡೀಫಾಲ್ಟ್ ಸ್ವೀಕಾರ ಟೈಮ್‌ಔಟ್ ಬಳಸಲಾಗುವುದಿಲ್ಲ.
 
-### ping_restart_disabled
+#### ping_restart_disabled
 
 ಆರಂಭಿಕ `120s` UDP ಪುಲ್ ಟೈಮ್‌ಔಟ್ ಮತ್ತು ಸ್ಥಳೀಯವಾಗಿ ಕಾನ್ಫಿಗರ್ ಮಾಡಲಾದ ಯಾವುದೇ ಪಿಂಗ್ ರೀಸ್ಟಾರ್ಟ್ ಟೈಮ್‌ಔಟ್ ಅನ್ನು ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಿ.
 
 `ping_restart` ಜೊತೆಗೆ ಸಂಘರ್ಷಿಸುತ್ತದೆ.
 
-### renegotiate_interval
+#### renegotiate_interval
 
 OpenVPN TLS ಮರು-ನೆಗೋಶಿಯೇಶನ್ ಮಧ್ಯಂತರ.
 
 ಖಾಲಿಯಾಗಿದ್ದಾಗ, OpenVPN ಡೀಫಾಲ್ಟ್ `1h` ಬಳಸಲಾಗುತ್ತದೆ.
 
-### renegotiate_disabled
+#### renegotiate_disabled
 
 ಡೀಫಾಲ್ಟ್ ಮಧ್ಯಂತರ ಸೇರಿದಂತೆ ಸಮಯ-ಆಧಾರಿತ TLS ಮರು-ನೆಗೋಶಿಯೇಶನ್ ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಿ.
 
 `renegotiate_interval` ಜೊತೆಗೆ ಸಂಘರ್ಷಿಸುತ್ತದೆ.
 
-### renegotiate_bytes
+#### renegotiate_bytes
 
 ಇಷ್ಟು ಬೈಟ್‌ಗಳ ನಂತರ ಡೇಟಾ-ಚಾನಲ್ ಕೀಗಳನ್ನು ಮರು-ನೆಗೋಶಿಯೇಟ್ ಮಾಡಿ. `0` ಸೈಫರ್-ಅವಲಂಬಿತ OpenVPN ಡೀಫಾಲ್ಟ್ ಬಳಸುತ್ತದೆ.
 
-### renegotiate_packets
+#### renegotiate_packets
 
 ಇಷ್ಟು ಪ್ಯಾಕೆಟ್‌ಗಳ ನಂತರ ಡೇಟಾ-ಚಾನಲ್ ಕೀಗಳನ್ನು ಮರು-ನೆಗೋಶಿಯೇಟ್ ಮಾಡಿ. `0` ಸೈಫರ್-ಅವಲಂಬಿತ OpenVPN ಡೀಫಾಲ್ಟ್ ಬಳಸುತ್ತದೆ.
 
-### tls_timeout
+#### tls_timeout
 
 TLS ನಿಯಂತ್ರಣ ಪ್ಯಾಕೆಟ್‌ಗಳಿಗಾಗಿ ಆರಂಭಿಕ ಮರುಪ್ರಸರಣ ಟೈಮ್‌ಔಟ್. ಖಾಲಿಯಾಗಿದ್ದಾಗ OpenVPN ಡೀಫಾಲ್ಟ್ `2s` ಬಳಸಲಾಗುತ್ತದೆ.
 
-### handshake_window
+#### handshake_window
 
 ಆರಂಭಿಕ TLS ಹ್ಯಾಂಡ್‌ಶೇಕ್ ಮತ್ತು ಪ್ರತಿ ಮರು-ನೆಗೋಶಿಯೇಶನ್‌ಗೆ ಅನುಮತಿಸಲಾದ ಗರಿಷ್ಠ ಸಮಯ. ಖಾಲಿಯಾಗಿದ್ದಾಗ OpenVPN ಡೀಫಾಲ್ಟ್ `1m` ಬಳಸಲಾಗುತ್ತದೆ.
 
-### explicit_exit_notify
+#### explicit_exit_notify
 
 UDP ಸಂಪರ್ಕವನ್ನು ಮುಚ್ಚುವಾಗ ಕಳುಹಿಸಲಾದ OpenVPN ನಿರ್ಗಮನ ಅಧಿಸೂಚನೆಗಳ ಸಂಖ್ಯೆ.
 
 ಅಧಿಸೂಚನೆಗಳನ್ನು ಒಂದು ಸೆಕೆಂಡ್ ಅಂತರದಲ್ಲಿ ಕಳುಹಿಸಲಾಗುತ್ತದೆ. `0` ಆದಾಗ ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಲಾಗಿದೆ.
 
-### system
+#### system
 
 ಸಿಸ್ಟಮ್ ಇಂಟರ್‌ಫೇಸ್ ಬಳಸಿ.
 
@@ -666,32 +666,32 @@ UDP ಸಂಪರ್ಕವನ್ನು ಮುಚ್ಚುವಾಗ ಕಳುಹ�
 
 ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಿದರೆ, sing-box ಆಂತರಿಕ ನೆಟ್‌ವರ್ಕ್ ಸ್ಟ್ಯಾಕ್ ಅನ್ನು ಬಳಸುತ್ತದೆ.
 
-### name
+#### name
 
 ಸಿಸ್ಟಮ್ ಇಂಟರ್‌ಫೇಸ್‌ಗಾಗಿ ಕಸ್ಟಮ್ ಇಂಟರ್‌ಫೇಸ್ ಹೆಸರು.
 
 ಡೀಫಾಲ್ಟ್ ಆಗಿ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ರಚಿಸಲಾದ `ovpn` ಇಂಟರ್‌ಫೇಸ್ ಹೆಸರನ್ನು ಬಳಸಲಾಗುತ್ತದೆ.
 
-### mtu
+#### mtu
 
 OpenVPN ಇಂಟರ್‌ಫೇಸ್ MTU.
 
 ಖಾಲಿಯಾಗಿದ್ದಾಗ, ಸರ್ವರ್-ಪುಶ್ ಮಾಡಿದ MTU ಸ್ವೀಕರಿಸುವವರೆಗೆ `1500` ಬಳಸಲಾಗುತ್ತದೆ.
 
-### on_demand
+#### on_demand
 
 <Callout type="info" title="sing-box 1.15.0 ರಿಂದ" />
 
 ಅಗತ್ಯವಿದ್ದಾಗ ಎಂಡ್‌ಪಾಯಿಂಟ್ ಅನ್ನು ಸಂಪರ್ಕ ಕಡಿತಗೊಳಿಸಲು ಅನುಮತಿಸಿ.
 
-## UDP NAT ಕ್ಷೇತ್ರಗಳು [#udp-nat-fields]
+### UDP NAT ಕ್ಷೇತ್ರಗಳು [#udp-nat-fields]
 
 ವಿವರಗಳಿಗಾಗಿ [UDP NAT ಕ್ಷೇತ್ರಗಳು](/configuration/shared/udp-nat/) ನೋಡಿ.
 
-## ಡಯಲ್ ಕ್ಷೇತ್ರಗಳು [#dial-fields]
+### ಡಯಲ್ ಕ್ಷೇತ್ರಗಳು [#dial-fields]
 
 ವಿವರಗಳಿಗಾಗಿ [ಡಯಲ್ ಕ್ಷೇತ್ರಗಳು](/configuration/shared/dial/) ನೋಡಿ.
 
-## ಸಂವಾದಾತ್ಮಕ ದೃಢೀಕರಣ [#interactive-authentication]
+### ಸಂವಾದಾತ್ಮಕ ದೃಢೀಕರಣ [#interactive-authentication]
 
 ಎಂಡ್‌ಪಾಯಿಂಟ್ ಅನ್ನು ದೃಢೀಕರಿಸಲು ಮತ್ತು ನಿರ್ವಹಿಸಲು sing-box ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ ಅಥವಾ ಯಾವುದೇ sing-box ಗ್ರಾಫಿಕಲ್ ಕ್ಲೈಂಟ್‌ನಲ್ಲಿ `ಪರಿಕರಗಳು` > `ಎಂಡ್‌ಪಾಯಿಂಟ್‌ಗಳು` ಬಳಸಿ.

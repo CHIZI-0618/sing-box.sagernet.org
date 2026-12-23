@@ -8,6 +8,7 @@ title: Muutosloki
 * Lisätty Tailscale-päätepisteelle mukautetut DERP-asetukset ja erilliset yhteydenmuodostajan asetukset **2**
 * Lisätty käyttäjäkohtainen reittien valtuutus MASQUE-palvelimelle **3**
 * Lisätty F5 SAML -todennuksen tuki OpenConnectille **4**
+* Päivitetty MASQUE-asiakkaan ja Tailcatin asetukset **5**
 * Korjauksia ja parannuksia
 
 **1**:
@@ -29,6 +30,12 @@ WireGuard-vertaissolmujen asetus `allowed_ips` on vanhentunut, ja se poistetaan 
 **4**:
 
 Päätepiste [OpenConnect-asiakas](/configuration/endpoint/openconnect/#external_auth_disabled) tukee nyt F5 VPN -palvelimien SAML-todennusta sing-boxin graafisten asiakkaiden ja `sing-box api` -komennon kautta.
+
+**5**:
+
+Kohdan [MASQUE-asiakas](/configuration/endpoint/masque-client/) kenttä `capsule_include_context_id` on korvattu kentällä [`disable_capsule_context_id`](/configuration/endpoint/masque-client/#disable_capsule_context_id).
+
+[Tailcatin](/configuration/inbound/tailcat/#derp_servers) `derp_servers` käyttää nyt kenttiä `server`, `server_port` ja `tls` kenttien `host`, `derp_port` ja `cert_name` sijaan. `ipv4` ja `ipv6` on poistettu.
 
 #### 1.14.11
 
@@ -300,7 +307,7 @@ DERP-palvelu voi tarkistaa Tailcat-asiakkaat uusilla asetuksilla `verify_client_
 
 Versiosta 1.15.0 lähtien sing-tun käyttää omaa TCP/IP-pinoaan. Sen huippusuorituskyky ja energiatehokkuus ovat selvästi paremmat ja muistinkäyttö huomattavasti vähäisempää kuin missään aiemmassa toteutuksessa. Ota uusi pino käyttöön poistamalla `stack`-asetus.
 
-Asetus `stack` on vanhentunut, ja se poistetaan sing-boxin versiossa 1.17.0. Katso [siirtymisohjeet](/migration/#siirry-uuteen-tun-pinoon-migrate-tun-stack).
+Asetus `stack` on vanhentunut, ja se poistetaan sing-boxin versiossa 1.17.0. Katso [siirtymisohjeet](/migration/#migrate-tun-stack).
 
 #### 1.15.0-alpha.1
 
@@ -383,7 +390,7 @@ Tärkeimmät muutokset version 1.13 jälkeen
 
 Applen alustojen asiakasohjelmat siirrettiin uudelle Apple-kehittäjätilille. iOS- ja tvOS-asiakasohjelmat ovat jälleen saatavilla App Storesta nimellä sing-box MT. Aiemman App Store -version (sing-box VT) käyttäjien on asennettava uusi appi.
 
-Käyttöoikeusrajoitusten vuoksi SFM ei ole enää saatavilla macOS:n App Storesta. Käytä [erillisversiota](/clients/apple/#lataa-macosn-erillinen-versio-download-macos-standalone-version). Aiemman apin profiilit ja asetukset eivät siirry siihen automaattisesti. Katso [siirtymisohjeet](/migration/#siirrä-macosn-erillisen-asiakasohjelman-tiedot-migrate-the-macos-standalone-client-data).
+Käyttöoikeusrajoitusten vuoksi SFM ei ole enää saatavilla macOS:n App Storesta. Käytä [erillisversiota](/clients/apple/#download-macos-standalone-version). Aiemman apin profiilit ja asetukset eivät siirry siihen automaattisesti. Katso [siirtymisohjeet](/migration/#migrate-the-macos-standalone-client-data).
 
 **2**:
 
@@ -415,7 +422,7 @@ Tyyppi [`unshare`](/configuration/network-namespace/unshare/) luo nimiavaruuden 
 
 **7**:
 
-Uusi [sing-boxin API-palvelu](/configuration/service/api/) on gRPC-palvelin, jolla voi seurata ja ohjata käynnissä olevaa sing-box-instanssia. Se tarjoaa saman rajapinnan, jota graafiset asiakasohjelmat käyttävät paikallisesti. Sen kautta voi seurata palvelun tilaa, lokeja ja yhteyksiä, hallita lähtevien yhteyksien ryhmiä (valinta ja URL-testit) ja Clash-tilaa sekä käyttää työkaluja, kuten verkon laatutestejä, STUN-testejä ja Tailscale-toimintoja. Asetuksella [`dashboard`](/configuration/service/api/#dashboard) palvelin voi myös ladata ja päivittää [sing-box-dashboard](/configuration/service/api/#dashboard)-sovelluksen ja tarjota sen suoraan oman kuunteluporttinsa kautta.
+Uusi [sing-boxin API-palvelu](/configuration/service/api/) on gRPC-palvelin, jolla voi seurata ja ohjata käynnissä olevaa sing-box-instanssia. Se tarjoaa saman rajapinnan, jota graafiset asiakasohjelmat käyttävät paikallisesti. Sen kautta voi seurata palvelun tilaa, lokeja ja yhteyksiä, hallita lähtevien yhteyksien ryhmiä (valinta ja URL-testit) ja Clash-tilaa sekä käyttää työkaluja, kuten verkon laatutestejä, STUN-testejä ja Tailscale-toimintoja. Asetuksella [`dashboard`](/configuration/service/api/#dashboard) palvelin voi myös ladata ja päivittää [sing-box-dashboard](https://github.com/SagerNet/sing-box-dashboard)-sovelluksen ja tarjota sen suoraan oman kuunteluporttinsa kautta.
 
 Graafisilla asiakasohjelmilla voi etäohjata sing-box-instansseja, joissa API-palvelu on käynnissä. [sing-box Dashboard](https://github.com/SagerNet/sing-box-dashboard) on API-palvelun uusi verkkoasiakas, jonka käyttökokemus on lähes sama kuin graafisten asiakasohjelmien. Julkinen versio on käytettävissä osoitteessa <http://sing-box-dashboard.sagernet.org> (lyhytosoite dash.sing-box.app).
 
@@ -443,11 +450,11 @@ Vastauksen vertailukentillä ([`response_rcode`](/configuration/dns/rule/#respon
 
 Toiminto `evaluate` voi antaa kullekin vastaukselle `tag`-tunnisteen. Näin useita arvioituja vastauksia voidaan säilyttää yhtä aikaa ja niistä voidaan valita haluttu tunnisteellisten `match_response`-sääntöjen avulla. Uusi [`race`](/configuration/dns/rule_action/#race)-kenttä mahdollistaa vastauksesta riippuvien sääntöjen rinnakkaisen tarkistuksen. Ensimmäinen täsmäävä sääntö tulee voimaan, ja loput kyselyt perutaan. Asetuksella `speculative` voidaan aloittaa `evaluate`- ja `route`-kyselyt jo ennen kuin rinnakkaisten sääntöjen tulokset ovat selvillä.
 
-Tämän myötä DNS-sääntöjen vanhat osoitesuodatinkentät (`ip_cidr` ja `ip_is_private` ilman `match_response`-kenttää), vanha DNS-säännön toimintoasetus `strategy` ja vanha DNS-sääntöehto `rule_set_ip_cidr_accept_empty` ovat vanhentuneet. Kaikki kolme poistetaan sing-boxin versiossa 1.16.0. Katso [siirtymisohjeet](/migration/#siirrä-osoitesuodatuskentät-vastaustäsmäytykseen-migrate-address-filter-fields-to-response-matching).
+Tämän myötä DNS-sääntöjen vanhat osoitesuodatinkentät (`ip_cidr` ja `ip_is_private` ilman `match_response`-kenttää), vanha DNS-säännön toimintoasetus `strategy` ja vanha DNS-sääntöehto `rule_set_ip_cidr_accept_empty` ovat vanhentuneet. Kaikki kolme poistetaan sing-boxin versiossa 1.16.0. Katso [siirtymisohjeet](/migration/#migrate-address-filter-fields-to-response-matching).
 
 **13**:
 
-DNS-sääntöjen `ip_version` ja `query_type` sekä viitattujen sääntöjoukkojen `query_type` vaikuttavat nyt aina, kun DNS-sääntöjä arvioidaan. Tämä koskee myös sisäisiä nimihakuja, joita ei kohdisteta tietylle DNS-palvelimelle (esimerkiksi reitityssäännön `resolve`-toimintoa, jolle ei ole määritetty `server`-kenttää). Näitä kenttiä ei enää voi käyttää samassa DNS-määrityksessä kohdassa **12** vanhentuneiksi merkittyjen DNS-kenttien kanssa. Tällaiset määritykset hylätään käynnistyksen yhteydessä. Katso [siirtymisohjeet](/migration/#kenttien-ip_version-ja-query_type-toimintamuutokset-dns-säännöissä-ip_version-and-query_type-behavior-changes-in-dns-rules).
+DNS-sääntöjen `ip_version` ja `query_type` sekä viitattujen sääntöjoukkojen `query_type` vaikuttavat nyt aina, kun DNS-sääntöjä arvioidaan. Tämä koskee myös sisäisiä nimihakuja, joita ei kohdisteta tietylle DNS-palvelimelle (esimerkiksi reitityssäännön `resolve`-toimintoa, jolle ei ole määritetty `server`-kenttää). Näitä kenttiä ei enää voi käyttää samassa DNS-määrityksessä kohdassa **12** vanhentuneiksi merkittyjen DNS-kenttien kanssa. Tällaiset määritykset hylätään käynnistyksen yhteydessä. Katso [siirtymisohjeet](/migration/#ip_version-and-query_type-behavior-changes-in-dns-rules).
 
 **14**:
 
@@ -457,7 +464,7 @@ Sääntöjoukkojen täsmäytystä on aina kuvattu yhdistetyksi täsmäytykseksi,
 
 Optimistinen DNS-välimuisti palauttaa vanhentuneen vastauksen heti ja päivittää sen taustalla. Tämä lyhentää toistuvien kyselyjen pisimpiä vasteaikoja. Toiminto otetaan käyttöön DNS-asetuksella [`optimistic`](/configuration/dns/#optimistic). Välimuistin voi säilyttää uudelleenkäynnistysten välillä välimuistitiedoston uudella [`store_dns`](/configuration/experimental/cache-file/#store_dns)-asetuksella. DNS-sääntöjen toiminnoissa ja reitityssäännön `resolve`-toiminnossa voi myös käyttää kyselykohtaista [`disable_optimistic_cache`](/configuration/dns/rule_action/#disable_optimistic_cache)-kenttää.
 
-DNS-asetus `independent_cache` ja välimuistitiedoston asetus `store_rdrc` (jonka korvaa `store_dns`) ovat nyt vanhentuneet. Molemmat poistetaan sing-boxin versiossa 1.16.0. Katso [siirtymisohjeet](/migration/#siirrä-riippumaton-dns-välimuisti-migrate-independent-dns-cache).
+DNS-asetus `independent_cache` ja välimuistitiedoston asetus `store_rdrc` (jonka korvaa `store_dns`) ovat nyt vanhentuneet. Molemmat poistetaan sing-boxin versiossa 1.16.0. Katso [siirtymisohjeet](/migration/#migrate-independent-dns-cache).
 
 **16**:
 
@@ -503,7 +510,7 @@ Hysteria v1:n säätökentät `recv_window_conn`, `recv_window`, `recv_window_cl
 
 **24**:
 
-Suoraan TLS-määritykseen kirjoitetut ACME-asetukset ovat vanhentuneet. Ne korvaa [varmenteiden tarjoajajärjestelmä](/configuration/shared/certificate-provider/), johon viitataan uudella TLS-kentällä [`certificate_provider`](/configuration/shared/tls/#certificate_provider). [ACME](/configuration/shared/certificate-provider/acme/)-palveluntarjoajalle on lisätty asetukset `account_key`, `key_type`, `profile` (myös IP-osoitevarmenteille) ja `http_client`. [DNS-01-haasteen](/configuration/shared/dns01_challenge/) tarjoajille on lisätty asetukset `ttl`, `propagation_delay`, `propagation_timeout`, `resolvers` ja `override_domain`. Katso [siirtymisohjeet](/migration/#siirrä-sisäinen-acme-varmenteen-tarjoajaan-migrate-inline-acme-to-certificate-provider).
+Suoraan TLS-määritykseen kirjoitetut ACME-asetukset ovat vanhentuneet. Ne korvaa [varmenteiden tarjoajajärjestelmä](/configuration/shared/certificate-provider/), johon viitataan uudella TLS-kentällä [`certificate_provider`](/configuration/shared/tls/#certificate_provider). [ACME](/configuration/shared/certificate-provider/acme/)-palveluntarjoajalle on lisätty asetukset `account_key`, `key_type`, `profile` (myös IP-osoitevarmenteille) ja `http_client`. [DNS-01-haasteen](/configuration/shared/dns01_challenge/) tarjoajille on lisätty asetukset `ttl`, `propagation_delay`, `propagation_timeout`, `resolvers` ja `override_domain`. Katso [siirtymisohjeet](/migration/#migrate-inline-acme-to-certificate-provider).
 
 **25**:
 
@@ -572,7 +579,7 @@ Ylläpitoon liittyvien vaikeuksien vuoksi sing-boxin version 1.14.0 kääntämis
 
 **1**:
 
-Profiilit ja asetukset eivät siirry automaattisesti macOS:n erillisversioon. Katso [siirtymisohjeet](/migration/#siirrä-macosn-erillisen-asiakasohjelman-tiedot-migrate-the-macos-standalone-client-data).
+Profiilit ja asetukset eivät siirry automaattisesti macOS:n erillisversioon. Katso [siirtymisohjeet](/migration/#migrate-the-macos-standalone-client-data).
 
 #### 1.14.0-rc.1
 
@@ -912,7 +919,7 @@ Applen alustojen ja Androidin graafisilla asiakasohjelmilla voi nyt etäohjata s
 
 **1**:
 
-Versiossa `1.14.0-alpha.13` lisätty [Tailscale](/configuration/endpoint/tailscale/)-päätepisteiden `control_http_client`-kenttä on poistettu, eikä [yhteydenmuodostuskenttiä](/configuration/endpoint/tailscale/#dial-kentät-dial-fields) enää pidetä vanhentuneina.
+Versiossa `1.14.0-alpha.13` lisätty [Tailscale](/configuration/endpoint/tailscale/)-päätepisteiden `control_http_client`-kenttä on poistettu, eikä [yhteydenmuodostuskenttiä](/configuration/endpoint/tailscale/#dial-fields) enää pidetä vanhentuneina.
 
 #### 1.13.12
 
@@ -1071,7 +1078,7 @@ Lisätty lähteviin TLS-yhteyksiin kentät [`spoof`](/configuration/shared/tls/#
 
 Optimistinen DNS-välimuisti palauttaa vanhentuneen vastauksen heti ja päivittää sen taustalla. Tämä lyhentää toistuvien kyselyjen pisimpiä vasteaikoja. Toiminto otetaan käyttöön DNS-asetuksella [`optimistic`](/configuration/dns/#optimistic). Välimuistin voi säilyttää uudelleenkäynnistysten välillä välimuistitiedoston uudella [`store_dns`](/configuration/experimental/cache-file/#store_dns)-asetuksella. DNS-sääntöjen toiminnoissa ja reitityssäännön `resolve`-toiminnossa voi myös käyttää kyselykohtaista [`disable_optimistic_cache`](/configuration/dns/rule_action/#disable_optimistic_cache)-kenttää.
 
-DNS-asetus `independent_cache` ja välimuistitiedoston asetus `store_rdrc` (jonka korvaa `store_dns`) ovat nyt vanhentuneet. Molemmat poistetaan sing-boxin versiossa 1.16.0. Katso [siirtymisohjeet](/migration/#siirrä-riippumaton-dns-välimuisti-migrate-independent-dns-cache).
+DNS-asetus `independent_cache` ja välimuistitiedoston asetus `store_rdrc` (jonka korvaa `store_dns`) ovat nyt vanhentuneet. Molemmat poistetaan sing-boxin versiossa 1.16.0. Katso [siirtymisohjeet](/migration/#migrate-independent-dns-cache).
 
 #### 1.14.0-alpha.10
 
@@ -1085,11 +1092,11 @@ DNS-asetus `independent_cache` ja välimuistitiedoston asetus `store_rdrc` (jonk
 
 Vastauksen vertailukentillä ([`response_rcode`](/configuration/dns/rule/#response_rcode), [`response_answer`](/configuration/dns/rule/#response_answer), [`response_ns`](/configuration/dns/rule/#response_ns) ja [`response_extra`](/configuration/dns/rule/#response_extra)) tarkistetaan arvioitu DNS-vastaus. Uusi [`match_response`](/configuration/dns/rule/#match_response)-kenttä määrää, käytetäänkö niitä. Kentät saavat arvonsa edeltävältä DNS-säännön [`evaluate`](/configuration/dns/rule_action/#evaluate)-toiminnolta. Arvioidun vastauksen voi myös palauttaa suoraan [`respond`](/configuration/dns/rule_action/#respond)-toiminnolla.
 
-Tämän myötä DNS-sääntöjen vanhat osoitesuodatinkentät (`ip_cidr` ja `ip_is_private` ilman `match_response`-kenttää), vanha DNS-säännön toimintoasetus `strategy` ja vanha DNS-sääntöehto `rule_set_ip_cidr_accept_empty` ovat vanhentuneet. Kaikki kolme poistetaan sing-boxin versiossa 1.16.0. Katso [siirtymisohjeet](/migration/#siirrä-osoitesuodatuskentät-vastaustäsmäytykseen-migrate-address-filter-fields-to-response-matching).
+Tämän myötä DNS-sääntöjen vanhat osoitesuodatinkentät (`ip_cidr` ja `ip_is_private` ilman `match_response`-kenttää), vanha DNS-säännön toimintoasetus `strategy` ja vanha DNS-sääntöehto `rule_set_ip_cidr_accept_empty` ovat vanhentuneet. Kaikki kolme poistetaan sing-boxin versiossa 1.16.0. Katso [siirtymisohjeet](/migration/#migrate-address-filter-fields-to-response-matching).
 
 **2**:
 
-DNS-sääntöjen `ip_version` ja `query_type` sekä viitattujen sääntöjoukkojen `query_type` vaikuttavat nyt aina, kun DNS-sääntöjä arvioidaan. Tämä koskee myös sisäisiä nimihakuja, joita ei kohdisteta tietylle DNS-palvelimelle (esimerkiksi reitityssäännön `resolve`-toimintoa, jolle ei ole määritetty `server`-kenttää). Näitä kenttiä ei enää voi käyttää samassa DNS-määrityksessä kohdassa **1** vanhentuneiksi merkittyjen DNS-kenttien kanssa. Tällaiset määritykset hylätään käynnistyksen yhteydessä. Katso [siirtymisohjeet](/migration/#kenttien-ip_version-ja-query_type-toimintamuutokset-dns-säännöissä-ip_version-and-query_type-behavior-changes-in-dns-rules).
+DNS-sääntöjen `ip_version` ja `query_type` sekä viitattujen sääntöjoukkojen `query_type` vaikuttavat nyt aina, kun DNS-sääntöjä arvioidaan. Tämä koskee myös sisäisiä nimihakuja, joita ei kohdisteta tietylle DNS-palvelimelle (esimerkiksi reitityssäännön `resolve`-toimintoa, jolle ei ole määritetty `server`-kenttää). Näitä kenttiä ei enää voi käyttää samassa DNS-määrityksessä kohdassa **1** vanhentuneiksi merkittyjen DNS-kenttien kanssa. Tällaiset määritykset hylätään käynnistyksen yhteydessä. Katso [siirtymisohjeet](/migration/#ip_version-and-query_type-behavior-changes-in-dns-rules).
 
 **3**:
 
@@ -1137,7 +1144,7 @@ Katso [saapuvat Hysteria2-yhteydet](/configuration/inbound/hysteria2/#bbr_profil
 
 **1**:
 
-Katso [varmenteen tarjoaja](/configuration/shared/certificate-provider/) ja [siirtymisohjeet](/migration/#siirrä-sisäinen-acme-varmenteen-tarjoajaan-migrate-inline-acme-to-certificate-provider).
+Katso [varmenteen tarjoaja](/configuration/shared/certificate-provider/) ja [siirtymisohjeet](/migration/#migrate-inline-acme-to-certificate-provider).
 
 **2**:
 
@@ -1801,7 +1808,7 @@ DNS-palvelinten toteutusta on uudistettu suorituskyvyn ja skaalautuvuuden parant
 
 Katso [DNS-palvelin](/configuration/dns/server/).
 
-Katso siirtymisohjeet kohdasta [Siirtyminen uusiin DNS-palvelinmuotoihin](/migration/#siirry-uusiin-dns-palvelinmuotoihin-migrate-to-new-dns-server-formats).
+Katso siirtymisohjeet kohdasta [Siirtyminen uusiin DNS-palvelinmuotoihin](/migration/#migrate-to-new-dns-server-formats).
 
 Vanhojen muotojen tuki poistetaan sing-boxin versiossa 1.14.0.
 
@@ -1811,7 +1818,7 @@ Vanhat `outbound`-DNS-säännöt ovat vanhentuneet, ja ne voi korvata uudella `d
 
 Katso [yhteydenmuodostuskentät](/configuration/shared/dial/#domain_resolver) ja [reititys](/configuration/route/#default_domain_resolver).
 
-Katso siirtymisohjeet kohdasta [Lähtevän yhteyden DNS-sääntöehtojen siirtäminen nimenselvitykseen](/migration/#siirrä-outboundin-dns-sääntökohdat-verkkotunnuksen-selvittäjään-migrate-outbound-dns-rule-items-to-domain-resolver).
+Katso siirtymisohjeet kohdasta [Lähtevän yhteyden DNS-sääntöehtojen siirtäminen nimenselvitykseen](/migration/#migrate-outbound-dns-rule-items-to-domain-resolver).
 
 **3**:
 
@@ -2245,7 +2252,7 @@ DNS-palvelinten toteutusta on uudistettu suorituskyvyn ja skaalautuvuuden parant
 
 Katso [DNS-palvelin](/configuration/dns/server/).
 
-Katso siirtymisohjeet kohdasta [Siirtyminen uusiin DNS-palvelinmuotoihin](/migration/#siirry-uusiin-dns-palvelinmuotoihin-migrate-to-new-dns-server-formats).
+Katso siirtymisohjeet kohdasta [Siirtyminen uusiin DNS-palvelinmuotoihin](/migration/#migrate-to-new-dns-server-formats).
 
 Vanhojen muotojen tuki poistetaan sing-boxin versiossa 1.14.0.
 
@@ -2255,7 +2262,7 @@ Vanhat `outbound`-DNS-säännöt ovat vanhentuneet, ja ne voi korvata uudella `d
 
 Katso [yhteydenmuodostuskentät](/configuration/shared/dial/#domain_resolver) ja [reititys](/configuration/route/#default_domain_resolver).
 
-Katso siirtymisohjeet kohdasta [Lähtevän yhteyden DNS-sääntöehtojen siirtäminen nimenselvitykseen](/migration/#siirrä-outboundin-dns-sääntökohdat-verkkotunnuksen-selvittäjään-migrate-outbound-dns-rule-items-to-domain-resolver).
+Katso siirtymisohjeet kohdasta [Lähtevän yhteyden DNS-sääntöehtojen siirtäminen nimenselvitykseen](/migration/#migrate-outbound-dns-rule-items-to-domain-resolver).
 
 **3**:
 
@@ -2303,7 +2310,7 @@ Uudet sääntötoiminnot korvaavat saapuvien yhteyksien vanhat kentät ja lähte
 
 Katso [sääntö](/configuration/route/rule/), [sääntötoiminto](/configuration/route/rule_action/), [DNS-sääntö](/configuration/dns/rule/) ja [DNS-säännön toiminto](/configuration/dns/rule_action/).
 
-Katso siirtymisohjeet kohdista [Vanhojen lähtevien erikoisyhteyksien korvaaminen sääntötoiminnoilla](/migration/#siirrä-vanhat-erityisoutboundit-sääntötoimintoihin-migrate-legacy-special-outbounds-to-rule-actions), [Saapuvien yhteyksien vanhojen kenttien korvaaminen sääntötoiminnoilla](/migration/#siirrä-vanhat-inbound-kentät-sääntötoimintoihin-migrate-legacy-inbound-fields-to-rule-actions) ja [Vanhojen DNS-reititysasetusten korvaaminen sääntötoiminnoilla](https://github.com/SagerNet/sing-box/blob/05ea0ca00effea4a8e58acdc6c239e153218acfe/docs/migration.md#migrate-legacy-dns-route-options-to-rule-actions).
+Katso siirtymisohjeet kohdista [Vanhojen lähtevien erikoisyhteyksien korvaaminen sääntötoiminnoilla](/migration/#migrate-legacy-special-outbounds-to-rule-actions), [Saapuvien yhteyksien vanhojen kenttien korvaaminen sääntötoiminnoilla](/migration/#migrate-legacy-inbound-fields-to-rule-actions) ja [Vanhojen DNS-reititysasetusten korvaaminen sääntötoiminnoilla](https://github.com/SagerNet/sing-box/blob/05ea0ca00effea4a8e58acdc6c239e153218acfe/docs/migration.md#migrate-legacy-dns-route-options-to-rule-actions).
 
 **2**:
 
@@ -2343,19 +2350,19 @@ Katso [DNS](/configuration/dns/#cache_capacity).
 
 **8**:
 
-Katso [sääntötoiminto](/configuration/route/rule_action/#override_address) ja [Kohteen ohituskenttien siirtäminen reititysasetuksiin](/migration/#siirrä-kohteen-ohituskentät-reititysvalintoihin-migrate-destination-override-fields-to-route-options).
+Katso [sääntötoiminto](/configuration/route/rule_action/#override_address) ja [Kohteen ohituskenttien siirtäminen reititysasetuksiin](/migration/#migrate-destination-override-fields-to-route-options).
 
 **9**:
 
 Uusi WireGuard-päätepiste yhdistää saapuvien ja lähtevien yhteyksien toiminnot. Vanha lähtevä yhteys poistetaan sing-boxin versiossa 1.13.0.
 
-Katso [päätepiste](/configuration/endpoint/), [WireGuard-päätepiste](/configuration/endpoint/wireguard/) ja [Lähtevän WireGuard-yhteyden kenttien siirtäminen reititysasetuksiin](/migration/#siirrä-wireguard-outbound-päätepisteeksi-migrate-wireguard-outbound-to-endpoint).
+Katso [päätepiste](/configuration/endpoint/), [WireGuard-päätepiste](/configuration/endpoint/wireguard/) ja [Lähtevän WireGuard-yhteyden kenttien siirtäminen reititysasetuksiin](/migration/#migrate-wireguard-outbound-to-endpoint).
 
 **10**:
 
 Lähtevissä WireGuard-yhteyksissä ja WireGuard-päätepisteessä GSO otetaan automaattisesti käyttöön, kun se on saatavilla. Katso [lähtevät WireGuard-yhteydet](/configuration/outbound/wireguard/#gso).
 
-GSO on poistettu TUNista. Katso [vanhentuneet ominaisuudet](/deprecated/#gso-valinta-tunssa-gso-option-in-tun).
+GSO on poistettu TUNista. Katso [vanhentuneet ominaisuudet](/deprecated/#gso-option-in-tun).
 
 **11**:
 
@@ -2447,7 +2454,7 @@ Katso [sääntötoiminto](/configuration/route/rule_action/#udp_timeout).
 
 Lähtevissä WireGuard-yhteyksissä ja WireGuard-päätepisteessä GSO otetaan automaattisesti käyttöön, kun se on saatavilla. Katso [lähtevät WireGuard-yhteydet](/configuration/outbound/wireguard/#gso).
 
-GSO on poistettu TUNista. Katso [vanhentuneet ominaisuudet](/deprecated/#gso-valinta-tunssa-gso-option-in-tun).
+GSO on poistettu TUNista. Katso [vanhentuneet ominaisuudet](/deprecated/#gso-option-in-tun).
 
 #### 1.11.0-alpha.19
 
@@ -2458,7 +2465,7 @@ GSO on poistettu TUNista. Katso [vanhentuneet ominaisuudet](/deprecated/#gso-val
 
 Uusi WireGuard-päätepiste yhdistää saapuvien ja lähtevien yhteyksien toiminnot. Vanha lähtevä yhteys poistetaan sing-boxin versiossa 1.13.0.
 
-Katso [päätepiste](/configuration/endpoint/), [WireGuard-päätepiste](/configuration/endpoint/wireguard/) ja [Lähtevän WireGuard-yhteyden kenttien siirtäminen reititysasetuksiin](/migration/#siirrä-wireguard-outbound-päätepisteeksi-migrate-wireguard-outbound-to-endpoint).
+Katso [päätepiste](/configuration/endpoint/), [WireGuard-päätepiste](/configuration/endpoint/wireguard/) ja [Lähtevän WireGuard-yhteyden kenttien siirtäminen reititysasetuksiin](/migration/#migrate-wireguard-outbound-to-endpoint).
 
 ### 1.10.2
 
@@ -2482,7 +2489,7 @@ Katso [DNS](/configuration/dns/#cache_capacity).
 
 **2**:
 
-Katso [sääntötoiminto](/configuration/route/rule_action/#override_address) ja [Kohteen ohituskenttien siirtäminen reititysasetuksiin](/migration/#siirrä-kohteen-ohituskentät-reititysvalintoihin-migrate-destination-override-fields-to-route-options).
+Katso [sääntötoiminto](/configuration/route/rule_action/#override_address) ja [Kohteen ohituskenttien siirtäminen reititysasetuksiin](/migration/#migrate-destination-override-fields-to-route-options).
 
 #### 1.11.0-alpha.15
 
@@ -2549,7 +2556,7 @@ Uudet sääntötoiminnot korvaavat saapuvien yhteyksien vanhat kentät ja lähte
 
 Katso [sääntö](/configuration/route/rule/), [sääntötoiminto](/configuration/route/rule_action/), [DNS-sääntö](/configuration/dns/rule/) ja [DNS-säännön toiminto](/configuration/dns/rule_action/).
 
-Katso siirtymisohjeet kohdista [Vanhojen lähtevien erikoisyhteyksien korvaaminen sääntötoiminnoilla](/migration/#siirrä-vanhat-erityisoutboundit-sääntötoimintoihin-migrate-legacy-special-outbounds-to-rule-actions), [Saapuvien yhteyksien vanhojen kenttien korvaaminen sääntötoiminnoilla](/migration/#siirrä-vanhat-inbound-kentät-sääntötoimintoihin-migrate-legacy-inbound-fields-to-rule-actions) ja [Vanhojen DNS-reititysasetusten korvaaminen sääntötoiminnoilla](https://github.com/SagerNet/sing-box/blob/05ea0ca00effea4a8e58acdc6c239e153218acfe/docs/migration.md#migrate-legacy-dns-route-options-to-rule-actions).
+Katso siirtymisohjeet kohdista [Vanhojen lähtevien erikoisyhteyksien korvaaminen sääntötoiminnoilla](/migration/#migrate-legacy-special-outbounds-to-rule-actions), [Saapuvien yhteyksien vanhojen kenttien korvaaminen sääntötoiminnoilla](/migration/#migrate-legacy-inbound-fields-to-rule-actions) ja [Vanhojen DNS-reititysasetusten korvaaminen sääntötoiminnoilla](https://github.com/SagerNet/sing-box/blob/05ea0ca00effea4a8e58acdc6c239e153218acfe/docs/migration.md#migrate-legacy-dns-route-options-to-rule-actions).
 
 **2**:
 
@@ -2619,7 +2626,7 @@ Katso [AdGuard DNS Filter](/configuration/rule-set/adguard/).
 
 **3**:
 
-Katso [siirtymisohjeet](/migration/#tun-osoitekentät-on-yhdistetty-tun-address-fields-are-merged).
+Katso [siirtymisohjeet](/migration/#tun-address-fields-are-merged).
 
 **4**:
 
@@ -2701,7 +2708,7 @@ _sing-boxin erilliset macOS-versiot (>=1.9.5/<1.10.0-beta.11) eivät enää käy
 
 **1**:
 
-Katso [siirtymisohjeet](/migration/#bundle-identifier--päivitykset-apple-alustojen-asiakasohjelmissa-bundle-identifier-updates-in-apple-platform-clients).
+Katso [siirtymisohjeet](/migration/#bundle-identifier-updates-in-apple-platform-clients).
 
 Työ kaikkien sing-box-appien palauttamiseksi App Storeen jatkuu. Arvioimme sen valmistuvan viikon kuluessa. SFI on jo saatavilla App Storesta ja muut apit TestFlightista.
 
@@ -2853,7 +2860,7 @@ Katso [iproute2_table_index](/configuration/inbound/tun/#iproute2_table_index), 
 
 **1**:
 
-Katso [siirtymisohjeet](/migration/#tun-osoitekentät-on-yhdistetty-tun-address-fields-are-merged).
+Katso [siirtymisohjeet](/migration/#tun-address-fields-are-merged).
 
 **2**:
 
@@ -2974,29 +2981,29 @@ Tärkeimmät muutokset version 1.8 jälkeen
 
 **1**:
 
-Katso [siirtymisohjeet](/migration/#kentän-domain_suffix-toimintapäivitys-domain_suffix-behavior-update).
+Katso [siirtymisohjeet](/migration/#domain_suffix-behavior-update).
 
 **2**:
 
-Katso [siirtymisohjeet](/migration/#kentän-process_path-muotopäivitys-windowsissa-process_path-format-update-on-windows).
+Katso [siirtymisohjeet](/migration/#process_path-format-update-on-windows).
 
 **3**:
 
 Uuden DNS-ominaisuuden avulla voit ohjata kiinalaisten sivustojen liikennettä aiempaa tarkemmin välityspalvelimen ohi **DNS-vuotojen** avulla. Älä käytä salaamatonta paikallista DNS:ää tämän menetelmän kanssa.
 
-Katso [vanhat osoitesuodatinkentät](/configuration/dns/rule#vanhat-osoitesuodatinkentät-legacy-address-filter-fields).
+Katso [vanhat osoitesuodatinkentät](/configuration/dns/rule#legacy-address-filter-fields).
 
-[Asiakkaan esimerkkimääritys](/manual/proxy/client#liikenteen-ohitus-kiinalaisille-käyttäjille-traffic-bypass-usage-for-chinese-users) on päivitetty.
+[Asiakkaan esimerkkimääritys](/manual/proxy/client#traffic-bypass-usage-for-chinese-users) on päivitetty.
 
 **4**:
 
 Katso [DNS](/configuration/dns), [DNS-palvelin](/configuration/dns/server) ja [DNS-säännöt](/configuration/dns/rule).
 
-Tämän ominaisuuden ansiosta DNS-pyyntöjä ei enää vuoda versiossa `alpha.1` kuvatussa tilanteessa, joten [asiakkaan esimerkkimääritys](/manual/proxy/client#liikenteen-ohitus-kiinalaisille-käyttäjille-traffic-bypass-usage-for-chinese-users) on päivitetty.
+Tämän ominaisuuden ansiosta DNS-pyyntöjä ei enää vuoda versiossa `alpha.1` kuvatussa tilanteessa, joten [asiakkaan esimerkkimääritys](/manual/proxy/client#traffic-bypass-usage-for-chinese-users) on päivitetty.
 
 **5**:
 
-Uuden ominaisuuden avulla voit tallentaa [vanhojen osoitesuodatinkenttien](/configuration/dns/rule/#vanhat-osoitesuodatinkentät-legacy-address-filter-fields) tarkistustulokset välimuistiin niiden voimassaoloajan loppuun saakka.
+Uuden ominaisuuden avulla voit tallentaa [vanhojen osoitesuodatinkenttien](/configuration/dns/rule/#legacy-address-filter-fields) tarkistustulokset välimuistiin niiden voimassaoloajan loppuun saakka.
 
 **6**:
 
@@ -3173,7 +3180,7 @@ Katso [saapuvat TUN-yhteydet](/configuration/inbound/tun).
 
 **1**:
 
-Uuden ominaisuuden avulla voit tallentaa [vanhojen osoitesuodatinkenttien](/configuration/dns/rule/#vanhat-osoitesuodatinkentät-legacy-address-filter-fields) tarkistustulokset välimuistiin niiden voimassaoloajan loppuun saakka.
+Uuden ominaisuuden avulla voit tallentaa [vanhojen osoitesuodatinkenttien](/configuration/dns/rule/#legacy-address-filter-fields) tarkistustulokset välimuistiin niiden voimassaoloajan loppuun saakka.
 
 #### 1.9.0-alpha.7
 
@@ -3198,7 +3205,7 @@ Uuden ominaisuuden avulla voit tallentaa [vanhojen osoitesuodatinkenttien](/conf
 
 Katso [DNS](/configuration/dns), [DNS-palvelin](/configuration/dns/server) ja [DNS-säännöt](/configuration/dns/rule).
 
-Tämän ominaisuuden ansiosta DNS-pyyntöjä ei enää vuoda versiossa `alpha.1` kuvatussa tilanteessa, joten [asiakkaan esimerkkimääritys](/manual/proxy/client#liikenteen-ohitus-kiinalaisille-käyttäjille-traffic-bypass-usage-for-chinese-users) on päivitetty.
+Tämän ominaisuuden ansiosta DNS-pyyntöjä ei enää vuoda versiossa `alpha.1` kuvatussa tilanteessa, joten [asiakkaan esimerkkimääritys](/manual/proxy/client#traffic-bypass-usage-for-chinese-users) on päivitetty.
 
 #### 1.9.0-alpha.1
 
@@ -3208,19 +3215,19 @@ Tämän ominaisuuden ansiosta DNS-pyyntöjä ei enää vuoda versiossa `alpha.1`
 
 **1**:
 
-Katso [siirtymisohjeet](/migration/#kentän-domain_suffix-toimintapäivitys-domain_suffix-behavior-update).
+Katso [siirtymisohjeet](/migration/#domain_suffix-behavior-update).
 
 **2**:
 
-Katso [siirtymisohjeet](/migration/#kentän-process_path-muotopäivitys-windowsissa-process_path-format-update-on-windows).
+Katso [siirtymisohjeet](/migration/#process_path-format-update-on-windows).
 
 **3**:
 
 Uuden DNS-ominaisuuden avulla voit ohjata kiinalaisten sivustojen liikennettä aiempaa tarkemmin välityspalvelimen ohi **DNS-vuotojen** avulla. Älä käytä salaamatonta paikallista DNS:ää tämän menetelmän kanssa.
 
-Katso [vanhat osoitesuodatinkentät](/configuration/dns/rule#vanhat-osoitesuodatinkentät-legacy-address-filter-fields).
+Katso [vanhat osoitesuodatinkentät](/configuration/dns/rule#legacy-address-filter-fields).
 
-[Asiakkaan esimerkkimääritys](/manual/proxy/client#liikenteen-ohitus-kiinalaisille-käyttäjille-traffic-bypass-usage-for-chinese-users) on päivitetty.
+[Asiakkaan esimerkkimääritys](/manual/proxy/client#traffic-bypass-usage-for-chinese-users) on päivitetty.
 
 #### 1.8.5
 
@@ -3260,7 +3267,7 @@ Tärkeimmät muutokset version 1.7 jälkeen
 
 **1**:
 
-Katso [välimuistitiedosto](/configuration/experimental/cache-file/) ja [siirtymisohjeet](/migration/#siirrä-välimuistitiedosto-clash-apista-erillisiin-asetuksiin-migrate-cache-file-from-clash-api-to-independent-options).
+Katso [välimuistitiedosto](/configuration/experimental/cache-file/) ja [siirtymisohjeet](/migration/#migrate-cache-file-from-clash-api-to-independent-options).
 
 **2**:
 
@@ -3268,7 +3275,7 @@ Sääntöjoukko on itsenäinen kokoelma sääntöjä, jotka voi kääntää bin�
 
 Katso [reitityksen rule_set-kenttä](/configuration/route/#rule_set), [reitityssääntö](/configuration/route/rule/), [DNS-sääntö](/configuration/dns/rule/), [sääntöjoukko](/configuration/rule-set/), [lähdemuoto](/configuration/rule-set/source-format/) ja [sääntöjoukon sääntö](/configuration/rule-set/headless-rule/).
 
-GEO-resurssien siirto-ohjeet ovat kohdissa [GeoIP:n siirtäminen sääntöjoukkoihin](/migration/#siirrä-geoip-sääntöjoukkoihin-migrate-geoip-to-rule-sets) ja [Geositen siirtäminen sääntöjoukkoihin](/migration/#siirrä-geosite-sääntöjoukkoihin-migrate-geosite-to-rule-sets).
+GEO-resurssien siirto-ohjeet ovat kohdissa [GeoIP:n siirtäminen sääntöjoukkoihin](/migration/#migrate-geoip-to-rule-sets) ja [Geositen siirtäminen sääntöjoukkoihin](/migration/#migrate-geosite-to-rule-sets).
 
 **3**:
 
@@ -3280,7 +3287,7 @@ Reitityssääntöjen, DNS-sääntöjen ja uusien sääntöjoukkojen sääntöjen
 
 **5**:
 
-GeoIP:ssä ei koskaan ollut maata nimeltä `private`, vaan toiminto oli toteutettu V2Rayn sisällä. Kun GeoIP merkittiin vanhentuneeksi, erotimme tämän säännön itsenäiseksi. Katso [siirtymisohjeet](/migration/#siirrä-geoip-sääntöjoukkoihin-migrate-geoip-to-rule-sets).
+GeoIP:ssä ei koskaan ollut maata nimeltä `private`, vaan toiminto oli toteutettu V2Rayn sisällä. Kun GeoIP merkittiin vanhentuneeksi, erotimme tämän säännön itsenäiseksi. Katso [siirtymisohjeet](/migration/#migrate-geoip-to-rule-sets).
 
 **6**:
 
@@ -3469,7 +3476,7 @@ Ehdon `rule_set` säännöt voidaan nyt tulkita osaksi sääntöjoukkoja käytt�
 
 **1**:
 
-GeoIP:ssä ei koskaan ollut maata nimeltä `private`, vaan toiminto oli toteutettu V2Rayn sisällä. Kun GeoIP merkittiin vanhentuneeksi, erotimme tämän säännön itsenäiseksi. Katso [siirtymisohjeet](/migration/#siirrä-geoip-sääntöjoukkoihin-migrate-geoip-to-rule-sets).
+GeoIP:ssä ei koskaan ollut maata nimeltä `private`, vaan toiminto oli toteutettu V2Rayn sisällä. Kun GeoIP merkittiin vanhentuneeksi, erotimme tämän säännön itsenäiseksi. Katso [siirtymisohjeet](/migration/#migrate-geoip-to-rule-sets).
 
 #### 1.8.0-alpha.1
 
@@ -3480,7 +3487,7 @@ GeoIP:ssä ei koskaan ollut maata nimeltä `private`, vaan toiminto oli toteutet
 
 **1**:
 
-Katso [välimuistitiedosto](/configuration/experimental/cache-file/) ja [siirtymisohjeet](/migration/#siirrä-välimuistitiedosto-clash-apista-erillisiin-asetuksiin-migrate-cache-file-from-clash-api-to-independent-options).
+Katso [välimuistitiedosto](/configuration/experimental/cache-file/) ja [siirtymisohjeet](/migration/#migrate-cache-file-from-clash-api-to-independent-options).
 
 **2**:
 
@@ -3488,7 +3495,7 @@ Sääntöjoukko on itsenäinen kokoelma sääntöjä, jotka voi kääntää bin�
 
 Katso [reitityksen rule_set-kenttä](/configuration/route/#rule_set), [reitityssääntö](/configuration/route/rule/), [DNS-sääntö](/configuration/dns/rule/), [sääntöjoukko](/configuration/rule-set/), [lähdemuoto](/configuration/rule-set/source-format/) ja [sääntöjoukon sääntö](/configuration/rule-set/headless-rule/).
 
-GEO-resurssien siirto-ohjeet ovat kohdissa [GeoIP:n siirtäminen sääntöjoukkoihin](/migration/#siirrä-geoip-sääntöjoukkoihin-migrate-geoip-to-rule-sets) ja [Geositen siirtäminen sääntöjoukkoihin](/migration/#siirrä-geosite-sääntöjoukkoihin-migrate-geosite-to-rule-sets).
+GEO-resurssien siirto-ohjeet ovat kohdissa [GeoIP:n siirtäminen sääntöjoukkoihin](/migration/#migrate-geoip-to-rule-sets) ja [Geositen siirtäminen sääntöjoukkoihin](/migration/#migrate-geosite-to-rule-sets).
 
 **3**:
 
@@ -3856,7 +3863,7 @@ Asetus vaikuttaa vain saapuviin yhteyksiin. Sisäiset yhteydet katkaistaan aina.
 
 **5**:
 
-Vain `Alibaba Cloud DNS` ja `Cloudflare` ovat tuettuja. Katso [ACME-kentät](/configuration/shared/tls#acme-kentät-acme-fields) ja [DNS01-haasteen kentät](/configuration/shared/dns01_challenge/).
+Vain `Alibaba Cloud DNS` ja `Cloudflare` ovat tuettuja. Katso [ACME-kentät](/configuration/shared/tls#acme-fields) ja [DNS01-haasteen kentät](/configuration/shared/dns01_challenge/).
 
 **6**:
 
@@ -3924,7 +3931,7 @@ Global Flags:
 
 **1**:
 
-Vain `Alibaba Cloud DNS` ja `Cloudflare` ovat tuettuja. Katso [ACME-kentät](/configuration/shared/tls#acme-kentät-acme-fields) ja [DNS01-haasteen kentät](/configuration/shared/dns01_challenge/).
+Vain `Alibaba Cloud DNS` ja `Cloudflare` ovat tuettuja. Katso [ACME-kentät](/configuration/shared/tls#acme-fields) ja [DNS01-haasteen kentät](/configuration/shared/dns01_challenge/).
 
 #### 1.5.0-beta.10
 
@@ -4716,7 +4723,7 @@ Nyt tuetaan tilan vaihtamista Clash-rajapinnan kautta sekä asetusta `store-sele
 
 *2*:
 
-ECH (Encrypted Client Hello) on TLS-laajennus, jolla asiakas voi salata ClientHello-viestinsä alkuosan. Katso [TLS#ECH](/configuration/shared/tls/#ech-kentät-ech-fields).
+ECH (Encrypted Client Hello) on TLS-laajennus, jolla asiakas voi salata ClientHello-viestinsä alkuosan. Katso [TLS#ECH](/configuration/shared/tls/#ech-fields).
 
 uTLS on ”crypto/tls”-kirjaston haara, joka vaikeuttaa tunnistamista ClientHello-viestin sormenjäljestä. Katso [TLS#uTLS](/configuration/shared/tls#utls).
 

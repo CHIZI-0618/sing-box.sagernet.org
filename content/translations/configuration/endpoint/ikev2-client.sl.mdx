@@ -6,7 +6,7 @@ title: Odjemalec IKEv2
 
 Končna točka `ikev2-client` je odjemalec IKEv2/IPsec ([RFC 7296](https://datatracker.ietf.org/doc/html/rfc7296)).
 
-## Struktura
+### Struktura
 
 ```json
 {
@@ -56,45 +56,51 @@ Končna točka `ikev2-client` je odjemalec IKEv2/IPsec ([RFC 7296](https://datat
 }
 ```
 
-## Polja
+### Polja
 
-### server
+#### server
 
 **Obvezno**
 
 Naslov strežnika.
 
-### server_port
+#### server_port
 
-Začetna vrata za izbrani prenos. Privzeto `500` za `udp` in `4500` za `udp_encapsulation` in `tcp`.
+Vrata strežnika.
 
-### transport
+Privzeto se uporablja `500` oziroma `4500`, če je `transport` nastavljen na `udp_encapsulation` ali `tcp`.
+
+#### transport
 
 | Vrednost            | Vedenje |
 |---------------------|----------|
-| `udp`               | Začne na `server_port`, nato preklopi na `nat_traversal_port` ([RFC 3948](https://datatracker.ietf.org/doc/html/rfc3948)). |
+| `udp`               | Začne na `server_port`, nato preklopi na `nat_traversal_port`. |
 | `udp_encapsulation` | Od prvega sporočila uporablja enkapsulacijo UDP na `server_port`. |
-| `tcp`               | Uporablja enkapsulacijo TCP na `server_port` ([RFC 9329](https://datatracker.ietf.org/doc/html/rfc9329)). |
+| `tcp`               | Uporablja enkapsulacijo TCP na `server_port`. |
 
-Privzeto `udp`.
+Privzeto se uporablja `udp`.
 
-### nat_traversal_port
+#### nat_traversal_port
 
-Vrata UDP za prehod NAT. Na voljo samo z `udp`. Privzeto `4500`.
+Vrata UDP za prehod NAT.
 
-Če so nastavljena na enaka vrata kot `server_port`, se enkapsulacija UDP začne s prvim sporočilom.
+Na voljo samo, kadar je `transport` nastavljen na `udp`.
 
-### tcp_fallback
+Privzeto se uporabi `4500`.
+
+#### tcp_fallback
 
 Ponovni poskus prek TCP, če prenos `udp` ali `udp_encapsulation` med vzpostavljanjem povezave ne uspe.
 
 Privzeto onemogočeno.
 
-### tcp_fallback_port
+#### tcp_fallback_port
 
-Vrata TCP, ki se uporabijo, kadar je `tcp_fallback` omogočeno. Privzeto `4500`.
+Vrata TCP, ki se uporabijo, kadar je `tcp_fallback` omogočeno.
 
-### local_id
+Privzeto se uporabi `4500`.
+
+#### local_id
 
 Identiteta IKE odjemalca.
 
@@ -109,19 +115,17 @@ Identiteta IKE odjemalca.
 
 Razločevalno ime se zapiše v vrstnem redu subjekta potrdila, kot ga izpiše `openssl x509 -subject`, na primer `dn:C=US, O=Example, CN=client`.
 
-Privzeto je to identiteta potrdila pri overjanju s potrdilom, identiteta EAP pri EAP-TLS, `username` pri EAP-MSCHAPv2 in naključni ID ključa pri vnaprej deljenem ključu.
+Privzeto se identiteta izbere samodejno.
 
-Pri overjanju s potrdilom se mora ujemati s potrdilom.
-
-### remote_id
+#### remote_id
 
 Identiteta IKE strežnika v enaki obliki kot `local_id`.
 
-Če je nastavljeno, se mora strežnik overiti s to identiteto.
+Če je nastavljeno, se mora strežnik overiti s to identiteto ali s potrdilom, ki je zanjo veljavno.
 
 Privzeto mora biti potrdilo strežnika veljavno za `server`.
 
-### certificate
+#### certificate
 
 Polje vrstic zaupanja vrednih potrdil overiteljev za preverjanje potrdila strežnika v obliki PEM.
 
@@ -129,11 +133,11 @@ Polje vrstic zaupanja vrednih potrdil overiteljev za preverjanje potrdila strež
 
 Pri vnaprej deljenem ključu se potrdilo strežnika ne preverja.
 
-### certificate_path
+#### certificate_path
 
 Pot do zaupanja vrednih potrdil overiteljev za preverjanje potrdila strežnika v obliki PEM.
 
-### pre_shared_key
+#### pre_shared_key
 
 Overjanje z vnaprej deljenim ključem.
 
@@ -141,142 +145,143 @@ Strežnik se overi z istim ključem.
 
 Nastavljen mora biti natanko eden od `pre_shared_key`, `username`, `client_certificate` ali `client_certificate_path` in `eap_tls`.
 
-### username
+#### username
 
 Uporabniško ime EAP-MSCHAPv2.
 
-### password
+#### password
 
 Geslo EAP-MSCHAPv2.
 
-### client_certificate
+#### client_certificate
 
 Polje vrstic verige odjemalskega potrdila za overjanje s potrdilom IKEv2 v obliki PEM.
 
-### client_certificate_path
+#### client_certificate_path
 
 Pot do verige odjemalskega potrdila za overjanje s potrdilom IKEv2 v obliki PEM.
 
-### client_key
+#### client_key
 
 Polje vrstic zasebnega ključa odjemalca za overjanje s potrdilom IKEv2 v obliki PEM.
 
-### client_key_path
+#### client_key_path
 
 Pot do zasebnega ključa odjemalca za overjanje s potrdilom IKEv2 v obliki PEM.
 
-### eap_tls
+#### eap_tls
 
 Overjanje z EAP-TLS.
 
 V `eap_tls` nastavite `client_certificate` ali `client_certificate_path` in `client_key` ali `client_key_path`.
 
-#### identity
+#### eap_tls.identity
 
 Identiteta EAP.
 
 Privzeto se uporabi identiteta odjemalskega potrdila.
 
-#### server_name
+#### eap_tls.server_name
 
 Ime strežnika za preverjanje potrdila notranjega strežnika TLS.
 
 Privzeto se uporabi `remote_id` ali `server`.
 
-#### certificate
+#### eap_tls.certificate
 
 Polje vrstic zaupanja vrednih potrdil overiteljev za preverjanje potrdila notranjega strežnika TLS v obliki PEM.
 
 Privzeto se uporabijo zunanja zaupanja vredna potrdila overiteljev.
 
-#### certificate_path
+#### eap_tls.certificate_path
 
 Pot do zaupanja vrednih potrdil overiteljev za preverjanje potrdila notranjega strežnika TLS v obliki PEM.
 
-#### client_certificate
+#### eap_tls.client_certificate
 
-Polje vrstic verige odjemalskega potrdila v obliki PEM.
+Polje vrstic verige potrdil odjemalca v zapisu PEM.
 
-#### client_certificate_path
+#### eap_tls.client_certificate_path
 
-Pot do verige odjemalskega potrdila v obliki PEM.
+Pot do verige potrdil odjemalca v zapisu PEM.
 
-#### client_key
+#### eap_tls.client_key
 
-Polje vrstic zasebnega ključa odjemalca v obliki PEM.
+Polje vrstic zasebnega ključa odjemalca v zapisu PEM.
 
-#### client_key_path
+#### eap_tls.client_key_path
 
-Pot do zasebnega ključa odjemalca v obliki PEM.
+Pot do zasebnega ključa odjemalca v zapisu PEM.
 
-### ike_proposals
+#### ike_proposals
 
 Predlogi IKE SA v obliki strongSwan.
 
 Za starejše soležnike predlogi IKE in ESP podpirajo `sha1` in `modp1024`. Predlogi IKE podpirajo tudi `prfsha1`. Ti algoritmi so privzeto onemogočeni.
 
-Medsebojno se izključuje s `post_quantum`.
+V sporu s `post_quantum`.
 
-### esp_proposals
+#### esp_proposals
 
 Predlogi ESP (Child SA) v obliki strongSwan. Metode izmenjave ključev v teh predlogih veljajo pri obnovi ključev Child SA.
 
-### post_quantum
+#### post_quantum
 
-Uporabi ML-KEM kot dodatno izmenjavo ključev za IKE SA ([RFC 9370](https://datatracker.ietf.org/doc/html/rfc9370)).
+Uporabi ML-KEM kot dodatno izmenjavo ključev za IKE SA.
 
 | Vrednost    | Vedenje |
 |-------------|----------|
 | `preferred` | Daje prednost hibridni izmenjavi ključev in dovoli klasično izmenjavo ključev. |
 | `required`  | Zahteva hibridno izmenjavo ključev. |
 
-Privzeto onemogočeno. Ta nastavitev ne spremeni predlogov ESP.
+Privzeto onemogočeno.
 
-### dpd_interval
+#### dpd_interval
 
-Interval nedejavnosti pred preverjanjem soležnika. Privzeto `2m`.
+Interval nedejavnosti pred preverjanjem soležnika.
 
-### ike_lifetime
+Privzeto se uporablja `2m`.
 
-Največja življenjska doba IKE SA. Privzeto `4h`.
+#### ike_lifetime
 
-### child_lifetime
+Največja življenjska doba IKE SA.
 
-Največja življenjska doba Child SA. Privzeto `2h`.
+Privzeto se uporablja `4h`.
 
-### system
+#### child_lifetime
+
+Največja življenjska doba Child SA.
+
+Privzeto se uporablja `2h`.
+
+#### system
 
 Uporabi sistemski vmesnik.
 
 Zahteva privilegije in ne sme biti v sporu z obstoječimi sistemskimi vmesniki.
 
-Končna točka nastavi naslove vmesnika in MTU, vendar ne namesti
-poti ali nastavitev DNS operacijskega sistema.
-
 Če je onemogočeno, sing-box uporablja notranji omrežni sklad.
 
-### name
+#### name
 
 Ime sistemskega vmesnika po meri.
 
 Privzeto se uporabi samodejno ustvarjeno ime vmesnika `ikev2`.
 
-### mtu
+#### mtu
 
 MTU tunela.
 
-Če je nastavljen, se uporabi, tudi če ga pot s 1500 bajti ne more prenesti (na primer na povezavah z okvirji jumbo), zniža pa se samo, ko se zazna manjši MTU poti.
+Privzeto se uporabi največji MTU, ki ustreza poti s 1500 bajti.
 
-Privzeto se uporabi največji MTU, ki ustreza poti s 1500 bajti, in se zniža, ko se zazna manjši MTU poti.
-
-### on_demand
+#### on_demand
 
 Dovoli, da se končna točka po potrebi odklopi.
 
-## Polja UDP NAT
+### Polja UDP NAT
 
 Podrobnosti so v [Polja UDP NAT](/configuration/shared/udp-nat/).
 
-## Polja za povezovanje
+### Polja za povezovanje
 
 Podrobnosti so v [Polja za povezovanje](/configuration/shared/dial/).

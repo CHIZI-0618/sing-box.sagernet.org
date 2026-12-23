@@ -72,16 +72,33 @@ Koliduje s `derp_servers`.
 
 #### derp_servers
 
-Vlastné servery DERP vo formáte [DERPNode](https://pkg.go.dev/tailscale.com/tailcfg#DERPNode) s
-názvami polí v snake_case.
+Vlastné servery DERP.
 
-Koliduje s `derp_map_url` a `derp_region`.
-
-Nastavenie hodnoty poľa na reťazec `__HOST__` je ekvivalentné nasledujúcej konfigurácii:
+Formát objektu:
 
 ```json
-{ "host": __HOST__ }
+{
+  "server": "",
+  "server_port": 0,
+  "stun_port": 0,
+  "tls": {}
+}
 ```
+
+Polia objektu:
+
+- `server`: **Povinné** Adresa servera DERP.
+- `server_port`: Port servera DERP. Predvolene sa používa `443`.
+- `stun_port`: Port servera STUN. Predvolene sa používa `3478`.
+- `tls`: [TLS](/configuration/shared/tls/#outbound)
+
+Nastavenie hodnoty poľa na reťazec `__SERVER__` je ekvivalentné nasledujúcej konfigurácii:
+
+```json
+{ "server": __SERVER__ }
+```
+
+Koliduje s `derp_map_url`, `derp_region` a `http_client`.
 
 #### http_client
 

@@ -186,11 +186,11 @@ title: 规则动作
 
 #### override_address
 
-覆盖目标地址。
+覆盖连接目标地址。
 
 #### override_port
 
-覆盖目标端口。
+覆盖连接目标端口。
 
 #### network_strategy
 
@@ -299,7 +299,7 @@ UDP 连接超时时间。
 
 探测超时时间。
 
-默认使用 300ms。
+默认使用 `300ms`。
 
 ### resolve
 
@@ -365,4 +365,4 @@ DNS 解析策略，可用值有：`prefer_ipv4`、`prefer_ipv6`、`ipv4_only`、
 
 如果值是 IP 地址而不是前缀，则会自动附加 `/32` 或 `/128`。
 
-将覆盖 `dns.client_subnet`.
+将覆盖 `dns.client_subnet`。

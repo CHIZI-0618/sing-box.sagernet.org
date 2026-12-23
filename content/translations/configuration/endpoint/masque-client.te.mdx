@@ -6,7 +6,7 @@ title: MASQUE క్లయెంట్
 
 `masque-client` ఎండ్‌పాయింట్ అనేది HTTP ద్వారా IP ప్రాక్సింగ్ చేసే ([RFC 9484](https://datatracker.ietf.org/doc/html/rfc9484), CONNECT-IP) క్లయెంట్.
 
-## నిర్మాణం [#structure]
+### నిర్మాణం [#structure]
 
 ```json
 {
@@ -24,7 +24,7 @@ title: MASQUE క్లయెంట్
   "disable_version_fallback": false,
   "connection_rotation_interval": "",
   "http2_connect_mode": "extended",
-  "capsule_include_context_id": true,
+  "disable_capsule_context_id": false,
   "tls": {},
   "address": [],
   "advertise_routes": [],
@@ -41,49 +41,49 @@ title: MASQUE క్లయెంట్
 
 <Callout type="info">
 
-ఒకే అంశం ఉంటే, JSON అర్రేలోని చదరపు బ్రాకెట్లను `[]` వదిలివేయవచ్చు.
+కంటెంట్ కేవలం ఒకే అంశంగా ఉన్నప్పుడు JSON Array [] ట్యాగ్‌ను వదిలివేయవచ్చు
 
 </Callout>
 
-## ఫీల్డ్‌లు [#fields]
+### ఫీల్డ్‌లు [#fields]
 
-### server
+#### server
 
 **అవసరం**
 
 సర్వర్ అడ్రస్.
 
-### server_port
+#### server_port
 
 **అవసరం**
 
 సర్వర్ పోర్ట్.
 
-### username
+#### username
 
 బేసిక్ ఆథరైజేషన్ వినియోగదారు పేరు.
 
-### password
+#### password
 
 బేసిక్ ఆథరైజేషన్ పాస్‌వర్డ్.
 
-### protocol
+#### protocol
 
 HTTP/1.1 `Upgrade` హెడర్ లేదా HTTP/2 మరియు HTTP/3 Extended CONNECT `:protocol` సూడో-హెడర్‌లో పంపబడే ప్రోటోకాల్ టోకెన్.
 
 డిఫాల్ట్‌గా `connect-ip` ఉపయోగించబడుతుంది.
 
-### path
+#### path
 
 IP ప్రాక్సింగ్ రిసోర్స్ యొక్క URI టెంప్లేట్ పాత్; `target` మరియు `ipproto` వేరియబుల్‌లను కలిగి ఉండవచ్చు.
 
 డిఫాల్ట్‌గా `/.well-known/masque/ip/{target}/{ipproto}/` ఉపయోగించబడుతుంది.
 
-### headers
+#### headers
 
 HTTP అభ్యర్థన యొక్క అదనపు హెడర్‌లు.
 
-### version
+#### version
 
 HTTP వెర్షన్.
 
@@ -93,41 +93,38 @@ HTTP వెర్షన్.
 
 `2` అయినప్పుడు, [QUIC ఫీల్డ్‌లు](#quic-fields) స్థానంలో [HTTP2 ఫీల్డ్‌లు](#http2-fields) ఉపయోగించబడతాయి.
 
-### disable_version_fallback
+#### disable_version_fallback
 
 తక్కువ HTTP వెర్షన్‌కు స్వయంచాలక ఫాల్‌బ్యాక్‌ను నిలిపివేయండి.
 
-### connection_rotation_interval
+#### connection_rotation_interval
 
 HTTP/2 మరియు HTTP/3 కనెక్షన్ రొటేషన్ కోసం [HTTP క్లయింట్](/configuration/shared/http-client/#connection_rotation_interval) చూడండి.
 
-### http2_connect_mode
+#### http2_connect_mode
 
 HTTP/3 నుండి ఫాల్‌బ్యాక్‌తో సహా HTTP/2 కోసం CONNECT అభ్యర్థన ఫార్మాట్‌ను ఎంచుకుంటుంది.
 
 - `extended` (డిఫాల్ట్) అనేది [protocol](#protocol) మరియు [path](#path) తో Extended CONNECT ఉపయోగిస్తుంది.
-- `plain` అనేది హోస్ట్ మరియు పోర్ట్‌కు సాధారణ CONNECT అభ్యర్థనను పంపుతుంది. ఇది `:protocol`, `:scheme` మరియు `:path` లను వదిలివేస్తుంది మరియు `Capsule-Protocol` హెడర్‌ను జోడించదు.
-  సర్వర్‌కు అవసరమైన ఏవైనా హెడర్‌ల కోసం [headers](#headers) ఉపయోగించండి.
+- `plain` అనేది సాధారణ CONNECT అభ్యర్థనను ఉపయోగిస్తుంది.
 
-### capsule_include_context_id
+#### disable_capsule_context_id
 
-DATAGRAM క్యాప్సూల్స్‌లో ప్రతి IP ప్యాకెట్ ముందు Context ID 0 ని చేర్చండి. డిఫాల్ట్‌గా ప్రారంభించబడింది.
+DATAGRAM క్యాప్సూల్స్‌లో Context ID ని చేర్చవద్దు.
 
-DATAGRAM క్యాప్సూల్స్‌లో రా IP ప్యాకెట్‌లను పంపే మరియు స్వీకరించే సర్వర్‌ల కోసం ఈ ఎంపికను నిలిపివేయండి. స్థానిక HTTP/3 డేటాగ్రామ్‌లు ఎల్లప్పుడూ Context ID ని కలిగి ఉంటాయి.
-
-### tls
+#### tls
 
 TLS కాన్ఫిగరేషన్, [TLS](/configuration/shared/tls/#outbound) చూడండి.
 
 HTTP/3 కోసం అవసరం.
 
-### address
+#### address
 
-CIDR నోటేషన్‌లో స్థిర స్థానిక టన్నెల్ అడ్రస్‌లు, ఉదాహరణకు `192.0.2.2/32` మరియు `2001:db8::2/128`.
+ఇంటర్‌ఫేస్‌కు కేటాయించాల్సిన IP ప్రిఫిక్స్‌ల జాబితా.
 
-ఖాళీగా ఉంటే, క్లయెంట్ సర్వర్ నుండి అడ్రస్‌లను అభ్యర్థిస్తుంది. కాన్ఫిగర్ చేసినప్పుడు, క్లయెంట్ ప్రతి కనెక్షన్‌లో ఈ అడ్రస్‌లను ఉపయోగిస్తుంది మరియు సర్వర్ అడ్రస్ కేటాయింపులను విస్మరిస్తుంది. [advertise_routes](#advertise_routes) తో పాటు ఈ ప్రిఫిక్స్‌లకు ఉద్దేశించిన ప్యాకెట్‌లను కూడా క్లయెంట్ ఆమోదిస్తుంది.
+ఖాళీగా ఉంటే సర్వర్ నుండి అభ్యర్థించబడుతుంది.
 
-### advertise_routes
+#### advertise_routes
 
 సర్వర్‌కు ప్రకటించడానికి IP ప్రిఫిక్స్‌ల జాబితా.
 
@@ -135,7 +132,7 @@ CIDR నోటేషన్‌లో స్థిర స్థానిక టన
 
 sing-box సర్వర్‌లు [users.allowed_routes](/configuration/endpoint/masque-server/#usersallowed_routes) అనుమతించిన ప్రిఫిక్స్‌లను మాత్రమే ఆమోదిస్తాయి.
 
-### system
+#### system
 
 సిస్టమ్ ఇంటర్‌ఫేస్ ఉపయోగించండి.
 
@@ -143,38 +140,38 @@ sing-box సర్వర్‌లు [users.allowed_routes](/configuration/endpo
 
 నిలిపివేస్తే, sing-box అంతర్గత నెట్‌వర్క్ స్టాక్‌ను ఉపయోగిస్తుంది.
 
-### name
+#### name
 
 సిస్టమ్ ఇంటర్‌ఫేస్ కోసం కస్టమ్ ఇంటర్‌ఫేస్ పేరు.
 
 డిఫాల్ట్‌గా స్వయంచాలకంగా రూపొందించబడిన `masque` ఇంటర్‌ఫేస్ పేరు ఉపయోగించబడుతుంది.
 
-### mtu
+#### mtu
 
 టన్నెల్ MTU.
 
 డిఫాల్ట్‌గా `1280` ఉపయోగించబడుతుంది.
 
-### on_demand
+#### on_demand
 
 అవసరమైనప్పుడు ఎండ్‌పాయింట్ డిస్‌కనెక్ట్ అవ్వడానికి అనుమతించండి.
 
-## HTTP2 ఫీల్డ్‌లు [#http2-fields]
+### HTTP2 ఫీల్డ్‌లు [#http2-fields]
 
 `version` విలువ `2` అయినప్పుడు.
 
 వివరాల కోసం [HTTP2 ఫీల్డ్‌లు](/configuration/shared/http2/) చూడండి.
 
-## QUIC ఫీల్డ్‌లు [#quic-fields]
+### QUIC ఫీల్డ్‌లు [#quic-fields]
 
 `version` విలువ `3` (డిఫాల్ట్) అయినప్పుడు.
 
 వివరాల కోసం [QUIC ఫీల్డ్‌లు](/configuration/shared/quic/) చూడండి.
 
-## UDP NAT ఫీల్డ్‌లు [#udp-nat-fields]
+### UDP NAT ఫీల్డ్‌లు [#udp-nat-fields]
 
 వివరాల కోసం [UDP NAT ఫీల్డ్‌లు](/configuration/shared/udp-nat/) చూడండి.
 
-## డయల్ ఫీల్డ్‌లు [#dial-fields]
+### డయల్ ఫీల్డ్‌లు [#dial-fields]
 
 వివరాల కోసం [డయల్ ఫీల్డ్‌లు](/configuration/shared/dial/) చూడండి.

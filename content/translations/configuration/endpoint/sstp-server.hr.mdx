@@ -6,7 +6,7 @@ title: SSTP poslužitelj
 
 Krajnja točka `sstp-server` je [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/) poslužitelj.
 
-## Struktura
+### Struktura
 
 ```json
 {
@@ -46,15 +46,15 @@ Krajnja točka `sstp-server` je [SSTP](https://learn.microsoft.com/en-us/openspe
 }
 ```
 
-## Polja za osluškivanje
+### Polja za osluškivanje
 
 Pojedinosti potražite u [Polja za osluškivanje](/configuration/shared/listen/).
 
 `listen_port` je TCP priključak za SSTP. Zadana vrijednost je `443`.
 
-## Polja
+### Polja
 
-### tls
+#### tls
 
 **Obavezno**
 
@@ -62,68 +62,82 @@ TLS konfiguracija, pogledajte [TLS](/configuration/shared/tls/#inbound).
 
 EAP-TLS i PEAP koriste isti certifikat poslužitelja kao SSTP.
 
-### address
+#### address
 
 **Obavezno**
 
-Adrese tunela s duljinama prefiksa. Poslužitelj koristi svaku navedenu adresu, a klijentima dodjeljuje preostale adrese iz odgovarajućeg prefiksa.
+Popis IP prefiksa mreže tunela.
 
-### users
+Adresu prefiksa koristi sam poslužitelj, a ostale adrese u prefiksu dodjeljuju se klijentima.
+
+#### users
 
 Korisnička imena i lozinke za PPP autentifikaciju. Pravilo usmjeravanja [auth_user](/configuration/route/rule/#auth_user) može koristiti ime autenticiranog korisnika.
 
-### users.address
+#### users.address
 
 Popis IP prefiksa unutar [address](#address) rezerviranih za korisnika.
 
-### auth_methods
+#### auth_methods
 
 [Metode PPP autentifikacije](/configuration/endpoint/sstp-client/#auth_methods) prema redoslijedu prioriteta.
 
 Postavite [users](#users) ili [eap_tls](#eap_tls) da biste zahtijevali PPP autentifikaciju.
 
-### eap_tls
+#### eap_tls
 
-#### client_certificate, client_certificate_path
+Prihvaća klijente autentificirane putem EAP-TLS.
 
-Pouzdani CA certifikati za EAP-TLS autentifikaciju klijenta u PEM formatu ili putanje do PEM datoteka.
+Obavezno je `eap_tls.client_certificate` ili `eap_tls.client_certificate_path`.
 
-Obavezno ako je postavljen `eap_tls`.
+#### eap_tls.client_certificate
 
-### mppe
+Polje redaka pouzdanih CA certifikata za provjeru klijentskih certifikata, u formatu PEM.
+
+#### eap_tls.client_certificate_path
+
+Popis putanja do pouzdanih CA certifikata za provjeru klijentskih certifikata, u formatu PEM.
+
+#### mppe
 
 Zahtijeva Microsoftovo šifriranje od točke do točke (MPPE) tijekom PPP pregovora.
 
-### advertise_routes
+#### advertise_routes
 
-Popis IP prefiksa koji se klijentima oglašavaju putem besklasnih statičkih ruta DHCPv4 i oglasa IPv6 usmjerivača.
+Popis IP prefiksa koji se oglašavaju klijentima.
 
-### dns
+#### dns
 
-Adrese DNS poslužitelja koje se oglašavaju klijentima.
+Adrese DNS poslužitelja koje se šalju klijentima.
 
-### search_domains
+#### search_domains
 
-Domene za DNS pretraživanje koje se oglašavaju klijentima.
+Domene za DNS pretraživanje koje se šalju klijentima.
 
-### wins
+#### wins
 
-IPv4 adrese poslužitelja usluge Windows Internet Name Service (WINS) koje se oglašavaju klijentima.
+IPv4 adrese poslužitelja usluge Windows Internet Name Service (WINS) koje se šalju klijentima.
 
-### system
+#### system
 
 Koristi sustavsko sučelje.
 
-Zahtijeva ovlasti.
+Zahtijeva privilegije i ne smije biti u sukobu s postojećim sustavskim sučeljima.
 
-### name
+Ako je onemogućeno, sing-box koristi interni mrežni stog.
+
+#### name
 
 Prilagođeni naziv sustavskog sučelja.
 
-### mtu
+Zadano se koristi automatski generirani naziv sučelja `sstp`.
 
-Najveća veličina korisnog tereta PPP-a u bajtovima.
+#### mtu
 
-## Polja za UDP NAT [#udp-nat-fields]
+MTU tunela.
+
+Zadano se koristi `1500`.
+
+### Polja za UDP NAT [#udp-nat-fields]
 
 Pojedinosti potražite u [Polja za UDP NAT](/configuration/shared/udp-nat/).

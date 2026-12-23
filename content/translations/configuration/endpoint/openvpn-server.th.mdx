@@ -10,7 +10,7 @@ title: เซิร์ฟเวอร์ OpenVPN
 
 </Callout>
 
-## โครงสร้าง [#structure]
+### โครงสร้าง [#structure]
 
 ```json
 {
@@ -106,17 +106,17 @@ title: เซิร์ฟเวอร์ OpenVPN
 
 <Callout type="info">
 
-หากมีเพียงรายการเดียว สามารถละวงเล็บเหลี่ยม `[]` ของอาร์เรย์ JSON ได้
+คุณสามารถละเครื่องหมาย JSON Array `[]` ได้เมื่อมีข้อมูลเพียงรายการเดียว
 
 </Callout>
 
-## ฟิลด์ Listen [#listen-fields]
+### ฟิลด์ Listen [#listen-fields]
 
 ดูรายละเอียดที่[ฟิลด์ Listen](/configuration/shared/listen/) ทั้งนี้ `udp_timeout` เป็นส่วนหนึ่งของ[ฟิลด์ UDP NAT](#udp-nat-fields) ด้านล่าง
 
-## ฟิลด์ [#fields]
+### ฟิลด์ [#fields]
 
-### system
+#### system
 
 ใช้อินเทอร์เฟซระบบ
 
@@ -124,19 +124,19 @@ title: เซิร์ฟเวอร์ OpenVPN
 
 หากปิดใช้งาน sing-box จะใช้สแต็กเครือข่ายภายใน
 
-### name
+#### name
 
 ชื่ออินเทอร์เฟซแบบกำหนดเองสำหรับอินเทอร์เฟซระบบ
 
 ค่าเริ่มต้นจะใช้ชื่ออินเทอร์เฟซ `ovpn` ที่สร้างขึ้นโดยอัตโนมัติ
 
-### mtu
+#### mtu
 
 ค่า MTU ของอินเทอร์เฟซ OpenVPN
 
 ค่าเริ่มต้นคือ `1500`
 
-### mode
+#### mode
 
 โหมดเซสชันของ OpenVPN เลือกได้หนึ่งค่าจาก `tls` หรือ `static_key`
 
@@ -144,7 +144,7 @@ title: เซิร์ฟเวอร์ OpenVPN
 
 `static_key` ให้บริการเพียร์หนึ่งรายโดยไม่มีช่องทางควบคุม TLS หรือ forward secrecy
 
-### network
+#### network
 
 เครือข่ายการขนส่ง OpenVPN เลือกได้หนึ่งค่าจาก `udp` หรือ `tcp`
 
@@ -152,19 +152,19 @@ title: เซิร์ฟเวอร์ OpenVPN
 
 แต่ละปลายทางให้บริการเครือข่ายการขนส่งได้เพียงอย่างเดียว หากต้องการให้บริการทั้ง TCP และ UDP ให้กำหนดค่าสองปลายทางโดยใช้ซับเน็ต `address` แยกกัน
 
-### remote
+#### remote
 
 ที่อยู่เพียร์ระยะไกลแบบคงที่สำหรับเซิร์ฟเวอร์ UDP `static_key`
 
 จำเป็นร่วมกับ `remote_port` ในโหมด UDP `static_key`
 
-### remote_port
+#### remote_port
 
 พอร์ตเพียร์ระยะไกลแบบคงที่สำหรับเซิร์ฟเวอร์ UDP `static_key`
 
 จำเป็นร่วมกับ `remote` ในโหมด UDP `static_key`
 
-### max_clients
+#### max_clients
 
 จำนวนสูงสุดของเซสชันไคลเอนต์ TLS ที่เชื่อมต่อแล้วและที่รอดำเนินการ
 
@@ -172,7 +172,7 @@ title: เซิร์ฟเวอร์ OpenVPN
 
 ต้องเป็น `0` หรือ `1` ในโหมด `static_key`
 
-### address
+#### address
 
 **จำเป็น**
 
@@ -186,25 +186,25 @@ title: เซิร์ฟเวอร์ OpenVPN
 
 ในโหมด `static_key` ค่าเหล่านี้คือคำนำหน้าอุโมงค์ท้องถิ่นแทนที่จะเป็นกลุ่มที่อยู่
 
-### peer_address
+#### peer_address
 
 ที่อยู่เพียร์ของอุโมงค์ IPv4
 
 จำเป็นเมื่อกำหนดค่า `address` แบบ IPv4 ในโหมด `static_key`
 
-### peer_address_ipv6
+#### peer_address_ipv6
 
 ที่อยู่เพียร์ของอุโมงค์ IPv6
 
 จำเป็นเมื่อกำหนดค่า `address` แบบ IPv6 ในโหมด `static_key`
 
-### topology
+#### topology
 
 โทโพโลยี OpenVPN ที่ส่งต่อไปให้ไคลเอนต์ เลือกได้หนึ่งค่าจาก `subnet`, `p2p` หรือ `net30`
 
 ค่าเริ่มต้นในโหมด TLS คือ `subnet` ค่าเริ่มต้นในโหมด `static_key` คือ `p2p`
 
-### duplicate_cn
+#### duplicate_cn
 
 อนุญาตให้ไคลเอนต์หลายรายที่ใช้งานอยู่มี common name ของใบรับรองหรือชื่อผู้ใช้ที่ผ่านการยืนยันตัวตนซ้ำกันได้
 
@@ -214,7 +214,7 @@ title: เซิร์ฟเวอร์ OpenVPN
 
 ใช้ได้เฉพาะในโหมด TLS
 
-### users
+#### users
 
 รายการผู้ใช้ชื่อผู้ใช้/รหัสผ่านของ OpenVPN
 
@@ -222,21 +222,21 @@ title: เซิร์ฟเวอร์ OpenVPN
 
 ใช้ได้เฉพาะในโหมด TLS
 
-### users.username
+#### users.username
 
 ชื่อผู้ใช้
 
-### users.password
+#### users.password
 
 รหัสผ่าน
 
-### users.address
+#### users.address
 
 <Callout type="info" title="ตั้งแต่ sing-box 1.15.0" />
 
 รายการ IP prefix ภายใน [address](#address) ที่สงวนไว้สำหรับผู้ใช้
 
-### static_key
+#### static_key
 
 เนื้อหาคีย์คงที่ของ OpenVPN
 
@@ -244,7 +244,7 @@ title: เซิร์ฟเวอร์ OpenVPN
 
 ขัดแย้งกับ `static_key_path`
 
-### static_key_path
+#### static_key_path
 
 เส้นทางคีย์คงที่ของ OpenVPN
 
@@ -252,7 +252,7 @@ title: เซิร์ฟเวอร์ OpenVPN
 
 ขัดแย้งกับ `static_key`
 
-### key_direction
+#### key_direction
 
 ทิศทางของคีย์คงที่ เลือกได้หนึ่งค่าจาก `server` หรือ `client`
 
@@ -260,13 +260,13 @@ title: เซิร์ฟเวอร์ OpenVPN
 
 ใช้ได้เฉพาะในโหมด `static_key`
 
-### tls
+#### tls
 
 จำเป็นในโหมด TLS
 
 การกำหนดค่า TLS ของช่องทางควบคุม OpenVPN
 
-### tls.certificate
+#### tls.certificate
 
 เนื้อหาใบรับรองเซิร์ฟเวอร์ TLS
 
@@ -274,7 +274,7 @@ title: เซิร์ฟเวอร์ OpenVPN
 
 ขัดแย้งกับ `tls.certificate_path`
 
-### tls.certificate_path
+#### tls.certificate_path
 
 เส้นทางใบรับรองเซิร์ฟเวอร์ TLS
 
@@ -282,7 +282,7 @@ title: เซิร์ฟเวอร์ OpenVPN
 
 ขัดแย้งกับ `tls.certificate`
 
-### tls.key
+#### tls.key
 
 เนื้อหาคีย์ส่วนตัวของเซิร์ฟเวอร์ TLS
 
@@ -290,7 +290,7 @@ title: เซิร์ฟเวอร์ OpenVPN
 
 ขัดแย้งกับ `tls.key_path`
 
-### tls.key_path
+#### tls.key_path
 
 เส้นทางคีย์ส่วนตัวของเซิร์ฟเวอร์ TLS
 
@@ -298,7 +298,7 @@ title: เซิร์ฟเวอร์ OpenVPN
 
 ขัดแย้งกับ `tls.key`
 
-### tls.client_certificate
+#### tls.client_certificate
 
 เนื้อหาใบรับรอง CA ของ TLS ที่ใช้ตรวจสอบใบรับรองไคลเอนต์
 
@@ -306,7 +306,7 @@ title: เซิร์ฟเวอร์ OpenVPN
 
 ขัดแย้งกับ `tls.client_certificate_path`
 
-### tls.client_certificate_path
+#### tls.client_certificate_path
 
 เส้นทางใบรับรอง CA ของ TLS ที่ใช้ตรวจสอบใบรับรองไคลเอนต์
 
@@ -314,7 +314,7 @@ title: เซิร์ฟเวอร์ OpenVPN
 
 ขัดแย้งกับ `tls.client_certificate`
 
-### tls.verify_client_certificate
+#### tls.verify_client_certificate
 
 นโยบายใบรับรองไคลเอนต์ของ OpenVPN เลือกได้หนึ่งค่าจาก `require`, `optional` หรือ `none`
 
@@ -324,37 +324,37 @@ title: เซิร์ฟเวอร์ OpenVPN
 
 หากตั้งค่าเป็น `none` จะไม่ร้องขอใบรับรองไคลเอนต์
 
-### tls.client_name
+#### tls.client_name
 
 ชื่อใบรับรองไคลเอนต์ที่คาดหวัง ปิดใช้งานเมื่อเว้นว่าง
 
-### tls.client_name_type
+#### tls.client_name_type
 
 ฟิลด์ของใบรับรองที่จับคู่กับ `tls.client_name` เลือกได้หนึ่งค่าจาก `subject`, `name` หรือ `name-prefix`
 
 ค่าเริ่มต้นคือ `name` เมื่อกำหนดค่า `tls.client_name`
 
-### tls.peer_fingerprint
+#### tls.peer_fingerprint
 
 ลายนิ้วมือ SHA-256 ที่อนุญาตของใบรับรองระดับใบของไคลเอนต์ สามารถใช้การตรวจสอบด้วยลายนิ้วมืออย่างเดียวโดยไม่มี CA ของไคลเอนต์ได้
 
-### tls.crl_path
+#### tls.crl_path
 
 เส้นทางไปยังรายการเพิกถอนใบรับรองที่ใช้ปฏิเสธใบรับรองไคลเอนต์ที่ถูกเพิกถอน
 
-### tls.remote_certificate_ku
+#### tls.remote_certificate_ku
 
 มาสก์การใช้งานคีย์ของใบรับรองไคลเอนต์ที่จำเป็นในรูปแบบ `remote-cert-ku` ของ OpenVPN
 
-### tls.remote_certificate_eku
+#### tls.remote_certificate_eku
 
 การใช้งานคีย์แบบขยายของใบรับรองไคลเอนต์ที่จำเป็น ขัดแย้งกับ `tls.remote_certificate_tls` ที่กำหนดค่าไว้โดยตรง
 
-### tls.remote_certificate_tls
+#### tls.remote_certificate_tls
 
 การตรวจสอบวัตถุประสงค์ของใบรับรองไคลเอนต์ เลือกได้หนึ่งค่าจาก `server`, `client` หรือ `none` ค่าเริ่มต้นคือ `client`
 
-### tls.certificate_profile
+#### tls.certificate_profile
 
 โปรไฟล์ใบรับรอง เลือกได้หนึ่งค่าจาก `insecure`, `legacy`, `preferred` หรือ `suiteb`
 
@@ -364,25 +364,25 @@ title: เซิร์ฟเวอร์ OpenVPN
 
 เมื่อเลือก `suiteb` รายการชุดรหัสลับ TLS 1.2 จะใช้ชุด Suite B ECDHE-ECDSA AES-GCM เป็นค่าเริ่มต้นเมื่อ `tls.cipher` ว่างเปล่า และกลุ่ม TLS จะใช้ `secp256r1` และ `secp384r1` เป็นค่าเริ่มต้นเมื่อ `tls.groups` ว่างเปล่า
 
-### tls.ns_certificate_type
+#### tls.ns_certificate_type
 
 การตรวจสอบประเภทใบรับรอง Netscape ที่เลิกใช้แล้ว เลือกได้หนึ่งค่าจาก `server` หรือ `client`
 
-### tls.version_min
+#### tls.version_min
 
 เวอร์ชัน TLS ขั้นต่ำ ค่าเริ่มต้นคือ `1.2`
 
-### tls.version_max
+#### tls.version_max
 
 เวอร์ชัน TLS สูงสุด ค่าเริ่มต้นจะใช้เวอร์ชันสูงสุดที่รองรับ
 
-### tls.cipher
+#### tls.cipher
 
 ชื่อชุดรหัสลับแบบ OpenSSL หรือ IANA ที่คั่นด้วยโคลอนซึ่งอนุญาตสำหรับ TLS 1.2 และเวอร์ชันก่อนหน้า เช่น `ECDHE-ECDSA-AES256-GCM-SHA384` หรือ `TLS-ECDHE-ECDSA-WITH-AES-256-GCM-SHA384` ลำดับในรายการจะถูกเพิกเฉย
 
 หากเว้นว่างจะใช้ชุดรหัสลับ TLS เริ่มต้น
 
-### tls.groups
+#### tls.groups
 
 กลุ่มการแลกเปลี่ยนคีย์ TLS ที่คั่นด้วยโคลอน ลำดับในรายการจะถูกเพิกเฉย
 
@@ -390,7 +390,7 @@ title: เซิร์ฟเวอร์ OpenVPN
 
 หากเว้นว่างจะใช้กลุ่ม TLS เริ่มต้น
 
-### tls.control_wrap
+#### tls.control_wrap
 
 การห่อหุ้มช่องทางควบคุม OpenVPN
 
@@ -398,7 +398,7 @@ title: เซิร์ฟเวอร์ OpenVPN
 
 ปิดใช้งานเป็นค่าเริ่มต้น
 
-### tls.control_wrap.type
+#### tls.control_wrap.type
 
 **จำเป็น**
 
@@ -406,7 +406,7 @@ title: เซิร์ฟเวอร์ OpenVPN
 
 สำหรับ `tls_crypt_v2` คีย์คือคีย์ของเซิร์ฟเวอร์
 
-### tls.control_wrap.key
+#### tls.control_wrap.key
 
 เนื้อหาคีย์สำหรับการห่อหุ้มช่องทางควบคุม
 
@@ -414,7 +414,7 @@ title: เซิร์ฟเวอร์ OpenVPN
 
 ขัดแย้งกับ `tls.control_wrap.key_path`
 
-### tls.control_wrap.key_path
+#### tls.control_wrap.key_path
 
 เส้นทางคีย์สำหรับการห่อหุ้มช่องทางควบคุม
 
@@ -422,7 +422,7 @@ title: เซิร์ฟเวอร์ OpenVPN
 
 ขัดแย้งกับ `tls.control_wrap.key`
 
-### tls.control_wrap.direction
+#### tls.control_wrap.direction
 
 ทิศทางคีย์ `tls-auth` ของ OpenVPN เลือกได้หนึ่งค่าจาก `server` หรือ `client`
 
@@ -432,7 +432,7 @@ title: เซิร์ฟเวอร์ OpenVPN
 
 หากเว้นว่างจะใช้คีย์แบบสองทิศทาง ซึ่งตรงกับการละเว้น `key-direction` บนทั้งสองเพียร์
 
-### tls.control_wrap.force_cookie
+#### tls.control_wrap.force_cookie
 
 บังคับให้ไคลเอนต์ `tls-crypt-v2` ผ่าน UDP ต้องรองรับคุกกี้เซสชันแบบไร้สถานะ
 
@@ -440,7 +440,7 @@ title: เซิร์ฟเวอร์ OpenVPN
 
 ปิดใช้งานเป็นค่าเริ่มต้น
 
-### cipher
+#### cipher
 
 ชุดรหัสลับของช่องทางข้อมูลที่ใช้ในโหมด `static_key`
 
@@ -448,7 +448,7 @@ title: เซิร์ฟเวอร์ OpenVPN
 
 ใช้ได้เฉพาะในโหมด `static_key`
 
-### data_ciphers
+#### data_ciphers
 
 ชุดรหัสลับของช่องทางข้อมูล OpenVPN ที่อนุญาต
 
@@ -458,7 +458,7 @@ title: เซิร์ฟเวอร์ OpenVPN
 
 ใช้ได้เฉพาะในโหมด TLS
 
-### data_ciphers_fallback
+#### data_ciphers_fallback
 
 ชุดรหัสลับของช่องทางข้อมูล OpenVPN สำหรับไคลเอนต์รุ่นเก่าที่ไม่รองรับการเจรจาชุดรหัสลับ
 
@@ -468,69 +468,69 @@ title: เซิร์ฟเวอร์ OpenVPN
 
 ใช้ได้เฉพาะในโหมด TLS
 
-### auth
+#### auth
 
 อัลกอริทึมย่อยตรวจสอบความถูกต้องของช่องทางข้อมูล OpenVPN
 
 ค่าเริ่มต้นคือ `SHA1` ใช้ได้เฉพาะกับชุดรหัสลับข้อมูลที่ไม่ใช่ AEAD และ `tls_auth`
 
-### mss_fix
+#### mss_fix
 
 ขนาดแพ็กเก็ตที่ห่อหุ้มสูงสุดที่ใช้จำกัด TCP MSS การคำนวณเริ่มต้นของต้นน้ำใช้ `1492` กับค่า MTU เริ่มต้น
 
-### mss_fix_disabled
+#### mss_fix_disabled
 
 ปิดใช้งานการจำกัด MSS รวมถึงค่าจำกัดเริ่มต้น
 
-### mss_fix_mode
+#### mss_fix_mode
 
 โหมดการคำนวณสำหรับ `mss_fix` ที่ระบุไว้โดยตรง เลือกได้หนึ่งค่าจาก `mtu` หรือ `fixed` จำเป็นต้องตั้งค่า `mss_fix`
 
-### replay_window
+#### replay_window
 
 ขนาดหน้าต่างป้องกันการเล่นซ้ำของช่องทางข้อมูล UDP ค่าเริ่มต้นคือ `64`
 
-### replay_window_time
+#### replay_window_time
 
 ระยะเวลาของหน้าต่างป้องกันการเล่นซ้ำของ UDP ค่าเริ่มต้นคือ `15s` ค่าต้องเป็นจำนวนเต็มวินาที
 
-### push
+#### push
 
 ตัวเลือกที่ส่งต่อไปให้ไคลเอนต์
 
-### push.routes
+#### push.routes
 
 เส้นทางที่จะส่งต่อไปให้ไคลเอนต์
 
 สามารถผสมคำนำหน้า IPv4 และ IPv6 เข้าด้วยกันได้
 
-### push.dns
+#### push.dns
 
 ที่อยู่เซิร์ฟเวอร์ DNS ที่จะส่งต่อไปให้ไคลเอนต์
 
 ใช้ `dhcp-option DNS`/`DNS6` แบบเดิม กลุ่มเซิร์ฟเวอร์ DNS สมัยใหม่ที่ส่งต่อไปจะเขียนทับที่อยู่เหล่านี้บนไคลเอนต์ที่รองรับ
 
-### push.dns_servers
+#### push.dns_servers
 
 กลุ่มเซิร์ฟเวอร์ DNS สมัยใหม่ของ OpenVPN ที่จะส่งต่อไป แต่ละรายการประกอบด้วย `priority`, `addresses`, ตัวเลือก `resolve_domains`, `dnssec`, `transport` และ `sni`
 
 ที่อยู่รองรับที่อยู่ IP หรือ `IP:port` (พอร์ต IPv6 ใช้ `[IPv6]:port`) โดย `transport` เป็นหนึ่งค่าจาก `plain`, `dot` หรือ `doh` และ `dnssec` เป็นหนึ่งค่าจาก `yes`, `optional` หรือ `no` ไคลเอนต์ OpenVPN จะใช้เฉพาะกลุ่มที่มีหมายเลขลำดับความสำคัญต่ำที่สุดเท่านั้น
 
-### push.search_domains
+#### push.search_domains
 
 โดเมนการค้นหาสมัยใหม่ของ OpenVPN ที่จะส่งต่อไป
 
-### push.dhcp_options
+#### push.dhcp_options
 
 ค่า `dhcp-option` แบบเดิมเพิ่มเติมที่จะส่งต่อไปโดยไม่ต้องมีคำนำหน้า `dhcp-option`
 
-### push.redirect_gateway
+#### push.redirect_gateway
 
 ส่งต่อ `redirect-gateway` ให้ไคลเอนต์ ซึ่งจะกำหนดเส้นทางการรับส่งข้อมูลของไคลเอนต์ผ่าน VPN ตาม `push.redirect_gateway_flags`
 
 เมื่อ `push.redirect_gateway_flags` ว่างเปล่า จะใช้ `def1` เป็นค่าเริ่มต้น
 
-### push.redirect_gateway_flags
+#### push.redirect_gateway_flags
 
 แฟล็ก `redirect-gateway` ของ OpenVPN ที่จะส่งต่อไปให้ไคลเอนต์
 
@@ -538,11 +538,11 @@ title: เซิร์ฟเวอร์ OpenVPN
 
 ค่าเริ่มต้นคือ `def1`
 
-### push.block_outside_dns
+#### push.block_outside_dns
 
 ส่งต่อ `block-outside-dns` ให้ไคลเอนต์ ซึ่งจะบล็อกคำค้นหา DNS นอก VPN บนไคลเอนต์ Windows
 
-### push.ping_interval
+#### push.ping_interval
 
 ช่วงเวลา `ping` ของ OpenVPN ที่ส่งต่อไปให้ไคลเอนต์
 
@@ -552,7 +552,7 @@ title: เซิร์ฟเวอร์ OpenVPN
 
 ปิดใช้งานเป็นค่าเริ่มต้น
 
-### push.ping_restart
+#### push.ping_restart
 
 เวลาหมดเวลา `ping-restart` ของ OpenVPN ที่ส่งต่อไปให้ไคลเอนต์
 
@@ -562,7 +562,7 @@ title: เซิร์ฟเวอร์ OpenVPN
 
 ปิดใช้งานเป็นค่าเริ่มต้น
 
-### ping_interval
+#### ping_interval
 
 ช่วงเวลาที่เซิร์ฟเวอร์จะส่ง ping ในช่องทางข้อมูลเมื่อไม่มีแพ็กเก็ตใดถูกส่งไปยังไคลเอนต์
 
@@ -572,7 +572,7 @@ title: เซิร์ฟเวอร์ OpenVPN
 
 ปิดใช้งานเป็นค่าเริ่มต้น
 
-### ping_restart
+#### ping_restart
 
 ระยะเวลาที่ไม่ได้รับแพ็กเก็ตใดๆ ก่อนที่เซิร์ฟเวอร์จะปิดเซสชันของไคลเอนต์
 
@@ -582,7 +582,7 @@ title: เซิร์ฟเวอร์ OpenVPN
 
 ปิดใช้งานเป็นค่าเริ่มต้น
 
-### renegotiate_interval
+#### renegotiate_interval
 
 ช่วงเวลาการเจรจา TLS ใหม่ของ OpenVPN
 
@@ -590,25 +590,25 @@ title: เซิร์ฟเวอร์ OpenVPN
 
 ใช้ได้เฉพาะในโหมด TLS
 
-### renegotiate_disabled
+#### renegotiate_disabled
 
 ปิดใช้งานการเจรจา TLS ใหม่ตามเวลา รวมถึงช่วงเวลาเริ่มต้น
 
 ใช้ได้เฉพาะในโหมด TLS
 
-### renegotiate_bytes
+#### renegotiate_bytes
 
 เจรจาคีย์ช่องทางข้อมูลใหม่หลังจากส่งข้อมูลครบตามจำนวนไบต์นี้ ค่า `0` จะใช้ค่าเริ่มต้นของ OpenVPN ที่ขึ้นอยู่กับชุดรหัสลับ
 
 ใช้ได้เฉพาะในโหมด TLS
 
-### renegotiate_packets
+#### renegotiate_packets
 
 เจรจาคีย์ช่องทางข้อมูลใหม่หลังจากส่งครบตามจำนวนแพ็กเก็ตนี้ ค่า `0` จะใช้ค่าเริ่มต้นของ OpenVPN ที่ขึ้นอยู่กับชุดรหัสลับ
 
 ใช้ได้เฉพาะในโหมด TLS
 
-### handshake_window
+#### handshake_window
 
 เวลาสูงสุดที่อนุญาตสำหรับการแฮนด์เชค TLS ครั้งแรกและการเจรจา TLS ใหม่แต่ละครั้ง
 
@@ -616,7 +616,7 @@ title: เซิร์ฟเวอร์ OpenVPN
 
 ใช้ได้เฉพาะในโหมด TLS
 
-## ฟิลด์ UDP NAT [#udp-nat-fields]
+### ฟิลด์ UDP NAT [#udp-nat-fields]
 
 ฟิลด์เหล่านี้กำหนดค่าเซสชัน UDP สำหรับการรับส่งข้อมูลผ่านอินเทอร์เฟซ OpenVPN
 

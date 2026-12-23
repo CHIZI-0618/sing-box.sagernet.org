@@ -6,7 +6,7 @@ title: SSTP ਕਲਾਇੰਟ
 
 `sstp-client` ਐਂਡਪੁਆਇੰਟ ਇੱਕ [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/) ਕਲਾਇੰਟ ਹੈ।
 
-## ਢਾਂਚਾ [#structure]
+### ਢਾਂਚਾ [#structure]
 
 ```json
 {
@@ -44,37 +44,45 @@ title: SSTP ਕਲਾਇੰਟ
 }
 ```
 
-## ਫ਼ੀਲਡ [#fields]
+### ਫ਼ੀਲਡ [#fields]
 
-### server
+#### server
 
 **ਲੋੜੀਂਦਾ**
 
-SSTP ਸਰਵਰ ਦਾ ਪਤਾ।
+ਸਰਵਰ ਦਾ ਪਤਾ।
 
-### server_port
+#### server_port
 
-SSTP ਸਰਵਰ ਦਾ ਪੋਰਟ।
+ਸਰਵਰ ਦਾ ਪੋਰਟ।
 
-### host
+ਡਿਫ਼ੌਲਟ ਤੌਰ 'ਤੇ `443` ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ।
+
+#### host
 
 HTTP ਦਾ `Host` ਹੈਡਰ।
 
-### tls
+#### tls
 
 **ਲੋੜੀਂਦਾ**
 
 TLS ਸੰਰਚਨਾ, [TLS](/configuration/shared/tls/#outbound) ਦੇਖੋ।
 
-### username, password
+#### username
 
-ਪਾਸਵਰਡ ਆਧਾਰਿਤ PPP ਪ੍ਰਮਾਣੀਕਰਨ ਲਈ ਲੌਗਇਨ ਵੇਰਵੇ। ਵਰਤੋਂਕਾਰ ਦੇ ਨਾਂ ਵਿੱਚ Windows ਡੋਮੇਨ ਸ਼ਾਮਲ ਹੋ ਸਕਦਾ ਹੈ।
+ਪਾਸਵਰਡ-ਆਧਾਰਿਤ PPP ਪ੍ਰਮਾਣੀਕਰਨ ਲਈ ਵਰਤੋਂਕਾਰ ਨਾਮ।
 
-### identity
+ਇਸ ਵਿੱਚ Windows ਡੋਮੇਨ ਸ਼ਾਮਲ ਹੋ ਸਕਦਾ ਹੈ।
+
+#### password
+
+ਪਾਸਵਰਡ-ਆਧਾਰਿਤ PPP ਪ੍ਰਮਾਣੀਕਰਨ ਲਈ ਪਾਸਵਰਡ।
+
+#### identity
 
 ਬਾਹਰੀ EAP ਪਛਾਣ।
 
-### auth_methods
+#### auth_methods
 
 ਤਰਜੀਹ ਦੇ ਕ੍ਰਮ ਵਿੱਚ PPP ਪ੍ਰਮਾਣੀਕਰਨ ਦੇ ਤਰੀਕੇ।
 
@@ -89,52 +97,80 @@ TLS ਸੰਰਚਨਾ, [TLS](/configuration/shared/tls/#outbound) ਦੇਖੋ�
 | `eap-tls` | EAP-TLS |
 | `peap` | EAP-MSCHAPv2 ਜਾਂ EAP-TLS ਨਾਲ PEAPv0 |
 
-### eap_tls
+#### eap_tls
 
 EAP-TLS ਅਤੇ PEAP ਲਈ TLS ਸੰਰਚਨਾ।
 
-#### server_name, insecure
+#### eap_tls.server_name
 
-ਅੰਦਰੂਨੀ TLS ਕਨੈਕਸ਼ਨ ਲਈ ਸਰਵਰ ਦਾ ਨਾਂ ਅਤੇ ਸਰਟੀਫਿਕੇਟ ਦੀ ਪੁਸ਼ਟੀ ਦੀਆਂ ਸੈਟਿੰਗਾਂ। [TLS](/configuration/shared/tls/#outbound) ਦੇਖੋ।
+ਅੰਦਰੂਨੀ TLS ਸਰਵਰ ਸਰਟੀਫ਼ਿਕੇਟ ਦੀ ਪੁਸ਼ਟੀ ਕਰਨ ਲਈ ਸਰਵਰ ਨਾਮ।
 
-#### certificate, certificate_path
+ਡਿਫ਼ੌਲਟ ਤੌਰ 'ਤੇ `tls` ਦਾ ਸਰਵਰ ਨਾਮ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ।
 
-PEM ਫਾਰਮੈਟ ਵਿੱਚ ਭਰੋਸੇਯੋਗ CA ਸਰਟੀਫਿਕੇਟ ਜਾਂ PEM ਫਾਈਲਾਂ ਦੇ ਪਾਥ।
+#### eap_tls.insecure
 
-#### client_certificate, client_certificate_path
+ਕਿਸੇ ਵੀ ਅੰਦਰੂਨੀ TLS ਸਰਵਰ ਸਰਟੀਫ਼ਿਕੇਟ ਨੂੰ ਸਵੀਕਾਰ ਕਰਦਾ ਹੈ।
 
-PEM ਫਾਰਮੈਟ ਵਿੱਚ ਕਲਾਇੰਟ ਦੇ ਸਰਟੀਫਿਕੇਟਾਂ ਦੀ ਲੜੀ ਜਾਂ ਲੜੀ ਦੀ ਫਾਈਲ ਦਾ ਪਾਥ। EAP-TLS ਲਈ ਲੋੜੀਂਦੀ ਹੈ।
+#### eap_tls.certificate
 
-#### client_key, client_key_path
+ਅੰਦਰੂਨੀ TLS ਸਰਵਰ ਸਰਟੀਫ਼ਿਕੇਟ ਦੀ ਪੁਸ਼ਟੀ ਕਰਨ ਲਈ PEM ਫ਼ਾਰਮੈਟ ਵਿੱਚ ਭਰੋਸੇਯੋਗ CA ਸਰਟੀਫ਼ਿਕੇਟ ਲਾਈਨ ਐਰੇ।
 
-PEM ਫਾਰਮੈਟ ਵਿੱਚ ਕਲਾਇੰਟ ਦੀ ਪ੍ਰਾਈਵੇਟ ਕੁੰਜੀ ਜਾਂ ਕੁੰਜੀ ਦੀ ਫਾਈਲ ਦਾ ਪਾਥ। EAP-TLS ਲਈ ਲੋੜੀਂਦੀ ਹੈ।
+#### eap_tls.certificate_path
 
-### mppe
+ਅੰਦਰੂਨੀ TLS ਸਰਵਰ ਸਰਟੀਫ਼ਿਕੇਟ ਦੀ ਪੁਸ਼ਟੀ ਕਰਨ ਲਈ PEM ਫ਼ਾਰਮੈਟ ਵਿੱਚ ਭਰੋਸੇਯੋਗ CA ਸਰਟੀਫ਼ਿਕੇਟਾਂ ਦਾ ਪਾਥ।
+
+#### eap_tls.client_certificate
+
+PEM ਫ਼ਾਰਮੈਟ ਵਿੱਚ ਕਲਾਇੰਟ ਸਰਟੀਫ਼ਿਕੇਟ ਚੇਨ ਲਾਈਨ ਐਰੇ।
+
+EAP-TLS ਲਈ ਲੋੜੀਂਦਾ।
+
+#### eap_tls.client_certificate_path
+
+PEM ਫ਼ਾਰਮੈਟ ਵਿੱਚ ਕਲਾਇੰਟ ਸਰਟੀਫ਼ਿਕੇਟ ਚੇਨ ਦਾ ਪਾਥ।
+
+#### eap_tls.client_key
+
+PEM ਫ਼ਾਰਮੈਟ ਵਿੱਚ ਕਲਾਇੰਟ ਪ੍ਰਾਈਵੇਟ ਕੁੰਜੀ ਲਾਈਨ ਐਰੇ।
+
+EAP-TLS ਲਈ ਲੋੜੀਂਦਾ।
+
+#### eap_tls.client_key_path
+
+PEM ਫ਼ਾਰਮੈਟ ਵਿੱਚ ਕਲਾਇੰਟ ਪ੍ਰਾਈਵੇਟ ਕੁੰਜੀ ਦਾ ਪਾਥ।
+
+#### mppe
 
 PPP ਗੱਲਬਾਤ ਦੌਰਾਨ Microsoft ਪੁਆਇੰਟ-ਟੂ-ਪੁਆਇੰਟ ਇਨਕ੍ਰਿਪਸ਼ਨ (MPPE) ਦੀ ਬੇਨਤੀ ਕਰੋ।
 
-### system
+#### system
 
 ਸਿਸਟਮ ਇੰਟਰਫ਼ੇਸ ਵਰਤੋ।
 
-ਵਿਸ਼ੇਸ਼ ਅਧਿਕਾਰਾਂ ਦੀ ਲੋੜ ਹੈ।
+ਵਿਸ਼ੇਸ਼ ਅਧਿਕਾਰਾਂ ਦੀ ਲੋੜ ਹੁੰਦੀ ਹੈ ਅਤੇ ਮੌਜੂਦਾ ਸਿਸਟਮ ਇੰਟਰਫ਼ੇਸਾਂ ਨਾਲ ਟਕਰਾਅ ਨਹੀਂ ਹੋ ਸਕਦਾ।
 
-### name
+ਜੇ ਅਸਮਰੱਥ ਹੋਵੇ, ਤਾਂ sing-box ਅੰਦਰੂਨੀ ਨੈੱਟਵਰਕ ਸਟੈਕ ਵਰਤਦਾ ਹੈ।
+
+#### name
 
 ਸਿਸਟਮ ਇੰਟਰਫ਼ੇਸ ਲਈ ਕਸਟਮ ਇੰਟਰਫ਼ੇਸ ਨਾਮ।
 
-### mtu
+ਡਿਫ਼ੌਲਟ ਤੌਰ 'ਤੇ ਆਪਣੇ ਆਪ ਤਿਆਰ ਕੀਤਾ `sstp` ਇੰਟਰਫ਼ੇਸ ਨਾਮ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ।
 
-ਬਾਈਟਾਂ ਵਿੱਚ PPP ਪੇਲੋਡ ਦਾ ਵੱਧ ਤੋਂ ਵੱਧ ਆਕਾਰ।
+#### mtu
 
-### on_demand
+ਟਨਲ MTU।
+
+ਡਿਫ਼ੌਲਟ ਤੌਰ 'ਤੇ `1500` ਵਰਤਿਆ ਜਾਵੇਗਾ।
+
+#### on_demand
 
 ਲੋੜ ਪੈਣ 'ਤੇ ਐਂਡਪੁਆਇੰਟ ਨੂੰ ਡਿਸਕਨੈਕਟ ਹੋਣ ਦੀ ਆਗਿਆ ਦਿਓ।
 
-## UDP NAT ਫ਼ੀਲਡ [#udp-nat-fields]
+### UDP NAT ਫ਼ੀਲਡ [#udp-nat-fields]
 
 ਵੇਰਵਿਆਂ ਲਈ [UDP NAT ਫ਼ੀਲਡ](/configuration/shared/udp-nat/) ਦੇਖੋ।
 
-## ਡਾਇਲ ਫ਼ੀਲਡ [#dial-fields]
+### ਡਾਇਲ ਫ਼ੀਲਡ [#dial-fields]
 
 ਵੇਰਵਿਆਂ ਲਈ [ਡਾਇਲ ਫ਼ੀਲਡ](/configuration/shared/dial/) ਦੇਖੋ।

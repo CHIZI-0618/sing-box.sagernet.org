@@ -147,7 +147,7 @@ Dla żądań ICMP echo:
 
 #### no_drop
 
-Jeśli nie jest włączone, `method` zostanie tymczasowo nadpisane na `drop` po 50 wywołaniach w ciągu 30 s.
+Jeśli opcja nie jest włączona, `method` zostanie tymczasowo zmienione na `drop` po 50 uruchomieniach w ciągu 30 s.
 
 Niedostępne, gdy `method` jest ustawione na `drop`.
 
@@ -345,13 +345,13 @@ Serwer proxy może rozwiązać domenę na inny adres IP.
 
 #### disable_cache
 
-Wyłącza odczyt i zapis pamięci podręcznej w tym zapytaniu.
+Wyłącza odczyt i zapis pamięci podręcznej dla tego zapytania.
 
 #### disable_optimistic_cache
 
 <Callout type="info" title="Od sing-box 1.14.0" />
 
-Wyłącza optymistyczne buforowanie DNS w tym zapytaniu.
+Wyłącza optymistyczne buforowanie DNS dla tego zapytania.
 
 #### rewrite_ttl
 
@@ -367,7 +367,7 @@ Nadpisuje `dns.timeout`.
 
 #### client_subnet
 
-Domyślnie dołącza dodatkowy rekord OPT `edns0-subnet` z podanym prefiksem IP do każdego zapytania.
+Domyślnie dołącza do każdego zapytania dodatkowy rekord OPT `edns0-subnet` z określonym prefiksem IP.
 
 Jeśli wartością jest adres IP zamiast prefiksu, `/32` lub `/128` zostanie dopisane automatycznie.
 

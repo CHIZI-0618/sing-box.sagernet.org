@@ -312,7 +312,7 @@ title: DNS اصول
 
 4 (A DNS کوئری) یا 6 (AAAA DNS کوئری)۔
 
-خالی ہونے پر کوئی پابندی نہیں۔
+خالی ہونے پر لامحدود۔
 
 #### query_type
 
@@ -330,7 +330,7 @@ title: DNS اصول
 
 </Callout>
 
-DNS کوئری کی قسم۔ ویلیوز عدد صحیح یا قسم کے نام کی اسٹرنگز ہو سکتی ہیں۔
+DNS کیوری کی قسم۔ اقدار صحیح اعداد یا قسم کے نام کی اسٹرنگز ہو سکتی ہیں۔
 
 #### query_client_subnet
 
@@ -362,156 +362,156 @@ DNSSEC OK (`DO`) بٹ سیٹ والی کوئریز سے میچ کریں۔
 
 #### domain
 
-مکمل ڈومین سے میچ کریں۔
+مکمل ڈومین میچ کریں۔
 
 #### domain_suffix
 
-ڈومین سفکس سے میچ کریں۔
+ڈومین لاحقہ میچ کریں۔
 
 #### domain_keyword
 
-کلیدی لفظ کے ذریعے ڈومین میچ کریں۔
+کلیدی لفظ استعمال کرتے ہوئے ڈومین میچ کریں۔
 
 #### domain_regex
 
-ریگولر ایکسپریشن کے ذریعے ڈومین میچ کریں۔
+ریگولر ایکسپریشن استعمال کرتے ہوئے ڈومین میچ کریں۔
 
 #### geosite
 
 <Callout type="error" title="sing-box 1.8.0 میں فرسودہ">
 
-Geosite فرسودہ ہے اور sing-box 1.12.0 میں ہٹا دیا جائے گا، [مائیگریشن](/migration/#migrate-geosite-to-rule-sets) دیکھیں۔
+Geosite فرسودہ ہو چکا ہے اور sing-box 1.12.0 میں ہٹا دیا جائے گا، [منتقلی](/migration/#migrate-geosite-to-rule-sets) دیکھیں۔
 
 </Callout>
 
-geosite سے میچ کریں۔
+geosite میچ کریں۔
 
 #### source_geoip
 
 <Callout type="error" title="sing-box 1.8.0 میں فرسودہ">
 
-GeoIP فرسودہ ہے اور sing-box 1.12.0 میں ہٹا دیا جائے گا، [مائیگریشن](/migration/#migrate-geoip-to-rule-sets) دیکھیں۔
+GeoIP فرسودہ ہو چکا ہے اور sing-box 1.12.0 میں ہٹا دیا جائے گا، [منتقلی](/migration/#migrate-geoip-to-rule-sets) دیکھیں۔
 
 </Callout>
 
-سورس geoip سے میچ کریں۔
+ماخذ geoip میچ کریں۔
 
 #### source_ip_cidr
 
-سورس IP CIDR سے میچ کریں۔
+ماخذ IP CIDR میچ کریں۔
 
 #### source_ip_is_private
 
-غیر عوامی سورس IP سے میچ کریں۔
+غیر عوامی ماخذ IP میچ کریں۔
 
 #### source_port
 
-سورس پورٹ سے میچ کریں۔
+ماخذ پورٹ میچ کریں۔
 
 #### source_port_range
 
-سورس پورٹ رینج سے میچ کریں۔
+ماخذ پورٹ رینج میچ کریں۔
 
 #### port
 
-پورٹ سے میچ کریں۔
+پورٹ میچ کریں۔
 
 #### port_range
 
-پورٹ رینج سے میچ کریں۔
+پورٹ رینج میچ کریں۔
 
 #### process_name
 
 <Callout type="info">
 
-صرف Linux، Windows اور macOS پر معاونت یافتہ۔
+صرف Linux، Windows اور macOS پر حمایت یافتہ۔
 
 </Callout>
 
-پراسیس کے نام سے میچ کریں۔
+پروسیس نام میچ کریں۔
 
 #### process_path
 
 <Callout type="info">
 
-صرف Linux، Windows اور macOS پر معاونت یافتہ۔
+صرف Linux، Windows اور macOS پر حمایت یافتہ۔
 
 </Callout>
 
-پراسیس پاتھ سے میچ کریں۔
+پروسیس پاتھ میچ کریں۔
 
 #### process_path_regex
 
 <Callout type="info">
 
-صرف Linux، Windows اور macOS پر معاونت یافتہ۔
+صرف Linux، Windows اور macOS پر حمایت یافتہ۔
 
 </Callout>
 
-ریگولر ایکسپریشن کے ذریعے پراسیس پاتھ میچ کریں۔
+ریگولر ایکسپریشن استعمال کرتے ہوئے پروسیس پاتھ میچ کریں۔
 
 #### package_name
 
-Android پیکیج نام سے میچ کریں۔
+Android پیکیج نام میچ کریں۔
 
 #### package_name_regex
 
 <Callout type="info" title="sing-box 1.14.0 سے" />
 
-ریگولر ایکسپریشن کے ذریعے Android پیکیج نام میچ کریں۔
+ریگولر ایکسپریشن استعمال کرتے ہوئے Android پیکیج نام میچ کریں۔
 
 #### user
 
 <Callout type="info">
 
-صرف Linux پر معاونت یافتہ۔
+صرف Linux پر حمایت یافتہ۔
 
 </Callout>
 
-یوزر نیم سے میچ کریں۔
+صارف نام میچ کریں۔
 
 #### user_id
 
 <Callout type="info">
 
-صرف Linux پر معاونت یافتہ۔
+صرف Linux پر حمایت یافتہ۔
 
 </Callout>
 
-یوزر ID سے میچ کریں۔
+صارف id میچ کریں۔
 
 #### clash_mode
 
-Clash موڈ سے میچ کریں۔
+Clash موڈ میچ کریں۔
 
 #### network_type
 
 <Callout type="info">
 
-صرف Android اور Apple پلیٹ فارمز کے گرافیکل کلائنٹس میں معاونت یافتہ۔
+صرف Android اور Apple پلیٹ فارمز پر گرافیکل کلائنٹس میں حمایت یافتہ۔
 
 </Callout>
 
-نیٹ ورک کی قسم سے میچ کریں۔
+نیٹ ورک کی قسم میچ کریں۔
 
-دستیاب ویلیوز: `wifi`، `cellular`، `ethernet` اور `other`۔
+دستیاب اقدار: `wifi`، `cellular`، `ethernet` اور `other`۔
 
 #### network_is_expensive
 
 <Callout type="info">
 
-صرف Android اور Apple پلیٹ فارمز کے گرافیکل کلائنٹس میں معاونت یافتہ۔
+صرف Android اور Apple پلیٹ فارمز پر گرافیکل کلائنٹس میں حمایت یافتہ۔
 
 </Callout>
 
-میچ کریں اگر نیٹ ورک میٹرڈ (Android پر) یا مہنگا سمجھا جاتا ہو،
-جیسے سیلولر یا پرسنل ہاٹ اسپاٹ (Apple پلیٹ فارمز پر)۔
+میچ کریں اگر نیٹ ورک کو میٹرڈ (Android پر) یا مہنگا سمجھا جائے،
+جیسے سیلولر یا ذاتی ہاٹ اسپاٹ (Apple پلیٹ فارمز پر)۔
 
 #### network_is_constrained
 
 <Callout type="info">
 
-صرف Apple پلیٹ فارمز کے گرافیکل کلائنٹس میں معاونت یافتہ۔
+صرف Apple پلیٹ فارمز پر گرافیکل کلائنٹس میں حمایت یافتہ۔
 
 </Callout>
 
@@ -521,35 +521,41 @@ Clash موڈ سے میچ کریں۔
 
 <Callout type="info">
 
-صرف Linux، Windows اور macOS پر معاونت یافتہ۔
+صرف Linux، Windows اور macOS پر حمایت یافتہ۔
 
 </Callout>
 
-انٹرفیس ایڈریس سے میچ کریں۔
+انٹرفیس پتہ میچ کریں۔
 
 #### network_interface_address
 
 <Callout type="info">
 
-صرف Android اور Apple پلیٹ فارمز کے گرافیکل کلائنٹس میں معاونت یافتہ۔
+صرف Android اور Apple پلیٹ فارمز پر گرافیکل کلائنٹس میں حمایت یافتہ۔
 
 </Callout>
 
-نیٹ ورک انٹرفیس (ویلیوز `network_type` جیسی) کے ایڈریس سے میچ کرتا ہے۔
+نیٹ ورک انٹرفیس (`network_type` جیسی اقدار) کے پتے سے میچ ہوتا ہے۔
 
 #### default_interface_address
 
 <Callout type="info">
 
-صرف Linux، Windows اور macOS پر معاونت یافتہ۔
+صرف Linux، Windows اور macOS پر حمایت یافتہ۔
 
 </Callout>
 
-ڈیفالٹ انٹرفیس ایڈریس سے میچ کریں۔
+ڈیفالٹ انٹرفیس پتہ میچ کریں۔
 
 #### gateway_mac_address
 
 <Callout type="info" title="sing-box 1.15.0 سے" />
+
+<Callout type="info">
+
+صرف Linux، Windows اور macOS پر حمایت یافتہ۔
+
+</Callout>
 
 ڈیفالٹ گیٹ وے کے MAC پتے سے میچ کریں۔
 
@@ -559,11 +565,11 @@ Clash موڈ سے میچ کریں۔
 
 <Callout type="info">
 
-صرف Linux، macOS پر، یا Android اور macOS کے گرافیکل کلائنٹس میں معاونت یافتہ۔ سیٹ اپ کے لیے [نیبر ریزولوشن](/configuration/shared/neighbor/) دیکھیں۔
+صرف Linux، macOS یا Android اور macOS پر گرافیکل کلائنٹس میں حمایت یافتہ۔ سیٹ اپ کے لیے [نیبر ریزولوشن](/configuration/shared/neighbor/) دیکھیں۔
 
 </Callout>
 
-سورس ڈیوائس کے MAC ایڈریس سے میچ کریں۔
+ماخذ ڈیوائس کا MAC پتہ میچ کریں۔
 
 #### source_hostname
 
@@ -571,11 +577,11 @@ Clash موڈ سے میچ کریں۔
 
 <Callout type="info">
 
-صرف Linux، macOS پر، یا Android اور macOS کے گرافیکل کلائنٹس میں معاونت یافتہ۔ سیٹ اپ کے لیے [نیبر ریزولوشن](/configuration/shared/neighbor/) دیکھیں۔
+صرف Linux، macOS یا Android اور macOS پر گرافیکل کلائنٹس میں حمایت یافتہ۔ سیٹ اپ کے لیے [نیبر ریزولوشن](/configuration/shared/neighbor/) دیکھیں۔
 
 </Callout>
 
-DHCP لیزز سے سورس ڈیوائس کے ہوسٹ نیم سے میچ کریں۔
+DHCP لیز سے ماخذ ڈیوائس کا ہوسٹ نام میچ کریں۔
 
 #### preferred_by
 
@@ -599,7 +605,7 @@ DHCP لیزز سے سورس ڈیوائس کے ہوسٹ نیم سے میچ کری
 
 <Callout type="info" title="sing-box 1.15.0 سے" />
 
-مخصوص DNS سرورز کے سرور ایڈریسز سے میچ کریں۔
+متعین کردہ DNS سرورز کے سرور پتے میچ کریں۔
 
 | قسم | میچ |
 |---|---|
@@ -616,7 +622,7 @@ DHCP لیزز سے سورس ڈیوائس کے ہوسٹ نیم سے میچ کری
 
 <Callout type="info" title="sing-box 1.15.0 سے" />
 
-مخصوص DNS سرورز کے سرچ ڈومینز سے میچ کریں۔
+متعین کردہ DNS سرورز کے سرچ ڈومینز میچ کریں۔
 
 | قسم | میچ |
 |---|---|
@@ -637,7 +643,7 @@ DHCP لیزز سے سورس ڈیوائس کے ہوسٹ نیم سے میچ کری
 
 </Callout>
 
-WiFi SSID سے میچ کریں۔
+WiFi SSID میچ کریں۔
 
 #### wifi_bssid
 
@@ -647,11 +653,11 @@ WiFi SSID سے میچ کریں۔
 
 </Callout>
 
-WiFi BSSID سے میچ کریں۔
+WiFi BSSID میچ کریں۔
 
 #### rule_set
 
-[رول سیٹ](/configuration/route/#rule_set) سے میچ کریں۔
+[رول سیٹ](/configuration/route/#rule_set) میچ کریں۔
 
 #### rule_set_ipcidr_match_source
 

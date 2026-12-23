@@ -154,8 +154,6 @@ Contoh: `["tag:server"]`
 
 [Medan Dail](/configuration/shared/dial/) yang digunakan untuk menyambung ke pelayan DERP.
 
-`detour` memerlukan `derp_region` atau `derp_servers`.
-
 #### derp_region
 
 <Callout type="info" title="Sejak sing-box 1.15.0" />
@@ -172,9 +170,33 @@ Bercanggah dengan `derp_servers` dan `disable_control_derp_servers`.
 
 Pelayan DERP tersuai untuk digunakan sebagai rantau utama.
 
-Lihat [derp_servers](/configuration/inbound/tailcat/#derp_servers) dalam inbound Tailcat untuk strukturnya.
+Format objek:
+
+```json
+{
+  "server": "",
+  "server_port": 0,
+  "stun_port": 0,
+  "tls": {}
+}
+```
+
+Medan objek:
+
+- `server`: **Wajib** Alamat pelayan DERP.
+- `server_port`: Port pelayan DERP. `443` digunakan secara lalai.
+- `stun_port`: Port pelayan STUN. `3478` digunakan secara lalai.
+- `tls`: [TLS](/configuration/shared/tls/#outbound)
+
+Menetapkan nilai Array kepada rentetan `__SERVER__` adalah bersamaan dengan mengkonfigurasi:
+
+```json
+{ "server": __SERVER__ }
+```
 
 Nod lain hanya boleh mencapai nod ini melalui DERP jika mereka mengkonfigurasi pelayan yang sama.
+
+Bercanggah dengan `derp_region`.
 
 #### disable_control_derp_servers
 
@@ -187,8 +209,6 @@ Abaikan rantau DERP yang disediakan oleh pelayan penyelarasan.
 <Callout type="info" title="Sejak sing-box 1.15.0" />
 
 [Medan Dail](/configuration/shared/dial/) yang digunakan untuk sambungan terus ke nod lain.
-
-`detour` bercanggah dengan `listen_port` dan `relay_server_port`.
 
 #### listen_port
 

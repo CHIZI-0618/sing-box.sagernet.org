@@ -64,9 +64,33 @@ URL του [χάρτη DERP](https://pkg.go.dev/tailscale.com/tailcfg#DERPMap).
 
 #### derp_servers
 
-Προσαρμοσμένοι διακομιστές DERP· δείτε το [derp_servers](/configuration/inbound/tailcat/#derp_servers) στο inbound Tailcat.
+Προσαρμοσμένοι διακομιστές DERP.
 
-Έρχεται σε διένεξη με τα `derp_map_url` και `derp_region`.
+Μορφή αντικειμένου:
+
+```json
+{
+  "server": "",
+  "server_port": 0,
+  "stun_port": 0,
+  "tls": {}
+}
+```
+
+Πεδία αντικειμένου:
+
+- `server`: **Υποχρεωτικό** Διεύθυνση διακομιστή DERP.
+- `server_port`: Θύρα διακομιστή DERP. Από προεπιλογή χρησιμοποιείται `443`.
+- `stun_port`: Θύρα διακομιστή STUN. Από προεπιλογή χρησιμοποιείται `3478`.
+- `tls`: [TLS](/configuration/shared/tls/#outbound)
+
+Ο ορισμός μιας τιμής πίνακα στη συμβολοσειρά `__SERVER__` ισοδυναμεί με τη διαμόρφωση:
+
+```json
+{ "server": __SERVER__ }
+```
+
+Έρχεται σε διένεξη με τα `derp_map_url`, `derp_region` και `http_client`.
 
 #### http_client
 

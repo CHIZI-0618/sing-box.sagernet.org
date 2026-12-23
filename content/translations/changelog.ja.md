@@ -8,6 +8,7 @@ title: 変更履歴
 * TailscaleエンドポイントにカスタムDERPと個別のダイヤラオプションを追加 **2**
 * MASQUEサーバにユーザーごとのルート認可を追加 **3**
 * OpenConnectでF5 SAML認証に対応 **4**
+* MASQUEクライアントとTailcatのオプションを更新 **5**
 * 不具合の修正と改善
 
 **1**:
@@ -29,6 +30,12 @@ WireGuardピアの`allowed_ips`は非推奨となり、sing-box 1.17.0で削除�
 **4**:
 
 [OpenConnectクライアント](/configuration/endpoint/openconnect/#external_auth_disabled)エンドポイントが、sing-boxのグラフィカルクライアントおよび`sing-box api`を通じたF5 VPNサーバ向けのSAML認証に対応しました。
+
+**5**:
+
+[MASQUEクライアント](/configuration/endpoint/masque-client/)の`capsule_include_context_id`は[`disable_capsule_context_id`](/configuration/endpoint/masque-client/#disable_capsule_context_id)に置き換えられました。
+
+[Tailcat](/configuration/inbound/tailcat/#derp_servers)の`derp_servers`は、`host`、`derp_port`、`cert_name`の代わりに`server`、`server_port`、`tls`を使用するようになりました。`ipv4`と`ipv6`は削除されました。
 
 #### 1.14.11
 

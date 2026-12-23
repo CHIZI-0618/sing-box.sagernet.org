@@ -332,6 +332,8 @@ Tillgängliga värden, som även utgör standardlistan:
 
 Servercertifikatkedjan som en radmatris i PEM-format.
 
+I konflikt med `certificate_path` i inbound.
+
 #### certificate_path
 
 <Callout type="info">
@@ -341,6 +343,8 @@ Läses in automatiskt igen om filen ändras.
 </Callout>
 
 Sökvägen till servercertifikatkedjan i PEM-format.
+
+I konflikt med `certificate` i inbound.
 
 #### certificate_sha256
 
@@ -408,6 +412,8 @@ Sökvägen till klientens privata nyckel i PEM-format.
 
 Serverns privata nyckel som en radmatris i PEM-format.
 
+I konflikt med `key_path`.
+
 #### key_path
 
 **Endast server**
@@ -419,6 +425,8 @@ Läses in automatiskt igen om filen ändras.
 </Callout>
 
 Sökvägen till serverns privata nyckel i PEM-format.
+
+I konflikt med `key`.
 
 #### client_authentication
 
@@ -443,6 +451,8 @@ om det här alternativet är inställt på `verify-if-given` eller `require-and-
 
 Klientcertifikatkedjan som en radmatris i PEM-format.
 
+I konflikt med `client_certificate_path`.
+
 #### client_certificate_path
 
 **Endast server**
@@ -454,6 +464,8 @@ Läses in automatiskt igen om filen ändras.
 </Callout>
 
 Lista över sökvägar till klientcertifikatkedjor i PEM-format.
+
+I konflikt med `client_certificate`.
 
 #### client_certificate_sha256
 
@@ -637,6 +649,8 @@ Om false kan storleken på TLS-poster justeras för att försöka förbättra la
 
 ECH-nyckeln som en radmatris i PEM-format.
 
+I konflikt med `ech.key_path`.
+
 #### key_path
 
 **Endast server**
@@ -648,6 +662,8 @@ Läses in automatiskt igen om filen ändras.
 </Callout>
 
 Sökvägen till ECH-nyckeln i PEM-format.
+
+I konflikt med `ech.key`.
 
 #### config
 

@@ -6,7 +6,7 @@ title: SSTP கிளையன்ட்
 
 `sstp-client` எண்ட்பாயின்ட் என்பது ஒரு [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/) கிளையன்ட் ஆகும்.
 
-## கட்டமைப்பு [#structure]
+### கட்டமைப்பு [#structure]
 
 ```json
 {
@@ -44,37 +44,45 @@ title: SSTP கிளையன்ட்
 }
 ```
 
-## புலங்கள் [#fields]
+### புலங்கள் [#fields]
 
-### server
+#### server
 
 **அவசியம்**
 
-SSTP சர்வர் முகவரி.
+சர்வர் முகவரி.
 
-### server_port
+#### server_port
 
-SSTP சர்வர் போர்ட்.
+சர்வர் போர்ட்.
 
-### host
+இயல்புநிலையாக `443` பயன்படுத்தப்படும்.
+
+#### host
 
 HTTP `Host` தலைப்பு.
 
-### tls
+#### tls
 
 **அவசியம்**
 
 TLS உள்ளமைவு; [TLS](/configuration/shared/tls/#outbound) ஐப் பார்க்கவும்.
 
-### username, password
+#### username
 
-கடவுச்சொல் அடிப்படையிலான PPP அங்கீகாரத்திற்கான நற்சான்றுகள். பயனர்பெயரில் Windows டொமைனைச் சேர்க்கலாம்.
+கடவுச்சொல் அடிப்படையிலான PPP அங்கீகாரத்திற்கான பயனர்பெயர்.
 
-### identity
+இதில் Windows டொமைனைச் சேர்க்கலாம்.
+
+#### password
+
+கடவுச்சொல் அடிப்படையிலான PPP அங்கீகாரத்திற்கான கடவுச்சொல்.
+
+#### identity
 
 வெளிப்புற EAP அடையாளம்.
 
-### auth_methods
+#### auth_methods
 
 முன்னுரிமை வரிசையில் PPP அங்கீகார முறைகள்.
 
@@ -89,52 +97,80 @@ TLS உள்ளமைவு; [TLS](/configuration/shared/tls/#outbound) ஐப�
 | `eap-tls` | EAP-TLS |
 | `peap` | EAP-MSCHAPv2 அல்லது EAP-TLS உடன் PEAPv0 |
 
-### eap_tls
+#### eap_tls
 
 EAP-TLS மற்றும் PEAP க்கான TLS உள்ளமைவு.
 
-#### server_name, insecure
+#### eap_tls.server_name
 
-உள்ளக TLS இணைப்பிற்கான சர்வர் பெயர் மற்றும் சான்றிதழ் சரிபார்ப்பு அமைப்புகள்; [TLS](/configuration/shared/tls/#outbound) ஐப் பார்க்கவும்.
+உள்ளக TLS சர்வர் சான்றிதழைச் சரிபார்க்க சர்வர் பெயர்.
 
-#### certificate, certificate_path
+இயல்புநிலையாக `tls` இன் சர்வர் பெயர் பயன்படுத்தப்படும்.
 
-PEM வடிவத்தில் நம்பகமான CA சான்றிதழ்கள் அல்லது PEM கோப்புகளுக்கான பாதைகள்.
+#### eap_tls.insecure
 
-#### client_certificate, client_certificate_path
+எந்தவொரு உள்ளக TLS சர்வர் சான்றிதழையும் ஏற்கும்.
 
-PEM வடிவத்தில் கிளையன்ட் சான்றிதழ் சங்கிலி அல்லது சங்கிலிக்கான பாதை. EAP-TLS க்குத் தேவை.
+#### eap_tls.certificate
 
-#### client_key, client_key_path
+உள்ளக TLS சர்வர் சான்றிதழைச் சரிபார்க்க PEM வடிவத்தில் நம்பகமான CA சான்றிதழ் வரி அணி.
 
-PEM வடிவத்தில் கிளையன்ட் தனிப்பட்ட விசை அல்லது விசைக்கான பாதை. EAP-TLS க்குத் தேவை.
+#### eap_tls.certificate_path
 
-### mppe
+உள்ளக TLS சர்வர் சான்றிதழைச் சரிபார்க்க PEM வடிவத்தில் நம்பகமான CA சான்றிதழ்களுக்கான பாதை.
+
+#### eap_tls.client_certificate
+
+PEM வடிவத்தில் கிளையன்ட் சான்றிதழ் சங்கிலி வரி அணி.
+
+EAP-TLS க்குத் தேவை.
+
+#### eap_tls.client_certificate_path
+
+PEM வடிவத்தில் கிளையன்ட் சான்றிதழ் சங்கிலிக்கான பாதை.
+
+#### eap_tls.client_key
+
+PEM வடிவத்தில் கிளையன்ட் தனிப்பட்ட விசை வரி அணி.
+
+EAP-TLS க்குத் தேவை.
+
+#### eap_tls.client_key_path
+
+PEM வடிவத்தில் கிளையன்ட் தனிப்பட்ட விசைக்கான பாதை.
+
+#### mppe
 
 PPP பேச்சுவார்த்தையின்போது Microsoft Point-to-Point Encryption (MPPE) ஐக் கோரு.
 
-### system
+#### system
 
 கணினி இடைமுகத்தைப் பயன்படுத்து.
 
-சிறப்புரிமை தேவை.
+சிறப்புரிமை தேவை மற்றும் ஏற்கனவே உள்ள கணினி இடைமுகங்களுடன் முரண்படக் கூடாது.
 
-### name
+முடக்கப்பட்டால், sing-box உள்ளகப் பிணைய அடுக்கைப் (internal network stack) பயன்படுத்தும்.
+
+#### name
 
 கணினி இடைமுகத்திற்கான தனிப்பயன் இடைமுகப் பெயர்.
 
-### mtu
+இயல்புநிலையாக தானாக உருவாக்கப்பட்ட `sstp` இடைமுகப் பெயர் பயன்படுத்தப்படும்.
 
-பைட்டுகளில் அதிகபட்ச PPP payload அளவு.
+#### mtu
 
-### on_demand
+சுரங்கப்பாதை (Tunnel) MTU.
+
+இயல்புநிலையாக `1500` பயன்படுத்தப்படும்.
+
+#### on_demand
 
 தேவைப்படும்போது எண்ட்பாயின்ட் துண்டிக்கப்பட அனுமதி.
 
-## UDP NAT புலங்கள் [#udp-nat-fields]
+### UDP NAT புலங்கள் [#udp-nat-fields]
 
 விவரங்களுக்கு [UDP NAT புலங்கள்](/configuration/shared/udp-nat/) ஐப் பார்க்கவும்.
 
-## டயல் புலங்கள் [#dial-fields]
+### டயல் புலங்கள் [#dial-fields]
 
 விவரங்களுக்கு [டயல் புலங்கள்](/configuration/shared/dial/) ஐப் பார்க்கவும்.

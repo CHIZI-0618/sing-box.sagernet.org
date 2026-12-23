@@ -8,6 +8,7 @@ title: Változásnapló
 * Egyéni DERP- és külön dialerbeállítások a Tailscale-végponthoz **2**
 * Felhasználónkénti útvonal-engedélyezés a MASQUE-kiszolgálóhoz **3**
 * F5 SAML-hitelesítés támogatása az OpenConnecthez **4**
+* A MASQUE-kliens és a Tailcat beállításainak frissítése **5**
 * Javítások és fejlesztések
 
 **1**:
@@ -29,6 +30,12 @@ A [`users.allowed_routes`](/configuration/endpoint/masque-server/#usersallowed_r
 **4**:
 
 Az [OpenConnect-kliens](/configuration/endpoint/openconnect/#external_auth_disabled) végpont mostantól támogatja az F5 VPN-szerverek SAML-hitelesítését a sing-box grafikus kliensei és a `sing-box api` segítségével.
+
+**5**:
+
+A [MASQUE-kliens](/configuration/endpoint/masque-client/) `capsule_include_context_id` mezőjét a [`disable_capsule_context_id`](/configuration/endpoint/masque-client/#disable_capsule_context_id) váltja fel.
+
+A [Tailcat](/configuration/inbound/tailcat/#derp_servers) `derp_servers` mezője mostantól a `server`, `server_port` és `tls` mezőket használja a `host`, `derp_port` és `cert_name` helyett. Az `ipv4` és az `ipv6` el lett távolítva.
 
 #### 1.14.11
 
@@ -300,7 +307,7 @@ A DERP szolgáltatás az új `verify_client_inbound` és `verify_client_key` be�
 
 Az 1.15.0 verziótól a sing-tun saját TCP/IP-vermet használ, amely csúcsteljesítmény, energiahatékonyság és memóriahasználat terén egyaránt jelentősen felülmúlja az összes korábbi megvalósítást. Használatához távolítsa el a `stack` beállítást.
 
-A `stack` beállítás elavult, és a sing-box 1.17.0 verziójában megszűnik. Lásd a [Migráció](/migration/#áttérés-az-új-tun-veremre-migrate-tun-stack) című útmutatót.
+A `stack` beállítás elavult, és a sing-box 1.17.0 verziójában megszűnik. Lásd a [Migráció](/migration/#migrate-tun-stack) című útmutatót.
 
 #### 1.15.0-alpha.1
 
@@ -383,7 +390,7 @@ Fontos változások az 1.13 verzió óta:
 
 Az Apple-platformok kliensei új Apple fejlesztői fiókba költöztek. Az iOS- és tvOS-kliensek sing-box MT néven ismét elérhetők az App Store-ban. Ha a korábbi áruházi verziót (sing-box VT) használja, telepítenie kell az új alkalmazást.
 
-Jogosultsági korlátozások miatt az SFM már nem érhető el a macOS App Store-ban. Használja az [önálló verziót](/clients/apple/#letöltés-önálló-macos-verzió-download-macos-standalone-version). A korábbi alkalmazás profiljai és beállításai nem kerülnek át automatikusan. Lásd a [Migráció](/migration/#az-önálló-macos-kliens-adatainak-átköltöztetése-migrate-the-macos-standalone-client-data) című útmutatót.
+Jogosultsági korlátozások miatt az SFM már nem érhető el a macOS App Store-ban. Használja az [önálló verziót](/clients/apple/#download-macos-standalone-version). A korábbi alkalmazás profiljai és beállításai nem kerülnek át automatikusan. Lásd a [Migráció](/migration/#migrate-the-macos-standalone-client-data) című útmutatót.
 
 **2**:
 
@@ -415,7 +422,7 @@ Az [`unshare`](/configuration/network-namespace/unshare/) típus indításkor ro
 
 **7**:
 
-Az új [sing-box API szolgáltatás](/configuration/service/api/) egy gRPC-szerver a futó sing-box-példány megfigyeléséhez és vezérléséhez. Ugyanazt a felületet biztosítja, amelyet a grafikus kliensek helyben használnak. Elérhető a szolgáltatás állapota, a naplók, az outboundcsoportok kezelése (kiválasztás és URL-tesztek), a Clash mód, a kapcsolatkövetés, valamint többek között a hálózatminőség vizsgálata, a STUN-tesztek és a Tailscale-műveletek. A [`dashboard`](/configuration/service/api/#dashboard) beállítással a szolgáltatás a [sing-box-dashboard](/configuration/service/api/#dashboard) alkalmazást is letöltheti, frissítheti és közvetlenül a saját figyelőportján szolgálhatja ki.
+Az új [sing-box API szolgáltatás](/configuration/service/api/) egy gRPC-szerver a futó sing-box-példány megfigyeléséhez és vezérléséhez. Ugyanazt a felületet biztosítja, amelyet a grafikus kliensek helyben használnak. Elérhető a szolgáltatás állapota, a naplók, az outboundcsoportok kezelése (kiválasztás és URL-tesztek), a Clash mód, a kapcsolatkövetés, valamint többek között a hálózatminőség vizsgálata, a STUN-tesztek és a Tailscale-műveletek. A [`dashboard`](/configuration/service/api/#dashboard) beállítással a szolgáltatás a [sing-box-dashboard](https://github.com/SagerNet/sing-box-dashboard) alkalmazást is letöltheti, frissítheti és közvetlenül a saját figyelőportján szolgálhatja ki.
 
 A grafikus kliensekkel távoli, az API szolgáltatást futtató sing-box-példányokat is vezérelhet. A [sing-box Dashboard](https://github.com/SagerNet/sing-box-dashboard) az API szolgáltatás új webes kliense, amely szinte ugyanazt a felhasználói élményt nyújtja, mint a grafikus kliensek. Nyilvános példánya a <http://sing-box-dashboard.sagernet.org> címen érhető el (rövid cím: dash.sing-box.app).
 
@@ -443,11 +450,11 @@ A válaszillesztési mezők ([`response_rcode`](/configuration/dns/rule/#respons
 
 Az `evaluate` művelet minden válaszhoz külön címkét (`tag`) rendelhet. Így több kiértékelt válasz is megőrizhető egyszerre, és címkével ellátott `match_response` szabályokkal választhat közülük. Az új [`race`](/configuration/dns/rule_action/#race) mezővel a választól függő szabályok párhuzamosan versenyezhetnek. Az első illeszkedő szabály lép érvénybe, a többi lekérdezés megszakad. A `speculative` beállítással már a verseny lezárulta előtt elindíthatók az `evaluate` és a `route` lekérdezések.
 
-Ezzel elavulttá váltak a DNS-szabályok régi címszűrő mezői (`ip_cidr` és `ip_is_private` a `match_response` nélkül), a DNS-szabályműveletek régi `strategy` beállítása és a régi `rule_set_ip_cidr_accept_empty` DNS-szabályelem. Mindhárom megszűnik a sing-box 1.16.0 verziójában. Lásd a [Migráció](/migration/#a-címszűrő-mezők-átállítása-válaszillesztésre-migrate-address-filter-fields-to-response-matching) című útmutatót.
+Ezzel elavulttá váltak a DNS-szabályok régi címszűrő mezői (`ip_cidr` és `ip_is_private` a `match_response` nélkül), a DNS-szabályműveletek régi `strategy` beállítása és a régi `rule_set_ip_cidr_accept_empty` DNS-szabályelem. Mindhárom megszűnik a sing-box 1.16.0 verziójában. Lásd a [Migráció](/migration/#migrate-address-filter-fields-to-response-matching) című útmutatót.
 
 **13**:
 
-A DNS-szabályok `ip_version` és `query_type` mezője, valamint a hivatkozott szabálykészletek `query_type` mezője mostantól a DNS-szabályok minden kiértékelésekor érvényesül. Ez azokra a belső tartományfeloldásokra is vonatkozik, amelyek nem céloznak meg konkrét DNS-szervert (például a `resolve` útválasztási szabályművelet, ha nincs megadva a `server`). Ezek a mezők már nem használhatók egy DNS-konfigurációban a **12**. pontban elavultnak jelölt DNS-mezők egyikével sem. A sing-box indításkor elutasítja az ilyen konfigurációt. Lásd a [Migráció](/migration/#az-ip_version-és-query_type-viselkedésének-változásai-a-dns-szabályokban-ip_version-and-query_type-behavior-changes-in-dns-rules) című útmutatót.
+A DNS-szabályok `ip_version` és `query_type` mezője, valamint a hivatkozott szabálykészletek `query_type` mezője mostantól a DNS-szabályok minden kiértékelésekor érvényesül. Ez azokra a belső tartományfeloldásokra is vonatkozik, amelyek nem céloznak meg konkrét DNS-szervert (például a `resolve` útválasztási szabályművelet, ha nincs megadva a `server`). Ezek a mezők már nem használhatók egy DNS-konfigurációban a **12**. pontban elavultnak jelölt DNS-mezők egyikével sem. A sing-box indításkor elutasítja az ilyen konfigurációt. Lásd a [Migráció](/migration/#ip_version-and-query_type-behavior-changes-in-dns-rules) című útmutatót.
 
 **14**:
 
@@ -457,7 +464,7 @@ A szabálykészletek illesztését eddig összevont illesztésként írtuk le, v
 
 Az optimista DNS-gyorsítótár azonnal visszaadja a lejárt választ, miközben a háttérben frissíti azt. Így ismételt lekérdezéseknél csökkennek a kiugróan hosszú válaszidők. A DNS-beállítások között az [`optimistic`](/configuration/dns/#optimistic) kapcsolóval engedélyezhető, az új [`store_dns`](/configuration/experimental/cache-file/#store_dns) gyorsítótárfájl-beállítással pedig újraindítás után is megőrizhető a tartalma. A DNS-szabályműveletekben és a `resolve` útválasztási szabályműveletben a [`disable_optimistic_cache`](/configuration/dns/rule_action/#disable_optimistic_cache) mezővel lekérdezésenként is kikapcsolható.
 
-Ezzel elavulttá vált az `independent_cache` DNS-beállítás és a `store_rdrc` gyorsítótárfájl-beállítás (utóbbit a `store_dns` váltja fel). Mindkettő megszűnik a sing-box 1.16.0 verziójában. Lásd a [Migráció](/migration/#a-független-dns-gyorsítótár-átállítása-migrate-independent-dns-cache) című útmutatót.
+Ezzel elavulttá vált az `independent_cache` DNS-beállítás és a `store_rdrc` gyorsítótárfájl-beállítás (utóbbit a `store_dns` váltja fel). Mindkettő megszűnik a sing-box 1.16.0 verziójában. Lásd a [Migráció](/migration/#migrate-independent-dns-cache) című útmutatót.
 
 **16**:
 
@@ -503,7 +510,7 @@ Ezzel elavultak a Hysteria v1 finomhangolására szolgáló `recv_window_conn`, 
 
 **24**:
 
-A TLS beágyazott ACME-beállításai elavultak. Helyüket a [tanúsítványszolgáltatók](/configuration/shared/certificate-provider/) rendszere veszi át, amelyre az új [`certificate_provider`](/configuration/shared/tls/#certificate_provider) TLS-mezővel lehet hivatkozni. Az [ACME](/configuration/shared/certificate-provider/acme/) szolgáltató új beállításai az `account_key`, a `key_type`, a `profile` (IP-címekhez kiállított tanúsítványokhoz is) és a `http_client`. A [DNS-01 ellenőrzés](/configuration/shared/dns01_challenge/) szolgáltatóinál mostantól a `ttl`, a `propagation_delay`, a `propagation_timeout`, a `resolvers` és az `override_domain` is beállítható. Lásd a [Migráció](/migration/#a-beágyazott-acme-átállítása-tanúsítványszolgáltatóra-migrate-inline-acme-to-certificate-provider) című útmutatót.
+A TLS beágyazott ACME-beállításai elavultak. Helyüket a [tanúsítványszolgáltatók](/configuration/shared/certificate-provider/) rendszere veszi át, amelyre az új [`certificate_provider`](/configuration/shared/tls/#certificate_provider) TLS-mezővel lehet hivatkozni. Az [ACME](/configuration/shared/certificate-provider/acme/) szolgáltató új beállításai az `account_key`, a `key_type`, a `profile` (IP-címekhez kiállított tanúsítványokhoz is) és a `http_client`. A [DNS-01 ellenőrzés](/configuration/shared/dns01_challenge/) szolgáltatóinál mostantól a `ttl`, a `propagation_delay`, a `propagation_timeout`, a `resolvers` és az `override_domain` is beállítható. Lásd a [Migráció](/migration/#migrate-inline-acme-to-certificate-provider) című útmutatót.
 
 **25**:
 
@@ -572,7 +579,7 @@ Karbantartási nehézségek miatt a sing-box 1.14.0 fordításához legalább a 
 
 **1**:
 
-Az önálló macOS-kliens profiljai és beállításai nem kerülnek át automatikusan. Lásd a [Migráció](/migration/#az-önálló-macos-kliens-adatainak-átköltöztetése-migrate-the-macos-standalone-client-data) című útmutatót.
+Az önálló macOS-kliens profiljai és beállításai nem kerülnek át automatikusan. Lásd a [Migráció](/migration/#migrate-the-macos-standalone-client-data) című útmutatót.
 
 #### 1.14.0-rc.1
 
@@ -850,7 +857,7 @@ Az iOS-es [sing-box for Apple](/clients/apple/) kliensnek új kiadása érhető 
 
 **1**:
 
-A [sing-box API szolgáltatás](/configuration/service/api/) az új [`dashboard`](/configuration/service/api/#dashboard) beállítással mostantól letöltheti, frissítheti és közvetlenül a saját figyelőportján szolgálhatja ki a [sing-box-dashboard](/configuration/service/api/#dashboard) alkalmazást.
+A [sing-box API szolgáltatás](/configuration/service/api/) az új [`dashboard`](/configuration/service/api/#dashboard) beállítással mostantól letöltheti, frissítheti és közvetlenül a saját figyelőportján szolgálhatja ki a [sing-box-dashboard](https://github.com/SagerNet/sing-box-dashboard) alkalmazást.
 
 **2**:
 
@@ -912,7 +919,7 @@ A [Hysteria2 inbound](/configuration/inbound/hysteria2/#obfstype) és [outbound]
 
 **1**:
 
-Eltávolítottuk a [Tailscale](/configuration/endpoint/tailscale/)-végpontok `1.14.0-alpha.13` verzióban bevezetett `control_http_client` mezőjét. A [kapcsolatfelépítési mezők](/configuration/endpoint/tailscale/#dial-mezők-dial-fields) ismét támogatottak, és már nem számítanak elavultnak.
+Eltávolítottuk a [Tailscale](/configuration/endpoint/tailscale/)-végpontok `1.14.0-alpha.13` verzióban bevezetett `control_http_client` mezőjét. A [kapcsolatfelépítési mezők](/configuration/endpoint/tailscale/#dial-fields) ismét támogatottak, és már nem számítanak elavultnak.
 
 #### 1.13.12
 
@@ -1071,7 +1078,7 @@ A kimenő TLS-beállítások az új [`spoof`](/configuration/shared/tls/#spoof) 
 
 Az optimista DNS-gyorsítótár azonnal visszaadja a lejárt választ, miközben a háttérben frissíti azt. Így ismételt lekérdezéseknél csökkennek a kiugróan hosszú válaszidők. A DNS-beállítások között az [`optimistic`](/configuration/dns/#optimistic) kapcsolóval engedélyezhető, az új [`store_dns`](/configuration/experimental/cache-file/#store_dns) gyorsítótárfájl-beállítással pedig újraindítás után is megőrizhető a tartalma. A DNS-szabályműveletekben és a `resolve` útválasztási szabályműveletben a [`disable_optimistic_cache`](/configuration/dns/rule_action/#disable_optimistic_cache) mezővel lekérdezésenként is kikapcsolható.
 
-Ezzel elavulttá vált az `independent_cache` DNS-beállítás és a `store_rdrc` gyorsítótárfájl-beállítás (utóbbit a `store_dns` váltja fel). Mindkettő megszűnik a sing-box 1.16.0 verziójában. Lásd a [Migráció](/migration/#a-független-dns-gyorsítótár-átállítása-migrate-independent-dns-cache) című útmutatót.
+Ezzel elavulttá vált az `independent_cache` DNS-beállítás és a `store_rdrc` gyorsítótárfájl-beállítás (utóbbit a `store_dns` váltja fel). Mindkettő megszűnik a sing-box 1.16.0 verziójában. Lásd a [Migráció](/migration/#migrate-independent-dns-cache) című útmutatót.
 
 #### 1.14.0-alpha.10
 
@@ -1085,11 +1092,11 @@ Ezzel elavulttá vált az `independent_cache` DNS-beállítás és a `store_rdrc
 
 A válaszillesztési mezők ([`response_rcode`](/configuration/dns/rule/#response_rcode), [`response_answer`](/configuration/dns/rule/#response_answer), [`response_ns`](/configuration/dns/rule/#response_ns) és [`response_extra`](/configuration/dns/rule/#response_extra)) a kiértékelt DNS-válaszra illeszkednek. Használatukat az új [`match_response`](/configuration/dns/rule/#match_response) mező engedélyezi, értéküket egy korábbi [`evaluate`](/configuration/dns/rule_action/#evaluate) DNS-szabályművelet adja meg. A kiértékelt válasz a [`respond`](/configuration/dns/rule_action/#respond) művelettel közvetlenül is visszaadható.
 
-Ezzel elavulttá váltak a DNS-szabályok régi címszűrő mezői (`ip_cidr` és `ip_is_private` a `match_response` nélkül), a DNS-szabályműveletek régi `strategy` beállítása és a régi `rule_set_ip_cidr_accept_empty` DNS-szabályelem. Mindhárom megszűnik a sing-box 1.16.0 verziójában. Lásd a [Migráció](/migration/#a-címszűrő-mezők-átállítása-válaszillesztésre-migrate-address-filter-fields-to-response-matching) című útmutatót.
+Ezzel elavulttá váltak a DNS-szabályok régi címszűrő mezői (`ip_cidr` és `ip_is_private` a `match_response` nélkül), a DNS-szabályműveletek régi `strategy` beállítása és a régi `rule_set_ip_cidr_accept_empty` DNS-szabályelem. Mindhárom megszűnik a sing-box 1.16.0 verziójában. Lásd a [Migráció](/migration/#migrate-address-filter-fields-to-response-matching) című útmutatót.
 
 **2**:
 
-A DNS-szabályok `ip_version` és `query_type` mezője, valamint a hivatkozott szabálykészletek `query_type` mezője mostantól a DNS-szabályok minden kiértékelésekor érvényesül. Ez azokra a belső tartományfeloldásokra is vonatkozik, amelyek nem céloznak meg konkrét DNS-szervert (például a `resolve` útválasztási szabályművelet, ha nincs megadva a `server`). Ezek a mezők már nem használhatók egy DNS-konfigurációban a **1**. pontban elavultnak jelölt DNS-mezők egyikével sem. A sing-box indításkor elutasítja az ilyen konfigurációt. Lásd a [Migráció](/migration/#az-ip_version-és-query_type-viselkedésének-változásai-a-dns-szabályokban-ip_version-and-query_type-behavior-changes-in-dns-rules) című útmutatót.
+A DNS-szabályok `ip_version` és `query_type` mezője, valamint a hivatkozott szabálykészletek `query_type` mezője mostantól a DNS-szabályok minden kiértékelésekor érvényesül. Ez azokra a belső tartományfeloldásokra is vonatkozik, amelyek nem céloznak meg konkrét DNS-szervert (például a `resolve` útválasztási szabályművelet, ha nincs megadva a `server`). Ezek a mezők már nem használhatók egy DNS-konfigurációban a **1**. pontban elavultnak jelölt DNS-mezők egyikével sem. A sing-box indításkor elutasítja az ilyen konfigurációt. Lásd a [Migráció](/migration/#ip_version-and-query_type-behavior-changes-in-dns-rules) című útmutatót.
 
 **3**:
 
@@ -1137,7 +1144,7 @@ Lásd a [Hysteria2 inbound](/configuration/inbound/hysteria2/#bbr_profile) és a
 
 **1**:
 
-Lásd a [Tanúsítványszolgáltató](/configuration/shared/certificate-provider/) leírását és a [Migráció](/migration/#a-beágyazott-acme-átállítása-tanúsítványszolgáltatóra-migrate-inline-acme-to-certificate-provider) című útmutatót.
+Lásd a [Tanúsítványszolgáltató](/configuration/shared/certificate-provider/) leírását és a [Migráció](/migration/#migrate-inline-acme-to-certificate-provider) című útmutatót.
 
 **2**:
 
@@ -1801,7 +1808,7 @@ A kTLS mostantól az uTLS kivételével az egyedi TLS-megvalósításokkal is ko
 
 Lásd a [DNS-szerver](/configuration/dns/server/) leírását.
 
-Az átálláshoz lásd az [Áttérés az új DNS-szerverformátumokra](/migration/#áttérés-az-új-dns-kiszolgáló-formátumokra-migrate-to-new-dns-server-formats) című részt.
+Az átálláshoz lásd az [Áttérés az új DNS-szerverformátumokra](/migration/#migrate-to-new-dns-server-formats) című részt.
 
 A régi formátumok támogatása a sing-box 1.14.0 verziójában megszűnik.
 
@@ -1811,7 +1818,7 @@ A régi `outbound` DNS-szabályok elavultak, és az új `domain_resolver` beáll
 
 Lásd a [Kapcsolatfelépítési mezők](/configuration/shared/dial/#domain_resolver) és az [Útválasztás](/configuration/route/#default_domain_resolver) leírását.
 
-Az átálláshoz lásd [Az outbound DNS-szabályelemek átállítása tartományfeloldóra](/migration/#az-outbound-dns-szabályelemek-átállítása-tartományfeloldóra-migrate-outbound-dns-rule-items-to-domain-resolver) című részt.
+Az átálláshoz lásd [Az outbound DNS-szabályelemek átállítása tartományfeloldóra](/migration/#migrate-outbound-dns-rule-items-to-domain-resolver) című részt.
 
 **3**:
 
@@ -2245,7 +2252,7 @@ _Ez a verzió felülírja az 1.11.2 kiadást, mert a folyamatos integráció hib
 
 Lásd a [DNS-szerver](/configuration/dns/server/) leírását.
 
-Az átálláshoz lásd az [Áttérés az új DNS-szerverformátumokra](/migration/#áttérés-az-új-dns-kiszolgáló-formátumokra-migrate-to-new-dns-server-formats) című részt.
+Az átálláshoz lásd az [Áttérés az új DNS-szerverformátumokra](/migration/#migrate-to-new-dns-server-formats) című részt.
 
 A régi formátumok támogatása a sing-box 1.14.0 verziójában megszűnik.
 
@@ -2255,7 +2262,7 @@ A régi `outbound` DNS-szabályok elavultak, és az új `domain_resolver` beáll
 
 Lásd a [Kapcsolatfelépítési mezők](/configuration/shared/dial/#domain_resolver) és az [Útválasztás](/configuration/route/#default_domain_resolver) leírását.
 
-Az átálláshoz lásd [Az outbound DNS-szabályelemek átállítása tartományfeloldóra](/migration/#az-outbound-dns-szabályelemek-átállítása-tartományfeloldóra-migrate-outbound-dns-rule-items-to-domain-resolver) című részt.
+Az átálláshoz lásd [Az outbound DNS-szabályelemek átállítása tartományfeloldóra](/migration/#migrate-outbound-dns-rule-items-to-domain-resolver) című részt.
 
 **3**:
 
@@ -2303,7 +2310,7 @@ Az új szabályműveletek a régi inboundmezőket és a speciális outboundmező
 
 Lásd a [Szabály](/configuration/route/rule/), a [Szabályművelet](/configuration/route/rule_action/), a [DNS-szabály](/configuration/dns/rule/) és a [DNS-szabályművelet](/configuration/dns/rule_action/) leírását.
 
-Az átálláshoz lásd [A régi speciális outboundok átállítása szabályműveletekre](/migration/#a-régi-speciális-outboundok-átállítása-szabályműveletekre-migrate-legacy-special-outbounds-to-rule-actions), [A régi inbound mezők átállítása szabályműveletekre](/migration/#a-régi-inbound-mezők-átállítása-szabályműveletekre-migrate-legacy-inbound-fields-to-rule-actions) és [A régi DNS-útválasztási beállítások átállítása szabályműveletekre](https://github.com/SagerNet/sing-box/blob/05ea0ca00effea4a8e58acdc6c239e153218acfe/docs/migration.md#migrate-legacy-dns-route-options-to-rule-actions) című részeket.
+Az átálláshoz lásd [A régi speciális outboundok átállítása szabályműveletekre](/migration/#migrate-legacy-special-outbounds-to-rule-actions), [A régi inbound mezők átállítása szabályműveletekre](/migration/#migrate-legacy-inbound-fields-to-rule-actions) és [A régi DNS-útválasztási beállítások átállítása szabályműveletekre](https://github.com/SagerNet/sing-box/blob/05ea0ca00effea4a8e58acdc6c239e153218acfe/docs/migration.md#migrate-legacy-dns-route-options-to-rule-actions) című részeket.
 
 **2**:
 
@@ -2343,19 +2350,19 @@ Lásd a [DNS](/configuration/dns/#cache_capacity) leírását.
 
 **8**:
 
-Lásd a [Szabályművelet](/configuration/route/rule_action/#override_address) leírását és [A célt felülbíráló mezők átállítása útválasztási beállításokra](/migration/#a-cél-felülbírálási-mezők-átállítása-route-options-beállításokra-migrate-destination-override-fields-to-route-options) című részt.
+Lásd a [Szabályművelet](/configuration/route/rule_action/#override_address) leírását és [A célt felülbíráló mezők átállítása útválasztási beállításokra](/migration/#migrate-destination-override-fields-to-route-options) című részt.
 
 **9**:
 
 Az új WireGuard-végpont az inbound és az outbound funkcióit egyesíti. A régi outbound a sing-box 1.13.0 verziójában megszűnik.
 
-Lásd a [Végpont](/configuration/endpoint/) és a [WireGuard-végpont](/configuration/endpoint/wireguard/) leírását, valamint [A WireGuard outbound mezőinek átállítása útválasztási beállításokra](/migration/#a-wireguard-outbound-átállítása-endpointra-migrate-wireguard-outbound-to-endpoint) című részt.
+Lásd a [Végpont](/configuration/endpoint/) és a [WireGuard-végpont](/configuration/endpoint/wireguard/) leírását, valamint [A WireGuard outbound mezőinek átállítása útválasztási beállításokra](/migration/#migrate-wireguard-outbound-to-endpoint) című részt.
 
 **10**:
 
 A WireGuard outbound és végpont automatikusan engedélyezi a GSO-t, ha elérhető. Lásd a [WireGuard outbound](/configuration/outbound/wireguard/#gso) leírását.
 
-A TUN-ból eltávolítottuk a GSO-t. Lásd az [Elavult funkciók](/deprecated/#gso-beállítás-a-tun-ban-gso-option-in-tun) listáját.
+A TUN-ból eltávolítottuk a GSO-t. Lásd az [Elavult funkciók](/deprecated/#gso-option-in-tun) listáját.
 
 **11**:
 
@@ -2447,7 +2454,7 @@ Lásd a [Szabályművelet](/configuration/route/rule_action/#udp_timeout) leír�
 
 A WireGuard outbound és végpont automatikusan engedélyezi a GSO-t, ha elérhető. Lásd a [WireGuard outbound](/configuration/outbound/wireguard/#gso) leírását.
 
-A TUN-ból eltávolítottuk a GSO-t. Lásd az [Elavult funkciók](/deprecated/#gso-beállítás-a-tun-ban-gso-option-in-tun) listáját.
+A TUN-ból eltávolítottuk a GSO-t. Lásd az [Elavult funkciók](/deprecated/#gso-option-in-tun) listáját.
 
 #### 1.11.0-alpha.19
 
@@ -2458,7 +2465,7 @@ A TUN-ból eltávolítottuk a GSO-t. Lásd az [Elavult funkciók](/deprecated/#g
 
 Az új WireGuard-végpont az inbound és az outbound funkcióit egyesíti. A régi outbound a sing-box 1.13.0 verziójában megszűnik.
 
-Lásd a [Végpont](/configuration/endpoint/) és a [WireGuard-végpont](/configuration/endpoint/wireguard/) leírását, valamint [A WireGuard outbound mezőinek átállítása útválasztási beállításokra](/migration/#a-wireguard-outbound-átállítása-endpointra-migrate-wireguard-outbound-to-endpoint) című részt.
+Lásd a [Végpont](/configuration/endpoint/) és a [WireGuard-végpont](/configuration/endpoint/wireguard/) leírását, valamint [A WireGuard outbound mezőinek átállítása útválasztási beállításokra](/migration/#migrate-wireguard-outbound-to-endpoint) című részt.
 
 ### 1.10.2
 
@@ -2482,7 +2489,7 @@ Lásd a [DNS](/configuration/dns/#cache_capacity) leírását.
 
 **2**:
 
-Lásd a [Szabályművelet](/configuration/route/rule_action/#override_address) leírását és [A célt felülbíráló mezők átállítása útválasztási beállításokra](/migration/#a-cél-felülbírálási-mezők-átállítása-route-options-beállításokra-migrate-destination-override-fields-to-route-options) című részt.
+Lásd a [Szabályművelet](/configuration/route/rule_action/#override_address) leírását és [A célt felülbíráló mezők átállítása útválasztási beállításokra](/migration/#migrate-destination-override-fields-to-route-options) című részt.
 
 #### 1.11.0-alpha.15
 
@@ -2549,7 +2556,7 @@ Az új szabályműveletek a régi inboundmezőket és a speciális outboundmező
 
 Lásd a [Szabály](/configuration/route/rule/), a [Szabályművelet](/configuration/route/rule_action/), a [DNS-szabály](/configuration/dns/rule/) és a [DNS-szabályművelet](/configuration/dns/rule_action/) leírását.
 
-Az átálláshoz lásd [A régi speciális outboundok átállítása szabályműveletekre](/migration/#a-régi-speciális-outboundok-átállítása-szabályműveletekre-migrate-legacy-special-outbounds-to-rule-actions), [A régi inbound mezők átállítása szabályműveletekre](/migration/#a-régi-inbound-mezők-átállítása-szabályműveletekre-migrate-legacy-inbound-fields-to-rule-actions) és [A régi DNS-útválasztási beállítások átállítása szabályműveletekre](https://github.com/SagerNet/sing-box/blob/05ea0ca00effea4a8e58acdc6c239e153218acfe/docs/migration.md#migrate-legacy-dns-route-options-to-rule-actions) című részeket.
+Az átálláshoz lásd [A régi speciális outboundok átállítása szabályműveletekre](/migration/#migrate-legacy-special-outbounds-to-rule-actions), [A régi inbound mezők átállítása szabályműveletekre](/migration/#migrate-legacy-inbound-fields-to-rule-actions) és [A régi DNS-útválasztási beállítások átállítása szabályműveletekre](https://github.com/SagerNet/sing-box/blob/05ea0ca00effea4a8e58acdc6c239e153218acfe/docs/migration.md#migrate-legacy-dns-route-options-to-rule-actions) című részeket.
 
 **2**:
 
@@ -2619,7 +2626,7 @@ Lásd az [AdGuard DNS Filter](/configuration/rule-set/adguard/) leírását.
 
 **3**:
 
-Lásd a [Migráció](/migration/#a-tun-címmezői-egyesítésre-kerültek-tun-address-fields-are-merged) című útmutatót.
+Lásd a [Migráció](/migration/#tun-address-fields-are-merged) című útmutatót.
 
 **4**:
 
@@ -2701,7 +2708,7 @@ _A sing-box önálló macOS-verziói (>=1.9.5/<1.10.0-beta.11) mostantól hibaü
 
 **1**:
 
-Lásd a [Migráció](/migration/#bundle-identifier-frissítések-az-apple-platformok-klienseiben-bundle-identifier-updates-in-apple-platform-clients) című útmutatót.
+Lásd a [Migráció](/migration/#bundle-identifier-updates-in-apple-platform-clients) című útmutatót.
 
 Továbbra is dolgozunk azon, hogy az összes sing-box alkalmazás visszakerüljön az App Store-ba. Ez várhatóan egy héten belül megtörténik. Az SFI már elérhető az App Store-ban, a többi alkalmazás pedig a TestFlighton.
 
@@ -2853,7 +2860,7 @@ Lásd az [iproute2_table_index](/configuration/inbound/tun/#iproute2_table_index
 
 **1**:
 
-Lásd a [Migráció](/migration/#a-tun-címmezői-egyesítésre-kerültek-tun-address-fields-are-merged) című útmutatót.
+Lásd a [Migráció](/migration/#tun-address-fields-are-merged) című útmutatót.
 
 **2**:
 
@@ -2974,29 +2981,29 @@ Fontos változások az 1.8 verzió óta:
 
 **1**:
 
-Lásd a [Migráció](/migration/#a-domain_suffix-viselkedésének-frissítése-domain_suffix-behavior-update) című útmutatót.
+Lásd a [Migráció](/migration/#domain_suffix-behavior-update) című útmutatót.
 
 **2**:
 
-Lásd a [Migráció](/migration/#a-process_path-formátumának-frissítése-windowson-process_path-format-update-on-windows) című útmutatót.
+Lásd a [Migráció](/migration/#process_path-format-update-on-windows) című útmutatót.
 
 **3**:
 
 Az új DNS-funkcióval **DNS-szivárgás** révén pontosabban határozhatja meg, mely kínai webhelyek forgalma kerülje meg a proxyt. E módszer alkalmazásakor ne használjon titkosítatlan helyi DNS-t.
 
-Lásd a [Régi címszűrő mezők](/configuration/dns/rule#régi-címszűrő-mezők-legacy-address-filter-fields) leírását.
+Lásd a [Régi címszűrő mezők](/configuration/dns/rule#legacy-address-filter-fields) leírását.
 
-Frissült a [kliens mintakonfigurációja](/manual/proxy/client#forgalommegkerülés-kínai-felhasználóknak-traffic-bypass-usage-for-chinese-users).
+Frissült a [kliens mintakonfigurációja](/manual/proxy/client#traffic-bypass-usage-for-chinese-users).
 
 **4**:
 
 Lásd a [DNS](/configuration/dns), a [DNS-szerver](/configuration/dns/server) és a [DNS-szabályok](/configuration/dns/rule) leírását.
 
-Mivel az új funkcióval az `alpha.1` verzióban említett esetben már nem szivárognak ki DNS-lekérdezések, frissítettük a [kliens mintakonfigurációját](/manual/proxy/client#forgalommegkerülés-kínai-felhasználóknak-traffic-bypass-usage-for-chinese-users).
+Mivel az új funkcióval az `alpha.1` verzióban említett esetben már nem szivárognak ki DNS-lekérdezések, frissítettük a [kliens mintakonfigurációját](/manual/proxy/client#traffic-bypass-usage-for-chinese-users).
 
 **5**:
 
-Az új funkcióval a [régi címszűrő mezők](/configuration/dns/rule/#régi-címszűrő-mezők-legacy-address-filter-fields) ellenőrzésének eredményei a lejáratukig gyorsítótárazhatók.
+Az új funkcióval a [régi címszűrő mezők](/configuration/dns/rule/#legacy-address-filter-fields) ellenőrzésének eredményei a lejáratukig gyorsítótárazhatók.
 
 **6**:
 
@@ -3173,7 +3180,7 @@ Lásd a [TUN](/configuration/inbound/tun) inbound leírását.
 
 **1**:
 
-Az új funkcióval a [régi címszűrő mezők](/configuration/dns/rule/#régi-címszűrő-mezők-legacy-address-filter-fields) ellenőrzésének eredményei a lejáratukig gyorsítótárazhatók.
+Az új funkcióval a [régi címszűrő mezők](/configuration/dns/rule/#legacy-address-filter-fields) ellenőrzésének eredményei a lejáratukig gyorsítótárazhatók.
 
 #### 1.9.0-alpha.7
 
@@ -3198,7 +3205,7 @@ Az új funkcióval a [régi címszűrő mezők](/configuration/dns/rule/#régi-c
 
 Lásd a [DNS](/configuration/dns), a [DNS-szerver](/configuration/dns/server) és a [DNS-szabályok](/configuration/dns/rule) leírását.
 
-Mivel az új funkcióval az `alpha.1` verzióban említett esetben már nem szivárognak ki DNS-lekérdezések, frissítettük a [kliens mintakonfigurációját](/manual/proxy/client#forgalommegkerülés-kínai-felhasználóknak-traffic-bypass-usage-for-chinese-users).
+Mivel az új funkcióval az `alpha.1` verzióban említett esetben már nem szivárognak ki DNS-lekérdezések, frissítettük a [kliens mintakonfigurációját](/manual/proxy/client#traffic-bypass-usage-for-chinese-users).
 
 #### 1.9.0-alpha.1
 
@@ -3208,19 +3215,19 @@ Mivel az új funkcióval az `alpha.1` verzióban említett esetben már nem sziv
 
 **1**:
 
-Lásd a [Migráció](/migration/#a-domain_suffix-viselkedésének-frissítése-domain_suffix-behavior-update) című útmutatót.
+Lásd a [Migráció](/migration/#domain_suffix-behavior-update) című útmutatót.
 
 **2**:
 
-Lásd a [Migráció](/migration/#a-process_path-formátumának-frissítése-windowson-process_path-format-update-on-windows) című útmutatót.
+Lásd a [Migráció](/migration/#process_path-format-update-on-windows) című útmutatót.
 
 **3**:
 
 Az új DNS-funkcióval **DNS-szivárgás** révén pontosabban határozhatja meg, mely kínai webhelyek forgalma kerülje meg a proxyt. E módszer alkalmazásakor ne használjon titkosítatlan helyi DNS-t.
 
-Lásd a [Régi címszűrő mezők](/configuration/dns/rule#régi-címszűrő-mezők-legacy-address-filter-fields) leírását.
+Lásd a [Régi címszűrő mezők](/configuration/dns/rule#legacy-address-filter-fields) leírását.
 
-Frissült a [kliens mintakonfigurációja](/manual/proxy/client#forgalommegkerülés-kínai-felhasználóknak-traffic-bypass-usage-for-chinese-users).
+Frissült a [kliens mintakonfigurációja](/manual/proxy/client#traffic-bypass-usage-for-chinese-users).
 
 #### 1.8.5
 
@@ -3260,7 +3267,7 @@ Fontos változások az 1.7 verzió óta:
 
 **1**:
 
-Lásd a [Gyorsítótárfájl](/configuration/experimental/cache-file/) leírását és a [Migráció](/migration/#a-gyorsítótárfájl-átállítása-a-clash-api-ból-önálló-beállításokba-migrate-cache-file-from-clash-api-to-independent-options) című útmutatót.
+Lásd a [Gyorsítótárfájl](/configuration/experimental/cache-file/) leírását és a [Migráció](/migration/#migrate-cache-file-from-clash-api-to-independent-options) című útmutatót.
 
 **2**:
 
@@ -3268,7 +3275,7 @@ A szabálykészlet szabályok önálló gyűjteménye, amely a jobb teljesítmé
 
 Lásd az [Útválasztás#rule_set](/configuration/route/#rule_set), az [Útválasztási szabály](/configuration/route/rule/), a [DNS-szabály](/configuration/dns/rule/), a [Szabálykészlet](/configuration/rule-set/), a [Forrásformátum](/configuration/rule-set/source-format/) és a [Fejléc nélküli szabály](/configuration/rule-set/headless-rule/) leírását.
 
-A GEO-erőforrások átállításához lásd a [GeoIP átállítása szabálykészletekre](/migration/#a-geoip-átállítása-szabálykészletekre-migrate-geoip-to-rule-sets) és a [Geosite átállítása szabálykészletekre](/migration/#a-geosite-átállítása-szabálykészletekre-migrate-geosite-to-rule-sets) című részt.
+A GEO-erőforrások átállításához lásd a [GeoIP átállítása szabálykészletekre](/migration/#migrate-geoip-to-rule-sets) és a [Geosite átállítása szabálykészletekre](/migration/#migrate-geosite-to-rule-sets) című részt.
 
 **3**:
 
@@ -3280,7 +3287,7 @@ Az útválasztási és DNS-szabályokban, valamint az új fejléc nélküli szab
 
 **5**:
 
-A `private` ország soha nem létezett a GeoIP-ben, valójában a V2Ray belső megvalósítása volt. A GeoIP elavulttá válásával ezt a szabályt önállóvá tettük. Lásd a [Migráció](/migration/#a-geoip-átállítása-szabálykészletekre-migrate-geoip-to-rule-sets) című útmutatót.
+A `private` ország soha nem létezett a GeoIP-ben, valójában a V2Ray belső megvalósítása volt. A GeoIP elavulttá válásával ezt a szabályt önállóvá tettük. Lásd a [Migráció](/migration/#migrate-geoip-to-rule-sets) című útmutatót.
 
 **6**:
 
@@ -3469,7 +3476,7 @@ A `rule_set` szabályelemben szereplő szabályok mostantól logikailag összevo
 
 **1**:
 
-A `private` ország soha nem létezett a GeoIP-ben, valójában a V2Ray belső megvalósítása volt. A GeoIP elavulttá válásával ezt a szabályt önállóvá tettük. Lásd a [Migráció](/migration/#a-geoip-átállítása-szabálykészletekre-migrate-geoip-to-rule-sets) című útmutatót.
+A `private` ország soha nem létezett a GeoIP-ben, valójában a V2Ray belső megvalósítása volt. A GeoIP elavulttá válásával ezt a szabályt önállóvá tettük. Lásd a [Migráció](/migration/#migrate-geoip-to-rule-sets) című útmutatót.
 
 #### 1.8.0-alpha.1
 
@@ -3480,7 +3487,7 @@ A `private` ország soha nem létezett a GeoIP-ben, valójában a V2Ray belső m
 
 **1**:
 
-Lásd a [Gyorsítótárfájl](/configuration/experimental/cache-file/) leírását és a [Migráció](/migration/#a-gyorsítótárfájl-átállítása-a-clash-api-ból-önálló-beállításokba-migrate-cache-file-from-clash-api-to-independent-options) című útmutatót.
+Lásd a [Gyorsítótárfájl](/configuration/experimental/cache-file/) leírását és a [Migráció](/migration/#migrate-cache-file-from-clash-api-to-independent-options) című útmutatót.
 
 **2**:
 
@@ -3488,7 +3495,7 @@ A szabálykészlet szabályok önálló gyűjteménye, amely a jobb teljesítmé
 
 Lásd az [Útválasztás#rule_set](/configuration/route/#rule_set), az [Útválasztási szabály](/configuration/route/rule/), a [DNS-szabály](/configuration/dns/rule/), a [Szabálykészlet](/configuration/rule-set/), a [Forrásformátum](/configuration/rule-set/source-format/) és a [Fejléc nélküli szabály](/configuration/rule-set/headless-rule/) leírását.
 
-A GEO-erőforrások átállításához lásd a [GeoIP átállítása szabálykészletekre](/migration/#a-geoip-átállítása-szabálykészletekre-migrate-geoip-to-rule-sets) és a [Geosite átállítása szabálykészletekre](/migration/#a-geosite-átállítása-szabálykészletekre-migrate-geosite-to-rule-sets) című részt.
+A GEO-erőforrások átállításához lásd a [GeoIP átállítása szabálykészletekre](/migration/#migrate-geoip-to-rule-sets) és a [Geosite átállítása szabálykészletekre](/migration/#migrate-geosite-to-rule-sets) című részt.
 
 **3**:
 
@@ -3856,7 +3863,7 @@ Ez a beállítás csak a bejövő kapcsolatokat érinti. A belső kapcsolatok mi
 
 **5**:
 
-Csak az `Alibaba Cloud DNS` és a `Cloudflare` támogatott. Lásd az [ACME-mezők](/configuration/shared/tls#acme-mezők-acme-fields) és a [DNS01 ellenőrzés mezői](/configuration/shared/dns01_challenge/) leírását.
+Csak az `Alibaba Cloud DNS` és a `Cloudflare` támogatott. Lásd az [ACME-mezők](/configuration/shared/tls#acme-fields) és a [DNS01 ellenőrzés mezői](/configuration/shared/dns01_challenge/) leírását.
 
 **6**:
 
@@ -3924,7 +3931,7 @@ Global Flags:
 
 **1**:
 
-Csak az `Alibaba Cloud DNS` és a `Cloudflare` támogatott. Lásd az [ACME-mezők](/configuration/shared/tls#acme-mezők-acme-fields) és a [DNS01 ellenőrzés mezői](/configuration/shared/dns01_challenge/) leírását.
+Csak az `Alibaba Cloud DNS` és a `Cloudflare` támogatott. Lásd az [ACME-mezők](/configuration/shared/tls#acme-fields) és a [DNS01 ellenőrzés mezői](/configuration/shared/dns01_challenge/) leírását.
 
 #### 1.5.0-beta.10
 
@@ -4716,7 +4723,7 @@ Mostantól támogatott a módváltás a Clash API-n keresztül, valamint a `stor
 
 *2*:
 
-Az ECH (Encrypted Client Hello) olyan TLS-bővítmény, amellyel a kliens titkosíthatja a ClientHello üzenetének első részét. Lásd a [TLS#ECH](/configuration/shared/tls/#ech-mezők-ech-fields) leírását.
+Az ECH (Encrypted Client Hello) olyan TLS-bővítmény, amellyel a kliens titkosíthatja a ClientHello üzenetének első részét. Lásd a [TLS#ECH](/configuration/shared/tls/#ech-fields) leírását.
 
 Az uTLS a „crypto/tls” könyvtár elágazása, amely védelmet nyújt a ClientHello ujjlenyomata alapján történő azonosítás ellen. Lásd a [TLS#uTLS](/configuration/shared/tls#utls) leírását.
 

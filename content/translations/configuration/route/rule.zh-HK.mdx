@@ -247,7 +247,7 @@ title: 路由規則
 (`source_port` || `source_port_range`) &&  
 `其他欄位`
 
-當規則集只包含單一不帶 `invert` 的預設規則時，其欄位會按上述邏輯視為合併至外層規則；否則將作為 `other field` 進行匹配；不同規則集之間始終保持 OR 語義。
+當規則集只包含單一不帶 `invert` 的預設規則時，其欄位會按上述邏輯視為合併至外層規則；否則將作為 `其他欄位` 進行匹配；不同規則集之間始終保持 OR 語義。
 
 </Callout>
 
@@ -494,6 +494,12 @@ GeoIP 已棄用，並將在 sing-box 1.12.0 中移除，請參閱[遷移指南](
 #### gateway_mac_address
 
 <Callout type="info" title="自 sing-box 1.15.0 起" />
+
+<Callout type="info">
+
+只支援 Linux、Windows 與 macOS。
+
+</Callout>
 
 匹配預設閘道的 MAC 地址。
 

@@ -65,9 +65,33 @@ DERP મૅપમાં DERP રીજન ID.
 
 #### derp_servers
 
-કસ્ટમ DERP સર્વર, Tailcat ઇનબાઉન્ડમાં [derp_servers](/configuration/inbound/tailcat/#derp_servers) જુઓ.
+કસ્ટમ DERP સર્વર.
 
-`derp_map_url` અને `derp_region` સાથે અસંગત.
+ઑબ્જેક્ટ ફૉર્મેટ :
+
+```json
+{
+  "server": "",
+  "server_port": 0,
+  "stun_port": 0,
+  "tls": {}
+}
+```
+
+ઑબ્જેક્ટ ફીલ્ડ :
+
+- `server`: **આવશ્યક** DERP સર્વર ઍડ્રેસ.
+- `server_port`: DERP સર્વર પોર્ટ. ડિફૉલ્ટ રૂપે `443` વપરાય છે.
+- `stun_port`: STUN સર્વર પોર્ટ. ડિફૉલ્ટ રૂપે `3478` વપરાય છે.
+- `tls`: [TLS](/configuration/shared/tls/#outbound)
+
+Array મૂલ્યને સ્ટ્રિંગ `__SERVER__` સેટ કરવું નીચેના કન્ફિગરેશન સમાન છે :
+
+```json
+{ "server": __SERVER__ }
+```
+
+`derp_map_url`, `derp_region` અને `http_client` સાથે અસંગત.
 
 #### http_client
 

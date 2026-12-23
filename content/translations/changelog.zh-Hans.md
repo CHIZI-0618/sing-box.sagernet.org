@@ -8,6 +8,7 @@ title: 更新日志
 * 为 Tailscale 端点新增自定义 DERP 和独立拨号器选项 **2**
 * 为 MASQUE 服务器新增按用户配置的路由授权 **3**
 * 为 OpenConnect 新增 F5 SAML 认证支持 **4**
+* 更新 MASQUE 客户端和 Tailcat 选项 **5**
 * 修复与改进
 
 **1**:
@@ -29,6 +30,12 @@ WireGuard 对等端中的 `allowed_ips` 已废弃，将在 sing-box 1.17.0 中�
 **4**:
 
 [OpenConnect 客户端](/configuration/endpoint/openconnect/#external_auth_disabled)端点现在支持通过 sing-box 图形客户端和 `sing-box api` 对 F5 VPN 服务器进行 SAML 认证。
+
+**5**:
+
+[MASQUE 客户端](/configuration/endpoint/masque-client/)中的 `capsule_include_context_id` 已被 [`disable_capsule_context_id`](/configuration/endpoint/masque-client/#disable_capsule_context_id) 取代。
+
+[Tailcat](/configuration/inbound/tailcat/#derp_servers) 中的 `derp_servers` 现在使用 `server`、`server_port` 和 `tls`，取代 `host`、`derp_port` 和 `cert_name`。`ipv4` 和 `ipv6` 已移除。
 
 #### 1.14.11
 

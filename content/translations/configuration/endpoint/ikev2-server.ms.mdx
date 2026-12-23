@@ -6,7 +6,7 @@ title: Pelayan IKEv2
 
 Titik akhir `ikev2-server` ialah pelayan IKEv2/IPsec ([RFC 7296](https://datatracker.ietf.org/doc/html/rfc7296)).
 
-## Struktur [#structure]
+### Struktur [#structure]
 
 ```json
 {
@@ -56,7 +56,7 @@ Titik akhir `ikev2-server` ialah pelayan IKEv2/IPsec ([RFC 7296](https://datatra
 }
 ```
 
-## Medan Dengar [#listen-fields]
+### Medan Dengar [#listen-fields]
 
 Lihat [Medan Dengar](/configuration/shared/listen/) untuk butiran. `udp_timeout` ialah sebahagian daripada [Medan UDP NAT](#udp-nat-fields) di bawah.
 
@@ -75,85 +75,75 @@ Set-VpnConnectionIPsecConfiguration -ConnectionName <name> -AuthenticationTransf
 
 </Callout>
 
-## Medan [#fields]
+### Medan [#fields]
 
-### nat_traversal_port
+#### nat_traversal_port
 
-Port UDP untuk lintasan NAT ([RFC 3948](https://datatracker.ietf.org/doc/html/rfc3948)).
+Port UDP untuk lintasan NAT.
 
 `4500` digunakan secara lalai.
 
 Jika sama dengan `listen_port`, hanya port itu digunakan dan klien mesti menggunakan pembingkaian lintasan NAT mulai mesej pertama.
 
-### tcp_encapsulation
+#### tcp_encapsulation
 
-Terima juga sambungan melalui TCP ([RFC 9329](https://datatracker.ietf.org/doc/html/rfc9329)).
+Terima juga sambungan melalui TCP.
 
-### tcp_port
+#### tcp_port
 
 Port TCP untuk `tcp_encapsulation`.
 
 `4500` digunakan secara lalai.
 
-### local_id
+#### local_id
 
 Identiti IKE pelayan, lihat [local_id](/configuration/endpoint/ikev2-client/#local_id) klien IKEv2 untuk formatnya.
 
-Identiti sijil digunakan secara lalai.
+Identiti dipilih secara automatik secara lalai.
 
-Tanpa sijil, alamat setempat yang disambungkan oleh klien digunakan secara lalai.
-
-Dengan sijil, nilainya mesti sepadan dengan sijil tersebut.
-
-Klien yang menentukan identiti jauh mesti menggunakan nilai ini.
-
-### certificate
+#### certificate
 
 Tatasusunan baris rantaian sijil pelayan, dalam format PEM.
 
-### certificate_path
+#### certificate_path
 
-Laluan ke rantaian sijil pelayan, dalam format PEM.
+Laluan ke rantai sijil pelayan, dalam format PEM.
 
-### key
+#### key
 
 Tatasusunan baris kunci peribadi pelayan, dalam format PEM.
 
-### key_path
+#### key_path
 
 Laluan ke kunci peribadi pelayan, dalam format PEM.
 
-### certificate_provider
+#### certificate_provider
 
 Rentetan atau objek.
 
-Apabila rentetan, tag bagi [Penyedia Sijil](/configuration/shared/certificate-provider/) yang dikongsi.
+Apabila rentetan, tag bagi [Penyedia Sijil](/configuration/shared/certificate-provider/) dikongsi.
 
 Apabila objek, penyedia sijil sebaris. Lihat [Penyedia Sijil](/configuration/shared/certificate-provider/) untuk jenis dan medan yang tersedia.
 
 Bercanggah dengan `certificate`, `certificate_path`, `key` dan `key_path`.
 
-Sijil diminta menggunakan identiti nama domain yang diminta oleh klien (`remote_id`) sebagai nama pelayan.
-Apabila klien tidak meminta identiti atau meminta identiti bukan domain, nama pelayan adalah kosong,
-oleh itu penyedia mesti menyajikan sijil tanpa nama pelayan, contohnya [default_server_name](/configuration/shared/certificate-provider/acme/#default_server_name) daripada penyedia ACME.
-
-### pre_shared_key
+#### pre_shared_key
 
 Terima klien yang disahkan menggunakan kunci pradikongsi ini.
 
 Sekurang-kurangnya satu daripada `pre_shared_key`, `users`, `client_certificate` atau `client_certificate_path` dan `eap_tls` mesti ditetapkan.
 
-### users
+#### users
 
 Terima pengguna EAP-MSCHAPv2.
 
 Memerlukan sijil pelayan.
 
-### users.address
+#### users.address
 
 Senarai awalan IP dalam [address](#address) yang dikhaskan untuk pengguna.
 
-### client_certificate
+#### client_certificate
 
 Tatasusunan baris sijil CA dipercayai untuk mengesahkan sijil klien, dalam format PEM.
 
@@ -161,11 +151,11 @@ Terima klien yang disahkan dengan pengesahan sijil IKEv2.
 
 Memerlukan sijil pelayan.
 
-### client_certificate_path
+#### client_certificate_path
 
 Laluan ke sijil CA dipercayai untuk mengesahkan sijil klien, dalam format PEM.
 
-### eap_tls
+#### eap_tls
 
 Terima klien yang disahkan dengan EAP-TLS.
 
@@ -173,50 +163,56 @@ Sijil pelayan digunakan sebagai sijil pelayan TLS dalaman.
 
 Untuk mengesahkan sijil klien EAP-TLS, tetapkan sama ada `eap_tls.client_certificate` atau `eap_tls.client_certificate_path`.
 
-#### client_certificate
+#### eap_tls.client_certificate
 
 Tatasusunan baris sijil CA dipercayai untuk mengesahkan sijil klien, dalam format PEM.
 
-#### client_certificate_path
+#### eap_tls.client_certificate_path
 
 Laluan ke sijil CA dipercayai untuk mengesahkan sijil klien, dalam format PEM.
 
-### ike_proposals
+#### ike_proposals
 
 Cadangan IKE SA dalam format strongSwan.
 
 Untuk rakan yang lebih lama, cadangan IKE dan ESP menyokong `sha1` dan `modp1024`. Cadangan IKE juga menyokong `prfsha1`. Algoritma ini dinyahaktifkan secara lalai.
 
-Saling eksklusif dengan `post_quantum`.
+Bercanggah dengan `post_quantum`.
 
-### esp_proposals
+#### esp_proposals
 
 Cadangan ESP (Child SA) dalam format strongSwan. Kaedah pertukaran kunci dalam cadangan ini digunakan apabila menjana semula kunci Child SA.
 
-### post_quantum
+#### post_quantum
 
-Gunakan ML-KEM sebagai pertukaran kunci tambahan untuk IKE SA ([RFC 9370](https://datatracker.ietf.org/doc/html/rfc9370)).
+Gunakan ML-KEM sebagai pertukaran kunci tambahan untuk IKE SA.
 
 | Nilai       | Tingkah laku |
 |-------------|--------------|
 | `preferred` | Utamakan pertukaran kunci hibrid dan benarkan pertukaran kunci klasik. |
 | `required`  | Wajibkan pertukaran kunci hibrid. |
 
-Dinyahaktifkan secara lalai. Tetapan ini tidak mengubah cadangan ESP.
+Dinyahaktifkan secara lalai.
 
-### dpd_interval
+#### dpd_interval
 
-Selang melahu sebelum menyemak rakan. Lalai ialah `2m`.
+Selang melahu sebelum menyemak rakan.
 
-### ike_lifetime
+`2m` digunakan secara lalai.
 
-Tempoh hayat maksimum IKE SA. Lalai ialah `4h`.
+#### ike_lifetime
 
-### child_lifetime
+Tempoh hayat maksimum IKE SA.
 
-Tempoh hayat maksimum Child SA. Lalai ialah `2h`.
+`4h` digunakan secara lalai.
 
-### address
+#### child_lifetime
+
+Tempoh hayat maksimum Child SA.
+
+`2h` digunakan secara lalai.
+
+#### address
 
 **Wajib**
 
@@ -224,7 +220,7 @@ Senarai awalan IP bagi rangkaian terowong.
 
 Alamat awalan digunakan oleh pelayan itu sendiri, manakala alamat lain dalam awalan diperuntukkan kepada klien.
 
-### advertise_routes
+#### advertise_routes
 
 Senarai awalan IP untuk diiklankan kepada klien, sebagai tambahan kepada rangkaian terowong.
 
@@ -232,45 +228,38 @@ Trafik daripada klien ke destinasi lain akan ditolak.
 
 Semua alamat diiklankan secara lalai.
 
-### dns
+#### dns
 
-Alamat pelayan DNS untuk ditolak ke klien.
+Alamat pelayan DNS untuk dihantar kepada klien.
 
-### split_dns_domains
+#### split_dns_domains
 
-Senarai domain DNS terpisah untuk ditolak ke klien ([RFC 8598](https://datatracker.ietf.org/doc/html/rfc8598)).
+Senarai domain split DNS untuk dihantar kepada klien.
 
-Nama di bawah domain ini diselesaikan menggunakan pelayan DNS yang ditolak.
+Nama di bawah domain ini diselesaikan menggunakan pelayan DNS yang dihantar.
 
 Memerlukan `dns`.
 
-### system
+#### system
 
 Gunakan antara muka sistem.
 
 Memerlukan keistimewaan dan tidak boleh bercanggah dengan antara muka sistem sedia ada.
 
-Titik akhir mengkonfigurasi alamat antara muka dan MTU tetapi tidak memasang
-laluan sistem pengendalian atau tetapan DNS.
-
 Jika dinyahaktifkan, sing-box menggunakan tindanan rangkaian dalaman.
 
-### name
+#### name
 
 Nama antara muka tersuai untuk antara muka sistem.
 
 Nama antara muka `ikev2` yang dijana secara automatik digunakan secara lalai.
 
-### mtu
+#### mtu
 
 MTU terowong.
 
-Apabila ditetapkan, nilai ini digunakan walaupun laluan 1500 bait tidak dapat membawanya (contohnya pada pautan jumbo-frame).
+MTU terbesar yang muat dalam laluan 1500 bait digunakan secara lalai.
 
-Secara lalai, MTU terbesar yang muat dalam laluan 1500 bait digunakan.
-
-Dalam kedua-dua keadaan, apabila MTU laluan yang lebih kecil dikesan bagi sesuatu klien, ia diturunkan untuk klien tersebut sahaja.
-
-## Medan UDP NAT [#udp-nat-fields]
+### Medan UDP NAT [#udp-nat-fields]
 
 Lihat [Medan UDP NAT](/configuration/shared/udp-nat/) untuk butiran.

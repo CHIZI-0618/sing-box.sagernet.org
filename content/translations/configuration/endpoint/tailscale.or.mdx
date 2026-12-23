@@ -154,8 +154,6 @@ ACL ଲାଗୁ କରିବା ଉଦ୍ଦେଶ୍ୟରେ ଏହି ନୋ
 
 DERP ସର୍ଭର ସହ ସଂଯୋଗ କରିବା ପାଇଁ ବ୍ୟବହୃତ [ଡାଏଲ୍ ଫିଲ୍ଡଗୁଡ଼ିକ](/configuration/shared/dial/)।
 
-`detour` ପାଇଁ `derp_region` କିମ୍ବା `derp_servers` ଆବଶ୍ୟକ।
-
 #### derp_region
 
 <Callout type="info" title="sing-box 1.15.0 ଠାରୁ" />
@@ -172,9 +170,33 @@ DERP ସର୍ଭର ସହ ସଂଯୋଗ କରିବା ପାଇଁ ବ୍�
 
 ହୋମ୍ ଅଞ୍ଚଳ ଭାବରେ ବ୍ୟବହାର କରିବାକୁ ଥିବା କଷ୍ଟମ୍ DERP ସର୍ଭର।
 
-ଗଠନ ପାଇଁ Tailcat ଇନବାଉଣ୍ଡରେ [derp_servers](/configuration/inbound/tailcat/#derp_servers) ଦେଖନ୍ତୁ।
+ଅବଜେକ୍ଟ ଫର୍ମାଟ୍:
+
+```json
+{
+  "server": "",
+  "server_port": 0,
+  "stun_port": 0,
+  "tls": {}
+}
+```
+
+ଅବଜେକ୍ଟ ଫିଲ୍ଡଗୁଡ଼ିକ:
+
+- `server`: **ଆବଶ୍ୟକ** DERP ସର୍ଭର ଠିକଣା।
+- `server_port`: DERP ସର୍ଭର ପୋର୍ଟ। ଡିଫଲ୍ଟ ଭାବରେ `443` ବ୍ୟବହୃତ ହୁଏ।
+- `stun_port`: STUN ସର୍ଭର ପୋର୍ଟ। ଡିଫଲ୍ଟ ଭାବରେ `3478` ବ୍ୟବହୃତ ହୁଏ।
+- `tls`: [TLS](/configuration/shared/tls/#ଆଉଟବାଉଣ୍ଡ)
+
+ଆରେ ମୂଲ୍ୟକୁ ଏକ ଷ୍ଟ୍ରିଂ `__SERVER__` ରେ ସେଟ୍ କରିବା ନିମ୍ନଲିଖିତ କନଫିଗର୍ କରିବା ସହ ସମାନ:
+
+```json
+{ "server": __SERVER__ }
+```
 
 ଅନ୍ୟ ନୋଡ୍‌ଗୁଡ଼ିକରେ ସମାନ ସର୍ଭର କନଫିଗର୍ ହୋଇଥିଲେ ହିଁ ସେଗୁଡ଼ିକ DERP ମାଧ୍ୟମରେ ଏହି ନୋଡ୍‌କୁ ପହଞ୍ଚିପାରିବେ।
+
+`derp_region` ସହ ବିରୋଧ କରେ।
 
 #### disable_control_derp_servers
 
@@ -187,8 +209,6 @@ DERP ସର୍ଭର ସହ ସଂଯୋଗ କରିବା ପାଇଁ ବ୍�
 <Callout type="info" title="sing-box 1.15.0 ଠାରୁ" />
 
 ଅନ୍ୟ ନୋଡ୍‌ଗୁଡ଼ିକ ସହ ସିଧାସଳଖ ସଂଯୋଗ ପାଇଁ ବ୍ୟବହୃତ [ଡାଏଲ୍ ଫିଲ୍ଡଗୁଡ଼ିକ](/configuration/shared/dial/)।
-
-`detour` `listen_port` ଏବଂ `relay_server_port` ସହ ବିରୋଧ କରେ।
 
 #### listen_port
 

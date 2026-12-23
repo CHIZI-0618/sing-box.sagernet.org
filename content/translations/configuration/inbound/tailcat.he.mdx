@@ -72,16 +72,33 @@ title: Tailcat
 
 #### derp_servers
 
-שרתי DERP מותאמים אישית בפורמט [DERPNode](https://pkg.go.dev/tailscale.com/tailcfg#DERPNode), עם
-שמות שדות בסגנון snake_case.
+שרתי DERP מותאמים אישית.
 
-מתנגש עם `derp_map_url` ו-`derp_region`.
-
-הגדרת ערך המערך למחרוזת `__HOST__` שקולה להגדרה הבאה:
+פורמט האובייקט:
 
 ```json
-{ "host": __HOST__ }
+{
+  "server": "",
+  "server_port": 0,
+  "stun_port": 0,
+  "tls": {}
+}
 ```
+
+שדות האובייקט:
+
+- `server`: **חובה** כתובת שרת DERP.
+- `server_port`: פורט שרת DERP. כברירת מחדל נעשה שימוש ב-`443`.
+- `stun_port`: פורט שרת STUN. כברירת מחדל נעשה שימוש ב-`3478`.
+- `tls`: [TLS](/configuration/shared/tls/#outbound)
+
+הגדרת ערך המערך למחרוזת `__SERVER__` שקולה להגדרה הבאה:
+
+```json
+{ "server": __SERVER__ }
+```
+
+מתנגש עם `derp_map_url`, `derp_region` ו-`http_client`.
 
 #### http_client
 

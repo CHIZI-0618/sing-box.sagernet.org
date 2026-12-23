@@ -37,15 +37,11 @@ Obsługiwane są zarówno nowoczesne opcje `dns`, jak i starsze opcje `dhcp-opti
 
 #### accept_default_resolvers
 
-Używa przekazanych serwerów rozpoznawania nazw dla zapytań, które nie pasują do przekazanego `resolve-domains`, `DOMAIN-ROUTE` ani sufiksu domeny wyszukiwania.
-
-Gdy opcja jest wyłączona, niedopasowane zapytania zwracają `NXDOMAIN`.
+Używa serwerów DNS sieci VPN dla zapytań spoza ogłaszanych domen wyszukiwania.
 
 #### accept_search_domain
 
-Gdy opcja jest włączona i dostępne są przekazane domeny wyszukiwania, zapytania jednoczłonowe (np. `intranet`) są ponawiane z każdą domeną wyszukiwania, dopóki jedno nie zostanie rozwiązane.
-
-Jeśli nie jest dostępna żadna domena wyszukiwania, pierwotne zapytanie jednoczłonowe podlega standardowemu zachowaniu domyślnego serwera rozpoznawania nazw.
+Podczas rozwiązywania nazwy jednoczłonowej próbuje kolejno każdej ogłaszanej domeny wyszukiwania.
 
 ### Przykład [#example]
 

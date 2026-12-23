@@ -332,6 +332,8 @@ Razpoložljive vrednosti, obenem privzeti seznam:
 
 Polje vrstic verige potrdil strežnika v zapisu PEM.
 
+Pri dohodnih povezavah v sporu s `certificate_path`.
+
 #### certificate_path
 
 <Callout type="info">
@@ -341,6 +343,8 @@ Samodejno se znova naloži, če se datoteka spremeni.
 </Callout>
 
 Pot do verige potrdil strežnika v zapisu PEM.
+
+Pri dohodnih povezavah v sporu s `certificate`.
 
 #### certificate_sha256
 
@@ -408,6 +412,8 @@ Pot do zasebnega ključa odjemalca v zapisu PEM.
 
 Polje vrstic zasebnega ključa strežnika v zapisu PEM.
 
+V sporu s `key_path`.
+
 #### key_path
 
 **Samo strežnik**
@@ -419,6 +425,8 @@ Samodejno se znova naloži, če se datoteka spremeni.
 </Callout>
 
 Pot do zasebnega ključa strežnika v zapisu PEM.
+
+V sporu s `key`.
 
 #### client_authentication
 
@@ -443,6 +451,8 @@ Eno od polj `client_certificate`, `client_certificate_path`, `client_certificate
 
 Polje vrstic verige potrdil odjemalca v zapisu PEM.
 
+V sporu s `client_certificate_path`.
+
 #### client_certificate_path
 
 **Samo strežnik**
@@ -454,6 +464,8 @@ Samodejno se znova naloži, če se datoteka spremeni.
 </Callout>
 
 Seznam poti do verige potrdil odjemalca v zapisu PEM.
+
+V sporu s `client_certificate`.
 
 #### client_certificate_sha256
 
@@ -636,6 +648,8 @@ Kadar je `false`, se lahko velikost zapisov TLS prilagaja za izboljšanje zakasn
 
 Polje vrstic ključa ECH v zapisu PEM.
 
+V sporu z `ech.key_path`.
+
 #### key_path
 
 **Samo strežnik**
@@ -647,6 +661,8 @@ Samodejno se znova naloži, če se datoteka spremeni.
 </Callout>
 
 Pot do ključa ECH v zapisu PEM.
+
+V sporu z `ech.key`.
 
 #### config
 

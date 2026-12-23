@@ -6,7 +6,7 @@ title: MASQUEクライアント
 
 `masque-client`エンドポイントは、HTTP 経由で IP パケットを中継するクライアント（[RFC 9484](https://datatracker.ietf.org/doc/html/rfc9484)、CONNECT-IP）です。
 
-## 構造
+### 構造
 
 ```json
 {
@@ -24,7 +24,7 @@ title: MASQUEクライアント
   "disable_version_fallback": false,
   "connection_rotation_interval": "",
   "http2_connect_mode": "extended",
-  "capsule_include_context_id": true,
+  "disable_capsule_context_id": false,
   "tls": {},
   "address": [],
   "advertise_routes": [],
@@ -41,96 +41,90 @@ title: MASQUEクライアント
 
 <Callout type="info">
 
-内容が1項目のみの場合、JSON配列の[]は省略できます
+内容が1項目のみの場合は、JSON配列の[]を省略できます。
 
 </Callout>
 
-## フィールド
+### フィールド
 
-### server
-
-**必須**
-
-サーバのアドレス。
-
-### server_port
+#### server
 
 **必須**
 
-サーバのポート。
+サーバアドレス。
 
-### username
+#### server_port
+
+**必須**
+
+サーバポート。
+
+#### username
 
 Basic認証のユーザ名。
 
-### password
+#### password
 
 Basic認証のパスワード。
 
-### protocol
+#### protocol
 
 HTTP/1.1の`Upgrade`ヘッダ、またはHTTP/2およびHTTP/3のExtended CONNECTの`:protocol`疑似ヘッダで送信されるプロトコルトークン。
 
-デフォルトは`connect-ip`です。
+デフォルトでは`connect-ip`が使用されます。
 
-### path
+#### path
 
 IPプロキシリソースのURIテンプレートパス。`target`変数と`ipproto`変数を含めることができます。
 
 デフォルトでは`/.well-known/masque/ip/{target}/{ipproto}/`が使用されます。
 
-### headers
+#### headers
 
 HTTPリクエストの追加ヘッダ。
 
-### version
+#### version
 
 HTTPバージョン。
 
-使用可能な値: `1`、`2`、`3`
+使用可能な値: `1`、`2`、`3`。
 
 デフォルトでは`3`が使用されます。
 
 `2`の場合、[QUICフィールド](#quicフィールド)は[HTTP2フィールド](#http2フィールド)に置き換えられます。
 
-### disable_version_fallback
+#### disable_version_fallback
 
 下位のHTTPバージョンへの自動フォールバックを無効にします。
 
-### connection_rotation_interval
+#### connection_rotation_interval
 
 HTTP/2およびHTTP/3の接続ローテーションについては、[HTTPクライアント](/configuration/shared/http-client/#connection_rotation_interval)を参照してください。
 
-### http2_connect_mode
+#### http2_connect_mode
 
 HTTP/3からのフォールバックを含む、HTTP/2でのCONNECTリクエストの形式を選択します。
 
 - `extended`（デフォルト）は、[protocol](#protocol)と[path](#path)を指定したExtended CONNECTを使用します。
-- `plain`は、ホストとポートに対して通常のCONNECTリクエストを送信します。`:protocol`、`:scheme`、`:path`を省略し、`Capsule-Protocol`ヘッダも追加しません。
-  サーバが必要とするヘッダは[headers](#headers)で指定してください。
+- `plain`は、通常のCONNECTリクエストを使用します。
 
-### capsule_include_context_id
+#### disable_capsule_context_id
 
-DATAGRAMカプセル内の各IPパケットの前にContext ID 0を含めます。デフォルトで有効です。
+DATAGRAMカプセルにContext IDを含めません。
 
-DATAGRAMカプセルで生のIPパケットを送受信するサーバでは、このオプションを無効にしてください。
-ネイティブのHTTP/3データグラムには常にContext IDが含まれます。
-
-### tls
+#### tls
 
 TLS設定。[TLS](/configuration/shared/tls/#アウトバウンド)を参照してください。
 
 HTTP/3では必須です。
 
-### address
+#### address
 
-CIDR表記の静的なローカルトンネルアドレス。例: `192.0.2.2/32`、`2001:db8::2/128`
+インターフェイスに割り当てるIPプレフィックスのリスト。
 
-空の場合、クライアントはサーバにアドレスを要求します。
-設定した場合、クライアントはすべての接続でこれらのアドレスを使用し、サーバからのアドレス割り当てを無視します。
-クライアントは、[advertise_routes](#advertise_routes)に加えて、これらのプレフィックス宛てのパケットも受け入れます。
+空の場合はサーバに要求されます。
 
-### advertise_routes
+#### advertise_routes
 
 サーバにアドバタイズするIPプレフィックスのリスト。
 
@@ -138,7 +132,7 @@ CIDR表記の静的なローカルトンネルアドレス。例: `192.0.2.2/32`
 
 sing-boxサーバは、[users.allowed_routes](/configuration/endpoint/masque-server/#usersallowed_routes)で許可されたプレフィックスのみを受け入れます。
 
-### system
+#### system
 
 システムインターフェイスを使用します。
 
@@ -146,38 +140,38 @@ sing-boxサーバは、[users.allowed_routes](/configuration/endpoint/masque-ser
 
 無効の場合、sing-boxは内部ネットワークスタックを使用します。
 
-### name
+#### name
 
 システムインターフェイスのカスタムインターフェイス名。
 
 デフォルトでは自動生成された`masque`インターフェイス名が使用されます。
 
-### mtu
+#### mtu
 
 トンネルのMTU。
 
 デフォルトでは`1280`が使用されます。
 
-### on_demand
+#### on_demand
 
 必要に応じてエンドポイントの切断を許可します。
 
-## HTTP2フィールド
+### HTTP2フィールド
 
 `version`が`2`の場合。
 
 詳細は[HTTP2フィールド](/configuration/shared/http2/)を参照してください。
 
-## QUICフィールド
+### QUICフィールド
 
 `version`が`3`（デフォルト）の場合。
 
 詳細は[QUICフィールド](/configuration/shared/quic/)を参照してください。
 
-## UDP NATフィールド
+### UDP NATフィールド
 
 詳細は[UDP NATフィールド](/configuration/shared/udp-nat/)を参照してください。
 
-## ダイヤルフィールド
+### ダイヤルフィールド
 
 詳細は[ダイヤルフィールド](/configuration/shared/dial/)を参照してください。

@@ -155,8 +155,6 @@ Contoh: `["tag:server"]`
 
 [Field Dial](/configuration/shared/dial/) yang digunakan untuk terhubung ke server DERP.
 
-`detour` memerlukan `derp_region` atau `derp_servers`.
-
 #### derp_region
 
 <Callout type="info" title="Sejak sing-box 1.15.0" />
@@ -173,9 +171,33 @@ Bertentangan dengan `derp_servers` dan `disable_control_derp_servers`.
 
 Server DERP kustom yang digunakan sebagai wilayah utama.
 
-Lihat [derp_servers](/configuration/inbound/tailcat/#derp_servers) pada inbound Tailcat untuk strukturnya.
+Format objek:
+
+```json
+{
+  "server": "",
+  "server_port": 0,
+  "stun_port": 0,
+  "tls": {}
+}
+```
+
+Field objek:
+
+- `server`: **Wajib** Alamat server DERP.
+- `server_port`: Port server DERP. `443` digunakan secara default.
+- `stun_port`: Port server STUN. `3478` digunakan secara default.
+- `tls`: [TLS](/configuration/shared/tls/#outbound)
+
+Mengatur nilai Array menjadi string `__SERVER__` setara dengan mengonfigurasi:
+
+```json
+{ "server": __SERVER__ }
+```
 
 Node lain hanya dapat menjangkau node ini melalui DERP jika mereka mengonfigurasi server yang sama.
+
+Bertentangan dengan `derp_region`.
 
 #### disable_control_derp_servers
 
@@ -188,8 +210,6 @@ Abaikan wilayah DERP yang disediakan oleh server koordinasi.
 <Callout type="info" title="Sejak sing-box 1.15.0" />
 
 [Field Dial](/configuration/shared/dial/) yang digunakan untuk koneksi langsung ke node lain.
-
-`detour` bertentangan dengan `listen_port` dan `relay_server_port`.
 
 #### listen_port
 

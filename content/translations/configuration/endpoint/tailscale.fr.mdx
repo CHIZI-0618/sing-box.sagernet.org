@@ -155,8 +155,6 @@ Exemple : `["tag:server"]`
 
 [Champs de connexion](/configuration/shared/dial/) utilisés pour se connecter aux serveurs DERP.
 
-`detour` nécessite `derp_region` ou `derp_servers`.
-
 #### derp_region
 
 <Callout type="info" title="Depuis sing-box 1.15.0" />
@@ -173,9 +171,33 @@ Incompatible avec `derp_servers` et `disable_control_derp_servers`.
 
 Serveurs DERP personnalisés à utiliser comme région d’attache.
 
-Voir [derp_servers](/configuration/inbound/tailcat/#derp_servers) dans l’entrant Tailcat pour la structure.
+Format objet :
+
+```json
+{
+  "server": "",
+  "server_port": 0,
+  "stun_port": 0,
+  "tls": {}
+}
+```
+
+Champs de l’objet :
+
+- `server` : **Obligatoire** Adresse du serveur DERP.
+- `server_port` : Port du serveur DERP. `443` est utilisé par défaut.
+- `stun_port` : Port du serveur STUN. `3478` est utilisé par défaut.
+- `tls` : [TLS](/configuration/shared/tls/#outbound)
+
+Définir une valeur du tableau sur une chaîne `__SERVER__` équivaut à configurer :
+
+```json
+{ "server": __SERVER__ }
+```
 
 Les autres nœuds ne peuvent joindre ce nœud via DERP que s’ils ont les mêmes serveurs configurés.
+
+Incompatible avec `derp_region`.
 
 #### disable_control_derp_servers
 
@@ -188,8 +210,6 @@ Ignore les régions DERP fournies par le serveur de coordination.
 <Callout type="info" title="Depuis sing-box 1.15.0" />
 
 [Champs de connexion](/configuration/shared/dial/) utilisés pour les connexions directes vers les autres nœuds.
-
-`detour` est incompatible avec `listen_port` et `relay_server_port`.
 
 #### listen_port
 

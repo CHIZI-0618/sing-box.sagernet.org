@@ -147,7 +147,7 @@ Pre požiadavky ICMP echo:
 
 #### no_drop
 
-Ak nie je zapnuté, `method` sa po 50 spusteniach počas 30 s dočasne prepíše na `drop`.
+Ak nie je zapnuté, `method` sa po 50 spusteniach za 30 s dočasne prepíše na `drop`.
 
 Nie je dostupné, keď je `method` nastavené na `drop`.
 
@@ -363,7 +363,7 @@ Prepíše hodnotu TTL v odpovediach DNS.
 
 Prepíše časový limit DNS dopytu pre tento preklad.
 
-Prepíše `dns.timeout`.
+Prepisuje `dns.timeout`.
 
 #### client_subnet
 
@@ -371,4 +371,4 @@ Predvolene pripojí ku každému dopytu doplnkový záznam OPT `edns0-subnet` so
 
 Ak je hodnotou IP adresa namiesto prefixu, automaticky sa pripojí `/32` alebo `/128`.
 
-Prepíše `dns.client_subnet`.
+Prepisuje `dns.client_subnet`.

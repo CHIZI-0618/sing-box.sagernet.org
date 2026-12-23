@@ -6,7 +6,7 @@ title: IKEv2サーバ
 
 `ikev2-server`エンドポイントは、IKEv2/IPsec（[RFC 7296](https://datatracker.ietf.org/doc/html/rfc7296)）サーバです。
 
-## 構造
+### 構造
 
 ```json
 {
@@ -56,7 +56,7 @@ title: IKEv2サーバ
 }
 ```
 
-## リッスンフィールド
+### リッスンフィールド
 
 詳細は[リッスンフィールド](/configuration/shared/listen/)を参照してください。`udp_timeout`は後述の[UDP NATフィールド](#udp-natフィールド)に含まれます。
 
@@ -75,84 +75,75 @@ Set-VpnConnectionIPsecConfiguration -ConnectionName <name> -AuthenticationTransf
 
 </Callout>
 
-## フィールド
+### フィールド
 
-### nat_traversal_port
+#### nat_traversal_port
 
-NATトラバーサル用のUDPポート（[RFC 3948](https://datatracker.ietf.org/doc/html/rfc3948)）。
+NATトラバーサル用のUDPポート。
 
 デフォルトでは`4500`が使用されます。
 
 `listen_port`と同じ場合はそのポートのみが使用され、クライアントは最初のメッセージからNATトラバーサルのフレーミングを使用する必要があります。
 
-### tcp_encapsulation
+#### tcp_encapsulation
 
-TCP経由の接続も受け付けます（[RFC 9329](https://datatracker.ietf.org/doc/html/rfc9329)）。
+TCP経由の接続も受け付けます。
 
-### tcp_port
+#### tcp_port
 
 `tcp_encapsulation`用のTCPポート。
 
 デフォルトでは`4500`が使用されます。
 
-### local_id
+#### local_id
 
 サーバのIKE ID。形式については、IKEv2クライアントの[local_id](/configuration/endpoint/ikev2-client/#local_id)を参照してください。
 
-デフォルトでは証明書のIDが使用されます。
+デフォルトではIDが自動的に選択されます。
 
-証明書がない場合は、デフォルトでクライアントの接続先のローカルアドレスが使用されます。
-
-証明書がある場合は、証明書と一致している必要があります。
-
-リモートIDを指定するクライアントは、この値を使用する必要があります。
-
-### certificate
+#### certificate
 
 サーバ証明書チェーンの行配列（PEM形式）。
 
-### certificate_path
+#### certificate_path
 
-サーバ証明書チェーンのパス（PEM形式）。
+PEM形式のサーバ証明書チェーンのパス。
 
-### key
+#### key
 
 サーバ秘密鍵の行配列（PEM形式）。
 
-### key_path
+#### key_path
 
 サーバ秘密鍵のパス（PEM形式）。
 
-### certificate_provider
+#### certificate_provider
 
 文字列またはオブジェクト。
 
-文字列の場合は、共有の[証明書プロバイダ](/configuration/shared/certificate-provider/)のタグです。
+文字列の場合は、共有[証明書プロバイダ](/configuration/shared/certificate-provider/)のタグです。
 
-オブジェクトの場合は、インラインの証明書プロバイダです。利用可能なタイプとフィールドについては、[証明書プロバイダ](/configuration/shared/certificate-provider/)を参照してください。
+オブジェクトの場合は、インラインの証明書プロバイダです。使用可能なタイプとフィールドについては[証明書プロバイダ](/configuration/shared/certificate-provider/)を参照してください。
 
 `certificate`、`certificate_path`、`key`、`key_path`とは同時に指定できません。
 
-証明書は、クライアントが要求したドメイン名ID（クライアントの`remote_id`）をサーバ名として要求されます。
-クライアントがIDを要求しない場合やドメイン名以外のIDを要求した場合はサーバ名が空になるため、プロバイダはサーバ名なしで証明書を提供できる必要があります（ACMEプロバイダの[default_server_name](/configuration/shared/certificate-provider/acme/#default_server_name)など）。
-
-### pre_shared_key
+#### pre_shared_key
 
 この事前共有鍵で認証されたクライアントを受け付けます。
 
 `pre_shared_key`、`users`、`client_certificate`または`client_certificate_path`、および`eap_tls`のうち、少なくとも1つを設定する必要があります。
 
-### users
+#### users
 
 EAP-MSCHAPv2ユーザを受け付けます。
 
 サーバ証明書が必要です。
 
-### users.address
+#### users.address
 
-このユーザー用に予約する [address](#address) 内の IP プレフィックスのリスト。
+このユーザ用に予約する[address](#address)内のIPプレフィックスのリスト。
 
-### client_certificate
+#### client_certificate
 
 クライアント証明書の検証に使用する、信頼されたCA証明書の行配列（PEM形式）。
 
@@ -160,11 +151,11 @@ IKEv2証明書認証で認証されたクライアントを受け付けます。
 
 サーバ証明書が必要です。
 
-### client_certificate_path
+#### client_certificate_path
 
 クライアント証明書の検証に使用する、信頼されたCA証明書のパス（PEM形式）。
 
-### eap_tls
+#### eap_tls
 
 EAP-TLSで認証されたクライアントを受け付けます。
 
@@ -172,50 +163,56 @@ EAP-TLSで認証されたクライアントを受け付けます。
 
 EAP-TLSクライアント証明書を検証するには、`eap_tls.client_certificate`または`eap_tls.client_certificate_path`のいずれかを設定してください。
 
-#### client_certificate
+#### eap_tls.client_certificate
 
 クライアント証明書の検証に使用する、信頼されたCA証明書の行配列（PEM形式）。
 
-#### client_certificate_path
+#### eap_tls.client_certificate_path
 
 クライアント証明書の検証に使用する、信頼されたCA証明書のパス（PEM形式）。
 
-### ike_proposals
+#### ike_proposals
 
 strongSwan形式のIKE SAプロポーザル。
 
 古いピアとの互換性のため、IKEプロポーザルとESPプロポーザルは`sha1`と`modp1024`に対応しています。IKEプロポーザルは`prfsha1`にも対応しています。これらのアルゴリズムはデフォルトでは無効です。
 
-`post_quantum`とは同時に指定できません。
+`post_quantum`と競合します。
 
-### esp_proposals
+#### esp_proposals
 
 strongSwan形式のESP（Child SA）プロポーザル。これらのプロポーザル内の鍵交換方式は、Child SAの鍵更新時に適用されます。
 
-### post_quantum
+#### post_quantum
 
-IKE SAの追加の鍵交換としてML-KEMを使用します（[RFC 9370](https://datatracker.ietf.org/doc/html/rfc9370)）。
+IKE SAの追加の鍵交換としてML-KEMを使用します。
 
 | 値           | 動作 |
 |-------------|----------|
 | `preferred` | ハイブリッド鍵交換を優先し、従来の鍵交換も許可します。 |
 | `required`  | ハイブリッド鍵交換を必須とします。 |
 
-デフォルトでは無効です。この設定はESPプロポーザルを変更しません。
+デフォルトでは無効です。
 
-### dpd_interval
+#### dpd_interval
 
-ピアを確認するまでのアイドル間隔。デフォルトは`2m`です。
+ピアを確認するまでのアイドル間隔。
 
-### ike_lifetime
+デフォルトでは`2m`が使用されます。
 
-IKE SAの最大有効期間。デフォルトは`4h`です。
+#### ike_lifetime
 
-### child_lifetime
+IKE SAの最大有効期間。
 
-Child SAの最大有効期間。デフォルトは`2h`です。
+デフォルトでは`4h`が使用されます。
 
-### address
+#### child_lifetime
+
+Child SAの最大有効期間。
+
+デフォルトでは`2h`が使用されます。
+
+#### address
 
 **必須**
 
@@ -223,7 +220,7 @@ Child SAの最大有効期間。デフォルトは`2h`です。
 
 プレフィックスのアドレスはサーバ自身が使用し、プレフィックス内のその他のアドレスはクライアントに割り当てられます。
 
-### advertise_routes
+#### advertise_routes
 
 トンネルネットワークに加えてクライアントにアドバタイズするIPプレフィックスのリスト。
 
@@ -231,44 +228,38 @@ Child SAの最大有効期間。デフォルトは`2h`です。
 
 デフォルトではすべてのアドレスがアドバタイズされます。
 
-### dns
+#### dns
 
 クライアントにプッシュするDNSサーバのアドレス。
 
-### split_dns_domains
+#### split_dns_domains
 
-クライアントにプッシュするスプリットDNSドメインのリスト（[RFC 8598](https://datatracker.ietf.org/doc/html/rfc8598)）。
+クライアントにプッシュするスプリットDNSドメインのリスト。
 
 これらのドメイン配下の名前は、プッシュされたDNSサーバで解決されます。
 
 `dns`が必要です。
 
-### system
+#### system
 
 システムインターフェイスを使用します。
 
 特権が必要で、既存のシステムインターフェイスと競合してはなりません。
 
-エンドポイントはインターフェイスのアドレスとMTUを設定しますが、OSのルートやDNS設定はインストールしません。
-
 無効の場合、sing-boxは内部ネットワークスタックを使用します。
 
-### name
+#### name
 
 システムインターフェイスのカスタムインターフェイス名。
 
 デフォルトでは自動生成された`ikev2`インターフェイス名が使用されます。
 
-### mtu
+#### mtu
 
 トンネルのMTU。
 
-設定した場合、1500バイトの経路で運べない場合でも（ジャンボフレームのリンクなど）その値が使用されます。
-
 デフォルトでは、1500バイトの経路に収まる最大のMTUが使用されます。
 
-いずれの場合も、クライアントに対してより小さい経路MTUが検出されると、そのクライアントに対してのみ引き下げられます。
-
-## UDP NATフィールド
+### UDP NATフィールド
 
 詳細は[UDP NATフィールド](/configuration/shared/udp-nat/)を参照してください。

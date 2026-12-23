@@ -154,8 +154,6 @@ Przykład: `["tag:server"]`
 
 [Pola wybierania](/configuration/shared/dial/) używane do łączenia z serwerami DERP.
 
-`detour` wymaga `derp_region` lub `derp_servers`.
-
 #### derp_region
 
 <Callout type="info" title="Od sing-box 1.15.0" />
@@ -172,9 +170,33 @@ Koliduje z `derp_servers` i `disable_control_derp_servers`.
 
 Własne serwery DERP używane jako region macierzysty.
 
-Strukturę znajdziesz w [derp_servers](/configuration/inbound/tailcat/#derp_servers) w połączeniu przychodzącym Tailcat.
+Format obiektu:
+
+```json
+{
+  "server": "",
+  "server_port": 0,
+  "stun_port": 0,
+  "tls": {}
+}
+```
+
+Pola obiektu:
+
+- `server`: **Wymagane** Adres serwera DERP.
+- `server_port`: Port serwera DERP. Domyślnie używane jest `443`.
+- `stun_port`: Port serwera STUN. Domyślnie używane jest `3478`.
+- `tls`: [TLS](/configuration/shared/tls/#outbound)
+
+Ustawienie wartości tablicy na ciąg `__SERVER__` jest równoważne następującej konfiguracji:
+
+```json
+{ "server": __SERVER__ }
+```
 
 Inne węzły mogą dotrzeć do tego węzła przez DERP tylko wtedy, gdy mają skonfigurowane te same serwery.
+
+Koliduje z `derp_region`.
 
 #### disable_control_derp_servers
 
@@ -187,8 +209,6 @@ Ignoruje regiony DERP dostarczane przez serwer koordynacji.
 <Callout type="info" title="Od sing-box 1.15.0" />
 
 [Pola wybierania](/configuration/shared/dial/) używane do bezpośrednich połączeń z innymi węzłami.
-
-`detour` koliduje z `listen_port` i `relay_server_port`.
 
 #### listen_port
 
@@ -308,7 +328,7 @@ Sposób użycia znajdziesz w [Opcjach tagu](/configuration/shared/tag-options/).
 
 #### exit_node
 
-Nazwa lub adres IP węzła wyjściowego, który ma zostać użyty.
+Nazwa lub adres IP węzła wyjściowego (exit node), który ma zostać użyty.
 
 ### Uwierzytelnianie interaktywne [#interactive-authentication]
 

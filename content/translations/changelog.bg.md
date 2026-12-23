@@ -8,6 +8,7 @@ title: Списък с промени
 * Добавени са опции за персонализиран DERP и отделни дайлъри за крайната точка Tailscale **2**
 * Добавена е оторизация на маршрути за отделни потребители в MASQUE сървъра **3**
 * Добавена е поддръжка на F5 SAML удостоверяване за OpenConnect **4**
+* Актуализирани са опциите на MASQUE клиента и Tailcat **5**
 * Поправки и подобрения
 
 **1**:
@@ -29,6 +30,12 @@ title: Списък с промени
 **4**:
 
 Крайната точка [OpenConnect клиент](/configuration/endpoint/openconnect/#external_auth_disabled) вече поддържа SAML удостоверяване за F5 VPN сървъри чрез графичните клиенти на sing-box и `sing-box api`.
+
+**5**:
+
+Опцията `capsule_include_context_id` в крайната точка [MASQUE клиент](/configuration/endpoint/masque-client/) е заменена с [`disable_capsule_context_id`](/configuration/endpoint/masque-client/#disable_capsule_context_id).
+
+Опцията `derp_servers` в [Tailcat](/configuration/inbound/tailcat/#derp_servers) вече използва `server`, `server_port` и `tls` вместо `host`, `derp_port` и `cert_name`. Опциите `ipv4` и `ipv6` са премахнати.
 
 #### 1.14.11
 

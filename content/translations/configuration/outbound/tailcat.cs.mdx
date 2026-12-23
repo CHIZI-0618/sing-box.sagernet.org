@@ -49,11 +49,11 @@ Veřejný disco klíč serveru.
 
 #### pre_shared_key
 
-Předsdílený klíč (pre-shared key).
+Předsdílený klíč.
 
 #### derp_map_url
 
-URL adresa [mapy DERP](https://pkg.go.dev/tailscale.com/tailcfg#DERPMap).
+URL [mapy DERP](https://pkg.go.dev/tailscale.com/tailcfg#DERPMap).
 
 Ve výchozím stavu se používá `https://tailcat.dev/derpmap.json`.
 
@@ -65,15 +65,39 @@ Koliduje s `derp_servers`.
 
 #### derp_servers
 
-Vlastní servery DERP, viz [derp_servers](/configuration/inbound/tailcat/#derp_servers) v příchozím spojení Tailcat.
+Vlastní servery DERP.
 
-Koliduje s `derp_map_url` a `derp_region`.
+Formát objektu:
+
+```json
+{
+  "server": "",
+  "server_port": 0,
+  "stun_port": 0,
+  "tls": {}
+}
+```
+
+Pole objektu:
+
+- `server`: **Povinné** Adresa serveru DERP.
+- `server_port`: Port serveru DERP. Ve výchozím stavu se používá `443`.
+- `stun_port`: Port serveru STUN. Ve výchozím stavu se používá `3478`.
+- `tls`: [TLS](/configuration/shared/tls/#outbound)
+
+Nastavení hodnoty pole na řetězec `__SERVER__` je ekvivalentní následující konfiguraci:
+
+```json
+{ "server": __SERVER__ }
+```
+
+Koliduje s `derp_map_url`, `derp_region` a `http_client`.
 
 #### http_client
 
-HTTP klient používaný ke stažení mapy DERP.
+Klient HTTP používaný ke stažení mapy DERP.
 
-Podrobnosti viz [HTTP klient](/configuration/shared/http-client/).
+Podrobnosti viz [Klient HTTP](/configuration/shared/http-client/).
 
 ### Pole vytáčení [#dial-fields]
 

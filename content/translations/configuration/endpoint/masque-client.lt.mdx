@@ -6,7 +6,7 @@ title: MASQUE klientas
 
 `masque-client` galinis taškas yra IP tarpinio perdavimo per HTTP ([RFC 9484](https://datatracker.ietf.org/doc/html/rfc9484), CONNECT-IP) klientas.
 
-## Struktūra [#structure]
+### Struktūra [#structure]
 
 ```json
 {
@@ -24,7 +24,7 @@ title: MASQUE klientas
   "disable_version_fallback": false,
   "connection_rotation_interval": "",
   "http2_connect_mode": "extended",
-  "capsule_include_context_id": true,
+  "disable_capsule_context_id": false,
   "tls": {},
   "address": [],
   "advertise_routes": [],
@@ -45,45 +45,45 @@ Kai turinys yra tik vienas elementas, JSON masyvo [] žymės galima nenurodyti
 
 </Callout>
 
-## Laukai [#fields]
+### Laukai [#fields]
 
-### server
+#### server
 
 **Privaloma**
 
 Serverio adresas.
 
-### server_port
+#### server_port
 
 **Privaloma**
 
 Serverio prievadas.
 
-### username
+#### username
 
 Basic autorizacijos naudotojo vardas.
 
-### password
+#### password
 
 Basic autorizacijos slaptažodis.
 
-### protocol
+#### protocol
 
 Protokolo žetonas, siunčiamas HTTP/1.1 antraštėje `Upgrade` arba HTTP/2 ir HTTP/3 Extended CONNECT pseudoantraštėje `:protocol`.
 
 Numatytoji reikšmė – `connect-ip`.
 
-### path
+#### path
 
 IP tarpinio perdavimo išteklio URI šablono kelias; jame gali būti kintamieji `target` ir `ipproto`.
 
 Numatytoji reikšmė – `/.well-known/masque/ip/{target}/{ipproto}/`.
 
-### headers
+#### headers
 
 Papildomos HTTP užklausos antraštės.
 
-### version
+#### version
 
 HTTP versija.
 
@@ -93,44 +93,38 @@ Numatytoji reikšmė – `3`.
 
 Kai reikšmė `2`, [QUIC laukai](#quic-fields) pakeičiami [HTTP2 laukais](#http2-fields).
 
-### disable_version_fallback
+#### disable_version_fallback
 
 Išjungti automatinį grįžimą prie žemesnės HTTP versijos.
 
-### connection_rotation_interval
+#### connection_rotation_interval
 
 Apie HTTP/2 ir HTTP/3 ryšių rotaciją žr. [HTTP klientas](/configuration/shared/http-client/#connection_rotation_interval).
 
-### http2_connect_mode
+#### http2_connect_mode
 
 Parenka CONNECT užklausos formatą HTTP/2, įskaitant grįžimą iš HTTP/3.
 
 - `extended` (numatytasis) naudoja Extended CONNECT su [protocol](#protocol) ir [path](#path).
-- `plain` siunčia įprastą CONNECT užklausą į kompiuterį ir prievadą. Jis praleidžia `:protocol`, `:scheme` ir `:path` ir neprideda antraštės `Capsule-Protocol`.
-  Serverio reikalaujamoms antraštėms naudokite [headers](#headers).
+- `plain` naudoja įprastą CONNECT užklausą.
 
-### capsule_include_context_id
+#### disable_capsule_context_id
 
-Prieš kiekvieną IP paketą DATAGRAM kapsulėse įtraukti Context ID 0. Pagal numatytuosius nustatymus įjungta.
+Neįtraukti Context ID į DATAGRAM kapsules.
 
-Išjunkite šią parinktį serveriams, kurie DATAGRAM kapsulėse siunčia ir gauna neapdorotus IP paketus.
-Savosios HTTP/3 datagramos visada turi Context ID.
-
-### tls
+#### tls
 
 TLS konfigūracija, žr. [TLS](/configuration/shared/tls/#outbound).
 
 Būtina HTTP/3.
 
-### address
+#### address
 
-Statiniai vietiniai tunelio adresai CIDR žymėjimu, pvz., `192.0.2.2/32` ir `2001:db8::2/128`.
+Sąsajai priskiriamų IP prefiksų sąrašas.
 
-Jei tuščia, klientas adresų prašo iš serverio.
-Nustačius, klientas šiuos adresus naudoja kiekviename ryšyje ir nepaiso serverio priskirtų adresų.
-Be [advertise_routes](#advertise_routes), klientas priima ir paketus, skirtus šiems prefiksams.
+Jei tuščia, jų prašoma iš serverio.
 
-### advertise_routes
+#### advertise_routes
 
 Serveriui skelbiamų IP prefiksų sąrašas.
 
@@ -138,46 +132,46 @@ Serveris priimtiems prefiksams skirtą srautą nukreipia į šį galinį tašką
 
 sing-box serveriai priima tik prefiksus, kuriuos leidžia [users.allowed_routes](/configuration/endpoint/masque-server/#usersallowed_routes).
 
-### system
+#### system
 
 Naudoti sistemos sąsają.
 
 Reikia privilegijų, be to, ji negali konfliktuoti su esamomis sistemos sąsajomis.
 
-Išjungus, sing-box naudoja vidinį tinklo steką.
+Jei išjungta, sing-box naudoja vidinį tinklo steką.
 
-### name
+#### name
 
 Pasirinktinis sistemos sąsajos pavadinimas.
 
 Pagal numatytuosius nustatymus naudojamas automatiškai sugeneruotas `masque` sąsajos pavadinimas.
 
-### mtu
+#### mtu
 
 Tunelio MTU.
 
 Numatytoji reikšmė – `1280`.
 
-### on_demand
+#### on_demand
 
 Leisti prireikus atjungti galinį tašką.
 
-## HTTP2 laukai [#http2-fields]
+### HTTP2 laukai [#http2-fields]
 
 Kai `version` yra `2`.
 
 Išsamiau žr. [HTTP2 laukai](/configuration/shared/http2/).
 
-## QUIC laukai [#quic-fields]
+### QUIC laukai [#quic-fields]
 
 Kai `version` yra `3` (numatytasis).
 
 Išsamiau žr. [QUIC laukai](/configuration/shared/quic/).
 
-## UDP NAT laukai [#udp-nat-fields]
+### UDP NAT laukai [#udp-nat-fields]
 
 Išsamiau žr. [UDP NAT laukai](/configuration/shared/udp-nat/).
 
-## Dial laukai [#dial-fields]
+### Dial laukai [#dial-fields]
 
 Išsamiau žr. [Dial laukai](/configuration/shared/dial/).

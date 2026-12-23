@@ -31,23 +31,15 @@ title: IKEv2
 
 Az [IKEv2-kliens endpoint](/configuration/endpoint/ikev2-client/) címkéje.
 
-Minden kliens endpointot csak egy IKEv2 DNS-kiszolgáló használhat.
-
-A DNS-lekérdezések az endpointon keresztül az IKEv2-kiszolgáló által küldött DNS-kiszolgálókhoz kerülnek. A küldött split DNS-tartományok ([RFC 8598](https://datatracker.ietf.org/doc/html/rfc8598)) alá eső lekérdezések mindig ezeket használják.
-
-A küldött DNS-beállítások nem kerülnek telepítésre az operációs rendszerbe.
+A DNS-lekérdezések az endpointon keresztül az IKEv2-kiszolgáló által küldött DNS-kiszolgálókhoz kerülnek. A küldött split DNS-tartományok alá eső lekérdezések mindig ezeket használják.
 
 #### accept_default_resolvers
 
-A küldött DNS-kiszolgálók használata alapértelmezett feloldóként, ha nincsenek küldött split DNS-tartományok.
-
-Egyébként a küldött split DNS-tartományokon kívüli lekérdezésekre `NXDOMAIN` a válasz.
+A VPN DNS-kiszolgálóinak használata a hirdetett keresési tartományokon kívüli lekérdezésekhez.
 
 #### accept_search_domain
 
-Ha engedélyezve van, a küldött split DNS-tartományok keresési tartományként is szolgálnak: az egycímkés lekérdezések (például `intranet`) mindegyikükkel újrapróbálásra kerülnek, amíg valamelyik fel nem oldódik.
-
-Ha minden kiegészítés `NXDOMAIN` választ ad, az eredeti egycímkés lekérdezés a szokásos alapértelmezett feloldói viselkedést követi.
+Egycímkés név feloldásakor sorra kipróbálja az összes hirdetett keresési tartományt.
 
 ### Példa [#example]
 

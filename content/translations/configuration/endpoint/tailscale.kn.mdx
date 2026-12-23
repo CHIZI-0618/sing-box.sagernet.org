@@ -154,8 +154,6 @@ ACL ಜಾರಿ ಉದ್ದೇಶಗಳಿಗಾಗಿ ಈ ನೋಡ್‌ಗ�
 
 DERP ಸರ್ವರ್‌ಗಳಿಗೆ ಸಂಪರ್ಕಿಸಲು ಬಳಸುವ [ಡಯಲ್ ಕ್ಷೇತ್ರಗಳು](/configuration/shared/dial/).
 
-`detour` ಗೆ `derp_region` ಅಥವಾ `derp_servers` ಅಗತ್ಯವಿದೆ.
-
 #### derp_region
 
 <Callout type="info" title="sing-box 1.15.0 ರಿಂದ" />
@@ -172,9 +170,33 @@ DERP ಸರ್ವರ್‌ಗಳಿಗೆ ಸಂಪರ್ಕಿಸಲು ಬಳ�
 
 ಹೋಮ್ ಪ್ರದೇಶವಾಗಿ ಬಳಸಬೇಕಾದ ಕಸ್ಟಮ್ DERP ಸರ್ವರ್‌ಗಳು.
 
-ರಚನೆಗಾಗಿ Tailcat ಇನ್‌ಬೌಂಡ್‌ನಲ್ಲಿ [derp_servers](/configuration/inbound/tailcat/#derp_servers) ನೋಡಿ.
+ಆಬ್ಜೆಕ್ಟ್ ಫಾರ್ಮ್ಯಾಟ್:
+
+```json
+{
+  "server": "",
+  "server_port": 0,
+  "stun_port": 0,
+  "tls": {}
+}
+```
+
+ಆಬ್ಜೆಕ್ಟ್ ಕ್ಷೇತ್ರಗಳು:
+
+- `server`: **ಅಗತ್ಯವಿದೆ** DERP ಸರ್ವರ್ ವಿಳಾಸ.
+- `server_port`: DERP ಸರ್ವರ್ ಪೋರ್ಟ್. ಡೀಫಾಲ್ಟ್ ಆಗಿ `443` ಬಳಸಲಾಗುತ್ತದೆ.
+- `stun_port`: STUN ಸರ್ವರ್ ಪೋರ್ಟ್. ಡೀಫಾಲ್ಟ್ ಆಗಿ `3478` ಬಳಸಲಾಗುತ್ತದೆ.
+- `tls`: [TLS](/configuration/shared/tls/#outbound)
+
+ಅರೇ ಮೌಲ್ಯವನ್ನು `__SERVER__` ಸ್ಟ್ರಿಂಗ್‌ಗೆ ಹೊಂದಿಸುವುದು ಈ ಕೆಳಗಿನದನ್ನು ಕಾನ್ಫಿಗರ್ ಮಾಡುವುದಕ್ಕೆ ಸಮಾನವಾಗಿದೆ:
+
+```json
+{ "server": __SERVER__ }
+```
 
 ಇತರ ನೋಡ್‌ಗಳು ಅದೇ ಸರ್ವರ್‌ಗಳನ್ನು ಕಾನ್ಫಿಗರ್ ಮಾಡಿದ್ದರೆ ಮಾತ್ರ DERP ಮೂಲಕ ಈ ನೋಡ್ ಅನ್ನು ತಲುಪಬಹುದು.
+
+`derp_region` ಜೊತೆಗೆ ಸಂಘರ್ಷಿಸುತ್ತದೆ.
 
 #### disable_control_derp_servers
 
@@ -187,8 +209,6 @@ DERP ಸರ್ವರ್‌ಗಳಿಗೆ ಸಂಪರ್ಕಿಸಲು ಬಳ�
 <Callout type="info" title="sing-box 1.15.0 ರಿಂದ" />
 
 ಇತರ ನೋಡ್‌ಗಳಿಗೆ ನೇರ ಸಂಪರ್ಕಗಳಿಗಾಗಿ ಬಳಸುವ [ಡಯಲ್ ಕ್ಷೇತ್ರಗಳು](/configuration/shared/dial/).
-
-`detour` `listen_port` ಮತ್ತು `relay_server_port` ಜೊತೆಗೆ ಸಂಘರ್ಷಿಸುತ್ತದೆ.
 
 #### listen_port
 

@@ -31,23 +31,15 @@ title: IKEv2
 
 Il tag dell’[Endpoint client IKEv2](/configuration/endpoint/ikev2-client/).
 
-Solo un server DNS IKEv2 può utilizzare ciascun endpoint client.
-
-Le query DNS vengono inviate tramite l’endpoint ai server DNS forniti dal server IKEv2. Le query nei domini split DNS ricevuti ([RFC 8598](https://datatracker.ietf.org/doc/html/rfc8598)) li utilizzano sempre.
-
-Le impostazioni DNS ricevute non vengono installate nel sistema operativo.
+Le query DNS vengono inviate tramite l’endpoint ai server DNS forniti dal server IKEv2. Le query nei domini split DNS ricevuti li utilizzano sempre.
 
 #### accept_default_resolvers
 
-Usa i server DNS ricevuti come risolutori predefiniti quando non vengono forniti domini split DNS.
-
-In caso contrario, le query al di fuori dei domini split DNS ricevuti restituiscono `NXDOMAIN`.
+Usa i server DNS della VPN per le query al di fuori dei domini di ricerca annunciati.
 
 #### accept_search_domain
 
-Quando è abilitato, i domini split DNS ricevuti vengono usati anche come domini di ricerca: le query a etichetta singola (ad esempio `intranet`) vengono ritentate con ciascuno di essi finché una non si risolve.
-
-Se ogni espansione restituisce `NXDOMAIN`, la query originale a etichetta singola segue il normale comportamento del risolutore predefinito.
+Durante la risoluzione di un nome con una sola etichetta, prova in ordine ciascun dominio di ricerca annunciato.
 
 ### Esempio [#example]
 

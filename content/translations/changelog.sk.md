@@ -8,6 +8,7 @@ title: Zoznam zmien
 * Pridané voľby vlastného DERP a samostatných dialerov pre koncový bod Tailscale **2**
 * Pridaná autorizácia trás pre jednotlivých používateľov na serveri MASQUE **3**
 * Pridaná podpora overovania F5 SAML pre OpenConnect **4**
+* Aktualizované voľby klienta MASQUE a Tailcat **5**
 * Opravy a vylepšenia
 
 **1**:
@@ -29,6 +30,12 @@ Koncový bod [Tailscale](/configuration/endpoint/tailscale/) pridáva voľby [`d
 **4**:
 
 Koncový bod [Klient OpenConnect](/configuration/endpoint/openconnect/#external_auth_disabled) teraz podporuje overovanie SAML pre servery F5 VPN prostredníctvom grafických klientov sing-box a `sing-box api`.
+
+**5**:
+
+Voľba `capsule_include_context_id` v koncovom bode [Klient MASQUE](/configuration/endpoint/masque-client/) je nahradená voľbou [`disable_capsule_context_id`](/configuration/endpoint/masque-client/#disable_capsule_context_id).
+
+Voľba `derp_servers` v [Tailcat](/configuration/inbound/tailcat/#derp_servers) teraz používa `server`, `server_port` a `tls` namiesto `host`, `derp_port` a `cert_name`. Voľby `ipv4` a `ipv6` sú odstránené.
 
 #### 1.14.11
 

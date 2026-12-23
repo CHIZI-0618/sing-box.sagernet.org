@@ -65,9 +65,33 @@ Intră în conflict cu `derp_servers`.
 
 #### derp_servers
 
-Servere DERP personalizate, consultați [derp_servers](/configuration/inbound/tailcat/#derp_servers) din intrarea Tailcat.
+Servere DERP personalizate.
 
-Intră în conflict cu `derp_map_url` și `derp_region`.
+Format obiect:
+
+```json
+{
+  "server": "",
+  "server_port": 0,
+  "stun_port": 0,
+  "tls": {}
+}
+```
+
+Câmpuri obiect:
+
+- `server`: **Obligatoriu** Adresa serverului DERP.
+- `server_port`: Portul serverului DERP. Implicit se folosește `443`.
+- `stun_port`: Portul serverului STUN. Implicit se folosește `3478`.
+- `tls`: [TLS](/configuration/shared/tls/#outbound)
+
+Setarea valorii matricei la un șir `__SERVER__` este echivalentă cu configurarea:
+
+```json
+{ "server": __SERVER__ }
+```
+
+Intră în conflict cu `derp_map_url`, `derp_region` și `http_client`.
 
 #### http_client
 

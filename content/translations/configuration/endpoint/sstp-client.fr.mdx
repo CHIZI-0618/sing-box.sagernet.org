@@ -6,7 +6,7 @@ title: Client SSTP
 
 Le point de terminaison `sstp-client` est un client [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/).
 
-## Structure
+### Structure
 
 ```json
 {
@@ -44,37 +44,45 @@ Le point de terminaison `sstp-client` est un client [SSTP](https://learn.microso
 }
 ```
 
-## Champs [#fields]
+### Champs [#fields]
 
-### server
+#### server
 
 **Obligatoire**
 
-Adresse du serveur SSTP.
+L’adresse du serveur.
 
-### server_port
+#### server_port
 
-Port du serveur SSTP.
+Le port du serveur.
 
-### host
+`443` est utilisé par défaut.
+
+#### host
 
 En-tête HTTP `Host`.
 
-### tls
+#### tls
 
 **Obligatoire**
 
 Configuration TLS ; voir [TLS](/configuration/shared/tls/#outbound).
 
-### username, password
+#### username
 
-Identifiants pour l’authentification PPP par mot de passe. Le nom d’utilisateur peut inclure un domaine Windows.
+Nom d’utilisateur pour l’authentification PPP par mot de passe.
 
-### identity
+Peut inclure un domaine Windows.
+
+#### password
+
+Mot de passe pour l’authentification PPP par mot de passe.
+
+#### identity
 
 Identité EAP externe.
 
-### auth_methods
+#### auth_methods
 
 Méthodes d’authentification PPP par ordre de préférence.
 
@@ -89,52 +97,80 @@ Méthodes d’authentification PPP par ordre de préférence.
 | `eap-tls` | EAP-TLS |
 | `peap` | PEAPv0 avec EAP-MSCHAPv2 ou EAP-TLS |
 
-### eap_tls
+#### eap_tls
 
 Configuration TLS pour EAP-TLS et PEAP.
 
-#### server_name, insecure
+#### eap_tls.server_name
 
-Nom du serveur et réglages de vérification du certificat pour la connexion TLS interne. Voir [TLS](/configuration/shared/tls/#outbound).
+Nom de serveur servant à vérifier le certificat du serveur TLS interne.
 
-#### certificate, certificate_path
+Le nom de serveur de `tls` est utilisé par défaut.
 
-Certificats des autorités de certification de confiance au format PEM ou chemins des fichiers PEM.
+#### eap_tls.insecure
 
-#### client_certificate, client_certificate_path
+Accepte n’importe quel certificat du serveur TLS interne.
 
-Chaîne de certificats du client au format PEM ou chemin du fichier correspondant. Obligatoire pour EAP-TLS.
+#### eap_tls.certificate
 
-#### client_key, client_key_path
+Tableau de lignes de certificats d’AC de confiance servant à vérifier le certificat du serveur TLS interne, au format PEM.
 
-Clé privée du client au format PEM ou chemin du fichier correspondant. Obligatoire pour EAP-TLS.
+#### eap_tls.certificate_path
 
-### mppe
+Le chemin des certificats d’AC de confiance servant à vérifier le certificat du serveur TLS interne, au format PEM.
+
+#### eap_tls.client_certificate
+
+Tableau de lignes de la chaîne de certificats du client, au format PEM.
+
+Obligatoire pour EAP-TLS.
+
+#### eap_tls.client_certificate_path
+
+Le chemin de la chaîne de certificats du client, au format PEM.
+
+#### eap_tls.client_key
+
+Tableau de lignes de la clé privée du client, au format PEM.
+
+Obligatoire pour EAP-TLS.
+
+#### eap_tls.client_key_path
+
+Le chemin de la clé privée du client, au format PEM.
+
+#### mppe
 
 Demande le chiffrement point à point Microsoft (MPPE) lors de la négociation PPP.
 
-### system
+#### system
 
 Utilise une interface système.
 
-Nécessite des privilèges.
+Nécessite des privilèges et ne doit pas entrer en conflit avec des interfaces système existantes.
 
-### name
+Si cette option est désactivée, sing-box utilise la pile réseau interne.
+
+#### name
 
 Nom d’interface personnalisé pour l’interface système.
 
-### mtu
+Un nom d’interface `sstp` généré automatiquement est utilisé par défaut.
 
-Taille maximale de la charge utile PPP en octets.
+#### mtu
 
-### on_demand
+MTU du tunnel.
+
+`1500` est utilisé par défaut.
+
+#### on_demand
 
 Autorise la déconnexion du point de terminaison lorsque c’est nécessaire.
 
-## Champs UDP NAT [#udp-nat-fields]
+### Champs UDP NAT [#udp-nat-fields]
 
 Voir [Champs UDP NAT](/configuration/shared/udp-nat/) pour plus de détails.
 
-## Champs de connexion [#dial-fields]
+### Champs de connexion [#dial-fields]
 
 Voir [Champs de connexion](/configuration/shared/dial/) pour plus de détails.

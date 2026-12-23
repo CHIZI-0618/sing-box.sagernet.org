@@ -232,7 +232,7 @@ title: Regulă de rutare
 
 <Callout type="info">
 
-Puteți omite eticheta de matrice JSON `[]` atunci când conținutul are un singur element.
+Puteți omite eticheta de matrice JSON [] atunci când conținutul are un singur element
 
 </Callout>
 
@@ -247,19 +247,19 @@ Regula implicită folosește următoarea logică de potrivire:
 (`source_port` || `source_port_range`) &&  
 `alte câmpuri`
 
-Atunci când un set de reguli conține o singură regulă implicită fără `invert`, câmpurile sale sunt considerate îmbinate în regula exterioară conform logicii de mai sus; în caz contrar, este potrivit ca `alt câmp`; seturile de reguli diferite păstrează întotdeauna semantica OR.
+Când un set de reguli conține o singură regulă implicită fără `invert`, câmpurile acesteia sunt considerate îmbinate în regula exterioară conform logicii de mai sus; altfel, este potrivit ca `other field`; seturile de reguli diferite păstrează întotdeauna semantica SAU.
 
 </Callout>
 
 #### inbound
 
-Etichete de [intrări](/configuration/inbound/).
+Etichetele [intrărilor](/configuration/inbound/).
 
 #### ip_version
 
 4 sau 6.
 
-Nelimitat dacă este gol.
+Dacă este gol, nu este limitat.
 
 #### auth_user
 
@@ -321,7 +321,7 @@ GeoIP este învechit și va fi eliminat în sing-box 1.12.0; consultați [Migrar
 
 </Callout>
 
-Potrivește geoip sursă.
+Potrivește geoip-ul sursei.
 
 #### geoip
 
@@ -347,7 +347,7 @@ Potrivește IP CIDR.
 
 #### source_ip_is_private
 
-Potrivește IP sursă nepublic.
+Potrivește IP-ul sursă nepublic.
 
 #### source_port
 
@@ -433,7 +433,7 @@ Potrivește modul Clash.
 
 <Callout type="info">
 
-Acceptat doar în clienții grafici pe platformele Android și Apple.
+Acceptat doar în clienții grafici de pe Android și platformele Apple.
 
 </Callout>
 
@@ -445,18 +445,18 @@ Valori disponibile: `wifi`, `cellular`, `ethernet` și `other`.
 
 <Callout type="info">
 
-Acceptat doar în clienții grafici pe platformele Android și Apple.
+Acceptat doar în clienții grafici de pe Android și platformele Apple.
 
 </Callout>
 
-Potrivește dacă rețeaua este considerată contorizată (Metered pe Android) sau costisitoare,
+Se potrivește dacă rețeaua este considerată contorizată (pe Android) sau costisitoare,
 cum ar fi rețeaua celulară sau un hotspot personal (pe platformele Apple).
 
 #### network_is_constrained
 
 <Callout type="info">
 
-Acceptat doar în clienții grafici pe platformele Apple.
+Acceptat doar în clienții grafici de pe platformele Apple.
 
 </Callout>
 
@@ -476,7 +476,7 @@ Potrivește adresa interfeței.
 
 <Callout type="info">
 
-Acceptat doar în clienții grafici pe platformele Android și Apple.
+Acceptat doar în clienții grafici de pe Android și platformele Apple.
 
 </Callout>
 
@@ -495,6 +495,12 @@ Potrivește adresa interfeței implicite.
 #### gateway_mac_address
 
 <Callout type="info" title="Începând cu sing-box 1.15.0" />
+
+<Callout type="info">
+
+Acceptat doar pe Linux, Windows și macOS.
+
+</Callout>
 
 Potrivește adresa MAC a gateway-ului implicit.
 
@@ -534,16 +540,16 @@ Potrivește rutele preferate ale ieșirilor specificate.
 
 Potrivește adresele serverelor DNS specificate.
 
-| Tip | Potrivire |
-|---|---|
-| `local` | Potrivește serverele DNS ale sistemului |
-| `dhcp` | Potrivește serverele DNS din DHCP |
-| `resolved` | Potrivește serverele DNS din legăturile systemd-resolved |
-| `tailscale` | Potrivește rezolvatoarele DNS ale tailnet-ului |
-| `openvpn` | Potrivește serverele DNS transmise de serverul VPN |
-| `openconnect` | Potrivește serverele DNS transmise de serverul VPN |
-| `ikev2` | Potrivește serverele DNS transmise de serverul VPN |
-| `sstp` | Potrivește serverele DNS negociate prin SSTP |
+| Tip           | Potrivire                                     |
+|---------------|-----------------------------------------------|
+| `local`       | Potrivește serverele DNS ale sistemului       |
+| `dhcp`        | Potrivește serverele DNS din DHCP             |
+| `resolved`    | Potrivește serverele DNS din legăturile systemd-resolved |
+| `tailscale`   | Potrivește resolverele DNS ale tailnet-ului   |
+| `openvpn`     | Potrivește serverele DNS trimise de serverul VPN |
+| `openconnect` | Potrivește serverele DNS trimise de serverul VPN |
+| `ikev2`       | Potrivește serverele DNS trimise de serverul VPN |
+| `sstp`        | Potrivește serverele DNS negociate prin SSTP  |
 
 #### dns_search_domain
 
@@ -551,16 +557,16 @@ Potrivește adresele serverelor DNS specificate.
 
 Potrivește domeniile de căutare ale serverelor DNS specificate.
 
-| Tip | Potrivire |
-|---|---|
-| `local` | Potrivește domeniile de căutare ale sistemului |
-| `dhcp` | Potrivește domeniile de căutare din DHCP |
-| `resolved` | Potrivește domeniile de căutare din legăturile systemd-resolved |
-| `tailscale` | Potrivește domeniile de căutare ale tailnet-ului |
-| `openvpn` | Potrivește domeniile de căutare transmise de serverul VPN |
-| `openconnect` | Potrivește domeniile de căutare transmise de serverul VPN |
-| `ikev2` | Potrivește domeniile split DNS transmise de serverul VPN |
-| `sstp` | Potrivește domeniile de căutare anunțate de serverul VPN |
+| Tip           | Potrivire                                        |
+|---------------|--------------------------------------------------|
+| `local`       | Potrivește domeniile de căutare ale sistemului   |
+| `dhcp`        | Potrivește domeniile de căutare din DHCP         |
+| `resolved`    | Potrivește domeniile de căutare din legăturile systemd-resolved |
+| `tailscale`   | Potrivește domeniile de căutare ale tailnet-ului |
+| `openvpn`     | Potrivește domeniile de căutare trimise de serverul VPN |
+| `openconnect` | Potrivește domeniile de căutare trimise de serverul VPN |
+| `ikev2`       | Potrivește domeniile split DNS trimise de serverul VPN |
+| `sstp`        | Potrivește domeniile de căutare anunțate de serverul VPN |
 
 #### source_mac_address
 
@@ -568,7 +574,7 @@ Potrivește domeniile de căutare ale serverelor DNS specificate.
 
 <Callout type="info">
 
-Acceptat doar pe Linux, macOS sau în clienții grafici pe Android și macOS. Consultați [Rezolvarea vecinilor](/configuration/shared/neighbor/) pentru configurare.
+Acceptat doar pe Linux, macOS sau în clienții grafici de pe Android și macOS. Consultați [Rezolvarea vecinilor](/configuration/shared/neighbor/) pentru configurare.
 
 </Callout>
 
@@ -580,11 +586,11 @@ Potrivește adresa MAC a dispozitivului sursă.
 
 <Callout type="info">
 
-Acceptat doar pe Linux, macOS sau în clienții grafici pe Android și macOS. Consultați [Rezolvarea vecinilor](/configuration/shared/neighbor/) pentru configurare.
+Acceptat doar pe Linux, macOS sau în clienții grafici de pe Android și macOS. Consultați [Rezolvarea vecinilor](/configuration/shared/neighbor/) pentru configurare.
 
 </Callout>
 
-Potrivește numele de gazdă al dispozitivului sursă din alocările DHCP.
+Potrivește numele de gazdă al dispozitivului sursă din închirierile DHCP.
 
 #### rule_set
 
@@ -594,7 +600,7 @@ Potrivește [setul de reguli](/configuration/route/#rule_set).
 
 <Callout type="error" title="Învechit în sing-box 1.10.0">
 
-`rule_set_ipcidr_match_source` a fost redenumit în `rule_set_ip_cidr_match_source` și va fi eliminat în sing-box 1.11.0.
+`rule_set_ipcidr_match_source` este redenumit în `rule_set_ip_cidr_match_source` și va fi eliminat în sing-box 1.11.0.
 
 </Callout>
 

@@ -6,13 +6,14 @@ title: OpenConnect-klient
 
 <Callout type="info" title="Endringer i sing-box 1.15.0">
 
+- ➕ [F5 SAML-autentisering](#external_auth_disabled)
 - ➕ [on_demand](#on_demand)
 
 </Callout>
 
 **Kun klient**
 
-## Struktur [#structure]
+### Struktur [#structure]
 
 ```json
 {
@@ -123,13 +124,13 @@ title: OpenConnect-klient
 
 <Callout type="info">
 
-Du kan utelate JSON-matrisens [] når innholdet bare består av ett element.
+Du kan utelate JSON-matrisetegnene `[]` når innholdet bare er ett element.
 
 </Callout>
 
-## Felt [#fields]
+### Felt [#fields]
 
-### system
+#### system
 
 Bruk et systemgrensesnitt.
 
@@ -137,13 +138,13 @@ Krever rettigheter og kan ikke komme i konflikt med eksisterende systemgrensesni
 
 Hvis det er deaktivert, bruker sing-box den interne nettverksstakken.
 
-### name
+#### name
 
 Egendefinert navn på systemgrensesnittet.
 
 Som standard brukes et automatisk generert grensesnittnavn for `oc`.
 
-### server
+#### server
 
 **Påkrevd**
 
@@ -151,25 +152,25 @@ HTTPS-URL til OpenConnect-VPN-serveren.
 
 Skjemaet `https://` legges til hvis det utelates. Brukerinformasjon, spørringer og fragmenter i URL-en støttes ikke.
 
-### flavor
+#### flavor
 
 OpenConnect-protokollvariant, en av `anyconnect`, `gp`, `fortinet`, `f5`, `pulse` eller `nc`.
 
 `anyconnect` brukes som standard.
 
-### username
+#### username
 
 Brukernavn som brukes til å fylle ut samsvarende felt i autentiseringsskjemaer.
 
-### password
+#### password
 
 Passord som brukes til å fylle ut samsvarende felt i autentiseringsskjemaer.
 
-### auth_group
+#### auth_group
 
 Autentiseringsgruppe som brukes til å forhåndsvelge en samsvarende gruppe, realm, domene eller gateway når den valgte varianten støtter det.
 
-### cookie
+#### cookie
 
 Eksisterende autentiseringsøkt som brukes til å koble til uten å be om påloggingsinformasjon først.
 
@@ -184,13 +185,13 @@ Hvilket format som godtas, avhenger av `flavor`:
 
 Hvis serveren avviser den angitte økten, forsøkes vanlig autentisering.
 
-### token
+#### token
 
 Tokenkonfigurasjon for automatisk å besvare samsvarende tokenfelt eller HTTP Bearer-autentisering.
 
 Ett av `token.secret` eller `token.secret_path` kreves.
 
-### token.mode
+#### token.mode
 
 **Påkrevd**
 
@@ -201,7 +202,7 @@ Tokenmodus, en av:
 - `stoken`: RSA SecurID-programvaretoken.
 - `oidc`: OIDC-tilgangstoken som brukes for HTTP Bearer-autentisering.
 
-### token.secret
+#### token.secret
 
 Hemmelighet for programvaretoken.
 
@@ -211,33 +212,33 @@ For `stoken` er dette det kodede innholdet i RSA SecurID CTF-tokenet.
 
 For `oidc` er dette verdien av tilgangstokenet.
 
-Kan ikke kombineres med `token.secret_path`.
+I konflikt med `token.secret_path`.
 
-### token.secret_path
+#### token.secret_path
 
 Bane til hemmeligheten for programvaretoken eller OIDC-tilgangstoken.
 
-Kan ikke kombineres med `token.secret`.
+I konflikt med `token.secret`.
 
-### token.pin
+#### token.pin
 
 RSA SecurID-PIN for modusen `stoken`.
 
-### token.password
+#### token.password
 
 Passord for å dekryptere et passordbeskyttet RSA SecurID-token i modusen `stoken`.
 
-### token.device_id
+#### token.device_id
 
 Enhets-ID for å dekryptere et enhetsbundet RSA SecurID-token i modusen `stoken`.
 
-### token.counter
+#### token.counter
 
 Startverdi for telleren i modusen `hotp`.
 
 Hvis verdien er null, brukes telleren fra en `otpauth://`-URI hvis den finnes; ellers starter telleren på null.
 
-### reported_os
+#### reported_os
 
 Operativsystemidentitet som rapporteres til VPN-serveren når den valgte varianten støtter det.
 
@@ -245,119 +246,119 @@ For `anyconnect`, `gp` og `pulse` støttes verdiene `linux`, `linux-64`, `win`, 
 
 Standardverdien velges ut fra systemplattformen: `win` på Windows, `mac-intel` på macOS, `android` på Android, `apple-ios` på iOS og `linux-64` eller `linux` på andre 64- eller 32-bitssystemer.
 
-### user_agent
+#### user_agent
 
 Brukeragent som rapporteres til VPN-serveren når den valgte varianten støtter det.
 
 Standardverdien avhenger av varianten. AnyConnect, Network Connect, Pulse og F5 bruker `AnyConnect-compatible OpenConnect VPN Agent v9.21`; GlobalProtect bruker `PAN GlobalProtect`; Fortinet bruker `Mozilla/5.0 SV1`.
 
-### version
+#### version
 
 Klientversjon som rapporteres separat fra `user_agent` når den valgte varianten støtter det.
 
 `v9.21` brukes som standard.
 
-### local_hostname
+#### local_hostname
 
 Lokalt vertsnavn som rapporteres til VPN-serveren når den valgte varianten støtter det.
 
 Som standard brukes systemets vertsnavn, eller `localhost` hvis det ikke er tilgjengelig.
 
-### mobile
+#### mobile
 
 Identitet for AnyConnect-mobilklient. Når den er konfigurert, kreves alle tre feltene.
 
-### mobile.platform_version
+#### mobile.platform_version
 
 Versjon av mobiloperativsystemet som rapporteres til AnyConnect-serveren.
 
-### mobile.device_type
+#### mobile.device_type
 
 Mobilenhetens modell eller type som rapporteres til AnyConnect-serveren.
 
-### mobile.device_unique_id
+#### mobile.device_unique_id
 
 Mobilenhetens identifikator som rapporteres til AnyConnect-serveren.
 
-### csd
+#### csd
 
 Alternativer for AnyConnect CSD/host scan-samsvar.
 
 Innebygd CSD-håndtering brukes som standard når serveren ber om det.
 
-### csd.wrapper_path
+#### csd.wrapper_path
 
 Bane til en ekstern kjørbar AnyConnect CSD-wrapper.
 
 Hvis feltet er tomt, brukes innebygd CSD-håndtering.
 
-### hip
+#### hip
 
 Alternativer for GlobalProtect HIP-sjekk og -rapport.
 
 Innebygd HIP-rapportering brukes som standard når serveren ber om det.
 
-### hip.wrapper_path
+#### hip.wrapper_path
 
 Bane til en ekstern kjørbar wrapper for GlobalProtect HIP-rapporter.
 
 Hvis feltet er tomt, brukes innebygd HIP-rapportering.
 
-### tncc
+#### tncc
 
 Alternativer for Network Connect TNCC-samsvar.
 
 Innebygd TNCC-håndtering brukes som standard når serveren ber om det.
 
-### tncc.wrapper_path
+#### tncc.wrapper_path
 
 Bane til en ekstern kjørbar Network Connect TNCC-wrapper.
 
 Hvis feltet er tomt, brukes innebygd TNCC-håndtering.
 
-Kan ikke kombineres med `tncc.device_id`, `tncc.user_agent`, `tncc.machine_identification_enabled` og `tncc.certificates`.
+I konflikt med `tncc.device_id`, `tncc.user_agent`, `tncc.machine_identification_enabled` og `tncc.certificates`.
 
-### tncc.device_id
+#### tncc.device_id
 
 Enhets-ID som rapporteres av den innebygde TNCC-behandleren.
 
-Kan ikke kombineres med `tncc.wrapper_path`.
+I konflikt med `tncc.wrapper_path`.
 
-### tncc.user_agent
+#### tncc.user_agent
 
 Brukeragent som brukes av den innebygde TNCC-behandleren.
 
 `Neoteris HC Http` brukes som standard.
 
-Kan ikke kombineres med `tncc.wrapper_path`.
+I konflikt med `tncc.wrapper_path`.
 
-### tncc.machine_identification_enabled
+#### tncc.machine_identification_enabled
 
 Aktiver innebygd TNCC-maskinidentifisering, inkludert plattform, vertsnavn og observerte MAC-adresser.
 
-Kan ikke kombineres med `tncc.wrapper_path`.
+I konflikt med `tncc.wrapper_path`.
 
-### tncc.certificates
+#### tncc.certificates
 
 Maskinsertifikater som den innebygde TNCC-behandleren bruker for å besvare sertifikatforespørsler.
 
 Krever `tncc.machine_identification_enabled`.
 
-Kan ikke kombineres med `tncc.wrapper_path`.
+I konflikt med `tncc.wrapper_path`.
 
-### tncc.certificates.certificate
+#### tncc.certificates.certificate
 
 Innhold i TNCC-maskinsertifikat i PEM-format.
 
-Kan ikke kombineres med `tncc.certificates.certificate_path`.
+I konflikt med `tncc.certificates.certificate_path`.
 
-### tncc.certificates.certificate_path
+#### tncc.certificates.certificate_path
 
 Bane til TNCC-maskinsertifikat i PEM-format.
 
-Kan ikke kombineres med `tncc.certificates.certificate`.
+I konflikt med `tncc.certificates.certificate`.
 
-### fortinet_host_check
+#### fortinet_host_check
 
 Overstyring av Fortinet hostcheck-resultat, sendes når serveren ber om det.
 
@@ -365,37 +366,37 @@ Deaktivert hvis `fortinet_host_check.hostcheck` er tom.
 
 Noen Fortinet-servere ber bare om hostcheck fra kjente FortiClient-brukeragenter. Konfigurer `user_agent` når serverens policy krever det.
 
-### fortinet_host_check.hostcheck
+#### fortinet_host_check.hostcheck
 
 Resultatstreng for Fortinet hostcheck.
 
 Det vanlige formatet er `<security-status>,<os-version>`, for eksempel `0100,10.0.19042`. `security-status` inneholder fire tegn, `0` eller `1`, som i rekkefølge representerer tredjeparts brannmur, tredjeparts antivirus, FortiClient-brannmur og FortiClient-antivirus.
 
-### fortinet_host_check.check_virtual_desktop
+#### fortinet_host_check.check_virtual_desktop
 
 Resultatstreng for Fortinets sjekk av virtuelt skrivebord.
 
 FortiClient sender vanligvis kolonseparerte MAC-adresser slått sammen med `|`, for eksempel `74:78:27:4d:81:93|84:1b:77:3a:95:84`.
 
-### no_udp
+#### no_udp
 
 Deaktiver den sekundære datakanalen for DTLS eller ESP, og bruk bare TLS-datakanalen.
 
-### dtls_local_port
+#### dtls_local_port
 
 Lokal UDP-port som brukes av den direkte sekundære datakanalen for DTLS eller ESP.
 
 Som standard brukes en automatisk valgt midlertidig port.
 
-### compression_disabled
+#### compression_disabled
 
 Deaktiver forhandling av AnyConnect-komprimering.
 
 Som standard forhandles tilstandsløs `oc-lz4`- og `lzs`-komprimering for CSTP og DTLS når serveren støtter det.
 
-Kan ikke kombineres med at `compression_mode` er satt til `all`.
+I konflikt med at `compression_mode` er satt til `all`.
 
-### compression_mode
+#### compression_mode
 
 AnyConnect-komprimeringsmodus, en av:
 
@@ -404,39 +405,39 @@ AnyConnect-komprimeringsmodus, en av:
 
 `stateless` brukes som standard.
 
-### ipv6_disabled
+#### ipv6_disabled
 
 Deaktiver forespørsel om og bruk av IPv6-tunnelkonfigurasjon.
 
-### http_keepalive_disabled
+#### http_keepalive_disabled
 
 Deaktiver gjenbruk av HTTP-tilkoblinger under autentiserings- og konfigurasjonsforespørsler.
 
-### xml_post_disabled
+#### xml_post_disabled
 
 Deaktiver AnyConnect XML POST-autentisering og start autentiseringen med den eldre GET-flyten.
 
-### external_auth_disabled
+#### external_auth_disabled
 
 Deaktiver autentisering via ekstern nettleser, for eksempel SSO og SAML, for AnyConnect, GlobalProtect og Fortinet.
 
-### password_authentication_disabled
+#### password_authentication_disabled
 
 Avbryt AnyConnect-autentiseringen hvis serveren returnerer et autentiseringsskjema som ikke angir suksess, i samsvar med OpenConnects `--no-passwd`-atferd.
 
-### tcp_keep_alive_enabled
+#### tcp_keep_alive_enabled
 
 Aktiver TCP keep alive for direkte tilkoblinger til VPN-serveren.
 
 Hvis `tcp_keep_alive` eller `tcp_keep_alive_interval` angis, aktiveres det også. Når det aktiveres uten noen av varighetene, brukes operativsystemets standardverdier.
 
-Kan ikke kombineres med `disable_tcp_keep_alive`.
+I konflikt med `disable_tcp_keep_alive`.
 
-### pfs
+#### pfs
 
 Krev chifferpakker med forward secrecy for TLS 1.2 og tidligere.
 
-### mtu
+#### mtu
 
 Foretrukket tunnel-MTU.
 
@@ -444,7 +445,7 @@ Den forhandlede MTU-en begrenses til denne verdien.
 
 Verdier som ikke er null og er under `576`, behandles som `576`. Høyeste verdi er `65535`.
 
-### base_mtu
+#### base_mtu
 
 Grunnleggende bane-MTU som brukes til å beregne tunnel-MTU for AnyConnect, GlobalProtect, F5 og Fortinet etter ytre IP-, transport- og protokolloverhead.
 
@@ -452,7 +453,7 @@ Grunnleggende bane-MTU som brukes til å beregne tunnel-MTU for AnyConnect, Glob
 
 Disse variantene behandler verdier under `1280` som `1280`. Høyeste verdi er `65535`.
 
-### dpd_interval
+#### dpd_interval
 
 Overstyr intervallet for Dead Peer Detection.
 
@@ -460,7 +461,7 @@ Som standard brukes serverens eller variantens intervall.
 
 Positive verdier under `2s` behandles som `2s`. Verdien kan ikke være negativ.
 
-### reconnect_timeout
+#### reconnect_timeout
 
 Maksimal akkumulert ventetid etter mislykkede gjentilkoblingsforsøk.
 
@@ -468,7 +469,7 @@ Maksimal akkumulert ventetid etter mislykkede gjentilkoblingsforsøk.
 
 Verdien kan ikke være negativ.
 
-### trojan_interval
+#### trojan_interval
 
 Overstyr intervallet mellom GlobalProtect HIP-rapporter eller Network Connect TNCC-sjekker.
 
@@ -476,35 +477,35 @@ Som standard brukes serverens intervall. GlobalProtect bruker `1h` når serveren
 
 Verdien kan ikke være negativ.
 
-### queue_length
+#### queue_length
 
 Lengde på køen for innkommende og utgående pakker mellom VPN-transporten og tunnelgrensesnittet.
 
 `32` brukes som standard.
 
-### allow_insecure_crypto
+#### allow_insecure_crypto
 
 Aktiver svake chifferpakker for TLS og DTLS samt TLS 1.0-kompatibilitet som kreves av eldre VPN-servere.
 
 Deaktivert som standard; ellers avvises TLS-versjoner under 1.2.
 
-### tls
+#### tls
 
 TLS-konfigurasjon for OpenConnect.
 
-### tls.insecure
+#### tls.insecure
 
 Deaktiver verifisering av VPN-serverens sertifikat og vertsnavn.
 
 Deaktivert som standard. Bruk heller `tls.certificate_authority` eller `tls.peer_fingerprint` når det er mulig.
 
-### tls.server_name
+#### tls.server_name
 
 Servernavn som brukes for TLS SNI og verifisering av sertifikatets vertsnavn.
 
 Som standard brukes vertsnavnet fra `server`.
 
-### tls.peer_fingerprint
+#### tls.peer_fingerprint
 
 Tillatte fingeravtrykk for serversertifikater. En enkelt streng eller en liste kan angis.
 
@@ -517,138 +518,138 @@ Støttede formater:
 
 Det kodede fingeravtrykket kan i alle formater forkortes til et prefiks på minst fire tegn. Når dette er konfigurert, må motpartens sertifikat samsvare med ett av disse fingeravtrykkene; et samsvar kan godkjenne et sertifikat som ellers ikke er klarert.
 
-### tls.system_trust_disabled
+#### tls.system_trust_disabled
 
 Deaktiver systemets samling av CA-sertifikater.
 
 Når dette er aktivert, må du bruke `tls.certificate_authority` eller `tls.peer_fingerprint` for å etablere tillit.
 
-### tls.certificate_authority
+#### tls.certificate_authority
 
 Innhold i ytterligere klarerte CA-sertifikater i PEM-format.
 
 Sertifikatene legges til i systemets sertifikatsamling.
 
-Kan ikke kombineres med `tls.certificate_authority_path`.
+I konflikt med `tls.certificate_authority_path`.
 
-### tls.certificate_authority_path
+#### tls.certificate_authority_path
 
 Bane til ytterligere klarerte CA-sertifikater i PEM-format.
 
 Sertifikatene legges til i systemets sertifikatsamling.
 
-Kan ikke kombineres med `tls.certificate_authority`.
+I konflikt med `tls.certificate_authority`.
 
-### tls.client_certificate
+#### tls.client_certificate
 
 Innhold i klientsertifikatkjeden i PEM-format.
 
-Kan ikke kombineres med `tls.client_certificate_path`.
+I konflikt med `tls.client_certificate_path`.
 
-### tls.client_certificate_path
+#### tls.client_certificate_path
 
 Bane til klientsertifikatkjeden i PEM-format.
 
-Kan ikke kombineres med `tls.client_certificate`.
+I konflikt med `tls.client_certificate`.
 
-### tls.client_key
+#### tls.client_key
 
 Innhold i klientens private nøkkel i PEM-format.
 
-Kan ikke kombineres med `tls.client_key_path`.
+I konflikt med `tls.client_key_path`.
 
-### tls.client_key_path
+#### tls.client_key_path
 
 Bane til klientens private nøkkel i PEM-format.
 
-Kan ikke kombineres med `tls.client_key`.
+I konflikt med `tls.client_key`.
 
-Klientsertifikatet og nøkkelen må enten begge angis eller begge være tomme.
+Klientsertifikatet og klientnøkkelen må enten begge være angitt eller begge være tomme.
 
-### tls.client_key_password
+#### tls.client_key_password
 
 Passord for den krypterte private klientnøkkelen.
 
-### tls.mca_certificate
+#### tls.mca_certificate
 
 Innhold i sertifikatkjeden for AnyConnect-autentisering med flere sertifikater (MCA) i PEM-format.
 
-Kan ikke kombineres med `tls.mca_certificate_path`.
+I konflikt med `tls.mca_certificate_path`.
 
-### tls.mca_certificate_path
+#### tls.mca_certificate_path
 
 Bane til sertifikatkjeden for AnyConnect-autentisering med flere sertifikater (MCA) i PEM-format.
 
-Kan ikke kombineres med `tls.mca_certificate`.
+I konflikt med `tls.mca_certificate`.
 
-### tls.mca_key
+#### tls.mca_key
 
 Innhold i den private nøkkelen for AnyConnect-autentisering med flere sertifikater (MCA) i PEM-format.
 
-Kan ikke kombineres med `tls.mca_key_path`.
+I konflikt med `tls.mca_key_path`.
 
-### tls.mca_key_path
+#### tls.mca_key_path
 
 Bane til den private nøkkelen for AnyConnect-autentisering med flere sertifikater (MCA) i PEM-format.
 
-Kan ikke kombineres med `tls.mca_key`.
+I konflikt med `tls.mca_key`.
 
 MCA-sertifikatet og nøkkelen må enten begge angis eller begge være tomme.
 
-### tls.mca_key_password
+#### tls.mca_key_password
 
 Passord for den krypterte private MCA-nøkkelen.
 
-### form_entries
+#### form_entries
 
 Overstyringer av felt i autentiseringsskjemaer.
 
 En oppføring samsvarer via `submission_key` hvis den er angitt, ellers via kombinasjonen av `form_id` og `name`. Senere samsvarende oppføringer har forrang.
 
-### form_entries.form_id
+#### form_entries.form_id
 
 Identifikator for autentiseringsskjema som brukes med `form_entries.name` når `form_entries.submission_key` er tom.
 
-### form_entries.submission_key
+#### form_entries.submission_key
 
 Innsendingsnøkkel for autentiseringsfelt.
 
 Enten `form_entries.submission_key` eller både `form_entries.form_id` og `form_entries.name` kreves.
 
-### form_entries.name
+#### form_entries.name
 
 Navn på autentiseringsfelt som brukes med `form_entries.form_id` når `form_entries.submission_key` er tom.
 
-### form_entries.value
+#### form_entries.value
 
 Verdi som angis automatisk for det samsvarende autentiseringsfeltet.
 
-Kan ikke kombineres med `form_entries.promote`.
+I konflikt med `form_entries.promote`.
 
-### form_entries.promote
+#### form_entries.promote
 
 Spør interaktivt etter det samsvarende autentiseringsfeltet i stedet for å angi en automatisk verdi.
 
-Kan ikke kombineres med `form_entries.value`.
+I konflikt med `form_entries.value`.
 
-### on_demand
+#### on_demand
 
 <Callout type="info" title="Siden sing-box 1.15.0" />
 
 Tillat at endepunktet kobles fra ved behov.
 
-## UDP NAT-felt [#udp-nat-fields]
+### UDP NAT-felt [#udp-nat-fields]
 
 Se [UDP NAT-felt](/configuration/shared/udp-nat/) for mer informasjon.
 
-## Dial-felt [#dial-fields]
+### Dial-felt [#dial-fields]
 
-Se [Dial-felt](/configuration/shared/dial/) for mer informasjon.
+Se [Dial-felt](/configuration/shared/dial/) for detaljer.
 
-## Interaktiv autentisering [#interactive-authentication]
+### Interaktiv autentisering [#interactive-authentication]
 
 Bruk `Verktøy` > `Endepunkter` i sing-box-dashbordet eller en hvilken som helst grafisk sing-box-klient for å autentisere og administrere endepunktet.
 
-## DNS
+### DNS
 
 Konfigurer en [OpenConnect-DNS-server](/configuration/dns/server/openconnect/) for å bruke de sendte DNS-innstillingene.

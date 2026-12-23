@@ -37,15 +37,11 @@ Zowel moderne `dns`-opties als verouderde opties `dhcp-option DNS`/`DNS6` en `DO
 
 #### accept_default_resolvers
 
-Gebruik gepushte resolvers voor aanvragen die niet overeenkomen met een gepushte `resolve-domains`-, `DOMAIN-ROUTE`- of zoekdomeinachtervoegsel.
-
-Indien uitgeschakeld retourneren niet-overeenkomende aanvragen `NXDOMAIN`.
+Gebruik de DNS-servers van de VPN voor aanvragen buiten de aangekondigde zoekdomeinen.
 
 #### accept_search_domain
 
-Indien ingeschakeld en gepushte zoekdomeinen beschikbaar zijn, worden aanvragen met één label (bijvoorbeeld `intranet`) opnieuw geprobeerd met elk zoekdomein totdat er een wordt opgelost.
-
-Als er geen zoekdomein beschikbaar is, volgt de oorspronkelijke aanvraag met één label het normale standaardresolvergedrag.
+Probeer bij het omzetten van een naam met één label elk aangekondigd zoekdomein in volgorde.
 
 ### Voorbeeld [#example]
 

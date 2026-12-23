@@ -6,7 +6,7 @@ title: MASQUE 用戶端
 
 `masque-client` 端點是基於 HTTP 的 IP 代理（[RFC 9484](https://datatracker.ietf.org/doc/html/rfc9484)，CONNECT-IP）用戶端。
 
-## 結構
+### 結構
 
 ```json
 {
@@ -24,7 +24,7 @@ title: MASQUE 用戶端
   "disable_version_fallback": false,
   "connection_rotation_interval": "",
   "http2_connect_mode": "extended",
-  "capsule_include_context_id": true,
+  "disable_capsule_context_id": false,
   "tls": {},
   "address": [],
   "advertise_routes": [],
@@ -45,45 +45,45 @@ title: MASQUE 用戶端
 
 </Callout>
 
-## 欄位
+### 欄位
 
-### server
+#### server
 
 **必填**
 
 伺服器地址。
 
-### server_port
+#### server_port
 
 **必填**
 
 伺服器連接埠。
 
-### username
+#### username
 
 Basic 認證用戶名稱。
 
-### password
+#### password
 
 Basic 認證密碼。
 
-### protocol
+#### protocol
 
 在 HTTP/1.1 的 `Upgrade` 標頭，或 HTTP/2 與 HTTP/3 擴展 CONNECT 的 `:protocol` 偽標頭中傳送的協定標記。
 
-預設為 `connect-ip`。
+預設使用 `connect-ip`。
 
-### path
+#### path
 
 IP 代理資源的 URI 範本路徑，可以包含 `target` 和 `ipproto` 變數。
 
 預設使用 `/.well-known/masque/ip/{target}/{ipproto}/`。
 
-### headers
+#### headers
 
 HTTP 請求的額外標頭。
 
-### version
+#### version
 
 HTTP 版本。
 
@@ -93,40 +93,38 @@ HTTP 版本。
 
 為 `2` 時，[QUIC 欄位](#quic-欄位)會由 [HTTP2 欄位](#http2-欄位)取代。
 
-### disable_version_fallback
+#### disable_version_fallback
 
 停用自動回退至較低的 HTTP 版本。
 
-### connection_rotation_interval
+#### connection_rotation_interval
 
 參閱 [HTTP 用戶端](/configuration/shared/http-client/#connection_rotation_interval)了解 HTTP/2 和 HTTP/3 連線輪換。
 
-### http2_connect_mode
+#### http2_connect_mode
 
 選擇 HTTP/2 的 CONNECT 請求格式，包括從 HTTP/3 回退至 HTTP/2 的情況。
 
 - `extended`（預設）使用擴展 CONNECT，並帶有 [protocol](#protocol) 和 [path](#path)。
-- `plain` 向主機和連接埠傳送一般 CONNECT 請求，省略 `:protocol`、`:scheme` 和 `:path`，也不會加入 `Capsule-Protocol` 標頭。伺服器要求的任何標頭請使用 [headers](#headers) 設定。
+- `plain` 使用一般 CONNECT 請求。
 
-### capsule_include_context_id
+#### disable_capsule_context_id
 
-在 DATAGRAM 膠囊中的每個 IP 封包前加入 Context ID 0。預設啟用。
+不在 DATAGRAM 膠囊中包含 Context ID。
 
-如果伺服器在 DATAGRAM 膠囊中直接收發原始 IP 封包，請停用此選項。原生 HTTP/3 數據報一律包含 Context ID。
+#### tls
 
-### tls
-
-TLS 設定，請參閱 [TLS](/configuration/shared/tls/#出站)。
+TLS 設定，參閱 [TLS](/configuration/shared/tls/#出站)。
 
 HTTP/3 必須設定。
 
-### address
+#### address
 
-以 CIDR 表示法指定的靜態本機隧道地址，例如 `192.0.2.2/32` 和 `2001:db8::2/128`。
+要分配給介面的 IP 前綴列表。
 
-如果留空，用戶端會向伺服器請求地址。設定後，用戶端在每次連線時都使用這些地址，並忽略伺服器分配的地址。除了 [advertise_routes](#advertise_routes) 之外，用戶端亦會接受目的地屬於這些前綴的封包。
+如果為空，則向伺服器請求。
 
-### advertise_routes
+#### advertise_routes
 
 要向伺服器通告的 IP 前綴列表。
 
@@ -134,7 +132,7 @@ HTTP/3 必須設定。
 
 sing-box 伺服器只接受 [users.allowed_routes](/configuration/endpoint/masque-server/#usersallowed_routes) 允許的前綴。
 
-### system
+#### system
 
 使用系統介面。
 
@@ -142,38 +140,38 @@ sing-box 伺服器只接受 [users.allowed_routes](/configuration/endpoint/masqu
 
 如果停用，sing-box 會使用內部網絡堆疊。
 
-### name
+#### name
 
 系統介面的自訂介面名稱。
 
 預設使用自動產生的 `masque` 介面名稱。
 
-### mtu
+#### mtu
 
 隧道 MTU。
 
 預設使用 `1280`。
 
-### on_demand
+#### on_demand
 
 允許端點在必要時中斷連線。
 
-## HTTP2 欄位
+### HTTP2 欄位
 
 `version` 為 `2` 時適用。
 
 詳情請參閱 [HTTP2 欄位](/configuration/shared/http2/)。
 
-## QUIC 欄位
+### QUIC 欄位
 
 `version` 為 `3`（預設）時適用。
 
-詳情請參閱 [QUIC 欄位](/configuration/shared/quic/)。
+參閱 [QUIC 欄位](/configuration/shared/quic/)了解詳情。
 
-## UDP NAT 欄位
+### UDP NAT 欄位
 
 詳情請參閱 [UDP NAT 欄位](/configuration/shared/udp-nat/)。
 
-## 撥號欄位
+### 撥號欄位
 
-詳情請參閱[撥號欄位](/configuration/shared/dial/)。
+參閱[撥號欄位](/configuration/shared/dial/)了解詳情。

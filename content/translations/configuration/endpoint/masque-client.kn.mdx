@@ -6,7 +6,7 @@ title: MASQUE ಕ್ಲೈಂಟ್
 
 `masque-client` ಎಂಡ್‌ಪಾಯಿಂಟ್ ಒಂದು HTTP ಮೇಲಿನ IP ಪ್ರಾಕ್ಸಿಯಿಂಗ್ ([RFC 9484](https://datatracker.ietf.org/doc/html/rfc9484), CONNECT-IP) ಕ್ಲೈಂಟ್ ಆಗಿದೆ.
 
-## ರಚನೆ [#structure]
+### ರಚನೆ [#structure]
 
 ```json
 {
@@ -24,7 +24,7 @@ title: MASQUE ಕ್ಲೈಂಟ್
   "disable_version_fallback": false,
   "connection_rotation_interval": "",
   "http2_connect_mode": "extended",
-  "capsule_include_context_id": true,
+  "disable_capsule_context_id": false,
   "tls": {},
   "address": [],
   "advertise_routes": [],
@@ -41,49 +41,49 @@ title: MASQUE ಕ್ಲೈಂಟ್
 
 <Callout type="info">
 
-ಒಂದೇ ಒಂದು ಐಟಂ ಇದ್ದರೆ, JSON ಅರೇಯ ಚೌಕ ಬ್ರಾಕೆಟ್‌ಗಳನ್ನು `[]` ಬಿಟ್ಟುಬಿಡಬಹುದು.
+ವಿಷಯವು ಕೇವಲ ಒಂದು ಐಟಂ ಆಗಿದ್ದಾಗ ನೀವು JSON Array [] ಟ್ಯಾಗ್ ಅನ್ನು ನಿರ್ಲಕ್ಷಿಸಬಹುದು
 
 </Callout>
 
-## ಕ್ಷೇತ್ರಗಳು [#fields]
+### ಕ್ಷೇತ್ರಗಳು [#fields]
 
-### server
+#### server
 
 **ಅಗತ್ಯವಿದೆ**
 
 ಸರ್ವರ್ ವಿಳಾಸ.
 
-### server_port
+#### server_port
 
 **ಅಗತ್ಯವಿದೆ**
 
 ಸರ್ವರ್ ಪೋರ್ಟ್.
 
-### username
+#### username
 
 ಮೂಲ ದೃಢೀಕರಣ ಬಳಕೆದಾರರ ಹೆಸರು.
 
-### password
+#### password
 
 ಮೂಲ ದೃಢೀಕರಣ ಪಾಸ್‌ವರ್ಡ್.
 
-### protocol
+#### protocol
 
 HTTP/1.1 `Upgrade` ಹೆಡರ್ ಅಥವಾ HTTP/2 ಮತ್ತು HTTP/3 Extended CONNECT `:protocol` ಸ್ಯೂಡೋ-ಹೆಡರ್‌ನಲ್ಲಿ ಕಳುಹಿಸಲಾದ ಪ್ರೋಟೋಕಾಲ್ ಟೋಕನ್.
 
-ಡೀಫಾಲ್ಟ್ ಆಗಿ `connect-ip`.
+ಡೀಫಾಲ್ಟ್ ಆಗಿ `connect-ip` ಬಳಸಲಾಗುತ್ತದೆ.
 
-### path
+#### path
 
 IP ಪ್ರಾಕ್ಸಿಯಿಂಗ್ ಸಂಪನ್ಮೂಲದ URI ಟೆಂಪ್ಲೇಟ್ ಮಾರ್ಗ, `target` ಮತ್ತು `ipproto` ವೇರಿಯಬಲ್‌ಗಳನ್ನು ಒಳಗೊಂಡಿರಬಹುದು.
 
 ಡೀಫಾಲ್ಟ್ ಆಗಿ `/.well-known/masque/ip/{target}/{ipproto}/` ಬಳಸಲಾಗುತ್ತದೆ.
 
-### headers
+#### headers
 
 HTTP ವಿನಂತಿಯ ಹೆಚ್ಚುವರಿ ಹೆಡರ್‌ಗಳು.
 
-### version
+#### version
 
 HTTP ಆವೃತ್ತಿ.
 
@@ -93,40 +93,38 @@ HTTP ಆವೃತ್ತಿ.
 
 `2` ಆದಾಗ, [QUIC ಕ್ಷೇತ್ರಗಳು](#quic-fields) ಅನ್ನು [HTTP2 ಕ್ಷೇತ್ರಗಳು](#http2-fields) ಇಂದ ಬದಲಾಯಿಸಲಾಗುತ್ತದೆ.
 
-### disable_version_fallback
+#### disable_version_fallback
 
 ಕೆಳಗಿನ HTTP ಆವೃತ್ತಿಗೆ ಸ್ವಯಂಚಾಲಿತ ಫಾಲ್‌ಬ್ಯಾಕ್ ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಿ.
 
-### connection_rotation_interval
+#### connection_rotation_interval
 
 HTTP/2 ಮತ್ತು HTTP/3 ಕನೆಕ್ಷನ್ ರೊಟೇಶನ್‌ಗಾಗಿ [HTTP ಕ್ಲೈಂಟ್](/configuration/shared/http-client/#connection_rotation_interval) ನೋಡಿ.
 
-### http2_connect_mode
+#### http2_connect_mode
 
 HTTP/3 ನಿಂದ ಫಾಲ್‌ಬ್ಯಾಕ್ ಸೇರಿದಂತೆ HTTP/2 ಗಾಗಿ CONNECT ವಿನಂತಿ ಫಾರ್ಮ್ಯಾಟ್ ಅನ್ನು ಆಯ್ಕೆ ಮಾಡುತ್ತದೆ.
 
 - `extended` (ಡೀಫಾಲ್ಟ್) [protocol](#protocol) ಮತ್ತು [path](#path) ಜೊತೆಗೆ Extended CONNECT ಬಳಸುತ್ತದೆ.
-- `plain` ಹೋಸ್ಟ್ ಮತ್ತು ಪೋರ್ಟ್‌ಗೆ ಸಾಮಾನ್ಯ CONNECT ವಿನಂತಿಯನ್ನು ಕಳುಹಿಸುತ್ತದೆ. ಇದು `:protocol`, `:scheme` ಮತ್ತು `:path` ಅನ್ನು ಬಿಟ್ಟುಬಿಡುತ್ತದೆ ಮತ್ತು `Capsule-Protocol` ಹೆಡರ್ ಅನ್ನು ಸೇರಿಸುವುದಿಲ್ಲ. ಸರ್ವರ್‌ಗೆ ಅಗತ್ಯವಿರುವ ಯಾವುದೇ ಹೆಡರ್‌ಗಳಿಗಾಗಿ [headers](#headers) ಬಳಸಿ.
+- `plain` ಸಾಮಾನ್ಯ CONNECT ವಿನಂತಿಯನ್ನು ಬಳಸುತ್ತದೆ.
 
-### capsule_include_context_id
+#### disable_capsule_context_id
 
-DATAGRAM ಕ್ಯಾಪ್ಸುಲ್‌ಗಳಲ್ಲಿ ಪ್ರತಿ IP ಪ್ಯಾಕೆಟ್‌ಗೆ ಮೊದಲು Context ID 0 ಅನ್ನು ಸೇರಿಸಿ. ಡೀಫಾಲ್ಟ್ ಆಗಿ ಸಕ್ರಿಯಗೊಳಿಸಲಾಗಿದೆ.
+DATAGRAM ಕ್ಯಾಪ್ಸುಲ್‌ಗಳಲ್ಲಿ Context ID ಅನ್ನು ಸೇರಿಸಬೇಡಿ.
 
-DATAGRAM ಕ್ಯಾಪ್ಸುಲ್‌ಗಳಲ್ಲಿ ರಾ IP ಪ್ಯಾಕೆಟ್‌ಗಳನ್ನು ಕಳುಹಿಸುವ ಮತ್ತು ಸ್ವೀಕರಿಸುವ ಸರ್ವರ್‌ಗಳಿಗಾಗಿ ಈ ಆಯ್ಕೆಯನ್ನು ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಿ. ಸ್ಥಳೀಯ HTTP/3 ಡೇಟಾಗ್ರಾಮ್‌ಗಳು ಯಾವಾಗಲೂ Context ID ಅನ್ನು ಒಳಗೊಂಡಿರುತ್ತವೆ.
-
-### tls
+#### tls
 
 TLS ಕಾನ್ಫಿಗರೇಶನ್, [TLS](/configuration/shared/tls/#outbound) ನೋಡಿ.
 
 HTTP/3 ಗಾಗಿ ಅಗತ್ಯವಿದೆ.
 
-### address
+#### address
 
-CIDR ನೊಟೇಶನ್‌ನಲ್ಲಿ ಸ್ಥಿರ ಸ್ಥಳೀಯ ಸುರಂಗ ವಿಳಾಸಗಳು, ಉದಾಹರಣೆಗೆ `192.0.2.2/32` ಮತ್ತು `2001:db8::2/128`.
+ಇಂಟರ್‌ಫೇಸ್‌ಗೆ ನಿಯೋಜಿಸಬೇಕಾದ IP ಪೂರ್ವಪ್ರತ್ಯಯಗಳ ಪಟ್ಟಿ.
 
-ಖಾಲಿಯಾಗಿದ್ದರೆ, ಕ್ಲೈಂಟ್ ಸರ್ವರ್‌ನಿಂದ ವಿಳಾಸಗಳನ್ನು ವಿನಂತಿಸುತ್ತದೆ. ಕಾನ್ಫಿಗರ್ ಮಾಡಿದಾಗ, ಕ್ಲೈಂಟ್ ಪ್ರತಿ ಸಂಪರ್ಕದಲ್ಲೂ ಈ ವಿಳಾಸಗಳನ್ನು ಬಳಸುತ್ತದೆ ಮತ್ತು ಸರ್ವರ್‌ನಿಂದ ಬರುವ ವಿಳಾಸ ನಿಯೋಜನೆಗಳನ್ನು ನಿರ್ಲಕ್ಷಿಸುತ್ತದೆ. [advertise_routes](#advertise_routes) ಜೊತೆಗೆ ಈ ಪೂರ್ವಪ್ರತ್ಯಯಗಳಿಗೆ ಉದ್ದೇಶಿಸಲಾದ ಪ್ಯಾಕೆಟ್‌ಗಳನ್ನು ಕ್ಲೈಂಟ್ ಸ್ವೀಕರಿಸುತ್ತದೆ.
+ಖಾಲಿಯಾಗಿದ್ದರೆ ಸರ್ವರ್‌ನಿಂದ ವಿನಂತಿಸಲಾಗುತ್ತದೆ.
 
-### advertise_routes
+#### advertise_routes
 
 ಸರ್ವರ್‌ಗೆ ಜಾಹೀರಾತು ಮಾಡಲು IP ಪೂರ್ವಪ್ರತ್ಯಯಗಳ ಪಟ್ಟಿ.
 
@@ -134,7 +132,7 @@ CIDR ನೊಟೇಶನ್‌ನಲ್ಲಿ ಸ್ಥಿರ ಸ್ಥಳೀಯ 
 
 sing-box ಸರ್ವರ್‌ಗಳು [users.allowed_routes](/configuration/endpoint/masque-server/#usersallowed_routes) ಅನುಮತಿಸಿದ ಪೂರ್ವಪ್ರತ್ಯಯಗಳನ್ನು ಮಾತ್ರ ಸ್ವೀಕರಿಸುತ್ತವೆ.
 
-### system
+#### system
 
 ಸಿಸ್ಟಮ್ ಇಂಟರ್‌ಫೇಸ್ ಬಳಸಿ.
 
@@ -142,38 +140,38 @@ sing-box ಸರ್ವರ್‌ಗಳು [users.allowed_routes](/configuration/en
 
 ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಿದರೆ, sing-box ಆಂತರಿಕ ನೆಟ್‌ವರ್ಕ್ ಸ್ಟ್ಯಾಕ್ ಅನ್ನು ಬಳಸುತ್ತದೆ.
 
-### name
+#### name
 
 ಸಿಸ್ಟಮ್ ಇಂಟರ್‌ಫೇಸ್‌ಗಾಗಿ ಕಸ್ಟಮ್ ಇಂಟರ್‌ಫೇಸ್ ಹೆಸರು.
 
 ಡೀಫಾಲ್ಟ್ ಆಗಿ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ರಚಿಸಲಾದ `masque` ಇಂಟರ್‌ಫೇಸ್ ಹೆಸರನ್ನು ಬಳಸಲಾಗುತ್ತದೆ.
 
-### mtu
+#### mtu
 
 ಸುರಂಗ MTU.
 
 ಡೀಫಾಲ್ಟ್ ಆಗಿ `1280` ಬಳಸಲಾಗುತ್ತದೆ.
 
-### on_demand
+#### on_demand
 
 ಅಗತ್ಯವಿದ್ದಾಗ ಎಂಡ್‌ಪಾಯಿಂಟ್ ಅನ್ನು ಸಂಪರ್ಕ ಕಡಿತಗೊಳಿಸಲು ಅನುಮತಿಸಿ.
 
-## HTTP2 ಕ್ಷೇತ್ರಗಳು [#http2-fields]
+### HTTP2 ಕ್ಷೇತ್ರಗಳು [#http2-fields]
 
 `version` ಎಂಬುದು `2` ಆದಾಗ.
 
 ವಿವರಗಳಿಗಾಗಿ [HTTP2 ಕ್ಷೇತ್ರಗಳು](/configuration/shared/http2/) ನೋಡಿ.
 
-## QUIC ಕ್ಷೇತ್ರಗಳು [#quic-fields]
+### QUIC ಕ್ಷೇತ್ರಗಳು [#quic-fields]
 
 `version` ಎಂಬುದು `3` (ಡೀಫಾಲ್ಟ್) ಆದಾಗ.
 
 ವಿವರಗಳಿಗಾಗಿ [QUIC ಕ್ಷೇತ್ರಗಳು](/configuration/shared/quic/) ನೋಡಿ.
 
-## UDP NAT ಕ್ಷೇತ್ರಗಳು [#udp-nat-fields]
+### UDP NAT ಕ್ಷೇತ್ರಗಳು [#udp-nat-fields]
 
 ವಿವರಗಳಿಗಾಗಿ [UDP NAT ಕ್ಷೇತ್ರಗಳು](/configuration/shared/udp-nat/) ನೋಡಿ.
 
-## ಡಯಲ್ ಕ್ಷೇತ್ರಗಳು [#dial-fields]
+### ಡಯಲ್ ಕ್ಷೇತ್ರಗಳು [#dial-fields]
 
 ವಿವರಗಳಿಗಾಗಿ [ಡಯಲ್ ಕ್ಷೇತ್ರಗಳು](/configuration/shared/dial/) ನೋಡಿ.

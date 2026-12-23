@@ -332,6 +332,8 @@ Käytettävissä olevat arvot, jotka ovat myös oletusluettelo:
 
 Palvelinvarmenneketju rivitaulukkona PEM-muodossa.
 
+Ristiriidassa kentän `certificate_path` kanssa inboundissa.
+
 #### certificate_path
 
 <Callout type="info">
@@ -341,6 +343,8 @@ Ladataan automaattisesti uudelleen, jos tiedostoa muutetaan.
 </Callout>
 
 Polku palvelinvarmenneketjuun PEM-muodossa.
+
+Ristiriidassa kentän `certificate` kanssa inboundissa.
 
 #### certificate_sha256
 
@@ -408,6 +412,8 @@ Polku asiakkaan yksityiseen avaimeen PEM-muodossa.
 
 Palvelimen yksityinen avain rivitaulukkona PEM-muodossa.
 
+Ristiriidassa kentän `key_path` kanssa.
+
 #### key_path
 
 **Vain palvelin**
@@ -419,6 +425,8 @@ Ladataan automaattisesti uudelleen, jos tiedostoa muutetaan.
 </Callout>
 
 Polku palvelimen yksityiseen avaimeen PEM-muodossa.
+
+Ristiriidassa kentän `key` kanssa.
 
 #### client_authentication
 
@@ -443,6 +451,8 @@ jos tämän asetuksen arvo on `verify-if-given` tai `require-and-verify`.
 
 Asiakasvarmenneketju rivitaulukkona PEM-muodossa.
 
+Ristiriidassa kentän `client_certificate_path` kanssa.
+
 #### client_certificate_path
 
 **Vain palvelin**
@@ -454,6 +464,8 @@ Ladataan automaattisesti uudelleen, jos tiedostoa muutetaan.
 </Callout>
 
 Luettelo polkuja asiakasvarmenneketjuihin PEM-muodossa.
+
+Ristiriidassa kentän `client_certificate` kanssa.
 
 #### client_certificate_sha256
 
@@ -637,6 +649,8 @@ Jos false, TLS-tietueiden kokoa voidaan säätää viiveen parantamiseksi.
 
 ECH-avain rivitaulukkona PEM-muodossa.
 
+Ristiriidassa kentän `ech.key_path` kanssa.
+
 #### key_path
 
 **Vain palvelin**
@@ -648,6 +662,8 @@ Ladataan automaattisesti uudelleen, jos tiedostoa muutetaan.
 </Callout>
 
 Polku ECH-avaimeen PEM-muodossa.
+
+Ristiriidassa kentän `ech.key` kanssa.
 
 #### config
 

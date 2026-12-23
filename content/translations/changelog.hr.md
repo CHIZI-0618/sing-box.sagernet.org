@@ -8,6 +8,7 @@ title: Popis promjena
 * Dodane su opcije za prilagođeni DERP i zasebne dialere na krajnjoj točki Tailscale **2**
 * Dodana je autorizacija ruta po korisniku za MASQUE poslužitelj **3**
 * Dodana je podrška za F5 SAML autentifikaciju za OpenConnect **4**
+* Ažurirane su opcije za MASQUE klijent i Tailcat **5**
 * Ispravci i poboljšanja
 
 **1**:
@@ -29,6 +30,12 @@ Opcija [`users.allowed_routes`](/configuration/endpoint/masque-server/#usersallo
 **4**:
 
 Krajnja točka [OpenConnect klijent](/configuration/endpoint/openconnect/#external_auth_disabled) sada podržava SAML autentifikaciju za F5 VPN poslužitelje putem grafičkih klijenata za sing-box i naredbe `sing-box api`.
+
+**5**:
+
+Opcija `capsule_include_context_id` na krajnjoj točki [MASQUE klijent](/configuration/endpoint/masque-client/) zamijenjena je opcijom [`disable_capsule_context_id`](/configuration/endpoint/masque-client/#disable_capsule_context_id).
+
+Opcija `derp_servers` u [Tailcat](/configuration/inbound/tailcat/#derp_servers) sada koristi `server`, `server_port` i `tls` umjesto `host`, `derp_port` i `cert_name`. Opcije `ipv4` i `ipv6` uklonjene su.
 
 #### 1.14.11
 

@@ -10,7 +10,7 @@ title: OpenVPN клиенті
 
 </Callout>
 
-## Құрылым [#structure]
+### Құрылым [#structure]
 
 ```json
 {
@@ -122,9 +122,9 @@ title: OpenVPN клиенті
 
 </Callout>
 
-## Өрістер [#fields]
+### Өрістер [#fields]
 
-### mode
+#### mode
 
 OpenVPN сеанс режимі: `tls` немесе `static_key`.
 
@@ -132,7 +132,7 @@ OpenVPN сеанс режимі: `tls` немесе `static_key`.
 
 `static_key` – TLS басқару арнасы мен алға құпиялылығы жоқ ескірген OpenVPN режимі.
 
-### server
+#### server
 
 OpenVPN сервер мекенжайы.
 
@@ -140,13 +140,13 @@ OpenVPN сервер мекенжайы.
 
 `servers` өрісімен үйлеспейді.
 
-### server_port
+#### server_port
 
 OpenVPN сервер порты.
 
 `server` орнатылғанда міндетті.
 
-### servers
+#### servers
 
 OpenVPN серверлерінің тізімі.
 
@@ -156,31 +156,31 @@ OpenVPN серверлерінің тізімі.
 
 `server` өрісімен үйлеспейді.
 
-### servers.server
+#### servers.server
 
 **Міндетті**
 
 OpenVPN сервер мекенжайы.
 
-### servers.server_port
+#### servers.server_port
 
 **Міндетті**
 
 OpenVPN сервер порты.
 
-### servers.network
+#### servers.network
 
 Осы серверге арналған OpenVPN тасымалдау желісі: `udp` немесе `tcp`.
 
 Әдепкі бойынша жоғарғы деңгейдегі `network` қолданылады.
 
-### remote_random
+#### remote_random
 
 Қосылар алдында `servers` ретін кездейсоқ араластыру.
 
 Әдепкі бойынша өшірулі.
 
-### network
+#### network
 
 Әдепкі OpenVPN тасымалдау желісі: `udp` немесе `tcp`.
 
@@ -188,41 +188,41 @@ OpenVPN сервер порты.
 
 Бұл мән `server` өрісіне және өз `network` өрісі жоқ `servers` элементтеріне қолданылады.
 
-### address
+#### address
 
 Жергілікті IPv4 және IPv6 туннель префикстері.
 
 `static_key` режимінде кемінде бір мекенжай міндетті. TLS режимінде бұл мекенжайлар міндетті емес және серверден алынған мекенжайлармен алмастырылуы мүмкін.
 
-### peer_address
+#### peer_address
 
 IPv4 туннель пирінің мекенжайы және VPN шлюзі.
 
 `static_key` режимінде IPv4 `address` бапталған кезде міндетті.
 
-### peer_address_ipv6
+#### peer_address_ipv6
 
 IPv6 туннель пирінің мекенжайы және VPN шлюзі.
 
 `static_key` режимінде IPv6 `address` бапталған кезде міндетті.
 
-### topology
+#### topology
 
 Туннель топологиясы: `net30`, `p2p` немесе `subnet`.
 
 TLS режимінде бос болса, серверден алынған топология қолданылады.
 
-### username
+#### username
 
 OpenVPN пайдаланушы аты/құпиясөз аутентификациясына арналған пайдаланушы аты.
 
 Тек TLS режимінде қолжетімді.
 
-### password
+#### password
 
 OpenVPN пайдаланушы аты/құпиясөз аутентификациясына арналған құпиясөз.
 
-### auth_retry
+#### auth_retry
 
 Пайдаланушы аты/құпиясөз аутентификациясы сәтсіз аяқталғаннан кейінгі мінез-құлық: `none`, `nointeract` немесе `interact`.
 
@@ -230,15 +230,15 @@ OpenVPN пайдаланушы аты/құпиясөз аутентификац�
 
 `nointeract` және `interact` аутентификацияны қайталауға рұқсат береді.
 
-### static_challenge
+#### static_challenge
 
 Аутентификация жауабын сұрағанда көрсетілетін статикалық тексеру мәтіні.
 
-### static_challenge_echo
+#### static_challenge_echo
 
 Статикалық тексеру жауабын кәдімгі мәтін түрінде көрсету.
 
-### static_key
+#### static_key
 
 OpenVPN статикалық кілтінің мазмұны.
 
@@ -246,7 +246,7 @@ OpenVPN статикалық кілтінің мазмұны.
 
 `static_key_path` өрісімен үйлеспейді.
 
-### static_key_path
+#### static_key_path
 
 OpenVPN статикалық кілтінің жолы.
 
@@ -254,25 +254,25 @@ OpenVPN статикалық кілтінің жолы.
 
 `static_key` өрісімен үйлеспейді.
 
-### key_direction
+#### key_direction
 
 Статикалық кілт бағыты: `server` немесе `client`.
 
 Бос болса, кілт екі бағытта да қолданылады. Тек `static_key` режимінде қолжетімді.
 
-### tls
+#### tls
 
 TLS режимінде міндетті.
 
 OpenVPN басқару арнасының TLS конфигурациясы.
 
-### tls.server_name
+#### tls.server_name
 
 Күтілетін сервер сертификатының атауы.
 
 Бос болса, сертификат атауын тексеру өшіріледі.
 
-### tls.server_name_type
+#### tls.server_name_type
 
 `tls.server_name` сәйкестендірілетін сертификат өрісі: `subject`, `name` немесе `name-prefix`.
 
@@ -280,7 +280,7 @@ OpenVPN басқару арнасының TLS конфигурациясы.
 
 `subject` толық сертификат субъектісімен, `name` жалпы атаумен (CN) дәл, ал `name-prefix` жалпы атау префиксімен сәйкестендіріледі.
 
-### tls.certificate
+#### tls.certificate
 
 Сенімді CA сертификатының мазмұны.
 
@@ -288,7 +288,7 @@ OpenVPN басқару арнасының TLS конфигурациясы.
 
 `tls.certificate_path` өрісімен үйлеспейді.
 
-### tls.certificate_path
+#### tls.certificate_path
 
 Сенімді CA сертификатының жолы.
 
@@ -296,25 +296,25 @@ OpenVPN басқару арнасының TLS конфигурациясы.
 
 `tls.certificate` өрісімен үйлеспейді.
 
-### tls.client_certificate
+#### tls.client_certificate
 
 Клиент сертификатының мазмұны.
 
 `tls.client_certificate_path` өрісімен үйлеспейді.
 
-### tls.client_certificate_path
+#### tls.client_certificate_path
 
 Клиент сертификатының жолы.
 
 `tls.client_certificate` өрісімен үйлеспейді.
 
-### tls.client_key
+#### tls.client_key
 
 Клиенттің жеке кілтінің мазмұны.
 
 `tls.client_key_path` өрісімен үйлеспейді.
 
-### tls.client_key_path
+#### tls.client_key_path
 
 Клиенттің жеке кілтінің жолы.
 
@@ -322,19 +322,19 @@ OpenVPN басқару арнасының TLS конфигурациясы.
 
 Клиент сертификаты мен кілті екеуі де орнатылуы немесе екеуі де бос болуы керек.
 
-### tls.peer_fingerprint
+#### tls.peer_fingerprint
 
 Сервердің түпкі (leaf) сертификатының рұқсат етілген SHA-256 саусақ іздері.
 
 Әр саусақ ізі бөлгіштерсіз 64 кіші әріпті он алтылық таңбадан тұруы керек.
 
-### tls.crl_path
+#### tls.crl_path
 
 Кері қайтарылған сервер сертификаттарын қабылдамау үшін пайдаланылатын PEM немесе DER сертификаттарды кері қайтару тізімінің (CRL) жолы.
 
 Әдепкі бойынша өшірулі.
 
-### tls.remote_certificate_ku
+#### tls.remote_certificate_ku
 
 OpenVPN `remote-cert-ku` пішіміндегі он алтылық мәндер ретінде жазылған сервер сертификаты кілтін пайдалану маскалары.
 
@@ -342,7 +342,7 @@ OpenVPN `remote-cert-ku` пішіміндегі он алтылық мәндер
 
 Әдепкі бойынша өшірулі.
 
-### tls.remote_certificate_eku
+#### tls.remote_certificate_eku
 
 Сервер сертификаты кілтін кеңейтілген пайдалану талабы.
 
@@ -352,7 +352,7 @@ OpenSSL атаулары, нысан идентификаторлары және
 
 Анық бапталған `tls.remote_certificate_tls` өрісімен үйлеспейді.
 
-### tls.remote_certificate_tls
+#### tls.remote_certificate_tls
 
 Пир сертификатының мақсатын тексеру: `server`, `client` немесе `none`.
 
@@ -362,7 +362,7 @@ OpenSSL атаулары, нысан идентификаторлары және
 
 `tls.remote_certificate_eku` өрісімен үйлеспейді.
 
-### tls.certificate_profile
+#### tls.certificate_profile
 
 Сертификат профилі: `insecure`, `legacy`, `preferred` немесе `suiteb`.
 
@@ -372,19 +372,19 @@ OpenSSL атаулары, нысан идентификаторлары және
 
 `suiteb` таңдалғанда, `tls.cipher` бос болса, TLS 1.2 шифрлар тізімі әдепкі бойынша Suite B ECDHE-ECDSA AES-GCM жиынтықтарына, ал `tls.groups` бос болса, TLS топтары әдепкі бойынша `secp256r1` және `secp384r1` топтарына орнатылады.
 
-### tls.ns_certificate_type
+#### tls.ns_certificate_type
 
 Ескірген Netscape сертификат түрін тексеру: `server` немесе `client`.
 
 Әдепкі бойынша өшірулі. Оның орнына `tls.remote_certificate_tls` пайдаланыңыз.
 
-### tls.version_min
+#### tls.version_min
 
 Ең төменгі TLS нұсқасы: `1.0`, `1.1`, `1.2` немесе `1.3`.
 
 Әдепкі бойынша `1.2` қолданылады.
 
-### tls.version_max
+#### tls.version_max
 
 Ең жоғарғы TLS нұсқасы: `1.0`, `1.1`, `1.2` немесе `1.3`.
 
@@ -392,13 +392,13 @@ OpenSSL атаулары, нысан идентификаторлары және
 
 Мән `tls.version_min` мәнінен төмен болмауы керек.
 
-### tls.cipher
+#### tls.cipher
 
 TLS 1.2 және одан ерте нұсқалар үшін рұқсат етілген қос нүктемен бөлінген OpenSSL немесе IANA шифр жиынтығы атаулары, мысалы `ECDHE-ECDSA-AES256-GCM-SHA384` немесе `TLS-ECDHE-ECDSA-WITH-AES-256-GCM-SHA384`. Тізім реті еленбейді.
 
 Бос болса, әдепкі TLS шифр жиынтықтары қолданылады.
 
-### tls.groups
+#### tls.groups
 
 Қос нүктемен бөлінген TLS кілт алмасу топтары. Тізім реті еленбейді.
 
@@ -406,7 +406,7 @@ TLS 1.2 және одан ерте нұсқалар үшін рұқсат еті
 
 Бос болса, әдепкі TLS топтары қолданылады.
 
-### tls.control_wrap
+#### tls.control_wrap
 
 OpenVPN басқару арнасын орау (wrapping).
 
@@ -414,29 +414,29 @@ OpenVPN `tls-auth`, `tls-crypt` және `tls-crypt-v2` баламасы.
 
 Бос болса өшіріледі.
 
-### tls.control_wrap.type
+#### tls.control_wrap.type
 
 Басқару арнасын орау түрі: `tls_auth`, `tls_crypt` немесе `tls_crypt_v2`.
 
-### tls.control_wrap.key
+#### tls.control_wrap.key
 
 Басқару арнасын орау кілтінің мазмұны.
 
 `tls.control_wrap.key_path` өрісімен үйлеспейді.
 
-### tls.control_wrap.key_path
+#### tls.control_wrap.key_path
 
 Басқару арнасын орау кілтінің жолы.
 
 `tls.control_wrap.key` өрісімен үйлеспейді.
 
-### tls.control_wrap.direction
+#### tls.control_wrap.direction
 
 `tls-auth` кілт бағыты: `server` немесе `client`.
 
 Тек `tls.control_wrap.type` мәні `tls_auth` болғанда қолжетімді. Бос болса, кілт екі бағытта да қолданылады.
 
-### cipher
+#### cipher
 
 `static_key` режимінде пайдаланылатын деректер арнасының шифры.
 
@@ -444,7 +444,7 @@ OpenVPN `tls-auth`, `tls-crypt` және `tls-crypt-v2` баламасы.
 
 Тек `static_key` режимінде қолжетімді.
 
-### data_ciphers
+#### data_ciphers
 
 Рұқсат етілген OpenVPN деректер арнасының шифрлары.
 
@@ -454,7 +454,7 @@ OpenVPN `tls-auth`, `tls-crypt` және `tls-crypt-v2` баламасы.
 
 AES-GCM тұқымдасына `AES-192-GCM` кіреді. Сақталған шифрларға AES, ARIA, Camellia, DES, Blowfish және CAST5 шифрларының CBC, CFB және OFB түрлері, SEED және SM4 шифрларының CBC, CFB және OFB түрлері және `NONE` кіреді. CFB және OFB тек TLS режимінде қолжетімді.
 
-### data_ciphers_fallback
+#### data_ciphers_fallback
 
 Шифр келісуін қолдамайтын пирлерге арналған деректер арнасының шифры.
 
@@ -462,25 +462,25 @@ AES-GCM тұқымдасына `AES-192-GCM` кіреді. Сақталған ш
 
 Тек TLS режимінде қолжетімді.
 
-### auth
+#### auth
 
 OpenVPN деректер арнасының аутентификация дайджесті.
 
 Әдепкі бойынша `SHA1` қолданылады. Тек AEAD емес деректер шифрларына және `tls_auth` режиміне қолданылады.
 
-### mss_fix
+#### mss_fix
 
 Туннель арқылы жіберілетін TCP қосылымдарының MSS мәнін шектеуге пайдаланылатын OpenVPN UDP пакетінің ең үлкен өлшемі.
 
 Бос болса, upstream OpenVPN әдепкі мәні қолданылады: бапталған кезде `fragment`, әйтпесе әдепкі туннель MTU үшін `1492` немесе бапталған туннель MTU.
 
-### mss_fix_disabled
+#### mss_fix_disabled
 
 Әдепкі шектеуді қоса алғанда, MSS шектеуін өшіру.
 
 `mss_fix` және `mss_fix_mode` өрістерімен үйлеспейді.
 
-### mss_fix_mode
+#### mss_fix_mode
 
 Анық `mss_fix` үшін OpenVPN MSS есептеу режимі: `mtu` немесе `fixed`.
 
@@ -488,7 +488,7 @@ OpenVPN деректер арнасының аутентификация дай�
 
 `mss_fix` өрісін қажет етеді.
 
-### fragment
+#### fragment
 
 OpenVPN деректер арнасын фрагменттеу үшін пайдаланылатын OpenVPN UDP пакетінің ең үлкен өлшемі.
 
@@ -496,29 +496,29 @@ OpenVPN деректер арнасын фрагменттеу үшін пайд
 
 TCP тасымалдауымен үйлеспейді.
 
-### replay_window
+#### replay_window
 
 UDP деректер арнасының қайта ойнату терезесінің өлшемі. Әдепкі бойынша `64` қолданылады. Ең үлкен мән – `65536`.
 
-### replay_window_time
+#### replay_window_time
 
 UDP деректер арнасының қайта ойнату терезесінің ұзақтығы. Әдепкі бойынша `15s` қолданылады, ең үлкен мән – `10m`.
 
 Мән бүтін секундтармен берілуі керек.
 
-### compression
+#### compression
 
 OpenVPN `compress` фрейминг режимі: `none`, `no`, `lz4`, `lz4-v2`, `stub`, `stub-v2`, `disabled` немесе `off`.
 
 Әдепкі бойынша өшірулі.
 
-### compression_lzo
+#### compression_lzo
 
 OpenVPN `comp-lzo` режимі: `none`, `no`, `yes`, `adaptive`, `asym`, `disabled` немесе `off`.
 
 Әдепкі бойынша өшірулі.
 
-### allow_compression
+#### allow_compression
 
 Сервер жіберетін сығу саясаты: `no`, `asym` немесе `yes`.
 
@@ -526,19 +526,19 @@ OpenVPN `comp-lzo` режимі: `none`, `no`, `yes`, `adaptive`, `asym`, `disab
 
 `no` мәні орнатылғанда `compression` немесе `compression_lzo` арқылы қосылған stub емес сығумен үйлеспейді.
 
-### route_no_pull
+#### route_no_pull
 
 Сервер жіберген маршруттарды, DNS және DHCP параметрлерін, маршрут метрикаларын, `redirect-gateway`, `redirect-private`, `block-ipv6` және `block-outside-dns` параметрлерін елемеу.
 
 Әдепкі бойынша өшірулі.
 
-### pull_filters
+#### pull_filters
 
 Сервер жіберген параметрлерге арналған реттелген сүзгілер.
 
 `text` мәні толық жіберілген параметрдің регистрге тәуелді префиксі болатын бірінші сүзгі қолданылады. Ешбір сүзгіге сәйкес келмейтін параметрлер қабылданады.
 
-### pull_filters.action
+#### pull_filters.action
 
 **Міндетті**
 
@@ -546,7 +546,7 @@ OpenVPN `comp-lzo` режимі: `none`, `no`, `yes`, `adaptive`, `asym`, `disab
 
 `accept` параметрді қолданады, `ignore` оны елемейді, ал `reject` қосылымды үзеді.
 
-### pull_filters.text
+#### pull_filters.text
 
 **Міндетті**
 
@@ -554,31 +554,31 @@ OpenVPN `comp-lzo` режимі: `none`, `no`, `yes`, `adaptive`, `asym`, `disab
 
 Мысалы, `route ` `route-gateway` параметрімен сәйкес келмей, жіберілген IPv4 маршрут параметрлерімен сәйкес келеді.
 
-### routes
+#### routes
 
 Осы OpenVPN соңғы нүктесі үшін sing-box маршруттауында басымдық берілетін IPv4 және IPv6 префикстері.
 
 Бұл маршруттар серверден қабылданған маршруттарға қосымша қолданылады.
 
-### route_gateway
+#### route_gateway
 
 OpenVPN соңғы нүктесі арқылы өтетін маршруттарға арналған IPv4 шлюзі.
 
 Бос болса, серверден алынған VPN шлюзі қолданылады.
 
-### route_metric
+#### route_metric
 
 OpenVPN соңғы нүктесі арқылы өтетін маршруттардың әдепкі метрикасы.
 
 `0` болғанда платформаның әдепкі мәні қолданылады.
 
-### redirect_gateway
+#### redirect_gateway
 
 sing-box маршруттауында барлық IPv4 бағыттары үшін OpenVPN соңғы нүктесіне басымдық беру.
 
 Әдепкі бойынша өшірулі.
 
-### redirect_gateway_flags
+#### redirect_gateway_flags
 
 OpenVPN `redirect-gateway` жалаушалары.
 
@@ -588,19 +588,19 @@ OpenVPN `redirect-gateway` жалаушалары.
 
 Әдепкі бойынша бос.
 
-### redirect_private
+#### redirect_private
 
 Әдепкі маршрут басымдығын қоспай-ақ `redirect_gateway_flags` жалаушаларын қабылдау.
 
 Әдепкі бойынша өшірулі.
 
-### block_ipv6
+#### block_ipv6
 
 IPv6 трафигін VPN арқылы жіберудің орнына жергілікті түрде қабылдамау.
 
 Әдепкі бойынша өшірулі.
 
-### ping_interval
+#### ping_interval
 
 Серверге ешбір пакет жіберілмеген кезде клиент деректер арнасына ping жіберетін аралық.
 
@@ -610,7 +610,7 @@ IPv6 трафигін VPN арқылы жіберудің орнына жерг�
 
 Әдепкі бойынша өшірулі.
 
-### ping_restart
+#### ping_restart
 
 Пакет алмағаннан кейін клиент серверге қайта қосылатын уақыт.
 
@@ -620,47 +620,47 @@ IPv6 трафигін VPN арқылы жіберудің орнына жерг�
 
 Бос болса, pull қосулы UDP қосылымдары үшін сервер басқа мән жібергенше `120s` қолданылады. TCP үшін әдепкі қабылдау күту уақыты қолданылмайды.
 
-### ping_restart_disabled
+#### ping_restart_disabled
 
 Бастапқы `120s` UDP pull күту уақытын және кез келген жергілікті бапталған ping restart күту уақытын өшіру.
 
 `ping_restart` өрісімен үйлеспейді.
 
-### renegotiate_interval
+#### renegotiate_interval
 
 OpenVPN TLS қайта келісу аралығы.
 
 Бос болса, OpenVPN әдепкі `1h` мәні қолданылады.
 
-### renegotiate_disabled
+#### renegotiate_disabled
 
 Әдепкі аралықты қоса алғанда, уақытқа негізделген TLS қайта келісуін өшіру.
 
 `renegotiate_interval` өрісімен үйлеспейді.
 
-### renegotiate_bytes
+#### renegotiate_bytes
 
 Осынша байттан кейін деректер арнасының кілттерін қайта келісу. `0` шифрға байланысты OpenVPN әдепкі мәнін пайдаланады.
 
-### renegotiate_packets
+#### renegotiate_packets
 
 Осынша пакеттен кейін деректер арнасының кілттерін қайта келісу. `0` шифрға байланысты OpenVPN әдепкі мәнін пайдаланады.
 
-### tls_timeout
+#### tls_timeout
 
 TLS басқару пакеттерін қайта жіберудің бастапқы күту уақыты. Бос болса, OpenVPN әдепкі `2s` мәні қолданылады.
 
-### handshake_window
+#### handshake_window
 
 Бастапқы TLS қол алысу және әр қайта келісу үшін рұқсат етілген ең ұзақ уақыт. Бос болса, OpenVPN әдепкі `1m` мәні қолданылады.
 
-### explicit_exit_notify
+#### explicit_exit_notify
 
 UDP қосылымын жабу кезінде жіберілетін OpenVPN шығу хабарландыруларының саны.
 
 Хабарландырулар бір секунд аралықпен жіберіледі. `0` болғанда өшірулі.
 
-### system
+#### system
 
 Жүйелік интерфейсті пайдалану.
 
@@ -668,32 +668,32 @@ UDP қосылымын жабу кезінде жіберілетін OpenVPN ш
 
 Өшірулі болса, sing-box ішкі желілік стекті пайдаланады.
 
-### name
+#### name
 
 Жүйелік интерфейстің теңшелетін атауы.
 
 Әдепкі бойынша автоматты түрде жасалған `ovpn` интерфейс атауы қолданылады.
 
-### mtu
+#### mtu
 
 OpenVPN интерфейсінің MTU мәні.
 
 Бос болса, сервер жіберген MTU алынғанша `1500` қолданылады.
 
-### on_demand
+#### on_demand
 
 <Callout type="info" title="sing-box 1.15.0 нұсқасынан бастап" />
 
 Қажет болғанда соңғы нүкте байланысын үзуге рұқсат беру.
 
-## UDP NAT өрістері [#udp-nat-fields]
+### UDP NAT өрістері [#udp-nat-fields]
 
 Толығырақ: [UDP NAT өрістері](/configuration/shared/udp-nat/).
 
-## Dial өрістері [#dial-fields]
+### Dial өрістері [#dial-fields]
 
 Толығырақ: [Dial өрістері](/configuration/shared/dial/).
 
-## Интерактивті аутентификация [#interactive-authentication]
+### Интерактивті аутентификация [#interactive-authentication]
 
 Соңғы нүктені аутентификациялау және басқару үшін sing-box басқару тақтасындағы немесе кез келген sing-box графикалық клиентіндегі `Құралдар` > `Соңғы нүктелер` бөлімін пайдаланыңыз.

@@ -6,7 +6,7 @@ title: IKEv2 serveris
 
 `ikev2-server` galinis taškas yra IKEv2/IPsec ([RFC 7296](https://datatracker.ietf.org/doc/html/rfc7296)) serveris.
 
-## Struktūra [#structure]
+### Struktūra [#structure]
 
 ```json
 {
@@ -56,7 +56,7 @@ title: IKEv2 serveris
 }
 ```
 
-## Listen laukai [#listen-fields]
+### Listen laukai [#listen-fields]
 
 Išsamiau žr. [Listen laukai](/configuration/shared/listen/). `udp_timeout` yra žemiau esančių [UDP NAT laukų](#udp-nat-fields) dalis.
 
@@ -75,55 +75,49 @@ Set-VpnConnectionIPsecConfiguration -ConnectionName <name> -AuthenticationTransf
 
 </Callout>
 
-## Laukai [#fields]
+### Laukai [#fields]
 
-### nat_traversal_port
+#### nat_traversal_port
 
-UDP prievadas NAT perėjimui ([RFC 3948](https://datatracker.ietf.org/doc/html/rfc3948)).
+UDP prievadas NAT perėjimui.
 
 Numatytoji reikšmė – `4500`.
 
 Jei lygu `listen_port`, naudojamas tik tas prievadas, o klientai turi naudoti NAT perėjimo kadravimą nuo pirmojo pranešimo.
 
-### tcp_encapsulation
+#### tcp_encapsulation
 
-Taip pat priimti ryšius per TCP ([RFC 9329](https://datatracker.ietf.org/doc/html/rfc9329)).
+Taip pat priimti ryšius per TCP.
 
-### tcp_port
+#### tcp_port
 
 TCP prievadas `tcp_encapsulation` režimui.
 
 Numatytoji reikšmė – `4500`.
 
-### local_id
+#### local_id
 
 Serverio IKE tapatybė; formatą žr. IKEv2 kliento [local_id](/configuration/endpoint/ikev2-client/#local_id).
 
-Pagal numatytuosius nustatymus naudojama sertifikato tapatybė.
+Pagal numatytuosius nustatymus tapatybė parenkama automatiškai.
 
-Be sertifikato pagal numatytuosius nustatymus naudojamas vietinis adresas, prie kurio jungiasi klientas.
-
-Su sertifikatu reikšmė turi atitikti sertifikatą.
-
-Klientai, nurodantys nuotolinę tapatybę, turi naudoti šią reikšmę.
-
-### certificate
+#### certificate
 
 Serverio sertifikatų grandinės eilučių masyvas PEM formatu.
 
-### certificate_path
+#### certificate_path
 
 Kelias iki serverio sertifikatų grandinės PEM formatu.
 
-### key
+#### key
 
 Serverio privačiojo rakto eilučių masyvas PEM formatu.
 
-### key_path
+#### key_path
 
 Kelias iki serverio privačiojo rakto PEM formatu.
 
-### certificate_provider
+#### certificate_provider
 
 Eilutė arba objektas.
 
@@ -133,27 +127,23 @@ Kai objektas – įterptasis sertifikatų teikėjas. Galimus tipus ir laukus žr
 
 Nesuderinama su `certificate`, `certificate_path`, `key` ir `key_path`.
 
-Sertifikatas užklausiamas kaip serverio vardą naudojant kliento prašomą domeno vardo tapatybę (jo `remote_id`).
-Kai klientas neprašo tapatybės arba prašo ne domeno tapatybės, serverio vardas būna tuščias,
-todėl teikėjas turi pateikti sertifikatą ir be jo, pvz., ACME teikėjo [default_server_name](/configuration/shared/certificate-provider/acme/#default_server_name).
-
-### pre_shared_key
+#### pre_shared_key
 
 Priimti klientus, autentifikuotus šiuo iš anksto bendrinamu raktu.
 
 Turi būti nustatytas bent vienas iš: `pre_shared_key`, `users`, `client_certificate` arba `client_certificate_path` ir `eap_tls`.
 
-### users
+#### users
 
 Priimti EAP-MSCHAPv2 naudotojus.
 
 Reikia serverio sertifikato.
 
-### users.address
+#### users.address
 
 Naudotojui rezervuotų IP prefiksų, esančių [address](#address) ribose, sąrašas.
 
-### client_certificate
+#### client_certificate
 
 Patikimų CA sertifikatų eilučių masyvas PEM formatu kliento sertifikatams tikrinti.
 
@@ -161,11 +151,11 @@ Priimti klientus, autentifikuotus IKEv2 sertifikato autentifikavimu.
 
 Reikia serverio sertifikato.
 
-### client_certificate_path
+#### client_certificate_path
 
 Kelias iki patikimų CA sertifikatų PEM formatu kliento sertifikatams tikrinti.
 
-### eap_tls
+#### eap_tls
 
 Priimti klientus, autentifikuotus naudojant EAP-TLS.
 
@@ -173,15 +163,15 @@ Serverio sertifikatas naudojamas kaip vidinis TLS serverio sertifikatas.
 
 Norėdami tikrinti EAP-TLS kliento sertifikatus, nustatykite `eap_tls.client_certificate` arba `eap_tls.client_certificate_path`.
 
-#### client_certificate
+#### eap_tls.client_certificate
 
 Patikimų CA sertifikatų eilučių masyvas PEM formatu kliento sertifikatams tikrinti.
 
-#### client_certificate_path
+#### eap_tls.client_certificate_path
 
 Kelias iki patikimų CA sertifikatų PEM formatu kliento sertifikatams tikrinti.
 
-### ike_proposals
+#### ike_proposals
 
 IKE SA pasiūlymai strongSwan formatu.
 
@@ -189,34 +179,40 @@ Senesniems partneriams IKE ir ESP pasiūlymai palaiko `sha1` ir `modp1024`. IKE 
 
 Nesuderinama su `post_quantum`.
 
-### esp_proposals
+#### esp_proposals
 
 ESP (Child SA) pasiūlymai strongSwan formatu. Šiuose pasiūlymuose esantys raktų mainų metodai taikomi atnaujinant Child SA raktus.
 
-### post_quantum
+#### post_quantum
 
-Naudoti ML-KEM kaip papildomą raktų mainų metodą IKE SA ([RFC 9370](https://datatracker.ietf.org/doc/html/rfc9370)).
+Naudoti ML-KEM kaip papildomą raktų mainų metodą IKE SA.
 
 | Reikšmė     | Veikimas |
 |-------------|----------|
 | `preferred` | Teikti pirmenybę hibridiniams raktų mainams ir leisti klasikinius raktų mainus. |
 | `required`  | Reikalauti hibridinių raktų mainų. |
 
-Pagal numatytuosius nustatymus išjungta. Šis nustatymas nekeičia ESP pasiūlymų.
+Pagal numatytuosius nustatymus išjungta.
 
-### dpd_interval
+#### dpd_interval
 
-Neveiklumo intervalas prieš tikrinant partnerį. Pagal numatytuosius nustatymus – `2m`.
+Neveiklumo intervalas prieš tikrinant partnerį.
 
-### ike_lifetime
+Numatytoji reikšmė – `2m`.
 
-Didžiausia IKE SA galiojimo trukmė. Pagal numatytuosius nustatymus – `4h`.
+#### ike_lifetime
 
-### child_lifetime
+Didžiausia IKE SA galiojimo trukmė.
 
-Didžiausia Child SA galiojimo trukmė. Pagal numatytuosius nustatymus – `2h`.
+Numatytoji reikšmė – `4h`.
 
-### address
+#### child_lifetime
+
+Didžiausia Child SA galiojimo trukmė.
+
+Numatytoji reikšmė – `2h`.
+
+#### address
 
 **Privaloma**
 
@@ -224,7 +220,7 @@ Tunelio tinklo IP prefiksų sąrašas.
 
 Prefikso adresą naudoja pats serveris, kiti prefikso adresai priskiriami klientams.
 
-### advertise_routes
+#### advertise_routes
 
 IP prefiksų, skelbiamų klientams be tunelio tinklo, sąrašas.
 
@@ -232,45 +228,38 @@ Klientų srautas į kitas paskirties vietas atmetamas.
 
 Pagal numatytuosius nustatymus skelbiami visi adresai.
 
-### dns
+#### dns
 
 DNS serverių adresai, siunčiami klientams.
 
-### split_dns_domains
+#### split_dns_domains
 
-Padalyto DNS (split DNS) domenų, siunčiamų klientams, sąrašas ([RFC 8598](https://datatracker.ietf.org/doc/html/rfc8598)).
+Padalyto DNS (split DNS) domenų, siunčiamų klientams, sąrašas.
 
 Šių domenų vardai sprendžiami naudojant nusiųstus DNS serverius.
 
 Reikia `dns`.
 
-### system
+#### system
 
 Naudoti sistemos sąsają.
 
 Reikia privilegijų, be to, ji negali konfliktuoti su esamomis sistemos sąsajomis.
 
-Galinis taškas sukonfigūruoja sąsajos adresus ir MTU, tačiau neįdiegia
-operacinės sistemos maršrutų ar DNS nustatymų.
-
 Jei išjungta, sing-box naudoja vidinį tinklo steką.
 
-### name
+#### name
 
 Pasirinktinis sistemos sąsajos pavadinimas.
 
 Pagal numatytuosius nustatymus naudojamas automatiškai sugeneruotas `ikev2` sąsajos pavadinimas.
 
-### mtu
+#### mtu
 
 Tunelio MTU.
 
-Nustačius, jis naudojamas net jei 1500 baitų kelias negali jo praleisti (pvz., jumbo-frame jungtyse).
-
 Pagal numatytuosius nustatymus naudojamas didžiausias MTU, telpantis į 1500 baitų kelią.
 
-Abiem atvejais, jei konkrečiam klientui aptinkamas mažesnis kelio MTU, jis sumažinamas tik tam klientui.
-
-## UDP NAT laukai [#udp-nat-fields]
+### UDP NAT laukai [#udp-nat-fields]
 
 Išsamiau žr. [UDP NAT laukai](/configuration/shared/udp-nat/).

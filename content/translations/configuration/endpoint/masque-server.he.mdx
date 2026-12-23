@@ -6,7 +6,7 @@ title: שרת MASQUE
 
 נקודת הקצה ‏`masque-server` היא שרת פרוקסי ל-IP מעל HTTP (‏[RFC 9484](https://datatracker.ietf.org/doc/html/rfc9484), CONNECT-IP).
 
-## מבנה [#structure]
+### מבנה [#structure]
 
 ```json
 {
@@ -43,13 +43,13 @@ title: שרת MASQUE
 
 </Callout>
 
-## שדות האזנה [#listen-fields]
+### שדות האזנה [#listen-fields]
 
 לפרטים ראו [שדות האזנה](/configuration/shared/listen/). ‏`udp_timeout` הוא חלק מ[שדות UDP NAT](#udp-nat-fields) להלן.
 
-## שדות [#fields]
+### שדות [#fields]
 
-### version
+#### version
 
 רשימת גרסאות HTTP להגשה.
 
@@ -59,17 +59,17 @@ title: שרת MASQUE
 
 ‏TLS נדרש עבור `3`.
 
-### users
+#### users
 
 משתמשי HTTP, המאומתים באמצעות כותרת `Authorization`.
 
-אם ריק, לא נדרש אימות.
+אם ריק, אין צורך באימות.
 
-### users.address
+#### users.address
 
 רשימת קידומות IP בתוך [address](#address) השמורות למשתמש.
 
-### users.allowed_routes
+#### users.allowed_routes
 
 רשימת קידומות IP שהמשתמש רשאי לפרסם לשרת.
 
@@ -77,21 +77,19 @@ title: שרת MASQUE
 
 כברירת מחדל, לא מתקבלים נתיבים מפורסמים.
 
-אסור שהקידומות יהיו בתוך [address](#address) או יחפפו לקידומות של משתמשים אחרים.
-
-### tls
+#### tls
 
 תצורת TLS, ראו [TLS](/configuration/shared/tls/#inbound).
 
 פרוקסי ל-IP חייב לפעול מעל TLS או QUIC. יש להשאיר מושבת רק כאשר השרת נמצא מאחורי מתווך HTTP המסיים את חיבור ה-TLS.
 
-### path
+#### path
 
 הנתיב בתבנית ה-URI של משאב הפרוקסי ל-IP. הנתיב עשוי להכיל את המשתנים `target` ו-`ipproto`.
 
 כברירת מחדל נעשה שימוש ב-`/.well-known/masque/ip/{target}/{ipproto}/`.
 
-### address
+#### address
 
 **חובה**
 
@@ -99,7 +97,7 @@ title: שרת MASQUE
 
 כתובת הקידומת משמשת את השרת עצמו, וכתובות אחרות בקידומת מוקצות ללקוחות.
 
-### advertise_routes
+#### advertise_routes
 
 רשימת קידומות IP לפרסום ללקוחות, בנוסף לרשת המנהרה.
 
@@ -107,7 +105,7 @@ title: שרת MASQUE
 
 כברירת מחדל מפורסמות כל הכתובות.
 
-### system
+#### system
 
 שימוש בממשק מערכת.
 
@@ -115,30 +113,30 @@ title: שרת MASQUE
 
 אם מושבת, sing-box משתמש במחסנית הרשת הפנימית.
 
-### name
+#### name
 
 שם ממשק מותאם אישית עבור ממשק המערכת.
 
 כברירת מחדל נעשה שימוש בשם ממשק `masque` שנוצר אוטומטית.
 
-### mtu
+#### mtu
 
 ‏MTU של המנהרה.
 
 כברירת מחדל נעשה שימוש ב-`1280`.
 
-## שדות HTTP2 [#http2-fields]
+### שדות HTTP2 [#http2-fields]
 
 כאשר `version` מכיל `2`.
 
 לפרטים ראו [שדות HTTP2](/configuration/shared/http2/).
 
-## שדות QUIC [#quic-fields]
+### שדות QUIC [#quic-fields]
 
 כאשר `version` מכיל `3` (ברירת מחדל), [שדות HTTP2](#http2-fields) מוחלפים בשדות QUIC.
 
 לפרטים ראו [שדות QUIC](/configuration/shared/quic/).
 
-## שדות UDP NAT [#udp-nat-fields]
+### שדות UDP NAT [#udp-nat-fields]
 
 לפרטים ראו [שדות UDP NAT](/configuration/shared/udp-nat/).

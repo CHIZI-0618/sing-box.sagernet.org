@@ -232,7 +232,7 @@ title: Rutingsregel
 
 <Callout type="info">
 
-Du kan utelate JSON-matriseparentesene `[]` når innholdet bare består av ett element
+Du kan utelate JSON-matrisens [] når innholdet bare består av ett element
 
 </Callout>
 
@@ -253,13 +253,13 @@ Når et regelsett bare inneholder én enkelt standardregel uten `invert`, regnes
 
 #### inbound
 
-Tagger for [Inbound](/configuration/inbound/).
+Tagger for [inbound](/configuration/inbound/).
 
 #### ip_version
 
 4 eller 6.
 
-Ikke begrenset hvis feltet er tomt.
+Ingen begrensning hvis feltet er tomt.
 
 #### auth_user
 
@@ -283,25 +283,25 @@ Slik trafikk kommer fra `TUN`-, `WireGuard`- og `Tailscale`-inbounds og kan rute
 
 </Callout>
 
-Match nettverkstype.
+Samsvar med nettverkstype.
 
 `tcp`, `udp` eller `icmp`.
 
 #### domain
 
-Match fullt domene.
+Samsvar med fullstendig domene.
 
 #### domain_suffix
 
-Match domenesuffiks.
+Samsvar med domenesuffiks.
 
 #### domain_keyword
 
-Match domene med nøkkelord.
+Samsvar med domene ved hjelp av nøkkelord.
 
 #### domain_regex
 
-Match domene med regulært uttrykk.
+Samsvar med domene ved hjelp av regulært uttrykk.
 
 #### geosite
 
@@ -311,7 +311,7 @@ Geosite er avviklet og fjernes i sing-box 1.12.0, se [Migrering](/migration/#mig
 
 </Callout>
 
-Match geosite.
+Samsvar med geosite.
 
 #### source_geoip
 
@@ -321,7 +321,7 @@ GeoIP er avviklet og fjernes i sing-box 1.12.0, se [Migrering](/migration/#migra
 
 </Callout>
 
-Match kilde-GeoIP.
+Samsvar med kildens geoip.
 
 #### geoip
 
@@ -335,7 +335,7 @@ Match GeoIP.
 
 #### source_ip_cidr
 
-Match kilde-IP-CIDR.
+Samsvar med kildens IP CIDR.
 
 #### ip_is_private
 
@@ -347,23 +347,23 @@ Match IP-CIDR.
 
 #### source_ip_is_private
 
-Match ikke-offentlig kilde-IP-adresse.
+Samsvar med ikke-offentlig kilde-IP.
 
 #### source_port
 
-Match kildeport.
+Samsvar med kildeport.
 
 #### source_port_range
 
-Match kildeportintervall.
+Samsvar med kildeportområde.
 
 #### port
 
-Match port.
+Samsvar med port.
 
 #### port_range
 
-Match portintervall.
+Samsvar med portområde.
 
 #### process_name
 
@@ -373,7 +373,7 @@ Støttes bare på Linux, Windows og macOS.
 
 </Callout>
 
-Match prosessnavn.
+Samsvar med prosessnavn.
 
 #### process_path
 
@@ -383,7 +383,7 @@ Støttes bare på Linux, Windows og macOS.
 
 </Callout>
 
-Match prosessbane.
+Samsvar med prosessbane.
 
 #### process_path_regex
 
@@ -393,17 +393,17 @@ Støttes bare på Linux, Windows og macOS.
 
 </Callout>
 
-Match prosessbane med regulært uttrykk.
+Samsvar med prosessbane ved hjelp av regulært uttrykk.
 
 #### package_name
 
-Match Android-pakkenavn.
+Samsvar med Android-pakkenavn.
 
 #### package_name_regex
 
 <Callout type="info" title="Siden sing-box 1.14.0" />
 
-Match Android-pakkenavn med regulært uttrykk.
+Samsvar med Android-pakkenavn ved hjelp av regulært uttrykk.
 
 #### user
 
@@ -413,7 +413,7 @@ Støttes bare på Linux.
 
 </Callout>
 
-Match brukernavn.
+Samsvar med brukernavn.
 
 #### user_id
 
@@ -423,21 +423,21 @@ Støttes bare på Linux.
 
 </Callout>
 
-Match bruker-ID.
+Samsvar med bruker-ID.
 
 #### clash_mode
 
-Match Clash-modus.
+Samsvar med Clash-modus.
 
 #### network_type
 
 <Callout type="info">
 
-Støttes bare i grafiske klienter på Android og Apple-plattformer.
+Støttes bare i grafiske klienter på Android- og Apple-plattformer.
 
 </Callout>
 
-Match nettverkstype.
+Samsvar med nettverkstype.
 
 Tilgjengelige verdier: `wifi`, `cellular`, `ethernet` og `other`.
 
@@ -445,12 +445,12 @@ Tilgjengelige verdier: `wifi`, `cellular`, `ethernet` og `other`.
 
 <Callout type="info">
 
-Støttes bare i grafiske klienter på Android og Apple-plattformer.
+Støttes bare i grafiske klienter på Android- og Apple-plattformer.
 
 </Callout>
 
-Match hvis nettverket regnes som målt (på Android) eller som dyrt,
-for eksempel mobilnett eller Delt internett (på Apple-plattformer).
+Samsvar hvis nettverket regnes som målt (på Android) eller kostbart,
+for eksempel mobilnett eller en personlig Wi-Fi-sone (på Apple-plattformer).
 
 #### network_is_constrained
 
@@ -460,7 +460,7 @@ Støttes bare i grafiske klienter på Apple-plattformer.
 
 </Callout>
 
-Match hvis nettverket er i lavdatabruksmodus.
+Samsvar hvis nettverket er i modus for lav databruk.
 
 #### interface_address
 
@@ -470,17 +470,17 @@ Støttes bare på Linux, Windows og macOS.
 
 </Callout>
 
-Match grensesnittadresse.
+Samsvar med grensesnittadresse.
 
 #### network_interface_address
 
 <Callout type="info">
 
-Støttes bare i grafiske klienter på Android og Apple-plattformer.
+Støttes bare i grafiske klienter på Android- og Apple-plattformer.
 
 </Callout>
 
-Matcher adressen til nettverksgrensesnittet (samme verdier som `network_type`).
+Samsvarer med adressen til nettverksgrensesnittet (samme verdier som `network_type`).
 
 #### default_interface_address
 
@@ -490,23 +490,29 @@ Støttes bare på Linux, Windows og macOS.
 
 </Callout>
 
-Match standardgrensesnittets adresse.
+Samsvar med adressen til standardgrensesnittet.
 
 #### gateway_mac_address
 
 <Callout type="info" title="Siden sing-box 1.15.0" />
 
+<Callout type="info">
+
+Støttes bare på Linux, Windows og macOS.
+
+</Callout>
+
 Match standardgatewayens MAC-adresse.
 
 #### wifi_ssid
 
-Match Wi-Fi-SSID.
+Samsvar med Wi-Fi-SSID.
 
 Se [Wi-Fi-status](/configuration/shared/wifi-state/) for detaljer.
 
 #### wifi_bssid
 
-Match Wi-Fi-BSSID.
+Samsvar med Wi-Fi-BSSID.
 
 Se [Wi-Fi-status](/configuration/shared/wifi-state/) for detaljer.
 
@@ -532,34 +538,34 @@ Match foretrukne ruter for de angitte outbound-ene.
 
 <Callout type="info" title="Siden sing-box 1.15.0" />
 
-Match serveradresser for de angitte DNS-serverne.
+Samsvar med serveradressene til de angitte DNS-serverne.
 
-| Type | Match |
+| Type | Samsvarer med |
 |---------------|-----------------------------------------------|
-| `local` | Match systemets DNS-servere |
-| `dhcp` | Match DNS-servere fra DHCP |
-| `resolved` | Match DNS-servere fra systemd-resolved-lenker |
-| `tailscale` | Match tailnettets DNS-resolvere |
-| `openvpn` | Match DNS-servere sendt fra VPN-serveren |
-| `openconnect` | Match DNS-servere sendt fra VPN-serveren |
-| `ikev2` | Match DNS-servere sendt fra VPN-serveren |
+| `local` | Samsvarer med systemets DNS-servere |
+| `dhcp` | Samsvarer med DNS-servere fra DHCP |
+| `resolved` | Samsvarer med DNS-servere fra systemd-resolved-lenker |
+| `tailscale` | Samsvarer med DNS-resolverne i tailnettet |
+| `openvpn` | Samsvarer med DNS-servere som VPN-serveren sender ut |
+| `openconnect` | Samsvarer med DNS-servere som VPN-serveren sender ut |
+| `ikev2` | Samsvarer med DNS-servere som VPN-serveren sender ut |
 | `sstp`  | Samsvarer med DNS-servere som er forhandlet frem over SSTP |
 
 #### dns_search_domain
 
 <Callout type="info" title="Siden sing-box 1.15.0" />
 
-Match søkedomener for de angitte DNS-serverne.
+Samsvar med søkedomenene til de angitte DNS-serverne.
 
-| Type | Match |
+| Type | Samsvarer med |
 |---------------|--------------------------------------------------|
-| `local` | Match systemets søkedomener |
-| `dhcp` | Match søkedomener fra DHCP |
-| `resolved` | Match søkedomener fra systemd-resolved-lenker |
-| `tailscale` | Match tailnettets søkedomener |
-| `openvpn` | Match søkedomener sendt fra VPN-serveren |
-| `openconnect` | Match søkedomener sendt fra VPN-serveren |
-| `ikev2` | Match split DNS-domener sendt fra VPN-serveren |
+| `local` | Samsvarer med systemets søkedomener |
+| `dhcp` | Samsvarer med søkedomener fra DHCP |
+| `resolved` | Samsvarer med søkedomener fra systemd-resolved-lenker |
+| `tailscale` | Samsvarer med søkedomenene i tailnettet |
+| `openvpn` | Samsvarer med søkedomener som VPN-serveren sender ut |
+| `openconnect` | Samsvarer med søkedomener som VPN-serveren sender ut |
+| `ikev2` | Samsvarer med split DNS-domener som VPN-serveren sender ut |
 | `sstp`  | Samsvarer med søkedomener som VPN-serveren annonserer |
 
 #### source_mac_address
@@ -568,11 +574,11 @@ Match søkedomener for de angitte DNS-serverne.
 
 <Callout type="info">
 
-Støttes bare på Linux, macOS eller i grafiske klienter på Android og macOS. Se [Nabooppslag](/configuration/shared/neighbor/) for oppsett.
+Støttes bare på Linux og macOS eller i grafiske klienter på Android og macOS. Se [Naboppløsning](/configuration/shared/neighbor/) for oppsett.
 
 </Callout>
 
-Match kildeenhetens MAC-adresse.
+Samsvar med MAC-adressen til kildeenheten.
 
 #### source_hostname
 
@@ -580,11 +586,11 @@ Match kildeenhetens MAC-adresse.
 
 <Callout type="info">
 
-Støttes bare på Linux, macOS eller i grafiske klienter på Android og macOS. Se [Nabooppslag](/configuration/shared/neighbor/) for oppsett.
+Støttes bare på Linux og macOS eller i grafiske klienter på Android og macOS. Se [Naboppløsning](/configuration/shared/neighbor/) for oppsett.
 
 </Callout>
 
-Match kildeenhetens vertsnavn fra DHCP-leaser.
+Samsvar med vertsnavnet til kildeenheten fra DHCP-leieavtaler.
 
 #### rule_set
 
@@ -594,7 +600,7 @@ Match [regelsett](/configuration/route/#rule_set).
 
 <Callout type="error" title="Avviklet i sing-box 1.10.0">
 
-`rule_set_ipcidr_match_source` er omdøpt til `rule_set_ip_cidr_match_source` og fjernes i sing-box 1.11.0.
+`rule_set_ipcidr_match_source` har fått nytt navn til `rule_set_ip_cidr_match_source` og fjernes i sing-box 1.11.0.
 
 </Callout>
 
@@ -606,7 +612,7 @@ La `ip_cidr` i regelsett matche kilde-IP.
 
 #### invert
 
-Inverter treffresultatet.
+Inverter samsvarsresultatet.
 
 #### action
 

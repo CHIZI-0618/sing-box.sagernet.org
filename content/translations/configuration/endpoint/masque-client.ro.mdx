@@ -6,7 +6,7 @@ title: Client MASQUE
 
 Punctul final `masque-client` este un client de proxy IP prin HTTP ([RFC 9484](https://datatracker.ietf.org/doc/html/rfc9484), CONNECT-IP).
 
-## Structură
+### Structură
 
 ```json
 {
@@ -24,7 +24,7 @@ Punctul final `masque-client` este un client de proxy IP prin HTTP ([RFC 9484](h
   "disable_version_fallback": false,
   "connection_rotation_interval": "",
   "http2_connect_mode": "extended",
-  "capsule_include_context_id": true,
+  "disable_capsule_context_id": false,
   "tls": {},
   "address": [],
   "advertise_routes": [],
@@ -41,49 +41,49 @@ Punctul final `masque-client` este un client de proxy IP prin HTTP ([RFC 9484](h
 
 <Callout type="info">
 
-Puteți omite marcajul de tablou JSON [] când conținutul are un singur element
+Puteți omite eticheta de matrice JSON [] atunci când conținutul are un singur element
 
 </Callout>
 
-## Câmpuri
+### Câmpuri
 
-### server
+#### server
 
 **Obligatoriu**
 
 Adresa serverului.
 
-### server_port
+#### server_port
 
 **Obligatoriu**
 
 Portul serverului.
 
-### username
+#### username
 
 Numele de utilizator pentru autorizarea Basic.
 
-### password
+#### password
 
 Parola pentru autorizarea Basic.
 
-### protocol
+#### protocol
 
 Tokenul de protocol trimis în antetul HTTP/1.1 `Upgrade` sau în pseudo-antetul `:protocol` al Extended CONNECT pentru HTTP/2 și HTTP/3.
 
-Implicit `connect-ip`.
+Implicit se folosește `connect-ip`.
 
-### path
+#### path
 
 Calea șablonului URI a resursei de proxy IP; poate conține variabilele `target` și `ipproto`.
 
 Implicit se folosește `/.well-known/masque/ip/{target}/{ipproto}/`.
 
-### headers
+#### headers
 
 Antete suplimentare ale cererii HTTP.
 
-### version
+#### version
 
 Versiunea HTTP.
 
@@ -93,44 +93,38 @@ Implicit se folosește `3`.
 
 Când este `2`, [câmpurile QUIC](#quic-fields) sunt înlocuite de [câmpurile HTTP2](#http2-fields).
 
-### disable_version_fallback
+#### disable_version_fallback
 
 Dezactivează revenirea automată la o versiune HTTP inferioară.
 
-### connection_rotation_interval
+#### connection_rotation_interval
 
 Consultați [Client HTTP](/configuration/shared/http-client/#connection_rotation_interval) pentru rotația conexiunilor HTTP/2 și HTTP/3.
 
-### http2_connect_mode
+#### http2_connect_mode
 
 Selectează formatul cererii CONNECT pentru HTTP/2, inclusiv la revenirea de la HTTP/3.
 
 - `extended` (implicit) folosește Extended CONNECT cu [protocol](#protocol) și [path](#path).
-- `plain` trimite o cerere CONNECT obișnuită către gazdă și port. Omite `:protocol`, `:scheme` și `:path` și nu adaugă antetul `Capsule-Protocol`.
-  Folosiți [headers](#headers) pentru orice antete cerute de server.
+- `plain` folosește o cerere CONNECT obișnuită.
 
-### capsule_include_context_id
+#### disable_capsule_context_id
 
-Include Context ID 0 înaintea fiecărui pachet IP din capsulele DATAGRAM. Activat implicit.
+Nu include Context ID în capsulele DATAGRAM.
 
-Dezactivați această opțiune pentru serverele care trimit și primesc pachete IP brute în capsule DATAGRAM.
-Datagramele HTTP/3 native includ întotdeauna Context ID.
+#### tls
 
-### tls
-
-Configurația TLS, consultați [TLS](/configuration/shared/tls/#outbound).
+Configurare TLS, consultați [TLS](/configuration/shared/tls/#outbound).
 
 Necesar pentru HTTP/3.
 
-### address
+#### address
 
-Adrese locale statice ale tunelului în notație CIDR, de exemplu `192.0.2.2/32` și `2001:db8::2/128`.
+Lista prefixelor IP de atribuit interfeței.
 
-Dacă este gol, clientul solicită adrese de la server.
-Când sunt configurate, clientul folosește aceste adrese la fiecare conexiune și ignoră atribuirile de adrese de la server.
-Clientul acceptă pachetele destinate acestor prefixe pe lângă [advertise_routes](#advertise_routes).
+Dacă este gol, se solicită de la server.
 
-### advertise_routes
+#### advertise_routes
 
 Listă de prefixe IP de anunțat serverului.
 
@@ -138,7 +132,7 @@ Serverul direcționează traficul pentru prefixele acceptate în acest punct fin
 
 Serverele sing-box acceptă numai prefixele permise de [users.allowed_routes](/configuration/endpoint/masque-server/#usersallowed_routes).
 
-### system
+#### system
 
 Folosește interfața de sistem.
 
@@ -146,38 +140,38 @@ Necesită privilegii și nu poate intra în conflict cu interfețele de sistem e
 
 Dacă este dezactivat, sing-box folosește stiva de rețea internă.
 
-### name
+#### name
 
 Nume personalizat pentru interfața de sistem.
 
 Implicit se folosește un nume de interfață `masque` generat automat.
 
-### mtu
+#### mtu
 
 MTU-ul tunelului.
 
 Implicit se folosește `1280`.
 
-### on_demand
+#### on_demand
 
 Permite deconectarea punctului final atunci când este necesar.
 
-## Câmpuri HTTP2 [#http2-fields]
+### Câmpuri HTTP2 [#http2-fields]
 
 Când `version` este `2`.
 
 Consultați [Câmpuri HTTP2](/configuration/shared/http2/) pentru detalii.
 
-## Câmpuri QUIC [#quic-fields]
+### Câmpuri QUIC [#quic-fields]
 
 Când `version` este `3` (implicit).
 
 Consultați [Câmpuri QUIC](/configuration/shared/quic/) pentru detalii.
 
-## Câmpuri UDP NAT [#udp-nat-fields]
+### Câmpuri UDP NAT [#udp-nat-fields]
 
 Consultați [Câmpuri UDP NAT](/configuration/shared/udp-nat/) pentru detalii.
 
-## Câmpuri de conectare
+### Câmpuri de conectare
 
 Consultați [Câmpuri de conectare](/configuration/shared/dial/) pentru detalii.

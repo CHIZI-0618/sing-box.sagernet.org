@@ -6,7 +6,7 @@ title: Máy chủ SSTP
 
 Điểm cuối `sstp-server` là máy chủ [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/).
 
-## Cấu trúc [#structure]
+### Cấu trúc [#structure]
 
 ```json
 {
@@ -46,15 +46,15 @@ title: Máy chủ SSTP
 }
 ```
 
-## Trường Listen [#listen-fields]
+### Trường Listen [#listen-fields]
 
 Xem [Trường Listen](/configuration/shared/listen/) để biết chi tiết.
 
 `listen_port` là cổng TCP cho SSTP, mặc định là `443`.
 
-## Các trường [#fields]
+### Các trường [#fields]
 
-### tls
+#### tls
 
 **Bắt buộc**
 
@@ -62,68 +62,82 @@ Cấu hình TLS, xem [TLS](/configuration/shared/tls/#inbound).
 
 EAP-TLS và PEAP sử dụng cùng chứng chỉ máy chủ với SSTP.
 
-### address
+#### address
 
 **Bắt buộc**
 
-Các địa chỉ đường hầm kèm độ dài tiền tố. Máy chủ sử dụng từng địa chỉ được chỉ định và cấp địa chỉ cho ứng dụng khách từ phần còn lại của tiền tố.
+Danh sách các tiền tố IP của mạng đường hầm.
 
-### users
+Địa chỉ của tiền tố được chính máy chủ sử dụng, các địa chỉ khác trong tiền tố được cấp cho ứng dụng khách.
+
+#### users
 
 Tên người dùng và mật khẩu cho xác thực PPP. Tên người dùng đã xác thực có thể được dùng trong quy tắc định tuyến [auth_user](/configuration/route/rule/#auth_user).
 
-### users.address
+#### users.address
 
 Danh sách các tiền tố IP trong [address](#address) được dành riêng cho người dùng.
 
-### auth_methods
+#### auth_methods
 
 [Các phương thức xác thực PPP](/configuration/endpoint/sstp-client/#auth_methods) theo thứ tự ưu tiên.
 
 Cấu hình [users](#users) hoặc [eap_tls](#eap_tls) để yêu cầu xác thực PPP.
 
-### eap_tls
+#### eap_tls
 
-#### client_certificate, client_certificate_path
+Chấp nhận ứng dụng khách xác thực bằng EAP-TLS.
 
-Các chứng chỉ CA đáng tin cậy cho xác thực ứng dụng khách EAP-TLS, ở định dạng PEM hoặc đường dẫn đến các tệp PEM.
+Bắt buộc phải có `eap_tls.client_certificate` hoặc `eap_tls.client_certificate_path`.
 
-Bắt buộc khi đặt `eap_tls`.
+#### eap_tls.client_certificate
 
-### mppe
+Mảng dòng chứng chỉ CA đáng tin cậy để xác minh chứng chỉ ứng dụng khách, ở định dạng PEM.
+
+#### eap_tls.client_certificate_path
+
+Danh sách đường dẫn đến các chứng chỉ CA đáng tin cậy để xác minh chứng chỉ ứng dụng khách, ở định dạng PEM.
+
+#### mppe
 
 Yêu cầu Microsoft Point-to-Point Encryption (MPPE) trong quá trình thương lượng PPP.
 
-### advertise_routes
+#### advertise_routes
 
-Danh sách các tiền tố IP để quảng bá tới ứng dụng khách thông qua tuyến tĩnh không phân lớp DHCPv4 và IPv6 Router Advertisement.
+Danh sách các tiền tố IP để quảng bá tới ứng dụng khách.
 
-### dns
+#### dns
 
-Các địa chỉ máy chủ DNS để quảng bá tới ứng dụng khách.
+Các địa chỉ máy chủ DNS đẩy xuống cho ứng dụng khách.
 
-### search_domains
+#### search_domains
 
-Các tên miền tìm kiếm DNS để quảng bá tới ứng dụng khách.
+Các tên miền tìm kiếm DNS đẩy xuống cho ứng dụng khách.
 
-### wins
+#### wins
 
-Các địa chỉ IPv4 của máy chủ Windows Internet Name Service (WINS) để quảng bá tới ứng dụng khách.
+Các địa chỉ IPv4 của máy chủ Windows Internet Name Service (WINS) đẩy xuống cho ứng dụng khách.
 
-### system
+#### system
 
 Sử dụng giao diện hệ thống.
 
-Yêu cầu quyền nâng cao.
+Yêu cầu quyền nâng cao và không thể xung đột với các giao diện hệ thống hiện có.
 
-### name
+Nếu tắt, sing-box sử dụng ngăn xếp mạng nội bộ.
+
+#### name
 
 Tên giao diện tùy chỉnh cho giao diện hệ thống.
 
-### mtu
+Mặc định sử dụng tên giao diện `sstp` được tạo tự động.
 
-Kích thước payload PPP tối đa tính bằng byte.
+#### mtu
 
-## Trường UDP NAT [#udp-nat-fields]
+MTU của đường hầm.
+
+Mặc định sử dụng `1500`.
+
+### Trường UDP NAT [#udp-nat-fields]
 
 Xem [Trường UDP NAT](/configuration/shared/udp-nat/) để biết chi tiết.

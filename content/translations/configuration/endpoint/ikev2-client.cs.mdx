@@ -6,7 +6,7 @@ title: Klient IKEv2
 
 Koncový bod `ikev2-client` je klient IKEv2/IPsec ([RFC 7296](https://datatracker.ietf.org/doc/html/rfc7296)).
 
-## Struktura [#structure]
+### Struktura [#structure]
 
 ```json
 {
@@ -56,45 +56,51 @@ Koncový bod `ikev2-client` je klient IKEv2/IPsec ([RFC 7296](https://datatracke
 }
 ```
 
-## Pole [#fields]
+### Pole [#fields]
 
-### server
+#### server
 
 **Povinné**
 
 Adresa serveru.
 
-### server_port
+#### server_port
 
-Počáteční port pro zvolený přenos. Výchozí hodnota je `500` pro `udp` a `4500` pro `udp_encapsulation` a `tcp`.
+Port serveru.
 
-### transport
+Ve výchozím stavu se používá `500`, nebo `4500`, pokud má `transport` hodnotu `udp_encapsulation` nebo `tcp`.
+
+#### transport
 
 | Hodnota | Chování |
 |---|---|
-| `udp` | Začne na `server_port`, poté přepne na `nat_traversal_port` ([RFC 3948](https://datatracker.ietf.org/doc/html/rfc3948)). |
+| `udp` | Začne na `server_port`, poté přepne na `nat_traversal_port`. |
 | `udp_encapsulation` | Použije zapouzdření UDP na `server_port` od první zprávy. |
-| `tcp` | Použije zapouzdření TCP na `server_port` ([RFC 9329](https://datatracker.ietf.org/doc/html/rfc9329)). |
+| `tcp` | Použije zapouzdření TCP na `server_port`. |
 
-Výchozí hodnota je `udp`.
+Ve výchozím stavu se používá `udp`.
 
-### nat_traversal_port
+#### nat_traversal_port
 
-UDP port pro průchod přes NAT (NAT traversal). Dostupné pouze u `udp`. Výchozí hodnota je `4500`.
+UDP port pro průchod přes NAT.
 
-Pokud je nastaven stejný port jako `server_port`, zapouzdření UDP začne od první zprávy.
+Dostupné pouze tehdy, když má `transport` hodnotu `udp`.
 
-### tcp_fallback
+Ve výchozím stavu se používá `4500`.
+
+#### tcp_fallback
 
 Opakuje pokus přes TCP, pokud přenos `udp` nebo `udp_encapsulation` selže během navazování spojení.
 
 Ve výchozím stavu je zakázáno.
 
-### tcp_fallback_port
+#### tcp_fallback_port
 
-TCP port použitý při povoleném `tcp_fallback`. Výchozí hodnota je `4500`.
+TCP port použitý při povoleném `tcp_fallback`.
 
-### local_id
+Ve výchozím stavu se používá `4500`.
+
+#### local_id
 
 Identita IKE klienta.
 
@@ -109,19 +115,17 @@ Identita IKE klienta.
 
 Rozlišující název se zapisuje v pořadí subjektu certifikátu tak, jak jej vypisuje `openssl x509 -subject`, například `dn:C=US, O=Example, CN=client`.
 
-Výchozí hodnotou je identita certifikátu při ověřování certifikátem, identita EAP pro EAP-TLS, `username` pro EAP-MSCHAPv2 a náhodné ID klíče pro předsdílený klíč.
+Ve výchozím stavu se identita vybírá automaticky.
 
-Při ověřování certifikátem se musí shodovat s certifikátem.
-
-### remote_id
+#### remote_id
 
 Identita IKE serveru ve stejném formátu jako `local_id`.
 
-Pokud je nastavena, server se musí ověřit touto identitou.
+Pokud je nastavena, server se musí ověřit touto identitou nebo certifikátem, který je pro ni platný.
 
 Ve výchozím stavu musí být certifikát serveru platný pro `server`.
 
-### certificate
+#### certificate
 
 Pole řádků důvěryhodných certifikátů CA pro ověření certifikátu serveru ve formátu PEM.
 
@@ -129,11 +133,11 @@ Pokud je prázdné, použijí se důvěryhodné certifikáty CA nakonfigurované
 
 Při použití předsdíleného klíče se certifikát serveru neověřuje.
 
-### certificate_path
+#### certificate_path
 
 Cesta k důvěryhodným certifikátům CA pro ověření certifikátu serveru ve formátu PEM.
 
-### pre_shared_key
+#### pre_shared_key
 
 Ověření pomocí předsdíleného klíče (pre-shared key).
 
@@ -141,142 +145,143 @@ Server je ověřován stejným klíčem.
 
 Musí být nastaveno právě jedno z polí `pre_shared_key`, `username`, `client_certificate` nebo `client_certificate_path` a `eap_tls`.
 
-### username
+#### username
 
 Uživatelské jméno EAP-MSCHAPv2.
 
-### password
+#### password
 
 Heslo EAP-MSCHAPv2.
 
-### client_certificate
+#### client_certificate
 
 Pole řádků řetězce klientského certifikátu pro ověření certifikátem IKEv2 ve formátu PEM.
 
-### client_certificate_path
+#### client_certificate_path
 
 Cesta k řetězci klientského certifikátu pro ověření certifikátem IKEv2 ve formátu PEM.
 
-### client_key
+#### client_key
 
 Pole řádků soukromého klíče klienta pro ověření certifikátem IKEv2 ve formátu PEM.
 
-### client_key_path
+#### client_key_path
 
 Cesta k soukromému klíči klienta pro ověření certifikátem IKEv2 ve formátu PEM.
 
-### eap_tls
+#### eap_tls
 
 Ověření pomocí EAP-TLS.
 
 V rámci `eap_tls` nastavte buď `client_certificate`, nebo `client_certificate_path` a buď `client_key`, nebo `client_key_path`.
 
-#### identity
+#### eap_tls.identity
 
 Identita EAP.
 
 Ve výchozím stavu se použije identita klientského certifikátu.
 
-#### server_name
+#### eap_tls.server_name
 
 Název serveru pro ověření vnitřního TLS certifikátu serveru.
 
 Ve výchozím stavu se použije `remote_id` nebo `server`.
 
-#### certificate
+#### eap_tls.certificate
 
 Pole řádků důvěryhodných certifikátů CA pro ověření vnitřního TLS certifikátu serveru ve formátu PEM.
 
 Ve výchozím stavu se použijí vnější důvěryhodné certifikáty CA.
 
-#### certificate_path
+#### eap_tls.certificate_path
 
 Cesta k důvěryhodným certifikátům CA pro ověření vnitřního TLS certifikátu serveru ve formátu PEM.
 
-#### client_certificate
+#### eap_tls.client_certificate
 
-Pole řádků řetězce klientského certifikátu ve formátu PEM.
+Pole řádků řetězu certifikátů klienta ve formátu PEM.
 
-#### client_certificate_path
+#### eap_tls.client_certificate_path
 
-Cesta k řetězci klientského certifikátu ve formátu PEM.
+Cesta k řetězu certifikátů klienta ve formátu PEM.
 
-#### client_key
+#### eap_tls.client_key
 
 Pole řádků soukromého klíče klienta ve formátu PEM.
 
-#### client_key_path
+#### eap_tls.client_key_path
 
 Cesta k soukromému klíči klienta ve formátu PEM.
 
-### ike_proposals
+#### ike_proposals
 
 Návrhy IKE SA ve formátu strongSwan.
 
 Pro starší protějšky podporují návrhy IKE a ESP algoritmy `sha1` a `modp1024`. Návrhy IKE podporují také `prfsha1`. Tyto algoritmy jsou ve výchozím stavu zakázány.
 
-Vzájemně se vylučuje s `post_quantum`.
+Koliduje s `post_quantum`.
 
-### esp_proposals
+#### esp_proposals
 
 Návrhy ESP (Child SA) ve formátu strongSwan. Metody výměny klíčů v těchto návrzích se uplatní při obnově klíčů Child SA.
 
-### post_quantum
+#### post_quantum
 
-Použije ML-KEM jako dodatečnou výměnu klíčů pro IKE SA ([RFC 9370](https://datatracker.ietf.org/doc/html/rfc9370)).
+Použije ML-KEM jako dodatečnou výměnu klíčů pro IKE SA.
 
 | Hodnota | Chování |
 |---|---|
 | `preferred` | Upřednostňuje hybridní výměnu klíčů a povoluje klasickou výměnu klíčů. |
 | `required` | Vyžaduje hybridní výměnu klíčů. |
 
-Ve výchozím stavu je zakázáno. Toto nastavení nemění návrhy ESP.
+Ve výchozím stavu je zakázáno.
 
-### dpd_interval
+#### dpd_interval
 
-Interval nečinnosti před ověřením dostupnosti protějšku. Výchozí hodnota je `2m`.
+Interval nečinnosti před ověřením dostupnosti protějšku.
 
-### ike_lifetime
+Ve výchozím stavu se používá `2m`.
 
-Maximální doba životnosti IKE SA. Výchozí hodnota je `4h`.
+#### ike_lifetime
 
-### child_lifetime
+Maximální doba životnosti IKE SA.
 
-Maximální doba životnosti Child SA. Výchozí hodnota je `2h`.
+Ve výchozím stavu se používá `4h`.
 
-### system
+#### child_lifetime
+
+Maximální doba životnosti Child SA.
+
+Ve výchozím stavu se používá `2h`.
+
+#### system
 
 Použije systémové rozhraní.
 
 Vyžaduje oprávnění a nesmí kolidovat s existujícími systémovými rozhraními.
 
-Koncový bod nakonfiguruje adresy rozhraní a MTU, ale neinstaluje
-trasy ani nastavení DNS operačního systému.
-
 Pokud je zakázáno, sing-box používá interní síťový zásobník.
 
-### name
+#### name
 
 Vlastní název rozhraní pro systémové rozhraní.
 
 Ve výchozím stavu se používá automaticky vygenerovaný název rozhraní `ikev2`.
 
-### mtu
+#### mtu
 
 MTU tunelu.
 
-Pokud je nastaveno, použije se i tehdy, když jej 1500bajtová cesta neunese (například na linkách s jumbo rámci), a sníží se až při detekci menšího MTU cesty.
+Ve výchozím stavu se použije největší MTU, které se vejde do 1500bajtové cesty.
 
-Ve výchozím stavu se použije největší MTU, které se vejde do 1500bajtové cesty, a sníží se při detekci menšího MTU cesty.
-
-### on_demand
+#### on_demand
 
 Umožňuje v případě potřeby koncový bod odpojit.
 
-## Pole UDP NAT [#udp-nat-fields]
+### Pole UDP NAT [#udp-nat-fields]
 
 Podrobnosti viz [Pole UDP NAT](/configuration/shared/udp-nat/).
 
-## Pole vytáčení [#dial-fields]
+### Pole vytáčení [#dial-fields]
 
 Podrobnosti viz [Pole vytáčení](/configuration/shared/dial/).

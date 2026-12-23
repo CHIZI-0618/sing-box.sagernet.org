@@ -6,7 +6,7 @@ title: เซิร์ฟเวอร์ IKEv2
 
 ปลายทาง `ikev2-server` คือเซิร์ฟเวอร์ IKEv2/IPsec ([RFC 7296](https://datatracker.ietf.org/doc/html/rfc7296))
 
-## โครงสร้าง [#structure]
+### โครงสร้าง [#structure]
 
 ```json
 {
@@ -56,7 +56,7 @@ title: เซิร์ฟเวอร์ IKEv2
 }
 ```
 
-## ฟิลด์ Listen [#listen-fields]
+### ฟิลด์ Listen [#listen-fields]
 
 ดูรายละเอียดที่[ฟิลด์ Listen](/configuration/shared/listen/) ทั้งนี้ `udp_timeout` เป็นส่วนหนึ่งของ[ฟิลด์ UDP NAT](#udp-nat-fields) ด้านล่าง
 
@@ -75,55 +75,49 @@ Set-VpnConnectionIPsecConfiguration -ConnectionName <name> -AuthenticationTransf
 
 </Callout>
 
-## ฟิลด์ [#fields]
+### ฟิลด์ [#fields]
 
-### nat_traversal_port
+#### nat_traversal_port
 
-พอร์ต UDP สำหรับการข้าม NAT ([RFC 3948](https://datatracker.ietf.org/doc/html/rfc3948))
+พอร์ต UDP สำหรับการข้าม NAT
 
 ค่าเริ่มต้นคือ `4500`
 
 หากเท่ากับ `listen_port` จะใช้เฉพาะพอร์ตนั้น และไคลเอนต์ต้องใช้เฟรมการข้าม NAT ตั้งแต่ข้อความแรก
 
-### tcp_encapsulation
+#### tcp_encapsulation
 
-ยอมรับการเชื่อมต่อผ่าน TCP ด้วย ([RFC 9329](https://datatracker.ietf.org/doc/html/rfc9329))
+ยอมรับการเชื่อมต่อผ่าน TCP ด้วย
 
-### tcp_port
+#### tcp_port
 
 พอร์ต TCP สำหรับ `tcp_encapsulation`
 
 ค่าเริ่มต้นคือ `4500`
 
-### local_id
+#### local_id
 
 ตัวตน IKE ของเซิร์ฟเวอร์ ดูรูปแบบได้จาก [local_id](/configuration/endpoint/ikev2-client/#local_id) ของไคลเอนต์ IKEv2
 
-ค่าเริ่มต้นจะใช้ตัวตนในใบรับรอง
+ค่าเริ่มต้นจะเลือกตัวตนโดยอัตโนมัติ
 
-หากไม่มีใบรับรอง ค่าเริ่มต้นจะใช้ที่อยู่ท้องถิ่นที่ไคลเอนต์เชื่อมต่อเข้ามา
-
-หากมีใบรับรอง ค่านี้ต้องตรงกับใบรับรอง
-
-ไคลเอนต์ที่ระบุตัวตนระยะไกลต้องใช้ค่านี้
-
-### certificate
+#### certificate
 
 อาร์เรย์บรรทัดห่วงโซ่ใบรับรองเซิร์ฟเวอร์ในรูปแบบ PEM
 
-### certificate_path
+#### certificate_path
 
-เส้นทางไปยังห่วงโซ่ใบรับรองเซิร์ฟเวอร์ในรูปแบบ PEM
+พาธไปยังห่วงโซ่ใบรับรองเซิร์ฟเวอร์ในรูปแบบ PEM
 
-### key
+#### key
 
 อาร์เรย์บรรทัดคีย์ส่วนตัวของเซิร์ฟเวอร์ในรูปแบบ PEM
 
-### key_path
+#### key_path
 
 เส้นทางไปยังคีย์ส่วนตัวของเซิร์ฟเวอร์ในรูปแบบ PEM
 
-### certificate_provider
+#### certificate_provider
 
 สตริงหรืออ็อบเจกต์
 
@@ -133,27 +127,23 @@ Set-VpnConnectionIPsecConfiguration -ConnectionName <name> -AuthenticationTransf
 
 ขัดแย้งกับ `certificate`, `certificate_path`, `key` และ `key_path`
 
-ใบรับรองจะถูกร้องขอโดยใช้ตัวตนชื่อโดเมนที่ไคลเอนต์ร้องขอ (`remote_id` ของไคลเอนต์) เป็นชื่อเซิร์ฟเวอร์
-เมื่อไคลเอนต์ไม่ได้ร้องขอตัวตนหรือร้องขอตัวตนที่ไม่ใช่โดเมน ชื่อเซิร์ฟเวอร์จะว่างเปล่า
-ดังนั้นผู้ให้บริการต้องให้บริการใบรับรองได้โดยไม่ต้องมีชื่อเซิร์ฟเวอร์ เช่น [default_server_name](/configuration/shared/certificate-provider/acme/#default_server_name) ของผู้ให้บริการ ACME
-
-### pre_shared_key
+#### pre_shared_key
 
 ยอมรับไคลเอนต์ที่ยืนยันตัวตนด้วยคีย์ที่ใช้ร่วมกันล่วงหน้านี้
 
 ต้องตั้งค่าอย่างน้อยหนึ่งรายการจาก `pre_shared_key`, `users`, `client_certificate` หรือ `client_certificate_path` และ `eap_tls`
 
-### users
+#### users
 
 ยอมรับผู้ใช้ EAP-MSCHAPv2
 
 จำเป็นต้องมีใบรับรองเซิร์ฟเวอร์
 
-### users.address
+#### users.address
 
 รายการ IP prefix ภายใน [address](#address) ที่สงวนไว้สำหรับผู้ใช้
 
-### client_certificate
+#### client_certificate
 
 อาร์เรย์บรรทัดใบรับรอง CA ที่เชื่อถือได้สำหรับตรวจสอบใบรับรองไคลเอนต์ในรูปแบบ PEM
 
@@ -161,11 +151,11 @@ Set-VpnConnectionIPsecConfiguration -ConnectionName <name> -AuthenticationTransf
 
 จำเป็นต้องมีใบรับรองเซิร์ฟเวอร์
 
-### client_certificate_path
+#### client_certificate_path
 
 เส้นทางไปยังใบรับรอง CA ที่เชื่อถือได้สำหรับตรวจสอบใบรับรองไคลเอนต์ในรูปแบบ PEM
 
-### eap_tls
+#### eap_tls
 
 ยอมรับไคลเอนต์ที่ยืนยันตัวตนด้วย EAP-TLS
 
@@ -173,50 +163,56 @@ Set-VpnConnectionIPsecConfiguration -ConnectionName <name> -AuthenticationTransf
 
 ในการตรวจสอบใบรับรองไคลเอนต์ EAP-TLS ให้ตั้งค่าอย่างใดอย่างหนึ่งระหว่าง `eap_tls.client_certificate` หรือ `eap_tls.client_certificate_path`
 
-#### client_certificate
+#### eap_tls.client_certificate
 
 อาร์เรย์บรรทัดใบรับรอง CA ที่เชื่อถือได้สำหรับตรวจสอบใบรับรองไคลเอนต์ในรูปแบบ PEM
 
-#### client_certificate_path
+#### eap_tls.client_certificate_path
 
 เส้นทางไปยังใบรับรอง CA ที่เชื่อถือได้สำหรับตรวจสอบใบรับรองไคลเอนต์ในรูปแบบ PEM
 
-### ike_proposals
+#### ike_proposals
 
 ข้อเสนอ IKE SA ในรูปแบบ strongSwan
 
 สำหรับเพียร์รุ่นเก่า ข้อเสนอ IKE และ ESP รองรับ `sha1` และ `modp1024` และข้อเสนอ IKE ยังรองรับ `prfsha1` ด้วย อัลกอริทึมเหล่านี้ปิดใช้งานเป็นค่าเริ่มต้น
 
-ใช้ร่วมกับ `post_quantum` ไม่ได้
+ขัดแย้งกับ `post_quantum`
 
-### esp_proposals
+#### esp_proposals
 
 ข้อเสนอ ESP (Child SA) ในรูปแบบ strongSwan วิธีการแลกเปลี่ยนคีย์ในข้อเสนอเหล่านี้จะมีผลเมื่อเปลี่ยนคีย์ใหม่ให้ Child SA
 
-### post_quantum
+#### post_quantum
 
-ใช้ ML-KEM เป็นการแลกเปลี่ยนคีย์เพิ่มเติมสำหรับ IKE SA ([RFC 9370](https://datatracker.ietf.org/doc/html/rfc9370))
+ใช้ ML-KEM เป็นการแลกเปลี่ยนคีย์เพิ่มเติมสำหรับ IKE SA
 
 | ค่า | พฤติกรรม |
 |-------------|----------|
 | `preferred` | ใช้การแลกเปลี่ยนคีย์แบบไฮบริดเป็นอันดับแรกและอนุญาตให้ใช้การแลกเปลี่ยนคีย์แบบดั้งเดิมได้ |
 | `required` | บังคับใช้การแลกเปลี่ยนคีย์แบบไฮบริด |
 
-ปิดใช้งานเป็นค่าเริ่มต้น การตั้งค่านี้ไม่เปลี่ยนแปลงข้อเสนอ ESP
+ปิดใช้งานเป็นค่าเริ่มต้น
 
-### dpd_interval
+#### dpd_interval
 
-ช่วงเวลาที่ไม่มีกิจกรรมก่อนตรวจสอบเพียร์ ค่าเริ่มต้นคือ `2m`
+ช่วงเวลาที่ไม่มีกิจกรรมก่อนตรวจสอบเพียร์
 
-### ike_lifetime
+ค่าเริ่มต้นคือ `2m`
 
-อายุการใช้งานสูงสุดของ IKE SA ค่าเริ่มต้นคือ `4h`
+#### ike_lifetime
 
-### child_lifetime
+อายุการใช้งานสูงสุดของ IKE SA
 
-อายุการใช้งานสูงสุดของ Child SA ค่าเริ่มต้นคือ `2h`
+ค่าเริ่มต้นคือ `4h`
 
-### address
+#### child_lifetime
+
+อายุการใช้งานสูงสุดของ Child SA
+
+ค่าเริ่มต้นคือ `2h`
+
+#### address
 
 **จำเป็น**
 
@@ -224,7 +220,7 @@ Set-VpnConnectionIPsecConfiguration -ConnectionName <name> -AuthenticationTransf
 
 ที่อยู่ของคำนำหน้าจะถูกใช้โดยตัวเซิร์ฟเวอร์เอง ส่วนที่อยู่อื่นๆ ในคำนำหน้าจะถูกกำหนดให้ไคลเอนต์
 
-### advertise_routes
+#### advertise_routes
 
 รายการคำนำหน้า IP ที่จะประกาศให้ไคลเอนต์ทราบนอกเหนือจากเครือข่ายอุโมงค์
 
@@ -232,44 +228,38 @@ Set-VpnConnectionIPsecConfiguration -ConnectionName <name> -AuthenticationTransf
 
 ค่าเริ่มต้นจะประกาศที่อยู่ทั้งหมด
 
-### dns
+#### dns
 
 ที่อยู่เซิร์ฟเวอร์ DNS ที่จะส่งต่อไปให้ไคลเอนต์
 
-### split_dns_domains
+#### split_dns_domains
 
-รายการโดเมน split DNS ที่จะส่งต่อไปให้ไคลเอนต์ ([RFC 8598](https://datatracker.ietf.org/doc/html/rfc8598))
+รายการโดเมน split DNS ที่จะส่งต่อไปให้ไคลเอนต์
 
 ชื่อภายใต้โดเมนเหล่านี้จะถูกแปลงด้วยเซิร์ฟเวอร์ DNS ที่ส่งไปให้
 
 จำเป็นต้องตั้งค่า `dns`
 
-### system
+#### system
 
 ใช้อินเทอร์เฟซระบบ
 
 ต้องมีสิทธิ์ผู้ดูแลระบบและต้องไม่ซ้ำกับอินเทอร์เฟซระบบที่มีอยู่แล้ว
 
-ปลายทางจะกำหนดค่าที่อยู่อินเทอร์เฟซและ MTU แต่จะไม่ติดตั้งเส้นทางของระบบปฏิบัติการหรือการตั้งค่า DNS
-
 หากปิดใช้งาน sing-box จะใช้สแต็กเครือข่ายภายใน
 
-### name
+#### name
 
 ชื่ออินเทอร์เฟซแบบกำหนดเองสำหรับอินเทอร์เฟซระบบ
 
 ค่าเริ่มต้นจะใช้ชื่ออินเทอร์เฟซ `ikev2` ที่สร้างขึ้นโดยอัตโนมัติ
 
-### mtu
+#### mtu
 
 ค่า MTU ของอุโมงค์
 
-เมื่อตั้งค่าไว้ ระบบจะใช้ค่านี้แม้ว่าเส้นทางขนาด 1500 ไบต์จะไม่สามารถรองรับได้ (เช่น บนลิงก์ jumbo-frame)
+ค่าเริ่มต้นจะใช้ค่า MTU ที่ใหญ่ที่สุดที่พอดีกับเส้นทางขนาด 1500 ไบต์
 
-โดยค่าเริ่มต้น จะใช้ค่า MTU ที่ใหญ่ที่สุดที่พอดีกับเส้นทางขนาด 1500 ไบต์
-
-ในทั้งสองกรณี เมื่อตรวจพบ path MTU ที่เล็กกว่าสำหรับไคลเอนต์ใด ระบบจะลดค่าลงเฉพาะสำหรับไคลเอนต์นั้นเท่านั้น
-
-## ฟิลด์ UDP NAT [#udp-nat-fields]
+### ฟิลด์ UDP NAT [#udp-nat-fields]
 
 ดูรายละเอียดที่[ฟิลด์ UDP NAT](/configuration/shared/udp-nat/)

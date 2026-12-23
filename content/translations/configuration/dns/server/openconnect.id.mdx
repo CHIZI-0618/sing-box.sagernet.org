@@ -35,15 +35,11 @@ Kueri DNS dikirim ke resolver yang di-push oleh server VPN melalui endpoint Open
 
 #### accept_default_resolvers
 
-Menerima resolver umum yang di-push oleh server VPN untuk kueri yang tidak cocok.
-
-Jika diaktifkan, resolver umum digunakan sebagai default hanya jika server meminta semua DNS melalui terowongan, atau jika server tidak menyediakan aturan atau sufiks split-DNS. Jika tidak, kueri yang tidak cocok mengembalikan `NXDOMAIN`.
+Gunakan server DNS VPN untuk kueri di luar domain pencarian yang diiklankan.
 
 #### accept_search_domain
 
-Jika diaktifkan dan search domain yang di-push tersedia, kueri label tunggal (misalnya, `intranet`) dicoba ulang dengan setiap search domain hingga salah satunya berhasil di-resolve.
-
-Jika setiap ekspansi search domain mengembalikan `NXDOMAIN`, nama asli yang tidak lengkap mengikuti perilaku resolver default normal.
+Coba setiap domain pencarian yang diiklankan secara berurutan saat me-resolve nama label tunggal.
 
 ### Contoh-contoh
 

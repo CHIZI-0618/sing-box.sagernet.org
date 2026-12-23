@@ -6,7 +6,7 @@ title: SSTP 用戶端
 
 `sstp-client` 端點是 [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/) 用戶端。
 
-## 結構
+### 結構
 
 ```json
 {
@@ -44,37 +44,45 @@ title: SSTP 用戶端
 }
 ```
 
-## 欄位
+### 欄位
 
-### server
+#### server
 
 **必填**
 
-SSTP 伺服器地址。
+伺服器地址。
 
-### server_port
+#### server_port
 
-SSTP 伺服器連接埠。
+伺服器連接埠。
 
-### host
+預設使用 `443`。
+
+#### host
 
 HTTP `Host` 標頭。
 
-### tls
+#### tls
 
 **必填**
 
-TLS 設定，請參閱 [TLS](/configuration/shared/tls/#出站)。
+TLS 設定，參閱 [TLS](/configuration/shared/tls/#出站)。
 
-### username, password
+#### username
 
-以密碼為基礎的 PPP 認證憑據。用戶名稱可以包含 Windows 網域。
+以密碼為基礎的 PPP 認證的用戶名稱。
 
-### identity
+可以包含 Windows 網域。
+
+#### password
+
+以密碼為基礎的 PPP 認證的密碼。
+
+#### identity
 
 外層 EAP 身份。
 
-### auth_methods
+#### auth_methods
 
 按偏好順序排列的 PPP 認證方式。
 
@@ -89,52 +97,80 @@ TLS 設定，請參閱 [TLS](/configuration/shared/tls/#出站)。
 | `eap-tls` | EAP-TLS |
 | `peap` | 搭配 EAP-MSCHAPv2 或 EAP-TLS 的 PEAPv0 |
 
-### eap_tls
+#### eap_tls
 
 EAP-TLS 與 PEAP 使用的 TLS 設定。
 
-#### server_name, insecure
+#### eap_tls.server_name
 
-內層 TLS 連線的伺服器名稱與證書驗證設定，請參閱 [TLS](/configuration/shared/tls/#出站)。
+用於驗證內層 TLS 伺服器證書的伺服器名稱。
 
-#### certificate, certificate_path
+預設使用 `tls` 的伺服器名稱。
 
-受信任的 CA 證書，PEM 格式，或 PEM 檔案路徑。
+#### eap_tls.insecure
 
-#### client_certificate, client_certificate_path
+接受任何內層 TLS 伺服器證書。
 
-用戶端證書鏈，PEM 格式，或證書鏈路徑。EAP-TLS 必填。
+#### eap_tls.certificate
 
-#### client_key, client_key_path
+用於驗證內層 TLS 伺服器證書的受信任 CA 證書行陣列，PEM 格式。
 
-用戶端私鑰，PEM 格式，或私鑰路徑。EAP-TLS 必填。
+#### eap_tls.certificate_path
 
-### mppe
+用於驗證內層 TLS 伺服器證書的受信任 CA 證書路徑，PEM 格式。
+
+#### eap_tls.client_certificate
+
+用戶端證書鏈的行陣列，採用 PEM 格式。
+
+EAP-TLS 必填。
+
+#### eap_tls.client_certificate_path
+
+用戶端證書鏈的路徑，採用 PEM 格式。
+
+#### eap_tls.client_key
+
+用戶端私鑰的行陣列，採用 PEM 格式。
+
+EAP-TLS 必填。
+
+#### eap_tls.client_key_path
+
+用戶端私鑰的路徑，採用 PEM 格式。
+
+#### mppe
 
 在 PPP 協商期間要求 Microsoft 點對點加密（MPPE）。
 
-### system
+#### system
 
 使用系統介面。
 
-需要特權。
+需要特權，且不能與現有的系統介面衝突。
 
-### name
+如果停用，sing-box 會使用內部網絡堆疊。
+
+#### name
 
 系統介面的自訂介面名稱。
 
-### mtu
+預設使用自動產生的 `sstp` 介面名稱。
 
-PPP 負載的最大位元組數。
+#### mtu
 
-### on_demand
+隧道 MTU。
+
+預設使用 `1500`。
+
+#### on_demand
 
 允許端點在必要時中斷連線。
 
-## UDP NAT 欄位
+### UDP NAT 欄位
 
 詳情請參閱 [UDP NAT 欄位](/configuration/shared/udp-nat/)。
 
-## 撥號欄位
+### 撥號欄位
 
-詳情請參閱[撥號欄位](/configuration/shared/dial/)。
+參閱[撥號欄位](/configuration/shared/dial/)了解詳情。

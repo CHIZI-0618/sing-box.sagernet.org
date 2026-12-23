@@ -6,7 +6,7 @@ title: MASQUE клиенті
 
 `masque-client` соңғы нүктесі – HTTP арқылы IP проксилеу ([RFC 9484](https://datatracker.ietf.org/doc/html/rfc9484), CONNECT-IP) клиенті.
 
-## Құрылым [#structure]
+### Құрылым [#structure]
 
 ```json
 {
@@ -24,7 +24,7 @@ title: MASQUE клиенті
   "disable_version_fallback": false,
   "connection_rotation_interval": "",
   "http2_connect_mode": "extended",
-  "capsule_include_context_id": true,
+  "disable_capsule_context_id": false,
   "tls": {},
   "address": [],
   "advertise_routes": [],
@@ -45,45 +45,45 @@ title: MASQUE клиенті
 
 </Callout>
 
-## Өрістер [#fields]
+### Өрістер [#fields]
 
-### server
+#### server
 
 **Міндетті**
 
 Сервер мекенжайы.
 
-### server_port
+#### server_port
 
 **Міндетті**
 
 Сервер порты.
 
-### username
+#### username
 
 Basic авторизациясының пайдаланушы аты.
 
-### password
+#### password
 
 Basic авторизациясының құпиясөзі.
 
-### protocol
+#### protocol
 
 HTTP/1.1 `Upgrade` тақырыбында немесе HTTP/2 және HTTP/3 Extended CONNECT `:protocol` жалған тақырыбында жіберілетін хаттама токені.
 
-Әдепкі мәні – `connect-ip`.
+Әдепкі бойынша `connect-ip` қолданылады.
 
-### path
+#### path
 
 IP проксилеу ресурсының URI үлгісі жолы; құрамында `target` және `ipproto` айнымалылары болуы мүмкін.
 
 Әдепкі бойынша `/.well-known/masque/ip/{target}/{ipproto}/` қолданылады.
 
-### headers
+#### headers
 
 HTTP сұрауының қосымша тақырыптары.
 
-### version
+#### version
 
 HTTP нұсқасы.
 
@@ -93,44 +93,38 @@ HTTP нұсқасы.
 
 `2` болса, [QUIC өрістерінің](#quic-fields) орнына [HTTP2 өрістері](#http2-fields) қолданылады.
 
-### disable_version_fallback
+#### disable_version_fallback
 
-Төменгі HTTP нұсқасына автоматты түрде қайта ауысуды өшіру.
+Төменірек HTTP нұсқасына автоматты түрде оралуды өшіру.
 
-### connection_rotation_interval
+#### connection_rotation_interval
 
 HTTP/2 және HTTP/3 қосылымдарын ротациялау туралы: [HTTP клиенті](/configuration/shared/http-client/#connection_rotation_interval).
 
-### http2_connect_mode
+#### http2_connect_mode
 
 HTTP/2 үшін, соның ішінде HTTP/3-тен қайта ауысқанда, CONNECT сұрауының пішімін таңдайды.
 
 - `extended` (әдепкі) [protocol](#protocol) және [path](#path) бар Extended CONNECT пайдаланады.
-- `plain` хост пен портқа кәдімгі CONNECT сұрауын жібереді. Ол `:protocol`, `:scheme` және `:path` жібермейді және `Capsule-Protocol` тақырыбын қоспайды.
-  Сервер талап ететін тақырыптар үшін [headers](#headers) өрісін пайдаланыңыз.
+- `plain` кәдімгі CONNECT сұрауын пайдаланады.
 
-### capsule_include_context_id
+#### disable_capsule_context_id
 
-DATAGRAM капсулаларында әр IP пакетінің алдына Context ID 0 қосу. Әдепкі бойынша қосулы.
+DATAGRAM капсулаларына Context ID қоспау.
 
-DATAGRAM капсулаларында өңделмеген IP пакеттерін жіберетін және қабылдайтын серверлер үшін бұл параметрді өшіріңіз.
-Жергілікті HTTP/3 датаграммаларында әрқашан Context ID болады.
+#### tls
 
-### tls
-
-TLS конфигурациясы, қараңыз: [TLS](/configuration/shared/tls/#outbound).
+TLS конфигурациясы; қараңыз: [TLS](/configuration/shared/tls/#outbound).
 
 HTTP/3 үшін міндетті.
 
-### address
+#### address
 
-CIDR жазуындағы статикалық жергілікті туннель мекенжайлары, мысалы `192.0.2.2/32` және `2001:db8::2/128`.
+Интерфейске тағайындалатын IP префикстерінің тізімі.
 
-Бос болса, клиент мекенжайларды серверден сұрайды.
-Бапталса, клиент бұл мекенжайларды әр қосылымда пайдаланады және сервердің мекенжай тағайындауларын елемейді.
-Клиент [advertise_routes](#advertise_routes) өрісімен қатар осы префикстерге бағытталған пакеттерді де қабылдайды.
+Бос болса, серверден сұралады.
 
-### advertise_routes
+#### advertise_routes
 
 Серверге жарияланатын IP префикстерінің тізімі.
 
@@ -138,46 +132,46 @@ CIDR жазуындағы статикалық жергілікті туннел
 
 sing-box серверлері тек [users.allowed_routes](/configuration/endpoint/masque-server/#usersallowed_routes) рұқсат еткен префикстерді қабылдайды.
 
-### system
+#### system
 
 Жүйелік интерфейсті пайдалану.
 
 Артықшылықтарды қажет етеді және бар жүйелік интерфейстермен қайшы келмеуі керек.
 
-Өшірілсе, sing-box ішкі желі стегін пайдаланады.
+Өшірулі болса, sing-box ішкі желілік стекті пайдаланады.
 
-### name
+#### name
 
 Жүйелік интерфейстің теңшелетін атауы.
 
 Әдепкі бойынша автоматты түрде жасалған `masque` интерфейс атауы қолданылады.
 
-### mtu
+#### mtu
 
 Туннель MTU мәні.
 
 Әдепкі бойынша `1280` қолданылады.
 
-### on_demand
+#### on_demand
 
-Қажет болғанда соңғы нүктенің байланысын үзуге рұқсат беру.
+Қажет болғанда соңғы нүкте байланысын үзуге рұқсат беру.
 
-## HTTP2 өрістері [#http2-fields]
+### HTTP2 өрістері [#http2-fields]
 
 `version` мәні `2` болғанда.
 
 Толығырақ: [HTTP2 өрістері](/configuration/shared/http2/).
 
-## QUIC өрістері [#quic-fields]
+### QUIC өрістері [#quic-fields]
 
 `version` мәні `3` (әдепкі) болғанда.
 
 Толығырақ: [QUIC өрістері](/configuration/shared/quic/).
 
-## UDP NAT өрістері [#udp-nat-fields]
+### UDP NAT өрістері [#udp-nat-fields]
 
 Толығырақ: [UDP NAT өрістері](/configuration/shared/udp-nat/).
 
-## Dial өрістері [#dial-fields]
+### Dial өрістері [#dial-fields]
 
 Толығырақ: [Dial өрістері](/configuration/shared/dial/).

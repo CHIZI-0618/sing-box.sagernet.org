@@ -168,11 +168,6 @@ GSO 对透明代理场景没有优势，已废弃且在 TUN 中不再起作用�
 
 ## 1.10.0
 
-#### 匹配源地址的规则项已重命名 [#match-source-规则项已重命名]
-
-`rule_set_ipcidr_match_source` 路由和 DNS 规则项已被重命名为
-`rule_set_ip_cidr_match_source` 且已在 sing-box 1.11.0 中被移除。
-
 #### TUN 地址字段已合并
 
 `inet4_address` 和 `inet6_address` 已合并为 `address`，
@@ -180,6 +175,11 @@ GSO 对透明代理场景没有优势，已废弃且在 TUN 中不再起作用�
 `inet4_route_exclude_address` 和 `inet6_route_exclude_address` 已合并为 `route_exclude_address`。
 
 旧字段已在 sing-box 1.12.0 中被移除。
+
+#### 匹配源地址的规则项已重命名 [#match-source-规则项已重命名]
+
+`rule_set_ipcidr_match_source` 路由和 DNS 规则项已被重命名为
+`rule_set_ip_cidr_match_source` 且已在 sing-box 1.11.0 中被移除。
 
 #### 移除对 go1.18 和 go1.19 的支持
 
@@ -200,7 +200,7 @@ MaxMind GeoIP 国家数据库用于对 IP 地址进行分类，并不完全适�
 且现有实现均存在内存占用高、管理困难的问题。
 
 sing-box 1.8.0 引入了[规则集](/configuration/rule-set/)，
-可以完全替代 GeoIP， 参阅 [迁移指南](/migration/#迁移-geoip-到规则集)。
+可以完全替代 GeoIP，参阅 [迁移指南](/migration/#迁移-geoip-到规则集)。
 
 #### Geosite
 

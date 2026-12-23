@@ -8,6 +8,7 @@ title: ಬದಲಾವಣೆಗಳ ಪಟ್ಟಿ
 * Tailscale ಎಂಡ್‌ಪಾಯಿಂಟ್‌ಗಾಗಿ ಕಸ್ಟಮ್ DERP ಮತ್ತು ಪ್ರತ್ಯೇಕ ಡಯಲರ್ ಆಯ್ಕೆಗಳನ್ನು ಸೇರಿಸಲಾಗಿದೆ **2**
 * MASQUE ಸರ್ವರ್‌ಗಾಗಿ ಪ್ರತಿ ಬಳಕೆದಾರ ರೂಟ್ ಅಧಿಕಾರವನ್ನು ಸೇರಿಸಲಾಗಿದೆ **3**
 * OpenConnect ಗಾಗಿ F5 SAML ದೃಢೀಕರಣ ಬೆಂಬಲ ಸೇರಿಸಲಾಗಿದೆ **4**
+* MASQUE ಕ್ಲೈಂಟ್ ಮತ್ತು Tailcat ಆಯ್ಕೆಗಳನ್ನು ನವೀಕರಿಸಲಾಗಿದೆ **5**
 * ದೋಷ ಪರಿಹಾರಗಳು ಮತ್ತು ಸುಧಾರಣೆಗಳು
 
 **1**:
@@ -29,6 +30,12 @@ DERP ಪ್ರದೇಶಗಳು ಅಥವಾ ಸರ್ವರ್‌ಗಳನ್�
 **4**:
 
 [OpenConnect ಕ್ಲೈಂಟ್](/configuration/endpoint/openconnect/#external_auth_disabled) ಎಂಡ್‌ಪಾಯಿಂಟ್ ಈಗ sing-box ಗ್ರಾಫಿಕಲ್ ಕ್ಲೈಂಟ್‌ಗಳು ಮತ್ತು `sing-box api` ಮೂಲಕ F5 VPN ಸರ್ವರ್‌ಗಳಿಗೆ SAML ದೃಢೀಕರಣವನ್ನು ಬೆಂಬಲಿಸುತ್ತದೆ.
+
+**5**:
+
+[MASQUE ಕ್ಲೈಂಟ್](/configuration/endpoint/masque-client/) ನಲ್ಲಿ `capsule_include_context_id` ಬದಲಿಗೆ ಈಗ [`disable_capsule_context_id`](/configuration/endpoint/masque-client/#disable_capsule_context_id) ಅನ್ನು ಬಳಸಲಾಗುತ್ತದೆ.
+
+[Tailcat](/configuration/inbound/tailcat/#derp_servers) ನಲ್ಲಿನ `derp_servers` ಈಗ `host`, `derp_port` ಮತ್ತು `cert_name` ಬದಲಿಗೆ `server`, `server_port` ಮತ್ತು `tls` ಅನ್ನು ಬಳಸುತ್ತದೆ. `ipv4` ಮತ್ತು `ipv6` ಅನ್ನು ತೆಗೆದುಹಾಕಲಾಗಿದೆ.
 
 #### 1.14.11
 

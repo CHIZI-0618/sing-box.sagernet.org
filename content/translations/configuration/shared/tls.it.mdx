@@ -332,6 +332,8 @@ Valori disponibili, che costituiscono anche l’elenco predefinito:
 
 Array di righe della catena di certificati del server, in formato PEM.
 
+In conflitto con `certificate_path` negli inbound.
+
 #### certificate_path
 
 <Callout type="info">
@@ -341,6 +343,8 @@ Viene ricaricato automaticamente se il file viene modificato.
 </Callout>
 
 Il percorso della catena di certificati del server, in formato PEM.
+
+In conflitto con `certificate` negli inbound.
 
 #### certificate_sha256
 
@@ -408,6 +412,8 @@ Il percorso della chiave privata del client, in formato PEM.
 
 Array di righe della chiave privata del server, in formato PEM.
 
+In conflitto con `key_path`.
+
 #### key_path
 
 **Solo server**
@@ -419,6 +425,8 @@ Viene ricaricato automaticamente se il file viene modificato.
 </Callout>
 
 Il percorso della chiave privata del server, in formato PEM.
+
+In conflitto con `key`.
 
 #### client_authentication
 
@@ -443,6 +451,8 @@ Se questa opzione è impostata su `verify-if-given` o `require-and-verify`, è n
 
 Array di righe della catena di certificati del client, in formato PEM.
 
+In conflitto con `client_certificate_path`.
+
 #### client_certificate_path
 
 **Solo server**
@@ -454,6 +464,8 @@ Viene ricaricato automaticamente se il file viene modificato.
 </Callout>
 
 Elenco dei percorsi delle catene di certificati del client, in formato PEM.
+
+In conflitto con `client_certificate`.
 
 #### client_certificate_sha256
 
@@ -637,6 +649,8 @@ Se false, la dimensione dei record TLS può essere regolata per cercare di migli
 
 Array di righe della chiave ECH, in formato PEM.
 
+In conflitto con `ech.key_path`.
+
 #### key_path
 
 **Solo server**
@@ -648,6 +662,8 @@ Viene ricaricato automaticamente se il file viene modificato.
 </Callout>
 
 Il percorso della chiave ECH, in formato PEM.
+
+In conflitto con `ech.key`.
 
 #### config
 

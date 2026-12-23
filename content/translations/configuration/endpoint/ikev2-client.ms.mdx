@@ -6,7 +6,7 @@ title: Klien IKEv2
 
 Titik akhir `ikev2-client` ialah klien IKEv2/IPsec ([RFC 7296](https://datatracker.ietf.org/doc/html/rfc7296)).
 
-## Struktur [#structure]
+### Struktur [#structure]
 
 ```json
 {
@@ -56,45 +56,51 @@ Titik akhir `ikev2-client` ialah klien IKEv2/IPsec ([RFC 7296](https://datatrack
 }
 ```
 
-## Medan [#fields]
+### Medan [#fields]
 
-### server
+#### server
 
 **Wajib**
 
 Alamat pelayan.
 
-### server_port
+#### server_port
 
-Port awal bagi pengangkutan yang dipilih. Lalai ialah `500` untuk `udp` dan `4500` untuk `udp_encapsulation` dan `tcp`.
+Port pelayan.
 
-### transport
+`500` digunakan secara lalai, atau `4500` jika `transport` ialah `udp_encapsulation` atau `tcp`.
+
+#### transport
 
 | Nilai               | Tingkah laku |
 |---------------------|--------------|
-| `udp`               | Mulakan pada `server_port`, kemudian bertukar kepada `nat_traversal_port` ([RFC 3948](https://datatracker.ietf.org/doc/html/rfc3948)). |
+| `udp`               | Mulakan pada `server_port`, kemudian bertukar kepada `nat_traversal_port`. |
 | `udp_encapsulation` | Gunakan pengkapsulan UDP pada `server_port` mulai mesej pertama. |
-| `tcp`               | Gunakan pengkapsulan TCP pada `server_port` ([RFC 9329](https://datatracker.ietf.org/doc/html/rfc9329)). |
+| `tcp`               | Gunakan pengkapsulan TCP pada `server_port`. |
 
-Lalai ialah `udp`.
+`udp` digunakan secara lalai.
 
-### nat_traversal_port
+#### nat_traversal_port
 
-Port UDP untuk lintasan NAT. Hanya tersedia dengan `udp`. Lalai ialah `4500`.
+Port UDP untuk lintasan NAT.
 
-Jika ditetapkan kepada port yang sama dengan `server_port`, pengkapsulan UDP bermula mulai mesej pertama.
+Hanya tersedia apabila `transport` ialah `udp`.
 
-### tcp_fallback
+`4500` digunakan secara lalai.
+
+#### tcp_fallback
 
 Cuba semula melalui TCP jika pengangkutan `udp` atau `udp_encapsulation` gagal semasa persediaan sambungan.
 
 Dinyahaktifkan secara lalai.
 
-### tcp_fallback_port
+#### tcp_fallback_port
 
-Port TCP untuk digunakan apabila `tcp_fallback` didayakan. Lalai ialah `4500`.
+Port TCP untuk digunakan apabila `tcp_fallback` didayakan.
 
-### local_id
+`4500` digunakan secara lalai.
+
+#### local_id
 
 Identiti IKE klien.
 
@@ -109,11 +115,9 @@ Identiti IKE klien.
 
 Nama tersendiri ditulis mengikut susunan subjek sijil seperti yang dicetak oleh `openssl x509 -subject`, contohnya `dn:C=US, O=Example, CN=client`.
 
-Lalai ialah identiti sijil untuk pengesahan sijil, identiti EAP untuk EAP-TLS, `username` untuk EAP-MSCHAPv2 dan ID kunci rawak untuk kunci pradikongsi.
+Identiti dipilih secara automatik secara lalai.
 
-Apabila mengesahkan dengan sijil, nilainya mesti sepadan dengan sijil tersebut.
-
-### remote_id
+#### remote_id
 
 Identiti IKE pelayan, dalam format yang sama seperti `local_id`.
 
@@ -121,7 +125,7 @@ Apabila ditetapkan, pelayan mesti mengesahkan dengan identiti ini.
 
 Secara lalai, sijil pelayan mestilah sah untuk `server`.
 
-### certificate
+#### certificate
 
 Tatasusunan baris sijil CA dipercayai untuk mengesahkan sijil pelayan, dalam format PEM.
 
@@ -129,11 +133,11 @@ Jika kosong, sijil CA dipercayai yang dikonfigurasi dalam [Sijil](/configuration
 
 Sijil pelayan tidak disahkan apabila menggunakan kunci pradikongsi.
 
-### certificate_path
+#### certificate_path
 
 Laluan ke sijil CA dipercayai untuk mengesahkan sijil pelayan, dalam format PEM.
 
-### pre_shared_key
+#### pre_shared_key
 
 Sahkan menggunakan kunci pradikongsi.
 
@@ -141,142 +145,143 @@ Pelayan disahkan menggunakan kunci yang sama.
 
 Tepat satu daripada `pre_shared_key`, `username`, `client_certificate` atau `client_certificate_path` dan `eap_tls` mesti ditetapkan.
 
-### username
+#### username
 
 Nama pengguna EAP-MSCHAPv2.
 
-### password
+#### password
 
 Kata laluan EAP-MSCHAPv2.
 
-### client_certificate
+#### client_certificate
 
 Tatasusunan baris rantaian sijil klien untuk pengesahan sijil IKEv2, dalam format PEM.
 
-### client_certificate_path
+#### client_certificate_path
 
 Laluan ke rantaian sijil klien untuk pengesahan sijil IKEv2, dalam format PEM.
 
-### client_key
+#### client_key
 
 Tatasusunan baris kunci peribadi klien untuk pengesahan sijil IKEv2, dalam format PEM.
 
-### client_key_path
+#### client_key_path
 
 Laluan ke kunci peribadi klien untuk pengesahan sijil IKEv2, dalam format PEM.
 
-### eap_tls
+#### eap_tls
 
 Sahkan menggunakan EAP-TLS.
 
 Tetapkan sama ada `client_certificate` atau `client_certificate_path` dan sama ada `client_key` atau `client_key_path` dalam `eap_tls`.
 
-#### identity
+#### eap_tls.identity
 
 Identiti EAP.
 
 Identiti sijil klien digunakan secara lalai.
 
-#### server_name
+#### eap_tls.server_name
 
 Nama pelayan untuk mengesahkan sijil pelayan TLS dalaman.
 
 `remote_id` atau `server` digunakan secara lalai.
 
-#### certificate
+#### eap_tls.certificate
 
 Tatasusunan baris sijil CA dipercayai untuk mengesahkan sijil pelayan TLS dalaman, dalam format PEM.
 
 Sijil CA dipercayai luaran digunakan secara lalai.
 
-#### certificate_path
+#### eap_tls.certificate_path
 
 Laluan ke sijil CA dipercayai untuk mengesahkan sijil pelayan TLS dalaman, dalam format PEM.
 
-#### client_certificate
+#### eap_tls.client_certificate
 
-Tatasusunan baris rantaian sijil klien, dalam format PEM.
+Tatasusunan baris rantai sijil klien, dalam format PEM.
 
-#### client_certificate_path
+#### eap_tls.client_certificate_path
 
-Laluan ke rantaian sijil klien, dalam format PEM.
+Laluan ke rantai sijil klien, dalam format PEM.
 
-#### client_key
+#### eap_tls.client_key
 
 Tatasusunan baris kunci peribadi klien, dalam format PEM.
 
-#### client_key_path
+#### eap_tls.client_key_path
 
 Laluan ke kunci peribadi klien, dalam format PEM.
 
-### ike_proposals
+#### ike_proposals
 
 Cadangan IKE SA dalam format strongSwan.
 
 Untuk rakan yang lebih lama, cadangan IKE dan ESP menyokong `sha1` dan `modp1024`. Cadangan IKE juga menyokong `prfsha1`. Algoritma ini dinyahaktifkan secara lalai.
 
-Saling eksklusif dengan `post_quantum`.
+Bercanggah dengan `post_quantum`.
 
-### esp_proposals
+#### esp_proposals
 
 Cadangan ESP (Child SA) dalam format strongSwan. Kaedah pertukaran kunci dalam cadangan ini digunakan apabila menjana semula kunci Child SA.
 
-### post_quantum
+#### post_quantum
 
-Gunakan ML-KEM sebagai pertukaran kunci tambahan untuk IKE SA ([RFC 9370](https://datatracker.ietf.org/doc/html/rfc9370)).
+Gunakan ML-KEM sebagai pertukaran kunci tambahan untuk IKE SA.
 
 | Nilai       | Tingkah laku |
 |-------------|--------------|
 | `preferred` | Utamakan pertukaran kunci hibrid dan benarkan pertukaran kunci klasik. |
 | `required`  | Wajibkan pertukaran kunci hibrid. |
 
-Dinyahaktifkan secara lalai. Tetapan ini tidak mengubah cadangan ESP.
+Dinyahaktifkan secara lalai.
 
-### dpd_interval
+#### dpd_interval
 
-Selang melahu sebelum menyemak rakan. Lalai ialah `2m`.
+Selang melahu sebelum menyemak rakan.
 
-### ike_lifetime
+`2m` digunakan secara lalai.
 
-Tempoh hayat maksimum IKE SA. Lalai ialah `4h`.
+#### ike_lifetime
 
-### child_lifetime
+Tempoh hayat maksimum IKE SA.
 
-Tempoh hayat maksimum Child SA. Lalai ialah `2h`.
+`4h` digunakan secara lalai.
 
-### system
+#### child_lifetime
+
+Tempoh hayat maksimum Child SA.
+
+`2h` digunakan secara lalai.
+
+#### system
 
 Gunakan antara muka sistem.
 
 Memerlukan keistimewaan dan tidak boleh bercanggah dengan antara muka sistem sedia ada.
 
-Titik akhir mengkonfigurasi alamat antara muka dan MTU tetapi tidak memasang
-laluan sistem pengendalian atau tetapan DNS.
-
 Jika dinyahaktifkan, sing-box menggunakan tindanan rangkaian dalaman.
 
-### name
+#### name
 
 Nama antara muka tersuai untuk antara muka sistem.
 
 Nama antara muka `ikev2` yang dijana secara automatik digunakan secara lalai.
 
-### mtu
+#### mtu
 
 MTU terowong.
 
-Apabila ditetapkan, nilai ini digunakan walaupun laluan 1500 bait tidak dapat membawanya (contohnya pada pautan jumbo-frame), dan hanya diturunkan apabila MTU laluan yang lebih kecil dikesan.
+MTU terbesar yang muat dalam laluan 1500 bait digunakan secara lalai.
 
-Secara lalai, MTU terbesar yang muat dalam laluan 1500 bait digunakan, dan diturunkan apabila MTU laluan yang lebih kecil dikesan.
-
-### on_demand
+#### on_demand
 
 Benarkan titik akhir diputuskan sambungannya apabila perlu.
 
-## Medan UDP NAT [#udp-nat-fields]
+### Medan UDP NAT [#udp-nat-fields]
 
 Lihat [Medan UDP NAT](/configuration/shared/udp-nat/) untuk butiran.
 
-## Medan Dail [#dial-fields]
+### Medan Dail [#dial-fields]
 
 Lihat [Medan Dail](/configuration/shared/dial/) untuk butiran.

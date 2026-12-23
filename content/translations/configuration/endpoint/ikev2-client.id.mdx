@@ -6,7 +6,7 @@ title: Klien IKEv2
 
 Endpoint `ikev2-client` adalah klien IKEv2/IPsec ([RFC 7296](https://datatracker.ietf.org/doc/html/rfc7296)).
 
-## Struktur [#structure]
+### Struktur [#structure]
 
 ```json
 {
@@ -56,45 +56,51 @@ Endpoint `ikev2-client` adalah klien IKEv2/IPsec ([RFC 7296](https://datatracker
 }
 ```
 
-## Field [#fields]
+### Field [#fields]
 
-### server
+#### server
 
 **Wajib**
 
 Alamat server.
 
-### server_port
+#### server_port
 
-Port awal untuk transport yang dipilih. Defaultnya `500` untuk `udp` dan `4500` untuk `udp_encapsulation` serta `tcp`.
+Port server.
 
-### transport
+`500` digunakan secara default, atau `4500` jika `transport` adalah `udp_encapsulation` atau `tcp`.
+
+#### transport
 
 | Nilai               | Perilaku |
 |---------------------|----------|
-| `udp`               | Dimulai di `server_port`, lalu beralih ke `nat_traversal_port` ([RFC 3948](https://datatracker.ietf.org/doc/html/rfc3948)). |
+| `udp`               | Dimulai di `server_port`, lalu beralih ke `nat_traversal_port`. |
 | `udp_encapsulation` | Menggunakan enkapsulasi UDP di `server_port` sejak pesan pertama. |
-| `tcp`               | Menggunakan enkapsulasi TCP di `server_port` ([RFC 9329](https://datatracker.ietf.org/doc/html/rfc9329)). |
+| `tcp`               | Menggunakan enkapsulasi TCP di `server_port`. |
 
-Defaultnya `udp`.
+`udp` digunakan secara default.
 
-### nat_traversal_port
+#### nat_traversal_port
 
-Port UDP untuk penjelajahan NAT. Hanya tersedia dengan `udp`. Defaultnya `4500`.
+Port UDP untuk penjelajahan NAT.
 
-Jika diatur ke port yang sama dengan `server_port`, enkapsulasi UDP dimulai sejak pesan pertama.
+Hanya tersedia jika `transport` adalah `udp`.
 
-### tcp_fallback
+`4500` digunakan secara default.
+
+#### tcp_fallback
 
 Mencoba ulang melalui TCP jika transport `udp` atau `udp_encapsulation` gagal saat pembentukan koneksi.
 
 Dinonaktifkan secara default.
 
-### tcp_fallback_port
+#### tcp_fallback_port
 
-Port TCP yang digunakan saat `tcp_fallback` diaktifkan. Defaultnya `4500`.
+Port TCP yang digunakan saat `tcp_fallback` diaktifkan.
 
-### local_id
+`4500` digunakan secara default.
+
+#### local_id
 
 Identitas IKE klien.
 
@@ -109,11 +115,9 @@ Identitas IKE klien.
 
 Distinguished name ditulis sesuai urutan subjek sertifikat, seperti yang dicetak oleh `openssl x509 -subject`, misalnya `dn:C=US, O=Example, CN=client`.
 
-Defaultnya adalah identitas sertifikat untuk autentikasi sertifikat, identitas EAP untuk EAP-TLS, `username` untuk EAP-MSCHAPv2, dan ID kunci acak untuk kunci pra-berbagi.
+Identitas dipilih secara otomatis secara default.
 
-Saat melakukan autentikasi dengan sertifikat, nilai ini harus cocok dengan sertifikat.
-
-### remote_id
+#### remote_id
 
 Identitas IKE server, dalam format yang sama dengan `local_id`.
 
@@ -121,7 +125,7 @@ Jika diatur, server harus melakukan autentikasi dengan identitas ini.
 
 Secara default, sertifikat server harus valid untuk `server`.
 
-### certificate
+#### certificate
 
 Array baris sertifikat CA tepercaya untuk memverifikasi sertifikat server, dalam format PEM.
 
@@ -129,11 +133,11 @@ Jika kosong, sertifikat CA tepercaya yang dikonfigurasi di [Sertifikat](/configu
 
 Sertifikat server tidak diverifikasi dengan kunci pra-berbagi.
 
-### certificate_path
+#### certificate_path
 
 Jalur ke sertifikat CA tepercaya untuk memverifikasi sertifikat server, dalam format PEM.
 
-### pre_shared_key
+#### pre_shared_key
 
 Melakukan autentikasi dengan kunci pra-berbagi.
 
@@ -141,142 +145,143 @@ Server diautentikasi dengan kunci yang sama.
 
 Tepat satu dari `pre_shared_key`, `username`, `client_certificate` atau `client_certificate_path`, dan `eap_tls` harus diatur.
 
-### username
+#### username
 
 Nama pengguna EAP-MSCHAPv2.
 
-### password
+#### password
 
 Kata sandi EAP-MSCHAPv2.
 
-### client_certificate
+#### client_certificate
 
 Array baris rantai sertifikat klien untuk autentikasi sertifikat IKEv2, dalam format PEM.
 
-### client_certificate_path
+#### client_certificate_path
 
 Jalur ke rantai sertifikat klien untuk autentikasi sertifikat IKEv2, dalam format PEM.
 
-### client_key
+#### client_key
 
 Array baris kunci privat klien untuk autentikasi sertifikat IKEv2, dalam format PEM.
 
-### client_key_path
+#### client_key_path
 
 Jalur ke kunci privat klien untuk autentikasi sertifikat IKEv2, dalam format PEM.
 
-### eap_tls
+#### eap_tls
 
 Melakukan autentikasi dengan EAP-TLS.
 
 Atur salah satu dari `client_certificate` atau `client_certificate_path` serta salah satu dari `client_key` atau `client_key_path` di dalam `eap_tls`.
 
-#### identity
+#### eap_tls.identity
 
 Identitas EAP.
 
 Identitas sertifikat klien digunakan secara default.
 
-#### server_name
+#### eap_tls.server_name
 
 Nama server untuk memverifikasi sertifikat server TLS bagian dalam.
 
 `remote_id`, atau `server`, digunakan secara default.
 
-#### certificate [#certificate-1]
+#### eap_tls.certificate
 
 Array baris sertifikat CA tepercaya untuk memverifikasi sertifikat server TLS bagian dalam, dalam format PEM.
 
 Sertifikat CA tepercaya bagian luar digunakan secara default.
 
-#### certificate_path [#certificate_path-1]
+#### eap_tls.certificate_path
 
 Jalur ke sertifikat CA tepercaya untuk memverifikasi sertifikat server TLS bagian dalam, dalam format PEM.
 
-#### client_certificate [#client_certificate-1]
+#### eap_tls.client_certificate
 
 Array baris rantai sertifikat klien, dalam format PEM.
 
-#### client_certificate_path [#client_certificate_path-1]
+#### eap_tls.client_certificate_path
 
 Jalur ke rantai sertifikat klien, dalam format PEM.
 
-#### client_key [#client_key-1]
+#### eap_tls.client_key
 
 Array baris kunci privat klien, dalam format PEM.
 
-#### client_key_path [#client_key_path-1]
+#### eap_tls.client_key_path
 
 Jalur ke kunci privat klien, dalam format PEM.
 
-### ike_proposals
+#### ike_proposals
 
 Proposal IKE SA dalam format strongSwan.
 
 Untuk peer yang lebih lama, proposal IKE dan ESP mendukung `sha1` dan `modp1024`. Proposal IKE juga mendukung `prfsha1`. Algoritma ini dinonaktifkan secara default.
 
-Saling eksklusif dengan `post_quantum`.
+Bertentangan dengan `post_quantum`.
 
-### esp_proposals
+#### esp_proposals
 
 Proposal ESP (Child SA) dalam format strongSwan. Metode pertukaran kunci dalam proposal ini berlaku saat melakukan rekey Child SA.
 
-### post_quantum
+#### post_quantum
 
-Menggunakan ML-KEM sebagai pertukaran kunci tambahan untuk IKE SA ([RFC 9370](https://datatracker.ietf.org/doc/html/rfc9370)).
+Menggunakan ML-KEM sebagai pertukaran kunci tambahan untuk IKE SA.
 
 | Nilai       | Perilaku |
 |-------------|----------|
 | `preferred` | Mengutamakan pertukaran kunci hibrida dan mengizinkan pertukaran kunci klasik. |
 | `required`  | Mewajibkan pertukaran kunci hibrida. |
 
-Dinonaktifkan secara default. Pengaturan ini tidak mengubah proposal ESP.
+Dinonaktifkan secara default.
 
-### dpd_interval
+#### dpd_interval
 
-Interval diam (idle) sebelum memeriksa peer. Defaultnya `2m`.
+Interval diam (idle) sebelum memeriksa peer.
 
-### ike_lifetime
+`2m` digunakan secara default.
 
-Masa berlaku maksimum IKE SA. Defaultnya `4h`.
+#### ike_lifetime
 
-### child_lifetime
+Masa berlaku maksimum IKE SA.
 
-Masa berlaku maksimum Child SA. Defaultnya `2h`.
+`4h` digunakan secara default.
 
-### system
+#### child_lifetime
+
+Masa berlaku maksimum Child SA.
+
+`2h` digunakan secara default.
+
+#### system
 
 Menggunakan antarmuka sistem.
 
 Memerlukan hak akses dan tidak boleh bertentangan dengan antarmuka sistem yang ada.
 
-Endpoint mengonfigurasi alamat antarmuka dan MTU tetapi tidak memasang
-rute sistem operasi atau pengaturan DNS.
-
 Jika dinonaktifkan, sing-box menggunakan stack jaringan internal.
 
-### name
+#### name
 
 Nama antarmuka kustom untuk antarmuka sistem.
 
 Nama antarmuka `ikev2` yang dibuat otomatis digunakan secara default.
 
-### mtu
+#### mtu
 
 MTU terowongan.
 
-Jika diatur, nilai ini digunakan bahkan jika jalur 1500 byte tidak dapat membawanya (misalnya pada tautan jumbo-frame), dan hanya diturunkan saat MTU jalur yang lebih kecil terdeteksi.
+MTU terbesar yang muat pada jalur 1500 byte digunakan secara default.
 
-Secara default, MTU terbesar yang muat pada jalur 1500 byte digunakan, dan diturunkan saat MTU jalur yang lebih kecil terdeteksi.
-
-### on_demand
+#### on_demand
 
 Mengizinkan endpoint diputus koneksinya saat diperlukan.
 
-## Field UDP NAT [#udp-nat-fields]
+### Field UDP NAT [#udp-nat-fields]
 
 Lihat [Field UDP NAT](/configuration/shared/udp-nat/) untuk detailnya.
 
-## Field Dial [#dial-fields]
+### Field Dial [#dial-fields]
 
 Lihat [Field Dial](/configuration/shared/dial/) untuk detailnya.

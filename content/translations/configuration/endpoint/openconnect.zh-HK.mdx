@@ -6,13 +6,14 @@ title: OpenConnect 用戶端
 
 <Callout type="info" title="sing-box 1.15.0 中的更改">
 
+- ➕ [F5 SAML 認證](#external_auth_disabled)
 - ➕ [on_demand](#on_demand)
 
 </Callout>
 
 **僅用戶端**
 
-## 結構
+### 結構
 
 ```json
 {
@@ -127,23 +128,23 @@ title: OpenConnect 用戶端
 
 </Callout>
 
-## 欄位
+### 欄位
 
-### system
+#### system
 
 使用系統介面。
 
-需要權限，並且不可與現有的系統介面衝突。
+需要特權，且不能與現有的系統介面衝突。
 
-停用時，sing-box 會使用內部網絡堆疊。
+如果停用，sing-box 會使用內部網絡堆疊。
 
-### name
+#### name
 
 系統介面的自訂介面名稱。
 
 預設使用自動生成的 `oc` 介面名稱。
 
-### server
+#### server
 
 **必填**
 
@@ -151,25 +152,25 @@ OpenConnect VPN 伺服器的 HTTPS URL。
 
 如省略，會自動加上 `https://`。不支援 URL 中的用戶資料、查詢及片段。
 
-### flavor
+#### flavor
 
 OpenConnect 協定類型，可以是 `anyconnect`、`gp`、`fortinet`、`f5`、`pulse` 或 `nc`。
 
 預設使用 `anyconnect`。
 
-### username
+#### username
 
 用於填寫相符認證表單欄位的用戶名稱。
 
-### password
+#### password
 
 用於填寫相符認證表單欄位的密碼。
 
-### auth_group
+#### auth_group
 
 認證群組。所選協定類型支援時，用於預先選擇相符的群組、領域、域名或網關選項。
 
-### cookie
+#### cookie
 
 現有的認證會話，用於直接連接而不先要求輸入登入資料。
 
@@ -184,13 +185,13 @@ OpenConnect 協定類型，可以是 `anyconnect`、`gp`、`fortinet`、`f5`、`
 
 如伺服器拒絕所提供的會話，便會改為進行一般認證。
 
-### token
+#### token
 
 令牌設定，用於自動回應相符的令牌欄位或 HTTP Bearer 認證。
 
 必須設定 `token.secret` 或 `token.secret_path` 其中之一。
 
-### token.mode
+#### token.mode
 
 **必填**
 
@@ -201,7 +202,7 @@ OpenConnect 協定類型，可以是 `anyconnect`、`gp`、`fortinet`、`f5`、`
 - `stoken`：RSA SecurID 軟件令牌。
 - `oidc`：用於 HTTP Bearer 認證的 OIDC 存取令牌。
 
-### token.secret
+#### token.secret
 
 軟件令牌密鑰。
 
@@ -213,31 +214,31 @@ OpenConnect 協定類型，可以是 `anyconnect`、`gp`、`fortinet`、`f5`、`
 
 與 `token.secret_path` 衝突。
 
-### token.secret_path
+#### token.secret_path
 
 軟件令牌密鑰或 OIDC 存取令牌的路徑。
 
 與 `token.secret` 衝突。
 
-### token.pin
+#### token.pin
 
 `stoken` 模式的 RSA SecurID PIN。
 
-### token.password
+#### token.password
 
 在 `stoken` 模式下，用於解密受密碼保護的 RSA SecurID 令牌的密碼。
 
-### token.device_id
+#### token.device_id
 
 在 `stoken` 模式下，用於解密已綁定裝置的 RSA SecurID 令牌的裝置 ID。
 
-### token.counter
+#### token.counter
 
 `hotp` 模式的初始計數器。
 
 為零時，如 `otpauth://` URI 中有計數器便會使用該值；否則計數器會從零開始。
 
-### reported_os
+#### reported_os
 
 所選協定類型支援時，向 VPN 伺服器報告的作業系統身分。
 
@@ -245,71 +246,71 @@ OpenConnect 協定類型，可以是 `anyconnect`、`gp`、`fortinet`、`f5`、`
 
 預設值會按系統平台選擇：Windows 上為 `win`，macOS 上為 `mac-intel`，Android 上為 `android`，iOS 上為 `apple-ios`，其他 64 位元或 32 位元系統上則為 `linux-64` 或 `linux`。
 
-### user_agent
+#### user_agent
 
 所選協定類型支援時，向 VPN 伺服器報告的用戶代理。
 
 預設值視乎協定類型而定。AnyConnect、Network Connect、Pulse 及 F5 使用 `AnyConnect-compatible OpenConnect VPN Agent v9.21`；GlobalProtect 使用 `PAN GlobalProtect`；Fortinet 使用 `Mozilla/5.0 SV1`。
 
-### version
+#### version
 
 所選協定類型支援時，與 `user_agent` 分開報告的用戶端版本。
 
 預設使用 `v9.21`。
 
-### local_hostname
+#### local_hostname
 
 所選協定類型支援時，向 VPN 伺服器報告的本地主機名稱。
 
 預設使用系統主機名稱，如無法取得則使用 `localhost`。
 
-### mobile
+#### mobile
 
 AnyConnect 流動用戶端身分。設定時，三個欄位都必須填寫。
 
-### mobile.platform_version
+#### mobile.platform_version
 
 向 AnyConnect 伺服器報告的流動作業系統版本。
 
-### mobile.device_type
+#### mobile.device_type
 
 向 AnyConnect 伺服器報告的流動裝置型號或類型。
 
-### mobile.device_unique_id
+#### mobile.device_unique_id
 
 向 AnyConnect 伺服器報告的流動裝置識別碼。
 
-### csd
+#### csd
 
 AnyConnect CSD/主機掃描合規選項。
 
 伺服器要求時，預設使用內置的 CSD 處理。
 
-### csd.wrapper_path
+#### csd.wrapper_path
 
 外部 AnyConnect CSD 包裝可執行檔的路徑。
 
 留空時會使用內置的 CSD 處理。
 
-### hip
+#### hip
 
 GlobalProtect HIP 檢查及報告選項。
 
 伺服器要求時，預設使用內置的 HIP 報告。
 
-### hip.wrapper_path
+#### hip.wrapper_path
 
 外部 GlobalProtect HIP 報告包裝可執行檔的路徑。
 
 留空時會使用內置的 HIP 報告。
 
-### tncc
+#### tncc
 
 Network Connect TNCC 合規選項。
 
 伺服器要求時，預設使用內置的 TNCC 處理。
 
-### tncc.wrapper_path
+#### tncc.wrapper_path
 
 外部 Network Connect TNCC 包裝可執行檔的路徑。
 
@@ -317,13 +318,13 @@ Network Connect TNCC 合規選項。
 
 與 `tncc.device_id`、`tncc.user_agent`、`tncc.machine_identification_enabled` 及 `tncc.certificates` 衝突。
 
-### tncc.device_id
+#### tncc.device_id
 
 內置 TNCC 處理程式報告的裝置 ID。
 
 與 `tncc.wrapper_path` 衝突。
 
-### tncc.user_agent
+#### tncc.user_agent
 
 內置 TNCC 處理程式使用的用戶代理。
 
@@ -331,13 +332,13 @@ Network Connect TNCC 合規選項。
 
 與 `tncc.wrapper_path` 衝突。
 
-### tncc.machine_identification_enabled
+#### tncc.machine_identification_enabled
 
 啟用內置的 TNCC 機器識別，包括平台、主機名稱及偵測到的 MAC 地址。
 
 與 `tncc.wrapper_path` 衝突。
 
-### tncc.certificates
+#### tncc.certificates
 
 內置 TNCC 處理程式用於回應證書要求的機器證書。
 
@@ -345,19 +346,19 @@ Network Connect TNCC 合規選項。
 
 與 `tncc.wrapper_path` 衝突。
 
-### tncc.certificates.certificate
+#### tncc.certificates.certificate
 
 PEM 格式的 TNCC 機器證書內容。
 
 與 `tncc.certificates.certificate_path` 衝突。
 
-### tncc.certificates.certificate_path
+#### tncc.certificates.certificate_path
 
 PEM 格式的 TNCC 機器證書路徑。
 
 與 `tncc.certificates.certificate` 衝突。
 
-### fortinet_host_check
+#### fortinet_host_check
 
 覆蓋 Fortinet 主機檢查結果，在伺服器要求時提交。
 
@@ -365,29 +366,29 @@ PEM 格式的 TNCC 機器證書路徑。
 
 部分 Fortinet 伺服器只會向可識別的 FortiClient 用戶代理要求主機檢查。如伺服器政策有此要求，請設定 `user_agent`。
 
-### fortinet_host_check.hostcheck
+#### fortinet_host_check.hostcheck
 
 Fortinet 主機檢查結果字串。
 
 慣用格式為 `<security-status>,<os-version>`，例如 `0100,10.0.19042`。`security-status` 包含四個 `0` 或 `1` 字元，依次代表第三方防火牆、第三方防毒軟件、FortiClient 防火牆及 FortiClient 防毒軟件。
 
-### fortinet_host_check.check_virtual_desktop
+#### fortinet_host_check.check_virtual_desktop
 
 Fortinet 虛擬桌面檢查結果字串。
 
 FortiClient 慣常會傳送以 `|` 串連、以冒號分隔的 MAC 地址，例如 `74:78:27:4d:81:93|84:1b:77:3a:95:84`。
 
-### no_udp
+#### no_udp
 
 停用 DTLS 或 ESP 輔助數據通道，只使用 TLS 數據通道。
 
-### dtls_local_port
+#### dtls_local_port
 
 直接 DTLS 或 ESP 輔助數據通道所用的本地 UDP 連接埠。
 
 預設使用自動選擇的臨時連接埠。
 
-### compression_disabled
+#### compression_disabled
 
 停用 AnyConnect 壓縮協商。
 
@@ -395,7 +396,7 @@ FortiClient 慣常會傳送以 `|` 串連、以冒號分隔的 MAC 地址，例�
 
 與設為 `all` 的 `compression_mode` 衝突。
 
-### compression_mode
+#### compression_mode
 
 AnyConnect 壓縮模式，可以是以下其中之一：
 
@@ -404,27 +405,27 @@ AnyConnect 壓縮模式，可以是以下其中之一：
 
 預設使用 `stateless`。
 
-### ipv6_disabled
+#### ipv6_disabled
 
 停用 IPv6 隧道設定的要求及使用。
 
-### http_keepalive_disabled
+#### http_keepalive_disabled
 
 在認證及設定要求期間停用 HTTP 連接重用。
 
-### xml_post_disabled
+#### xml_post_disabled
 
 停用 AnyConnect XML POST 認證，改以舊式 GET 流程開始認證。
 
-### external_auth_disabled
+#### external_auth_disabled
 
 停用 AnyConnect、GlobalProtect 及 Fortinet 的外部瀏覽器認證，例如 SSO 及 SAML。
 
-### password_authentication_disabled
+#### password_authentication_disabled
 
 如伺服器傳回非成功的認證表單，便中止 AnyConnect 認證，行為與 OpenConnect `--no-passwd` 相同。
 
-### tcp_keep_alive_enabled
+#### tcp_keep_alive_enabled
 
 為直接連接 VPN 伺服器的連接啟用 TCP 保持連接。
 
@@ -432,11 +433,11 @@ AnyConnect 壓縮模式，可以是以下其中之一：
 
 與 `disable_tcp_keep_alive` 衝突。
 
-### pfs
+#### pfs
 
 TLS 1.2 或更早版本要求使用具前向保密的 TLS 加密套件。
 
-### mtu
+#### mtu
 
 偏好的隧道 MTU。
 
@@ -444,7 +445,7 @@ TLS 1.2 或更早版本要求使用具前向保密的 TLS 加密套件。
 
 低於 `576` 的非零值會被視為 `576`。最大值為 `65535`。
 
-### base_mtu
+#### base_mtu
 
 基礎路徑 MTU，用於扣除外層 IP、傳輸及協定開銷後，計算 AnyConnect、GlobalProtect、F5 及 Fortinet 的隧道 MTU。
 
@@ -452,7 +453,7 @@ TLS 1.2 或更早版本要求使用具前向保密的 TLS 加密套件。
 
 這些協定類型會將低於 `1280` 的值視為 `1280`。最大值為 `65535`。
 
-### dpd_interval
+#### dpd_interval
 
 覆蓋失效對端偵測（DPD）間隔。
 
@@ -460,7 +461,7 @@ TLS 1.2 或更早版本要求使用具前向保密的 TLS 加密套件。
 
 低於 `2s` 的正值會被視為 `2s`。此值不可為負數。
 
-### reconnect_timeout
+#### reconnect_timeout
 
 重新連接嘗試失敗後，累計退避時間的上限。
 
@@ -468,7 +469,7 @@ TLS 1.2 或更早版本要求使用具前向保密的 TLS 加密套件。
 
 此值不可為負數。
 
-### trojan_interval
+#### trojan_interval
 
 覆蓋 GlobalProtect HIP 報告或 Network Connect TNCC 檢查之間的間隔。
 
@@ -476,35 +477,35 @@ TLS 1.2 或更早版本要求使用具前向保密的 TLS 加密套件。
 
 此值不可為負數。
 
-### queue_length
+#### queue_length
 
 VPN 傳輸與隧道介面之間的傳入及傳出封包隊列長度。
 
 預設使用 `32`。
 
-### allow_insecure_crypto
+#### allow_insecure_crypto
 
 啟用舊式 VPN 伺服器所需的弱 TLS 及 DTLS 加密套件和 TLS 1.0 兼容性。
 
 預設停用；否則會拒絕低於 1.2 的 TLS 版本。
 
-### tls
+#### tls
 
 OpenConnect TLS 設定。
 
-### tls.insecure
+#### tls.insecure
 
 停用 VPN 伺服器證書及主機名稱的驗證。
 
 預設停用。如可行，建議改用 `tls.certificate_authority` 或 `tls.peer_fingerprint`。
 
-### tls.server_name
+#### tls.server_name
 
 用於 TLS SNI 及證書主機名稱驗證的伺服器名稱。
 
 預設使用 `server` 中的主機名稱。
 
-### tls.peer_fingerprint
+#### tls.peer_fingerprint
 
 允許的伺服器證書指紋。可指定單一字串或列表。
 
@@ -517,13 +518,13 @@ OpenConnect TLS 設定。
 
 各格式中編碼後的指紋都可縮寫為最少四個字元的前綴。設定後，對端證書必須符合其中一個指紋；符合時，可授權原本不受信任的證書。
 
-### tls.system_trust_disabled
+#### tls.system_trust_disabled
 
 停用系統 CA 證書池。
 
 啟用時，請使用 `tls.certificate_authority` 或 `tls.peer_fingerprint` 建立信任。
 
-### tls.certificate_authority
+#### tls.certificate_authority
 
 PEM 格式的其他受信任 CA 證書內容。
 
@@ -531,7 +532,7 @@ PEM 格式的其他受信任 CA 證書內容。
 
 與 `tls.certificate_authority_path` 衝突。
 
-### tls.certificate_authority_path
+#### tls.certificate_authority_path
 
 PEM 格式的其他受信任 CA 證書路徑。
 
@@ -539,25 +540,25 @@ PEM 格式的其他受信任 CA 證書路徑。
 
 與 `tls.certificate_authority` 衝突。
 
-### tls.client_certificate
+#### tls.client_certificate
 
 PEM 格式的用戶端證書鏈內容。
 
 與 `tls.client_certificate_path` 衝突。
 
-### tls.client_certificate_path
+#### tls.client_certificate_path
 
 PEM 格式的用戶端證書鏈路徑。
 
 與 `tls.client_certificate` 衝突。
 
-### tls.client_key
+#### tls.client_key
 
 PEM 格式的用戶端私鑰內容。
 
 與 `tls.client_key_path` 衝突。
 
-### tls.client_key_path
+#### tls.client_key_path
 
 PEM 格式的用戶端私鑰路徑。
 
@@ -565,29 +566,29 @@ PEM 格式的用戶端私鑰路徑。
 
 用戶端證書及私鑰必須同時設定或同時留空。
 
-### tls.client_key_password
+#### tls.client_key_password
 
 已加密用戶端私鑰的密碼。
 
-### tls.mca_certificate
+#### tls.mca_certificate
 
 PEM 格式的 AnyConnect 多重證書認證（MCA）證書鏈內容。
 
 與 `tls.mca_certificate_path` 衝突。
 
-### tls.mca_certificate_path
+#### tls.mca_certificate_path
 
 PEM 格式的 AnyConnect 多重證書認證（MCA）證書鏈路徑。
 
 與 `tls.mca_certificate` 衝突。
 
-### tls.mca_key
+#### tls.mca_key
 
 PEM 格式的 AnyConnect 多重證書認證（MCA）私鑰內容。
 
 與 `tls.mca_key_path` 衝突。
 
-### tls.mca_key_path
+#### tls.mca_key_path
 
 PEM 格式的 AnyConnect 多重證書認證（MCA）私鑰路徑。
 
@@ -595,60 +596,60 @@ PEM 格式的 AnyConnect 多重證書認證（MCA）私鑰路徑。
 
 MCA 證書及私鑰必須同時設定或同時留空。
 
-### tls.mca_key_password
+#### tls.mca_key_password
 
 已加密 MCA 私鑰的密碼。
 
-### form_entries
+#### form_entries
 
 認證表單欄位覆蓋。
 
 如設定了 `submission_key`，便按其配對項目，否則按 `form_id` 及 `name` 的組合配對。較後的相符項目優先。
 
-### form_entries.form_id
+#### form_entries.form_id
 
 認證表單識別碼，在 `form_entries.submission_key` 留空時與 `form_entries.name` 一併使用。
 
-### form_entries.submission_key
+#### form_entries.submission_key
 
 認證欄位的提交鍵。
 
 必須設定 `form_entries.submission_key`，或同時設定 `form_entries.form_id` 及 `form_entries.name`。
 
-### form_entries.name
+#### form_entries.name
 
 認證欄位名稱，在 `form_entries.submission_key` 留空時與 `form_entries.form_id` 一併使用。
 
-### form_entries.value
+#### form_entries.value
 
 自動填寫相符認證欄位的值。
 
 與 `form_entries.promote` 衝突。
 
-### form_entries.promote
+#### form_entries.promote
 
 以互動方式要求輸入相符的認證欄位，而不自動填寫值。
 
 與 `form_entries.value` 衝突。
 
-### on_demand
+#### on_demand
 
 <Callout type="info" title="自 sing-box 1.15.0 起" />
 
-允許在有需要時中斷此端點的連接。
+允許端點在必要時中斷連線。
 
-## UDP NAT 欄位
+### UDP NAT 欄位
 
 詳情請參閱 [UDP NAT 欄位](/configuration/shared/udp-nat/)。
 
-## 撥號欄位
+### 撥號欄位
 
-詳情請參閱[撥號欄位](/configuration/shared/dial/)。
+參閱[撥號欄位](/configuration/shared/dial/)了解詳情。
 
-## 互動式認證
+### 互動式認證
 
 在 sing-box 儀表板或任何 sing-box 圖形化用戶端中使用 `工具` > `端點` 來認證及管理端點。
 
-## DNS
+### DNS
 
 設定 [OpenConnect DNS 伺服器](/configuration/dns/server/openconnect/)以使用推送的 DNS 設定。

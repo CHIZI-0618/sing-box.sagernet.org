@@ -10,7 +10,7 @@ title: Client OpenVPN
 
 </Callout>
 
-## Structură
+### Structură
 
 ```json
 {
@@ -122,9 +122,9 @@ Puteți omite marcajul de tablou JSON [] când conținutul are un singur element
 
 </Callout>
 
-## Câmpuri
+### Câmpuri
 
-### mode
+#### mode
 
 Modul sesiunii OpenVPN, unul dintre `tls` sau `static_key`.
 
@@ -133,7 +133,7 @@ Implicit se folosește `tls`.
 `static_key` este un mod OpenVPN depreciat, fără canal de control TLS și
 fără confidențialitate persistentă (forward secrecy).
 
-### server
+#### server
 
 Adresa serverului OpenVPN.
 
@@ -141,13 +141,13 @@ Este necesar `server` sau `servers`.
 
 Intră în conflict cu `servers`.
 
-### server_port
+#### server_port
 
 Portul serverului OpenVPN.
 
 Obligatoriu când `server` este setat.
 
-### servers
+#### servers
 
 Lista serverelor OpenVPN.
 
@@ -157,31 +157,31 @@ Este necesar `server` sau `servers`.
 
 Intră în conflict cu `server`.
 
-### servers.server
+#### servers.server
 
 **Obligatoriu**
 
 Adresa serverului OpenVPN.
 
-### servers.server_port
+#### servers.server_port
 
 **Obligatoriu**
 
 Portul serverului OpenVPN.
 
-### servers.network
+#### servers.network
 
 Rețeaua de transport OpenVPN pentru acest server, una dintre `udp` sau `tcp`.
 
 Implicit se folosește `network` de la nivelul superior.
 
-### remote_random
+#### remote_random
 
 Amestecă aleatoriu ordinea din `servers` înainte de conectare.
 
 Dezactivat implicit.
 
-### network
+#### network
 
 Rețeaua de transport OpenVPN implicită, una dintre `udp` sau `tcp`.
 
@@ -189,7 +189,7 @@ Implicit se folosește `udp`.
 
 Această valoare se aplică pentru `server` și pentru intrările din `servers` care nu au propriul `network`.
 
-### address
+#### address
 
 Prefixele locale IPv4 și IPv6 ale tunelului.
 
@@ -197,35 +197,35 @@ Prefixele locale IPv4 și IPv6 ale tunelului.
 adrese sunt opționale și pot fi înlocuite cu adresele primite de la
 server.
 
-### peer_address
+#### peer_address
 
 Adresa IPv4 a perechii din tunel și gateway-ul VPN.
 
 Obligatoriu când în modul `static_key` este configurată o adresă IPv4 în `address`.
 
-### peer_address_ipv6
+#### peer_address_ipv6
 
 Adresa IPv6 a perechii din tunel și gateway-ul VPN.
 
 Obligatoriu când în modul `static_key` este configurată o adresă IPv6 în `address`.
 
-### topology
+#### topology
 
 Topologia tunelului, una dintre `net30`, `p2p` sau `subnet`.
 
 Dacă este gol în modul TLS, se folosește topologia primită de la server.
 
-### username
+#### username
 
 Numele de utilizator pentru autentificarea OpenVPN cu nume de utilizator și parolă.
 
 Disponibil doar în modul TLS.
 
-### password
+#### password
 
 Parola pentru autentificarea OpenVPN cu nume de utilizator și parolă.
 
-### auth_retry
+#### auth_retry
 
 Comportamentul după eșecul autentificării cu nume de utilizator și parolă, unul dintre `none`, `nointeract` sau `interact`.
 
@@ -233,15 +233,15 @@ Implicit se folosește `none`, care tratează un eșec permanent de autentificar
 
 `nointeract` și `interact` permit reîncercarea autentificării.
 
-### static_challenge
+#### static_challenge
 
 Textul provocării statice afișat la solicitarea unui răspuns de autentificare.
 
-### static_challenge_echo
+#### static_challenge_echo
 
 Afișează răspunsul la provocarea statică ca text simplu.
 
-### static_key
+#### static_key
 
 Conținutul cheii statice OpenVPN.
 
@@ -249,7 +249,7 @@ Obligatoriu în modul `static_key`.
 
 Intră în conflict cu `static_key_path`.
 
-### static_key_path
+#### static_key_path
 
 Calea către cheia statică OpenVPN.
 
@@ -257,25 +257,25 @@ Obligatoriu în modul `static_key` când `static_key` nu este setat.
 
 Intră în conflict cu `static_key`.
 
-### key_direction
+#### key_direction
 
 Direcția cheii statice, una dintre `server` sau `client`.
 
 Dacă este gol, cheia este folosită bidirecțional. Disponibil doar în modul `static_key`.
 
-### tls
+#### tls
 
 Obligatoriu în modul TLS.
 
 Configurația TLS a canalului de control OpenVPN.
 
-### tls.server_name
+#### tls.server_name
 
 Numele așteptat al certificatului serverului.
 
 Dacă este gol, verificarea numelui certificatului este dezactivată.
 
-### tls.server_name_type
+#### tls.server_name_type
 
 Câmpul certificatului comparat cu `tls.server_name`, unul dintre `subject`, `name` sau `name-prefix`.
 
@@ -283,7 +283,7 @@ Implicit se folosește `name` când `tls.server_name` este setat.
 
 `subject` compară subiectul complet al certificatului, `name` compară exact numele comun, iar `name-prefix` compară un prefix al numelui comun.
 
-### tls.certificate
+#### tls.certificate
 
 Conținutul certificatului CA de încredere.
 
@@ -291,7 +291,7 @@ Este necesar unul dintre `tls.certificate`, `tls.certificate_path` sau `tls.peer
 
 Intră în conflict cu `tls.certificate_path`.
 
-### tls.certificate_path
+#### tls.certificate_path
 
 Calea către certificatul CA de încredere.
 
@@ -299,25 +299,25 @@ Este necesar unul dintre `tls.certificate`, `tls.certificate_path` sau `tls.peer
 
 Intră în conflict cu `tls.certificate`.
 
-### tls.client_certificate
+#### tls.client_certificate
 
 Conținutul certificatului clientului.
 
 Intră în conflict cu `tls.client_certificate_path`.
 
-### tls.client_certificate_path
+#### tls.client_certificate_path
 
 Calea către certificatul clientului.
 
 Intră în conflict cu `tls.client_certificate`.
 
-### tls.client_key
+#### tls.client_key
 
 Conținutul cheii private a clientului.
 
 Intră în conflict cu `tls.client_key_path`.
 
-### tls.client_key_path
+#### tls.client_key_path
 
 Calea către cheia privată a clientului.
 
@@ -325,19 +325,19 @@ Intră în conflict cu `tls.client_key`.
 
 Certificatul și cheia clientului trebuie să fie fie ambele setate, fie ambele goale.
 
-### tls.peer_fingerprint
+#### tls.peer_fingerprint
 
 Amprentele SHA-256 permise ale certificatului final al serverului.
 
 Fiecare amprentă trebuie să aibă 64 de caractere hexazecimale minuscule, fără separatori.
 
-### tls.crl_path
+#### tls.crl_path
 
 Calea către o listă de revocare a certificatelor în format PEM sau DER, folosită pentru a respinge certificatele de server revocate.
 
 Dezactivat implicit.
 
-### tls.remote_certificate_ku
+#### tls.remote_certificate_ku
 
 Măștile de utilizare a cheii necesare pentru certificatul serverului, scrise ca valori hexazecimale în formatul OpenVPN `remote-cert-ku`.
 
@@ -345,7 +345,7 @@ Certificatul trebuie să conțină toți biții din cel puțin o mască configur
 
 Dezactivat implicit.
 
-### tls.remote_certificate_eku
+#### tls.remote_certificate_eku
 
 Utilizarea extinsă a cheii necesară pentru certificatul serverului.
 
@@ -355,7 +355,7 @@ Când este setat, acest câmp înlocuiește verificarea implicită `tls.remote_c
 
 Intră în conflict cu un `tls.remote_certificate_tls` configurat explicit.
 
-### tls.remote_certificate_tls
+#### tls.remote_certificate_tls
 
 Verificarea scopului certificatului perechii, una dintre `server`, `client` sau `none`.
 
@@ -365,32 +365,32 @@ Implicit se folosește `server`.
 
 Intră în conflict cu `tls.remote_certificate_eku`.
 
-### tls.certificate_profile
+#### tls.certificate_profile
 
 Profilul certificatului, unul dintre `insecure`, `legacy`, `preferred` sau `suiteb`.
 
 Implicit se folosește `legacy`.
 
 `insecure` acceptă lanțuri de certificate semnate cu MD5 și SHA-1 și chei vechi mai mici
-pentru compatibilitate cu perechi care nu pot fi modificate. Folosiți-l doar când perechea nu poate
-fi actualizată. `legacy` acceptă SHA-1, dar respinge semnăturile MD5; `preferred`
+pentru compatibilitate cu peer-uri care nu pot fi modificate. Utilizați-l doar atunci când peer-ul nu poate
+fi actualizat. `legacy` acceptă SHA-1, dar respinge semnăturile MD5; `preferred`
 necesită semnături și chei mai puternice.
 
-Când este selectat `suiteb`, lista de cifruri TLS 1.2 este implicit suitele Suite B ECDHE-ECDSA AES-GCM dacă `tls.cipher` este gol, iar grupurile TLS sunt implicit `secp256r1` și `secp384r1` dacă `tls.groups` este gol.
+Când este selectat `suiteb`, lista de cifruri TLS 1.2 folosește implicit suitele Suite B ECDHE-ECDSA AES-GCM dacă `tls.cipher` este gol, iar grupurile TLS folosesc implicit `secp256r1` și `secp384r1` dacă `tls.groups` este gol.
 
-### tls.ns_certificate_type
+#### tls.ns_certificate_type
 
-Verificare depreciată a tipului de certificat Netscape, una dintre `server` sau `client`.
+Verificarea învechită a tipului de certificat Netscape, una dintre `server` sau `client`.
 
 Dezactivat implicit. Preferați `tls.remote_certificate_tls`.
 
-### tls.version_min
+#### tls.version_min
 
 Versiunea TLS minimă, una dintre `1.0`, `1.1`, `1.2` sau `1.3`.
 
 Implicit se folosește `1.2`.
 
-### tls.version_max
+#### tls.version_max
 
 Versiunea TLS maximă, una dintre `1.0`, `1.1`, `1.2` sau `1.3`.
 
@@ -398,13 +398,13 @@ Implicit se folosește versiunea maximă acceptată.
 
 Valoarea nu poate fi mai mică decât `tls.version_min`.
 
-### tls.cipher
+#### tls.cipher
 
 Nume de suite de cifruri OpenSSL sau IANA, separate prin două puncte, permise pentru TLS 1.2 și versiunile anterioare, de exemplu `ECDHE-ECDSA-AES256-GCM-SHA384` sau `TLS-ECDHE-ECDSA-WITH-AES-256-GCM-SHA384`. Ordinea din listă este ignorată.
 
 Dacă este gol, se folosesc suitele de cifruri TLS implicite.
 
-### tls.groups
+#### tls.groups
 
 Grupuri de schimb de chei TLS separate prin două puncte. Ordinea din listă este ignorată.
 
@@ -412,7 +412,7 @@ Grupurile acceptate sunt `X25519`, `X25519MLKEM768`, `secp256r1`, `secp384r1` ș
 
 Dacă este gol, se folosesc grupurile TLS implicite.
 
-### tls.control_wrap
+#### tls.control_wrap
 
 Încapsularea canalului de control OpenVPN.
 
@@ -420,29 +420,29 @@ Echivalent cu `tls-auth`, `tls-crypt` și `tls-crypt-v2` din OpenVPN.
 
 Dezactivat dacă este gol.
 
-### tls.control_wrap.type
+#### tls.control_wrap.type
 
 Tipul de încapsulare a canalului de control, unul dintre `tls_auth`, `tls_crypt` sau `tls_crypt_v2`.
 
-### tls.control_wrap.key
+#### tls.control_wrap.key
 
 Conținutul cheii de încapsulare a canalului de control.
 
 Intră în conflict cu `tls.control_wrap.key_path`.
 
-### tls.control_wrap.key_path
+#### tls.control_wrap.key_path
 
 Calea către cheia de încapsulare a canalului de control.
 
 Intră în conflict cu `tls.control_wrap.key`.
 
-### tls.control_wrap.direction
+#### tls.control_wrap.direction
 
 Direcția cheii `tls-auth`, una dintre `server` sau `client`.
 
 Disponibil doar când `tls.control_wrap.type` este `tls_auth`. Dacă este gol, cheia este folosită bidirecțional.
 
-### cipher
+#### cipher
 
 Cifrul canalului de date folosit în modul `static_key`.
 
@@ -452,7 +452,7 @@ ARIA-CBC și Camellia-CBC, `SEED-CBC`, `SM4-CBC` și `NONE`.
 
 Disponibil doar în modul `static_key`.
 
-### data_ciphers
+#### data_ciphers
 
 Cifrurile permise pentru canalul de date OpenVPN.
 
@@ -465,7 +465,7 @@ CFB și OFB ale AES, ARIA, Camellia, DES, Blowfish și CAST5, formele CBC,
 CFB și OFB ale SEED și SM4, precum și `NONE`. CFB și OFB sunt disponibile doar
 în modul TLS.
 
-### data_ciphers_fallback
+#### data_ciphers_fallback
 
 Cifrul canalului de date pentru perechile care nu acceptă negocierea cifrului.
 
@@ -473,26 +473,26 @@ Dezactivat implicit.
 
 Disponibil doar în modul TLS.
 
-### auth
+#### auth
 
 Algoritmul de rezumat pentru autentificarea canalului de date OpenVPN.
 
 Implicit se folosește `SHA1`. Se aplică doar cifrurilor de date non-AEAD și pentru `tls_auth`.
 
-### mss_fix
+#### mss_fix
 
 Dimensiunea maximă a pachetului UDP OpenVPN, folosită pentru limitarea MSS a conexiunilor TCP trimise prin tunel.
 
 Dacă este gol, se folosește valoarea implicită din OpenVPN upstream: `fragment` când este configurat,
 altfel `1492` pentru MTU-ul implicit al tunelului sau MTU-ul configurat al tunelului.
 
-### mss_fix_disabled
+#### mss_fix_disabled
 
 Dezactivează limitarea MSS, inclusiv limitarea implicită.
 
 Intră în conflict cu `mss_fix` și `mss_fix_mode`.
 
-### mss_fix_mode
+#### mss_fix_mode
 
 Modul de calcul al MSS OpenVPN pentru un `mss_fix` explicit, unul dintre `mtu` sau `fixed`.
 
@@ -500,7 +500,7 @@ O valoare goală folosește calculul OpenVPN obișnuit, care ține cont de înca
 
 Necesită `mss_fix`.
 
-### fragment
+#### fragment
 
 Dimensiunea maximă a pachetului UDP OpenVPN, folosită pentru fragmentarea canalului de date OpenVPN.
 
@@ -508,29 +508,29 @@ Dezactivat când este `0`. O valoare nenulă trebuie să fie cel puțin `68`.
 
 Intră în conflict cu transportul TCP.
 
-### replay_window
+#### replay_window
 
 Dimensiunea ferestrei de protecție împotriva reluării pentru canalul de date UDP. Implicit se folosește `64`. Valoarea maximă este `65536`.
 
-### replay_window_time
+#### replay_window_time
 
 Durata ferestrei de protecție împotriva reluării pentru canalul de date UDP. Implicit se folosește `15s`, iar valoarea maximă este `10m`.
 
 Valoarea trebuie să fie în secunde întregi.
 
-### compression
+#### compression
 
 Modul de încadrare OpenVPN `compress`, unul dintre `none`, `no`, `lz4`, `lz4-v2`, `stub`, `stub-v2`, `disabled` sau `off`.
 
 Dezactivat implicit.
 
-### compression_lzo
+#### compression_lzo
 
 Modul OpenVPN `comp-lzo`, unul dintre `none`, `no`, `yes`, `adaptive`, `asym`, `disabled` sau `off`.
 
 Dezactivat implicit.
 
-### allow_compression
+#### allow_compression
 
 Politica pentru compresia trimisă de server, una dintre `no`, `asym` sau `yes`.
 
@@ -538,20 +538,20 @@ Implicit se folosește `no`, care permite doar încadrarea stub pentru compresie
 
 Când este setat la `no`, intră în conflict cu compresia non-stub activată prin `compression` sau `compression_lzo`.
 
-### route_no_pull
+#### route_no_pull
 
 Ignoră rutele, setările DNS și DHCP, metricile rutelor, `redirect-gateway`,
 `redirect-private`, `block-ipv6` și `block-outside-dns` trimise de server.
 
 Dezactivat implicit.
 
-### pull_filters
+#### pull_filters
 
 Filtre ordonate pentru opțiunile trimise de server.
 
 Se aplică primul filtru al cărui `text` este un prefix, sensibil la majuscule, al întregii opțiuni trimise. Opțiunile care nu corespund niciunui filtru sunt acceptate.
 
-### pull_filters.action
+#### pull_filters.action
 
 **Obligatoriu**
 
@@ -559,7 +559,7 @@ Acțiunea filtrului, una dintre `accept`, `ignore` sau `reject`.
 
 `accept` aplică opțiunea, `ignore` o elimină, iar `reject` închide conexiunea.
 
-### pull_filters.text
+#### pull_filters.text
 
 **Obligatoriu**
 
@@ -567,31 +567,31 @@ Prefixul sensibil la majuscule comparat cu numele și valoarea opțiunii trimise
 
 De exemplu, `route ` corespunde opțiunilor de rută IPv4 trimise, dar nu și `route-gateway`.
 
-### routes
+#### routes
 
 Prefixele IPv4 și IPv6 preferate de rutarea sing-box pentru acest punct final OpenVPN.
 
 Aceste rute sunt folosite pe lângă rutele acceptate de la server.
 
-### route_gateway
+#### route_gateway
 
 Gateway-ul IPv4 pentru rutele prin punctul final OpenVPN.
 
 Dacă este gol, se folosește gateway-ul VPN primit de la server.
 
-### route_metric
+#### route_metric
 
 Metrica implicită pentru rutele prin punctul final OpenVPN.
 
 Când este `0`, se folosește valoarea implicită a platformei.
 
-### redirect_gateway
+#### redirect_gateway
 
 Preferă punctul final OpenVPN pentru toate destinațiile IPv4 în rutarea sing-box.
 
 Dezactivat implicit.
 
-### redirect_gateway_flags
+#### redirect_gateway_flags
 
 Indicatorii OpenVPN `redirect-gateway`.
 
@@ -602,19 +602,19 @@ iar `ipv6` preferă și prefixele IPv6 specifice serverului upstream.
 
 Gol implicit.
 
-### redirect_private
+#### redirect_private
 
 Acceptă `redirect_gateway_flags` fără a adăuga preferința rutei implicite.
 
 Dezactivat implicit.
 
-### block_ipv6
+#### block_ipv6
 
 Respinge local traficul IPv6 în loc să îl trimită prin VPN.
 
 Dezactivat implicit.
 
-### ping_interval
+#### ping_interval
 
 Intervalul după care clientul trimite un ping pe canalul de date când nu a fost trimis niciun pachet către server.
 
@@ -624,7 +624,7 @@ Valoarea trebuie să fie în secunde întregi.
 
 Dezactivat implicit.
 
-### ping_restart
+#### ping_restart
 
 Timpul fără niciun pachet primit după care clientul se reconectează la server.
 
@@ -635,80 +635,80 @@ Valoarea trebuie să fie în secunde întregi.
 Dacă este gol, conexiunile UDP cu pull activat folosesc `120s` până când
 serverul trimite altă valoare. TCP nu folosește un timp de expirare implicit pentru recepție.
 
-### ping_restart_disabled
+#### ping_restart_disabled
 
 Dezactivează timpul de expirare inițial de `120s` pentru pull pe UDP și orice timp de expirare ping-restart configurat local.
 
 Intră în conflict cu `ping_restart`.
 
-### renegotiate_interval
+#### renegotiate_interval
 
 Intervalul de renegociere TLS OpenVPN.
 
 Dacă este gol, se folosește valoarea implicită OpenVPN `1h`.
 
-### renegotiate_disabled
+#### renegotiate_disabled
 
 Dezactivează renegocierea TLS bazată pe timp, inclusiv intervalul implicit.
 
 Intră în conflict cu `renegotiate_interval`.
 
-### renegotiate_bytes
+#### renegotiate_bytes
 
 Renegociază cheile canalului de date după acest număr de octeți. `0` folosește valoarea implicită OpenVPN, dependentă de cifru.
 
-### renegotiate_packets
+#### renegotiate_packets
 
 Renegociază cheile canalului de date după acest număr de pachete. `0` folosește valoarea implicită OpenVPN, dependentă de cifru.
 
-### tls_timeout
+#### tls_timeout
 
 Timpul de expirare inițial pentru retransmiterea pachetelor de control TLS. Dacă este gol, se folosește valoarea implicită OpenVPN `2s`.
 
-### handshake_window
+#### handshake_window
 
 Timpul maxim permis pentru handshake-ul TLS inițial și pentru fiecare renegociere. Dacă este gol, se folosește valoarea implicită OpenVPN `1m`.
 
-### explicit_exit_notify
+#### explicit_exit_notify
 
 Numărul de notificări de ieșire OpenVPN trimise la închiderea unei conexiuni UDP.
 
 Notificările sunt trimise la interval de o secundă. Dezactivat când este `0`.
 
-### system
+#### system
 
 Folosește o interfață de sistem.
 
 Necesită privilegii și nu poate intra în conflict cu interfețele de sistem existente.
 
-Dacă este dezactivat, sing-box folosește o stivă de rețea internă.
+Dacă este dezactivat, sing-box folosește stiva de rețea internă.
 
-### name
+#### name
 
 Nume personalizat pentru interfața de sistem.
 
 Implicit se folosește un nume de interfață `ovpn` generat automat.
 
-### mtu
+#### mtu
 
 MTU-ul interfeței OpenVPN.
 
 Dacă este gol, se folosește `1500` până la primirea unui MTU trimis de server.
 
-### on_demand
+#### on_demand
 
 <Callout type="info" title="Începând cu sing-box 1.15.0" />
 
 Permite deconectarea punctului final atunci când este necesar.
 
-## Câmpuri UDP NAT
+### Câmpuri UDP NAT
 
 Consultați [Câmpuri UDP NAT](/configuration/shared/udp-nat/) pentru detalii.
 
-## Câmpuri de conectare
+### Câmpuri de conectare
 
 Consultați [Câmpuri de conectare](/configuration/shared/dial/) pentru detalii.
 
-## Autentificare interactivă
+### Autentificare interactivă
 
-Folosiți `Instrumente` > `Puncte finale` din panoul de control sing-box sau din orice client grafic sing-box pentru a autentifica și gestiona punctul final.
+Folosiți `Instrumente` > `Puncte finale` din tabloul de bord sing-box sau din orice client grafic sing-box pentru a autentifica și gestiona punctul final.

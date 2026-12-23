@@ -6,7 +6,7 @@ title: SSTP ক্লায়েন্ট
 
 `sstp-client` এন্ডপয়েন্ট হলো একটি [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/) ক্লায়েন্ট।
 
-## গঠন [#structure]
+### গঠন [#structure]
 
 ```json
 {
@@ -44,37 +44,45 @@ title: SSTP ক্লায়েন্ট
 }
 ```
 
-## ফিল্ড [#fields]
+### ফিল্ড [#fields]
 
-### server
+#### server
 
 **আবশ্যক**
 
-SSTP সার্ভারের অ্যাড্রেস।
+সার্ভারের অ্যাড্রেস।
 
-### server_port
+#### server_port
 
-SSTP সার্ভারের পোর্ট।
+সার্ভারের পোর্ট।
 
-### host
+ডিফল্টভাবে `443` ব্যবহার করা হয়।
+
+#### host
 
 HTTP `Host` হেডার।
 
-### tls
+#### tls
 
 **আবশ্যক**
 
 TLS কনফিগারেশন, দেখুন [TLS](/configuration/shared/tls/#outbound)।
 
-### username, password
+#### username
 
-পাসওয়ার্ড-ভিত্তিক PPP অথেনটিকেশনের ক্রেডেনশিয়াল। ইউজারনেমে একটি Windows ডোমেইন অন্তর্ভুক্ত থাকতে পারে।
+পাসওয়ার্ড-ভিত্তিক PPP অথেনটিকেশনের ইউজারনেম।
 
-### identity
+এতে একটি Windows ডোমেইন অন্তর্ভুক্ত থাকতে পারে।
+
+#### password
+
+পাসওয়ার্ড-ভিত্তিক PPP অথেনটিকেশনের পাসওয়ার্ড।
+
+#### identity
 
 বাইরের EAP আইডেন্টিটি।
 
-### auth_methods
+#### auth_methods
 
 পছন্দের ক্রমানুসারে PPP অথেনটিকেশন পদ্ধতি।
 
@@ -89,52 +97,80 @@ TLS কনফিগারেশন, দেখুন [TLS](/configuration/shared/
 | `eap-tls` | EAP-TLS |
 | `peap` | EAP-MSCHAPv2 বা EAP-TLS সহ PEAPv0 |
 
-### eap_tls
+#### eap_tls
 
 EAP-TLS ও PEAP-এর জন্য TLS কনফিগারেশন।
 
-#### server_name, insecure
+#### eap_tls.server_name
 
-অভ্যন্তরীণ TLS সংযোগের জন্য সার্ভার নেম ও সার্টিফিকেট যাচাইয়ের সেটিংস, দেখুন [TLS](/configuration/shared/tls/#outbound)।
+অভ্যন্তরীণ TLS সার্ভার সার্টিফিকেট যাচাই করার সার্ভার নেম।
 
-#### certificate, certificate_path
+ডিফল্টভাবে `tls`-এর সার্ভার নেম ব্যবহৃত হয়।
 
-PEM ফরম্যাটে বিশ্বস্ত CA সার্টিফিকেট, অথবা PEM ফাইলগুলির পাথ।
+#### eap_tls.insecure
 
-#### client_certificate, client_certificate_path
+যেকোনো অভ্যন্তরীণ TLS সার্ভার সার্টিফিকেট গ্রহণ করে।
 
-PEM ফরম্যাটে ক্লায়েন্ট সার্টিফিকেট চেইন, অথবা চেইনের পাথ। EAP-TLS-এর জন্য আবশ্যক।
+#### eap_tls.certificate
 
-#### client_key, client_key_path
+অভ্যন্তরীণ TLS সার্ভার সার্টিফিকেট যাচাই করার জন্য PEM ফরম্যাটে বিশ্বস্ত CA সার্টিফিকেট লাইন অ্যারে।
 
-PEM ফরম্যাটে ক্লায়েন্ট প্রাইভেট কী, অথবা কী-এর পাথ। EAP-TLS-এর জন্য আবশ্যক।
+#### eap_tls.certificate_path
 
-### mppe
+অভ্যন্তরীণ TLS সার্ভার সার্টিফিকেট যাচাই করার জন্য PEM ফরম্যাটে বিশ্বস্ত CA সার্টিফিকেটের পাথ।
+
+#### eap_tls.client_certificate
+
+PEM ফরম্যাটে ক্লায়েন্ট সার্টিফিকেট চেইন লাইন অ্যারে।
+
+EAP-TLS-এর জন্য আবশ্যক।
+
+#### eap_tls.client_certificate_path
+
+PEM ফরম্যাটে ক্লায়েন্ট সার্টিফিকেট চেইনের পাথ।
+
+#### eap_tls.client_key
+
+PEM ফরম্যাটে ক্লায়েন্ট প্রাইভেট কী লাইন অ্যারে।
+
+EAP-TLS-এর জন্য আবশ্যক।
+
+#### eap_tls.client_key_path
+
+PEM ফরম্যাটে ক্লায়েন্ট প্রাইভেট কী-এর পাথ।
+
+#### mppe
 
 PPP নেগোশিয়েশনের সময় Microsoft Point-to-Point Encryption (MPPE) অনুরোধ করে।
 
-### system
+#### system
 
 সিস্টেম ইন্টারফেস ব্যবহার করে।
 
-প্রিভিলেজ আবশ্যক।
+প্রিভিলেজ আবশ্যক এবং বিদ্যমান সিস্টেম ইন্টারফেসের সাথে সাংঘর্ষিক হতে পারবে না।
 
-### name
+বন্ধ থাকলে sing-box অভ্যন্তরীণ নেটওয়ার্ক স্ট্যাক ব্যবহার করে।
+
+#### name
 
 সিস্টেম ইন্টারফেসের জন্য কাস্টম ইন্টারফেসের নাম।
 
-### mtu
+ডিফল্টভাবে স্বয়ংক্রিয়ভাবে তৈরি `sstp` ইন্টারফেসের নাম ব্যবহৃত হয়।
 
-বাইটে সর্বোচ্চ PPP পেলোডের আকার।
+#### mtu
 
-### on_demand
+টানেল MTU।
+
+ডিফল্টভাবে `1500` ব্যবহার করা হবে।
+
+#### on_demand
 
 প্রয়োজনে এন্ডপয়েন্টটি সংযোগ বিচ্ছিন্ন করার অনুমতি দেয়।
 
-## UDP NAT ফিল্ড [#udp-nat-fields]
+### UDP NAT ফিল্ড [#udp-nat-fields]
 
 বিস্তারিত জানতে [UDP NAT ফিল্ড](/configuration/shared/udp-nat/) দেখুন।
 
-## ডায়াল ফিল্ড [#dial-fields]
+### ডায়াল ফিল্ড [#dial-fields]
 
 বিস্তারিত জানতে [ডায়াল ফিল্ড](/configuration/shared/dial/) দেখুন।

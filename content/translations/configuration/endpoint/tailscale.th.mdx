@@ -154,8 +154,6 @@ URL ของเซิร์ฟเวอร์ประสานงาน
 
 [ฟิลด์ Dial](/configuration/shared/dial/) ที่ใช้เชื่อมต่อไปยังเซิร์ฟเวอร์ DERP
 
-`detour` ต้องใช้ `derp_region` หรือ `derp_servers`
-
 #### derp_region
 
 <Callout type="info" title="ตั้งแต่ sing-box 1.15.0" />
@@ -172,9 +170,33 @@ URL ของเซิร์ฟเวอร์ประสานงาน
 
 เซิร์ฟเวอร์ DERP แบบกำหนดเองที่จะใช้เป็นภูมิภาคหลัก
 
-ดูโครงสร้างที่[derp_servers](/configuration/inbound/tailcat/#derp_servers) ในขาเข้า Tailcat
+รูปแบบออบเจ็กต์:
+
+```json
+{
+  "server": "",
+  "server_port": 0,
+  "stun_port": 0,
+  "tls": {}
+}
+```
+
+ฟิลด์ของออบเจ็กต์:
+
+- `server`: **จำเป็น** ที่อยู่เซิร์ฟเวอร์ DERP
+- `server_port`: พอร์ตเซิร์ฟเวอร์ DERP ค่าเริ่มต้นคือ `443`
+- `stun_port`: พอร์ตเซิร์ฟเวอร์ STUN ค่าเริ่มต้นคือ `3478`
+- `tls`: [TLS](/configuration/shared/tls/#outbound)
+
+การตั้งค่าสมาชิกอาร์เรย์เป็นสตริง `__SERVER__` เทียบเท่ากับการกำหนดค่า:
+
+```json
+{ "server": __SERVER__ }
+```
 
 โหนดอื่นจะเข้าถึงโหนดนี้ผ่าน DERP ได้ก็ต่อเมื่อกำหนดค่าเซิร์ฟเวอร์เดียวกันไว้
+
+ขัดแย้งกับ `derp_region`
 
 #### disable_control_derp_servers
 
@@ -187,8 +209,6 @@ URL ของเซิร์ฟเวอร์ประสานงาน
 <Callout type="info" title="ตั้งแต่ sing-box 1.15.0" />
 
 [ฟิลด์ Dial](/configuration/shared/dial/) ที่ใช้สำหรับการเชื่อมต่อโดยตรงไปยังโหนดอื่น
-
-`detour` ขัดแย้งกับ `listen_port` และ `relay_server_port`
 
 #### listen_port
 
@@ -220,9 +240,9 @@ URL ของเซิร์ฟเวอร์ประสานงาน
 
 #### udp_timeout
 
-ระยะเวลาหมดอายุของ UDP NAT
+เวลาหมดอายุของ UDP NAT
 
-ค่าเริ่มต้นคือ `5m`
+ใช้ `5m` โดยค่าเริ่มต้น
 
 #### ssh_server
 

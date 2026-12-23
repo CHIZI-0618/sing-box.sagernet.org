@@ -35,15 +35,11 @@ Les requêtes DNS sont envoyées aux résolveurs envoyés par le serveur VPN, vi
 
 #### accept_default_resolvers
 
-Accepte les résolveurs généraux envoyés par le serveur VPN pour les requêtes sans correspondance.
-
-Si cette option est activée, les résolveurs généraux ne sont utilisés par défaut que si le serveur demande que tout le DNS passe par le tunnel, ou s’il ne fournit ni règles ni suffixes de DNS fractionné. Sinon, les requêtes sans correspondance renvoient `NXDOMAIN`.
+Utilise les serveurs DNS du VPN pour les requêtes en dehors des domaines de recherche annoncés.
 
 #### accept_search_domain
 
-Si cette option est activée et que des domaines de recherche ont été envoyés, les requêtes à étiquette unique (par exemple `intranet`) sont réessayées avec chaque domaine de recherche jusqu’à ce que l’une aboutisse.
-
-Si chaque expansion par domaine de recherche renvoie `NXDOMAIN`, le nom non qualifié d’origine suit le comportement normal du résolveur par défaut.
+Lors de la résolution d’un nom à une seule étiquette, essaie dans l’ordre chaque domaine de recherche annoncé.
 
 ### Exemples [#examples]
 

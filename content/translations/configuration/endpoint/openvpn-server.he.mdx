@@ -10,7 +10,7 @@ title: שרת OpenVPN
 
 </Callout>
 
-## מבנה [#structure]
+### מבנה [#structure]
 
 ```json
 {
@@ -110,13 +110,13 @@ title: שרת OpenVPN
 
 </Callout>
 
-## שדות האזנה [#listen-fields]
+### שדות האזנה [#listen-fields]
 
 לפרטים ראו [שדות האזנה](/configuration/shared/listen/). ‏`udp_timeout` הוא חלק מ[שדות UDP NAT](#udp-nat-fields) להלן.
 
-## שדות [#fields]
+### שדות [#fields]
 
-### system
+#### system
 
 שימוש בממשק מערכת.
 
@@ -124,19 +124,19 @@ title: שרת OpenVPN
 
 אם מושבת, sing-box משתמש במחסנית הרשת הפנימית.
 
-### name
+#### name
 
 שם ממשק מותאם אישית עבור ממשק המערכת.
 
 כברירת מחדל נעשה שימוש בשם ממשק `ovpn` שנוצר אוטומטית.
 
-### mtu
+#### mtu
 
 ‏MTU של ממשק OpenVPN.
 
 כברירת מחדל נעשה שימוש ב-`1500`.
 
-### mode
+#### mode
 
 מצב ההפעלה של OpenVPN; אחד מבין `tls` או `static_key`.
 
@@ -144,7 +144,7 @@ title: שרת OpenVPN
 
 ‏`static_key` משרת עמית אחד ללא ערוץ בקרה TLS או סודיות קדימה.
 
-### network
+#### network
 
 רשת התובלה של OpenVPN; אחד מבין `udp` או `tcp`.
 
@@ -153,19 +153,19 @@ title: שרת OpenVPN
 מוגשת רשת תובלה אחת בלבד לכל נקודת קצה; כדי להגיש הן TCP והן UDP,
 יש להגדיר שתי נקודות קצה עם רשתות משנה נפרדות ב-`address`.
 
-### remote
+#### remote
 
 כתובת עמית מרוחק קבועה עבור שרת UDP במצב `static_key`.
 
 נדרש יחד עם `remote_port` במצב UDP עם `static_key`.
 
-### remote_port
+#### remote_port
 
 פורט עמית מרוחק קבוע עבור שרת UDP במצב `static_key`.
 
 נדרש יחד עם `remote` במצב UDP עם `static_key`.
 
-### max_clients
+#### max_clients
 
 מספר מרבי של הפעלות לקוח TLS פעילות וממתינות.
 
@@ -173,7 +173,7 @@ title: שרת OpenVPN
 
 חייב להיות `0` או `1` במצב `static_key`.
 
-### address
+#### address
 
 **חובה**
 
@@ -187,25 +187,25 @@ title: שרת OpenVPN
 
 במצב `static_key` אלו הן קידומות המנהרה המקומיות ולא מאגרי כתובות.
 
-### peer_address
+#### peer_address
 
 כתובת העמית של מנהרת IPv4.
 
 נדרש כאשר מוגדרת `address` של IPv4 במצב `static_key`.
 
-### peer_address_ipv6
+#### peer_address_ipv6
 
 כתובת העמית של מנהרת IPv6.
 
 נדרש כאשר מוגדרת `address` של IPv6 במצב `static_key`.
 
-### topology
+#### topology
 
 טופולוגיית OpenVPN הנדחפת ללקוחות; אחד מבין `subnet`, `p2p` או `net30`.
 
 כברירת מחדל נעשה שימוש ב-`subnet` במצב TLS. במצב `static_key` נעשה שימוש ב-`p2p` כברירת מחדל.
 
-### duplicate_cn
+#### duplicate_cn
 
 אפשור מספר לקוחות פעילים בעלי אותו שם נפוץ (common name) של תעודה מאומתת או אותו שם משתמש.
 
@@ -215,7 +215,7 @@ title: שרת OpenVPN
 
 זמין במצב TLS בלבד.
 
-### users
+#### users
 
 רשימת משתמשי שם משתמש/סיסמה ב-OpenVPN.
 
@@ -223,21 +223,21 @@ title: שרת OpenVPN
 
 זמין במצב TLS בלבד.
 
-### users.username
+#### users.username
 
 שם משתמש.
 
-### users.password
+#### users.password
 
 סיסמה.
 
-### users.address
+#### users.address
 
 <Callout type="info" title="החל מ-sing-box 1.15.0" />
 
 רשימת קידומות IP בתוך [address](#address) השמורות למשתמש.
 
-### static_key
+#### static_key
 
 תוכן המפתח הסטטי של OpenVPN.
 
@@ -245,7 +245,7 @@ title: שרת OpenVPN
 
 מתנגש עם `static_key_path`.
 
-### static_key_path
+#### static_key_path
 
 נתיב למפתח הסטטי של OpenVPN.
 
@@ -253,7 +253,7 @@ title: שרת OpenVPN
 
 מתנגש עם `static_key`.
 
-### key_direction
+#### key_direction
 
 כיוון המפתח הסטטי; אחד מבין `server` או `client`.
 
@@ -261,13 +261,13 @@ title: שרת OpenVPN
 
 זמין במצב `static_key` בלבד.
 
-### tls
+#### tls
 
 נדרש במצב TLS.
 
 תצורת TLS של ערוץ הבקרה ב-OpenVPN.
 
-### tls.certificate
+#### tls.certificate
 
 תוכן תעודת שרת ה-TLS.
 
@@ -275,7 +275,7 @@ title: שרת OpenVPN
 
 מתנגש עם `tls.certificate_path`.
 
-### tls.certificate_path
+#### tls.certificate_path
 
 נתיב לתעודת שרת ה-TLS.
 
@@ -283,7 +283,7 @@ title: שרת OpenVPN
 
 מתנגש עם `tls.certificate`.
 
-### tls.key
+#### tls.key
 
 תוכן המפתח הפרטי של שרת ה-TLS.
 
@@ -291,7 +291,7 @@ title: שרת OpenVPN
 
 מתנגש עם `tls.key_path`.
 
-### tls.key_path
+#### tls.key_path
 
 נתיב למפתח הפרטי של שרת ה-TLS.
 
@@ -299,7 +299,7 @@ title: שרת OpenVPN
 
 מתנגש עם `tls.key`.
 
-### tls.client_certificate
+#### tls.client_certificate
 
 תוכן תעודת ה-CA של TLS, המשמשת לאימות תעודות לקוח.
 
@@ -307,7 +307,7 @@ title: שרת OpenVPN
 
 מתנגש עם `tls.client_certificate_path`.
 
-### tls.client_certificate_path
+#### tls.client_certificate_path
 
 נתיב לתעודת ה-CA של TLS, המשמשת לאימות תעודות לקוח.
 
@@ -315,7 +315,7 @@ title: שרת OpenVPN
 
 מתנגש עם `tls.client_certificate`.
 
-### tls.verify_client_certificate
+#### tls.verify_client_certificate
 
 מדיניות תעודת לקוח של OpenVPN; אחד מבין `require`, `optional` או `none`.
 
@@ -325,37 +325,37 @@ title: שרת OpenVPN
 
 אם מוגדר ל-`none`, תעודות לקוח אינן מבוקשות.
 
-### tls.client_name
+#### tls.client_name
 
 שם תעודת הלקוח הצפוי. מושבת כאשר ריק.
 
-### tls.client_name_type
+#### tls.client_name_type
 
 שדה התעודה המותאם מול `tls.client_name`; אחד מבין `subject`, `name` או `name-prefix`.
 
 כברירת מחדל נעשה שימוש ב-`name` כאשר `tls.client_name` מוגדר.
 
-### tls.peer_fingerprint
+#### tls.peer_fingerprint
 
 טביעות אצבע SHA-256 מותרות של תעודות עלה (leaf) של לקוחות. ניתן להשתמש באימות מבוסס טביעת אצבע בלבד ללא CA של לקוח.
 
-### tls.crl_path
+#### tls.crl_path
 
 נתיב לרשימת ביטול תעודות המשמשת לדחיית תעודות לקוח שבוטלו.
 
-### tls.remote_certificate_ku
+#### tls.remote_certificate_ku
 
 מסכות שימוש מפתח נדרשות לתעודת הלקוח בפורמט `remote-cert-ku` של OpenVPN.
 
-### tls.remote_certificate_eku
+#### tls.remote_certificate_eku
 
 שימוש מפתח מורחב נדרש לתעודת הלקוח. מתנגש עם `tls.remote_certificate_tls` שהוגדר במפורש.
 
-### tls.remote_certificate_tls
+#### tls.remote_certificate_tls
 
 בדיקת ייעוד תעודת הלקוח; אחד מבין `server`, `client` או `none`. כברירת מחדל נעשה שימוש ב-`client`.
 
-### tls.certificate_profile
+#### tls.certificate_profile
 
 פרופיל תעודה; אחד מבין `insecure`, `legacy`, `preferred` או `suiteb`.
 
@@ -365,25 +365,25 @@ title: שרת OpenVPN
 
 כאשר נבחר `suiteb`, רשימת הצפנים של TLS 1.2 מקבלת כברירת מחדל את חבילות Suite B ECDHE-ECDSA AES-GCM כאשר `tls.cipher` ריק, וקבוצות ה-TLS מקבלות כברירת מחדל את `secp256r1` ו-`secp384r1` כאשר `tls.groups` ריק.
 
-### tls.ns_certificate_type
+#### tls.ns_certificate_type
 
 בדיקת סוג תעודת Netscape שהוצאה משימוש; אחד מבין `server` או `client`.
 
-### tls.version_min
+#### tls.version_min
 
 גרסת TLS מזערית. כברירת מחדל נעשה שימוש ב-`1.2`.
 
-### tls.version_max
+#### tls.version_max
 
 גרסת TLS מרבית. כברירת מחדל נעשה שימוש בגרסה הנתמכת הגבוהה ביותר.
 
-### tls.cipher
+#### tls.cipher
 
 שמות חבילות צופן של OpenSSL או IANA מופרדים בנקודתיים המותרים עבור TLS 1.2 ומוקדם יותר, כגון `ECDHE-ECDSA-AES256-GCM-SHA384` או `TLS-ECDHE-ECDSA-WITH-AES-256-GCM-SHA384`. מתעלמים מסדר הרשימה.
 
 כאשר ריק, נעשה שימוש בחבילות צופן ה-TLS ברירת המחדל.
 
-### tls.groups
+#### tls.groups
 
 קבוצות החלפת מפתחות TLS מופרדות בנקודתיים. מתעלמים מסדר הרשימה.
 
@@ -391,7 +391,7 @@ title: שרת OpenVPN
 
 כאשר ריק, נעשה שימוש בקבוצות ה-TLS ברירת המחדל.
 
-### tls.control_wrap
+#### tls.control_wrap
 
 עטיפת ערוץ הבקרה של OpenVPN.
 
@@ -399,7 +399,7 @@ title: שרת OpenVPN
 
 מושבת כברירת מחדל.
 
-### tls.control_wrap.type
+#### tls.control_wrap.type
 
 **חובה**
 
@@ -407,7 +407,7 @@ title: שרת OpenVPN
 
 עבור `tls_crypt_v2`, המפתח הוא מפתח השרת.
 
-### tls.control_wrap.key
+#### tls.control_wrap.key
 
 תוכן מפתח עטיפת ערוץ הבקרה.
 
@@ -415,7 +415,7 @@ title: שרת OpenVPN
 
 מתנגש עם `tls.control_wrap.key_path`.
 
-### tls.control_wrap.key_path
+#### tls.control_wrap.key_path
 
 נתיב למפתח עטיפת ערוץ הבקרה.
 
@@ -423,7 +423,7 @@ title: שרת OpenVPN
 
 מתנגש עם `tls.control_wrap.key`.
 
-### tls.control_wrap.direction
+#### tls.control_wrap.direction
 
 כיוון המפתח עבור `tls-auth` ב-OpenVPN; אחד מבין `server` או `client`.
 
@@ -433,7 +433,7 @@ title: שרת OpenVPN
 
 אם ריק, המפתח משמש באופן דו-כיווני, בדומה להשמטת `key-direction` בשני העמיתים.
 
-### tls.control_wrap.force_cookie
+#### tls.control_wrap.force_cookie
 
 חיוב לקוחות `tls-crypt-v2` מעל UDP לתמוך בעוגיות הפעלה חסרות מצב.
 
@@ -442,7 +442,7 @@ title: שרת OpenVPN
 
 מושבת כברירת מחדל.
 
-### cipher
+#### cipher
 
 צופן ערוץ הנתונים המשמש במצב `static_key`.
 
@@ -450,7 +450,7 @@ title: שרת OpenVPN
 
 זמין במצב `static_key` בלבד.
 
-### data_ciphers
+#### data_ciphers
 
 צופני ערוץ נתונים מותרים ב-OpenVPN.
 
@@ -460,7 +460,7 @@ title: שרת OpenVPN
 
 זמין במצב TLS בלבד.
 
-### data_ciphers_fallback
+#### data_ciphers_fallback
 
 צופן ערוץ נתונים ב-OpenVPN עבור לקוחות ישנים שאינם תומכים במשא ומתן על צפנים.
 
@@ -470,69 +470,69 @@ title: שרת OpenVPN
 
 זמין במצב TLS בלבד.
 
-### auth
+#### auth
 
 תקציר אימות ערוץ הנתונים של OpenVPN.
 
 כברירת מחדל נעשה שימוש ב-`SHA1`. חל רק על צופני נתונים שאינם AEAD ועל `tls_auth`.
 
-### mss_fix
+#### mss_fix
 
 גודל מנה מכומוסת מרבי המשמש להגבלת TCP MSS. חישוב ברירת המחדל במעלה הזרם משתמש ב-`1492` עם ה-MTU ברירת המחדל.
 
-### mss_fix_disabled
+#### mss_fix_disabled
 
 השבתת הגבלת MSS, כולל ההגבלה ברירת המחדל.
 
-### mss_fix_mode
+#### mss_fix_mode
 
 מצב החישוב עבור `mss_fix` מפורש; אחד מבין `mtu` או `fixed`. דורש `mss_fix`.
 
-### replay_window
+#### replay_window
 
 גודל חלון השידור החוזר של ערוץ נתוני UDP. כברירת מחדל נעשה שימוש ב-`64`.
 
-### replay_window_time
+#### replay_window_time
 
 משך חלון השידור החוזר של UDP. כברירת מחדל נעשה שימוש ב-`15s`. הערך חייב להשתמש בשניות שלמות.
 
-### push
+#### push
 
 אפשרויות הנדחפות ללקוחות.
 
-### push.routes
+#### push.routes
 
 נתיבים לדחיפה ללקוחות.
 
 ניתן לשלב קידומות IPv4 ו-IPv6.
 
-### push.dns
+#### push.dns
 
 כתובות שרתי DNS לדחיפה ללקוחות.
 
 משתמש ב-`dhcp-option DNS`/`DNS6` ישן. קבוצת שרתי DNS מודרנית שנדחפת עוקפת כתובות אלו בלקוחות תואמים.
 
-### push.dns_servers
+#### push.dns_servers
 
 קבוצות שרתי DNS מודרניות של OpenVPN לדחיפה. כל רשומה מכילה `priority`, `addresses`, וכן `resolve_domains`, `dnssec`, `transport` ו-`sni` אופציונליים.
 
 ‏`addresses` מקבל כתובת IP או `IP:port` (פורטי IPv6 משתמשים ב-`[IPv6]:port`). ‏`transport` הוא אחד מבין `plain`, `dot` או `doh`; ‏`dnssec` הוא אחד מבין `yes`, `optional` או `no`. לקוחות OpenVPN מחילים רק את הקבוצה עם מספר העדיפות הנמוך ביותר.
 
-### push.search_domains
+#### push.search_domains
 
 דומייני חיפוש מודרניים של OpenVPN לדחיפה.
 
-### push.dhcp_options
+#### push.dhcp_options
 
 ערכי `dhcp-option` ישנים נוספים לדחיפה, ללא הקידומת `dhcp-option`.
 
-### push.redirect_gateway
+#### push.redirect_gateway
 
 דחיפת `redirect-gateway` ללקוחות, המנתבת תעבורת לקוח דרך ה-VPN בהתאם ל-`push.redirect_gateway_flags`.
 
 כאשר `push.redirect_gateway_flags` ריק, נעשה שימוש ב-`def1` כברירת מחדל.
 
-### push.redirect_gateway_flags
+#### push.redirect_gateway_flags
 
 דגלי `redirect-gateway` של OpenVPN לדחיפה ללקוחות.
 
@@ -540,11 +540,11 @@ title: שרת OpenVPN
 
 כברירת מחדל נעשה שימוש ב-`def1`.
 
-### push.block_outside_dns
+#### push.block_outside_dns
 
 דחיפת `block-outside-dns` ללקוחות, החוסמת שאילתות DNS מחוץ ל-VPN בלקוחות Windows.
 
-### push.ping_interval
+#### push.ping_interval
 
 מרווח `ping` של OpenVPN הנדחף ללקוחות.
 
@@ -554,7 +554,7 @@ title: שרת OpenVPN
 
 מושבת כברירת מחדל.
 
-### push.ping_restart
+#### push.ping_restart
 
 זמן התפוגה `ping-restart` של OpenVPN הנדחף ללקוחות.
 
@@ -564,7 +564,7 @@ title: שרת OpenVPN
 
 מושבת כברירת מחדל.
 
-### ping_interval
+#### ping_interval
 
 מרווח שלאחריו השרת שולח ping בערוץ הנתונים כאשר לא נשלחה אף מנה ללקוח.
 
@@ -574,7 +574,7 @@ title: שרת OpenVPN
 
 מושבת כברירת מחדל.
 
-### ping_restart
+#### ping_restart
 
 זמן ללא קבלת מנה שלאחריו השרת סוגר את הפעלת הלקוח.
 
@@ -584,7 +584,7 @@ title: שרת OpenVPN
 
 מושבת כברירת מחדל.
 
-### renegotiate_interval
+#### renegotiate_interval
 
 מרווח משא ומתן מחדש של TLS ב-OpenVPN.
 
@@ -592,25 +592,25 @@ title: שרת OpenVPN
 
 זמין במצב TLS בלבד.
 
-### renegotiate_disabled
+#### renegotiate_disabled
 
 השבתת משא ומתן מחדש של TLS מבוסס-זמן, כולל מרווח ברירת המחדל.
 
 זמין במצב TLS בלבד.
 
-### renegotiate_bytes
+#### renegotiate_bytes
 
 משא ומתן מחדש על מפתחות ערוץ הנתונים לאחר מספר זה של בתים. ‏`0` משתמש בברירת המחדל של OpenVPN התלויה בצופן.
 
 זמין במצב TLS בלבד.
 
-### renegotiate_packets
+#### renegotiate_packets
 
 משא ומתן מחדש על מפתחות ערוץ הנתונים לאחר מספר זה של מנות. ‏`0` משתמש בברירת המחדל של OpenVPN התלויה בצופן.
 
 זמין במצב TLS בלבד.
 
-### handshake_window
+#### handshake_window
 
 זמן מרבי מותר ללחיצת היד הראשונית של TLS ולכל משא ומתן מחדש של TLS.
 
@@ -618,7 +618,7 @@ title: שרת OpenVPN
 
 זמין במצב TLS בלבד.
 
-## שדות UDP NAT [#udp-nat-fields]
+### שדות UDP NAT [#udp-nat-fields]
 
 שדות אלו מגדירים הפעלות UDP עבור תעבורה דרך ממשק OpenVPN.
 

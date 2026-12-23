@@ -232,7 +232,7 @@ title: Routningsregel
 
 <Callout type="info">
 
-Du kan utelämna JSON-arrayklamrarna `[]` när innehållet bara består av ett objekt
+Du kan utelämna JSON-arrayens [] när innehållet bara består av ett element
 
 </Callout>
 
@@ -253,13 +253,13 @@ När en regeluppsättning endast innehåller en enda standardregel utan `invert`
 
 #### inbound
 
-Taggar för [Inbound](/configuration/inbound/).
+Taggar för [inbound](/configuration/inbound/).
 
 #### ip_version
 
 4 eller 6.
 
-Inte begränsat om fältet är tomt.
+Ingen begränsning om tomt.
 
 #### auth_user
 
@@ -289,7 +289,7 @@ Matcha nätverkstyp.
 
 #### domain
 
-Matcha fullständigt domännamn.
+Matcha fullständig domän.
 
 #### domain_suffix
 
@@ -321,7 +321,7 @@ GeoIP är föråldrat och tas bort i sing-box 1.12.0, se [Migrering](/migration/
 
 </Callout>
 
-Matcha käll-GeoIP.
+Matcha källans geoip.
 
 #### geoip
 
@@ -335,7 +335,7 @@ Matcha GeoIP.
 
 #### source_ip_cidr
 
-Matcha käll-IP-CIDR.
+Matcha källans IP CIDR.
 
 #### ip_is_private
 
@@ -347,7 +347,7 @@ Matcha IP-CIDR.
 
 #### source_ip_is_private
 
-Matcha icke-publik käll-IP-adress.
+Matcha icke-offentlig käll-IP.
 
 #### source_port
 
@@ -433,7 +433,7 @@ Matcha Clash-läge.
 
 <Callout type="info">
 
-Stöds endast i grafiska klienter på Android och Apple-plattformar.
+Stöds endast i grafiska klienter på Android- och Apple-plattformar.
 
 </Callout>
 
@@ -445,12 +445,12 @@ Tillgängliga värden: `wifi`, `cellular`, `ethernet` och `other`.
 
 <Callout type="info">
 
-Stöds endast i grafiska klienter på Android och Apple-plattformar.
+Stöds endast i grafiska klienter på Android- och Apple-plattformar.
 
 </Callout>
 
-Matcha om nätverket räknas som mätt (på Android) eller som dyrt,
-t.ex. mobilnät eller internetdelning (på Apple-plattformar).
+Matcha om nätverket anses vara datapriskänsligt (på Android) eller kostsamt,
+t.ex. mobilnät eller en personlig hotspot (på Apple-plattformar).
 
 #### network_is_constrained
 
@@ -460,7 +460,7 @@ Stöds endast i grafiska klienter på Apple-plattformar.
 
 </Callout>
 
-Matcha om nätverket är i läget Låg dataförbrukning.
+Matcha om nätverket är i läget för låg dataförbrukning.
 
 #### interface_address
 
@@ -476,11 +476,11 @@ Matcha gränssnittsadress.
 
 <Callout type="info">
 
-Stöds endast i grafiska klienter på Android och Apple-plattformar.
+Stöds endast i grafiska klienter på Android- och Apple-plattformar.
 
 </Callout>
 
-Matchar adress för nätverksgränssnitt (samma värden som `network_type`).
+Matchar adressen för nätverksgränssnittet (samma värden som `network_type`).
 
 #### default_interface_address
 
@@ -495,6 +495,12 @@ Matcha standardgränssnittets adress.
 #### gateway_mac_address
 
 <Callout type="info" title="Sedan sing-box 1.15.0" />
+
+<Callout type="info">
+
+Stöds endast på Linux, Windows och macOS.
+
+</Callout>
 
 Matcha standardgatewayens MAC-adress.
 
@@ -532,34 +538,34 @@ Matcha föredragna rutter för angivna outbounds.
 
 <Callout type="info" title="Sedan sing-box 1.15.0" />
 
-Matcha serveradresser för angivna DNS-servrar.
+Matcha de angivna DNS-servrarnas serveradresser.
 
-| Typ | Matchning |
+| Typ | Matchar |
 |---------------|-----------------------------------------------|
-| `local` | Matcha systemets DNS-servrar |
-| `dhcp` | Matcha DNS-servrar från DHCP |
-| `resolved` | Matcha DNS-servrar från systemd-resolved-länkar |
-| `tailscale` | Matcha DNS-resolvrar för tailnet |
-| `openvpn` | Matcha DNS-servrar som skickats ut av VPN-servern |
-| `openconnect` | Matcha DNS-servrar som skickats ut av VPN-servern |
-| `ikev2` | Matcha DNS-servrar som skickats ut av VPN-servern |
+| `local` | Matchar systemets DNS-servrar |
+| `dhcp` | Matchar DNS-servrar från DHCP |
+| `resolved` | Matchar DNS-servrar från systemd-resolved-länkar |
+| `tailscale` | Matchar tailnetets DNS-resolvrar |
+| `openvpn` | Matchar DNS-servrar som VPN-servern skickar ut |
+| `openconnect` | Matchar DNS-servrar som VPN-servern skickar ut |
+| `ikev2` | Matchar DNS-servrar som VPN-servern skickar ut |
 | `sstp`  | Matcha DNS-servrar som förhandlats fram via SSTP |
 
 #### dns_search_domain
 
 <Callout type="info" title="Sedan sing-box 1.15.0" />
 
-Matcha sökdomäner för angivna DNS-servrar.
+Matcha de angivna DNS-servrarnas sökdomäner.
 
-| Typ | Matchning |
+| Typ | Matchar |
 |---------------|--------------------------------------------------|
-| `local` | Matcha systemets sökdomäner |
-| `dhcp` | Matcha sökdomäner från DHCP |
-| `resolved` | Matcha sökdomäner från systemd-resolved-länkar |
-| `tailscale` | Matcha sökdomäner för tailnet |
-| `openvpn` | Matcha sökdomäner som skickats ut av VPN-servern |
-| `openconnect` | Matcha sökdomäner som skickats ut av VPN-servern |
-| `ikev2` | Matcha split DNS-domäner som skickats ut av VPN-servern |
+| `local` | Matchar systemets sökdomäner |
+| `dhcp` | Matchar sökdomäner från DHCP |
+| `resolved` | Matchar sökdomäner från systemd-resolved-länkar |
+| `tailscale` | Matchar tailnetets sökdomäner |
+| `openvpn` | Matchar sökdomäner som VPN-servern skickar ut |
+| `openconnect` | Matchar sökdomäner som VPN-servern skickar ut |
+| `ikev2` | Matchar split DNS-domäner som VPN-servern skickar ut |
 | `sstp`  | Matcha sökdomäner som VPN-servern annonserar |
 
 #### source_mac_address
@@ -568,7 +574,7 @@ Matcha sökdomäner för angivna DNS-servrar.
 
 <Callout type="info">
 
-Stöds endast på Linux, macOS eller i grafiska klienter på Android och macOS. Se [Grannuppslagning](/configuration/shared/neighbor/) för konfiguration.
+Stöds endast på Linux och macOS eller i grafiska klienter på Android och macOS. Se [Grannupplösning](/configuration/shared/neighbor/) för konfiguration.
 
 </Callout>
 
@@ -580,11 +586,11 @@ Matcha källenhetens MAC-adress.
 
 <Callout type="info">
 
-Stöds endast på Linux, macOS eller i grafiska klienter på Android och macOS. Se [Grannuppslagning](/configuration/shared/neighbor/) för konfiguration.
+Stöds endast på Linux och macOS eller i grafiska klienter på Android och macOS. Se [Grannupplösning](/configuration/shared/neighbor/) för konfiguration.
 
 </Callout>
 
-Matcha källenhetens värdnamn från DHCP-leaser.
+Matcha källenhetens värdnamn från DHCP-lån.
 
 #### rule_set
 

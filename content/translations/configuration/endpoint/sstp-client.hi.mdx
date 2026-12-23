@@ -6,7 +6,7 @@ title: SSTP क्लाइंट
 
 `sstp-client` एंडपॉइंट एक [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/) क्लाइंट है।
 
-## संरचना [#structure]
+### संरचना [#structure]
 
 ```json
 {
@@ -44,37 +44,45 @@ title: SSTP क्लाइंट
 }
 ```
 
-## फ़ील्ड [#fields]
+### फ़ील्ड [#fields]
 
-### server
+#### server
 
 **ज़रूरी**
 
-SSTP सर्वर का एड्रेस।
+सर्वर का एड्रेस।
 
-### server_port
+#### server_port
 
-SSTP सर्वर पोर्ट।
+सर्वर का पोर्ट।
 
-### host
+डिफ़ॉल्ट रूप से `443` इस्तेमाल होता है।
+
+#### host
 
 HTTP `Host` हेडर।
 
-### tls
+#### tls
 
 **ज़रूरी**
 
 TLS कॉन्फ़िगरेशन, [TLS](/configuration/shared/tls/#outbound) देखें।
 
-### username, password
+#### username
 
-पासवर्ड-आधारित PPP प्रमाणीकरण के लिए क्रेडेंशियल। यूज़रनेम में Windows डोमेन शामिल हो सकता है।
+पासवर्ड-आधारित PPP प्रमाणीकरण के लिए यूज़रनेम।
 
-### identity
+इसमें Windows डोमेन शामिल हो सकता है।
+
+#### password
+
+पासवर्ड-आधारित PPP प्रमाणीकरण के लिए पासवर्ड।
+
+#### identity
 
 बाहरी EAP पहचान।
 
-### auth_methods
+#### auth_methods
 
 वरीयता क्रम में PPP प्रमाणीकरण विधियाँ।
 
@@ -89,52 +97,80 @@ TLS कॉन्फ़िगरेशन, [TLS](/configuration/shared/tls/#outbo
 | `eap-tls` | EAP-TLS |
 | `peap` | EAP-MSCHAPv2 या EAP-TLS के साथ PEAPv0 |
 
-### eap_tls
+#### eap_tls
 
 EAP-TLS और PEAP के लिए TLS कॉन्फ़िगरेशन।
 
-#### server_name, insecure
+#### eap_tls.server_name
 
-आंतरिक TLS कनेक्शन के लिए सर्वर नाम और सर्टिफ़िकेट सत्यापन सेटिंग्स, [TLS](/configuration/shared/tls/#outbound) देखें।
+आंतरिक TLS सर्वर सर्टिफ़िकेट सत्यापित करने के लिए सर्वर का नाम।
 
-#### certificate, certificate_path
+डिफ़ॉल्ट रूप से `tls` का सर्वर नाम इस्तेमाल होता है।
 
-विश्वसनीय CA सर्टिफ़िकेट PEM फ़ॉर्मैट में, या PEM फ़ाइलों के पाथ।
+#### eap_tls.insecure
 
-#### client_certificate, client_certificate_path
+कोई भी आंतरिक TLS सर्वर सर्टिफ़िकेट स्वीकार करता है।
 
-क्लाइंट सर्टिफ़िकेट चेन PEM फ़ॉर्मैट में, या चेन का पाथ। EAP-TLS के लिए आवश्यक।
+#### eap_tls.certificate
 
-#### client_key, client_key_path
+आंतरिक TLS सर्वर सर्टिफ़िकेट सत्यापित करने के लिए विश्वसनीय CA सर्टिफ़िकेट लाइन ऐरे, PEM फ़ॉर्मैट में।
 
-क्लाइंट प्राइवेट की PEM फ़ॉर्मैट में, या की का पाथ। EAP-TLS के लिए आवश्यक।
+#### eap_tls.certificate_path
 
-### mppe
+आंतरिक TLS सर्वर सर्टिफ़िकेट सत्यापित करने के लिए विश्वसनीय CA सर्टिफ़िकेट का पाथ, PEM फ़ॉर्मैट में।
+
+#### eap_tls.client_certificate
+
+क्लाइंट सर्टिफ़िकेट चेन लाइन ऐरे, PEM फ़ॉर्मैट में।
+
+EAP-TLS के लिए ज़रूरी।
+
+#### eap_tls.client_certificate_path
+
+क्लाइंट सर्टिफ़िकेट चेन का पाथ, PEM फ़ॉर्मैट में।
+
+#### eap_tls.client_key
+
+क्लाइंट प्राइवेट की लाइन ऐरे, PEM फ़ॉर्मैट में।
+
+EAP-TLS के लिए ज़रूरी।
+
+#### eap_tls.client_key_path
+
+क्लाइंट प्राइवेट की का पाथ, PEM फ़ॉर्मैट में।
+
+#### mppe
 
 PPP नेगोशिएशन के दौरान Microsoft Point-to-Point Encryption (MPPE) का अनुरोध करें।
 
-### system
+#### system
 
 सिस्टम इंटरफ़ेस इस्तेमाल करें।
 
-विशेषाधिकार आवश्यक है।
+विशेषाधिकार आवश्यक है और मौजूदा सिस्टम इंटरफ़ेस के साथ टकराव नहीं हो सकता।
 
-### name
+बंद होने पर, sing-box आंतरिक नेटवर्क स्टैक इस्तेमाल करता है।
+
+#### name
 
 सिस्टम इंटरफ़ेस के लिए कस्टम इंटरफ़ेस नाम।
 
-### mtu
+डिफ़ॉल्ट रूप से अपने आप बना `sstp` इंटरफ़ेस नाम इस्तेमाल होता है।
 
-बाइट में अधिकतम PPP पेलोड आकार।
+#### mtu
 
-### on_demand
+टनल MTU।
+
+डिफ़ॉल्ट रूप से `1500` इस्तेमाल होगा।
+
+#### on_demand
 
 आवश्यक होने पर एंडपॉइंट को डिस्कनेक्ट करने की अनुमति दें।
 
-## UDP NAT फ़ील्ड [#udp-nat-fields]
+### UDP NAT फ़ील्ड [#udp-nat-fields]
 
 विवरण के लिए [UDP NAT फ़ील्ड](/configuration/shared/udp-nat/) देखें।
 
-## डायल फ़ील्ड [#dial-fields]
+### डायल फ़ील्ड [#dial-fields]
 
 विवरण के लिए [डायल फ़ील्ड](/configuration/shared/dial/) देखें।

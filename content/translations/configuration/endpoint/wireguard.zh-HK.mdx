@@ -90,7 +90,7 @@ WireGuard MTU。
 
 **必填**
 
-WireGuard 需要 base64 編碼的公鑰和私鑰，可以使用 wg(8) 工具產生：
+WireGuard 需要 base64 編碼的公鑰與私鑰，可使用 wg(8) 工具生成：
 
 ```shell
 wg genkey
@@ -149,11 +149,11 @@ WireGuard 持續保持連線間隔，以秒為單位。
 
 #### peers.reserved
 
-WireGuard 保留欄位位元組。
+WireGuard 保留欄位 byte。
 
 #### workers
 
-WireGuard 工作協程數量。
+WireGuard worker 數量。
 
 預設使用 CPU 數量。
 
@@ -169,7 +169,7 @@ WireGuard 工作協程數量。
 
 ### 撥號欄位
 
-詳情請參閱[撥號欄位](/configuration/shared/dial/)。
+參閱[撥號欄位](/configuration/shared/dial/)了解詳情。
 
 ### 標籤選項 [#tag-options]
 

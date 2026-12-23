@@ -31,23 +31,19 @@ title: OpenConnect
 
 Tag [Titik Akhir OpenConnect](/configuration/endpoint/openconnect/).
 
-Pertanyaan DNS dihantar kepada penyelesai yang ditolak oleh pelayan VPN melalui titik akhir OpenConnect.
+Pertanyaan DNS dihantar kepada penyelesai yang dihantar oleh pelayan VPN melalui titik akhir OpenConnect.
 
 #### accept_default_resolvers
 
-Terima penyelesai umum yang ditolak oleh pelayan VPN untuk pertanyaan yang tidak sepadan.
-
-Apabila didayakan, penyelesai umum digunakan sebagai lalai hanya jika pelayan meminta semua DNS melalui terowong, atau jika ia tidak menyediakan peraturan atau akhiran split-DNS. Jika tidak, pertanyaan yang tidak sepadan mengembalikan `NXDOMAIN`.
+Gunakan pelayan DNS VPN untuk pertanyaan di luar domain carian yang diiklankan.
 
 #### accept_search_domain
 
-Apabila didayakan dan domain carian yang ditolak tersedia, pertanyaan label tunggal (contohnya, `intranet`) dicuba semula dengan setiap domain carian sehingga salah satu berjaya diselesaikan.
-
-Jika setiap pengembangan domain carian mengembalikan `NXDOMAIN`, nama asal yang tidak layak mengikut tingkah laku penyelesai lalai biasa.
+Cuba setiap domain carian yang diiklankan mengikut urutan apabila menyelesaikan nama label tunggal.
 
 ### Contoh-contoh
 
-<Tabs items={["Split DNS sahaja", "Terima penyelesai lalai yang ditolak"]}>
+<Tabs items={["Split DNS sahaja", "Terima penyelesai lalai yang dihantar"]}>
 <Tab value="Split DNS sahaja">
 
 ```json
@@ -77,7 +73,7 @@ Jika setiap pengembangan domain carian mengembalikan `NXDOMAIN`, nama asal yang 
 ```
 
 </Tab>
-<Tab value="Terima penyelesai lalai yang ditolak">
+<Tab value="Terima penyelesai lalai yang dihantar">
 
 ```json
 {

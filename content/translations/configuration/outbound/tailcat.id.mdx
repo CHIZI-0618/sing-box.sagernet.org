@@ -65,9 +65,33 @@ Bertentangan dengan `derp_servers`.
 
 #### derp_servers
 
-Server DERP kustom, lihat [derp_servers](/configuration/inbound/tailcat/#derp_servers) pada inbound Tailcat.
+Server DERP kustom.
 
-Bertentangan dengan `derp_map_url` dan `derp_region`.
+Format objek:
+
+```json
+{
+  "server": "",
+  "server_port": 0,
+  "stun_port": 0,
+  "tls": {}
+}
+```
+
+Field objek:
+
+- `server`: **Wajib** Alamat server DERP.
+- `server_port`: Port server DERP. `443` digunakan secara default.
+- `stun_port`: Port server STUN. `3478` digunakan secara default.
+- `tls`: [TLS](/configuration/shared/tls/#outbound)
+
+Mengatur nilai Array menjadi string `__SERVER__` setara dengan mengonfigurasi:
+
+```json
+{ "server": __SERVER__ }
+```
+
+Bertentangan dengan `derp_map_url`, `derp_region`, dan `http_client`.
 
 #### http_client
 

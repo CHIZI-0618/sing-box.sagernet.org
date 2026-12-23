@@ -10,7 +10,7 @@ title: OpenVPN ਸਰਵਰ
 
 </Callout>
 
-## ਢਾਂਚਾ [#structure]
+### ਢਾਂਚਾ [#structure]
 
 ```json
 {
@@ -110,13 +110,13 @@ title: OpenVPN ਸਰਵਰ
 
 </Callout>
 
-## ਲਿਸਨ ਫ਼ੀਲਡ [#listen-fields]
+### ਲਿਸਨ ਫ਼ੀਲਡ [#listen-fields]
 
 ਵੇਰਵਿਆਂ ਲਈ [ਲਿਸਨ ਫ਼ੀਲਡ](/configuration/shared/listen/) ਦੇਖੋ। `udp_timeout` ਹੇਠਾਂ ਦਿੱਤੇ [UDP NAT ਫ਼ੀਲਡ](#udp-nat-fields) ਦਾ ਹਿੱਸਾ ਹੈ।
 
-## ਫ਼ੀਲਡ [#fields]
+### ਫ਼ੀਲਡ [#fields]
 
-### system
+#### system
 
 ਸਿਸਟਮ ਇੰਟਰਫ਼ੇਸ ਵਰਤੋ।
 
@@ -124,19 +124,19 @@ title: OpenVPN ਸਰਵਰ
 
 ਜੇ ਅਸਮਰੱਥ ਹੋਵੇ, ਤਾਂ sing-box ਅੰਦਰੂਨੀ ਨੈੱਟਵਰਕ ਸਟੈਕ ਵਰਤਦਾ ਹੈ।
 
-### name
+#### name
 
 ਸਿਸਟਮ ਇੰਟਰਫ਼ੇਸ ਲਈ ਕਸਟਮ ਇੰਟਰਫ਼ੇਸ ਨਾਮ।
 
 ਡਿਫ਼ੌਲਟ ਤੌਰ 'ਤੇ ਆਪਣੇ ਆਪ ਤਿਆਰ ਕੀਤਾ `ovpn` ਇੰਟਰਫ਼ੇਸ ਨਾਮ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ।
 
-### mtu
+#### mtu
 
 OpenVPN ਇੰਟਰਫ਼ੇਸ MTU।
 
 ਡਿਫ਼ੌਲਟ ਤੌਰ 'ਤੇ `1500` ਵਰਤਿਆ ਜਾਵੇਗਾ।
 
-### mode
+#### mode
 
 OpenVPN ਸੈਸ਼ਨ ਮੋਡ, `tls` ਜਾਂ `static_key` ਵਿੱਚੋਂ ਇੱਕ।
 
@@ -144,7 +144,7 @@ OpenVPN ਸੈਸ਼ਨ ਮੋਡ, `tls` ਜਾਂ `static_key` ਵਿੱਚੋ�
 
 `static_key` TLS ਕੰਟਰੋਲ ਚੈਨਲ ਜਾਂ ਫ਼ਾਰਵਰਡ ਸੀਕਰੇਸੀ ਤੋਂ ਬਿਨਾਂ ਇੱਕ ਪੀਅਰ ਦੀ ਸੇਵਾ ਕਰਦਾ ਹੈ।
 
-### network
+#### network
 
 OpenVPN ਟਰਾਂਸਪੋਰਟ ਨੈੱਟਵਰਕ, `udp` ਜਾਂ `tcp` ਵਿੱਚੋਂ ਇੱਕ।
 
@@ -153,19 +153,19 @@ OpenVPN ਟਰਾਂਸਪੋਰਟ ਨੈੱਟਵਰਕ, `udp` ਜਾਂ `tcp`
 ਪ੍ਰਤੀ ਐਂਡਪੁਆਇੰਟ ਸਿਰਫ਼ ਇੱਕ ਟਰਾਂਸਪੋਰਟ ਨੈੱਟਵਰਕ ਦੀ ਸੇਵਾ ਕੀਤੀ ਜਾਂਦੀ ਹੈ; TCP ਅਤੇ UDP ਦੋਵਾਂ ਦੀ ਸੇਵਾ ਕਰਨ ਲਈ,
 ਵੱਖਰੇ `address` ਸਬਨੈੱਟਾਂ ਨਾਲ ਦੋ ਐਂਡਪੁਆਇੰਟ ਸੰਰਚਿਤ ਕਰੋ।
 
-### remote
+#### remote
 
 UDP `static_key` ਸਰਵਰ ਲਈ ਸਥਿਰ ਰਿਮੋਟ ਪੀਅਰ ਪਤਾ।
 
 UDP `static_key` ਮੋਡ ਵਿੱਚ `remote_port` ਨਾਲ ਲੋੜੀਂਦਾ।
 
-### remote_port
+#### remote_port
 
 UDP `static_key` ਸਰਵਰ ਲਈ ਸਥਿਰ ਰਿਮੋਟ ਪੀਅਰ ਪੋਰਟ।
 
 UDP `static_key` ਮੋਡ ਵਿੱਚ `remote` ਨਾਲ ਲੋੜੀਂਦਾ।
 
-### max_clients
+#### max_clients
 
 ਸਥਾਪਤ ਅਤੇ ਬਕਾਇਆ TLS ਕਲਾਇੰਟ ਸੈਸ਼ਨਾਂ ਦੀ ਵੱਧ ਤੋਂ ਵੱਧ ਗਿਣਤੀ।
 
@@ -173,7 +173,7 @@ UDP `static_key` ਮੋਡ ਵਿੱਚ `remote` ਨਾਲ ਲੋੜੀਂਦਾ
 
 `static_key` ਮੋਡ ਵਿੱਚ `0` ਜਾਂ `1` ਹੋਣਾ ਲਾਜ਼ਮੀ ਹੈ।
 
-### address
+#### address
 
 **ਲੋੜੀਂਦਾ**
 
@@ -187,26 +187,26 @@ OpenVPN ਸਰਵਰ ਪਤਾ ਪ੍ਰੀਫ਼ਿਕਸਾਂ ਦੀ ਸੂ�
 
 `static_key` ਮੋਡ ਵਿੱਚ ਇਹ ਪਤਾ ਪੂਲਾਂ ਦੀ ਬਜਾਏ ਲੋਕਲ ਟਨਲ ਪ੍ਰੀਫ਼ਿਕਸ ਹੁੰਦੇ ਹਨ।
 
-### peer_address
+#### peer_address
 
 IPv4 ਟਨਲ ਪੀਅਰ ਪਤਾ।
 
 ਜਦੋਂ `static_key` ਮੋਡ ਵਿੱਚ IPv4 `address` ਸੰਰਚਿਤ ਕੀਤਾ ਜਾਵੇ ਤਾਂ ਲੋੜੀਂਦਾ।
 
-### peer_address_ipv6
+#### peer_address_ipv6
 
 IPv6 ਟਨਲ ਪੀਅਰ ਪਤਾ।
 
 ਜਦੋਂ `static_key` ਮੋਡ ਵਿੱਚ IPv6 `address` ਸੰਰਚਿਤ ਕੀਤਾ ਜਾਵੇ ਤਾਂ ਲੋੜੀਂਦਾ।
 
-### topology
+#### topology
 
 ਕਲਾਇੰਟਾਂ ਨੂੰ ਪੁਸ਼ ਕੀਤੀ OpenVPN ਟੋਪੋਲੋਜੀ, `subnet`, `p2p` ਜਾਂ `net30` ਵਿੱਚੋਂ ਇੱਕ।
 
 TLS ਮੋਡ ਵਿੱਚ ਡਿਫ਼ੌਲਟ ਤੌਰ 'ਤੇ `subnet` ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ। `static_key` ਮੋਡ ਵਿੱਚ ਡਿਫ਼ੌਲਟ ਤੌਰ 'ਤੇ
 `p2p` ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ।
 
-### duplicate_cn
+#### duplicate_cn
 
 ਇੱਕੋ ਪ੍ਰਮਾਣਿਤ ਸਰਟੀਫ਼ਿਕੇਟ ਕਾਮਨ ਨਾਮ ਜਾਂ ਵਰਤੋਂਕਾਰ ਨਾਮ ਵਾਲੇ ਕਈ ਸਰਗਰਮ ਕਲਾਇੰਟਾਂ ਦੀ ਆਗਿਆ ਦਿਓ।
 
@@ -216,7 +216,7 @@ TLS ਮੋਡ ਵਿੱਚ ਡਿਫ਼ੌਲਟ ਤੌਰ 'ਤੇ `subnet` ਵ�
 
 ਸਿਰਫ਼ TLS ਮੋਡ ਵਿੱਚ ਉਪਲਬਧ।
 
-### users
+#### users
 
 OpenVPN ਵਰਤੋਂਕਾਰ ਨਾਮ/ਪਾਸਵਰਡ ਵਰਤੋਂਕਾਰਾਂ ਦੀ ਸੂਚੀ।
 
@@ -224,21 +224,21 @@ OpenVPN ਵਰਤੋਂਕਾਰ ਨਾਮ/ਪਾਸਵਰਡ ਵਰਤੋਂਕ
 
 ਸਿਰਫ਼ TLS ਮੋਡ ਵਿੱਚ ਉਪਲਬਧ।
 
-### users.username
+#### users.username
 
 ਵਰਤੋਂਕਾਰ ਨਾਮ।
 
-### users.password
+#### users.password
 
 ਪਾਸਵਰਡ।
 
-### users.address
+#### users.address
 
 <Callout type="info" title="sing-box 1.15.0 ਤੋਂ" />
 
-ਵਰਤੋਂਕਾਰ ਲਈ ਰਾਖਵੇਂ, [address](#address) ਦੇ ਅੰਦਰਲੇ IP ਪ੍ਰੀਫਿਕਸਾਂ ਦੀ ਸੂਚੀ।
+ਵਰਤੋਂਕਾਰ ਲਈ ਰਾਖਵੇਂ, [address](#address) ਦੇ ਅੰਦਰਲੇ IP ਪ੍ਰੀਫ਼ਿਕਸਾਂ ਦੀ ਸੂਚੀ।
 
-### static_key
+#### static_key
 
 OpenVPN ਸਥਿਰ ਕੁੰਜੀ ਸਮੱਗਰੀ।
 
@@ -246,7 +246,7 @@ OpenVPN ਸਥਿਰ ਕੁੰਜੀ ਸਮੱਗਰੀ।
 
 `static_key_path` ਨਾਲ ਟਕਰਾਅ।
 
-### static_key_path
+#### static_key_path
 
 OpenVPN ਸਥਿਰ ਕੁੰਜੀ ਪਾਥ।
 
@@ -254,7 +254,7 @@ OpenVPN ਸਥਿਰ ਕੁੰਜੀ ਪਾਥ।
 
 `static_key` ਨਾਲ ਟਕਰਾਅ।
 
-### key_direction
+#### key_direction
 
 ਸਥਿਰ ਕੁੰਜੀ ਦਿਸ਼ਾ, `server` ਜਾਂ `client` ਵਿੱਚੋਂ ਇੱਕ।
 
@@ -263,13 +263,13 @@ OpenVPN ਸਥਿਰ ਕੁੰਜੀ ਪਾਥ।
 
 ਸਿਰਫ਼ `static_key` ਮੋਡ ਵਿੱਚ ਉਪਲਬਧ।
 
-### tls
+#### tls
 
 TLS ਮੋਡ ਵਿੱਚ ਲੋੜੀਂਦਾ।
 
 OpenVPN ਕੰਟਰੋਲ ਚੈਨਲ TLS ਸੰਰਚਨਾ।
 
-### tls.certificate
+#### tls.certificate
 
 TLS ਸਰਵਰ ਸਰਟੀਫ਼ਿਕੇਟ ਸਮੱਗਰੀ।
 
@@ -277,7 +277,7 @@ TLS ਸਰਵਰ ਸਰਟੀਫ਼ਿਕੇਟ ਸਮੱਗਰੀ।
 
 `tls.certificate_path` ਨਾਲ ਟਕਰਾਅ।
 
-### tls.certificate_path
+#### tls.certificate_path
 
 TLS ਸਰਵਰ ਸਰਟੀਫ਼ਿਕੇਟ ਪਾਥ।
 
@@ -285,7 +285,7 @@ TLS ਸਰਵਰ ਸਰਟੀਫ਼ਿਕੇਟ ਪਾਥ।
 
 `tls.certificate` ਨਾਲ ਟਕਰਾਅ।
 
-### tls.key
+#### tls.key
 
 TLS ਸਰਵਰ ਪ੍ਰਾਈਵੇਟ ਕੁੰਜੀ ਸਮੱਗਰੀ।
 
@@ -293,7 +293,7 @@ TLS ਸਰਵਰ ਪ੍ਰਾਈਵੇਟ ਕੁੰਜੀ ਸਮੱਗਰੀ।
 
 `tls.key_path` ਨਾਲ ਟਕਰਾਅ।
 
-### tls.key_path
+#### tls.key_path
 
 TLS ਸਰਵਰ ਪ੍ਰਾਈਵੇਟ ਕੁੰਜੀ ਪਾਥ।
 
@@ -301,7 +301,7 @@ TLS ਸਰਵਰ ਪ੍ਰਾਈਵੇਟ ਕੁੰਜੀ ਪਾਥ।
 
 `tls.key` ਨਾਲ ਟਕਰਾਅ।
 
-### tls.client_certificate
+#### tls.client_certificate
 
 TLS CA ਸਰਟੀਫ਼ਿਕੇਟ ਸਮੱਗਰੀ, ਕਲਾਇੰਟ ਸਰਟੀਫ਼ਿਕੇਟਾਂ ਦੀ ਪੁਸ਼ਟੀ ਕਰਨ ਲਈ ਵਰਤੀ ਜਾਂਦੀ ਹੈ।
 
@@ -309,7 +309,7 @@ TLS CA ਸਰਟੀਫ਼ਿਕੇਟ ਸਮੱਗਰੀ, ਕਲਾਇੰਟ ਸ
 
 `tls.client_certificate_path` ਨਾਲ ਟਕਰਾਅ।
 
-### tls.client_certificate_path
+#### tls.client_certificate_path
 
 TLS CA ਸਰਟੀਫ਼ਿਕੇਟ ਪਾਥ, ਕਲਾਇੰਟ ਸਰਟੀਫ਼ਿਕੇਟਾਂ ਦੀ ਪੁਸ਼ਟੀ ਕਰਨ ਲਈ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ।
 
@@ -317,7 +317,7 @@ TLS CA ਸਰਟੀਫ਼ਿਕੇਟ ਪਾਥ, ਕਲਾਇੰਟ ਸਰਟੀ
 
 `tls.client_certificate` ਨਾਲ ਟਕਰਾਅ।
 
-### tls.verify_client_certificate
+#### tls.verify_client_certificate
 
 OpenVPN ਕਲਾਇੰਟ ਸਰਟੀਫ਼ਿਕੇਟ ਨੀਤੀ, `require`, `optional` ਜਾਂ `none` ਵਿੱਚੋਂ ਇੱਕ।
 
@@ -327,37 +327,37 @@ OpenVPN ਕਲਾਇੰਟ ਸਰਟੀਫ਼ਿਕੇਟ ਨੀਤੀ, `require
 
 ਜੇ `none` 'ਤੇ ਸੈੱਟ ਕੀਤਾ ਜਾਵੇ, ਤਾਂ ਕਲਾਇੰਟ ਸਰਟੀਫ਼ਿਕੇਟਾਂ ਦੀ ਬੇਨਤੀ ਨਹੀਂ ਕੀਤੀ ਜਾਂਦੀ।
 
-### tls.client_name
+#### tls.client_name
 
 ਅਪੇਕਸ਼ਿਤ ਕਲਾਇੰਟ ਸਰਟੀਫ਼ਿਕੇਟ ਨਾਮ। ਖਾਲੀ ਹੋਣ 'ਤੇ ਅਸਮਰੱਥ।
 
-### tls.client_name_type
+#### tls.client_name_type
 
 `tls.client_name` ਨਾਲ ਮੇਲ ਖਾਣ ਵਾਲਾ ਸਰਟੀਫ਼ਿਕੇਟ ਫ਼ੀਲਡ, `subject`, `name` ਜਾਂ `name-prefix` ਵਿੱਚੋਂ ਇੱਕ।
 
 ਜਦੋਂ `tls.client_name` ਸੰਰਚਿਤ ਕੀਤਾ ਜਾਵੇ ਤਾਂ ਡਿਫ਼ੌਲਟ ਤੌਰ 'ਤੇ `name` ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ।
 
-### tls.peer_fingerprint
+#### tls.peer_fingerprint
 
 ਕਲਾਇੰਟ ਲੀਫ਼ ਸਰਟੀਫ਼ਿਕੇਟਾਂ ਦੇ ਮਨਜ਼ੂਰਸ਼ੁਦਾ SHA-256 ਫ਼ਿੰਗਰਪ੍ਰਿੰਟ। ਕਲਾਇੰਟ CA ਤੋਂ ਬਿਨਾਂ ਸਿਰਫ਼-ਫ਼ਿੰਗਰਪ੍ਰਿੰਟ ਪੁਸ਼ਟੀ ਵਰਤੀ ਜਾ ਸਕਦੀ ਹੈ।
 
-### tls.crl_path
+#### tls.crl_path
 
 ਰੱਦ ਕੀਤੇ ਕਲਾਇੰਟ ਸਰਟੀਫ਼ਿਕੇਟਾਂ ਨੂੰ ਅਸਵੀਕਾਰ ਕਰਨ ਲਈ ਵਰਤੀ ਜਾਣ ਵਾਲੀ ਸਰਟੀਫ਼ਿਕੇਟ ਰੱਦ ਸੂਚੀ ਦਾ ਪਾਥ।
 
-### tls.remote_certificate_ku
+#### tls.remote_certificate_ku
 
 OpenVPN `remote-cert-ku` ਫ਼ਾਰਮੈਟ ਵਿੱਚ ਲੋੜੀਂਦੇ ਕਲਾਇੰਟ ਸਰਟੀਫ਼ਿਕੇਟ ਕੁੰਜੀ ਵਰਤੋਂ ਮਾਸਕ।
 
-### tls.remote_certificate_eku
+#### tls.remote_certificate_eku
 
 ਲੋੜੀਂਦੀ ਕਲਾਇੰਟ ਸਰਟੀਫ਼ਿਕੇਟ ਵਿਸਤ੍ਰਿਤ ਕੁੰਜੀ ਵਰਤੋਂ। ਸਪਸ਼ਟ ਤੌਰ 'ਤੇ ਸੰਰਚਿਤ `tls.remote_certificate_tls` ਨਾਲ ਟਕਰਾਅ।
 
-### tls.remote_certificate_tls
+#### tls.remote_certificate_tls
 
 ਕਲਾਇੰਟ ਸਰਟੀਫ਼ਿਕੇਟ ਉਦੇਸ਼ ਜਾਂਚ, `server`, `client` ਜਾਂ `none` ਵਿੱਚੋਂ ਇੱਕ। ਡਿਫ਼ੌਲਟ ਤੌਰ 'ਤੇ `client` ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ।
 
-### tls.certificate_profile
+#### tls.certificate_profile
 
 ਸਰਟੀਫ਼ਿਕੇਟ ਪ੍ਰੋਫ਼ਾਈਲ, `insecure`, `legacy`, `preferred` ਜਾਂ `suiteb` ਵਿੱਚੋਂ ਇੱਕ।
 
@@ -370,25 +370,25 @@ OpenVPN `remote-cert-ku` ਫ਼ਾਰਮੈਟ ਵਿੱਚ ਲੋੜੀਂਦ�
 
 ਜਦੋਂ `suiteb` ਚੁਣਿਆ ਜਾਂਦਾ ਹੈ, ਤਾਂ `tls.cipher` ਖਾਲੀ ਹੋਣ 'ਤੇ TLS 1.2 ਸਾਈਫ਼ਰ ਸੂਚੀ ਡਿਫ਼ੌਲਟ ਤੌਰ 'ਤੇ Suite B ECDHE-ECDSA AES-GCM ਸੂਟਾਂ 'ਤੇ ਸੈੱਟ ਹੁੰਦੀ ਹੈ, ਅਤੇ `tls.groups` ਖਾਲੀ ਹੋਣ 'ਤੇ TLS ਗਰੁੱਪ ਡਿਫ਼ੌਲਟ ਤੌਰ 'ਤੇ `secp256r1` ਅਤੇ `secp384r1` ਹੁੰਦੇ ਹਨ।
 
-### tls.ns_certificate_type
+#### tls.ns_certificate_type
 
 ਪੁਰਾਣੀ Netscape ਸਰਟੀਫ਼ਿਕੇਟ ਕਿਸਮ ਜਾਂਚ, `server` ਜਾਂ `client` ਵਿੱਚੋਂ ਇੱਕ।
 
-### tls.version_min
+#### tls.version_min
 
 ਘੱਟੋ-ਘੱਟ TLS ਵਰਜਨ। ਡਿਫ਼ੌਲਟ ਤੌਰ 'ਤੇ `1.2` ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ।
 
-### tls.version_max
+#### tls.version_max
 
 ਵੱਧ ਤੋਂ ਵੱਧ TLS ਵਰਜਨ। ਡਿਫ਼ੌਲਟ ਤੌਰ 'ਤੇ ਵੱਧ ਤੋਂ ਵੱਧ ਸਮਰਥਿਤ ਵਰਜਨ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ।
 
-### tls.cipher
+#### tls.cipher
 
 TLS 1.2 ਅਤੇ ਇਸ ਤੋਂ ਪਹਿਲਾਂ ਦੇ ਵਰਜਨਾਂ ਲਈ ਮਨਜ਼ੂਰਸ਼ੁਦਾ ਕੋਲਨ-ਵੱਖਰੇ OpenSSL ਜਾਂ IANA ਸਾਈਫ਼ਰ ਸੂਟ ਨਾਮ, ਜਿਵੇਂ `ECDHE-ECDSA-AES256-GCM-SHA384` ਜਾਂ `TLS-ECDHE-ECDSA-WITH-AES-256-GCM-SHA384`। ਸੂਚੀ ਦਾ ਕ੍ਰਮ ਅਣਡਿੱਠ ਕੀਤਾ ਜਾਂਦਾ ਹੈ।
 
 ਖਾਲੀ ਹੋਣ 'ਤੇ ਡਿਫ਼ੌਲਟ TLS ਸਾਈਫ਼ਰ ਸੂਟ ਵਰਤੇ ਜਾਂਦੇ ਹਨ।
 
-### tls.groups
+#### tls.groups
 
 ਕੋਲਨ-ਵੱਖਰੇ TLS ਕੁੰਜੀ ਐਕਸਚੇਂਜ ਗਰੁੱਪ। ਸੂਚੀ ਦਾ ਕ੍ਰਮ ਅਣਡਿੱਠ ਕੀਤਾ ਜਾਂਦਾ ਹੈ।
 
@@ -396,7 +396,7 @@ TLS 1.2 ਅਤੇ ਇਸ ਤੋਂ ਪਹਿਲਾਂ ਦੇ ਵਰਜਨਾਂ 
 
 ਖਾਲੀ ਹੋਣ 'ਤੇ ਡਿਫ਼ੌਲਟ TLS ਗਰੁੱਪ ਵਰਤੇ ਜਾਂਦੇ ਹਨ।
 
-### tls.control_wrap
+#### tls.control_wrap
 
 OpenVPN ਕੰਟਰੋਲ ਚੈਨਲ ਰੈਪਿੰਗ।
 
@@ -404,7 +404,7 @@ OpenVPN `tls-auth`, `tls-crypt` ਅਤੇ `tls-crypt-v2` ਦੇ ਬਰਾਬਰ�
 
 ਡਿਫ਼ੌਲਟ ਤੌਰ 'ਤੇ ਅਸਮਰੱਥ।
 
-### tls.control_wrap.type
+#### tls.control_wrap.type
 
 **ਲੋੜੀਂਦਾ**
 
@@ -412,7 +412,7 @@ OpenVPN `tls-auth`, `tls-crypt` ਅਤੇ `tls-crypt-v2` ਦੇ ਬਰਾਬਰ�
 
 `tls_crypt_v2` ਲਈ, ਕੁੰਜੀ ਸਰਵਰ ਕੁੰਜੀ ਹੁੰਦੀ ਹੈ।
 
-### tls.control_wrap.key
+#### tls.control_wrap.key
 
 ਕੰਟਰੋਲ ਚੈਨਲ ਰੈਪਿੰਗ ਕੁੰਜੀ ਸਮੱਗਰੀ।
 
@@ -420,7 +420,7 @@ OpenVPN `tls-auth`, `tls-crypt` ਅਤੇ `tls-crypt-v2` ਦੇ ਬਰਾਬਰ�
 
 `tls.control_wrap.key_path` ਨਾਲ ਟਕਰਾਅ।
 
-### tls.control_wrap.key_path
+#### tls.control_wrap.key_path
 
 ਕੰਟਰੋਲ ਚੈਨਲ ਰੈਪਿੰਗ ਕੁੰਜੀ ਪਾਥ।
 
@@ -428,7 +428,7 @@ OpenVPN `tls-auth`, `tls-crypt` ਅਤੇ `tls-crypt-v2` ਦੇ ਬਰਾਬਰ�
 
 `tls.control_wrap.key` ਨਾਲ ਟਕਰਾਅ।
 
-### tls.control_wrap.direction
+#### tls.control_wrap.direction
 
 OpenVPN `tls-auth` ਕੁੰਜੀ ਦਿਸ਼ਾ, `server` ਜਾਂ `client` ਵਿੱਚੋਂ ਇੱਕ।
 
@@ -438,7 +438,7 @@ OpenVPN `tls-auth` ਕੁੰਜੀ ਦਿਸ਼ਾ, `server` ਜਾਂ `client` 
 
 ਜੇ ਖਾਲੀ ਹੋਵੇ, ਤਾਂ ਕੁੰਜੀ ਦੋਵਾਂ ਦਿਸ਼ਾਵਾਂ ਵਿੱਚ ਵਰਤੀ ਜਾਂਦੀ ਹੈ, ਜੋ ਦੋਵਾਂ ਪੀਅਰਾਂ 'ਤੇ ਛੱਡੇ ਗਏ `key-direction` ਨਾਲ ਮੇਲ ਖਾਂਦੀ ਹੈ।
 
-### tls.control_wrap.force_cookie
+#### tls.control_wrap.force_cookie
 
 UDP ਰਾਹੀਂ `tls-crypt-v2` ਕਲਾਇੰਟਾਂ ਲਈ ਸਟੇਟਲੈੱਸ ਸੈਸ਼ਨ ਕੂਕੀਜ਼ ਦਾ ਸਮਰਥਨ ਲਾਜ਼ਮੀ ਕਰੋ।
 
@@ -447,7 +447,7 @@ UDP ਰਾਹੀਂ `tls-crypt-v2` ਕਲਾਇੰਟਾਂ ਲਈ ਸਟੇਟ�
 
 ਡਿਫ਼ੌਲਟ ਤੌਰ 'ਤੇ ਅਸਮਰੱਥ।
 
-### cipher
+#### cipher
 
 `static_key` ਮੋਡ ਵਿੱਚ ਵਰਤਿਆ ਜਾਣ ਵਾਲਾ ਡੇਟਾ-ਚੈਨਲ ਸਾਈਫ਼ਰ।
 
@@ -457,7 +457,7 @@ Blowfish-CBC, CAST5-CBC ਪਰਿਵਾਰ, `SEED-CBC`, `SM4-CBC` ਅਤੇ `NON
 
 ਸਿਰਫ਼ `static_key` ਮੋਡ ਵਿੱਚ ਉਪਲਬਧ।
 
-### data_ciphers
+#### data_ciphers
 
 ਮਨਜ਼ੂਰਸ਼ੁਦਾ OpenVPN ਡੇਟਾ ਚੈਨਲ ਸਾਈਫ਼ਰ।
 
@@ -470,7 +470,7 @@ TLS ਮੋਡ ਵਿੱਚ ਉਪਲਬਧ ਹਨ।
 
 ਸਿਰਫ਼ TLS ਮੋਡ ਵਿੱਚ ਉਪਲਬਧ।
 
-### data_ciphers_fallback
+#### data_ciphers_fallback
 
 ਉਹਨਾਂ ਪੁਰਾਣੇ ਕਲਾਇੰਟਾਂ ਲਈ OpenVPN ਡੇਟਾ ਚੈਨਲ ਸਾਈਫ਼ਰ ਜੋ ਸਾਈਫ਼ਰ ਨੈਗੋਸ਼ੀਏਸ਼ਨ ਦਾ ਸਮਰਥਨ ਨਹੀਂ ਕਰਦੇ।
 
@@ -480,69 +480,69 @@ OpenVPN `data-ciphers-fallback` ਦੇ ਬਰਾਬਰ।
 
 ਸਿਰਫ਼ TLS ਮੋਡ ਵਿੱਚ ਉਪਲਬਧ।
 
-### auth
+#### auth
 
 OpenVPN ਡੇਟਾ ਚੈਨਲ ਪ੍ਰਮਾਣੀਕਰਨ ਡਾਈਜੈਸਟ।
 
 ਡਿਫ਼ੌਲਟ ਤੌਰ 'ਤੇ `SHA1` ਵਰਤਿਆ ਜਾਵੇਗਾ। ਇਹ ਸਿਰਫ਼ ਗ਼ੈਰ-AEAD ਡੇਟਾ ਸਾਈਫ਼ਰਾਂ ਅਤੇ `tls_auth` 'ਤੇ ਲਾਗੂ ਹੁੰਦਾ ਹੈ।
 
-### mss_fix
+#### mss_fix
 
 TCP MSS ਨੂੰ ਕਲੈਂਪ ਕਰਨ ਲਈ ਵਰਤਿਆ ਜਾਣ ਵਾਲਾ ਵੱਧ ਤੋਂ ਵੱਧ ਐਨਕੈਪਸੂਲੇਟ ਕੀਤਾ ਪੈਕੇਟ ਆਕਾਰ। ਅੱਪਸਟ੍ਰੀਮ ਡਿਫ਼ੌਲਟ ਗਣਨਾ ਡਿਫ਼ੌਲਟ MTU ਨਾਲ `1492` ਵਰਤਦੀ ਹੈ।
 
-### mss_fix_disabled
+#### mss_fix_disabled
 
 ਡਿਫ਼ੌਲਟ ਕਲੈਂਪ ਸਮੇਤ MSS ਕਲੈਂਪਿੰਗ ਅਸਮਰੱਥ ਕਰੋ।
 
-### mss_fix_mode
+#### mss_fix_mode
 
 ਸਪਸ਼ਟ `mss_fix` ਲਈ ਗਣਨਾ ਮੋਡ, `mtu` ਜਾਂ `fixed` ਵਿੱਚੋਂ ਇੱਕ। `mss_fix` ਲੋੜੀਂਦਾ ਹੈ।
 
-### replay_window
+#### replay_window
 
 UDP ਡੇਟਾ-ਚੈਨਲ ਰੀਪਲੇਅ ਵਿੰਡੋ ਆਕਾਰ। ਡਿਫ਼ੌਲਟ ਤੌਰ 'ਤੇ `64` ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ।
 
-### replay_window_time
+#### replay_window_time
 
 UDP ਰੀਪਲੇਅ ਵਿੰਡੋ ਮਿਆਦ। ਡਿਫ਼ੌਲਟ ਤੌਰ 'ਤੇ `15s` ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ। ਮੁੱਲ ਪੂਰੇ ਸਕਿੰਟਾਂ ਵਿੱਚ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ।
 
-### push
+#### push
 
 ਕਲਾਇੰਟਾਂ ਨੂੰ ਪੁਸ਼ ਕੀਤੇ ਜਾਣ ਵਾਲੇ ਵਿਕਲਪ।
 
-### push.routes
+#### push.routes
 
 ਕਲਾਇੰਟਾਂ ਨੂੰ ਪੁਸ਼ ਕਰਨ ਲਈ ਰੂਟ।
 
 IPv4 ਅਤੇ IPv6 ਪ੍ਰੀਫ਼ਿਕਸ ਮਿਲਾਏ ਜਾ ਸਕਦੇ ਹਨ।
 
-### push.dns
+#### push.dns
 
 ਕਲਾਇੰਟਾਂ ਨੂੰ ਪੁਸ਼ ਕਰਨ ਲਈ DNS ਸਰਵਰ ਪਤੇ।
 
 ਪੁਰਾਣਾ `dhcp-option DNS`/`DNS6` ਵਰਤਦਾ ਹੈ। ਪੁਸ਼ ਕੀਤਾ ਆਧੁਨਿਕ DNS ਸਰਵਰ ਗਰੁੱਪ ਅਨੁਕੂਲ ਕਲਾਇੰਟਾਂ 'ਤੇ ਇਹਨਾਂ ਪਤਿਆਂ ਨੂੰ ਓਵਰਰਾਈਡ ਕਰਦਾ ਹੈ।
 
-### push.dns_servers
+#### push.dns_servers
 
 ਪੁਸ਼ ਕਰਨ ਲਈ ਆਧੁਨਿਕ OpenVPN DNS ਸਰਵਰ ਗਰੁੱਪ। ਹਰੇਕ ਐਂਟਰੀ ਵਿੱਚ `priority`, `addresses`, ਵਿਕਲਪਿਕ `resolve_domains`, `dnssec`, `transport` ਅਤੇ `sni` ਹੁੰਦੇ ਹਨ।
 
 ਪਤੇ ਇੱਕ IP ਪਤਾ ਜਾਂ `IP:port` (IPv6 ਪੋਰਟ `[IPv6]:port` ਵਰਤਦੇ ਹਨ) ਸਵੀਕਾਰ ਕਰਦੇ ਹਨ। `transport` `plain`, `dot` ਜਾਂ `doh` ਵਿੱਚੋਂ ਇੱਕ ਹੈ; `dnssec` `yes`, `optional` ਜਾਂ `no` ਵਿੱਚੋਂ ਇੱਕ ਹੈ। OpenVPN ਕਲਾਇੰਟ ਸਿਰਫ਼ ਸਭ ਤੋਂ ਘੱਟ ਤਰਜੀਹ ਨੰਬਰ ਵਾਲਾ ਗਰੁੱਪ ਲਾਗੂ ਕਰਦੇ ਹਨ।
 
-### push.search_domains
+#### push.search_domains
 
 ਪੁਸ਼ ਕਰਨ ਲਈ ਆਧੁਨਿਕ OpenVPN ਖੋਜ ਡੋਮੇਨ।
 
-### push.dhcp_options
+#### push.dhcp_options
 
 `dhcp-option` ਪ੍ਰੀਫ਼ਿਕਸ ਤੋਂ ਬਿਨਾਂ ਪੁਸ਼ ਕਰਨ ਲਈ ਵਾਧੂ ਪੁਰਾਣੇ `dhcp-option` ਮੁੱਲ।
 
-### push.redirect_gateway
+#### push.redirect_gateway
 
 ਕਲਾਇੰਟਾਂ ਨੂੰ `redirect-gateway` ਪੁਸ਼ ਕਰੋ, ਜੋ `push.redirect_gateway_flags` ਅਨੁਸਾਰ ਕਲਾਇੰਟ ਟਰੈਫ਼ਿਕ ਨੂੰ VPN ਰਾਹੀਂ ਰੂਟ ਕਰਦਾ ਹੈ।
 
 ਜਦੋਂ `push.redirect_gateway_flags` ਖਾਲੀ ਹੋਵੇ, ਤਾਂ ਡਿਫ਼ੌਲਟ ਤੌਰ 'ਤੇ `def1` ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ।
 
-### push.redirect_gateway_flags
+#### push.redirect_gateway_flags
 
 ਕਲਾਇੰਟਾਂ ਨੂੰ ਪੁਸ਼ ਕਰਨ ਲਈ OpenVPN `redirect-gateway` ਫ਼ਲੈਗ।
 
@@ -550,11 +550,11 @@ IPv4 ਅਤੇ IPv6 ਪ੍ਰੀਫ਼ਿਕਸ ਮਿਲਾਏ ਜਾ ਸਕਦ
 
 ਡਿਫ਼ੌਲਟ ਤੌਰ 'ਤੇ `def1` ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ।
 
-### push.block_outside_dns
+#### push.block_outside_dns
 
 ਕਲਾਇੰਟਾਂ ਨੂੰ `block-outside-dns` ਪੁਸ਼ ਕਰੋ, ਜੋ Windows ਕਲਾਇੰਟਾਂ 'ਤੇ VPN ਤੋਂ ਬਾਹਰ ਦੀਆਂ DNS ਪੁੱਛਗਿੱਛਾਂ ਨੂੰ ਬਲੌਕ ਕਰਦਾ ਹੈ।
 
-### push.ping_interval
+#### push.ping_interval
 
 ਕਲਾਇੰਟਾਂ ਨੂੰ ਪੁਸ਼ ਕੀਤਾ OpenVPN `ping` ਅੰਤਰਾਲ।
 
@@ -564,7 +564,7 @@ IPv4 ਅਤੇ IPv6 ਪ੍ਰੀਫ਼ਿਕਸ ਮਿਲਾਏ ਜਾ ਸਕਦ
 
 ਡਿਫ਼ੌਲਟ ਤੌਰ 'ਤੇ ਅਸਮਰੱਥ।
 
-### push.ping_restart
+#### push.ping_restart
 
 ਕਲਾਇੰਟਾਂ ਨੂੰ ਪੁਸ਼ ਕੀਤਾ OpenVPN `ping-restart` ਟਾਈਮਆਊਟ।
 
@@ -574,7 +574,7 @@ IPv4 ਅਤੇ IPv6 ਪ੍ਰੀਫ਼ਿਕਸ ਮਿਲਾਏ ਜਾ ਸਕਦ
 
 ਡਿਫ਼ੌਲਟ ਤੌਰ 'ਤੇ ਅਸਮਰੱਥ।
 
-### ping_interval
+#### ping_interval
 
 ਉਹ ਅੰਤਰਾਲ ਜਿਸ ਤੋਂ ਬਾਅਦ ਸਰਵਰ ਕਿਸੇ ਕਲਾਇੰਟ ਨੂੰ ਕੋਈ ਪੈਕੇਟ ਨਾ ਭੇਜੇ ਜਾਣ 'ਤੇ ਡੇਟਾ-ਚੈਨਲ ਪਿੰਗ ਭੇਜਦਾ ਹੈ।
 
@@ -584,7 +584,7 @@ IPv4 ਅਤੇ IPv6 ਪ੍ਰੀਫ਼ਿਕਸ ਮਿਲਾਏ ਜਾ ਸਕਦ
 
 ਡਿਫ਼ੌਲਟ ਤੌਰ 'ਤੇ ਅਸਮਰੱਥ।
 
-### ping_restart
+#### ping_restart
 
 ਕੋਈ ਪੈਕੇਟ ਪ੍ਰਾਪਤ ਨਾ ਹੋਣ ਦਾ ਸਮਾਂ ਜਿਸ ਤੋਂ ਬਾਅਦ ਸਰਵਰ ਕਲਾਇੰਟ ਸੈਸ਼ਨ ਬੰਦ ਕਰ ਦਿੰਦਾ ਹੈ।
 
@@ -594,7 +594,7 @@ IPv4 ਅਤੇ IPv6 ਪ੍ਰੀਫ਼ਿਕਸ ਮਿਲਾਏ ਜਾ ਸਕਦ
 
 ਡਿਫ਼ੌਲਟ ਤੌਰ 'ਤੇ ਅਸਮਰੱਥ।
 
-### renegotiate_interval
+#### renegotiate_interval
 
 OpenVPN TLS ਮੁੜ-ਗੱਲਬਾਤ ਅੰਤਰਾਲ।
 
@@ -602,25 +602,25 @@ OpenVPN TLS ਮੁੜ-ਗੱਲਬਾਤ ਅੰਤਰਾਲ।
 
 ਸਿਰਫ਼ TLS ਮੋਡ ਵਿੱਚ ਉਪਲਬਧ।
 
-### renegotiate_disabled
+#### renegotiate_disabled
 
 ਡਿਫ਼ੌਲਟ ਅੰਤਰਾਲ ਸਮੇਤ ਸਮਾਂ-ਆਧਾਰਿਤ TLS ਮੁੜ-ਗੱਲਬਾਤ ਅਸਮਰੱਥ ਕਰੋ।
 
 ਸਿਰਫ਼ TLS ਮੋਡ ਵਿੱਚ ਉਪਲਬਧ।
 
-### renegotiate_bytes
+#### renegotiate_bytes
 
 ਇੰਨੇ ਬਾਈਟਾਂ ਤੋਂ ਬਾਅਦ ਡੇਟਾ-ਚੈਨਲ ਕੁੰਜੀਆਂ ਦੀ ਮੁੜ-ਗੱਲਬਾਤ ਕਰੋ। `0` ਸਾਈਫ਼ਰ-ਨਿਰਭਰ OpenVPN ਡਿਫ਼ੌਲਟ ਵਰਤਦਾ ਹੈ।
 
 ਸਿਰਫ਼ TLS ਮੋਡ ਵਿੱਚ ਉਪਲਬਧ।
 
-### renegotiate_packets
+#### renegotiate_packets
 
 ਇੰਨੇ ਪੈਕੇਟਾਂ ਤੋਂ ਬਾਅਦ ਡੇਟਾ-ਚੈਨਲ ਕੁੰਜੀਆਂ ਦੀ ਮੁੜ-ਗੱਲਬਾਤ ਕਰੋ। `0` ਸਾਈਫ਼ਰ-ਨਿਰਭਰ OpenVPN ਡਿਫ਼ੌਲਟ ਵਰਤਦਾ ਹੈ।
 
 ਸਿਰਫ਼ TLS ਮੋਡ ਵਿੱਚ ਉਪਲਬਧ।
 
-### handshake_window
+#### handshake_window
 
 ਸ਼ੁਰੂਆਤੀ TLS ਹੈਂਡਸ਼ੇਕ ਅਤੇ ਹਰੇਕ TLS ਮੁੜ-ਗੱਲਬਾਤ ਲਈ ਮਨਜ਼ੂਰਸ਼ੁਦਾ ਵੱਧ ਤੋਂ ਵੱਧ ਸਮਾਂ।
 
@@ -628,7 +628,7 @@ OpenVPN TLS ਮੁੜ-ਗੱਲਬਾਤ ਅੰਤਰਾਲ।
 
 ਸਿਰਫ਼ TLS ਮੋਡ ਵਿੱਚ ਉਪਲਬਧ।
 
-## UDP NAT ਫ਼ੀਲਡ [#udp-nat-fields]
+### UDP NAT ਫ਼ੀਲਡ [#udp-nat-fields]
 
 ਇਹ ਫ਼ੀਲਡ OpenVPN ਇੰਟਰਫ਼ੇਸ ਰਾਹੀਂ ਟਰੈਫ਼ਿਕ ਲਈ UDP ਸੈਸ਼ਨਾਂ ਨੂੰ ਸੰਰਚਿਤ ਕਰਦੇ ਹਨ।
 

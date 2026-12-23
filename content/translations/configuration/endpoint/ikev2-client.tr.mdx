@@ -6,7 +6,7 @@ title: IKEv2 İstemcisi
 
 `ikev2-client` uç noktası bir IKEv2/IPsec ([RFC 7296](https://datatracker.ietf.org/doc/html/rfc7296)) istemcisidir.
 
-## Yapı [#structure]
+### Yapı [#structure]
 
 ```json
 {
@@ -56,45 +56,51 @@ title: IKEv2 İstemcisi
 }
 ```
 
-## Alanlar [#fields]
+### Alanlar [#fields]
 
-### server
+#### server
 
 **Zorunlu**
 
 Sunucu adresi.
 
-### server_port
+#### server_port
 
-Seçilen aktarım için başlangıç bağlantı noktası. Varsayılan olarak `udp` için `500`, `udp_encapsulation` ve `tcp` için `4500` kullanılır.
+Sunucu bağlantı noktası.
 
-### transport
+Varsayılan olarak `500` kullanılır; `transport` değeri `udp_encapsulation` veya `tcp` ise `4500` kullanılır.
+
+#### transport
 
 | Değer               | Davranış |
 |---------------------|----------|
-| `udp`               | `server_port` üzerinde başlar, ardından `nat_traversal_port` bağlantı noktasına geçer ([RFC 3948](https://datatracker.ietf.org/doc/html/rfc3948)). |
+| `udp`               | `server_port` üzerinde başlar, ardından `nat_traversal_port` bağlantı noktasına geçer. |
 | `udp_encapsulation` | İlk iletiden itibaren `server_port` üzerinde UDP kapsüllemesi kullanır. |
-| `tcp`               | `server_port` üzerinde TCP kapsüllemesi kullanır ([RFC 9329](https://datatracker.ietf.org/doc/html/rfc9329)). |
+| `tcp`               | `server_port` üzerinde TCP kapsüllemesi kullanır. |
 
 Varsayılan olarak `udp` kullanılır.
 
-### nat_traversal_port
+#### nat_traversal_port
 
-NAT geçişi için UDP bağlantı noktası. Yalnızca `udp` ile kullanılabilir. Varsayılan olarak `4500` kullanılır.
+NAT geçişi için UDP bağlantı noktası.
 
-`server_port` ile aynı bağlantı noktasına ayarlanırsa UDP kapsüllemesi ilk iletiden itibaren başlar.
+Yalnızca `transport` değeri `udp` olduğunda kullanılabilir.
 
-### tcp_fallback
+Varsayılan olarak `4500` kullanılır.
+
+#### tcp_fallback
 
 Bağlantı kurulumu sırasında `udp` veya `udp_encapsulation` aktarımı başarısız olursa TCP üzerinden yeniden dener.
 
 Varsayılan olarak devre dışıdır.
 
-### tcp_fallback_port
+#### tcp_fallback_port
 
-`tcp_fallback` etkinleştirildiğinde kullanılacak TCP bağlantı noktası. Varsayılan olarak `4500` kullanılır.
+`tcp_fallback` etkinleştirildiğinde kullanılacak TCP bağlantı noktası.
 
-### local_id
+Varsayılan olarak `4500` kullanılır.
+
+#### local_id
 
 İstemcinin IKE kimliği.
 
@@ -109,11 +115,9 @@ Varsayılan olarak devre dışıdır.
 
 Ayırt edici ad, `openssl x509 -subject` tarafından yazdırıldığı gibi sertifika konusu sırasıyla yazılır; örneğin `dn:C=US, O=Example, CN=client`.
 
-Varsayılan değer sertifika kimlik doğrulaması için sertifika kimliği, EAP-TLS için EAP kimliği, EAP-MSCHAPv2 için `username` ve önceden paylaşılan anahtar için rastgele bir anahtar kimliğidir.
+Varsayılan olarak bir kimlik otomatik seçilir.
 
-Sertifika ile kimlik doğrulaması yapılırken sertifikayla eşleşmelidir.
-
-### remote_id
+#### remote_id
 
 Sunucunun `local_id` ile aynı biçimdeki IKE kimliği.
 
@@ -121,7 +125,7 @@ Ayarlandığında sunucu bu kimlikle kimlik doğrulaması yapmalıdır.
 
 Varsayılan olarak sunucu sertifikası `server` için geçerli olmalıdır.
 
-### certificate
+#### certificate
 
 Sunucu sertifikasını doğrulamak için PEM biçiminde güvenilen CA sertifikası satır dizisi.
 
@@ -129,11 +133,11 @@ Boş bırakılırsa [Sertifika](/configuration/certificate/) bölümünde yapıl
 
 Önceden paylaşılan anahtar kullanıldığında sunucu sertifikası doğrulanmaz.
 
-### certificate_path
+#### certificate_path
 
 Sunucu sertifikasını doğrulamak için PEM biçiminde güvenilen CA sertifikalarının dosya yolu.
 
-### pre_shared_key
+#### pre_shared_key
 
 Önceden paylaşılan anahtarla kimlik doğrulaması yapar.
 
@@ -141,142 +145,143 @@ Sunucu da aynı anahtarla doğrulanır.
 
 `pre_shared_key`, `username`, `client_certificate` veya `client_certificate_path` ve `eap_tls` seçeneklerinden tam olarak biri ayarlanmalıdır.
 
-### username
+#### username
 
 EAP-MSCHAPv2 kullanıcı adı.
 
-### password
+#### password
 
 EAP-MSCHAPv2 parolası.
 
-### client_certificate
+#### client_certificate
 
 IKEv2 sertifika kimlik doğrulaması için PEM biçiminde istemci sertifika zinciri satır dizisi.
 
-### client_certificate_path
+#### client_certificate_path
 
 IKEv2 sertifika kimlik doğrulaması için PEM biçiminde istemci sertifika zinciri yolu.
 
-### client_key
+#### client_key
 
 IKEv2 sertifika kimlik doğrulaması için PEM biçiminde istemci özel anahtarı satır dizisi.
 
-### client_key_path
+#### client_key_path
 
 IKEv2 sertifika kimlik doğrulaması için PEM biçiminde istemci özel anahtarı yolu.
 
-### eap_tls
+#### eap_tls
 
 EAP-TLS ile kimlik doğrulaması yapar.
 
 `eap_tls` içinde `client_certificate` veya `client_certificate_path` ile `client_key` veya `client_key_path` alanlarını ayarlayın.
 
-#### identity
+#### eap_tls.identity
 
 EAP kimliği.
 
 Varsayılan olarak istemci sertifikasının kimliği kullanılır.
 
-#### server_name
+#### eap_tls.server_name
 
 İç TLS sunucu sertifikasını doğrulamak için sunucu adı.
 
 Varsayılan olarak `remote_id` veya `server` kullanılır.
 
-#### certificate
+#### eap_tls.certificate
 
 İç TLS sunucu sertifikasını doğrulamak için PEM biçiminde güvenilen CA sertifikası satır dizisi.
 
 Varsayılan olarak dış güvenilen CA sertifikaları kullanılır.
 
-#### certificate_path
+#### eap_tls.certificate_path
 
 İç TLS sunucu sertifikasını doğrulamak için PEM biçiminde güvenilen CA sertifikalarının yolu.
 
-#### client_certificate
+#### eap_tls.client_certificate
 
 PEM biçiminde istemci sertifika zinciri satır dizisi.
 
-#### client_certificate_path
+#### eap_tls.client_certificate_path
 
 PEM biçiminde istemci sertifika zinciri yolu.
 
-#### client_key
+#### eap_tls.client_key
 
 PEM biçiminde istemci özel anahtarı satır dizisi.
 
-#### client_key_path
+#### eap_tls.client_key_path
 
 PEM biçiminde istemci özel anahtarı yolu.
 
-### ike_proposals
+#### ike_proposals
 
 strongSwan biçiminde IKE SA önerileri.
 
 Daha eski eşler için IKE ve ESP önerileri `sha1` ve `modp1024` değerlerini destekler. IKE önerileri `prfsha1` değerini de destekler. Bu algoritmalar varsayılan olarak devre dışıdır.
 
-`post_quantum` ile birlikte kullanılamaz.
+`post_quantum` ile çakışır.
 
-### esp_proposals
+#### esp_proposals
 
 strongSwan biçiminde ESP (Child SA) önerileri. Bu önerilerdeki anahtar değişimi yöntemleri Child SA yeniden anahtarlanırken uygulanır.
 
-### post_quantum
+#### post_quantum
 
-IKE SA için ek anahtar değişimi olarak ML-KEM kullanır ([RFC 9370](https://datatracker.ietf.org/doc/html/rfc9370)).
+IKE SA için ek anahtar değişimi olarak ML-KEM kullanır.
 
 | Değer       | Davranış |
 |-------------|----------|
 | `preferred` | Hibrit anahtar değişimini tercih eder ve klasik anahtar değişimine izin verir. |
 | `required`  | Hibrit anahtar değişimini zorunlu kılar. |
 
-Varsayılan olarak devre dışıdır. Bu ayar ESP önerilerini değiştirmez.
+Varsayılan olarak devre dışıdır.
 
-### dpd_interval
+#### dpd_interval
 
-Eşi yoklamadan önceki boşta kalma aralığı. Varsayılan olarak `2m` kullanılır.
+Eşi yoklamadan önceki boşta kalma aralığı.
 
-### ike_lifetime
+Varsayılan olarak `2m` kullanılır.
 
-Bir IKE SA’nın en uzun ömrü. Varsayılan olarak `4h` kullanılır.
+#### ike_lifetime
 
-### child_lifetime
+Bir IKE SA’nın en uzun ömrü.
 
-Bir Child SA’nın en uzun ömrü. Varsayılan olarak `2h` kullanılır.
+Varsayılan olarak `4h` kullanılır.
 
-### system
+#### child_lifetime
+
+Bir Child SA’nın en uzun ömrü.
+
+Varsayılan olarak `2h` kullanılır.
+
+#### system
 
 Sistem arayüzünü kullanır.
 
 Ayrıcalık gerektirir ve mevcut sistem arayüzleriyle çakışmamalıdır.
 
-Uç nokta, arayüz adreslerini ve MTU değerini yapılandırır ancak işletim sistemi yönlendirmelerini
-veya DNS ayarlarını yüklemez.
-
 Devre dışı bırakılırsa sing-box dahili ağ yığınını kullanır.
 
-### name
+#### name
 
 Sistem arayüzü için özel arayüz adı.
 
 Varsayılan olarak otomatik oluşturulan bir `ikev2` arayüz adı kullanılır.
 
-### mtu
+#### mtu
 
 Tünel MTU değeri.
 
-Ayarlandığında 1500 baytlık bir yol taşıyamasa bile (örneğin jumbo-frame bağlantılarda) kullanılır ve yalnızca daha küçük bir yol MTU’su algılandığında düşürülür.
+Varsayılan olarak 1500 baytlık bir yola sığan en büyük MTU kullanılır.
 
-Varsayılan olarak 1500 baytlık bir yola sığan en büyük MTU kullanılır ve daha küçük bir yol MTU’su algılandığında düşürülür.
-
-### on_demand
+#### on_demand
 
 Gerektiğinde uç nokta bağlantısının kesilmesine izin verir.
 
-## UDP NAT alanları [#udp-nat-fields]
+### UDP NAT alanları [#udp-nat-fields]
 
 Ayrıntılar için [UDP NAT alanları](/configuration/shared/udp-nat/) bölümüne bakın.
 
-## Dial alanları [#dial-fields]
+### Dial alanları [#dial-fields]
 
 Ayrıntılar için [Dial alanları](/configuration/shared/dial/) bölümüne bakın.

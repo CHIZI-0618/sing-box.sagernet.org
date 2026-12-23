@@ -6,13 +6,14 @@ title: کلاینت OpenConnect
 
 <Callout type="info" title="تغییرات در sing-box 1.15.0">
 
+- ➕ [احراز هویت F5 SAML](#external_auth_disabled)
 - ➕ [on_demand](#on_demand)
 
 </Callout>
 
 **فقط کلاینت**
 
-## ساختار [#structure]
+### ساختار [#structure]
 
 ```json
 {
@@ -127,9 +128,9 @@ title: کلاینت OpenConnect
 
 </Callout>
 
-## فیلدها [#fields]
+### فیلدها [#fields]
 
-### system
+#### system
 
 استفاده از یک رابط سیستمی.
 
@@ -137,13 +138,13 @@ title: کلاینت OpenConnect
 
 در صورت غیرفعال بودن، sing-box از پشتهٔ شبکهٔ داخلی استفاده می‌کند.
 
-### name
+#### name
 
 نام سفارشی برای رابط سیستمی.
 
 به‌طور پیش‌فرض از یک نام رابط `oc` که به‌صورت خودکار تولید می‌شود استفاده خواهد شد.
 
-### server
+#### server
 
 **الزامی**
 
@@ -151,25 +152,25 @@ title: کلاینت OpenConnect
 
 در صورت حذف شدن، طرحوارهٔ `https://` اضافه می‌شود. اطلاعات کاربری URL، پرس‌وجوها (queries) و قطعه‌ها (fragments) پشتیبانی نمی‌شوند.
 
-### flavor
+#### flavor
 
 گونهٔ پروتکل OpenConnect؛ یکی از `anyconnect`، `gp`، `fortinet`، `f5`، `pulse` یا `nc`.
 
 به‌طور پیش‌فرض از `anyconnect` استفاده می‌شود.
 
-### username
+#### username
 
 نام کاربری برای پر کردن فیلدهای متناظر فرم احراز هویت.
 
-### password
+#### password
 
 گذرواژه برای پر کردن فیلدهای متناظر فرم احراز هویت.
 
-### auth_group
+#### auth_group
 
 گروه احراز هویت برای انتخاب پیش‌فرض گروه، realm، دامنه یا دروازهٔ متناظر در صورت پشتیبانی توسط گونهٔ انتخاب‌شده.
 
-### cookie
+#### cookie
 
 نشست احراز هویت موجود که برای اتصال بدون درخواست مجدد اطلاعات احراز هویت استفاده می‌شود.
 
@@ -184,13 +185,13 @@ title: کلاینت OpenConnect
 
 اگر سرور نشست ارائه‌شده را رد کند، احراز هویت عادی انجام می‌شود.
 
-### token
+#### token
 
 پیکربندی توکن برای پاسخ‌دهی خودکار به فیلدهای توکن متناظر یا احراز هویت HTTP Bearer.
 
 یکی از `token.secret` یا `token.secret_path` الزامی است.
 
-### token.mode
+#### token.mode
 
 **الزامی**
 
@@ -201,7 +202,7 @@ title: کلاینت OpenConnect
 - `stoken`: توکن نرم‌افزاری RSA SecurID.
 - `oidc`: توکن دسترسی OIDC مورد استفاده برای احراز هویت HTTP Bearer.
 
-### token.secret
+#### token.secret
 
 راز (secret) توکن نرم‌افزاری.
 
@@ -213,31 +214,31 @@ title: کلاینت OpenConnect
 
 با `token.secret_path` تداخل دارد.
 
-### token.secret_path
+#### token.secret_path
 
 مسیر راز توکن نرم‌افزاری یا توکن دسترسی OIDC.
 
 با `token.secret` تداخل دارد.
 
-### token.pin
+#### token.pin
 
 پین RSA SecurID برای حالت `stoken`.
 
-### token.password
+#### token.password
 
 گذرواژه برای رمزگشایی یک توکن RSA SecurID محافظت‌شده با گذرواژه در حالت `stoken`.
 
-### token.device_id
+#### token.device_id
 
 شناسهٔ دستگاه برای رمزگشایی یک توکن RSA SecurID مقید به دستگاه در حالت `stoken`.
 
-### token.counter
+#### token.counter
 
 شمارندهٔ اولیه برای حالت `hotp`.
 
 اگر صفر باشد، در صورت وجود شمارنده در URI از نوع `otpauth://` از آن استفاده می‌شود؛ در غیر این صورت شمارنده از صفر شروع می‌شود.
 
-### reported_os
+#### reported_os
 
 هویت سیستم‌عامل گزارش‌شده به سرور VPN در صورت پشتیبانی توسط گونهٔ انتخاب‌شده.
 
@@ -245,71 +246,71 @@ title: کلاینت OpenConnect
 
 مقدار پیش‌فرض بر اساس سکوی سیستم انتخاب می‌شود: `win` در Windows، `mac-intel` در macOS، `android` در Android، `apple-ios` در iOS و `linux-64` یا `linux` در سایر سیستم‌های ۶۴ بیتی یا ۳۲ بیتی.
 
-### user_agent
+#### user_agent
 
 رشتهٔ User-Agent گزارش‌شده به سرور VPN در صورت پشتیبانی توسط گونهٔ انتخاب‌شده.
 
 مقدار پیش‌فرض به گونهٔ پروتکل وابسته است. AnyConnect، Network Connect، Pulse و F5 از `AnyConnect-compatible OpenConnect VPN Agent v9.21` استفاده می‌کنند؛ GlobalProtect از `PAN GlobalProtect` و Fortinet از `Mozilla/5.0 SV1` استفاده می‌کند.
 
-### version
+#### version
 
 نسخهٔ کلاینت که جدا از `user_agent` گزارش می‌شود، در صورت پشتیبانی توسط گونهٔ انتخاب‌شده.
 
 به‌طور پیش‌فرض از `v9.21` استفاده می‌شود.
 
-### local_hostname
+#### local_hostname
 
 نام میزبان محلی گزارش‌شده به سرور VPN در صورت پشتیبانی توسط گونهٔ انتخاب‌شده.
 
 به‌طور پیش‌فرض از نام میزبان سیستم یا در صورت در دسترس نبودن آن از `localhost` استفاده می‌شود.
 
-### mobile
+#### mobile
 
 هویت کلاینت موبایل AnyConnect. در صورت پیکربندی، هر سه فیلد الزامی هستند.
 
-### mobile.platform_version
+#### mobile.platform_version
 
 نسخهٔ سیستم‌عامل موبایل گزارش‌شده به سرور AnyConnect.
 
-### mobile.device_type
+#### mobile.device_type
 
 مدل یا نوع دستگاه موبایل گزارش‌شده به سرور AnyConnect.
 
-### mobile.device_unique_id
+#### mobile.device_unique_id
 
 شناسهٔ یکتای دستگاه موبایل گزارش‌شده به سرور AnyConnect.
 
-### csd
+#### csd
 
 گزینه‌های انطباق CSD/اسکن میزبان AnyConnect.
 
 در صورت درخواست سرور، به‌طور پیش‌فرض از پردازش داخلی CSD استفاده می‌شود.
 
-### csd.wrapper_path
+#### csd.wrapper_path
 
 مسیر فایل اجرایی پوشانندهٔ (wrapper) خارجی CSD مربوط به AnyConnect.
 
 در صورت خالی بودن، از پردازش داخلی CSD استفاده می‌شود.
 
-### hip
+#### hip
 
 گزینه‌های بررسی و گزارش HIP مربوط به GlobalProtect.
 
 در صورت درخواست سرور، به‌طور پیش‌فرض از گزارش‌دهی داخلی HIP استفاده می‌شود.
 
-### hip.wrapper_path
+#### hip.wrapper_path
 
 مسیر فایل اجرایی پوشانندهٔ خارجی گزارش HIP مربوط به GlobalProtect.
 
 در صورت خالی بودن، از گزارش‌دهی داخلی HIP استفاده می‌شود.
 
-### tncc
+#### tncc
 
 گزینه‌های انطباق TNCC مربوط به Network Connect.
 
 در صورت درخواست سرور، به‌طور پیش‌فرض از پردازش داخلی TNCC استفاده می‌شود.
 
-### tncc.wrapper_path
+#### tncc.wrapper_path
 
 مسیر فایل اجرایی پوشانندهٔ خارجی TNCC مربوط به Network Connect.
 
@@ -317,13 +318,13 @@ title: کلاینت OpenConnect
 
 با `tncc.device_id`، `tncc.user_agent`، `tncc.machine_identification_enabled` و `tncc.certificates` تداخل دارد.
 
-### tncc.device_id
+#### tncc.device_id
 
 شناسهٔ دستگاه گزارش‌شده توسط پردازشگر داخلی TNCC.
 
 با `tncc.wrapper_path` تداخل دارد.
 
-### tncc.user_agent
+#### tncc.user_agent
 
 User-Agent مورد استفاده توسط پردازشگر داخلی TNCC.
 
@@ -331,13 +332,13 @@ User-Agent مورد استفاده توسط پردازشگر داخلی TNCC.
 
 با `tncc.wrapper_path` تداخل دارد.
 
-### tncc.machine_identification_enabled
+#### tncc.machine_identification_enabled
 
 فعال کردن شناسایی داخلی دستگاه TNCC، شامل سکو، نام میزبان و نشانی‌های MAC مشاهده‌شده.
 
 با `tncc.wrapper_path` تداخل دارد.
 
-### tncc.certificates
+#### tncc.certificates
 
 گواهی‌های دستگاه مورد استفاده توسط پردازشگر داخلی TNCC برای پاسخ به درخواست‌های گواهی.
 
@@ -345,19 +346,19 @@ User-Agent مورد استفاده توسط پردازشگر داخلی TNCC.
 
 با `tncc.wrapper_path` تداخل دارد.
 
-### tncc.certificates.certificate
+#### tncc.certificates.certificate
 
 محتوای گواهی دستگاه TNCC با قالب PEM.
 
 با `tncc.certificates.certificate_path` تداخل دارد.
 
-### tncc.certificates.certificate_path
+#### tncc.certificates.certificate_path
 
 مسیر گواهی دستگاه TNCC با قالب PEM.
 
 با `tncc.certificates.certificate` تداخل دارد.
 
-### fortinet_host_check
+#### fortinet_host_check
 
 بازنویسی نتیجهٔ hostcheck مربوط به Fortinet که در صورت درخواست سرور ارسال می‌شود.
 
@@ -365,29 +366,29 @@ User-Agent مورد استفاده توسط پردازشگر داخلی TNCC.
 
 برخی سرورهای Fortinet فقط از User-Agentهای شناخته‌شدهٔ FortiClient درخواست hostcheck می‌کنند. در صورت نیاز سیاست سرور، `user_agent` را پیکربندی کنید.
 
-### fortinet_host_check.hostcheck
+#### fortinet_host_check.hostcheck
 
 رشتهٔ نتیجهٔ hostcheck مربوط به Fortinet.
 
 قالب مرسوم `<security-status>,<os-version>` است، برای مثال `0100,10.0.19042`. بخش `security-status` شامل چهار نویسهٔ `0` یا `1` است که به ترتیب نمایانگر فایروال شخص ثالث، آنتی‌ویروس شخص ثالث، فایروال FortiClient و آنتی‌ویروس FortiClient هستند.
 
-### fortinet_host_check.check_virtual_desktop
+#### fortinet_host_check.check_virtual_desktop
 
 رشتهٔ نتیجهٔ بررسی دسکتاپ مجازی Fortinet.
 
 FortiClient به‌طور مرسوم نشانی‌های MAC جداشده با دونقطه را که با `|` به هم متصل شده‌اند ارسال می‌کند، برای مثال `74:78:27:4d:81:93|84:1b:77:3a:95:84`.
 
-### no_udp
+#### no_udp
 
 غیرفعال کردن کانال دادهٔ ثانویهٔ DTLS یا ESP و استفادهٔ صرف از کانال دادهٔ TLS.
 
-### dtls_local_port
+#### dtls_local_port
 
 پورت UDP محلی مورد استفاده توسط کانال دادهٔ ثانویهٔ مستقیم DTLS یا ESP.
 
 به‌طور پیش‌فرض از یک پورت موقت که به‌صورت خودکار انتخاب می‌شود استفاده خواهد شد.
 
-### compression_disabled
+#### compression_disabled
 
 غیرفعال کردن مذاکرهٔ فشرده‌سازی AnyConnect.
 
@@ -395,7 +396,7 @@ FortiClient به‌طور مرسوم نشانی‌های MAC جداشده با �
 
 با تنظیم `compression_mode` روی `all` تداخل دارد.
 
-### compression_mode
+#### compression_mode
 
 حالت فشرده‌سازی AnyConnect؛ یکی از موارد زیر:
 
@@ -404,27 +405,27 @@ FortiClient به‌طور مرسوم نشانی‌های MAC جداشده با �
 
 به‌طور پیش‌فرض از `stateless` استفاده می‌شود.
 
-### ipv6_disabled
+#### ipv6_disabled
 
 غیرفعال کردن درخواست و استفاده از پیکربندی تونل IPv6.
 
-### http_keepalive_disabled
+#### http_keepalive_disabled
 
 غیرفعال کردن استفادهٔ مجدد از اتصال HTTP در طول درخواست‌های احراز هویت و پیکربندی.
 
-### xml_post_disabled
+#### xml_post_disabled
 
 غیرفعال کردن احراز هویت XML POST در AnyConnect و شروع احراز هویت با روند قدیمی GET.
 
-### external_auth_disabled
+#### external_auth_disabled
 
-غیرفعال کردن احراز هویت مرورگر خارجی مانند SSO و SAML برای AnyConnect، GlobalProtect و Fortinet.
+غیرفعال کردن احراز هویت مرورگر خارجی مانند SSO و SAML برای AnyConnect، GlobalProtect، F5 و Fortinet.
 
-### password_authentication_disabled
+#### password_authentication_disabled
 
 متوقف کردن احراز هویت AnyConnect در صورت بازگشت یک فرم احراز هویت ناموفق از سرور، مطابق با رفتار `--no-passwd` در OpenConnect.
 
-### tcp_keep_alive_enabled
+#### tcp_keep_alive_enabled
 
 فعال کردن TCP keep alive برای اتصال‌های مستقیم به سرور VPN.
 
@@ -432,11 +433,11 @@ FortiClient به‌طور مرسوم نشانی‌های MAC جداشده با �
 
 با `disable_tcp_keep_alive` تداخل دارد.
 
-### pfs
+#### pfs
 
 الزامی کردن مجموعه‌های رمز TLS دارای محرمانگی پیشرو (forward-secret) برای TLS 1.2 و نسخه‌های پیش‌تر.
 
-### mtu
+#### mtu
 
 MTU ترجیحی تونل.
 
@@ -444,7 +445,7 @@ MTU مذاکره‌شده به این مقدار محدود می‌شود.
 
 مقادیر غیرصفر کمتر از `576` برابر با `576` در نظر گرفته می‌شوند. حداکثر مقدار `65535` است.
 
-### base_mtu
+#### base_mtu
 
 path MTU پایه برای محاسبهٔ MTU تونل AnyConnect، GlobalProtect، F5 و Fortinet پس از سربار IP بیرونی، لایهٔ انتقال و پروتکل.
 
@@ -452,7 +453,7 @@ path MTU پایه برای محاسبهٔ MTU تونل AnyConnect، GlobalProtec
 
 این گونه‌ها مقادیر کمتر از `1280` را برابر با `1280` در نظر می‌گیرند. حداکثر مقدار `65535` است.
 
-### dpd_interval
+#### dpd_interval
 
 بازنویسی فاصلهٔ زمانی Dead Peer Detection.
 
@@ -460,7 +461,7 @@ path MTU پایه برای محاسبهٔ MTU تونل AnyConnect، GlobalProtec
 
 مقادیر مثبت کمتر از `2s` برابر با `2s` در نظر گرفته می‌شوند. مقدار نباید منفی باشد.
 
-### reconnect_timeout
+#### reconnect_timeout
 
 حداکثر زمان انباشتهٔ backoff پس از تلاش‌های ناموفق اتصال مجدد.
 
@@ -468,7 +469,7 @@ path MTU پایه برای محاسبهٔ MTU تونل AnyConnect، GlobalProtec
 
 مقدار نباید منفی باشد.
 
-### trojan_interval
+#### trojan_interval
 
 بازنویسی فاصلهٔ زمانی بین گزارش‌های HIP در GlobalProtect یا بررسی‌های TNCC در Network Connect.
 
@@ -476,35 +477,35 @@ path MTU پایه برای محاسبهٔ MTU تونل AnyConnect، GlobalProtec
 
 مقدار نباید منفی باشد.
 
-### queue_length
+#### queue_length
 
 طول صف بسته‌های ورودی و خروجی بین لایهٔ انتقال VPN و رابط تونل.
 
 به‌طور پیش‌فرض از `32` استفاده می‌شود.
 
-### allow_insecure_crypto
+#### allow_insecure_crypto
 
 فعال کردن مجموعه‌های رمز ضعیف TLS و DTLS و سازگاری با TLS 1.0 که توسط سرورهای VPN قدیمی مورد نیاز است.
 
 به‌طور پیش‌فرض غیرفعال است؛ در غیر این صورت نسخه‌های TLS پایین‌تر از 1.2 رد می‌شوند.
 
-### tls
+#### tls
 
 پیکربندی TLS مربوط به OpenConnect.
 
-### tls.insecure
+#### tls.insecure
 
 غیرفعال کردن راستی‌آزمایی گواهی و نام میزبان سرور VPN.
 
 به‌طور پیش‌فرض غیرفعال است. در صورت امکان `tls.certificate_authority` یا `tls.peer_fingerprint` را ترجیح دهید.
 
-### tls.server_name
+#### tls.server_name
 
 نام سرور مورد استفاده برای TLS SNI و راستی‌آزمایی نام میزبان گواهی.
 
 به‌طور پیش‌فرض از نام میزبان موجود در `server` استفاده می‌شود.
 
-### tls.peer_fingerprint
+#### tls.peer_fingerprint
 
 اثرانگشت‌های مجاز گواهی سرور. می‌توان یک رشتهٔ تکی یا یک فهرست مشخص کرد.
 
@@ -517,13 +518,13 @@ path MTU پایه برای محاسبهٔ MTU تونل AnyConnect، GlobalProtec
 
 اثرانگشت کدگذاری‌شده در هر قالب می‌تواند به پیشوندی با حداقل چهار نویسه کوتاه شود. در صورت پیکربندی، گواهی همتا باید با یکی از این اثرانگشت‌ها مطابقت داشته باشد؛ تطابق می‌تواند گواهی‌ای را که در غیر این صورت مورد اعتماد نیست مجاز کند.
 
-### tls.system_trust_disabled
+#### tls.system_trust_disabled
 
 غیرفعال کردن مخزن گواهی‌های CA سیستم.
 
 در صورت فعال بودن، برای برقراری اعتماد از `tls.certificate_authority` یا `tls.peer_fingerprint` استفاده کنید.
 
-### tls.certificate_authority
+#### tls.certificate_authority
 
 محتوای گواهی CA مورد اعتماد اضافی با قالب PEM.
 
@@ -531,7 +532,7 @@ path MTU پایه برای محاسبهٔ MTU تونل AnyConnect، GlobalProtec
 
 با `tls.certificate_authority_path` تداخل دارد.
 
-### tls.certificate_authority_path
+#### tls.certificate_authority_path
 
 مسیر گواهی‌های CA مورد اعتماد اضافی با قالب PEM.
 
@@ -539,25 +540,25 @@ path MTU پایه برای محاسبهٔ MTU تونل AnyConnect، GlobalProtec
 
 با `tls.certificate_authority` تداخل دارد.
 
-### tls.client_certificate
+#### tls.client_certificate
 
 محتوای زنجیرهٔ گواهی کلاینت با قالب PEM.
 
 با `tls.client_certificate_path` تداخل دارد.
 
-### tls.client_certificate_path
+#### tls.client_certificate_path
 
 مسیر زنجیرهٔ گواهی کلاینت با قالب PEM.
 
 با `tls.client_certificate` تداخل دارد.
 
-### tls.client_key
+#### tls.client_key
 
 محتوای کلید خصوصی کلاینت با قالب PEM.
 
 با `tls.client_key_path` تداخل دارد.
 
-### tls.client_key_path
+#### tls.client_key_path
 
 مسیر کلید خصوصی کلاینت با قالب PEM.
 
@@ -565,29 +566,29 @@ path MTU پایه برای محاسبهٔ MTU تونل AnyConnect، GlobalProtec
 
 گواهی کلاینت و کلید آن باید هر دو تنظیم شده باشند یا هر دو خالی باشند.
 
-### tls.client_key_password
+#### tls.client_key_password
 
 گذرواژه برای کلید خصوصی رمزگذاری‌شدهٔ کلاینت.
 
-### tls.mca_certificate
+#### tls.mca_certificate
 
 محتوای زنجیرهٔ گواهی احراز هویت چندگواهی (MCA) مربوط به AnyConnect با قالب PEM.
 
 با `tls.mca_certificate_path` تداخل دارد.
 
-### tls.mca_certificate_path
+#### tls.mca_certificate_path
 
 مسیر زنجیرهٔ گواهی احراز هویت چندگواهی (MCA) مربوط به AnyConnect با قالب PEM.
 
 با `tls.mca_certificate` تداخل دارد.
 
-### tls.mca_key
+#### tls.mca_key
 
 محتوای کلید خصوصی احراز هویت چندگواهی (MCA) مربوط به AnyConnect با قالب PEM.
 
 با `tls.mca_key_path` تداخل دارد.
 
-### tls.mca_key_path
+#### tls.mca_key_path
 
 مسیر کلید خصوصی احراز هویت چندگواهی (MCA) مربوط به AnyConnect با قالب PEM.
 
@@ -595,60 +596,60 @@ path MTU پایه برای محاسبهٔ MTU تونل AnyConnect، GlobalProtec
 
 گواهی MCA و کلید آن باید هر دو تنظیم شده باشند یا هر دو خالی باشند.
 
-### tls.mca_key_password
+#### tls.mca_key_password
 
 گذرواژه برای کلید خصوصی رمزگذاری‌شدهٔ MCA.
 
-### form_entries
+#### form_entries
 
 بازنویسی فیلدهای فرم احراز هویت.
 
 هر ورودی در صورت تنظیم بودن `submission_key` بر اساس آن، یا بر اساس ترکیب `form_id` و `name` تطبیق داده می‌شود. ورودی‌های مطابق بعدی اولویت دارند.
 
-### form_entries.form_id
+#### form_entries.form_id
 
 شناسهٔ فرم احراز هویت که هنگام خالی بودن `form_entries.submission_key` همراه با `form_entries.name` استفاده می‌شود.
 
-### form_entries.submission_key
+#### form_entries.submission_key
 
 کلید ارسال (submission key) فیلد احراز هویت.
 
 یا `form_entries.submission_key` یا هر دو فیلد `form_entries.form_id` و `form_entries.name` الزامی هستند.
 
-### form_entries.name
+#### form_entries.name
 
 نام فیلد احراز هویت که هنگام خالی بودن `form_entries.submission_key` همراه با `form_entries.form_id` استفاده می‌شود.
 
-### form_entries.value
+#### form_entries.value
 
 مقداری که به‌طور خودکار برای فیلد احراز هویت متناظر ارائه می‌شود.
 
 با `form_entries.promote` تداخل دارد.
 
-### form_entries.promote
+#### form_entries.promote
 
 درخواست تعاملی فیلد احراز هویت متناظر به جای ارائهٔ مقدار خودکار.
 
 با `form_entries.value` تداخل دارد.
 
-### on_demand
+#### on_demand
 
 <Callout type="info" title="از sing-box 1.15.0" />
 
 اجازه می‌دهد نقطهٔ پایانی در صورت لزوم قطع شود.
 
-## فیلدهای UDP NAT [#udp-nat-fields]
+### فیلدهای UDP NAT [#udp-nat-fields]
 
 برای جزئیات، [فیلدهای UDP NAT](/configuration/shared/udp-nat/) را ببینید.
 
-## فیلدهای Dial [#dial-fields]
+### فیلدهای Dial [#dial-fields]
 
 برای جزئیات، [فیلدهای Dial](/configuration/shared/dial/) را ببینید.
 
-## احراز هویت تعاملی [#interactive-authentication]
+### احراز هویت تعاملی [#interactive-authentication]
 
 از `ابزارها` > `نقاط اتصال` در داشبورد sing-box یا هر کلاینت گرافیکی sing-box برای احراز هویت و مدیریت نقطهٔ پایانی استفاده کنید.
 
-## DNS
+### DNS
 
 یک [سرور DNS از نوع OpenConnect](/configuration/dns/server/openconnect/) پیکربندی کنید تا از تنظیمات DNS ارسال‌شده استفاده شود.

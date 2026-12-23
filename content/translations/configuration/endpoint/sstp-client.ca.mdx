@@ -6,7 +6,7 @@ title: Client SSTP
 
 El punt final `sstp-client` és un client [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/).
 
-## Estructura [#structure]
+### Estructura [#structure]
 
 ```json
 {
@@ -44,37 +44,45 @@ El punt final `sstp-client` és un client [SSTP](https://learn.microsoft.com/en-
 }
 ```
 
-## Camps [#fields]
+### Camps [#fields]
 
-### server
+#### server
 
 **Obligatori**
 
-Adreça del servidor SSTP.
+L’adreça del servidor.
 
-### server_port
+#### server_port
 
-Port del servidor SSTP.
+El port del servidor.
 
-### host
+Per defecte s’utilitza `443`.
+
+#### host
 
 Capçalera HTTP `Host`.
 
-### tls
+#### tls
 
 **Obligatori**
 
 Configuració TLS; consulta [TLS](/configuration/shared/tls/#outbound).
 
-### username, password
+#### username
 
-Credencials per a l’autenticació PPP amb contrasenya. El nom d’usuari pot incloure un domini del Windows.
+Nom d’usuari per a l’autenticació PPP amb contrasenya.
 
-### identity
+Pot incloure un domini del Windows.
+
+#### password
+
+Contrasenya per a l’autenticació PPP amb contrasenya.
+
+#### identity
 
 Identitat EAP externa.
 
-### auth_methods
+#### auth_methods
 
 Mètodes d’autenticació PPP per ordre de preferència.
 
@@ -89,52 +97,80 @@ Mètodes d’autenticació PPP per ordre de preferència.
 | `eap-tls` | EAP-TLS |
 | `peap` | PEAPv0 amb EAP-MSCHAPv2 o EAP-TLS |
 
-### eap_tls
+#### eap_tls
 
 Configuració TLS per a EAP-TLS i PEAP.
 
-#### server_name, insecure
+#### eap_tls.server_name
 
-Nom del servidor i configuració de verificació del certificat per a la connexió TLS interna. Consulta [TLS](/configuration/shared/tls/#outbound).
+Nom del servidor per verificar el certificat del servidor TLS intern.
 
-#### certificate, certificate_path
+Per defecte s’utilitza el nom del servidor de `tls`.
 
-Certificats de CA de confiança en format PEM o rutes als fitxers PEM.
+#### eap_tls.insecure
 
-#### client_certificate, client_certificate_path
+Accepta qualsevol certificat del servidor TLS intern.
 
-Cadena de certificats del client en format PEM o ruta al fitxer de la cadena. Obligatòria per a EAP-TLS.
+#### eap_tls.certificate
 
-#### client_key, client_key_path
+Matriu de línies de certificats de CA de confiança per verificar el certificat del servidor TLS intern, en format PEM.
 
-Clau privada del client en format PEM o ruta al fitxer de la clau. Obligatòria per a EAP-TLS.
+#### eap_tls.certificate_path
 
-### mppe
+Camí dels certificats de CA de confiança per verificar el certificat del servidor TLS intern, en format PEM.
+
+#### eap_tls.client_certificate
+
+Matriu de línies de la cadena de certificats del client, en format PEM.
+
+Obligatori per a EAP-TLS.
+
+#### eap_tls.client_certificate_path
+
+El camí de la cadena de certificats del client, en format PEM.
+
+#### eap_tls.client_key
+
+Matriu de línies de la clau privada del client, en format PEM.
+
+Obligatori per a EAP-TLS.
+
+#### eap_tls.client_key_path
+
+El camí de la clau privada del client, en format PEM.
+
+#### mppe
 
 Sol·licita el xifratge punt a punt de Microsoft (MPPE) durant la negociació PPP.
 
-### system
+#### system
 
 Utilitza una interfície del sistema.
 
-Requereix privilegis.
+Requereix privilegis i no pot entrar en conflicte amb les interfícies del sistema existents.
 
-### name
+Si està desactivat, sing-box utilitza la pila de xarxa interna.
+
+#### name
 
 Nom personalitzat de la interfície del sistema.
 
-### mtu
+Per defecte s’utilitza un nom d’interfície `sstp` generat automàticament.
 
-Mida màxima de la càrrega útil PPP en bytes.
+#### mtu
 
-### on_demand
+MTU del túnel.
+
+Per defecte s’utilitza `1500`.
+
+#### on_demand
 
 Permet desconnectar el punt final quan calgui.
 
-## Camps de NAT UDP [#udp-nat-fields]
+### Camps de NAT UDP [#udp-nat-fields]
 
 Consulta [Camps de NAT UDP](/configuration/shared/udp-nat/) per a més detalls.
 
-## Camps de connexió [#dial-fields]
+### Camps de connexió [#dial-fields]
 
 Consulta [Camps de connexió](/configuration/shared/dial/) per a més detalls.

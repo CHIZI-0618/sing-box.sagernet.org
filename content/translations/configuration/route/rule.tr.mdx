@@ -232,7 +232,7 @@ title: Yönlendirme Kuralı
 
 <Callout type="info">
 
-İçerik yalnızca tek bir öğeden oluşuyorsa JSON dizisi `[]` sözdizimini atlayabilirsiniz.
+İçerik yalnızca tek bir öğeden oluşuyorsa JSON dizisi [] işaretini kullanmayabilirsiniz
 
 </Callout>
 
@@ -253,13 +253,13 @@ Bir kural seti `invert` olmadan yalnızca tek bir varsayılan kural içerdiğind
 
 #### inbound
 
-[Gelen](/configuration/inbound/) etiketleri.
+[Gelen bağlantı](/configuration/inbound/) etiketleri.
 
 #### ip_version
 
 4 veya 6.
 
-Boş bırakılırsa sınırlandırılmaz.
+Boş bırakılırsa sınırlama yoktur.
 
 #### auth_user
 
@@ -297,11 +297,11 @@ Alan adı sonekini eşleştirir.
 
 #### domain_keyword
 
-Anahtar sözcük kullanarak alan adını eşleştirir.
+Alan adını anahtar kelimeyle eşleştirir.
 
 #### domain_regex
 
-Düzenli ifade kullanarak alan adını eşleştirir.
+Alan adını düzenli ifadeyle eşleştirir.
 
 #### geosite
 
@@ -321,7 +321,7 @@ GeoIP kullanımdan kaldırıldı ve sing-box 1.12.0 sürümünde kaldırılacak;
 
 </Callout>
 
-Kaynak GeoIP eşleştirir.
+Kaynak GeoIP’yi eşleştirir.
 
 #### geoip
 
@@ -335,7 +335,7 @@ GeoIP eşleştirir.
 
 #### source_ip_cidr
 
-Kaynak IP CIDR eşleştirir.
+Kaynak IP CIDR’ı eşleştirir.
 
 #### ip_is_private
 
@@ -369,7 +369,7 @@ Bağlantı noktası aralığını eşleştirir.
 
 <Callout type="info">
 
-Yalnızca Linux, Windows ve macOS’te desteklenir.
+Yalnızca Linux, Windows ve macOS’ta desteklenir.
 
 </Callout>
 
@@ -379,7 +379,7 @@ Yalnızca Linux, Windows ve macOS’te desteklenir.
 
 <Callout type="info">
 
-Yalnızca Linux, Windows ve macOS’te desteklenir.
+Yalnızca Linux, Windows ve macOS’ta desteklenir.
 
 </Callout>
 
@@ -389,11 +389,11 @@ Yalnızca Linux, Windows ve macOS’te desteklenir.
 
 <Callout type="info">
 
-Yalnızca Linux, Windows ve macOS’te desteklenir.
+Yalnızca Linux, Windows ve macOS’ta desteklenir.
 
 </Callout>
 
-Düzenli ifade kullanarak işlem yolunu eşleştirir.
+İşlem yolunu düzenli ifadeyle eşleştirir.
 
 #### package_name
 
@@ -403,7 +403,7 @@ Android paket adını eşleştirir.
 
 <Callout type="info" title="sing-box 1.14.0 sürümünden itibaren" />
 
-Düzenli ifade kullanarak Android paket adını eşleştirir.
+Android paket adını düzenli ifadeyle eşleştirir.
 
 #### user
 
@@ -449,7 +449,8 @@ Yalnızca Android ve Apple platformlarındaki grafik istemcilerde desteklenir.
 
 </Callout>
 
-Ağ tarifeli (Android’de) veya Hücresel ya da Kişisel Erişim Noktası gibi maliyetli (Apple platformlarında) kabul ediliyorsa eşleşir.
+Ağ, ölçülü (Android’de) veya hücresel ya da Kişisel Erişim Noktası gibi
+maliyetli (Apple platformlarında) kabul ediliyorsa eşleşir.
 
 #### network_is_constrained
 
@@ -459,17 +460,17 @@ Yalnızca Apple platformlarındaki grafik istemcilerde desteklenir.
 
 </Callout>
 
-Ağ Düşük Veri Modu’ndaysa eşleşir.
+Ağ Az Veri Modu’ndaysa eşleşir.
 
 #### interface_address
 
 <Callout type="info">
 
-Yalnızca Linux, Windows ve macOS’te desteklenir.
+Yalnızca Linux, Windows ve macOS’ta desteklenir.
 
 </Callout>
 
-Arabirim adresini eşleştirir.
+Arayüz adresini eşleştirir.
 
 #### network_interface_address
 
@@ -479,33 +480,39 @@ Yalnızca Android ve Apple platformlarındaki grafik istemcilerde desteklenir.
 
 </Callout>
 
-Ağ arabirimi (`network_type` ile aynı değerler) adresini eşleştirir.
+Ağ arayüzünün (değerleri `network_type` ile aynıdır) adresini eşleştirir.
 
 #### default_interface_address
 
 <Callout type="info">
 
-Yalnızca Linux, Windows ve macOS’te desteklenir.
+Yalnızca Linux, Windows ve macOS’ta desteklenir.
 
 </Callout>
 
-Varsayılan arabirim adresini eşleştirir.
+Varsayılan arayüz adresini eşleştirir.
 
 #### gateway_mac_address
 
 <Callout type="info" title="sing-box 1.15.0 sürümünden itibaren" />
 
+<Callout type="info">
+
+Yalnızca Linux, Windows ve macOS’ta desteklenir.
+
+</Callout>
+
 Varsayılan ağ geçidinin MAC adresini eşleştirir.
 
 #### wifi_ssid
 
-Wi-Fi SSID değerini eşleştirir.
+WiFi SSID’sini eşleştirir.
 
 Ayrıntılar için [Wi-Fi Durumu](/configuration/shared/wifi-state/) bölümüne bakın.
 
 #### wifi_bssid
 
-Wi-Fi BSSID değerini eşleştirir.
+WiFi BSSID’sini eşleştirir.
 
 Ayrıntılar için [Wi-Fi Durumu](/configuration/shared/wifi-state/) bölümüne bakın.
 
@@ -533,16 +540,16 @@ Belirtilen giden bağlantıların tercih edilen rotalarını eşleştirir.
 
 Belirtilen DNS sunucularının sunucu adreslerini eşleştirir.
 
-| Tür           | Eşleşme                                                   |
-|---------------|-----------------------------------------------------------|
-| `local`       | Sistem DNS sunucularını eşleştirir                        |
-| `dhcp`        | DHCP’den gelen DNS sunucularını eşleştirir                |
-| `resolved`    | systemd-resolved bağlantılarındaki DNS sunucularını eşleştirir |
-| `tailscale`   | Tailnet DNS çözümleyicilerini eşleştirir                  |
-| `openvpn`     | VPN sunucusu tarafından iletilen DNS sunucularını eşleştirir |
-| `openconnect` | VPN sunucusu tarafından iletilen DNS sunucularını eşleştirir |
-| `ikev2`       | VPN sunucusu tarafından iletilen DNS sunucularını eşleştirir |
-| `sstp`        | SSTP üzerinden anlaşılan DNS sunucularını eşleştirir |
+| Tür           | Eşleşme                                       |
+|---------------|-----------------------------------------------|
+| `local`       | Sistem DNS sunucuları                         |
+| `dhcp`        | DHCP’den gelen DNS sunucuları                 |
+| `resolved`    | systemd-resolved bağlantılarındaki DNS sunucuları |
+| `tailscale`   | tailnet’in DNS çözümleyicileri                |
+| `openvpn`     | VPN sunucusunun gönderdiği DNS sunucuları     |
+| `openconnect` | VPN sunucusunun gönderdiği DNS sunucuları     |
+| `ikev2`       | VPN sunucusunun gönderdiği DNS sunucuları     |
+| `sstp`        | SSTP üzerinden anlaşılan DNS sunucuları |
 
 #### dns_search_domain
 
@@ -550,16 +557,16 @@ Belirtilen DNS sunucularının sunucu adreslerini eşleştirir.
 
 Belirtilen DNS sunucularının arama alan adlarını eşleştirir.
 
-| Tür           | Eşleşme                                                      |
-|---------------|--------------------------------------------------------------|
-| `local`       | Sistem arama alan adlarını eşleştirir                        |
-| `dhcp`        | DHCP’den gelen arama alan adlarını eşleştirir                |
-| `resolved`    | systemd-resolved bağlantılarındaki arama alan adlarını eşleştirir |
-| `tailscale`   | Tailnet arama alan adlarını eşleştirir                       |
-| `openvpn`     | VPN sunucusu tarafından iletilen arama alan adlarını eşleştirir |
-| `openconnect` | VPN sunucusu tarafından iletilen arama alan adlarını eşleştirir |
-| `ikev2`       | VPN sunucusu tarafından iletilen bölünmüş DNS alan adlarını eşleştirir |
-| `sstp`        | VPN sunucusunun duyurduğu arama alan adlarını eşleştirir |
+| Tür           | Eşleşme                                          |
+|---------------|--------------------------------------------------|
+| `local`       | Sistem arama alan adları                         |
+| `dhcp`        | DHCP’den gelen arama alan adları                 |
+| `resolved`    | systemd-resolved bağlantılarındaki arama alan adları |
+| `tailscale`   | tailnet’in arama alan adları                     |
+| `openvpn`     | VPN sunucusunun gönderdiği arama alan adları     |
+| `openconnect` | VPN sunucusunun gönderdiği arama alan adları     |
+| `ikev2`       | VPN sunucusunun gönderdiği split DNS alan adları |
+| `sstp`        | VPN sunucusunun duyurduğu arama alan adları |
 
 #### source_mac_address
 
@@ -571,7 +578,7 @@ Yalnızca Linux, macOS veya Android ve macOS’teki grafik istemcilerde destekle
 
 </Callout>
 
-Kaynak aygıtın MAC adresini eşleştirir.
+Kaynak cihazın MAC adresini eşleştirir.
 
 #### source_hostname
 
@@ -583,7 +590,7 @@ Yalnızca Linux, macOS veya Android ve macOS’teki grafik istemcilerde destekle
 
 </Callout>
 
-DHCP kiralarından kaynak aygıtın ana bilgisayar adını eşleştirir.
+Kaynak cihazın DHCP kiralamalarındaki ana bilgisayar adını eşleştirir.
 
 #### rule_set
 
@@ -593,7 +600,7 @@ DHCP kiralarından kaynak aygıtın ana bilgisayar adını eşleştirir.
 
 <Callout type="error" title="sing-box 1.10.0 sürümünde kullanımdan kaldırıldı">
 
-`rule_set_ipcidr_match_source` adı `rule_set_ip_cidr_match_source` olarak değiştirildi ve sing-box 1.11.0 sürümünde kaldırılacak.
+`rule_set_ipcidr_match_source`, `rule_set_ip_cidr_match_source` olarak yeniden adlandırılmıştır ve sing-box 1.11.0 sürümünde kaldırılacaktır.
 
 </Callout>
 
@@ -605,7 +612,7 @@ Kural setlerindeki `ip_cidr` alanının kaynak IP ile eşleşmesini sağlar.
 
 #### invert
 
-Eşleşme sonucunu tersine çevirir.
+Eşleştirme sonucunu tersine çevirir.
 
 #### action
 

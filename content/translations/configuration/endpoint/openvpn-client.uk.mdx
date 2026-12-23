@@ -10,7 +10,7 @@ title: Клієнт OpenVPN
 
 </Callout>
 
-## Структура [#structure]
+### Структура [#structure]
 
 ```json
 {
@@ -122,9 +122,9 @@ title: Клієнт OpenVPN
 
 </Callout>
 
-## Поля [#fields]
+### Поля [#fields]
 
-### mode
+#### mode
 
 Режим сеансу OpenVPN: `tls` або `static_key`.
 
@@ -133,7 +133,7 @@ title: Клієнт OpenVPN
 `static_key` — застарілий режим OpenVPN без керувального каналу TLS і
 прямої секретності.
 
-### server
+#### server
 
 Адреса сервера OpenVPN.
 
@@ -141,13 +141,13 @@ title: Клієнт OpenVPN
 
 Конфліктує з `servers`.
 
-### server_port
+#### server_port
 
 Порт сервера OpenVPN.
 
 Обовʼязково, якщо задано `server`.
 
-### servers
+#### servers
 
 Список серверів OpenVPN.
 
@@ -157,31 +157,31 @@ title: Клієнт OpenVPN
 
 Конфліктує з `server`.
 
-### servers.server
+#### servers.server
 
 **Обов’язково**
 
 Адреса сервера OpenVPN.
 
-### servers.server_port
+#### servers.server_port
 
 **Обов’язково**
 
 Порт сервера OpenVPN.
 
-### servers.network
+#### servers.network
 
 Транспортна мережа OpenVPN для цього сервера: `udp` або `tcp`.
 
 За замовчуванням використовується `network` верхнього рівня.
 
-### remote_random
+#### remote_random
 
 Перемішувати порядок `servers` перед підключенням.
 
 За замовчуванням вимкнено.
 
-### network
+#### network
 
 Транспортна мережа OpenVPN за замовчуванням: `udp` або `tcp`.
 
@@ -189,7 +189,7 @@ title: Клієнт OpenVPN
 
 Це значення застосовується до `server` і до записів `servers` без власного `network`.
 
-### address
+#### address
 
 Локальні префікси тунелю IPv4 та IPv6.
 
@@ -197,35 +197,35 @@ title: Клієнт OpenVPN
 адреси необовʼязкові й можуть бути замінені адресами, отриманими від
 сервера.
 
-### peer_address
+#### peer_address
 
 Адреса вузла тунелю IPv4 і шлюз VPN.
 
 Обовʼязково, якщо в режимі `static_key` задано IPv4-адресу в `address`.
 
-### peer_address_ipv6
+#### peer_address_ipv6
 
 Адреса вузла тунелю IPv6 і шлюз VPN.
 
 Обовʼязково, якщо в режимі `static_key` задано IPv6-адресу в `address`.
 
-### topology
+#### topology
 
 Топологія тунелю: `net30`, `p2p` або `subnet`.
 
 Якщо не задано, у режимі TLS використовується топологія, отримана від сервера.
 
-### username
+#### username
 
 Імʼя користувача для автентифікації OpenVPN за іменем користувача й паролем.
 
 Доступно лише в режимі TLS.
 
-### password
+#### password
 
 Пароль для автентифікації OpenVPN за іменем користувача й паролем.
 
-### auth_retry
+#### auth_retry
 
 Поведінка після невдалої автентифікації за іменем користувача й паролем: `none`, `nointeract` або `interact`.
 
@@ -233,15 +233,15 @@ title: Клієнт OpenVPN
 
 `nointeract` і `interact` дозволяють повторні спроби автентифікації.
 
-### static_challenge
+#### static_challenge
 
 Текст статичного запиту, що показується під час запиту відповіді для автентифікації.
 
-### static_challenge_echo
+#### static_challenge_echo
 
 Показувати відповідь на статичний запит відкритим текстом.
 
-### static_key
+#### static_key
 
 Вміст статичного ключа OpenVPN.
 
@@ -249,7 +249,7 @@ title: Клієнт OpenVPN
 
 Конфліктує з `static_key_path`.
 
-### static_key_path
+#### static_key_path
 
 Шлях до статичного ключа OpenVPN.
 
@@ -257,25 +257,25 @@ title: Клієнт OpenVPN
 
 Конфліктує з `static_key`.
 
-### key_direction
+#### key_direction
 
 Напрямок статичного ключа: `server` або `client`.
 
 Якщо не задано, ключ використовується в обох напрямках. Доступно лише в режимі `static_key`.
 
-### tls
+#### tls
 
 Обовʼязково в режимі TLS.
 
 Конфігурація TLS керувального каналу OpenVPN.
 
-### tls.server_name
+#### tls.server_name
 
 Очікуване імʼя сертифіката сервера.
 
 Якщо не задано, перевірку імені сертифіката вимкнено.
 
-### tls.server_name_type
+#### tls.server_name_type
 
 Поле сертифіката, що зіставляється з `tls.server_name`: `subject`, `name` або `name-prefix`.
 
@@ -283,7 +283,7 @@ title: Клієнт OpenVPN
 
 `subject` зіставляє повний субʼєкт сертифіката, `name` — точний збіг загального імені, а `name-prefix` — префікс загального імені.
 
-### tls.certificate
+#### tls.certificate
 
 Вміст довіреного сертифіката CA.
 
@@ -291,7 +291,7 @@ title: Клієнт OpenVPN
 
 Конфліктує з `tls.certificate_path`.
 
-### tls.certificate_path
+#### tls.certificate_path
 
 Шлях до довіреного сертифіката CA.
 
@@ -299,25 +299,25 @@ title: Клієнт OpenVPN
 
 Конфліктує з `tls.certificate`.
 
-### tls.client_certificate
+#### tls.client_certificate
 
 Вміст сертифіката клієнта.
 
 Конфліктує з `tls.client_certificate_path`.
 
-### tls.client_certificate_path
+#### tls.client_certificate_path
 
 Шлях до сертифіката клієнта.
 
 Конфліктує з `tls.client_certificate`.
 
-### tls.client_key
+#### tls.client_key
 
 Вміст закритого ключа клієнта.
 
 Конфліктує з `tls.client_key_path`.
 
-### tls.client_key_path
+#### tls.client_key_path
 
 Шлях до закритого ключа клієнта.
 
@@ -325,19 +325,19 @@ title: Клієнт OpenVPN
 
 Сертифікат і ключ клієнта мають бути або обидва задані, або обидва не задані.
 
-### tls.peer_fingerprint
+#### tls.peer_fingerprint
 
 Дозволені відбитки SHA-256 кінцевого сертифіката сервера.
 
 Кожен відбиток має складатися з 64 шістнадцяткових символів у нижньому регістрі без роздільників.
 
-### tls.crl_path
+#### tls.crl_path
 
 Шлях до списку відкликання сертифікатів у форматі PEM або DER для відхилення відкликаних сертифікатів сервера.
 
 За замовчуванням вимкнено.
 
-### tls.remote_certificate_ku
+#### tls.remote_certificate_ku
 
 Обовʼязкові маски використання ключа сертифіката сервера у вигляді шістнадцяткових значень у форматі `remote-cert-ku` OpenVPN.
 
@@ -345,7 +345,7 @@ title: Клієнт OpenVPN
 
 За замовчуванням вимкнено.
 
-### tls.remote_certificate_eku
+#### tls.remote_certificate_eku
 
 Обовʼязкове розширене використання ключа сертифіката сервера.
 
@@ -355,7 +355,7 @@ title: Клієнт OpenVPN
 
 Конфліктує з явно заданим `tls.remote_certificate_tls`.
 
-### tls.remote_certificate_tls
+#### tls.remote_certificate_tls
 
 Перевірка призначення сертифіката вузла: `server`, `client` або `none`.
 
@@ -365,7 +365,7 @@ title: Клієнт OpenVPN
 
 Конфліктує з `tls.remote_certificate_eku`.
 
-### tls.certificate_profile
+#### tls.certificate_profile
 
 Профіль сертифікатів: `insecure`, `legacy`, `preferred` або `suiteb`.
 
@@ -378,19 +378,19 @@ title: Клієнт OpenVPN
 
 Якщо вибрано `suiteb`, за порожнього `tls.cipher` список шифрів TLS 1.2 за замовчуванням складається з наборів Suite B ECDHE-ECDSA AES-GCM, а за порожнього `tls.groups` групами TLS за замовчуванням є `secp256r1` і `secp384r1`.
 
-### tls.ns_certificate_type
+#### tls.ns_certificate_type
 
 Застаріла перевірка типу сертифіката Netscape: `server` або `client`.
 
 За замовчуванням вимкнено. Бажано використовувати `tls.remote_certificate_tls`.
 
-### tls.version_min
+#### tls.version_min
 
 Мінімальна версія TLS: `1.0`, `1.1`, `1.2` або `1.3`.
 
 За замовчуванням використовується `1.2`.
 
-### tls.version_max
+#### tls.version_max
 
 Максимальна версія TLS: `1.0`, `1.1`, `1.2` або `1.3`.
 
@@ -398,13 +398,13 @@ title: Клієнт OpenVPN
 
 Значення не може бути нижчим за `tls.version_min`.
 
-### tls.cipher
+#### tls.cipher
 
 Розділені двокрапками імена наборів шифрів OpenSSL або IANA, дозволених для TLS 1.2 і раніших версій, наприклад `ECDHE-ECDSA-AES256-GCM-SHA384` або `TLS-ECDHE-ECDSA-WITH-AES-256-GCM-SHA384`. Порядок у списку ігнорується.
 
 Якщо не задано, використовуються набори шифрів TLS за замовчуванням.
 
-### tls.groups
+#### tls.groups
 
 Розділені двокрапками групи обміну ключами TLS. Порядок у списку ігнорується.
 
@@ -412,7 +412,7 @@ title: Клієнт OpenVPN
 
 Якщо не задано, використовуються групи TLS за замовчуванням.
 
-### tls.control_wrap
+#### tls.control_wrap
 
 Обгортання керувального каналу OpenVPN.
 
@@ -420,29 +420,29 @@ title: Клієнт OpenVPN
 
 Якщо не задано, вимкнено.
 
-### tls.control_wrap.type
+#### tls.control_wrap.type
 
 Тип обгортання керувального каналу: `tls_auth`, `tls_crypt` або `tls_crypt_v2`.
 
-### tls.control_wrap.key
+#### tls.control_wrap.key
 
 Вміст ключа обгортання керувального каналу.
 
 Конфліктує з `tls.control_wrap.key_path`.
 
-### tls.control_wrap.key_path
+#### tls.control_wrap.key_path
 
 Шлях до ключа обгортання керувального каналу.
 
 Конфліктує з `tls.control_wrap.key`.
 
-### tls.control_wrap.direction
+#### tls.control_wrap.direction
 
 Напрямок ключа `tls-auth`: `server` або `client`.
 
 Доступно, лише якщо `tls.control_wrap.type` має значення `tls_auth`. Якщо не задано, ключ використовується в обох напрямках.
 
-### cipher
+#### cipher
 
 Шифр каналу даних, що використовується в режимі `static_key`.
 
@@ -452,7 +452,7 @@ ARIA-CBC і Camellia-CBC, `SEED-CBC`, `SM4-CBC` і `NONE`.
 
 Доступно лише в режимі `static_key`.
 
-### data_ciphers
+#### data_ciphers
 
 Дозволені шифри каналу даних OpenVPN.
 
@@ -465,7 +465,7 @@ CFB і OFB для AES, ARIA, Camellia, DES, Blowfish і CAST5, форми CBC,
 CFB і OFB для SEED і SM4, а також `NONE`. CFB і OFB доступні лише
 в режимі TLS.
 
-### data_ciphers_fallback
+#### data_ciphers_fallback
 
 Шифр каналу даних для вузлів, які не підтримують узгодження шифрів.
 
@@ -473,26 +473,26 @@ CFB і OFB для SEED і SM4, а також `NONE`. CFB і OFB доступні
 
 Доступно лише в режимі TLS.
 
-### auth
+#### auth
 
 Дайджест автентифікації каналу даних OpenVPN.
 
 За замовчуванням використовується `SHA1`. Застосовується лише до шифрів даних без AEAD і до `tls_auth`.
 
-### mss_fix
+#### mss_fix
 
 Максимальний розмір UDP-пакета OpenVPN, що використовується для обмеження MSS TCP-зʼєднань, які проходять через тунель.
 
 Якщо не задано, використовується значення за замовчуванням оригінального OpenVPN: `fragment`, якщо його задано,
 інакше `1492` для MTU тунелю за замовчуванням або заданий MTU тунелю.
 
-### mss_fix_disabled
+#### mss_fix_disabled
 
 Вимкнути обмеження MSS, зокрема обмеження за замовчуванням.
 
 Конфліктує з `mss_fix` і `mss_fix_mode`.
 
-### mss_fix_mode
+#### mss_fix_mode
 
 Режим розрахунку MSS OpenVPN для явно заданого `mss_fix`: `mtu` або `fixed`.
 
@@ -500,7 +500,7 @@ CFB і OFB для SEED і SM4, а також `NONE`. CFB і OFB доступні
 
 Потрібен `mss_fix`.
 
-### fragment
+#### fragment
 
 Максимальний розмір UDP-пакета OpenVPN, що використовується для фрагментації каналу даних OpenVPN.
 
@@ -508,29 +508,29 @@ CFB і OFB для SEED і SM4, а також `NONE`. CFB і OFB доступні
 
 Конфліктує з транспортом TCP.
 
-### replay_window
+#### replay_window
 
 Розмір вікна захисту від повторів каналу даних UDP. За замовчуванням — `64`. Максимум — `65536`.
 
-### replay_window_time
+#### replay_window_time
 
 Тривалість вікна захисту від повторів каналу даних UDP. За замовчуванням — `15s`, максимум — `10m`.
 
 Значення має бути задане в цілих секундах.
 
-### compression
+#### compression
 
 Режим кадрування `compress` OpenVPN: `none`, `no`, `lz4`, `lz4-v2`, `stub`, `stub-v2`, `disabled` або `off`.
 
 За замовчуванням вимкнено.
 
-### compression_lzo
+#### compression_lzo
 
 Режим `comp-lzo` OpenVPN: `none`, `no`, `yes`, `adaptive`, `asym`, `disabled` або `off`.
 
 За замовчуванням вимкнено.
 
-### allow_compression
+#### allow_compression
 
 Політика щодо стиснення, яке передає сервер: `no`, `asym` або `yes`.
 
@@ -538,20 +538,20 @@ CFB і OFB для SEED і SM4, а також `NONE`. CFB і OFB доступні
 
 За значення `no` конфліктує з реальним стисненням (не заглушкою), увімкненим через `compression` або `compression_lzo`.
 
-### route_no_pull
+#### route_no_pull
 
 Ігнорувати передані сервером маршрути, параметри DNS і DHCP, метрики маршрутів, `redirect-gateway`,
 `redirect-private`, `block-ipv6` і `block-outside-dns`.
 
 За замовчуванням вимкнено.
 
-### pull_filters
+#### pull_filters
 
 Упорядковані фільтри для параметрів, що передає сервер.
 
 Застосовується перший фільтр, чий `text` є префіксом повного переданого параметра з урахуванням регістру. Параметри, що не відповідають жодному фільтру, приймаються.
 
-### pull_filters.action
+#### pull_filters.action
 
 **Обов’язково**
 
@@ -559,7 +559,7 @@ CFB і OFB для SEED і SM4, а також `NONE`. CFB і OFB доступні
 
 `accept` застосовує параметр, `ignore` відкидає його, а `reject` розриває зʼєднання.
 
-### pull_filters.text
+#### pull_filters.text
 
 **Обов’язково**
 
@@ -567,31 +567,31 @@ CFB і OFB для SEED і SM4, а також `NONE`. CFB і OFB доступні
 
 Наприклад, `route ` відповідає переданим параметрам маршрутів IPv4, але не `route-gateway`.
 
-### routes
+#### routes
 
 Префікси IPv4 та IPv6, для яких маршрутизація sing-box надає перевагу цій кінцевій точці OpenVPN.
 
 Ці маршрути використовуються на додачу до маршрутів, прийнятих від сервера.
 
-### route_gateway
+#### route_gateway
 
 Шлюз IPv4 для маршрутів через кінцеву точку OpenVPN.
 
 Якщо не задано, використовується шлюз VPN, отриманий від сервера.
 
-### route_metric
+#### route_metric
 
 Метрика за замовчуванням для маршрутів через кінцеву точку OpenVPN.
 
 За значення `0` використовується значення платформи за замовчуванням.
 
-### redirect_gateway
+#### redirect_gateway
 
 Надавати перевагу кінцевій точці OpenVPN для всіх адресатів IPv4 у маршрутизації sing-box.
 
 За замовчуванням вимкнено.
 
-### redirect_gateway_flags
+#### redirect_gateway_flags
 
 Прапорці `redirect-gateway` OpenVPN.
 
@@ -602,19 +602,19 @@ CFB і OFB для SEED і SM4, а також `NONE`. CFB і OFB доступні
 
 За замовчуванням порожньо.
 
-### redirect_private
+#### redirect_private
 
 Приймати `redirect_gateway_flags` без додавання переваги маршруту за замовчуванням.
 
 За замовчуванням вимкнено.
 
-### block_ipv6
+#### block_ipv6
 
 Відхиляти трафік IPv6 локально замість надсилання через VPN.
 
 За замовчуванням вимкнено.
 
-### ping_interval
+#### ping_interval
 
 Інтервал, після якого клієнт надсилає ping каналом даних, якщо серверу не було надіслано жодного пакета.
 
@@ -624,7 +624,7 @@ CFB і OFB для SEED і SM4, а також `NONE`. CFB і OFB доступні
 
 За замовчуванням вимкнено.
 
-### ping_restart
+#### ping_restart
 
 Час без отримання пакетів, після якого клієнт повторно підключається до сервера.
 
@@ -635,47 +635,47 @@ CFB і OFB для SEED і SM4, а також `NONE`. CFB і OFB доступні
 Якщо не задано, для UDP-зʼєднань з увімкненим pull використовується `120s`, доки
 сервер не передасть інше значення. Для TCP тайм-аут приймання за замовчуванням не використовується.
 
-### ping_restart_disabled
+#### ping_restart_disabled
 
 Вимкнути початковий тайм-аут pull для UDP `120s` і будь-який локально заданий тайм-аут ping restart.
 
 Конфліктує з `ping_restart`.
 
-### renegotiate_interval
+#### renegotiate_interval
 
 Інтервал повторного узгодження TLS OpenVPN.
 
 Якщо не задано, використовується значення OpenVPN за замовчуванням — `1h`.
 
-### renegotiate_disabled
+#### renegotiate_disabled
 
 Вимкнути повторне узгодження TLS за часом, зокрема з інтервалом за замовчуванням.
 
 Конфліктує з `renegotiate_interval`.
 
-### renegotiate_bytes
+#### renegotiate_bytes
 
 Повторно узгоджувати ключі каналу даних після вказаної кількості байтів. `0` означає залежне від шифру значення OpenVPN за замовчуванням.
 
-### renegotiate_packets
+#### renegotiate_packets
 
 Повторно узгоджувати ключі каналу даних після вказаної кількості пакетів. `0` означає залежне від шифру значення OpenVPN за замовчуванням.
 
-### tls_timeout
+#### tls_timeout
 
 Початковий тайм-аут повторного передавання керувальних пакетів TLS. Якщо не задано, використовується значення OpenVPN за замовчуванням — `2s`.
 
-### handshake_window
+#### handshake_window
 
 Максимальний час, відведений на початкове рукостискання TLS і кожне повторне узгодження. Якщо не задано, використовується значення OpenVPN за замовчуванням — `1m`.
 
-### explicit_exit_notify
+#### explicit_exit_notify
 
 Кількість сповіщень про вихід OpenVPN, що надсилаються під час закриття UDP-зʼєднання.
 
 Сповіщення надсилаються з інтервалом в одну секунду. Вимкнено за значення `0`.
 
-### system
+#### system
 
 Використовувати системний інтерфейс.
 
@@ -683,32 +683,32 @@ CFB і OFB для SEED і SM4, а також `NONE`. CFB і OFB доступні
 
 Якщо вимкнено, sing-box використовує внутрішній мережевий стек.
 
-### name
+#### name
 
 Користувацьке імʼя системного інтерфейсу.
 
 За замовчуванням використовується автоматично згенероване імʼя інтерфейсу `ovpn`.
 
-### mtu
+#### mtu
 
 MTU інтерфейсу OpenVPN.
 
 Якщо не задано, використовується `1500`, доки не буде отримано MTU, переданий сервером.
 
-### on_demand
+#### on_demand
 
 <Callout type="info" title="Починаючи з sing-box 1.15.0" />
 
 Дозволити відключення кінцевої точки за потреби.
 
-## Поля UDP NAT [#udp-nat-fields]
+### Поля UDP NAT [#udp-nat-fields]
 
 Докладніше див. у розділі [Поля UDP NAT](/configuration/shared/udp-nat/).
 
-## Поля підключення [#dial-fields]
+### Поля підключення [#dial-fields]
 
 Докладніше див. у розділі [Поля підключення](/configuration/shared/dial/).
 
-## Інтерактивна автентифікація [#interactive-authentication]
+### Інтерактивна автентифікація [#interactive-authentication]
 
 Для автентифікації та керування кінцевою точкою використовуйте `Інструменти` > `Кінцеві точки` у панелі керування sing-box або в будь-якому графічному клієнті sing-box.

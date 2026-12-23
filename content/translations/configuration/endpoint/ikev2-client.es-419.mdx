@@ -6,7 +6,7 @@ title: Cliente IKEv2
 
 El endpoint `ikev2-client` es un cliente IKEv2/IPsec ([RFC 7296](https://datatracker.ietf.org/doc/html/rfc7296)).
 
-## Estructura
+### Estructura
 
 ```json
 {
@@ -56,45 +56,51 @@ El endpoint `ikev2-client` es un cliente IKEv2/IPsec ([RFC 7296](https://datatra
 }
 ```
 
-## Campos
+### Campos
 
-### server
+#### server
 
 **Obligatorio**
 
 La dirección del servidor.
 
-### server_port
+#### server_port
 
-Puerto inicial del transporte seleccionado. El valor predeterminado es `500` para `udp` y `4500` para `udp_encapsulation` y `tcp`.
+El puerto del servidor.
 
-### transport
+Se usa `500` de forma predeterminada, o `4500` si `transport` es `udp_encapsulation` o `tcp`.
+
+#### transport
 
 | Valor               | Comportamiento |
 |---------------------|----------|
-| `udp`               | Empieza en `server_port` y después cambia a `nat_traversal_port` ([RFC 3948](https://datatracker.ietf.org/doc/html/rfc3948)). |
+| `udp`               | Empieza en `server_port` y después cambia a `nat_traversal_port`. |
 | `udp_encapsulation` | Usa encapsulación UDP en `server_port` desde el primer mensaje. |
-| `tcp`               | Usa encapsulación TCP en `server_port` ([RFC 9329](https://datatracker.ietf.org/doc/html/rfc9329)). |
+| `tcp`               | Usa encapsulación TCP en `server_port`. |
 
-El valor predeterminado es `udp`.
+Se usa `udp` de forma predeterminada.
 
-### nat_traversal_port
+#### nat_traversal_port
 
-Puerto UDP para el cruce de NAT. Solo disponible con `udp`. El valor predeterminado es `4500`.
+Puerto UDP para el cruce de NAT.
 
-Si se establece en el mismo puerto que `server_port`, la encapsulación UDP empieza con el primer mensaje.
+Solo disponible cuando `transport` es `udp`.
 
-### tcp_fallback
+Se usa `4500` de forma predeterminada.
+
+#### tcp_fallback
 
 Reintenta por TCP si el transporte `udp` o `udp_encapsulation` falla al establecer la conexión.
 
 Deshabilitado de forma predeterminada.
 
-### tcp_fallback_port
+#### tcp_fallback_port
 
-Puerto TCP que se usa cuando `tcp_fallback` está habilitado. El valor predeterminado es `4500`.
+Puerto TCP que se usa cuando `tcp_fallback` está habilitado.
 
-### local_id
+Se usa `4500` de forma predeterminada.
+
+#### local_id
 
 Identidad IKE del cliente.
 
@@ -109,19 +115,17 @@ Identidad IKE del cliente.
 
 Un nombre distintivo se escribe en el orden del sujeto del certificado, tal como lo muestra `openssl x509 -subject`, por ejemplo, `dn:C=US, O=Example, CN=client`.
 
-El valor predeterminado es la identidad del certificado para la autenticación con certificado, la identidad EAP para EAP-TLS, `username` para EAP-MSCHAPv2 y un ID de clave aleatorio para una clave precompartida.
+De forma predeterminada, se selecciona una identidad automáticamente.
 
-Al autenticarse con un certificado, debe coincidir con el certificado.
-
-### remote_id
+#### remote_id
 
 Identidad IKE del servidor, en el mismo formato que `local_id`.
 
-Si se establece, el servidor debe autenticarse con esta identidad.
+Si se establece, el servidor debe autenticarse con esta identidad o con un certificado válido para ella.
 
 De forma predeterminada, el certificado del servidor debe ser válido para `server`.
 
-### certificate
+#### certificate
 
 Array de líneas de certificados de CA de confianza para verificar el certificado del servidor, en formato PEM.
 
@@ -129,11 +133,11 @@ Si está vacío, se usan los certificados de CA de confianza configurados en [Ce
 
 Con una clave precompartida, el certificado del servidor no se verifica.
 
-### certificate_path
+#### certificate_path
 
 La ruta a los certificados de CA de confianza para verificar el certificado del servidor, en formato PEM.
 
-### pre_shared_key
+#### pre_shared_key
 
 Autentica con una clave precompartida.
 
@@ -141,142 +145,143 @@ El servidor se autentica con la misma clave.
 
 Debe establecerse exactamente uno de los siguientes: `pre_shared_key`, `username`, `client_certificate` o `client_certificate_path`, y `eap_tls`.
 
-### username
+#### username
 
 Nombre de usuario de EAP-MSCHAPv2.
 
-### password
+#### password
 
 Contraseña de EAP-MSCHAPv2.
 
-### client_certificate
+#### client_certificate
 
 Array de líneas de la cadena de certificados del cliente para la autenticación con certificado de IKEv2, en formato PEM.
 
-### client_certificate_path
+#### client_certificate_path
 
 La ruta de la cadena de certificados del cliente para la autenticación con certificado de IKEv2, en formato PEM.
 
-### client_key
+#### client_key
 
 Array de líneas de la clave privada del cliente para la autenticación con certificado de IKEv2, en formato PEM.
 
-### client_key_path
+#### client_key_path
 
 La ruta de la clave privada del cliente para la autenticación con certificado de IKEv2, en formato PEM.
 
-### eap_tls
+#### eap_tls
 
 Autentica con EAP-TLS.
 
 Establece `client_certificate` o `client_certificate_path`, y `client_key` o `client_key_path`, dentro de `eap_tls`.
 
-#### identity
+#### eap_tls.identity
 
 Identidad EAP.
 
 Se usa la identidad del certificado del cliente de forma predeterminada.
 
-#### server_name
+#### eap_tls.server_name
 
 Nombre del servidor para verificar el certificado del servidor TLS interno.
 
 Se usa `remote_id`, o `server`, de forma predeterminada.
 
-#### certificate
+#### eap_tls.certificate
 
 Array de líneas de certificados de CA de confianza para verificar el certificado del servidor TLS interno, en formato PEM.
 
 Se usan los certificados de CA de confianza externos de forma predeterminada.
 
-#### certificate_path
+#### eap_tls.certificate_path
 
 La ruta a los certificados de CA de confianza para verificar el certificado del servidor TLS interno, en formato PEM.
 
-#### client_certificate
+#### eap_tls.client_certificate
 
 Array de líneas de la cadena de certificados del cliente, en formato PEM.
 
-#### client_certificate_path
+#### eap_tls.client_certificate_path
 
 La ruta de la cadena de certificados del cliente, en formato PEM.
 
-#### client_key
+#### eap_tls.client_key
 
 Array de líneas de la clave privada del cliente, en formato PEM.
 
-#### client_key_path
+#### eap_tls.client_key_path
 
 La ruta de la clave privada del cliente, en formato PEM.
 
-### ike_proposals
+#### ike_proposals
 
 Propuestas de IKE SA en formato strongSwan.
 
 Para pares antiguos, las propuestas IKE y ESP admiten `sha1` y `modp1024`. Las propuestas IKE también admiten `prfsha1`. Estos algoritmos están deshabilitados de forma predeterminada.
 
-Mutuamente excluyente con `post_quantum`.
+Entra en conflicto con `post_quantum`.
 
-### esp_proposals
+#### esp_proposals
 
 Propuestas ESP (Child SA) en formato strongSwan. Los métodos de intercambio de claves de estas propuestas se aplican al renovar las claves de una Child SA.
 
-### post_quantum
+#### post_quantum
 
-Usa ML-KEM como intercambio de claves adicional para la IKE SA ([RFC 9370](https://datatracker.ietf.org/doc/html/rfc9370)).
+Usa ML-KEM como intercambio de claves adicional para la IKE SA.
 
 | Valor       | Comportamiento |
 |-------------|----------|
 | `preferred` | Prefiere el intercambio de claves híbrido y permite el clásico. |
 | `required`  | Requiere el intercambio de claves híbrido. |
 
-Deshabilitado de forma predeterminada. Este ajuste no modifica las propuestas ESP.
+Deshabilitado de forma predeterminada.
 
-### dpd_interval
+#### dpd_interval
 
-Intervalo de inactividad antes de sondear al par. El valor predeterminado es `2m`.
+Intervalo de inactividad antes de sondear al par.
 
-### ike_lifetime
+Se usa `2m` de forma predeterminada.
 
-Duración máxima de una IKE SA. El valor predeterminado es `4h`.
+#### ike_lifetime
 
-### child_lifetime
+Duración máxima de una IKE SA.
 
-Duración máxima de una Child SA. El valor predeterminado es `2h`.
+Se usa `4h` de forma predeterminada.
 
-### system
+#### child_lifetime
+
+Duración máxima de una Child SA.
+
+Se usa `2h` de forma predeterminada.
+
+#### system
 
 Usa la interfaz del sistema.
 
 Requiere privilegios y no puede entrar en conflicto con las interfaces del sistema existentes.
 
-El endpoint configura las direcciones y la MTU de la interfaz, pero no instala
-rutas ni ajustes de DNS del sistema operativo.
+Si está deshabilitado, sing-box usa la pila de red interna.
 
-Si se deshabilita, sing-box usa la pila de red interna.
-
-### name
+#### name
 
 Nombre personalizado de la interfaz del sistema.
 
 Se usa de forma predeterminada un nombre de interfaz `ikev2` generado automáticamente.
 
-### mtu
+#### mtu
 
 MTU del túnel.
 
-Si se establece, se usa aunque una ruta de 1500 bytes no pueda transportarla (por ejemplo, en enlaces con tramas jumbo), y solo se reduce cuando se detecta una MTU de ruta menor.
+De forma predeterminada, se usa la mayor MTU que cabe en una ruta de 1500 bytes.
 
-De forma predeterminada, se usa la mayor MTU que cabe en una ruta de 1500 bytes, y se reduce cuando se detecta una MTU de ruta menor.
-
-### on_demand
+#### on_demand
 
 Permite desconectar el endpoint cuando sea necesario.
 
-## Campos de UDP NAT
+### Campos de UDP NAT
 
 Consulta [Campos de UDP NAT](/configuration/shared/udp-nat/) para más detalles.
 
-## Campos de marcación
+### Campos de marcación
 
 Consulta [Campos de marcación](/configuration/shared/dial/) para más detalles.

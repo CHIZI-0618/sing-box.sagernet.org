@@ -154,8 +154,6 @@ title: Tailscale
 
 用于连接 DERP 服务器的 [拨号字段](/configuration/shared/dial/)。
 
-`detour` 需要设置 `derp_region` 或 `derp_servers`。
-
 #### derp_region
 
 <Callout type="info" title="自 sing-box 1.15.0 起" />
@@ -172,9 +170,33 @@ title: Tailscale
 
 用作主区域的自定义 DERP 服务器。
 
-结构参阅 Tailcat 入站中的 [derp_servers](/configuration/inbound/tailcat/#derp_servers)。
+对象格式：
+
+```json
+{
+  "server": "",
+  "server_port": 0,
+  "stun_port": 0,
+  "tls": {}
+}
+```
+
+对象字段：
+
+- `server`：**必填** DERP 服务器地址。
+- `server_port`：DERP 服务器端口。默认使用 `443`。
+- `stun_port`：STUN 服务器端口。默认使用 `3478`。
+- `tls`：[TLS](/configuration/shared/tls/#出站)
+
+将数组值设置为字符串 `__SERVER__` 等同于配置：
+
+```json
+{ "server": __SERVER__ }
+```
 
 其他节点只有配置了相同的服务器，才能通过 DERP 访问此节点。
+
+与 `derp_region` 冲突。
 
 #### disable_control_derp_servers
 
@@ -187,8 +209,6 @@ title: Tailscale
 <Callout type="info" title="自 sing-box 1.15.0 起" />
 
 用于与其他节点直接连接的 [拨号字段](/configuration/shared/dial/)。
-
-`detour` 与 `listen_port` 和 `relay_server_port` 冲突。
 
 #### listen_port
 
@@ -292,7 +312,7 @@ Tailscale 端点中的拨号字段仅控制它如何连接到控制平面，与�
 
 </Callout>
 
-参阅 [拨号字段](/configuration/shared/dial/) 了解详情。
+参阅 [拨号字段](/configuration/shared/dial/)。
 
 ### 标签选项 [#tag-options]
 

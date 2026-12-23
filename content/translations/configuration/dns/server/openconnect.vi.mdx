@@ -35,15 +35,11 @@ Truy vấn DNS được gửi đến các bộ phân giải do máy chủ VPN đ
 
 #### accept_default_resolvers
 
-Chấp nhận các bộ phân giải chung do máy chủ VPN đẩy xuống cho các truy vấn không khớp.
-
-Khi bật, các bộ phân giải chung chỉ được dùng làm mặc định nếu máy chủ yêu cầu toàn bộ DNS đi qua đường hầm, hoặc nếu máy chủ không cung cấp quy tắc hay hậu tố split-DNS. Ngược lại, các truy vấn không khớp sẽ trả về `NXDOMAIN`.
+Sử dụng các máy chủ DNS của VPN cho các truy vấn nằm ngoài các tên miền tìm kiếm được quảng bá.
 
 #### accept_search_domain
 
-Khi bật và có các tên miền tìm kiếm được đẩy xuống, các truy vấn một nhãn (ví dụ `intranet`) sẽ được thử lại với từng tên miền tìm kiếm cho đến khi phân giải được.
-
-Nếu mọi lần mở rộng tên miền tìm kiếm đều trả về `NXDOMAIN`, tên không đầy đủ ban đầu sẽ tuân theo hành vi bộ phân giải mặc định thông thường.
+Thử lần lượt từng tên miền tìm kiếm được quảng bá khi phân giải tên một nhãn.
 
 ### Các ví dụ
 

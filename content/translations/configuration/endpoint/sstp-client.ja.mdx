@@ -6,7 +6,7 @@ title: SSTPクライアント
 
 `sstp-client`エンドポイントは、[SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/)クライアントです。
 
-## 構造
+### 構造
 
 ```json
 {
@@ -44,37 +44,45 @@ title: SSTPクライアント
 }
 ```
 
-## フィールド
+### フィールド
 
-### server
+#### server
 
 **必須**
 
-SSTPサーバのアドレス。
+サーバアドレス。
 
-### server_port
+#### server_port
 
-SSTPサーバのポート。
+サーバポート。
 
-### host
+デフォルトでは`443`が使用されます。
+
+#### host
 
 HTTPの`Host`ヘッダ。
 
-### tls
+#### tls
 
 **必須**
 
 TLS設定。[TLS](/configuration/shared/tls/#アウトバウンド)を参照してください。
 
-### username, password
+#### username
 
-パスワードベースのPPP認証に使用する資格情報。ユーザ名にはWindowsドメインを含めることができます。
+パスワードベースのPPP認証に使用するユーザ名。
 
-### identity
+Windowsドメインを含めることができます。
+
+#### password
+
+パスワードベースのPPP認証に使用するパスワード。
+
+#### identity
 
 外側のEAP ID。
 
-### auth_methods
+#### auth_methods
 
 優先順に並べたPPP認証方式。
 
@@ -89,52 +97,80 @@ TLS設定。[TLS](/configuration/shared/tls/#アウトバウンド)を参照し�
 | `eap-tls` | EAP-TLS |
 | `peap` | EAP-MSCHAPv2またはEAP-TLSを使用するPEAPv0 |
 
-### eap_tls
+#### eap_tls
 
 EAP-TLSおよびPEAP用のTLS設定。
 
-#### server_name, insecure
+#### eap_tls.server_name
 
-内側のTLS接続のサーバ名と証明書検証の設定。[TLS](/configuration/shared/tls/#アウトバウンド)を参照してください。
+内側のTLSサーバ証明書の検証に使用するサーバ名。
 
-#### certificate, certificate_path
+デフォルトでは`tls`のサーバ名が使用されます。
 
-信頼されたCA証明書（PEM形式）、またはPEMファイルへのパス。
+#### eap_tls.insecure
 
-#### client_certificate, client_certificate_path
+内側のTLSサーバ証明書をすべて受け入れます。
 
-クライアント証明書チェーン（PEM形式）、またはチェーンへのパス。EAP-TLSでは必須です。
+#### eap_tls.certificate
 
-#### client_key, client_key_path
+内側のTLSサーバ証明書の検証に使用する、信頼されたCA証明書の行配列（PEM形式）。
 
-クライアント秘密鍵（PEM形式）、または鍵へのパス。EAP-TLSでは必須です。
+#### eap_tls.certificate_path
 
-### mppe
+内側のTLSサーバ証明書の検証に使用する、信頼されたCA証明書のパス（PEM形式）。
+
+#### eap_tls.client_certificate
+
+PEM形式のクライアント証明書チェーンの行配列。
+
+EAP-TLSでは必須です。
+
+#### eap_tls.client_certificate_path
+
+PEM形式のクライアント証明書チェーンのパス。
+
+#### eap_tls.client_key
+
+PEM形式のクライアント秘密鍵の行配列。
+
+EAP-TLSでは必須です。
+
+#### eap_tls.client_key_path
+
+PEM形式のクライアント秘密鍵のパス。
+
+#### mppe
 
 PPPネゴシエーション中にMicrosoft Point-to-Point Encryption（MPPE）を要求します。
 
-### system
+#### system
 
 システムインターフェイスを使用します。
 
-特権が必要です。
+特権が必要で、既存のシステムインターフェイスと競合してはなりません。
 
-### name
+無効の場合、sing-boxは内部ネットワークスタックを使用します。
+
+#### name
 
 システムインターフェイスのカスタムインターフェイス名。
 
-### mtu
+デフォルトでは自動生成された`sstp`インターフェイス名が使用されます。
 
-PPPペイロードの最大サイズ（バイト）。
+#### mtu
 
-### on_demand
+トンネルのMTU。
+
+デフォルトでは`1500`が使用されます。
+
+#### on_demand
 
 必要に応じてエンドポイントの切断を許可します。
 
-## UDP NATフィールド
+### UDP NATフィールド
 
 詳細は[UDP NATフィールド](/configuration/shared/udp-nat/)を参照してください。
 
-## ダイヤルフィールド
+### ダイヤルフィールド
 
 詳細は[ダイヤルフィールド](/configuration/shared/dial/)を参照してください。

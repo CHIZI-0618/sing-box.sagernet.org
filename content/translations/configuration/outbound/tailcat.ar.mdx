@@ -65,9 +65,33 @@ title: Tailcat
 
 #### derp_servers
 
-خوادم DERP مخصصة، راجع [derp_servers](/configuration/inbound/tailcat/#derp_servers) في وارد Tailcat.
+خوادم DERP مخصصة.
 
-يتعارض مع `derp_map_url` و`derp_region`.
+تنسيق الكائن:
+
+```json
+{
+  "server": "",
+  "server_port": 0,
+  "stun_port": 0,
+  "tls": {}
+}
+```
+
+حقول الكائن:
+
+- `server`: **مطلوب** عنوان خادم DERP.
+- `server_port`: منفذ خادم DERP. يُستخدم `443` افتراضيًا.
+- `stun_port`: منفذ خادم STUN. يُستخدم `3478` افتراضيًا.
+- `tls`: [TLS](/configuration/shared/tls/#outbound)
+
+تعيين قيمة المصفوفة إلى السلسلة `__SERVER__` يعادل الإعداد التالي:
+
+```json
+{ "server": __SERVER__ }
+```
+
+يتعارض مع `derp_map_url` و`derp_region` و`http_client`.
 
 #### http_client
 

@@ -332,6 +332,8 @@ TLS 1.3 согласуется только в Windows 11 или Windows Server 
 
 Массив строк цепочки сертификатов сервера в формате PEM.
 
+Для входящих подключений конфликтует с `certificate_path`.
+
 #### certificate_path
 
 <Callout type="info">
@@ -341,6 +343,8 @@ TLS 1.3 согласуется только в Windows 11 или Windows Server 
 </Callout>
 
 Путь к цепочке сертификатов сервера в формате PEM.
+
+Для входящих подключений конфликтует с `certificate`.
 
 #### certificate_sha256
 
@@ -408,6 +412,8 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 
 Массив строк закрытого ключа сервера в формате PEM.
 
+Конфликтует с `key_path`.
+
 #### key_path
 
 **Только для сервера**
@@ -419,6 +425,8 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 </Callout>
 
 Путь к закрытому ключу сервера в формате PEM.
+
+Конфликтует с `key`.
 
 #### client_authentication
 
@@ -443,6 +451,8 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 
 Массив строк цепочки сертификатов клиента в формате PEM.
 
+Конфликтует с `client_certificate_path`.
+
 #### client_certificate_path
 
 **Только для сервера**
@@ -454,6 +464,8 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 </Callout>
 
 Список путей к цепочкам сертификатов клиента в формате PEM.
+
+Конфликтует с `client_certificate`.
 
 #### client_certificate_sha256
 
@@ -637,6 +649,8 @@ ClientHello.
 
 Массив строк ключа ECH в формате PEM.
 
+Конфликтует с `ech.key_path`.
+
 #### key_path
 
 **Только для сервера**
@@ -648,6 +662,8 @@ ClientHello.
 </Callout>
 
 Путь к ключу ECH в формате PEM.
+
+Конфликтует с `ech.key`.
 
 #### config
 

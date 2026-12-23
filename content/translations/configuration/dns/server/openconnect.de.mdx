@@ -35,15 +35,11 @@ DNS-Anfragen werden über den OpenConnect-Endpunkt an die vom VPN-Server übermi
 
 #### accept_default_resolvers
 
-Akzeptiert die vom VPN-Server übermittelten allgemeinen Resolver für nicht zugeordnete Anfragen.
-
-Wenn aktiviert, werden die allgemeinen Resolver nur dann standardmäßig verwendet, wenn der Server sämtliches DNS über den Tunnel verlangt oder keine Split-DNS-Regeln bzw. -Suffixe bereitstellt. Andernfalls geben nicht zugeordnete Anfragen `NXDOMAIN` zurück.
+Verwendet die DNS-Server des VPN für Anfragen außerhalb der bekannt gegebenen Suchdomänen.
 
 #### accept_search_domain
 
-Wenn aktiviert und übermittelte Suchdomains verfügbar sind, werden Anfragen mit nur einem Label (zum Beispiel `intranet`) mit jeder Suchdomain wiederholt, bis eine aufgelöst wird.
-
-Gibt jede Erweiterung per Suchdomain `NXDOMAIN` zurück, folgt der ursprüngliche nicht qualifizierte Name dem normalen Verhalten des Standard-Resolvers.
+Probiert beim Auflösen eines einteiligen Namens die bekannt gegebenen Suchdomänen der Reihe nach aus.
 
 ### Beispiele [#examples]
 

@@ -123,7 +123,7 @@ title: 헤드리스 규칙
 
 <Callout type="info">
 
-내용이 항목 하나뿐인 경우 JSON 배열 [] 표기를 생략할 수 있습니다.
+내용이 하나뿐인 경우 JSON 배열 []을 생략할 수 있습니다.
 
 </Callout>
 
@@ -167,11 +167,11 @@ DNS 쿼리 유형입니다. 값은 정수 또는 유형 이름 문자열일 수 
 
 #### domain_keyword
 
-키워드를 사용하여 도메인을 매칭합니다.
+키워드로 도메인을 매칭합니다.
 
 #### domain_regex
 
-정규 표현식을 사용하여 도메인을 매칭합니다.
+정규 표현식으로 도메인을 매칭합니다.
 
 #### source_ip_cidr
 
@@ -231,7 +231,7 @@ Linux, Windows 및 macOS에서만 지원됩니다.
 
 </Callout>
 
-정규 표현식을 사용하여 프로세스 경로를 매칭합니다.
+정규 표현식으로 프로세스 경로를 매칭합니다.
 
 #### package_name
 
@@ -241,7 +241,7 @@ Android 패키지 이름을 매칭합니다.
 
 <Callout type="info" title="sing-box 1.14.0부터" />
 
-정규 표현식을 사용하여 Android 패키지 이름을 매칭합니다.
+정규 표현식으로 Android 패키지 이름을 매칭합니다.
 
 #### network_type
 
@@ -253,7 +253,7 @@ Android 및 Apple 플랫폼의 그래픽 클라이언트에서만 지원됩니�
 
 네트워크 유형을 매칭합니다.
 
-사용 가능한 값: `wifi`, `cellular`, `ethernet` 및 `other`.
+사용 가능한 값: `wifi`, `cellular`, `ethernet`, `other`.
 
 #### network_is_expensive
 
@@ -263,7 +263,7 @@ Android 및 Apple 플랫폼의 그래픽 클라이언트에서만 지원됩니�
 
 </Callout>
 
-네트워크가 데이터 통신 제한 네트워크(Android)로 간주되거나, 셀룰러 또는 개인용 핫스팟과 같이 비용이 많이 드는 네트워크(Apple 플랫폼)로 간주되는 경우 매칭됩니다.
+네트워크가 데이터 통신량 제한 네트워크(Android)로 간주되거나 셀룰러 또는 개인용 핫스팟과 같은 고비용 네트워크(Apple 플랫폼)로 간주되는 경우 매칭합니다.
 
 #### network_is_constrained
 
@@ -273,7 +273,7 @@ Apple 플랫폼의 그래픽 클라이언트에서만 지원됩니다.
 
 </Callout>
 
-네트워크가 저데이터 모드인 경우 매칭됩니다.
+네트워크가 저데이터 모드인 경우 매칭합니다.
 
 #### network_interface_address
 
@@ -283,7 +283,7 @@ Android 및 Apple 플랫폼의 그래픽 클라이언트에서만 지원됩니�
 
 </Callout>
 
-네트워크 인터페이스(값은 `network_type`과 동일) 주소를 매칭합니다.
+네트워크 인터페이스(값은 `network_type`과 동일)의 주소를 매칭합니다.
 
 #### default_interface_address
 

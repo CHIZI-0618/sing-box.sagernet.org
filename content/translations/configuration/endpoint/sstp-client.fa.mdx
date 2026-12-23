@@ -6,7 +6,7 @@ title: کلاینت SSTP
 
 نقطهٔ پایانی از نوع `sstp-client` یک کلاینت [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/) است.
 
-## ساختار [#structure]
+### ساختار [#structure]
 
 ```json
 {
@@ -44,37 +44,45 @@ title: کلاینت SSTP
 }
 ```
 
-## فیلدها [#fields]
+### فیلدها [#fields]
 
-### server
+#### server
 
 **الزامی**
 
-نشانی سرور SSTP.
+آدرس سرور.
 
-### server_port
+#### server_port
 
-درگاه سرور SSTP.
+پورت سرور.
 
-### host
+به‌طور پیش‌فرض از `443` استفاده می‌شود.
+
+#### host
 
 سرآیند `Host` در HTTP.
 
-### tls
+#### tls
 
 **الزامی**
 
 پیکربندی TLS؛ [TLS](/configuration/shared/tls/#outbound) را ببینید.
 
-### username, password
+#### username
 
-اطلاعات ورود برای احراز هویت PPP با گذرواژه. نام کاربری می‌تواند شامل دامنهٔ ویندوز باشد.
+نام کاربری برای احراز هویت PPP مبتنی بر گذرواژه.
 
-### identity
+می‌تواند شامل دامنهٔ Windows باشد.
+
+#### password
+
+گذرواژه برای احراز هویت PPP مبتنی بر گذرواژه.
+
+#### identity
 
 هویت بیرونی EAP.
 
-### auth_methods
+#### auth_methods
 
 روش‌های احراز هویت PPP به ترتیب اولویت.
 
@@ -89,52 +97,80 @@ title: کلاینت SSTP
 | `eap-tls` | EAP-TLS |
 | `peap` | PEAPv0 با EAP-MSCHAPv2 یا EAP-TLS |
 
-### eap_tls
+#### eap_tls
 
 پیکربندی TLS برای EAP-TLS و PEAP.
 
-#### server_name, insecure
+#### eap_tls.server_name
 
-نام سرور و تنظیمات اعتبارسنجی گواهی برای اتصال TLS داخلی. [TLS](/configuration/shared/tls/#outbound) را ببینید.
+نام سرور برای راستی‌آزمایی گواهی سرور TLS داخلی.
 
-#### certificate, certificate_path
+به‌طور پیش‌فرض از نام سرور `tls` استفاده می‌شود.
 
-گواهی‌های CA مورد اعتماد با قالب PEM یا مسیر فایل‌های PEM.
+#### eap_tls.insecure
 
-#### client_certificate, client_certificate_path
+هر گواهی سرور TLS داخلی را می‌پذیرد.
 
-زنجیرهٔ گواهی کلاینت با قالب PEM یا مسیر فایل زنجیره. برای EAP-TLS الزامی است.
+#### eap_tls.certificate
 
-#### client_key, client_key_path
+آرایهٔ خطوط گواهی CA مورد اعتماد برای راستی‌آزمایی گواهی سرور TLS داخلی، با قالب PEM.
 
-کلید خصوصی کلاینت با قالب PEM یا مسیر فایل کلید. برای EAP-TLS الزامی است.
+#### eap_tls.certificate_path
 
-### mppe
+مسیر گواهی‌های CA مورد اعتماد برای راستی‌آزمایی گواهی سرور TLS داخلی، با قالب PEM.
+
+#### eap_tls.client_certificate
+
+آرایهٔ خطوط زنجیرهٔ گواهی کلاینت، با قالب PEM.
+
+برای EAP-TLS الزامی است.
+
+#### eap_tls.client_certificate_path
+
+مسیر زنجیرهٔ گواهی کلاینت، با قالب PEM.
+
+#### eap_tls.client_key
+
+آرایهٔ خطوط کلید خصوصی کلاینت، با قالب PEM.
+
+برای EAP-TLS الزامی است.
+
+#### eap_tls.client_key_path
+
+مسیر کلید خصوصی کلاینت، با قالب PEM.
+
+#### mppe
 
 درخواست رمزگذاری نقطه‌به‌نقطهٔ مایکروسافت (MPPE) هنگام مذاکرهٔ PPP.
 
-### system
+#### system
 
 استفاده از رابط سیستمی.
 
-به دسترسی ویژه نیاز دارد.
+نیازمند دسترسی سطح بالا است و نباید با رابط‌های سیستمی موجود تداخل داشته باشد.
 
-### name
+در صورت غیرفعال بودن، sing-box از پشتهٔ شبکهٔ داخلی استفاده می‌کند.
+
+#### name
 
 نام سفارشی برای رابط سیستمی.
 
-### mtu
+به‌طور پیش‌فرض از یک نام رابط `sstp` که به‌صورت خودکار تولید می‌شود استفاده خواهد شد.
 
-حداکثر اندازهٔ بار مفید PPP بر حسب بایت.
+#### mtu
 
-### on_demand
+MTU تونل.
+
+به‌طور پیش‌فرض از `1500` استفاده می‌شود.
+
+#### on_demand
 
 اجازه می‌دهد نقطهٔ پایانی در صورت لزوم قطع شود.
 
-## فیلدهای UDP NAT [#udp-nat-fields]
+### فیلدهای UDP NAT [#udp-nat-fields]
 
 برای جزئیات، [فیلدهای UDP NAT](/configuration/shared/udp-nat/) را ببینید.
 
-## فیلدهای Dial [#dial-fields]
+### فیلدهای Dial [#dial-fields]
 
 برای جزئیات، [فیلدهای Dial](/configuration/shared/dial/) را ببینید.

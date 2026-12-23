@@ -6,7 +6,7 @@ title: Cliente SSTP
 
 O ponto final `sstp-client` é um cliente [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/).
 
-## Estrutura
+### Estrutura
 
 ```json
 {
@@ -44,37 +44,45 @@ O ponto final `sstp-client` é um cliente [SSTP](https://learn.microsoft.com/en-
 }
 ```
 
-## Campos
+### Campos
 
-### server
+#### server
 
 **Obrigatório**
 
-Endereço do servidor SSTP.
+O endereço do servidor.
 
-### server_port
+#### server_port
 
-Porta do servidor SSTP.
+A porta do servidor.
 
-### host
+Por predefinição, é utilizado `443`.
+
+#### host
 
 Cabeçalho HTTP `Host`.
 
-### tls
+#### tls
 
 **Obrigatório**
 
 Configuração de TLS; consulte [TLS](/configuration/shared/tls/#outbound).
 
-### username, password
+#### username
 
-Credenciais para autenticação PPP por palavra-passe. O nome de utilizador pode incluir um domínio do Windows.
+Nome de utilizador para autenticação PPP por palavra-passe.
 
-### identity
+Pode incluir um domínio do Windows.
+
+#### password
+
+Palavra-passe para autenticação PPP por palavra-passe.
+
+#### identity
 
 Identidade EAP externa.
 
-### auth_methods
+#### auth_methods
 
 Métodos de autenticação PPP por ordem de preferência.
 
@@ -89,52 +97,80 @@ Métodos de autenticação PPP por ordem de preferência.
 | `eap-tls` | EAP-TLS |
 | `peap` | PEAPv0 com EAP-MSCHAPv2 ou EAP-TLS |
 
-### eap_tls
+#### eap_tls
 
 Configuração de TLS para EAP-TLS e PEAP.
 
-#### server_name, insecure
+#### eap_tls.server_name
 
-Nome do servidor e definições de verificação do certificado da ligação TLS interna. Consulte [TLS](/configuration/shared/tls/#outbound).
+Nome do servidor para verificar o certificado do servidor TLS interno.
 
-#### certificate, certificate_path
+Por predefinição, é utilizado o nome do servidor de `tls`.
 
-Certificados de AC fidedignas em formato PEM ou caminhos dos ficheiros PEM.
+#### eap_tls.insecure
 
-#### client_certificate, client_certificate_path
+Aceita qualquer certificado do servidor TLS interno.
 
-Cadeia de certificados do cliente em formato PEM ou caminho do ficheiro da cadeia. Obrigatória para EAP-TLS.
+#### eap_tls.certificate
 
-#### client_key, client_key_path
+Array de linhas de certificados de AC fidedignos para verificar o certificado do servidor TLS interno, no formato PEM.
 
-Chave privada do cliente em formato PEM ou caminho do ficheiro da chave. Obrigatória para EAP-TLS.
+#### eap_tls.certificate_path
 
-### mppe
+O caminho para os certificados de AC fidedignos para verificar o certificado do servidor TLS interno, no formato PEM.
+
+#### eap_tls.client_certificate
+
+Array de linhas da cadeia de certificados do cliente, no formato PEM.
+
+Obrigatório para EAP-TLS.
+
+#### eap_tls.client_certificate_path
+
+O caminho da cadeia de certificados do cliente, no formato PEM.
+
+#### eap_tls.client_key
+
+Array de linhas da chave privada do cliente, no formato PEM.
+
+Obrigatório para EAP-TLS.
+
+#### eap_tls.client_key_path
+
+O caminho da chave privada do cliente, no formato PEM.
+
+#### mppe
 
 Solicita a encriptação ponto a ponto da Microsoft (MPPE) durante a negociação PPP.
 
-### system
+#### system
 
 Utiliza a interface do sistema.
 
-Requer privilégios.
+Requer privilégios e não pode entrar em conflito com as interfaces do sistema existentes.
 
-### name
+Se estiver desativado, o sing-box utiliza a pilha de rede interna.
+
+#### name
 
 Nome personalizado da interface do sistema.
 
-### mtu
+Por predefinição, é utilizado um nome de interface `sstp` gerado automaticamente.
 
-Tamanho máximo da carga útil PPP em bytes.
+#### mtu
 
-### on_demand
+MTU do túnel.
+
+Por predefinição, é utilizado `1500`.
+
+#### on_demand
 
 Permite que o ponto final seja desligado quando necessário.
 
-## Campos de UDP NAT
+### Campos de UDP NAT
 
 Consulte [Campos de UDP NAT](/configuration/shared/udp-nat/) para obter mais detalhes.
 
-## Campos de marcação
+### Campos de marcação
 
 Consulte [Campos de marcação](/configuration/shared/dial/) para obter mais detalhes.

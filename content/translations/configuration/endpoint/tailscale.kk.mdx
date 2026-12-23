@@ -154,8 +154,6 @@ ACL қолдану мақсатында осы түйін үшін жариял�
 
 DERP серверлеріне қосылу үшін пайдаланылатын [Dial өрістері](/configuration/shared/dial/).
 
-`detour` үшін `derp_region` немесе `derp_servers` қажет.
-
 #### derp_region
 
 <Callout type="info" title="sing-box 1.15.0 нұсқасынан бастап" />
@@ -172,9 +170,33 @@ DERP серверлеріне қосылу үшін пайдаланылатын
 
 Үй аймағы ретінде пайдаланылатын теңшелетін DERP серверлері.
 
-Құрылымы үшін Tailcat кіріс қосылымындағы [derp_servers](/configuration/inbound/tailcat/#derp_servers) бөлімін қараңыз.
+Нысан пішімі:
+
+```json
+{
+  "server": "",
+  "server_port": 0,
+  "stun_port": 0,
+  "tls": {}
+}
+```
+
+Нысан өрістері:
+
+- `server`: **Міндетті** DERP серверінің мекенжайы.
+- `server_port`: DERP серверінің порты. Әдепкі бойынша `443` қолданылады.
+- `stun_port`: STUN серверінің порты. Әдепкі бойынша `3478` қолданылады.
+- `tls`: [TLS](/configuration/shared/tls/#outbound)
+
+Массив мәнін `__SERVER__` жолына орнату мынаны баптауға баламалы:
+
+```json
+{ "server": __SERVER__ }
+```
 
 Басқа түйіндер бұл түйінге DERP арқылы өздерінде дәл осындай серверлер бапталған жағдайда ғана қол жеткізе алады.
+
+`derp_region` өрісімен үйлеспейді.
 
 #### disable_control_derp_servers
 
@@ -187,8 +209,6 @@ DERP серверлеріне қосылу үшін пайдаланылатын
 <Callout type="info" title="sing-box 1.15.0 нұсқасынан бастап" />
 
 Басқа түйіндерге тікелей қосылымдар үшін пайдаланылатын [Dial өрістері](/configuration/shared/dial/).
-
-`detour` өрісі `listen_port` және `relay_server_port` өрістерімен үйлеспейді.
 
 #### listen_port
 

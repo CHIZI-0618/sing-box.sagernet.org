@@ -154,8 +154,6 @@ Példa: `["tag:server"]`
 
 A DERP-szerverekhez való csatlakozáshoz használt [Dial-mezők](/configuration/shared/dial/).
 
-A `detour` használatához `derp_region` vagy `derp_servers` szükséges.
-
 #### derp_region
 
 <Callout type="info" title="A sing-box 1.15.0 verziója óta" />
@@ -172,9 +170,33 @@ Alapértelmezés szerint a legközelebbi régió kerül felhasználásra.
 
 Az otthoni régióként használandó egyéni DERP-szerverek.
 
-A szerkezetet lásd a Tailcat inbound [derp_servers](/configuration/inbound/tailcat/#derp_servers) mezőjénél.
+Objektumformátum:
+
+```json
+{
+  "server": "",
+  "server_port": 0,
+  "stun_port": 0,
+  "tls": {}
+}
+```
+
+Objektummezők:
+
+- `server`: **Kötelező** DERP-szerver címe.
+- `server_port`: DERP-szerver portja. Alapértelmezés szerint `443`.
+- `stun_port`: STUN-szerver portja. Alapértelmezés szerint `3478`.
+- `tls`: [TLS](/configuration/shared/tls/#outbound)
+
+Ha a tömb értékét egy `__SERVER__` karakterláncra állítja, az a következő konfigurációval egyenértékű:
+
+```json
+{ "server": __SERVER__ }
+```
 
 Más csomópontok csak akkor érhetik el ezt a csomópontot DERP-en keresztül, ha náluk is ugyanazok a szerverek vannak beállítva.
+
+Ütközik a `derp_region` mezővel.
 
 #### disable_control_derp_servers
 
@@ -187,8 +209,6 @@ A koordinációs szerver által biztosított DERP-régiók figyelmen kívül hag
 <Callout type="info" title="A sing-box 1.15.0 verziója óta" />
 
 A más csomópontokkal létesített közvetlen kapcsolatokhoz használt [Dial-mezők](/configuration/shared/dial/).
-
-A `detour` ütközik a `listen_port` és `relay_server_port` mezőkkel.
 
 #### listen_port
 

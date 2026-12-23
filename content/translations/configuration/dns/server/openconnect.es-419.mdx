@@ -35,15 +35,11 @@ Las consultas DNS se envían a través del endpoint OpenConnect a los resolutore
 
 #### accept_default_resolvers
 
-Acepta los resolutores generales enviados por el servidor VPN para las consultas sin coincidencia.
-
-Si se habilita, los resolutores generales solo se usan como predeterminados si el servidor solicita enviar todo el DNS a través del túnel o si no proporciona reglas ni sufijos de DNS dividido. En caso contrario, las consultas sin coincidencia devuelven `NXDOMAIN`.
+Usa los servidores DNS de la VPN para las consultas fuera de los dominios de búsqueda anunciados.
 
 #### accept_search_domain
 
-Si se habilita y hay dominios de búsqueda enviados disponibles, las consultas de una sola etiqueta (por ejemplo, `intranet`) se reintentan con cada dominio de búsqueda hasta que una se resuelva.
-
-Si todas las expansiones con dominios de búsqueda devuelven `NXDOMAIN`, el nombre original no calificado sigue el comportamiento normal del resolutor predeterminado.
+Al resolver un nombre de una sola etiqueta, prueba cada dominio de búsqueda anunciado en orden.
 
 ### Ejemplos
 

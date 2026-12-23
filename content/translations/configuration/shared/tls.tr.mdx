@@ -207,7 +207,7 @@ TLS sürüm değerleri:
 
 <Callout type="info">
 
-İçerik yalnızca tek bir öğeden oluşuyorsa JSON dizisi `[]` sözdizimini atlayabilirsiniz.
+İçerik yalnızca tek bir öğeden oluşuyorsa JSON dizisi [] işaretini kullanmayabilirsiniz
 
 </Callout>
 
@@ -330,6 +330,8 @@ Kullanılabilir değerler (aynı zamanda varsayılan liste):
 
 PEM biçiminde sunucu sertifika zinciri satır dizisi.
 
+Gelen bağlantıda `certificate_path` ile çakışır.
+
 #### certificate_path
 
 <Callout type="info">
@@ -338,7 +340,9 @@ Dosya değiştirildiğinde otomatik olarak yeniden yüklenir.
 
 </Callout>
 
-PEM biçiminde sunucu sertifika zincirinin yolu.
+PEM biçiminde sunucu sertifika zinciri yolu.
+
+Gelen bağlantıda `certificate` ile çakışır.
 
 #### certificate_sha256
 
@@ -386,7 +390,7 @@ PEM biçiminde istemci sertifika zinciri satır dizisi.
 
 **Yalnızca istemci**
 
-PEM biçiminde istemci sertifika zincirinin yolu.
+PEM biçiminde istemci sertifika zinciri yolu.
 
 #### client_key
 
@@ -398,13 +402,15 @@ PEM biçiminde istemci özel anahtarı satır dizisi.
 
 **Yalnızca istemci**
 
-PEM biçiminde istemci özel anahtarının yolu.
+PEM biçiminde istemci özel anahtarı yolu.
 
 #### key
 
 **Yalnızca sunucu**
 
 PEM biçiminde sunucu özel anahtarı satır dizisi.
+
+`key_path` ile çakışır.
 
 #### key_path
 
@@ -417,6 +423,8 @@ Dosya değiştirildiğinde otomatik olarak yeniden yüklenir.
 </Callout>
 
 PEM biçiminde sunucu özel anahtarının yolu.
+
+`key` ile çakışır.
 
 #### client_authentication
 
@@ -440,6 +448,8 @@ Bu seçenek `verify-if-given` veya `require-and-verify` olarak ayarlanırsa `cli
 
 PEM biçiminde istemci sertifika zinciri satır dizisi.
 
+`client_certificate_path` ile çakışır.
+
 #### client_certificate_path
 
 **Yalnızca sunucu**
@@ -451,6 +461,8 @@ Dosya değiştirildiğinde otomatik olarak yeniden yüklenir.
 </Callout>
 
 PEM biçiminde istemci sertifika zinciri yollarının listesi.
+
+`client_certificate` ile çakışır.
 
 #### client_certificate_sha256
 
@@ -536,11 +548,11 @@ Varsayılan olarak `15s` kullanılır.
 
 **Yalnızca sunucu**
 
-Bir dize veya bir nesne.
+Bir dize veya nesne.
 
-Dize olduğunda ortak bir [Sertifika Sağlayıcı](/configuration/shared/certificate-provider/) etiketi.
+Dize olduğunda paylaşılan bir [Sertifika Sağlayıcı](/configuration/shared/certificate-provider/) etiketi.
 
-Nesne olduğunda satır içi bir sertifika sağlayıcı. Kullanılabilir türler ve alanlar için [Sertifika Sağlayıcı](/configuration/shared/certificate-provider/) bölümüne bakın.
+Nesne olduğunda satır içi sertifika sağlayıcı. Kullanılabilir türler ve alanlar için [Sertifika Sağlayıcı](/configuration/shared/certificate-provider/) bölümüne bakın.
 
 ## Özel TLS desteği [#custom-tls-support]
 
@@ -629,6 +641,8 @@ TLS kayıtlarının uyarlamalı boyutlandırılmasını devre dışı bırakır.
 
 PEM biçiminde ECH anahtarı satır dizisi.
 
+`ech.key_path` ile çakışır.
+
 #### key_path
 
 **Yalnızca sunucu**
@@ -640,6 +654,8 @@ Dosya değiştirildiğinde otomatik olarak yeniden yüklenir.
 </Callout>
 
 PEM biçiminde ECH anahtarının yolu.
+
+`ech.key` ile çakışır.
 
 #### config
 

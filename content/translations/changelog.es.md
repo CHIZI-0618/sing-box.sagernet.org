@@ -8,6 +8,7 @@ title: Registro de cambios
 * Añadir opciones de DERP personalizado y de dialer independiente para el endpoint Tailscale **2**
 * Añadir autorización de rutas por usuario para el servidor MASQUE **3**
 * Añadir compatibilidad con la autenticación SAML de F5 para OpenConnect **4**
+* Actualizar las opciones del cliente MASQUE y de Tailcat **5**
 * Correcciones y mejoras
 
 **1**:
@@ -29,6 +30,12 @@ El endpoint [Tailscale](/configuration/endpoint/tailscale/) añade [`derp_region
 **4**:
 
 El endpoint [Cliente OpenConnect](/configuration/endpoint/openconnect/#external_auth_disabled) ahora admite la autenticación SAML para servidores VPN de F5 a través de los clientes gráficos de sing-box y `sing-box api`.
+
+**5**:
+
+`capsule_include_context_id` en el [Cliente MASQUE](/configuration/endpoint/masque-client/) se reemplaza por [`disable_capsule_context_id`](/configuration/endpoint/masque-client/#disable_capsule_context_id).
+
+`derp_servers` en [Tailcat](/configuration/inbound/tailcat/#derp_servers) ahora usa `server`, `server_port` y `tls` en lugar de `host`, `derp_port` y `cert_name`. Se eliminan `ipv4` e `ipv6`.
 
 #### 1.14.11
 

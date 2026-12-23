@@ -6,7 +6,7 @@ title: MASQUE sunucusu
 
 `masque-server` uç noktası, HTTP üzerinden IP trafiğini ileten bir sunucudur ([RFC 9484](https://datatracker.ietf.org/doc/html/rfc9484), CONNECT-IP).
 
-## Yapı [#structure]
+### Yapı [#structure]
 
 ```json
 {
@@ -43,13 +43,13 @@ title: MASQUE sunucusu
 
 </Callout>
 
-## Listen alanları [#listen-fields]
+### Listen alanları [#listen-fields]
 
-Ayrıntılar için [Listen alanları](/configuration/shared/listen/) bölümüne bakın. `udp_timeout`, aşağıdaki [UDP NAT alanlarının](#udp-nat-fields) bir parçasıdır.
+Ayrıntılar için [Listen alanları](/configuration/shared/listen/) bölümüne bakın. `udp_timeout`, aşağıdaki [UDP NAT alanları](#udp-nat-fields) bölümünün bir parçasıdır.
 
-## Alanlar [#fields]
+### Alanlar [#fields]
 
-### version
+#### version
 
 Sunulacak HTTP sürümlerinin listesi.
 
@@ -59,17 +59,17 @@ Varsayılan olarak tüm sürümler kullanılır.
 
 `3` için TLS gerekir.
 
-### users
+#### users
 
 `Authorization` başlığıyla doğrulanan HTTP kullanıcıları.
 
 Boş bırakılırsa kimlik doğrulaması gerekmez.
 
-### users.address
+#### users.address
 
 Kullanıcıya ayrılmış, [address](#address) içindeki IP öneklerinin listesi.
 
-### users.allowed_routes
+#### users.allowed_routes
 
 Kullanıcının sunucuya duyurmasına izin verilen IP öneklerinin listesi.
 
@@ -77,29 +77,27 @@ Duyurulan yönlendirmeler, tünel ağı hariç olmak üzere bu öneklerle sını
 
 Varsayılan olarak, duyurulan hiçbir yönlendirme kabul edilmez.
 
-Önekler [address](#address) içinde olmamalı ve diğer kullanıcıların önekleriyle çakışmamalıdır.
-
-### tls
+#### tls
 
 TLS yapılandırması, bkz. [TLS](/configuration/shared/tls/#inbound).
 
 IP trafiği için vekil sunucu TLS veya QUIC üzerinden çalıştırılmalıdır. Yalnızca sunucu TLS’i sonlandıran bir HTTP aracısının arkasındaysa devre dışı bırakın.
 
-### path
+#### path
 
 IP vekil sunucu kaynağının URI şablonu yolu. Bu yol `target` ve `ipproto` değişkenlerini içerebilir.
 
 Varsayılan olarak `/.well-known/masque/ip/{target}/{ipproto}/` kullanılır.
 
-### address
+#### address
 
 **Zorunlu**
 
 Tünel ağının IP öneklerinin listesi; her IP sürümü için en fazla bir tane.
 
-Önekin adresini sunucunun kendisi kullanır, önekteki diğer adresler istemcilere atanır.
+Önek adresi sunucunun kendisi tarafından kullanılır, önekteki diğer adresler istemcilere atanır.
 
-### advertise_routes
+#### advertise_routes
 
 Tünel ağına ek olarak istemcilere duyurulacak IP öneklerinin listesi.
 
@@ -107,7 +105,7 @@ Tünel ağına ek olarak istemcilere duyurulacak IP öneklerinin listesi.
 
 Varsayılan olarak tüm adresler duyurulur.
 
-### system
+#### system
 
 Sistem arayüzünü kullanır.
 
@@ -115,30 +113,30 @@ Ayrıcalık gerektirir ve mevcut sistem arayüzleriyle çakışmamalıdır.
 
 Devre dışı bırakılırsa sing-box dahili ağ yığınını kullanır.
 
-### name
+#### name
 
 Sistem arayüzü için özel arayüz adı.
 
 Varsayılan olarak otomatik oluşturulan bir `masque` arayüz adı kullanılır.
 
-### mtu
+#### mtu
 
 Tünel MTU değeri.
 
 Varsayılan olarak `1280` kullanılır.
 
-## HTTP2 alanları [#http2-fields]
+### HTTP2 alanları [#http2-fields]
 
 `version`, `2` değerini içerdiğinde.
 
 Ayrıntılar için [HTTP2 alanları](/configuration/shared/http2/) bölümüne bakın.
 
-## QUIC alanları [#quic-fields]
+### QUIC alanları [#quic-fields]
 
 `version`, `3` değerini içerdiğinde (varsayılan) [HTTP2 alanları](#http2-fields) yerine QUIC alanları kullanılır.
 
 Ayrıntılar için [QUIC alanları](/configuration/shared/quic/) bölümüne bakın.
 
-## UDP NAT alanları [#udp-nat-fields]
+### UDP NAT alanları [#udp-nat-fields]
 
 Ayrıntılar için [UDP NAT alanları](/configuration/shared/udp-nat/) bölümüne bakın.

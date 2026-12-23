@@ -6,7 +6,7 @@ title: Server SSTP
 
 L’endpoint `sstp-server` è un server [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/).
 
-## Struttura [#structure]
+### Struttura [#structure]
 
 ```json
 {
@@ -46,15 +46,15 @@ L’endpoint `sstp-server` è un server [SSTP](https://learn.microsoft.com/en-us
 }
 ```
 
-## Campi di ascolto [#listen-fields]
+### Campi di ascolto [#listen-fields]
 
 Consulta [Campi di ascolto](/configuration/shared/listen/) per i dettagli.
 
 `listen_port` è la porta TCP per SSTP. Il valore predefinito è `443`.
 
-## Campi [#fields]
+### Campi [#fields]
 
-### tls
+#### tls
 
 **Obbligatorio**
 
@@ -62,68 +62,82 @@ Configurazione TLS, vedi [TLS](/configuration/shared/tls/#inbound).
 
 EAP-TLS e PEAP usano lo stesso certificato server di SSTP.
 
-### address
+#### address
 
 **Obbligatorio**
 
-Indirizzi del tunnel con lunghezze dei prefissi. Il server usa ciascun indirizzo specificato e assegna ai client gli altri indirizzi del prefisso.
+Elenco dei prefissi IP della rete del tunnel.
 
-### users
+L’indirizzo del prefisso viene usato dal server stesso; gli altri indirizzi del prefisso vengono assegnati ai client.
+
+#### users
 
 Nomi utente e password per l’autenticazione PPP. La regola di routing [auth_user](/configuration/route/rule/#auth_user) può usare il nome dell’utente autenticato.
 
-### users.address
+#### users.address
 
 Elenco dei prefissi IP all’interno di [address](#address) riservati all’utente.
 
-### auth_methods
+#### auth_methods
 
 [Metodi di autenticazione PPP](/configuration/endpoint/sstp-client/#auth_methods) in ordine di preferenza.
 
 Configura [users](#users) o [eap_tls](#eap_tls) per richiedere l’autenticazione PPP.
 
-### eap_tls
+#### eap_tls
 
-#### client_certificate, client_certificate_path
+Accetta i client autenticati con EAP-TLS.
 
-Certificati delle CA attendibili per l’autenticazione del client con EAP-TLS, in formato PEM, o percorsi dei file PEM.
+È obbligatorio `eap_tls.client_certificate` oppure `eap_tls.client_certificate_path`.
 
-Obbligatorio se è impostato `eap_tls`.
+#### eap_tls.client_certificate
 
-### mppe
+Array di righe dei certificati CA attendibili per verificare i certificati dei client, in formato PEM.
+
+#### eap_tls.client_certificate_path
+
+Elenco dei percorsi dei certificati CA attendibili per verificare i certificati dei client, in formato PEM.
+
+#### mppe
 
 Richiede la crittografia punto a punto di Microsoft (MPPE) durante la negoziazione PPP.
 
-### advertise_routes
+#### advertise_routes
 
-Elenco dei prefissi IP da annunciare ai client tramite rotte statiche senza classe DHCPv4 e annunci dei router IPv6.
+Elenco dei prefissi IP da annunciare ai client.
 
-### dns
+#### dns
 
-Indirizzi dei server DNS da annunciare ai client.
+Indirizzi dei server DNS da inviare ai client.
 
-### search_domains
+#### search_domains
 
-Domini di ricerca DNS da annunciare ai client.
+Domini di ricerca DNS da inviare ai client.
 
-### wins
+#### wins
 
-Indirizzi IPv4 dei server Windows Internet Name Service (WINS) da annunciare ai client.
+Indirizzi IPv4 dei server Windows Internet Name Service (WINS) da inviare ai client.
 
-### system
+#### system
 
 Usa un’interfaccia di sistema.
 
-Richiede privilegi.
+Richiede privilegi e non deve entrare in conflitto con le interfacce di sistema esistenti.
 
-### name
+Se disabilitato, sing-box usa lo stack di rete interno.
+
+#### name
 
 Nome personalizzato dell’interfaccia di sistema.
 
-### mtu
+Per impostazione predefinita viene usato un nome di interfaccia `sstp` generato automaticamente.
 
-Dimensione massima del payload PPP in byte.
+#### mtu
 
-## Campi NAT UDP [#udp-nat-fields]
+MTU del tunnel.
+
+Per impostazione predefinita viene usato `1500`.
+
+### Campi NAT UDP [#udp-nat-fields]
 
 Consulta [Campi NAT UDP](/configuration/shared/udp-nat/) per i dettagli.

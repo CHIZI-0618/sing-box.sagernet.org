@@ -6,7 +6,7 @@ title: MASQUE-klient
 
 Endepunktet `masque-client` er en klient for IP-proxy over HTTP ([RFC 9484](https://datatracker.ietf.org/doc/html/rfc9484), CONNECT-IP).
 
-## Struktur [#structure]
+### Struktur [#structure]
 
 ```json
 {
@@ -24,7 +24,7 @@ Endepunktet `masque-client` er en klient for IP-proxy over HTTP ([RFC 9484](http
   "disable_version_fallback": false,
   "connection_rotation_interval": "",
   "http2_connect_mode": "extended",
-  "capsule_include_context_id": true,
+  "disable_capsule_context_id": false,
   "tls": {},
   "address": [],
   "advertise_routes": [],
@@ -45,45 +45,45 @@ Du kan utelate JSON-matrisens [] når innholdet bare består av ett element
 
 </Callout>
 
-## Felt [#fields]
+### Felt [#fields]
 
-### server
+#### server
 
 **Påkrevd**
 
 Serveradressen.
 
-### server_port
+#### server_port
 
 **Påkrevd**
 
 Serverporten.
 
-### username
+#### username
 
 Brukernavn for Basic-autorisasjon.
 
-### password
+#### password
 
 Passord for Basic-autorisasjon.
 
-### protocol
+#### protocol
 
 Protokolltoken som sendes i HTTP/1.1-headeren `Upgrade` eller i pseudo-headeren `:protocol` for Extended CONNECT i HTTP/2 og HTTP/3.
 
-Standardverdien er `connect-ip`.
+`connect-ip` brukes som standard.
 
-### path
+#### path
 
 Bane i form av URI-mal for IP-proxyressursen, kan inneholde variablene `target` og `ipproto`.
 
 `/.well-known/masque/ip/{target}/{ipproto}/` brukes som standard.
 
-### headers
+#### headers
 
 Ekstra hoder i HTTP-forespørselen.
 
-### version
+#### version
 
 HTTP-versjon.
 
@@ -93,44 +93,38 @@ Tilgjengelige verdier: `1`, `2`, `3`.
 
 Når verdien er `2`, erstattes [QUIC-felt](#quic-fields) av [HTTP2-felt](#http2-fields).
 
-### disable_version_fallback
+#### disable_version_fallback
 
 Deaktiver automatisk tilbakefall til en lavere HTTP-versjon.
 
-### connection_rotation_interval
+#### connection_rotation_interval
 
 Se [HTTP-klient](/configuration/shared/http-client/#connection_rotation_interval) for tilkoblingsrotasjon for HTTP/2 og HTTP/3.
 
-### http2_connect_mode
+#### http2_connect_mode
 
 Velger formatet for CONNECT-forespørselen for HTTP/2, inkludert tilbakefall fra HTTP/3.
 
 - `extended` (standard) bruker Extended CONNECT med [protocol](#protocol) og [path](#path).
-- `plain` sender en vanlig CONNECT-forespørsel til verten og porten. Den utelater `:protocol`, `:scheme` og `:path` og legger ikke til headeren `Capsule-Protocol`.
-  Bruk [headers](#headers) for eventuelle headere som serveren krever.
+- `plain` bruker en vanlig CONNECT-forespørsel.
 
-### capsule_include_context_id
+#### disable_capsule_context_id
 
-Ta med Context ID 0 før hver IP-pakke i DATAGRAM-kapsler. Aktivert som standard.
+Ikke ta med Context ID i DATAGRAM-kapsler.
 
-Deaktiver dette alternativet for servere som sender og mottar rå IP-pakker i DATAGRAM-kapsler.
-Innebygde HTTP/3-datagrammer inneholder alltid Context ID.
-
-### tls
+#### tls
 
 TLS-konfigurasjon, se [TLS](/configuration/shared/tls/#outbound).
 
 Påkrevd for HTTP/3.
 
-### address
+#### address
 
-Statiske lokale tunneladresser i CIDR-notasjon, for eksempel `192.0.2.2/32` og `2001:db8::2/128`.
+Liste over IP-prefikser som tilordnes grensesnittet.
 
-Hvis feltet er tomt, ber klienten om adresser fra serveren.
-Når det er konfigurert, bruker klienten disse adressene på hver tilkobling og ignorerer adressetildelinger fra serveren.
-Klienten godtar pakker til disse prefiksene i tillegg til [advertise_routes](#advertise_routes).
+Hvis feltet er tomt, hentes de fra serveren.
 
-### advertise_routes
+#### advertise_routes
 
 Liste over IP-prefikser som annonseres til serveren.
 
@@ -138,7 +132,7 @@ Serveren ruter trafikk for godtatte prefikser til dette endepunktet, der den hå
 
 sing-box-servere godtar bare prefikser som er tillatt av [users.allowed_routes](/configuration/endpoint/masque-server/#usersallowed_routes).
 
-### system
+#### system
 
 Bruk systemgrensesnittet.
 
@@ -146,38 +140,38 @@ Krever rettigheter og kan ikke komme i konflikt med eksisterende systemgrensesni
 
 Hvis det er deaktivert, bruker sing-box den interne nettverksstakken.
 
-### name
+#### name
 
 Egendefinert navn på systemgrensesnittet.
 
 Som standard brukes et automatisk generert grensesnittnavn for `masque`.
 
-### mtu
+#### mtu
 
 MTU for tunnelen.
 
 `1280` brukes som standard.
 
-### on_demand
+#### on_demand
 
 Tillat at endepunktet kobles fra ved behov.
 
-## HTTP2-felt [#http2-fields]
+### HTTP2-felt [#http2-fields]
 
 Når `version` er `2`.
 
 Se [HTTP2-felt](/configuration/shared/http2/) for mer informasjon.
 
-## QUIC-felt [#quic-fields]
+### QUIC-felt [#quic-fields]
 
 Når `version` er `3` (standard).
 
 Se [QUIC-felt](/configuration/shared/quic/) for mer informasjon.
 
-## UDP NAT-felt [#udp-nat-fields]
+### UDP NAT-felt [#udp-nat-fields]
 
 Se [UDP NAT-felt](/configuration/shared/udp-nat/) for mer informasjon.
 
-## Dial-felt [#dial-fields]
+### Dial-felt [#dial-fields]
 
-Se [Dial-felt](/configuration/shared/dial/) for mer informasjon.
+Se [Dial-felt](/configuration/shared/dial/) for detaljer.

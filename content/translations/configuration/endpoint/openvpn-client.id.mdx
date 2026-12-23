@@ -10,7 +10,7 @@ title: Klien OpenVPN
 
 </Callout>
 
-## Struktur [#structure]
+### Struktur [#structure]
 
 ```json
 {
@@ -122,9 +122,9 @@ Jika hanya ada satu item, tanda kurung siku `[]` pada larik JSON dapat dihilangk
 
 </Callout>
 
-## Field [#fields]
+### Field [#fields]
 
-### mode
+#### mode
 
 Mode sesi OpenVPN, salah satu dari `tls` atau `static_key`.
 
@@ -133,7 +133,7 @@ Mode sesi OpenVPN, salah satu dari `tls` atau `static_key`.
 `static_key` adalah mode OpenVPN lama tanpa saluran kontrol TLS atau
 forward secrecy.
 
-### server
+#### server
 
 Alamat server OpenVPN.
 
@@ -141,13 +141,13 @@ Salah satu dari `server` atau `servers` wajib diisi.
 
 Bertentangan dengan `servers`.
 
-### server_port
+#### server_port
 
 Port server OpenVPN.
 
 Wajib saat `server` diatur.
 
-### servers
+#### servers
 
 Daftar server OpenVPN.
 
@@ -157,31 +157,31 @@ Salah satu dari `server` atau `servers` wajib diisi.
 
 Bertentangan dengan `server`.
 
-### servers.server
+#### servers.server
 
 **Wajib**
 
 Alamat server OpenVPN.
 
-### servers.server_port
+#### servers.server_port
 
 **Wajib**
 
 Port server OpenVPN.
 
-### servers.network
+#### servers.network
 
 Jaringan transport OpenVPN untuk server ini, salah satu dari `udp` atau `tcp`.
 
 `network` tingkat atas digunakan secara default.
 
-### remote_random
+#### remote_random
 
 Mengacak urutan `servers` sebelum terhubung.
 
 Dinonaktifkan secara default.
 
-### network
+#### network
 
 Jaringan transport OpenVPN default, salah satu dari `udp` atau `tcp`.
 
@@ -189,7 +189,7 @@ Jaringan transport OpenVPN default, salah satu dari `udp` atau `tcp`.
 
 Nilai ini berlaku untuk `server` dan entri `servers` yang tidak memiliki `network` sendiri.
 
-### address
+#### address
 
 Prefiks terowongan IPv4 dan IPv6 lokal.
 
@@ -197,35 +197,35 @@ Setidaknya satu alamat wajib diisi dalam mode `static_key`. Dalam mode TLS, alam
 bersifat opsional dan dapat digantikan oleh alamat yang diterima dari
 server.
 
-### peer_address
+#### peer_address
 
 Alamat peer terowongan IPv4 dan gateway VPN.
 
 Wajib saat `address` IPv4 dikonfigurasi dalam mode `static_key`.
 
-### peer_address_ipv6
+#### peer_address_ipv6
 
 Alamat peer terowongan IPv6 dan gateway VPN.
 
 Wajib saat `address` IPv6 dikonfigurasi dalam mode `static_key`.
 
-### topology
+#### topology
 
 Topologi terowongan, salah satu dari `net30`, `p2p`, atau `subnet`.
 
 Topologi yang diterima dari server digunakan jika kosong dalam mode TLS.
 
-### username
+#### username
 
 Nama pengguna untuk autentikasi nama pengguna/kata sandi OpenVPN.
 
 Hanya tersedia dalam mode TLS.
 
-### password
+#### password
 
 Kata sandi untuk autentikasi nama pengguna/kata sandi OpenVPN.
 
-### auth_retry
+#### auth_retry
 
 Perilaku setelah autentikasi nama pengguna/kata sandi gagal, salah satu dari `none`, `nointeract`, atau `interact`.
 
@@ -233,15 +233,15 @@ Perilaku setelah autentikasi nama pengguna/kata sandi gagal, salah satu dari `no
 
 `nointeract` dan `interact` mengizinkan percobaan ulang autentikasi.
 
-### static_challenge
+#### static_challenge
 
 Teks tantangan statis yang ditampilkan saat meminta respons autentikasi.
 
-### static_challenge_echo
+#### static_challenge_echo
 
 Menampilkan respons tantangan statis sebagai teks biasa.
 
-### static_key
+#### static_key
 
 Konten kunci statis OpenVPN.
 
@@ -249,7 +249,7 @@ Wajib dalam mode `static_key`.
 
 Bertentangan dengan `static_key_path`.
 
-### static_key_path
+#### static_key_path
 
 Jalur kunci statis OpenVPN.
 
@@ -257,25 +257,25 @@ Wajib dalam mode `static_key` apabila `static_key` tidak diatur.
 
 Bertentangan dengan `static_key`.
 
-### key_direction
+#### key_direction
 
 Arah kunci statis, salah satu dari `server` atau `client`.
 
 Kunci digunakan dua arah jika kosong. Hanya tersedia dalam mode `static_key`.
 
-### tls
+#### tls
 
 Wajib dalam mode TLS.
 
 Konfigurasi TLS saluran kontrol OpenVPN.
 
-### tls.server_name
+#### tls.server_name
 
 Nama sertifikat server yang diharapkan.
 
 Verifikasi nama sertifikat dinonaktifkan jika kosong.
 
-### tls.server_name_type
+#### tls.server_name_type
 
 Field sertifikat yang dicocokkan oleh `tls.server_name`, salah satu dari `subject`, `name`, atau `name-prefix`.
 
@@ -283,7 +283,7 @@ Field sertifikat yang dicocokkan oleh `tls.server_name`, salah satu dari `subjec
 
 `subject` mencocokkan subjek sertifikat penuh, `name` mencocokkan common name secara persis, dan `name-prefix` mencocokkan prefiks common name.
 
-### tls.certificate
+#### tls.certificate
 
 Konten sertifikat CA tepercaya.
 
@@ -291,7 +291,7 @@ Salah satu dari `tls.certificate`, `tls.certificate_path`, atau `tls.peer_finger
 
 Bertentangan dengan `tls.certificate_path`.
 
-### tls.certificate_path
+#### tls.certificate_path
 
 Jalur sertifikat CA tepercaya.
 
@@ -299,25 +299,25 @@ Salah satu dari `tls.certificate`, `tls.certificate_path`, atau `tls.peer_finger
 
 Bertentangan dengan `tls.certificate`.
 
-### tls.client_certificate
+#### tls.client_certificate
 
 Konten sertifikat klien.
 
 Bertentangan dengan `tls.client_certificate_path`.
 
-### tls.client_certificate_path
+#### tls.client_certificate_path
 
 Jalur sertifikat klien.
 
 Bertentangan dengan `tls.client_certificate`.
 
-### tls.client_key
+#### tls.client_key
 
 Konten kunci privat klien.
 
 Bertentangan dengan `tls.client_key_path`.
 
-### tls.client_key_path
+#### tls.client_key_path
 
 Jalur kunci privat klien.
 
@@ -325,19 +325,19 @@ Bertentangan dengan `tls.client_key`.
 
 Sertifikat klien dan kuncinya harus keduanya diisi atau keduanya kosong.
 
-### tls.peer_fingerprint
+#### tls.peer_fingerprint
 
 Sidik jari SHA-256 yang diizinkan untuk sertifikat leaf server.
 
 Setiap sidik jari harus terdiri dari 64 karakter heksadesimal huruf kecil tanpa pemisah.
 
-### tls.crl_path
+#### tls.crl_path
 
 Jalur ke daftar pencabutan sertifikat (CRL) PEM atau DER yang digunakan untuk menolak sertifikat server yang dicabut.
 
 Dinonaktifkan secara default.
 
-### tls.remote_certificate_ku
+#### tls.remote_certificate_ku
 
 Masker key usage sertifikat server yang diwajibkan, ditulis sebagai nilai heksadesimal dalam format `remote-cert-ku` OpenVPN.
 
@@ -345,7 +345,7 @@ Sertifikat harus memuat semua bit dari setidaknya satu masker yang dikonfigurasi
 
 Dinonaktifkan secara default.
 
-### tls.remote_certificate_eku
+#### tls.remote_certificate_eku
 
 Extended key usage sertifikat server yang diwajibkan.
 
@@ -355,7 +355,7 @@ Saat diatur, field ini menggantikan pemeriksaan `tls.remote_certificate_tls` def
 
 Bertentangan dengan `tls.remote_certificate_tls` yang dikonfigurasi secara eksplisit.
 
-### tls.remote_certificate_tls
+#### tls.remote_certificate_tls
 
 Pemeriksaan tujuan sertifikat peer, salah satu dari `server`, `client`, atau `none`.
 
@@ -365,7 +365,7 @@ Pemeriksaan tujuan sertifikat peer, salah satu dari `server`, `client`, atau `no
 
 Bertentangan dengan `tls.remote_certificate_eku`.
 
-### tls.certificate_profile
+#### tls.certificate_profile
 
 Profil sertifikat, salah satu dari `insecure`, `legacy`, `preferred`, atau `suiteb`.
 
@@ -378,19 +378,19 @@ mewajibkan tanda tangan dan kunci yang lebih kuat.
 
 Saat `suiteb` dipilih, daftar cipher TLS 1.2 default ke suite Suite B ECDHE-ECDSA AES-GCM jika `tls.cipher` kosong, dan grup TLS default ke `secp256r1` dan `secp384r1` jika `tls.groups` kosong.
 
-### tls.ns_certificate_type
+#### tls.ns_certificate_type
 
 Pemeriksaan jenis sertifikat Netscape lama, salah satu dari `server` atau `client`.
 
 Dinonaktifkan secara default. Utamakan `tls.remote_certificate_tls`.
 
-### tls.version_min
+#### tls.version_min
 
 Versi TLS minimum, salah satu dari `1.0`, `1.1`, `1.2`, atau `1.3`.
 
 `1.2` digunakan secara default.
 
-### tls.version_max
+#### tls.version_max
 
 Versi TLS maksimum, salah satu dari `1.0`, `1.1`, `1.2`, atau `1.3`.
 
@@ -398,13 +398,13 @@ Versi maksimum yang didukung digunakan secara default.
 
 Nilainya tidak boleh lebih rendah dari `tls.version_min`.
 
-### tls.cipher
+#### tls.cipher
 
 Nama cipher suite OpenSSL atau IANA yang dipisahkan titik dua untuk TLS 1.2 dan yang lebih lama, seperti `ECDHE-ECDSA-AES256-GCM-SHA384` atau `TLS-ECDHE-ECDSA-WITH-AES-256-GCM-SHA384`. Urutan daftar diabaikan.
 
 Cipher suite TLS default digunakan jika kosong.
 
-### tls.groups
+#### tls.groups
 
 Grup pertukaran kunci TLS yang dipisahkan titik dua. Urutan daftar diabaikan.
 
@@ -412,7 +412,7 @@ Grup yang didukung adalah `X25519`, `X25519MLKEM768`, `secp256r1`, `secp384r1`, 
 
 Grup TLS default digunakan jika kosong.
 
-### tls.control_wrap
+#### tls.control_wrap
 
 Pembungkusan saluran kontrol OpenVPN.
 
@@ -420,29 +420,29 @@ Setara dengan `tls-auth`, `tls-crypt`, dan `tls-crypt-v2` di OpenVPN.
 
 Dinonaktifkan jika kosong.
 
-### tls.control_wrap.type
+#### tls.control_wrap.type
 
 Jenis pembungkusan saluran kontrol, salah satu dari `tls_auth`, `tls_crypt`, atau `tls_crypt_v2`.
 
-### tls.control_wrap.key
+#### tls.control_wrap.key
 
 Konten kunci pembungkusan saluran kontrol.
 
 Bertentangan dengan `tls.control_wrap.key_path`.
 
-### tls.control_wrap.key_path
+#### tls.control_wrap.key_path
 
 Jalur kunci pembungkusan saluran kontrol.
 
 Bertentangan dengan `tls.control_wrap.key`.
 
-### tls.control_wrap.direction
+#### tls.control_wrap.direction
 
 Arah kunci `tls-auth`, salah satu dari `server` atau `client`.
 
 Hanya tersedia saat `tls.control_wrap.type` adalah `tls_auth`. Kunci digunakan dua arah jika kosong.
 
-### cipher
+#### cipher
 
 Cipher saluran data yang digunakan dalam mode `static_key`.
 
@@ -452,7 +452,7 @@ ARIA-CBC, dan Camellia-CBC, `SEED-CBC`, `SM4-CBC`, serta `NONE`.
 
 Hanya tersedia dalam mode `static_key`.
 
-### data_ciphers
+#### data_ciphers
 
 Cipher saluran data OpenVPN yang diizinkan.
 
@@ -465,7 +465,7 @@ CFB, dan OFB dari AES, ARIA, Camellia, DES, Blowfish, dan CAST5, bentuk CBC,
 CFB, dan OFB dari SEED dan SM4, serta `NONE`. CFB dan OFB hanya tersedia
 dalam mode TLS.
 
-### data_ciphers_fallback
+#### data_ciphers_fallback
 
 Cipher saluran data untuk peer yang tidak mendukung negosiasi cipher.
 
@@ -473,26 +473,26 @@ Dinonaktifkan secara default.
 
 Hanya tersedia dalam mode TLS.
 
-### auth
+#### auth
 
 Digest autentikasi saluran data OpenVPN.
 
 `SHA1` digunakan secara default. Hanya berlaku untuk cipher data non-AEAD dan `tls_auth`.
 
-### mss_fix
+#### mss_fix
 
 Ukuran paket UDP OpenVPN maksimum yang digunakan untuk membatasi MSS koneksi TCP yang dikirim melalui terowongan.
 
 Jika kosong, default OpenVPN upstream digunakan: `fragment` saat dikonfigurasi,
 jika tidak `1492` untuk MTU terowongan default atau MTU terowongan yang dikonfigurasi.
 
-### mss_fix_disabled
+#### mss_fix_disabled
 
 Menonaktifkan pembatasan MSS, termasuk pembatasan default.
 
 Bertentangan dengan `mss_fix` dan `mss_fix_mode`.
 
-### mss_fix_mode
+#### mss_fix_mode
 
 Mode perhitungan MSS OpenVPN untuk `mss_fix` eksplisit, salah satu dari `mtu` atau `fixed`.
 
@@ -500,7 +500,7 @@ Nilai kosong menggunakan perhitungan OpenVPN normal yang memperhitungkan enkapsu
 
 Memerlukan `mss_fix`.
 
-### fragment
+#### fragment
 
 Ukuran paket UDP OpenVPN maksimum yang digunakan untuk fragmentasi saluran data OpenVPN.
 
@@ -508,29 +508,29 @@ Dinonaktifkan saat `0`. Nilai bukan nol harus minimal `68`.
 
 Bertentangan dengan transport TCP.
 
-### replay_window
+#### replay_window
 
 Ukuran jendela replay saluran data UDP. `64` digunakan secara default. Nilai maksimumnya adalah `65536`.
 
-### replay_window_time
+#### replay_window_time
 
 Durasi jendela replay saluran data UDP. `15s` digunakan secara default dan maksimumnya adalah `10m`.
 
 Nilai harus menggunakan detik bulat.
 
-### compression
+#### compression
 
 Mode pembingkaian `compress` OpenVPN, salah satu dari `none`, `no`, `lz4`, `lz4-v2`, `stub`, `stub-v2`, `disabled`, atau `off`.
 
 Dinonaktifkan secara default.
 
-### compression_lzo
+#### compression_lzo
 
 Mode `comp-lzo` OpenVPN, salah satu dari `none`, `no`, `yes`, `adaptive`, `asym`, `disabled`, atau `off`.
 
 Dinonaktifkan secara default.
 
-### allow_compression
+#### allow_compression
 
 Kebijakan untuk kompresi yang didorong oleh server, salah satu dari `no`, `asym`, atau `yes`.
 
@@ -538,20 +538,20 @@ Kebijakan untuk kompresi yang didorong oleh server, salah satu dari `no`, `asym`
 
 Bertentangan dengan kompresi non-stub yang diaktifkan oleh `compression` atau `compression_lzo` saat diatur ke `no`.
 
-### route_no_pull
+#### route_no_pull
 
 Mengabaikan rute, pengaturan DNS dan DHCP, metrik rute, `redirect-gateway`,
 `redirect-private`, `block-ipv6`, dan `block-outside-dns` yang didorong oleh server.
 
 Dinonaktifkan secara default.
 
-### pull_filters
+#### pull_filters
 
 Filter berurutan untuk opsi yang didorong oleh server.
 
 Filter pertama yang nilai `text`-nya merupakan prefiks peka huruf besar/kecil dari opsi lengkap yang didorong akan diterapkan. Opsi yang tidak cocok dengan filter mana pun diterima.
 
-### pull_filters.action
+#### pull_filters.action
 
 **Wajib**
 
@@ -559,7 +559,7 @@ Aksi filter, salah satu dari `accept`, `ignore`, atau `reject`.
 
 `accept` menerapkan opsi, `ignore` mengabaikannya, dan `reject` memutus koneksi.
 
-### pull_filters.text
+#### pull_filters.text
 
 **Wajib**
 
@@ -567,31 +567,31 @@ Prefiks peka huruf besar/kecil untuk dicocokkan dengan nama dan nilai opsi yang 
 
 Misalnya, `route ` mencocokkan opsi rute IPv4 yang didorong tanpa mencocokkan `route-gateway`.
 
-### routes
+#### routes
 
 Prefiks IPv4 dan IPv6 yang diprioritaskan oleh perutean sing-box untuk endpoint OpenVPN ini.
 
 Rute ini digunakan sebagai tambahan dari rute yang diterima dari server.
 
-### route_gateway
+#### route_gateway
 
 Gateway IPv4 untuk rute melalui endpoint OpenVPN.
 
 Jika kosong, gateway VPN yang diterima dari server akan digunakan.
 
-### route_metric
+#### route_metric
 
 Metrik default untuk rute melalui endpoint OpenVPN.
 
 Default platform digunakan saat `0`.
 
-### redirect_gateway
+#### redirect_gateway
 
 Memprioritaskan endpoint OpenVPN untuk semua tujuan IPv4 dalam perutean sing-box.
 
 Dinonaktifkan secara default.
 
-### redirect_gateway_flags
+#### redirect_gateway_flags
 
 Flag `redirect-gateway` OpenVPN.
 
@@ -602,19 +602,19 @@ dan `ipv6` juga memprioritaskan prefiks IPv6 khusus upstream.
 
 Kosong secara default.
 
-### redirect_private
+#### redirect_private
 
 Menerima `redirect_gateway_flags` tanpa menambahkan prioritas rute default.
 
 Dinonaktifkan secara default.
 
-### block_ipv6
+#### block_ipv6
 
 Menolak lalu lintas IPv6 secara lokal alih-alih mengirimnya melalui VPN.
 
 Dinonaktifkan secara default.
 
-### ping_interval
+#### ping_interval
 
 Interval setelahnya klien mengirim ping saluran data jika tidak ada paket yang dikirim ke server.
 
@@ -624,7 +624,7 @@ Nilai harus menggunakan detik bulat.
 
 Dinonaktifkan secara default.
 
-### ping_restart
+#### ping_restart
 
 Waktu tanpa menerima paket setelahnya klien menyambung ulang ke server.
 
@@ -635,47 +635,47 @@ Nilai harus menggunakan detik bulat.
 Jika kosong, `120s` digunakan untuk koneksi UDP dengan pull diaktifkan hingga
 server mendorong nilai lain. Tidak ada batas waktu terima default untuk TCP.
 
-### ping_restart_disabled
+#### ping_restart_disabled
 
 Menonaktifkan batas waktu pull UDP awal `120s` serta batas waktu ping restart apa pun yang dikonfigurasi secara lokal.
 
 Bertentangan dengan `ping_restart`.
 
-### renegotiate_interval
+#### renegotiate_interval
 
 Interval negosiasi ulang TLS OpenVPN.
 
 Jika kosong, default OpenVPN `1h` digunakan.
 
-### renegotiate_disabled
+#### renegotiate_disabled
 
 Menonaktifkan negosiasi ulang TLS berbasis waktu, termasuk interval default.
 
 Bertentangan dengan `renegotiate_interval`.
 
-### renegotiate_bytes
+#### renegotiate_bytes
 
 Menegosiasikan ulang kunci saluran data setelah jumlah byte ini. `0` menggunakan default OpenVPN yang bergantung pada cipher.
 
-### renegotiate_packets
+#### renegotiate_packets
 
 Menegosiasikan ulang kunci saluran data setelah jumlah paket ini. `0` menggunakan default OpenVPN yang bergantung pada cipher.
 
-### tls_timeout
+#### tls_timeout
 
 Batas waktu transmisi ulang awal untuk paket kontrol TLS. Default OpenVPN `2s` digunakan jika kosong.
 
-### handshake_window
+#### handshake_window
 
 Waktu maksimum yang diizinkan untuk jabat tangan TLS awal dan setiap negosiasi ulang. Default OpenVPN `1m` digunakan jika kosong.
 
-### explicit_exit_notify
+#### explicit_exit_notify
 
 Jumlah notifikasi keluar OpenVPN yang dikirim saat menutup koneksi UDP.
 
 Notifikasi dikirim dengan jarak satu detik. Dinonaktifkan saat `0`.
 
-### system
+#### system
 
 Menggunakan antarmuka sistem.
 
@@ -683,32 +683,32 @@ Memerlukan hak akses dan tidak boleh bertentangan dengan antarmuka sistem yang a
 
 Jika dinonaktifkan, sing-box menggunakan stack jaringan internal.
 
-### name
+#### name
 
 Nama antarmuka kustom untuk antarmuka sistem.
 
 Nama antarmuka `ovpn` yang dibuat otomatis digunakan secara default.
 
-### mtu
+#### mtu
 
 MTU antarmuka OpenVPN.
 
 Jika kosong, `1500` digunakan hingga MTU yang didorong server diterima.
 
-### on_demand
+#### on_demand
 
 <Callout type="info" title="Sejak sing-box 1.15.0" />
 
 Mengizinkan endpoint diputus koneksinya saat diperlukan.
 
-## Field UDP NAT [#udp-nat-fields]
+### Field UDP NAT [#udp-nat-fields]
 
 Lihat [Field UDP NAT](/configuration/shared/udp-nat/) untuk detailnya.
 
-## Field Dial [#dial-fields]
+### Field Dial [#dial-fields]
 
 Lihat [Field Dial](/configuration/shared/dial/) untuk detailnya.
 
-## Autentikasi interaktif [#interactive-authentication]
+### Autentikasi interaktif [#interactive-authentication]
 
 Gunakan `Alat` > `Endpoint` di dasbor sing-box atau klien grafis sing-box mana pun untuk mengautentikasi dan mengelola endpoint.

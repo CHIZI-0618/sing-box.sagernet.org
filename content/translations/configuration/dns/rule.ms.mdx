@@ -553,6 +553,12 @@ Padankan alamat antara muka lalai.
 
 <Callout type="info" title="Sejak sing-box 1.15.0" />
 
+<Callout type="info">
+
+Hanya disokong pada Linux, Windows dan macOS.
+
+</Callout>
+
 Padankan alamat MAC get laluan lalai.
 
 #### source_mac_address
@@ -591,9 +597,9 @@ Padankan domain pilihan pelayan DNS yang ditentukan.
 | `local`       | Padankan entri hosts, hos yang diselesaikan jiran dan domain setempat mDNS           |
 | `mdns`        | Padankan domain setempat mDNS (`*.local.` dan zon balikan link-local IPv4/IPv6)      |
 | `tailscale`   | Padankan hos MagicDNS dan akhiran laluan DNS                                         |
-| `openvpn`     | Padankan split DNS dan domain carian yang ditolak oleh pelayan VPN                   |
-| `openconnect` | Padankan split DNS dan domain carian yang ditolak oleh pelayan VPN                   |
-| `ikev2`       | Padankan domain split DNS yang ditolak oleh pelayan VPN                              |
+| `openvpn`     | Padankan split DNS dan domain carian yang dihantar oleh pelayan VPN                  |
+| `openconnect` | Padankan split DNS dan domain carian yang dihantar oleh pelayan VPN                  |
+| `ikev2`       | Padankan domain split DNS yang dihantar oleh pelayan VPN                             |
 | `sstp`        | Padankan domain carian yang diiklankan oleh pelayan VPN                              |
 | `resolved`    | Padankan split DNS dan domain carian daripada pautan systemd-resolved                |
 
@@ -609,9 +615,9 @@ Padankan alamat pelayan bagi pelayan DNS yang ditentukan.
 | `dhcp`        | Padankan pelayan DNS daripada DHCP                    |
 | `resolved`    | Padankan pelayan DNS daripada pautan systemd-resolved |
 | `tailscale`   | Padankan penyelesai DNS tailnet                       |
-| `openvpn`     | Padankan pelayan DNS yang ditolak oleh pelayan VPN    |
-| `openconnect` | Padankan pelayan DNS yang ditolak oleh pelayan VPN    |
-| `ikev2`       | Padankan pelayan DNS yang ditolak oleh pelayan VPN    |
+| `openvpn`     | Padankan pelayan DNS yang dihantar oleh pelayan VPN   |
+| `openconnect` | Padankan pelayan DNS yang dihantar oleh pelayan VPN   |
+| `ikev2`       | Padankan pelayan DNS yang dihantar oleh pelayan VPN   |
 | `sstp`        | Padankan pelayan DNS yang dirundingkan melalui SSTP   |
 
 #### dns_search_domain
@@ -626,9 +632,9 @@ Padankan domain carian bagi pelayan DNS yang ditentukan.
 | `dhcp`        | Padankan domain carian daripada DHCP                      |
 | `resolved`    | Padankan domain carian daripada pautan systemd-resolved   |
 | `tailscale`   | Padankan domain carian tailnet                            |
-| `openvpn`     | Padankan domain carian yang ditolak oleh pelayan VPN      |
-| `openconnect` | Padankan domain carian yang ditolak oleh pelayan VPN      |
-| `ikev2`       | Padankan domain split DNS yang ditolak oleh pelayan VPN   |
+| `openvpn`     | Padankan domain carian yang dihantar oleh pelayan VPN     |
+| `openconnect` | Padankan domain carian yang dihantar oleh pelayan VPN     |
+| `ikev2`       | Padankan domain split DNS yang dihantar oleh pelayan VPN  |
 | `sstp`        | Padankan domain carian yang diiklankan oleh pelayan VPN   |
 
 #### wifi_ssid

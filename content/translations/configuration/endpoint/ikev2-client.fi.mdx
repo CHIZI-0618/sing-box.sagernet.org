@@ -6,7 +6,7 @@ title: IKEv2-asiakas
 
 `ikev2-client`-päätepiste on IKEv2/IPsec-asiakas ([RFC 7296](https://datatracker.ietf.org/doc/html/rfc7296)).
 
-## Rakenne [#structure]
+### Rakenne [#structure]
 
 ```json
 {
@@ -56,45 +56,51 @@ title: IKEv2-asiakas
 }
 ```
 
-## Kentät [#fields]
+### Kentät [#fields]
 
-### server
+#### server
 
 **Pakollinen**
 
 Palvelimen osoite.
 
-### server_port
+#### server_port
 
-Valitun siirron aloitusportti. Oletusarvo on `500` siirrolle `udp` ja `4500` siirroille `udp_encapsulation` ja `tcp`.
+Palvelimen portti.
 
-### transport
+Oletuksena käytetään arvoa `500` tai arvoa `4500`, jos `transport` on `udp_encapsulation` tai `tcp`.
+
+#### transport
 
 | Arvo | Toiminta |
 |---------------------|----------|
-| `udp` | Aloita portista `server_port` ja vaihda sitten porttiin `nat_traversal_port` ([RFC 3948](https://datatracker.ietf.org/doc/html/rfc3948)). |
+| `udp` | Aloita portista `server_port` ja vaihda sitten porttiin `nat_traversal_port`. |
 | `udp_encapsulation` | Käytä UDP-kapselointia portissa `server_port` ensimmäisestä viestistä alkaen. |
-| `tcp` | Käytä TCP-kapselointia portissa `server_port` ([RFC 9329](https://datatracker.ietf.org/doc/html/rfc9329)). |
+| `tcp` | Käytä TCP-kapselointia portissa `server_port`. |
 
-Oletusarvo on `udp`.
+Oletuksena käytetään arvoa `udp`.
 
-### nat_traversal_port
+#### nat_traversal_port
 
-NAT-läpäisyn UDP-portti. Käytettävissä vain siirrolla `udp`. Oletusarvo on `4500`.
+NAT-läpäisyn UDP-portti.
 
-Jos arvoksi asetetaan sama portti kuin `server_port`, UDP-kapselointi alkaa ensimmäisestä viestistä.
+Käytettävissä vain, kun `transport` on `udp`.
 
-### tcp_fallback
+Oletuksena käytetään arvoa `4500`.
+
+#### tcp_fallback
 
 Yritä uudelleen TCP:n kautta, jos `udp`- tai `udp_encapsulation`-siirto epäonnistuu yhteyttä muodostettaessa.
 
-Oletuksena pois käytöstä.
+Poissa käytöstä oletuksena.
 
-### tcp_fallback_port
+#### tcp_fallback_port
 
-TCP-portti, jota käytetään, kun `tcp_fallback` on käytössä. Oletusarvo on `4500`.
+TCP-portti, jota käytetään, kun `tcp_fallback` on käytössä.
 
-### local_id
+Oletuksena käytetään arvoa `4500`.
+
+#### local_id
 
 Asiakkaan IKE-identiteetti.
 
@@ -109,11 +115,9 @@ Asiakkaan IKE-identiteetti.
 
 Erottuva nimi kirjoitetaan varmenteen subject-kentän järjestyksessä, kuten `openssl x509 -subject` sen tulostaa, esimerkiksi `dn:C=US, O=Example, CN=client`.
 
-Oletusarvo on varmenteen identiteetti varmennetodennuksessa, EAP-identiteetti EAP-TLS:ssä, `username` EAP-MSCHAPv2:ssa ja satunnainen avaintunniste esijaetulla avaimella.
+Oletuksena identiteetti valitaan automaattisesti.
 
-Varmenteella todennettaessa sen on vastattava varmennetta.
-
-### remote_id
+#### remote_id
 
 Palvelimen IKE-identiteetti samassa muodossa kuin `local_id`.
 
@@ -121,7 +125,7 @@ Jos se on määritetty, palvelimen on todennettava itsensä tällä identiteetil
 
 Oletuksena palvelinvarmenteen on oltava voimassa kohteelle `server`.
 
-### certificate
+#### certificate
 
 Luotetut CA-varmenteet rivitaulukkona palvelinvarmenteen tarkistamiseen PEM-muodossa.
 
@@ -129,11 +133,11 @@ Jos kenttä on tyhjä, käytetään kohdassa [Varmenne](/configuration/certifica
 
 Palvelinvarmennetta ei tarkisteta, kun käytetään esijaettua avainta.
 
-### certificate_path
+#### certificate_path
 
 Polku luotettuihin CA-varmenteisiin palvelinvarmenteen tarkistamista varten PEM-muodossa.
 
-### pre_shared_key
+#### pre_shared_key
 
 Todenna esijaetulla avaimella.
 
@@ -141,142 +145,143 @@ Palvelin todennetaan samalla avaimella.
 
 Täsmälleen yksi kentistä `pre_shared_key`, `username`, `client_certificate` tai `client_certificate_path` ja `eap_tls` on määritettävä.
 
-### username
+#### username
 
 EAP-MSCHAPv2-käyttäjänimi.
 
-### password
+#### password
 
 EAP-MSCHAPv2-salasana.
 
-### client_certificate
+#### client_certificate
 
 Asiakasvarmenneketju rivitaulukkona IKEv2-varmennetodennusta varten PEM-muodossa.
 
-### client_certificate_path
+#### client_certificate_path
 
 Polku asiakasvarmenneketjuun IKEv2-varmennetodennusta varten PEM-muodossa.
 
-### client_key
+#### client_key
 
 Asiakkaan yksityinen avain rivitaulukkona IKEv2-varmennetodennusta varten PEM-muodossa.
 
-### client_key_path
+#### client_key_path
 
 Polku asiakkaan yksityiseen avaimeen IKEv2-varmennetodennusta varten PEM-muodossa.
 
-### eap_tls
+#### eap_tls
 
 Todenna EAP-TLS:llä.
 
 Määritä `eap_tls`-kentässä joko `client_certificate` tai `client_certificate_path` ja joko `client_key` tai `client_key_path`.
 
-#### identity
+#### eap_tls.identity
 
 EAP-identiteetti.
 
 Oletuksena käytetään asiakasvarmenteen identiteettiä.
 
-#### server_name
+#### eap_tls.server_name
 
 Palvelimen nimi sisemmän TLS-palvelinvarmenteen tarkistamiseen.
 
 Oletuksena käytetään arvoa `remote_id` tai `server`.
 
-#### certificate
+#### eap_tls.certificate
 
 Luotetut CA-varmenteet rivitaulukkona sisemmän TLS-palvelinvarmenteen tarkistamiseen PEM-muodossa.
 
 Oletuksena käytetään ulompia luotettuja CA-varmenteita.
 
-#### certificate_path
+#### eap_tls.certificate_path
 
 Polku luotettuihin CA-varmenteisiin sisemmän TLS-palvelinvarmenteen tarkistamista varten PEM-muodossa.
 
-#### client_certificate
+#### eap_tls.client_certificate
 
 Asiakasvarmenneketju rivitaulukkona PEM-muodossa.
 
-#### client_certificate_path
+#### eap_tls.client_certificate_path
 
 Polku asiakasvarmenneketjuun PEM-muodossa.
 
-#### client_key
+#### eap_tls.client_key
 
 Asiakkaan yksityinen avain rivitaulukkona PEM-muodossa.
 
-#### client_key_path
+#### eap_tls.client_key_path
 
 Polku asiakkaan yksityiseen avaimeen PEM-muodossa.
 
-### ike_proposals
+#### ike_proposals
 
 IKE SA -ehdotukset strongSwan-muodossa.
 
 Vanhempia vastapuolia varten IKE- ja ESP-ehdotukset tukevat algoritmeja `sha1` ja `modp1024`. IKE-ehdotukset tukevat myös algoritmia `prfsha1`. Nämä algoritmit ovat oletuksena pois käytöstä.
 
-Ei voi käyttää yhdessä `post_quantum`-kentän kanssa.
+Ristiriidassa kentän `post_quantum` kanssa.
 
-### esp_proposals
+#### esp_proposals
 
 ESP (Child SA) -ehdotukset strongSwan-muodossa. Näiden ehdotusten avaintenvaihtomenetelmiä sovelletaan, kun Child SA:n avaimet uusitaan.
 
-### post_quantum
+#### post_quantum
 
-Käytä ML-KEM:iä IKE SA:n lisäavaintenvaihtona ([RFC 9370](https://datatracker.ietf.org/doc/html/rfc9370)).
+Käytä ML-KEM:iä IKE SA:n lisäavaintenvaihtona.
 
 | Arvo | Toiminta |
 |-------------|----------|
 | `preferred` | Suosi hybridiavaintenvaihtoa ja salli perinteinen avaintenvaihto. |
 | `required` | Vaadi hybridiavaintenvaihto. |
 
-Oletuksena pois käytöstä. Tämä asetus ei muuta ESP-ehdotuksia.
+Poissa käytöstä oletuksena.
 
-### dpd_interval
+#### dpd_interval
 
-Joutoaika ennen vastapuolen tarkistamista. Oletusarvo on `2m`.
+Joutoaika ennen vastapuolen tarkistamista.
 
-### ike_lifetime
+Oletuksena käytetään arvoa `2m`.
 
-IKE SA:n enimmäiselinikä. Oletusarvo on `4h`.
+#### ike_lifetime
 
-### child_lifetime
+IKE SA:n enimmäiselinikä.
 
-Child SA:n enimmäiselinikä. Oletusarvo on `2h`.
+Oletuksena käytetään arvoa `4h`.
 
-### system
+#### child_lifetime
+
+Child SA:n enimmäiselinikä.
+
+Oletuksena käytetään arvoa `2h`.
+
+#### system
 
 Käytä järjestelmän liitäntää.
 
 Vaatii käyttöoikeudet, eikä se saa olla ristiriidassa olemassa olevien järjestelmäliitäntöjen kanssa.
 
-Päätepiste määrittää liitännän osoitteet ja MTU:n, mutta ei asenna
-käyttöjärjestelmän reittejä tai DNS-asetuksia.
-
 Jos tämä ei ole käytössä, sing-box käyttää sisäistä verkkopinoa.
 
-### name
+#### name
 
 Järjestelmäliitännän mukautettu nimi.
 
 Oletuksena käytetään automaattisesti luotua `ikev2`-liitännän nimeä.
 
-### mtu
+#### mtu
 
 Tunnelin MTU.
 
-Jos arvo on määritetty, sitä käytetään, vaikka 1500 tavun polku ei pystyisi välittämään sitä (esimerkiksi jumbokehyksiä käyttävillä linkeillä), ja sitä lasketaan vain, kun havaitaan pienempi polun MTU.
+Oletuksena käytetään suurinta MTU-arvoa, joka mahtuu 1500 tavun polkuun.
 
-Oletuksena käytetään suurinta MTU:ta, joka mahtuu 1500 tavun polulle, ja sitä lasketaan, kun havaitaan pienempi polun MTU.
-
-### on_demand
+#### on_demand
 
 Salli päätepisteen yhteyden katkaiseminen tarvittaessa.
 
-## UDP NAT -kentät [#udp-nat-fields]
+### UDP NAT -kentät [#udp-nat-fields]
 
 Katso lisätietoja kohdasta [UDP NAT -kentät](/configuration/shared/udp-nat/).
 
-## Dial-kentät [#dial-fields]
+### Dial-kentät [#dial-fields]
 
 Katso lisätietoja kohdasta [Dial-kentät](/configuration/shared/dial/).

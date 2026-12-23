@@ -49,7 +49,7 @@ Serverns publika disco-nyckel.
 
 #### pre_shared_key
 
-Fördelad nyckel (pre-shared key).
+Fördelad nyckel.
 
 #### derp_map_url
 
@@ -59,15 +59,39 @@ URL till [DERP-kartan](https://pkg.go.dev/tailscale.com/tailcfg#DERPMap).
 
 #### derp_region
 
-DERP-regionens ID i DERP-kartan.
+DERP-regions-ID i DERP-kartan.
 
-Står i konflikt med `derp_servers`.
+I konflikt med `derp_servers`.
 
 #### derp_servers
 
-Anpassade DERP-servrar, se [derp_servers](/configuration/inbound/tailcat/#derp_servers) i Tailcat-inbound.
+Anpassade DERP-servrar.
 
-Står i konflikt med `derp_map_url` och `derp_region`.
+Objektformat:
+
+```json
+{
+  "server": "",
+  "server_port": 0,
+  "stun_port": 0,
+  "tls": {}
+}
+```
+
+Objektfält:
+
+- `server`: **Obligatoriskt** DERP-serveradress.
+- `server_port`: DERP-serverport. `443` används som standard.
+- `stun_port`: STUN-serverport. `3478` används som standard.
+- `tls`: [TLS](/configuration/shared/tls/#outbound)
+
+Att ange ett arrayvärde som strängen `__SERVER__` motsvarar att konfigurera:
+
+```json
+{ "server": __SERVER__ }
+```
+
+I konflikt med `derp_map_url`, `derp_region` och `http_client`.
 
 #### http_client
 

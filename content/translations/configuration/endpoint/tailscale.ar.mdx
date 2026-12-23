@@ -154,8 +154,6 @@ title: Tailscale
 
 [حقول الاتصال](/configuration/shared/dial/) المستخدمة للاتصال بخوادم DERP.
 
-يتطلب `detour` تعيين `derp_region` أو `derp_servers`.
-
 #### derp_region
 
 <Callout type="info" title="منذ sing-box 1.15.0" />
@@ -172,9 +170,33 @@ title: Tailscale
 
 خوادم DERP مخصصة لاستخدامها كمنطقة رئيسية.
 
-راجع [derp_servers](/configuration/inbound/tailcat/#derp_servers) في وارد Tailcat لمعرفة الهيكل.
+تنسيق الكائن:
+
+```json
+{
+  "server": "",
+  "server_port": 0,
+  "stun_port": 0,
+  "tls": {}
+}
+```
+
+حقول الكائن:
+
+- `server`: **مطلوب** عنوان خادم DERP.
+- `server_port`: منفذ خادم DERP. يُستخدم `443` افتراضيًا.
+- `stun_port`: منفذ خادم STUN. يُستخدم `3478` افتراضيًا.
+- `tls`: [TLS](/configuration/shared/tls/#outbound)
+
+تعيين قيمة المصفوفة إلى السلسلة `__SERVER__` يعادل الإعداد التالي:
+
+```json
+{ "server": __SERVER__ }
+```
 
 لا يمكن للعقد الأخرى الوصول إلى هذه العقدة عبر DERP إلا إذا كانت الخوادم نفسها مُعدّة لديها.
+
+يتعارض مع `derp_region`.
 
 #### disable_control_derp_servers
 
@@ -187,8 +209,6 @@ title: Tailscale
 <Callout type="info" title="منذ sing-box 1.15.0" />
 
 [حقول الاتصال](/configuration/shared/dial/) المستخدمة للاتصالات المباشرة بالعقد الأخرى.
-
-يتعارض `detour` مع `listen_port` و `relay_server_port`.
 
 #### listen_port
 

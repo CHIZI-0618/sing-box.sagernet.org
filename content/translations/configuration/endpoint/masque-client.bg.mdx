@@ -6,7 +6,7 @@ title: MASQUE клиент
 
 Крайната точка `masque-client` е клиент за IP прокси през HTTP ([RFC 9484](https://datatracker.ietf.org/doc/html/rfc9484), CONNECT-IP).
 
-## Структура
+### Структура
 
 ```json
 {
@@ -24,7 +24,7 @@ title: MASQUE клиент
   "disable_version_fallback": false,
   "connection_rotation_interval": "",
   "http2_connect_mode": "extended",
-  "capsule_include_context_id": true,
+  "disable_capsule_context_id": false,
   "tls": {},
   "address": [],
   "advertise_routes": [],
@@ -45,92 +45,86 @@ title: MASQUE клиент
 
 </Callout>
 
-## Полета
+### Полета
 
-### server
-
-**Задължително**
-
-Адресът на сървъра.
-
-### server_port
+#### server
 
 **Задължително**
 
-Портът на сървъра.
+Адрес на сървъра.
 
-### username
+#### server_port
+
+**Задължително**
+
+Порт на сървъра.
+
+#### username
 
 Потребителско име за Basic удостоверяване.
 
-### password
+#### password
 
 Парола за Basic удостоверяване.
 
-### protocol
+#### protocol
 
 Токен на протокола, изпращан в заглавката HTTP/1.1 `Upgrade` или в псевдозаглавката `:protocol` на Extended CONNECT за HTTP/2 и HTTP/3.
 
-По подразбиране `connect-ip`.
+По подразбиране се използва `connect-ip`.
 
-### path
+#### path
 
 Път на URI шаблона на ресурса за IP прокси; може да съдържа променливите `target` и `ipproto`.
 
 По подразбиране се използва `/.well-known/masque/ip/{target}/{ipproto}/`.
 
-### headers
+#### headers
 
 Допълнителни заглавки на HTTP заявката.
 
-### version
+#### version
 
 Версия на HTTP.
 
-Възможни стойности: `1`, `2`, `3`.
+Налични стойности: `1`, `2`, `3`.
 
 По подразбиране се използва `3`.
 
 Когато е `2`, [полетата за QUIC](#quic-fields) се заменят с [полетата за HTTP2](#http2-fields).
 
-### disable_version_fallback
+#### disable_version_fallback
 
 Деактивира автоматичното връщане към по-ниска версия на HTTP.
 
-### connection_rotation_interval
+#### connection_rotation_interval
 
 Вижте [HTTP клиент](/configuration/shared/http-client/#connection_rotation_interval) за ротацията на HTTP/2 и HTTP/3 връзките.
 
-### http2_connect_mode
+#### http2_connect_mode
 
 Избира формата на заявката CONNECT за HTTP/2, включително при връщане от HTTP/3.
 
 - `extended` (по подразбиране) използва Extended CONNECT с [protocol](#protocol) и [path](#path).
-- `plain` изпраща обикновена заявка CONNECT към хоста и порта. Пропуска `:protocol`, `:scheme` и `:path` и не добавя заглавката `Capsule-Protocol`.
-  Използвайте [headers](#headers) за всички заглавки, изисквани от сървъра.
+- `plain` използва обикновена заявка CONNECT.
 
-### capsule_include_context_id
+#### disable_capsule_context_id
 
-Включва Context ID 0 преди всеки IP пакет в капсулите DATAGRAM. Активирано по подразбиране.
+Не включва Context ID в капсулите DATAGRAM.
 
-Деактивирайте тази опция за сървъри, които изпращат и получават необработени IP пакети в капсули DATAGRAM.
-Вградените HTTP/3 датаграми винаги включват Context ID.
-
-### tls
+#### tls
 
 TLS конфигурация, вижте [TLS](/configuration/shared/tls/#outbound).
 
 Задължително за HTTP/3.
 
-### address
+#### address
 
-Статични локални адреси на тунела в CIDR нотация, например `192.0.2.2/32` и `2001:db8::2/128`.
+Списък с IP префикси, които да бъдат присвоени на интерфейса.
 
-Ако е празно, клиентът изисква адреси от сървъра.
-Когато са конфигурирани, клиентът използва тези адреси при всяка връзка и игнорира присвояванията на адреси от сървъра.
-Клиентът приема пакети, предназначени за тези префикси, в допълнение към [advertise_routes](#advertise_routes).
+Ако е празно, се изисква от сървъра.
 
-### advertise_routes
+#### advertise_routes
 
 Списък с IP префикси, които да се обявяват на сървъра.
 
@@ -138,7 +132,7 @@ TLS конфигурация, вижте [TLS](/configuration/shared/tls/#outbou
 
 Сървърите на sing-box приемат само префикси, разрешени от [users.allowed_routes](/configuration/endpoint/masque-server/#usersallowed_routes).
 
-### system
+#### system
 
 Използва системен интерфейс.
 
@@ -146,38 +140,38 @@ TLS конфигурация, вижте [TLS](/configuration/shared/tls/#outbou
 
 Ако е деактивирано, sing-box използва вътрешния мрежов стек.
 
-### name
+#### name
 
 Персонализирано име на системния интерфейс.
 
 По подразбиране се използва автоматично генерирано име на интерфейс `masque`.
 
-### mtu
+#### mtu
 
 MTU на тунела.
 
 По подразбиране се използва `1280`.
 
-### on_demand
+#### on_demand
 
 Позволява крайната точка да бъде прекъсната, когато е необходимо.
 
-## Полета за HTTP2 [#http2-fields]
+### Полета за HTTP2 [#http2-fields]
 
 Когато `version` е `2`.
 
 Вижте [Полета за HTTP2](/configuration/shared/http2/) за подробности.
 
-## Полета за QUIC [#quic-fields]
+### Полета за QUIC [#quic-fields]
 
 Когато `version` е `3` (по подразбиране).
 
 Вижте [Полета за QUIC](/configuration/shared/quic/) за подробности.
 
-## Полета за UDP NAT [#udp-nat-fields]
+### Полета за UDP NAT [#udp-nat-fields]
 
 Вижте [Полета за UDP NAT](/configuration/shared/udp-nat/) за подробности.
 
-## Полета за свързване
+### Полета за свързване
 
 Вижте [Полета за свързване](/configuration/shared/dial/) за подробности.

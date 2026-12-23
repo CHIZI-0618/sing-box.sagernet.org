@@ -72,16 +72,33 @@ Intră în conflict cu `derp_servers`.
 
 #### derp_servers
 
-Servere DERP personalizate în format [DERPNode](https://pkg.go.dev/tailscale.com/tailcfg#DERPNode), cu
-nume de câmpuri în format snake_case.
+Servere DERP personalizate.
 
-Intră în conflict cu `derp_map_url` și `derp_region`.
-
-Setarea valorii matricei la un șir `__HOST__` este echivalentă cu configurarea:
+Format obiect:
 
 ```json
-{ "host": __HOST__ }
+{
+  "server": "",
+  "server_port": 0,
+  "stun_port": 0,
+  "tls": {}
+}
 ```
+
+Câmpuri obiect:
+
+- `server`: **Obligatoriu** Adresa serverului DERP.
+- `server_port`: Portul serverului DERP. Implicit se folosește `443`.
+- `stun_port`: Portul serverului STUN. Implicit se folosește `3478`.
+- `tls`: [TLS](/configuration/shared/tls/#outbound)
+
+Setarea valorii matricei la un șir `__SERVER__` este echivalentă cu configurarea:
+
+```json
+{ "server": __SERVER__ }
+```
+
+Intră în conflict cu `derp_map_url`, `derp_region` și `http_client`.
 
 #### http_client
 

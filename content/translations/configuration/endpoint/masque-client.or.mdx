@@ -6,7 +6,7 @@ title: MASQUE କ୍ଲାଏଣ୍ଟ
 
 `masque-client` ଏଣ୍ଡପଏଣ୍ଟ ହେଉଛି ଏକ HTTP ଉପରେ IP ପ୍ରକ୍ସିଂ ([RFC 9484](https://datatracker.ietf.org/doc/html/rfc9484), CONNECT-IP) କ୍ଲାଏଣ୍ଟ।
 
-## ଗଠନ
+### ଗଠନ
 
 ```json
 {
@@ -24,7 +24,7 @@ title: MASQUE କ୍ଲାଏଣ୍ଟ
   "disable_version_fallback": false,
   "connection_rotation_interval": "",
   "http2_connect_mode": "extended",
-  "capsule_include_context_id": true,
+  "disable_capsule_context_id": false,
   "tls": {},
   "address": [],
   "advertise_routes": [],
@@ -45,45 +45,45 @@ title: MASQUE କ୍ଲାଏଣ୍ଟ
 
 </Callout>
 
-## ଫିଲ୍ଡଗୁଡ଼ିକ
+### ଫିଲ୍ଡଗୁଡ଼ିକ
 
-### server
+#### server
 
 **ଆବଶ୍ୟକ**
 
 ସର୍ଭର ଠିକଣା।
 
-### server_port
+#### server_port
 
 **ଆବଶ୍ୟକ**
 
 ସର୍ଭର ପୋର୍ଟ।
 
-### username
+#### username
 
 ମୌଳିକ ପ୍ରମାଣୀକରଣ ବ୍ୟବହାରକାରୀ ନାମ।
 
-### password
+#### password
 
 ମୌଳିକ ପ୍ରମାଣୀକରଣ ପାସୱାର୍ଡ।
 
-### protocol
+#### protocol
 
 HTTP/1.1 `Upgrade` ହେଡର୍ କିମ୍ବା HTTP/2 ଏବଂ HTTP/3 Extended CONNECT `:protocol` ସୁଡୋ-ହେଡର୍‌ରେ ପଠାଯାଉଥିବା ପ୍ରୋଟୋକଲ୍ ଟୋକେନ୍।
 
-ଡିଫଲ୍ଟ ଭାବରେ `connect-ip`।
+ଡିଫଲ୍ଟ ଭାବରେ `connect-ip` ବ୍ୟବହୃତ ହୁଏ।
 
-### path
+#### path
 
 IP ପ୍ରକ୍ସିଂ ସମ୍ବଳର URI ଟେମ୍ପଲେଟ୍ ପାଥ୍, ଏଥିରେ `target` ଏବଂ `ipproto` ଭେରିଏବଲ୍ ଥାଇପାରେ।
 
 ଡିଫଲ୍ଟ ଭାବରେ `/.well-known/masque/ip/{target}/{ipproto}/` ବ୍ୟବହୃତ ହୁଏ।
 
-### headers
+#### headers
 
 HTTP ଅନୁରୋଧର ଅତିରିକ୍ତ ହେଡର୍।
 
-### version
+#### version
 
 HTTP ସଂସ୍କରଣ।
 
@@ -93,44 +93,38 @@ HTTP ସଂସ୍କରଣ।
 
 `2` ହେଲେ, [QUIC ଫିଲ୍ଡଗୁଡ଼ିକ](#quic-ଫିଲ୍ଡଗୁଡ଼ିକ) ବଦଳରେ [HTTP2 ଫିଲ୍ଡଗୁଡ଼ିକ](#http2-ଫିଲ୍ଡଗୁଡ଼ିକ) ବ୍ୟବହୃତ ହୁଏ।
 
-### disable_version_fallback
+#### disable_version_fallback
 
 ନିମ୍ନ HTTP ସଂସ୍କରଣକୁ ସ୍ୱୟଂଚାଳିତ ଫଲବ୍ୟାକ୍ ଅକ୍ଷମ କରନ୍ତୁ।
 
-### connection_rotation_interval
+#### connection_rotation_interval
 
 HTTP/2 ଓ HTTP/3 ସଂଯୋଗ ରୋଟେସନ୍ ପାଇଁ [HTTP କ୍ଲାଏଣ୍ଟ](/configuration/shared/http-client/#connection_rotation_interval) ଦେଖନ୍ତୁ।
 
-### http2_connect_mode
+#### http2_connect_mode
 
 HTTP/3 ରୁ ଫଲବ୍ୟାକ୍ ସମେତ HTTP/2 ପାଇଁ CONNECT ଅନୁରୋଧ ଫର୍ମାଟ୍ ଚୟନ କରେ।
 
 - `extended` (ଡିଫଲ୍ଟ) [protocol](#protocol) ଏବଂ [path](#path) ସହ Extended CONNECT ବ୍ୟବହାର କରେ।
-- `plain` ହୋଷ୍ଟ ଏବଂ ପୋର୍ଟକୁ ଏକ ନିୟମିତ CONNECT ଅନୁରୋଧ ପଠାଏ। ଏହା `:protocol`, `:scheme` ଏବଂ `:path` ଛାଡ଼ିଦିଏ ଏବଂ `Capsule-Protocol` ହେଡର୍ ଯୋଡ଼େ ନାହିଁ।
-  ସର୍ଭର ଦ୍ୱାରା ଆବଶ୍ୟକ କୌଣସି ହେଡର୍ ପାଇଁ [headers](#headers) ବ୍ୟବହାର କରନ୍ତୁ।
+- `plain` ଏକ ନିୟମିତ CONNECT ଅନୁରୋଧ ବ୍ୟବହାର କରେ।
 
-### capsule_include_context_id
+#### disable_capsule_context_id
 
-DATAGRAM କ୍ୟାପସୁଲ୍‌ରେ ପ୍ରତ୍ୟେକ IP ପ୍ୟାକେଟ୍ ପୂର୍ବରୁ Context ID 0 ଅନ୍ତର୍ଭୁକ୍ତ କରନ୍ତୁ। ଡିଫଲ୍ଟ ଭାବରେ ସକ୍ଷମ।
+DATAGRAM କ୍ୟାପସୁଲ୍‌ରେ Context ID ଅନ୍ତର୍ଭୁକ୍ତ କରନ୍ତୁ ନାହିଁ।
 
-DATAGRAM କ୍ୟାପସୁଲ୍‌ରେ ର' IP ପ୍ୟାକେଟ୍ ପଠାଉଥିବା ଏବଂ ଗ୍ରହଣ କରୁଥିବା ସର୍ଭରଗୁଡ଼ିକ ପାଇଁ ଏହି ବିକଳ୍ପ ଅକ୍ଷମ କରନ୍ତୁ।
-ନେଟିଭ୍ HTTP/3 ଡାଟାଗ୍ରାମ୍ ସର୍ବଦା Context ID ଅନ୍ତର୍ଭୁକ୍ତ କରେ।
-
-### tls
+#### tls
 
 TLS କନଫିଗରେସନ୍, [TLS](/configuration/shared/tls/#ଆଉଟବାଉଣ୍ଡ) ଦେଖନ୍ତୁ।
 
 HTTP/3 ପାଇଁ ଆବଶ୍ୟକ।
 
-### address
+#### address
 
-CIDR ନୋଟେସନ୍‌ରେ ଷ୍ଟାଟିକ୍ ସ୍ଥାନୀୟ ଟନେଲ୍ ଠିକଣା, ଉଦାହରଣ ସ୍ୱରୂପ `192.0.2.2/32` ଏବଂ `2001:db8::2/128`।
+ଇଣ୍ଟରଫେସ୍‌କୁ ଆବଣ୍ଟିତ ହେବାକୁ ଥିବା IP ପ୍ରିଫିକ୍ସ ତାଲିକା।
 
-ଖାଲି ଥିଲେ, କ୍ଲାଏଣ୍ଟ ସର୍ଭରରୁ ଠିକଣା ଅନୁରୋଧ କରେ।
-କନଫିଗର୍ ଥିଲେ, କ୍ଲାଏଣ୍ଟ ପ୍ରତ୍ୟେକ ସଂଯୋଗରେ ଏହି ଠିକଣାଗୁଡ଼ିକ ବ୍ୟବହାର କରେ ଏବଂ ସର୍ଭରରୁ ଠିକଣା ଆବଣ୍ଟନ ଉପେକ୍ଷା କରେ।
-କ୍ଲାଏଣ୍ଟ [advertise_routes](#advertise_routes) ବ୍ୟତୀତ ଏହି ପ୍ରିଫିକ୍ସଗୁଡ଼ିକ ପାଇଁ ଉଦ୍ଦିଷ୍ଟ ପ୍ୟାକେଟ୍ ଗ୍ରହଣ କରେ।
+ଖାଲି ଥିଲେ ସର୍ଭରରୁ ଅନୁରୋଧ କରାଯାଏ।
 
-### advertise_routes
+#### advertise_routes
 
 ସର୍ଭରକୁ ବିଜ୍ଞାପିତ କରିବାକୁ ଥିବା IP ପ୍ରିଫିକ୍ସ ତାଲିକା।
 
@@ -138,7 +132,7 @@ CIDR ନୋଟେସନ୍‌ରେ ଷ୍ଟାଟିକ୍ ସ୍ଥାନୀ�
 
 sing-box ସର୍ଭରଗୁଡ଼ିକ କେବଳ [users.allowed_routes](/configuration/endpoint/masque-server/#usersallowed_routes) ଦ୍ୱାରା ଅନୁମୋଦିତ ପ୍ରିଫିକ୍ସ ଗ୍ରହଣ କରନ୍ତି।
 
-### system
+#### system
 
 ସିଷ୍ଟମ୍ ଇଣ୍ଟରଫେସ୍ ବ୍ୟବହାର କରନ୍ତୁ।
 
@@ -146,38 +140,38 @@ sing-box ସର୍ଭରଗୁଡ଼ିକ କେବଳ [users.allowed_routes](/
 
 ଅକ୍ଷମ ହେଲେ, sing-box ଆଭ୍ୟନ୍ତରୀଣ ନେଟୱର୍କ ଷ୍ଟାକ୍ ବ୍ୟବହାର କରେ।
 
-### name
+#### name
 
 ସିଷ୍ଟମ୍ ଇଣ୍ଟରଫେସ୍ ପାଇଁ କଷ୍ଟମ୍ ଇଣ୍ଟରଫେସ୍ ନାମ।
 
 ଡିଫଲ୍ଟ ଭାବରେ ଏକ ସ୍ୱୟଂଚାଳିତ ଭାବରେ ଉତ୍ପନ୍ନ `masque` ଇଣ୍ଟରଫେସ୍ ନାମ ବ୍ୟବହୃତ ହୁଏ।
 
-### mtu
+#### mtu
 
 ଟନେଲ୍ MTU।
 
 ଡିଫଲ୍ଟ ଭାବରେ `1280` ବ୍ୟବହୃତ ହେବ।
 
-### on_demand
+#### on_demand
 
 ଆବଶ୍ୟକ ହେଲେ ଏଣ୍ଡପଏଣ୍ଟ ବିଚ୍ଛିନ୍ନ ହେବାକୁ ଅନୁମତି ଦିଅନ୍ତୁ।
 
-## HTTP2 ଫିଲ୍ଡଗୁଡ଼ିକ
+### HTTP2 ଫିଲ୍ଡଗୁଡ଼ିକ
 
 ଯେତେବେଳେ `version` ହେଉଛି `2`।
 
 ବିବରଣୀ ପାଇଁ [HTTP2 ଫିଲ୍ଡଗୁଡ଼ିକ](/configuration/shared/http2/) ଦେଖନ୍ତୁ।
 
-## QUIC ଫିଲ୍ଡଗୁଡ଼ିକ
+### QUIC ଫିଲ୍ଡଗୁଡ଼ିକ
 
 ଯେତେବେଳେ `version` ହେଉଛି `3` (ଡିଫଲ୍ଟ)।
 
 ବିବରଣୀ ପାଇଁ [QUIC ଫିଲ୍ଡଗୁଡ଼ିକ](/configuration/shared/quic/) ଦେଖନ୍ତୁ।
 
-## UDP NAT ଫିଲ୍ଡଗୁଡ଼ିକ
+### UDP NAT ଫିଲ୍ଡଗୁଡ଼ିକ
 
 ବିବରଣୀ ପାଇଁ [UDP NAT ଫିଲ୍ଡଗୁଡ଼ିକ](/configuration/shared/udp-nat/) ଦେଖନ୍ତୁ।
 
-## ଡାଏଲ୍ ଫିଲ୍ଡଗୁଡ଼ିକ
+### ଡାଏଲ୍ ଫିଲ୍ଡଗୁଡ଼ିକ
 
 ବିବରଣୀ ପାଇଁ [ଡାଏଲ୍ ଫିଲ୍ଡଗୁଡ଼ିକ](/configuration/shared/dial/) ଦେଖନ୍ତୁ।

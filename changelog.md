@@ -8,6 +8,7 @@ title: Change Log
 * Add custom DERP and separate dialer options for the Tailscale endpoint **2**
 * Add per-user route authorization for MASQUE server **3**
 * Add F5 SAML authentication support for OpenConnect **4**
+* Update MASQUE client and Tailcat options **5**
 * Fixes and improvements
 
 **1**:
@@ -45,6 +46,14 @@ No client-advertised routes are accepted by default.
 The [OpenConnect Client](/configuration/endpoint/openconnect/#external_auth_disabled) endpoint now
 supports SAML authentication for F5 VPN servers through the sing-box graphical clients and
 `sing-box api`.
+
+**5**:
+
+`capsule_include_context_id` in [MASQUE Client](/configuration/endpoint/masque-client/) is replaced by
+[`disable_capsule_context_id`](/configuration/endpoint/masque-client/#disable_capsule_context_id).
+
+`derp_servers` in [Tailcat](/configuration/inbound/tailcat/#derp_servers) now uses `server`, `server_port` and
+`tls` instead of `host`, `derp_port` and `cert_name`. `ipv4` and `ipv6` are removed.
 
 #### 1.14.11
 

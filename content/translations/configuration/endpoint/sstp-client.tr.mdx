@@ -6,7 +6,7 @@ title: SSTP İstemcisi
 
 `sstp-client` uç noktası bir [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/) istemcisidir.
 
-## Yapı [#structure]
+### Yapı [#structure]
 
 ```json
 {
@@ -44,37 +44,45 @@ title: SSTP İstemcisi
 }
 ```
 
-## Alanlar [#fields]
+### Alanlar [#fields]
 
-### server
+#### server
 
 **Zorunlu**
 
-SSTP sunucusunun adresi.
+Sunucu adresi.
 
-### server_port
+#### server_port
 
-SSTP sunucusunun bağlantı noktası.
+Sunucu bağlantı noktası.
 
-### host
+Varsayılan olarak `443` kullanılır.
+
+#### host
 
 HTTP `Host` üstbilgisi.
 
-### tls
+#### tls
 
 **Zorunlu**
 
 TLS yapılandırması, bkz. [TLS](/configuration/shared/tls/#outbound).
 
-### username, password
+#### username
 
-Parola tabanlı PPP kimlik doğrulaması için kimlik bilgileri. Kullanıcı adı bir Windows etki alanı içerebilir.
+Parola tabanlı PPP kimlik doğrulaması için kullanıcı adı.
 
-### identity
+Bir Windows etki alanı içerebilir.
+
+#### password
+
+Parola tabanlı PPP kimlik doğrulaması için parola.
+
+#### identity
 
 Dış EAP kimliği.
 
-### auth_methods
+#### auth_methods
 
 Tercih sırasına göre PPP kimlik doğrulama yöntemleri.
 
@@ -89,52 +97,80 @@ Tercih sırasına göre PPP kimlik doğrulama yöntemleri.
 | `eap-tls` | EAP-TLS |
 | `peap` | EAP-MSCHAPv2 veya EAP-TLS ile PEAPv0 |
 
-### eap_tls
+#### eap_tls
 
 EAP-TLS ve PEAP için TLS yapılandırması.
 
-#### server_name, insecure
+#### eap_tls.server_name
 
-İç TLS bağlantısının sunucu adı ve sertifika doğrulama ayarları. Ayrıntılar için [TLS](/configuration/shared/tls/#outbound) bölümüne bakın.
+İç TLS sunucu sertifikasını doğrulamak için sunucu adı.
 
-#### certificate, certificate_path
+Varsayılan olarak `tls` içindeki sunucu adı kullanılır.
 
-PEM biçiminde güvenilen CA sertifikaları veya PEM dosyalarının yolları.
+#### eap_tls.insecure
 
-#### client_certificate, client_certificate_path
+Herhangi bir iç TLS sunucu sertifikasını kabul eder.
 
-PEM biçiminde istemci sertifika zinciri veya zincirin dosya yolu. EAP-TLS için zorunludur.
+#### eap_tls.certificate
 
-#### client_key, client_key_path
+İç TLS sunucu sertifikasını doğrulamak için PEM biçiminde güvenilen CA sertifikası satır dizisi.
 
-PEM biçiminde istemci özel anahtarı veya anahtarın dosya yolu. EAP-TLS için zorunludur.
+#### eap_tls.certificate_path
 
-### mppe
+İç TLS sunucu sertifikasını doğrulamak için PEM biçiminde güvenilen CA sertifikalarının yolu.
+
+#### eap_tls.client_certificate
+
+PEM biçiminde istemci sertifika zinciri satır dizisi.
+
+EAP-TLS için gereklidir.
+
+#### eap_tls.client_certificate_path
+
+PEM biçiminde istemci sertifika zinciri yolu.
+
+#### eap_tls.client_key
+
+PEM biçiminde istemci özel anahtarı satır dizisi.
+
+EAP-TLS için gereklidir.
+
+#### eap_tls.client_key_path
+
+PEM biçiminde istemci özel anahtarı yolu.
+
+#### mppe
 
 PPP görüşmesi sırasında Microsoft Noktadan Noktaya Şifreleme (MPPE) ister.
 
-### system
+#### system
 
 Sistem arayüzünü kullanır.
 
-Ayrıcalık gerektirir.
+Ayrıcalık gerektirir ve mevcut sistem arayüzleriyle çakışmamalıdır.
 
-### name
+Devre dışı bırakılırsa sing-box dahili ağ yığınını kullanır.
+
+#### name
 
 Sistem arayüzü için özel arayüz adı.
 
-### mtu
+Varsayılan olarak otomatik oluşturulan bir `sstp` arayüz adı kullanılır.
 
-Bayt cinsinden en büyük PPP yükü boyutu.
+#### mtu
 
-### on_demand
+Tünel MTU değeri.
+
+Varsayılan olarak `1500` kullanılır.
+
+#### on_demand
 
 Gerektiğinde uç nokta bağlantısının kesilmesine izin verir.
 
-## UDP NAT alanları [#udp-nat-fields]
+### UDP NAT alanları [#udp-nat-fields]
 
 Ayrıntılar için [UDP NAT alanları](/configuration/shared/udp-nat/) bölümüne bakın.
 
-## Dial alanları [#dial-fields]
+### Dial alanları [#dial-fields]
 
 Ayrıntılar için [Dial alanları](/configuration/shared/dial/) bölümüne bakın.

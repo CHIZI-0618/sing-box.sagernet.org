@@ -259,7 +259,7 @@ Oznake [dolaznih veza](/configuration/inbound/).
 
 4 ili 6.
 
-Nije ograničeno ako je prazno.
+Ako je prazno, nije ograničeno.
 
 #### auth_user
 
@@ -289,39 +289,39 @@ Podudara vrstu mreže.
 
 #### domain
 
-Podudara puni naziv domene.
+Podudaranje pune domene.
 
 #### domain_suffix
 
-Podudara sufiks domene.
+Podudaranje sufiksa domene.
 
 #### domain_keyword
 
-Podudara domenu pomoću ključne riječi.
+Podudaranje domene pomoću ključne riječi.
 
 #### domain_regex
 
-Podudara domenu pomoću regularnog izraza.
+Podudaranje domene pomoću regularnog izraza.
 
 #### geosite
 
 <Callout type="error" title="Zastarjelo u verziji sing-box 1.8.0">
 
-Geosite je zastario i bit će uklonjen u verziji sing-box 1.12.0; provjerite [Migracija](/migration/#migrate-geosite-to-rule-sets).
+Geosite je zastario i bit će uklonjen u verziji sing-box 1.12.0, pogledajte [Migracija](/migration/#migrate-geosite-to-rule-sets).
 
 </Callout>
 
-Podudara geosite.
+Podudaranje geosite.
 
 #### source_geoip
 
 <Callout type="error" title="Zastarjelo u verziji sing-box 1.8.0">
 
-GeoIP je zastario i bit će uklonjen u verziji sing-box 1.12.0; provjerite [Migracija](/migration/#migrate-geoip-to-rule-sets).
+GeoIP je zastario i bit će uklonjen u verziji sing-box 1.12.0, pogledajte [Migracija](/migration/#migrate-geoip-to-rule-sets).
 
 </Callout>
 
-Podudara izvorišni geoip.
+Podudaranje izvornog geoip.
 
 #### geoip
 
@@ -335,7 +335,7 @@ Podudara geoip.
 
 #### source_ip_cidr
 
-Podudara izvorišni IP CIDR.
+Podudaranje izvornog IP CIDR-a.
 
 #### ip_is_private
 
@@ -347,63 +347,63 @@ Podudara IP CIDR.
 
 #### source_ip_is_private
 
-Podudara nejavnu izvorišnu IP adresu.
+Podudaranje nejavne izvorne IP adrese.
 
 #### source_port
 
-Podudara izvorišni port.
+Podudaranje izvornog porta.
 
 #### source_port_range
 
-Podudara raspon izvorišnih portova.
+Podudaranje raspona izvornih portova.
 
 #### port
 
-Podudara port.
+Podudaranje porta.
 
 #### port_range
 
-Podudara raspon portova.
+Podudaranje raspona portova.
 
 #### process_name
 
 <Callout type="info">
 
-Podržano samo na sustavima Linux, Windows i macOS.
+Podržano samo na Linuxu, Windowsima i macOS-u.
 
 </Callout>
 
-Podudara naziv procesa.
+Podudaranje naziva procesa.
 
 #### process_path
 
 <Callout type="info">
 
-Podržano samo na sustavima Linux, Windows i macOS.
+Podržano samo na Linuxu, Windowsima i macOS-u.
 
 </Callout>
 
-Podudara putanju procesa.
+Podudaranje putanje procesa.
 
 #### process_path_regex
 
 <Callout type="info">
 
-Podržano samo na sustavima Linux, Windows i macOS.
+Podržano samo na Linuxu, Windowsima i macOS-u.
 
 </Callout>
 
-Podudara putanju procesa pomoću regularnog izraza.
+Podudaranje putanje procesa pomoću regularnog izraza.
 
 #### package_name
 
-Podudara naziv Android paketa.
+Podudaranje naziva Android paketa.
 
 #### package_name_regex
 
 <Callout type="info" title="Od verzije sing-box 1.14.0" />
 
-Podudara naziv Android paketa pomoću regularnog izraza.
+Podudaranje naziva Android paketa pomoću regularnog izraza.
 
 #### user
 
@@ -413,7 +413,7 @@ Podržano samo na Linuxu.
 
 </Callout>
 
-Podudara korisničko ime.
+Podudaranje korisničkog imena.
 
 #### user_id
 
@@ -423,21 +423,21 @@ Podržano samo na Linuxu.
 
 </Callout>
 
-Podudara ID korisnika.
+Podudaranje korisničkog ID-a.
 
 #### clash_mode
 
-Podudara način rada Clash.
+Podudaranje načina rada Clash.
 
 #### network_type
 
 <Callout type="info">
 
-Podržano samo u grafičkim klijentima na platformama Android i Apple.
+Podržano samo u grafičkim klijentima na Androidu i Appleovim platformama.
 
 </Callout>
 
-Podudara vrstu mreže.
+Podudaranje vrste mreže.
 
 Dostupne vrijednosti: `wifi`, `cellular`, `ethernet` i `other`.
 
@@ -445,44 +445,56 @@ Dostupne vrijednosti: `wifi`, `cellular`, `ethernet` i `other`.
 
 <Callout type="info">
 
-Podržano samo u grafičkim klijentima na platformama Android i Apple.
+Podržano samo u grafičkim klijentima na Androidu i Appleovim platformama.
 
 </Callout>
 
-Podudara ako se mreža smatra ograničenom (Metered na Androidu) ili skupom,
-kao što su mobilna mreža ili osobna pristupna točka (na platformama Apple).
+Podudara se ako se mreža smatra mrežom s ograničenim prometom (na Androidu) ili skupom,
+poput mobilne mreže ili osobne pristupne točke (na Appleovim platformama).
 
 #### network_is_constrained
 
 <Callout type="info">
 
-Podržano samo u grafičkim klijentima na platformama Apple.
+Podržano samo u grafičkim klijentima na Appleovim platformama.
 
 </Callout>
 
-Podudara ako je mreža u načinu male potrošnje podataka (Low Data Mode).
+Podudara se ako je mreža u načinu rada niske potrošnje podataka.
 
 #### interface_address
 
 <Callout type="info">
 
-Podržano samo na sustavima Linux, Windows i macOS.
+Podržano samo na Linuxu, Windowsima i macOS-u.
 
 </Callout>
 
-Podudara adresu sučelja.
+Podudaranje adrese sučelja.
 
 #### network_interface_address
 
 <Callout type="info">
 
-Podržano samo u grafičkim klijentima na platformama Android i Apple.
+Podržano samo u grafičkim klijentima na Androidu i Appleovim platformama.
 
 </Callout>
 
-Podudara adresu mrežnog sučelja (iste vrijednosti kao `network_type`).
+Podudaranje adrese mrežnog sučelja (iste vrijednosti kao `network_type`).
 
 #### default_interface_address
+
+<Callout type="info">
+
+Podržano samo na Linuxu, Windowsima i macOS-u.
+
+</Callout>
+
+Podudaranje adrese zadanog sučelja.
+
+#### gateway_mac_address
+
+<Callout type="info" title="Od verzije sing-box 1.15.0" />
 
 <Callout type="info">
 
@@ -490,23 +502,17 @@ Podržano samo na sustavima Linux, Windows i macOS.
 
 </Callout>
 
-Podudara adresu zadanog sučelja.
-
-#### gateway_mac_address
-
-<Callout type="info" title="Od verzije sing-box 1.15.0" />
-
 Podudara MAC adresu zadanog pristupnika.
 
 #### wifi_ssid
 
-Podudara Wi-Fi SSID.
+Podudaranje WiFi SSID-a.
 
 Pojedinosti potražite u [Stanje Wi-Fi mreže](/configuration/shared/wifi-state/).
 
 #### wifi_bssid
 
-Podudara Wi-Fi BSSID.
+Podudaranje WiFi BSSID-a.
 
 Pojedinosti potražite u [Stanje Wi-Fi mreže](/configuration/shared/wifi-state/).
 
@@ -532,35 +538,35 @@ Podudara preferirane rute navedenih odlaznih veza.
 
 <Callout type="info" title="Od verzije sing-box 1.15.0" />
 
-Podudara adrese poslužitelja navedenih DNS poslužitelja.
+Podudaranje adresa poslužitelja navedenih DNS poslužitelja.
 
-| Vrsta | Podudaranje |
-|---|---|
-| `local` | Podudara sistemske DNS poslužitelje |
-| `dhcp` | Podudara DNS poslužitelje iz DHCP-a |
-| `resolved` | Podudara DNS poslužitelje iz veza systemd-resolved |
-| `tailscale` | Podudara DNS razrješivače tailnet mreže |
-| `openvpn` | Podudara DNS poslužitelje koje je proslijedio VPN poslužitelj |
-| `openconnect` | Podudara DNS poslužitelje koje je proslijedio VPN poslužitelj |
-| `ikev2` | Podudara DNS poslužitelje koje je proslijedio VPN poslužitelj |
-| `sstp` | Podudara DNS poslužitelje dogovorene putem SSTP-a |
+| Vrsta         | Podudaranje                                   |
+|---------------|-----------------------------------------------|
+| `local`       | Podudara sustavske DNS poslužitelje           |
+| `dhcp`        | Podudara DNS poslužitelje iz DHCP-a           |
+| `resolved`    | Podudara DNS poslužitelje iz veza systemd-resolved |
+| `tailscale`   | Podudara DNS razrješivače tailneta            |
+| `openvpn`     | Podudara DNS poslužitelje koje šalje VPN poslužitelj |
+| `openconnect` | Podudara DNS poslužitelje koje šalje VPN poslužitelj |
+| `ikev2`       | Podudara DNS poslužitelje koje šalje VPN poslužitelj |
+| `sstp`        | Podudara DNS poslužitelje dogovorene putem SSTP-a |
 
 #### dns_search_domain
 
 <Callout type="info" title="Od verzije sing-box 1.15.0" />
 
-Podudara domene pretraživanja navedenih DNS poslužitelja.
+Podudaranje domena pretraživanja navedenih DNS poslužitelja.
 
-| Vrsta | Podudaranje |
-|---|---|
-| `local` | Podudara sistemske domene pretraživanja |
-| `dhcp` | Podudara domene pretraživanja iz DHCP-a |
-| `resolved` | Podudara domene pretraživanja iz veza systemd-resolved |
-| `tailscale` | Podudara domene pretraživanja tailnet mreže |
-| `openvpn` | Podudara domene pretraživanja koje je proslijedio VPN poslužitelj |
-| `openconnect` | Podudara domene pretraživanja koje je proslijedio VPN poslužitelj |
-| `ikev2` | Podudara domene podijeljenog DNS-a koje je proslijedio VPN poslužitelj |
-| `sstp` | Podudara domene pretraživanja koje oglašava VPN poslužitelj |
+| Vrsta         | Podudaranje                                      |
+|---------------|--------------------------------------------------|
+| `local`       | Podudara sustavske domene pretraživanja          |
+| `dhcp`        | Podudara domene pretraživanja iz DHCP-a          |
+| `resolved`    | Podudara domene pretraživanja iz veza systemd-resolved |
+| `tailscale`   | Podudara domene pretraživanja tailneta           |
+| `openvpn`     | Podudara domene pretraživanja koje šalje VPN poslužitelj |
+| `openconnect` | Podudara domene pretraživanja koje šalje VPN poslužitelj |
+| `ikev2`       | Podudara split DNS domene koje šalje VPN poslužitelj |
+| `sstp`        | Podudara domene pretraživanja koje oglašava VPN poslužitelj |
 
 #### source_mac_address
 
@@ -568,11 +574,11 @@ Podudara domene pretraživanja navedenih DNS poslužitelja.
 
 <Callout type="info">
 
-Podržano samo na sustavima Linux, macOS ili u grafičkim klijentima na Androidu i macOS-u. Za postavljanje pogledajte [Razrješavanje susjeda](/configuration/shared/neighbor/).
+Podržano samo na Linuxu, macOS-u ili u grafičkim klijentima na Androidu i macOS-u. Za postavljanje pogledajte [Razrješavanje susjeda](/configuration/shared/neighbor/).
 
 </Callout>
 
-Podudara MAC adresu izvorišnog uređaja.
+Podudaranje MAC adrese izvornog uređaja.
 
 #### source_hostname
 
@@ -580,15 +586,15 @@ Podudara MAC adresu izvorišnog uređaja.
 
 <Callout type="info">
 
-Podržano samo na sustavima Linux, macOS ili u grafičkim klijentima na Androidu i macOS-u. Za postavljanje pogledajte [Razrješavanje susjeda](/configuration/shared/neighbor/).
+Podržano samo na Linuxu, macOS-u ili u grafičkim klijentima na Androidu i macOS-u. Za postavljanje pogledajte [Razrješavanje susjeda](/configuration/shared/neighbor/).
 
 </Callout>
 
-Podudara naziv glavnog računala izvorišnog uređaja iz DHCP zakupa.
+Podudaranje naziva hosta izvornog uređaja iz DHCP zakupa.
 
 #### rule_set
 
-Podudara [skup pravila](/configuration/route/#rule_set).
+Podudaranje [skupa pravila](/configuration/route/#rule_set).
 
 #### rule_set_ipcidr_match_source
 
@@ -606,7 +612,7 @@ Uzrokuje da `ip_cidr` u skupovima pravila podudara izvorišnu IP adresu.
 
 #### invert
 
-Invertira rezultat podudaranja.
+Obrće rezultat podudaranja.
 
 #### action
 

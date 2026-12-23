@@ -8,6 +8,7 @@ title: Список изменений
 * Добавлены параметры пользовательского DERP и отдельных дайлеров для конечной точки Tailscale **2**
 * Добавлена авторизация маршрутов для отдельных пользователей на сервере MASQUE **3**
 * Добавлена поддержка аутентификации F5 SAML для OpenConnect **4**
+* Обновлены параметры клиента MASQUE и Tailcat **5**
 * Исправления и улучшения
 
 **1**:
@@ -29,6 +30,12 @@ title: Список изменений
 **4**:
 
 Конечная точка [Клиент OpenConnect](/configuration/endpoint/openconnect/#external_auth_disabled) теперь поддерживает аутентификацию SAML для VPN-серверов F5 через графические клиенты sing-box и `sing-box api`.
+
+**5**:
+
+Параметр `capsule_include_context_id` в конечной точке [Клиент MASQUE](/configuration/endpoint/masque-client/) заменен на [`disable_capsule_context_id`](/configuration/endpoint/masque-client/#disable_capsule_context_id).
+
+Параметр `derp_servers` в [Tailcat](/configuration/inbound/tailcat/#derp_servers) теперь использует `server`, `server_port` и `tls` вместо `host`, `derp_port` и `cert_name`. Параметры `ipv4` и `ipv6` удалены.
 
 #### 1.14.11
 

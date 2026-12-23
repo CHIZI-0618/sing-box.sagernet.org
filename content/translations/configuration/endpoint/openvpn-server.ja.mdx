@@ -10,7 +10,7 @@ title: OpenVPNサーバ
 
 </Callout>
 
-## 構造
+### 構造
 
 ```json
 {
@@ -106,17 +106,17 @@ title: OpenVPNサーバ
 
 <Callout type="info">
 
-内容が1項目のみの場合、JSON配列の[]は省略できます
+内容が1項目のみの場合は、JSON配列の[]を省略できます。
 
 </Callout>
 
-## リッスンフィールド
+### リッスンフィールド
 
 詳細は[リッスンフィールド](/configuration/shared/listen/)を参照してください。`udp_timeout`は後述の[UDP NATフィールド](#udp-natフィールド)に含まれます。
 
-## フィールド
+### フィールド
 
-### system
+#### system
 
 システムインターフェイスを使用します。
 
@@ -124,19 +124,19 @@ title: OpenVPNサーバ
 
 無効の場合、sing-boxは内部ネットワークスタックを使用します。
 
-### name
+#### name
 
 システムインターフェイスのカスタムインターフェイス名。
 
 デフォルトでは、自動生成された`ovpn`インターフェイス名が使用されます。
 
-### mtu
+#### mtu
 
 OpenVPNインターフェイスのMTU。
 
 デフォルトでは`1500`が使用されます。
 
-### mode
+#### mode
 
 OpenVPNのセッションモード。`tls`または`static_key`のいずれかです。
 
@@ -144,7 +144,7 @@ OpenVPNのセッションモード。`tls`または`static_key`のいずれか�
 
 `static_key`は、TLS制御チャネルも前方秘匿性もなしに、1つのピアのみを処理します。
 
-### network
+#### network
 
 OpenVPNのトランスポートネットワーク。`udp`または`tcp`のいずれかです。
 
@@ -152,19 +152,19 @@ OpenVPNのトランスポートネットワーク。`udp`または`tcp`のいず
 
 1つのエンドポイントで処理できるトランスポートネットワークは1つだけです。TCPとUDPの両方を処理するには、別々の`address`サブネットを持つ2つのエンドポイントを設定してください。
 
-### remote
+#### remote
 
 UDPの`static_key`サーバ用の、固定のリモートピアアドレス。
 
 UDPの`static_key`モードでは、`remote_port`とともに必須です。
 
-### remote_port
+#### remote_port
 
 UDPの`static_key`サーバ用の、固定のリモートピアポート。
 
 UDPの`static_key`モードでは、`remote`とともに必須です。
 
-### max_clients
+#### max_clients
 
 確立済みおよび保留中のTLSクライアントセッションの最大数。
 
@@ -172,7 +172,7 @@ UDPの`static_key`モードでは、`remote`とともに必須です。
 
 `static_key`モードでは`0`または`1`である必要があります。
 
-### address
+#### address
 
 **必須**
 
@@ -186,25 +186,25 @@ IPv4プレフィックスとIPv6プレフィックスはそれぞれ最大1つ�
 
 `static_key`モードでは、これらはアドレスプールではなく、ローカルのトンネルプレフィックスになります。
 
-### peer_address
+#### peer_address
 
 IPv4トンネルのピアアドレス。
 
 `static_key`モードでIPv4の`address`を設定した場合は必須です。
 
-### peer_address_ipv6
+#### peer_address_ipv6
 
 IPv6トンネルのピアアドレス。
 
 `static_key`モードでIPv6の`address`を設定した場合は必須です。
 
-### topology
+#### topology
 
 クライアントにプッシュするOpenVPNトポロジ。`subnet`、`p2p`、`net30`のいずれかです。
 
 TLSモードではデフォルトで`subnet`が使用されます。`static_key`モードではデフォルトで`p2p`が使用されます。
 
-### duplicate_cn
+#### duplicate_cn
 
 認証済みの証明書のコモンネームまたはユーザ名が同じクライアントが、複数同時にアクティブになることを許可します。
 
@@ -214,7 +214,7 @@ TLSモードではデフォルトで`subnet`が使用されます。`static_key`
 
 TLSモードでのみ使用できます。
 
-### users
+#### users
 
 OpenVPNのユーザ名/パスワードのユーザのリスト。
 
@@ -222,21 +222,21 @@ OpenVPNのユーザ名/パスワードのユーザのリスト。
 
 TLSモードでのみ使用できます。
 
-### users.username
+#### users.username
 
 ユーザ名。
 
-### users.password
+#### users.password
 
 パスワード。
 
-### users.address
+#### users.address
 
 <Callout type="info" title="sing-box 1.15.0以降" />
 
-このユーザー用に予約する [address](#address) 内の IP プレフィックスのリスト。
+このユーザ用に予約する[address](#address)内のIPプレフィックスのリスト。
 
-### static_key
+#### static_key
 
 OpenVPN静的鍵の内容。
 
@@ -244,7 +244,7 @@ OpenVPN静的鍵の内容。
 
 `static_key_path`とは同時に指定できません。
 
-### static_key_path
+#### static_key_path
 
 OpenVPN静的鍵のパス。
 
@@ -252,7 +252,7 @@ OpenVPN静的鍵のパス。
 
 `static_key`とは同時に指定できません。
 
-### key_direction
+#### key_direction
 
 静的鍵の方向。`server`または`client`のいずれかです。
 
@@ -260,13 +260,13 @@ OpenVPN静的鍵のパス。
 
 `static_key`モードでのみ使用できます。
 
-### tls
+#### tls
 
 TLSモードでは必須です。
 
 OpenVPN制御チャネルのTLS設定。
 
-### tls.certificate
+#### tls.certificate
 
 TLSサーバ証明書の内容。
 
@@ -274,7 +274,7 @@ TLSサーバ証明書の内容。
 
 `tls.certificate_path`とは同時に指定できません。
 
-### tls.certificate_path
+#### tls.certificate_path
 
 TLSサーバ証明書のパス。
 
@@ -282,7 +282,7 @@ TLSサーバ証明書のパス。
 
 `tls.certificate`とは同時に指定できません。
 
-### tls.key
+#### tls.key
 
 TLSサーバ秘密鍵の内容。
 
@@ -290,7 +290,7 @@ TLSサーバ秘密鍵の内容。
 
 `tls.key_path`とは同時に指定できません。
 
-### tls.key_path
+#### tls.key_path
 
 TLSサーバ秘密鍵のパス。
 
@@ -298,7 +298,7 @@ TLSサーバ秘密鍵のパス。
 
 `tls.key`とは同時に指定できません。
 
-### tls.client_certificate
+#### tls.client_certificate
 
 クライアント証明書の検証に使用するTLS CA証明書の内容。
 
@@ -306,7 +306,7 @@ TLSサーバ秘密鍵のパス。
 
 `tls.client_certificate_path`とは同時に指定できません。
 
-### tls.client_certificate_path
+#### tls.client_certificate_path
 
 クライアント証明書の検証に使用するTLS CA証明書のパス。
 
@@ -314,7 +314,7 @@ TLSサーバ秘密鍵のパス。
 
 `tls.client_certificate`とは同時に指定できません。
 
-### tls.verify_client_certificate
+#### tls.verify_client_certificate
 
 OpenVPNクライアント証明書のポリシー。`require`、`optional`、`none`のいずれかです。
 
@@ -324,37 +324,37 @@ OpenVPNクライアント証明書のポリシー。`require`、`optional`、`no
 
 `none`に設定した場合、クライアント証明書は要求されません。
 
-### tls.client_name
+#### tls.client_name
 
 想定するクライアント証明書の名前。空の場合は無効です。
 
-### tls.client_name_type
+#### tls.client_name_type
 
 `tls.client_name`と照合する証明書のフィールド。`subject`、`name`、`name-prefix`のいずれかです。
 
 `tls.client_name`を設定した場合、デフォルトでは`name`が使用されます。
 
-### tls.peer_fingerprint
+#### tls.peer_fingerprint
 
 許可するクライアントのリーフ証明書のSHA-256フィンガープリント。クライアントCAなしで、フィンガープリントのみによる検証を使用できます。
 
-### tls.crl_path
+#### tls.crl_path
 
 失効したクライアント証明書を拒否するために使用する、証明書失効リストのパス。
 
-### tls.remote_certificate_ku
+#### tls.remote_certificate_ku
 
 クライアント証明書に要求する、OpenVPNの`remote-cert-ku`形式の鍵用途（Key Usage）のマスク。
 
-### tls.remote_certificate_eku
+#### tls.remote_certificate_eku
 
 クライアント証明書に要求する拡張鍵用途（Extended Key Usage）。明示的に設定した`tls.remote_certificate_tls`とは同時に指定できません。
 
-### tls.remote_certificate_tls
+#### tls.remote_certificate_tls
 
 クライアント証明書の用途チェック。`server`、`client`、`none`のいずれかです。デフォルトでは`client`が使用されます。
 
-### tls.certificate_profile
+#### tls.certificate_profile
 
 証明書プロファイル。`insecure`、`legacy`、`preferred`、`suiteb`のいずれかです。
 
@@ -364,25 +364,25 @@ OpenVPNクライアント証明書のポリシー。`require`、`optional`、`no
 
 `suiteb`を選択した場合、`tls.cipher`が空であればTLS 1.2の暗号スイートリストはデフォルトでSuite BのECDHE-ECDSA AES-GCMスイートになり、`tls.groups`が空であればTLSグループはデフォルトで`secp256r1`と`secp384r1`になります。
 
-### tls.ns_certificate_type
+#### tls.ns_certificate_type
 
 非推奨のNetscape証明書タイプのチェック。`server`または`client`のいずれかです。
 
-### tls.version_min
+#### tls.version_min
 
 TLSの最小バージョン。デフォルトでは`1.2`が使用されます。
 
-### tls.version_max
+#### tls.version_max
 
 TLSの最大バージョン。デフォルトでは、サポートされている最大のバージョンが使用されます。
 
-### tls.cipher
+#### tls.cipher
 
 TLS 1.2以前で許可する、コロン区切りのOpenSSLまたはIANA暗号スイート名。例: `ECDHE-ECDSA-AES256-GCM-SHA384`、`TLS-ECDHE-ECDSA-WITH-AES-256-GCM-SHA384`。リストの順序は無視されます。
 
 空の場合は、デフォルトのTLS暗号スイートが使用されます。
 
-### tls.groups
+#### tls.groups
 
 コロン区切りのTLS鍵交換グループ。リストの順序は無視されます。
 
@@ -390,7 +390,7 @@ TLS 1.2以前で許可する、コロン区切りのOpenSSLまたはIANA暗号�
 
 空の場合は、デフォルトのTLSグループが使用されます。
 
-### tls.control_wrap
+#### tls.control_wrap
 
 OpenVPN制御チャネルのラッピング。
 
@@ -398,7 +398,7 @@ OpenVPNの`tls-auth`、`tls-crypt`、`tls-crypt-v2`に相当します。
 
 デフォルトでは無効です。
 
-### tls.control_wrap.type
+#### tls.control_wrap.type
 
 **必須**
 
@@ -406,7 +406,7 @@ OpenVPNの`tls-auth`、`tls-crypt`、`tls-crypt-v2`に相当します。
 
 `tls_crypt_v2`の場合、鍵はサーバ鍵です。
 
-### tls.control_wrap.key
+#### tls.control_wrap.key
 
 制御チャネルのラッピング鍵の内容。
 
@@ -414,7 +414,7 @@ OpenVPNの`tls-auth`、`tls-crypt`、`tls-crypt-v2`に相当します。
 
 `tls.control_wrap.key_path`とは同時に指定できません。
 
-### tls.control_wrap.key_path
+#### tls.control_wrap.key_path
 
 制御チャネルのラッピング鍵のパス。
 
@@ -422,7 +422,7 @@ OpenVPNの`tls-auth`、`tls-crypt`、`tls-crypt-v2`に相当します。
 
 `tls.control_wrap.key`とは同時に指定できません。
 
-### tls.control_wrap.direction
+#### tls.control_wrap.direction
 
 OpenVPNの`tls-auth`の鍵の方向。`server`または`client`のいずれかです。
 
@@ -432,7 +432,7 @@ OpenVPNの`tls-auth`の鍵の方向。`server`または`client`のいずれか�
 
 空の場合、鍵は双方向で使用されます。これは両方のピアで`key-direction`を省略した場合と同じです。
 
-### tls.control_wrap.force_cookie
+#### tls.control_wrap.force_cookie
 
 UDP経由の`tls-crypt-v2`クライアントに、ステートレスなセッションCookieのサポートを要求します。
 
@@ -440,7 +440,7 @@ UDP経由の`tls-crypt-v2`クライアントに、ステートレスなセッシ
 
 デフォルトでは無効です。
 
-### cipher
+#### cipher
 
 `static_key`モードで使用するデータチャネルの暗号方式。
 
@@ -448,7 +448,7 @@ UDP経由の`tls-crypt-v2`クライアントに、ステートレスなセッシ
 
 `static_key`モードでのみ使用できます。
 
-### data_ciphers
+#### data_ciphers
 
 許可するOpenVPNデータチャネルの暗号方式。
 
@@ -458,7 +458,7 @@ AES-GCMファミリーには`AES-192-GCM`が含まれます。引き続きサポ
 
 TLSモードでのみ使用できます。
 
-### data_ciphers_fallback
+#### data_ciphers_fallback
 
 暗号方式のネゴシエーションをサポートしないレガシークライアント向けの、OpenVPNデータチャネルの暗号方式。
 
@@ -468,69 +468,69 @@ OpenVPNの`data-ciphers-fallback`に相当します。
 
 TLSモードでのみ使用できます。
 
-### auth
+#### auth
 
 OpenVPNデータチャネルの認証ダイジェスト。
 
 デフォルトでは`SHA1`が使用されます。非AEADのデータ暗号方式と`tls_auth`にのみ適用されます。
 
-### mss_fix
+#### mss_fix
 
 TCPのMSSをクランプするために使用する、カプセル化後のパケットの最大サイズ。アップストリームのデフォルトの計算では、デフォルトのMTUで`1492`が使用されます。
 
-### mss_fix_disabled
+#### mss_fix_disabled
 
 デフォルトのクランプを含め、MSSクランプを無効にします。
 
-### mss_fix_mode
+#### mss_fix_mode
 
 明示的な`mss_fix`に対する計算モード。`mtu`または`fixed`のいずれかです。`mss_fix`が必要です。
 
-### replay_window
+#### replay_window
 
 UDPデータチャネルのリプレイウインドウのサイズ。デフォルトでは`64`が使用されます。
 
-### replay_window_time
+#### replay_window_time
 
 UDPのリプレイウインドウの期間。デフォルトでは`15s`が使用されます。値は秒単位の整数である必要があります。
 
-### push
+#### push
 
 クライアントにプッシュするオプション。
 
-### push.routes
+#### push.routes
 
 クライアントにプッシュするルート。
 
 IPv4とIPv6のプレフィックスを混在させることができます。
 
-### push.dns
+#### push.dns
 
 クライアントにプッシュするDNSサーバのアドレス。
 
 レガシーな`dhcp-option DNS`/`DNS6`を使用します。互換性のあるクライアントでは、プッシュされた新しい形式のDNSサーバグループがこれらのアドレスより優先されます。
 
-### push.dns_servers
+#### push.dns_servers
 
 プッシュする新しい形式のOpenVPN DNSサーバグループ。各エントリには`priority`、`addresses`と、省略可能な`resolve_domains`、`dnssec`、`transport`、`sni`が含まれます。
 
 アドレスにはIPアドレスまたは`IP:port`を指定できます（IPv6のポートは`[IPv6]:port`を使用します）。`transport`は`plain`、`dot`、`doh`のいずれか、`dnssec`は`yes`、`optional`、`no`のいずれかです。OpenVPNクライアントは、優先度の数値が最も小さいグループのみを適用します。
 
-### push.search_domains
+#### push.search_domains
 
 プッシュする新しい形式のOpenVPN検索ドメイン。
 
-### push.dhcp_options
+#### push.dhcp_options
 
 プッシュする追加のレガシーな`dhcp-option`値（`dhcp-option`プレフィックスは不要）。
 
-### push.redirect_gateway
+#### push.redirect_gateway
 
 クライアントに`redirect-gateway`をプッシュします。これにより、`push.redirect_gateway_flags`に従ってクライアントのトラフィックがVPN経由でルーティングされます。
 
 `push.redirect_gateway_flags`が空の場合、デフォルトでは`def1`が使用されます。
 
-### push.redirect_gateway_flags
+#### push.redirect_gateway_flags
 
 クライアントにプッシュするOpenVPNの`redirect-gateway`フラグ。
 
@@ -538,11 +538,11 @@ IPv4とIPv6のプレフィックスを混在させることができます。
 
 デフォルトでは`def1`が使用されます。
 
-### push.block_outside_dns
+#### push.block_outside_dns
 
 クライアントに`block-outside-dns`をプッシュします。これにより、WindowsクライアントでVPN外へのDNSクエリがブロックされます。
 
-### push.ping_interval
+#### push.ping_interval
 
 クライアントにプッシュするOpenVPNの`ping`間隔。
 
@@ -552,7 +552,7 @@ IPv4とIPv6のプレフィックスを混在させることができます。
 
 デフォルトでは無効です。
 
-### push.ping_restart
+#### push.ping_restart
 
 クライアントにプッシュするOpenVPNの`ping-restart`タイムアウト。
 
@@ -562,7 +562,7 @@ IPv4とIPv6のプレフィックスを混在させることができます。
 
 デフォルトでは無効です。
 
-### ping_interval
+#### ping_interval
 
 クライアントにパケットが送信されていない場合に、サーバがデータチャネルのpingを送信するまでの間隔。
 
@@ -572,7 +572,7 @@ IPv4とIPv6のプレフィックスを混在させることができます。
 
 デフォルトでは無効です。
 
-### ping_restart
+#### ping_restart
 
 パケットを受信しない状態がこの時間続くと、サーバはクライアントセッションを閉じます。
 
@@ -582,7 +582,7 @@ IPv4とIPv6のプレフィックスを混在させることができます。
 
 デフォルトでは無効です。
 
-### renegotiate_interval
+#### renegotiate_interval
 
 OpenVPNのTLS再ネゴシエーションの間隔。
 
@@ -590,25 +590,25 @@ OpenVPNのTLS再ネゴシエーションの間隔。
 
 TLSモードでのみ使用できます。
 
-### renegotiate_disabled
+#### renegotiate_disabled
 
 デフォルトの間隔を含め、時間ベースのTLS再ネゴシエーションを無効にします。
 
 TLSモードでのみ使用できます。
 
-### renegotiate_bytes
+#### renegotiate_bytes
 
 このバイト数を超えるとデータチャネルの鍵を再ネゴシエーションします。`0`の場合は、暗号方式に応じたOpenVPNのデフォルトが使用されます。
 
 TLSモードでのみ使用できます。
 
-### renegotiate_packets
+#### renegotiate_packets
 
 このパケット数を超えるとデータチャネルの鍵を再ネゴシエーションします。`0`の場合は、暗号方式に応じたOpenVPNのデフォルトが使用されます。
 
 TLSモードでのみ使用できます。
 
-### handshake_window
+#### handshake_window
 
 初回のTLSハンドシェイクおよび各TLS再ネゴシエーションに許可される最大時間。
 
@@ -616,7 +616,7 @@ TLSモードでのみ使用できます。
 
 TLSモードでのみ使用できます。
 
-## UDP NATフィールド
+### UDP NATフィールド
 
 これらのフィールドは、OpenVPNインターフェイスを通過するトラフィックのUDPセッションを設定します。
 

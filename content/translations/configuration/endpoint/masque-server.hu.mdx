@@ -6,7 +6,7 @@ title: MASQUE-kiszolgáló
 
 A `masque-server` végpont egy HTTP feletti IP-proxyzás ([RFC 9484](https://datatracker.ietf.org/doc/html/rfc9484), CONNECT-IP) kiszolgáló.
 
-## Szerkezet [#structure]
+### Szerkezet [#structure]
 
 ```json
 {
@@ -39,17 +39,17 @@ A `masque-server` végpont egy HTTP feletti IP-proxyzás ([RFC 9484](https://dat
 
 <Callout type="info">
 
-Ha a tartalom csak egy elemből áll, a JSON-tömb [] jelölés elhagyható
+A JSON-tömb [] jelölése elhagyható, ha a tartalom csak egyetlen elemből áll.
 
 </Callout>
 
-## Listen-mezők [#listen-fields]
+### Listen-mezők [#listen-fields]
 
 Részletekért lásd: [Listen-mezők](/configuration/shared/listen/). Az `udp_timeout` az alábbi [UDP NAT-mezők](#udp-nat-fields) része.
 
-## Mezők [#fields]
+### Mezők [#fields]
 
-### version
+#### version
 
 A kiszolgált HTTP-verziók listája.
 
@@ -59,17 +59,17 @@ Alapértelmezés szerint minden verzió használatban van.
 
 A `3` verzióhoz TLS szükséges.
 
-### users
+#### users
 
 HTTP-felhasználók, az `Authorization` fejléc alapján ellenőrizve.
 
 Ha üres, nincs szükség hitelesítésre.
 
-### users.address
+#### users.address
 
 A felhasználónak fenntartott, [address](#address) tartományba eső IP-előtagok listája.
 
-### users.allowed_routes
+#### users.allowed_routes
 
 Azoknak az IP-előtagoknak a listája, amelyeket a felhasználó meghirdethet a kiszolgálónak.
 
@@ -77,68 +77,66 @@ A meghirdetett útvonalak ezekre az előtagokra korlátozódnak, az alagúthál�
 
 Alapértelmezés szerint a kiszolgáló nem fogad el meghirdetett útvonalakat.
 
-Az előtagok nem eshetnek az [address](#address) tartományába, és nem lehetnek átfedésben más felhasználók előtagjaival.
-
-### tls
+#### tls
 
 TLS-konfiguráció, lásd: [TLS](/configuration/shared/tls/#inbound).
 
 Az IP-proxyzást TLS vagy QUIC felett kell üzemeltetni. Csak akkor hagyja letiltva, ha a kiszolgáló egy, a TLS-t lezáró HTTP-közvetítő mögött van.
 
-### path
+#### path
 
 Az IP-proxyzási erőforrás URI-sablon elérési útja; tartalmazhatja a `target` és `ipproto` változókat.
 
 Alapértelmezés szerint `/.well-known/masque/ip/{target}/{ipproto}/`.
 
-### address
+#### address
 
 **Kötelező**
 
 Az alagúthálózat IP-előtagjainak listája, IP-verziónként legfeljebb egy.
 
-Az előtag címét maga a kiszolgáló használja, az előtag többi címe a klienseknek kerül kiosztásra.
+Az előtag címét maga a szerver használja, az előtag többi címét pedig a kliensek kapják meg.
 
-### advertise_routes
+#### advertise_routes
 
-A klienseknek az alagúthálózaton felül meghirdetendő IP-előtagok listája.
+Az alagúthálózaton felül a klienseknek meghirdetendő IP-előtagok listája.
 
-A kliensek más célokra irányuló forgalma elutasításra kerül.
+A kliensektől más célállomások felé érkező forgalom elutasításra kerül.
 
 Alapértelmezés szerint minden cím meghirdetésre kerül.
 
-### system
+#### system
 
 Rendszerinterfész használata.
 
-Jogosultságot igényel, és nem ütközhet meglévő rendszerinterfészekkel.
+Rendszergazdai jogosultságot igényel, és nem ütközhet meglévő rendszerinterfészekkel.
 
 Ha le van tiltva, a sing-box a belső hálózati vermet használja.
 
-### name
+#### name
 
-A rendszerinterfész egyéni neve.
+Egyéni interfésznév a rendszerinterfészhez.
 
 Alapértelmezés szerint egy automatikusan generált `masque` interfésznév lesz használva.
 
-### mtu
+#### mtu
 
-Az alagút MTU-ja.
+Alagút MTU értéke.
 
 Alapértelmezés szerint `1280`.
 
-## HTTP2-mezők [#http2-fields]
+### HTTP2-mezők [#http2-fields]
 
 Ha a `version` tartalmazza a `2` értéket.
 
 Részletekért lásd: [HTTP2-mezők](/configuration/shared/http2/).
 
-## QUIC-mezők [#quic-fields]
+### QUIC-mezők [#quic-fields]
 
 Ha a `version` tartalmazza a `3` értéket (alapértelmezett), a [HTTP2-mezők](#http2-fields) helyett a QUIC-mezők érvényesek.
 
 Részletekért lásd: [QUIC-mezők](/configuration/shared/quic/).
 
-## UDP NAT-mezők [#udp-nat-fields]
+### UDP NAT-mezők [#udp-nat-fields]
 
 Részletekért lásd: [UDP NAT-mezők](/configuration/shared/udp-nat/).

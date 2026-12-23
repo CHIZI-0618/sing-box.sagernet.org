@@ -6,7 +6,7 @@ title: عميل SSTP
 
 نقطة النهاية `sstp-client` هي عميل [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/).
 
-## الهيكل [#structure]
+### الهيكل [#structure]
 
 ```json
 {
@@ -44,37 +44,45 @@ title: عميل SSTP
 }
 ```
 
-## الحقول [#fields]
+### الحقول [#fields]
 
-### server
+#### server
 
 **مطلوب**
 
-عنوان خادم SSTP.
+عنوان الخادم.
 
-### server_port
+#### server_port
 
-منفذ خادم SSTP.
+منفذ الخادم.
 
-### host
+يُستخدم `443` افتراضيًا.
+
+#### host
 
 ترويسة HTTP `Host`.
 
-### tls
+#### tls
 
 **مطلوب**
 
 إعدادات TLS، راجع [TLS](/configuration/shared/tls/#outbound).
 
-### username, password
+#### username
 
-بيانات الاعتماد لمصادقة PPP المستندة إلى كلمة المرور. يمكن أن يتضمن اسم المستخدم نطاق Windows.
+اسم المستخدم لمصادقة PPP المستندة إلى كلمة المرور.
 
-### identity
+يمكن أن يتضمن نطاق Windows.
+
+#### password
+
+كلمة المرور لمصادقة PPP المستندة إلى كلمة المرور.
+
+#### identity
 
 هوية EAP الخارجية.
 
-### auth_methods
+#### auth_methods
 
 طرق مصادقة PPP بترتيب الأفضلية.
 
@@ -89,52 +97,80 @@ title: عميل SSTP
 | `eap-tls` | EAP-TLS |
 | `peap` | PEAPv0 مع EAP-MSCHAPv2 أو EAP-TLS |
 
-### eap_tls
+#### eap_tls
 
 إعدادات TLS لـ EAP-TLS و PEAP.
 
-#### server_name, insecure
+#### eap_tls.server_name
 
-اسم الخادم وإعدادات التحقق من الشهادة لاتصال TLS الداخلي، راجع [TLS](/configuration/shared/tls/#outbound).
+اسم الخادم للتحقق من شهادة خادم TLS الداخلية.
 
-#### certificate, certificate_path
+يُستخدم اسم الخادم المحدد في `tls` افتراضيًا.
 
-شهادات CA الموثوقة بتنسيق PEM أو مسارات ملفات PEM.
+#### eap_tls.insecure
 
-#### client_certificate, client_certificate_path
+يقبل أي شهادة خادم TLS داخلية.
 
-سلسلة شهادات العميل بتنسيق PEM أو مسار السلسلة. مطلوبة لـ EAP-TLS.
+#### eap_tls.certificate
 
-#### client_key, client_key_path
+مصفوفة أسطر لشهادات CA الموثوقة للتحقق من شهادة خادم TLS الداخلية، بتنسيق PEM.
 
-المفتاح الخاص للعميل بتنسيق PEM أو مسار المفتاح. مطلوب لـ EAP-TLS.
+#### eap_tls.certificate_path
 
-### mppe
+المسار إلى شهادات CA الموثوقة للتحقق من شهادة خادم TLS الداخلية، بتنسيق PEM.
+
+#### eap_tls.client_certificate
+
+مصفوفة أسطر لسلسلة شهادة العميل، بتنسيق PEM.
+
+مطلوب لـ EAP-TLS.
+
+#### eap_tls.client_certificate_path
+
+المسار إلى سلسلة شهادة العميل، بتنسيق PEM.
+
+#### eap_tls.client_key
+
+مصفوفة أسطر للمفتاح الخاص للعميل، بتنسيق PEM.
+
+مطلوب لـ EAP-TLS.
+
+#### eap_tls.client_key_path
+
+المسار إلى المفتاح الخاص للعميل، بتنسيق PEM.
+
+#### mppe
 
 طلب تشفير Microsoft Point-to-Point Encryption (MPPE) أثناء تفاوض PPP.
 
-### system
+#### system
 
 استخدام واجهة النظام.
 
-يتطلب صلاحيات مرتفعة.
+يتطلب صلاحيات مرتفعة ولا يمكن أن يتعارض مع واجهات النظام الموجودة.
 
-### name
+إذا كان معطّلًا، يستخدم sing-box مكدس الشبكة الداخلي.
+
+#### name
 
 اسم واجهة مخصص لواجهة النظام.
 
-### mtu
+يُستخدم اسم واجهة `sstp` مُولَّد تلقائيًا افتراضيًا.
 
-الحد الأقصى لحجم حمولة PPP بالبايت.
+#### mtu
 
-### on_demand
+قيمة MTU للنفق.
+
+يُستخدم `1500` افتراضيًا.
+
+#### on_demand
 
 السماح بفصل نقطة النهاية (endpoint) عند الضرورة.
 
-## حقول UDP NAT [#udp-nat-fields]
+### حقول UDP NAT [#udp-nat-fields]
 
 راجع [حقول UDP NAT](/configuration/shared/udp-nat/) للتفاصيل.
 
-## حقول الاتصال [#dial-fields]
+### حقول الاتصال [#dial-fields]
 
 راجع [حقول الاتصال](/configuration/shared/dial/) للتفاصيل.

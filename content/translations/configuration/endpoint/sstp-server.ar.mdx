@@ -6,7 +6,7 @@ title: خادم SSTP
 
 نقطة النهاية `sstp-server` هي خادم [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/).
 
-## الهيكل [#structure]
+### الهيكل [#structure]
 
 ```json
 {
@@ -46,15 +46,15 @@ title: خادم SSTP
 }
 ```
 
-## حقول الاستماع [#listen-fields]
+### حقول الاستماع [#listen-fields]
 
 راجع [حقول الاستماع](/configuration/shared/listen/) للتفاصيل.
 
 `listen_port` هو منفذ TCP لـ SSTP، والقيمة الافتراضية هي `443`.
 
-## الحقول [#fields]
+### الحقول [#fields]
 
-### tls
+#### tls
 
 **مطلوب**
 
@@ -62,68 +62,82 @@ title: خادم SSTP
 
 يستخدم EAP-TLS و PEAP شهادة الخادم نفسها التي يستخدمها SSTP.
 
-### address
+#### address
 
 **مطلوب**
 
-عناوين النفق مع أطوال البادئات. يستخدم الخادم كل عنوان محدد ويعيّن عناوين العملاء من بقية البادئة.
+قائمة بادئات IP لشبكة النفق.
 
-### users
+يستخدم الخادم نفسه عنوان البادئة، وتُعيَّن العناوين الأخرى داخل البادئة للعملاء.
+
+#### users
 
 أسماء المستخدمين وكلمات المرور لمصادقة PPP. يتوفر اسم المستخدم الذي تمت مصادقته لقاعدة التوجيه [auth_user](/configuration/route/rule/#auth_user).
 
-### users.address
+#### users.address
 
-قائمة بادئات IP ضمن [address](#address) محجوزة للمستخدم.
+قائمة ببادئات IP ضمن [address](#address) المحجوزة للمستخدم.
 
-### auth_methods
+#### auth_methods
 
 [طرق مصادقة PPP](/configuration/endpoint/sstp-client/#auth_methods) بترتيب الأفضلية.
 
 هيّئ [users](#users) أو [eap_tls](#eap_tls) لاشتراط مصادقة PPP.
 
-### eap_tls
+#### eap_tls
 
-#### client_certificate, client_certificate_path
+قبول العملاء المصادَق عليهم بـ EAP-TLS.
 
-شهادات CA الموثوقة لمصادقة عملاء EAP-TLS، بتنسيق PEM أو مسارات ملفات PEM.
+يلزم إما `eap_tls.client_certificate` أو `eap_tls.client_certificate_path`.
 
-مطلوب عند تعيين `eap_tls`.
+#### eap_tls.client_certificate
 
-### mppe
+مصفوفة أسطر لشهادات CA الموثوقة للتحقق من شهادات العملاء، بتنسيق PEM.
+
+#### eap_tls.client_certificate_path
+
+قائمة بمسارات شهادات CA الموثوقة للتحقق من شهادات العملاء، بتنسيق PEM.
+
+#### mppe
 
 طلب تشفير Microsoft Point-to-Point Encryption (MPPE) أثناء تفاوض PPP.
 
-### advertise_routes
+#### advertise_routes
 
-قائمة بادئات IP للإعلان عنها للعملاء عبر المسارات الثابتة اللاصنفية لـ DHCPv4 وإعلانات موجّه IPv6 (Router Advertisements).
+قائمة بادئات IP للإعلان عنها للعملاء.
 
-### dns
+#### dns
 
-عناوين خوادم DNS للإعلان عنها للعملاء.
+عناوين خوادم DNS المراد دفعها إلى العملاء.
 
-### search_domains
+#### search_domains
 
-نطاقات بحث DNS للإعلان عنها للعملاء.
+نطاقات بحث DNS المراد دفعها إلى العملاء.
 
-### wins
+#### wins
 
-عناوين IPv4 لخوادم Windows Internet Name Service (WINS) للإعلان عنها للعملاء.
+عناوين IPv4 لخوادم Windows Internet Name Service (WINS) المراد دفعها إلى العملاء.
 
-### system
+#### system
 
 استخدام واجهة النظام.
 
-يتطلب صلاحيات مرتفعة.
+يتطلب صلاحيات مرتفعة ولا يمكن أن يتعارض مع واجهات النظام الموجودة.
 
-### name
+إذا كان معطّلًا، يستخدم sing-box مكدس الشبكة الداخلي.
+
+#### name
 
 اسم واجهة مخصص لواجهة النظام.
 
-### mtu
+يُستخدم اسم واجهة `sstp` مُولَّد تلقائيًا افتراضيًا.
 
-الحد الأقصى لحجم حمولة PPP بالبايت.
+#### mtu
 
-## حقول UDP NAT [#udp-nat-fields]
+قيمة MTU للنفق.
+
+يُستخدم `1500` افتراضيًا.
+
+### حقول UDP NAT [#udp-nat-fields]
 
 راجع [حقول UDP NAT](/configuration/shared/udp-nat/) للتفاصيل.

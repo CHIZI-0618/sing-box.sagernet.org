@@ -70,15 +70,33 @@ DERP ମ୍ୟାପ୍‌ରେ DERP ଅଞ୍ଚଳ ID।
 
 #### derp_servers
 
-snake_case ଫିଲ୍ଡ ନାମ ସହ [DERPNode](https://pkg.go.dev/tailscale.com/tailcfg#DERPNode) ଫର୍ମାଟ୍‌ରେ କଷ୍ଟମ୍ DERP ସର୍ଭର।
+କଷ୍ଟମ୍ DERP ସର୍ଭର।
 
-`derp_map_url` ଏବଂ `derp_region` ସହ ବିରୋଧ କରେ।
-
-ଆରେ ମୂଲ୍ୟକୁ ଏକ ଷ୍ଟ୍ରିଂ `__HOST__` ରେ ସେଟ୍ କରିବା ନିମ୍ନଲିଖିତ କନଫିଗର୍ କରିବା ସହ ସମାନ:
+ଅବଜେକ୍ଟ ଫର୍ମାଟ୍:
 
 ```json
-{ "host": __HOST__ }
+{
+  "server": "",
+  "server_port": 0,
+  "stun_port": 0,
+  "tls": {}
+}
 ```
+
+ଅବଜେକ୍ଟ ଫିଲ୍ଡଗୁଡ଼ିକ:
+
+- `server`: **ଆବଶ୍ୟକ** DERP ସର୍ଭର ଠିକଣା।
+- `server_port`: DERP ସର୍ଭର ପୋର୍ଟ। ଡିଫଲ୍ଟ ଭାବରେ `443` ବ୍ୟବହୃତ ହୁଏ।
+- `stun_port`: STUN ସର୍ଭର ପୋର୍ଟ। ଡିଫଲ୍ଟ ଭାବରେ `3478` ବ୍ୟବହୃତ ହୁଏ।
+- `tls`: [TLS](/configuration/shared/tls/#ଆଉଟବାଉଣ୍ଡ)
+
+ଆରେ ମୂଲ୍ୟକୁ ଏକ ଷ୍ଟ୍ରିଂ `__SERVER__` ରେ ସେଟ୍ କରିବା ନିମ୍ନଲିଖିତ କନଫିଗର୍ କରିବା ସହ ସମାନ:
+
+```json
+{ "server": __SERVER__ }
+```
+
+`derp_map_url`, `derp_region` ଏବଂ `http_client` ସହ ବିରୋଧ କରେ।
 
 #### http_client
 

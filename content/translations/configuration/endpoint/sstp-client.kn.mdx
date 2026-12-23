@@ -6,7 +6,7 @@ title: SSTP ಕ್ಲೈಂಟ್
 
 `sstp-client` ಎಂಡ್‌ಪಾಯಿಂಟ್ ಒಂದು [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/) ಕ್ಲೈಂಟ್ ಆಗಿದೆ.
 
-## ರಚನೆ [#structure]
+### ರಚನೆ [#structure]
 
 ```json
 {
@@ -44,37 +44,45 @@ title: SSTP ಕ್ಲೈಂಟ್
 }
 ```
 
-## ಕ್ಷೇತ್ರಗಳು [#fields]
+### ಕ್ಷೇತ್ರಗಳು [#fields]
 
-### server
+#### server
 
 **ಅಗತ್ಯವಿದೆ**
 
-SSTP ಸರ್ವರ್ ವಿಳಾಸ.
+ಸರ್ವರ್ ವಿಳಾಸ.
 
-### server_port
+#### server_port
 
-SSTP ಸರ್ವರ್ ಪೋರ್ಟ್.
+ಸರ್ವರ್ ಪೋರ್ಟ್.
 
-### host
+ಡೀಫಾಲ್ಟ್ ಆಗಿ `443` ಬಳಸಲಾಗುತ್ತದೆ.
+
+#### host
 
 HTTP `Host` ಹೆಡರ್.
 
-### tls
+#### tls
 
 **ಅಗತ್ಯವಿದೆ**
 
 TLS ಕಾನ್ಫಿಗರೇಶನ್, [TLS](/configuration/shared/tls/#outbound) ನೋಡಿ.
 
-### username, password
+#### username
 
-ಪಾಸ್‌ವರ್ಡ್ ಆಧಾರಿತ PPP ದೃಢೀಕರಣಕ್ಕಾಗಿ ರುಜುವಾತುಗಳು. ಬಳಕೆದಾರರ ಹೆಸರು Windows ಡೊಮೇನ್ ಅನ್ನು ಒಳಗೊಂಡಿರಬಹುದು.
+ಪಾಸ್‌ವರ್ಡ್ ಆಧಾರಿತ PPP ದೃಢೀಕರಣಕ್ಕಾಗಿ ಬಳಕೆದಾರರ ಹೆಸರು.
 
-### identity
+ಇದು Windows ಡೊಮೇನ್ ಅನ್ನು ಒಳಗೊಂಡಿರಬಹುದು.
+
+#### password
+
+ಪಾಸ್‌ವರ್ಡ್ ಆಧಾರಿತ PPP ದೃಢೀಕರಣಕ್ಕಾಗಿ ಪಾಸ್‌ವರ್ಡ್.
+
+#### identity
 
 ಹೊರಗಿನ EAP ಗುರುತು.
 
-### auth_methods
+#### auth_methods
 
 ಆದ್ಯತೆಯ ಕ್ರಮದಲ್ಲಿ PPP ದೃಢೀಕರಣ ವಿಧಾನಗಳು.
 
@@ -89,52 +97,80 @@ TLS ಕಾನ್ಫಿಗರೇಶನ್, [TLS](/configuration/shared/tls/#outbo
 | `eap-tls` | EAP-TLS |
 | `peap` | EAP-MSCHAPv2 ಅಥವಾ EAP-TLS ನೊಂದಿಗೆ PEAPv0 |
 
-### eap_tls
+#### eap_tls
 
 EAP-TLS ಮತ್ತು PEAP ಗಾಗಿ TLS ಕಾನ್ಫಿಗರೇಶನ್.
 
-#### server_name, insecure
+#### eap_tls.server_name
 
-ಆಂತರಿಕ TLS ಸಂಪರ್ಕಕ್ಕಾಗಿ ಸರ್ವರ್ ಹೆಸರು ಮತ್ತು ಪ್ರಮಾಣಪತ್ರ ಪರಿಶೀಲನೆ ಸೆಟ್ಟಿಂಗ್‌ಗಳು, [TLS](/configuration/shared/tls/#outbound) ನೋಡಿ.
+ಆಂತರಿಕ TLS ಸರ್ವರ್ ಪ್ರಮಾಣಪತ್ರವನ್ನು ಪರಿಶೀಲಿಸಲು ಸರ್ವರ್ ಹೆಸರು.
 
-#### certificate, certificate_path
+ಡೀಫಾಲ್ಟ್ ಆಗಿ `tls` ನ ಸರ್ವರ್ ಹೆಸರನ್ನು ಬಳಸಲಾಗುತ್ತದೆ.
 
-PEM ಫಾರ್ಮ್ಯಾಟ್‌ನಲ್ಲಿ ವಿಶ್ವಾಸಾರ್ಹ CA ಪ್ರಮಾಣಪತ್ರಗಳು ಅಥವಾ PEM ಫೈಲ್‌ಗಳ ಮಾರ್ಗಗಳು.
+#### eap_tls.insecure
 
-#### client_certificate, client_certificate_path
+ಯಾವುದೇ ಆಂತರಿಕ TLS ಸರ್ವರ್ ಪ್ರಮಾಣಪತ್ರವನ್ನು ಸ್ವೀಕರಿಸುತ್ತದೆ.
 
-PEM ಫಾರ್ಮ್ಯಾಟ್‌ನಲ್ಲಿ ಕ್ಲೈಂಟ್ ಪ್ರಮಾಣಪತ್ರ ಸರಪಳಿ ಅಥವಾ ಸರಪಳಿಯ ಮಾರ್ಗ. EAP-TLS ಗೆ ಅಗತ್ಯವಿದೆ.
+#### eap_tls.certificate
 
-#### client_key, client_key_path
+ಆಂತರಿಕ TLS ಸರ್ವರ್ ಪ್ರಮಾಣಪತ್ರವನ್ನು ಪರಿಶೀಲಿಸಲು ವಿಶ್ವಾಸಾರ್ಹ CA ಪ್ರಮಾಣಪತ್ರ ಲೈನ್ ಅರೇ, PEM ಫಾರ್ಮ್ಯಾಟ್‌ನಲ್ಲಿ.
 
-PEM ಫಾರ್ಮ್ಯಾಟ್‌ನಲ್ಲಿ ಕ್ಲೈಂಟ್ ಖಾಸಗಿ ಕೀ ಅಥವಾ ಕೀಯ ಮಾರ್ಗ. EAP-TLS ಗೆ ಅಗತ್ಯವಿದೆ.
+#### eap_tls.certificate_path
 
-### mppe
+ಆಂತರಿಕ TLS ಸರ್ವರ್ ಪ್ರಮಾಣಪತ್ರವನ್ನು ಪರಿಶೀಲಿಸಲು ವಿಶ್ವಾಸಾರ್ಹ CA ಪ್ರಮಾಣಪತ್ರಗಳ ಮಾರ್ಗ, PEM ಫಾರ್ಮ್ಯಾಟ್‌ನಲ್ಲಿ.
+
+#### eap_tls.client_certificate
+
+ಕ್ಲೈಂಟ್ ಪ್ರಮಾಣಪತ್ರ ಸರಪಳಿ ಲೈನ್ ಅರೇ, PEM ಫಾರ್ಮ್ಯಾಟ್‌ನಲ್ಲಿ.
+
+EAP-TLS ಗೆ ಅಗತ್ಯವಿದೆ.
+
+#### eap_tls.client_certificate_path
+
+ಕ್ಲೈಂಟ್ ಪ್ರಮಾಣಪತ್ರ ಸರಪಳಿಯ ಮಾರ್ಗ, PEM ಫಾರ್ಮ್ಯಾಟ್‌ನಲ್ಲಿ.
+
+#### eap_tls.client_key
+
+ಕ್ಲೈಂಟ್ ಖಾಸಗಿ ಕೀ ಲೈನ್ ಅರೇ, PEM ಫಾರ್ಮ್ಯಾಟ್‌ನಲ್ಲಿ.
+
+EAP-TLS ಗೆ ಅಗತ್ಯವಿದೆ.
+
+#### eap_tls.client_key_path
+
+ಕ್ಲೈಂಟ್ ಖಾಸಗಿ ಕೀ ಮಾರ್ಗ, PEM ಫಾರ್ಮ್ಯಾಟ್‌ನಲ್ಲಿ.
+
+#### mppe
 
 PPP ನೆಗೋಶಿಯೇಶನ್ ಸಮಯದಲ್ಲಿ Microsoft Point-to-Point Encryption (MPPE) ಅನ್ನು ವಿನಂತಿಸಿ.
 
-### system
+#### system
 
 ಸಿಸ್ಟಮ್ ಇಂಟರ್‌ಫೇಸ್ ಬಳಸಿ.
 
-ವಿಶೇಷಾಧಿಕಾರ ಅಗತ್ಯವಿದೆ.
+ವಿಶೇಷಾಧಿಕಾರ ಅಗತ್ಯವಿದೆ ಮತ್ತು ಅಸ್ತಿತ್ವದಲ್ಲಿರುವ ಸಿಸ್ಟಮ್ ಇಂಟರ್‌ಫೇಸ್‌ಗಳೊಂದಿಗೆ ಸಂಘರ್ಷಿಸಬಾರದು.
 
-### name
+ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಿದರೆ, sing-box ಆಂತರಿಕ ನೆಟ್‌ವರ್ಕ್ ಸ್ಟ್ಯಾಕ್ ಅನ್ನು ಬಳಸುತ್ತದೆ.
+
+#### name
 
 ಸಿಸ್ಟಮ್ ಇಂಟರ್‌ಫೇಸ್‌ಗಾಗಿ ಕಸ್ಟಮ್ ಇಂಟರ್‌ಫೇಸ್ ಹೆಸರು.
 
-### mtu
+ಡೀಫಾಲ್ಟ್ ಆಗಿ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ರಚಿಸಲಾದ `sstp` ಇಂಟರ್‌ಫೇಸ್ ಹೆಸರನ್ನು ಬಳಸಲಾಗುತ್ತದೆ.
 
-ಬೈಟ್‌ಗಳಲ್ಲಿ ಗರಿಷ್ಠ PPP ಪೇಲೋಡ್ ಗಾತ್ರ.
+#### mtu
 
-### on_demand
+ಸುರಂಗ MTU.
+
+ಡೀಫಾಲ್ಟ್ ಆಗಿ `1500` ಬಳಸಲಾಗುತ್ತದೆ.
+
+#### on_demand
 
 ಅಗತ್ಯವಿದ್ದಾಗ ಎಂಡ್‌ಪಾಯಿಂಟ್ ಅನ್ನು ಸಂಪರ್ಕ ಕಡಿತಗೊಳಿಸಲು ಅನುಮತಿಸಿ.
 
-## UDP NAT ಕ್ಷೇತ್ರಗಳು [#udp-nat-fields]
+### UDP NAT ಕ್ಷೇತ್ರಗಳು [#udp-nat-fields]
 
 ವಿವರಗಳಿಗಾಗಿ [UDP NAT ಕ್ಷೇತ್ರಗಳು](/configuration/shared/udp-nat/) ನೋಡಿ.
 
-## ಡಯಲ್ ಕ್ಷೇತ್ರಗಳು [#dial-fields]
+### ಡಯಲ್ ಕ್ಷೇತ್ರಗಳು [#dial-fields]
 
 ವಿವರಗಳಿಗಾಗಿ [ಡಯಲ್ ಕ್ಷೇತ್ರಗಳು](/configuration/shared/dial/) ನೋಡಿ.

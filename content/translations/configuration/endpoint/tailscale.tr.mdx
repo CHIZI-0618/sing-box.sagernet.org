@@ -154,8 +154,6 @@ ACL uygulaması için bu düğüme duyurulacak etiketler.
 
 DERP sunucularına bağlanmak için kullanılan [Dial alanları](/configuration/shared/dial/).
 
-`detour`, `derp_region` veya `derp_servers` gerektirir.
-
 #### derp_region
 
 <Callout type="info" title="sing-box 1.15.0 sürümünden itibaren" />
@@ -172,9 +170,33 @@ Varsayılan olarak en yakın bölge kullanılır.
 
 Ana bölge olarak kullanılacak özel DERP sunucuları.
 
-Yapı için Tailcat gelen bağlantısındaki [derp_servers](/configuration/inbound/tailcat/#derp_servers) bölümüne bakın.
+Nesne biçimi:
+
+```json
+{
+  "server": "",
+  "server_port": 0,
+  "stun_port": 0,
+  "tls": {}
+}
+```
+
+Nesne alanları:
+
+- `server`: **Zorunlu** DERP sunucusu adresi.
+- `server_port`: DERP sunucusu bağlantı noktası. Varsayılan olarak `443` kullanılır.
+- `stun_port`: STUN sunucusu bağlantı noktası. Varsayılan olarak `3478` kullanılır.
+- `tls`: [TLS](/configuration/shared/tls/#outbound)
+
+Dizi değerini `__SERVER__` dizesine ayarlamak şunu yapılandırmakla eşdeğerdir:
+
+```json
+{ "server": __SERVER__ }
+```
 
 Diğer düğümler bu düğüme DERP üzerinden yalnızca aynı sunucular kendilerinde de yapılandırılmışsa ulaşabilir.
+
+`derp_region` ile çakışır.
 
 #### disable_control_derp_servers
 
@@ -187,8 +209,6 @@ Koordinasyon sunucusu tarafından sağlanan DERP bölgelerini yok sayar.
 <Callout type="info" title="sing-box 1.15.0 sürümünden itibaren" />
 
 Diğer düğümlerle doğrudan bağlantılar için kullanılan [Dial alanları](/configuration/shared/dial/).
-
-`detour`, `listen_port` ve `relay_server_port` ile çakışır.
 
 #### listen_port
 

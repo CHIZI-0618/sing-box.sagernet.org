@@ -6,7 +6,7 @@ title: IKEv2 klientas
 
 `ikev2-client` galinis taškas yra IKEv2/IPsec ([RFC 7296](https://datatracker.ietf.org/doc/html/rfc7296)) klientas.
 
-## Struktūra [#structure]
+### Struktūra [#structure]
 
 ```json
 {
@@ -56,45 +56,51 @@ title: IKEv2 klientas
 }
 ```
 
-## Laukai [#fields]
+### Laukai [#fields]
 
-### server
+#### server
 
 **Privaloma**
 
 Serverio adresas.
 
-### server_port
+#### server_port
 
-Pradinis pasirinkto transporto prievadas. Pagal numatytuosius nustatymus `500` transportui `udp` ir `4500` transportams `udp_encapsulation` bei `tcp`.
+Serverio prievadas.
 
-### transport
+Numatytoji reikšmė – `500` arba `4500`, jei `transport` yra `udp_encapsulation` arba `tcp`.
+
+#### transport
 
 | Reikšmė             | Veikimas |
 |---------------------|----------|
-| `udp`               | Pradeda nuo `server_port`, tada persijungia į `nat_traversal_port` ([RFC 3948](https://datatracker.ietf.org/doc/html/rfc3948)). |
+| `udp`               | Pradeda nuo `server_port`, tada persijungia į `nat_traversal_port`. |
 | `udp_encapsulation` | Naudoja UDP inkapsuliavimą prievade `server_port` nuo pirmojo pranešimo. |
-| `tcp`               | Naudoja TCP inkapsuliavimą prievade `server_port` ([RFC 9329](https://datatracker.ietf.org/doc/html/rfc9329)). |
+| `tcp`               | Naudoja TCP inkapsuliavimą prievade `server_port`. |
 
-Pagal numatytuosius nustatymus – `udp`.
+Numatytoji reikšmė – `udp`.
 
-### nat_traversal_port
+#### nat_traversal_port
 
-UDP prievadas NAT perėjimui. Galimas tik su `udp`. Pagal numatytuosius nustatymus – `4500`.
+UDP prievadas NAT perėjimui.
 
-Jei nustatytas toks pat prievadas kaip `server_port`, UDP inkapsuliavimas prasideda nuo pirmojo pranešimo.
+Galima tik tada, kai `transport` yra `udp`.
 
-### tcp_fallback
+Numatytoji reikšmė – `4500`.
+
+#### tcp_fallback
 
 Bandyti iš naujo per TCP, jei užmezgant ryšį nepavyksta naudoti `udp` arba `udp_encapsulation` transporto.
 
 Pagal numatytuosius nustatymus išjungta.
 
-### tcp_fallback_port
+#### tcp_fallback_port
 
-TCP prievadas, naudojamas kai įjungta `tcp_fallback`. Pagal numatytuosius nustatymus – `4500`.
+TCP prievadas, naudojamas kai įjungta `tcp_fallback`.
 
-### local_id
+Numatytoji reikšmė – `4500`.
+
+#### local_id
 
 Kliento IKE tapatybė.
 
@@ -109,11 +115,9 @@ Kliento IKE tapatybė.
 
 Išskirtinis vardas rašomas sertifikato subjekto tvarka, kaip išveda `openssl x509 -subject`, pvz., `dn:C=US, O=Example, CN=client`.
 
-Pagal numatytuosius nustatymus autentifikavimui su sertifikatu naudojama sertifikato tapatybė, EAP-TLS – EAP tapatybė, EAP-MSCHAPv2 – `username`, o iš anksto bendrinamam raktui – atsitiktinis rakto ID.
+Pagal numatytuosius nustatymus tapatybė parenkama automatiškai.
 
-Autentifikuojant sertifikatu, reikšmė turi atitikti sertifikatą.
-
-### remote_id
+#### remote_id
 
 Serverio IKE tapatybė, tuo pačiu formatu kaip `local_id`.
 
@@ -121,7 +125,7 @@ Nustačius, serveris turi autentifikuotis šia tapatybe.
 
 Pagal numatytuosius nustatymus serverio sertifikatas turi galioti adresui `server`.
 
-### certificate
+#### certificate
 
 Patikimų CA sertifikatų eilučių masyvas PEM formatu, skirtas serverio sertifikatui tikrinti.
 
@@ -129,11 +133,11 @@ Jei tuščias, naudojami [Sertifikatas](/configuration/certificate/) skiltyje su
 
 Naudojant iš anksto bendrinamą raktą, serverio sertifikatas netikrinamas.
 
-### certificate_path
+#### certificate_path
 
 Kelias iki patikimų CA sertifikatų PEM formatu, skirtų serverio sertifikatui tikrinti.
 
-### pre_shared_key
+#### pre_shared_key
 
 Autentifikuoti naudojant iš anksto bendrinamą raktą.
 
@@ -141,75 +145,75 @@ Serveris autentifikuojamas tuo pačiu raktu.
 
 Turi būti nustatytas lygiai vienas iš: `pre_shared_key`, `username`, `client_certificate` arba `client_certificate_path` ir `eap_tls`.
 
-### username
+#### username
 
 EAP-MSCHAPv2 naudotojo vardas.
 
-### password
+#### password
 
 EAP-MSCHAPv2 slaptažodis.
 
-### client_certificate
+#### client_certificate
 
 Kliento sertifikatų grandinės eilučių masyvas PEM formatu, skirtas IKEv2 sertifikato autentifikavimui.
 
-### client_certificate_path
+#### client_certificate_path
 
 Kelias iki kliento sertifikatų grandinės PEM formatu, skirtos IKEv2 sertifikato autentifikavimui.
 
-### client_key
+#### client_key
 
 Kliento privačiojo rakto eilučių masyvas PEM formatu, skirtas IKEv2 sertifikato autentifikavimui.
 
-### client_key_path
+#### client_key_path
 
 Kelias iki kliento privačiojo rakto PEM formatu, skirto IKEv2 sertifikato autentifikavimui.
 
-### eap_tls
+#### eap_tls
 
 Autentifikuoti naudojant EAP-TLS.
 
 `eap_tls` viduje nustatykite `client_certificate` arba `client_certificate_path` ir `client_key` arba `client_key_path`.
 
-#### identity
+#### eap_tls.identity
 
 EAP tapatybė.
 
 Pagal numatytuosius nustatymus naudojama kliento sertifikato tapatybė.
 
-#### server_name
+#### eap_tls.server_name
 
 Serverio vardas vidiniam TLS serverio sertifikatui tikrinti.
 
 Pagal numatytuosius nustatymus naudojama `remote_id` arba `server`.
 
-#### certificate
+#### eap_tls.certificate
 
 Patikimų CA sertifikatų eilučių masyvas PEM formatu vidiniam TLS serverio sertifikatui tikrinti.
 
 Pagal numatytuosius nustatymus naudojami išoriniai patikimi CA sertifikatai.
 
-#### certificate_path
+#### eap_tls.certificate_path
 
 Kelias iki patikimų CA sertifikatų PEM formatu vidiniam TLS serverio sertifikatui tikrinti.
 
-#### client_certificate
+#### eap_tls.client_certificate
 
 Kliento sertifikatų grandinės eilučių masyvas PEM formatu.
 
-#### client_certificate_path
+#### eap_tls.client_certificate_path
 
 Kelias iki kliento sertifikatų grandinės PEM formatu.
 
-#### client_key
+#### eap_tls.client_key
 
 Kliento privačiojo rakto eilučių masyvas PEM formatu.
 
-#### client_key_path
+#### eap_tls.client_key_path
 
 Kelias iki kliento privačiojo rakto PEM formatu.
 
-### ike_proposals
+#### ike_proposals
 
 IKE SA pasiūlymai strongSwan formatu.
 
@@ -217,66 +221,67 @@ Senesniems partneriams IKE ir ESP pasiūlymai palaiko `sha1` ir `modp1024`. IKE 
 
 Nesuderinama su `post_quantum`.
 
-### esp_proposals
+#### esp_proposals
 
 ESP (Child SA) pasiūlymai strongSwan formatu. Šiuose pasiūlymuose esantys raktų mainų metodai taikomi atnaujinant Child SA raktus.
 
-### post_quantum
+#### post_quantum
 
-Naudoti ML-KEM kaip papildomą raktų mainų metodą IKE SA ([RFC 9370](https://datatracker.ietf.org/doc/html/rfc9370)).
+Naudoti ML-KEM kaip papildomą raktų mainų metodą IKE SA.
 
 | Reikšmė     | Veikimas |
 |-------------|----------|
 | `preferred` | Teikti pirmenybę hibridiniams raktų mainams ir leisti klasikinius raktų mainus. |
 | `required`  | Reikalauti hibridinių raktų mainų. |
 
-Pagal numatytuosius nustatymus išjungta. Šis nustatymas nekeičia ESP pasiūlymų.
+Pagal numatytuosius nustatymus išjungta.
 
-### dpd_interval
+#### dpd_interval
 
-Neveiklumo intervalas prieš tikrinant partnerį. Pagal numatytuosius nustatymus – `2m`.
+Neveiklumo intervalas prieš tikrinant partnerį.
 
-### ike_lifetime
+Numatytoji reikšmė – `2m`.
 
-Didžiausia IKE SA galiojimo trukmė. Pagal numatytuosius nustatymus – `4h`.
+#### ike_lifetime
 
-### child_lifetime
+Didžiausia IKE SA galiojimo trukmė.
 
-Didžiausia Child SA galiojimo trukmė. Pagal numatytuosius nustatymus – `2h`.
+Numatytoji reikšmė – `4h`.
 
-### system
+#### child_lifetime
+
+Didžiausia Child SA galiojimo trukmė.
+
+Numatytoji reikšmė – `2h`.
+
+#### system
 
 Naudoti sistemos sąsają.
 
 Reikia privilegijų, be to, ji negali konfliktuoti su esamomis sistemos sąsajomis.
 
-Galinis taškas sukonfigūruoja sąsajos adresus ir MTU, tačiau neįdiegia
-operacinės sistemos maršrutų ar DNS nustatymų.
-
 Jei išjungta, sing-box naudoja vidinį tinklo steką.
 
-### name
+#### name
 
 Pasirinktinis sistemos sąsajos pavadinimas.
 
 Pagal numatytuosius nustatymus naudojamas automatiškai sugeneruotas `ikev2` sąsajos pavadinimas.
 
-### mtu
+#### mtu
 
 Tunelio MTU.
 
-Nustačius, jis naudojamas net jei 1500 baitų kelias negali jo praleisti (pvz., jumbo-frame jungtyse), ir sumažinamas tik aptikus mažesnį kelio MTU.
+Pagal numatytuosius nustatymus naudojamas didžiausias MTU, telpantis į 1500 baitų kelią.
 
-Pagal numatytuosius nustatymus naudojamas didžiausias MTU, telpantis į 1500 baitų kelią, ir sumažinamas aptikus mažesnį kelio MTU.
-
-### on_demand
+#### on_demand
 
 Leisti prireikus atjungti galinį tašką.
 
-## UDP NAT laukai [#udp-nat-fields]
+### UDP NAT laukai [#udp-nat-fields]
 
 Išsamiau žr. [UDP NAT laukai](/configuration/shared/udp-nat/).
 
-## Dial laukai [#dial-fields]
+### Dial laukai [#dial-fields]
 
 Išsamiau žr. [Dial laukai](/configuration/shared/dial/).

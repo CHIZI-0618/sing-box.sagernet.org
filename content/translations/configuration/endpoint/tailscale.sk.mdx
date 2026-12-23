@@ -154,8 +154,6 @@ Príklad: `["tag:server"]`
 
 [Polia vytáčania](/configuration/shared/dial/) používané na pripojenie k serverom DERP.
 
-`detour` vyžaduje `derp_region` alebo `derp_servers`.
-
 #### derp_region
 
 <Callout type="info" title="Od sing-box 1.15.0" />
@@ -172,9 +170,33 @@ Koliduje s `derp_servers` a `disable_control_derp_servers`.
 
 Vlastné servery DERP, ktoré sa použijú ako domovský región.
 
-Štruktúru pozrite v [derp_servers](/configuration/inbound/tailcat/#derp_servers) v prichádzajúcom spojení Tailcat.
+Formát objektu:
+
+```json
+{
+  "server": "",
+  "server_port": 0,
+  "stun_port": 0,
+  "tls": {}
+}
+```
+
+Polia objektu:
+
+- `server`: **Povinné** Adresa servera DERP.
+- `server_port`: Port servera DERP. Predvolene sa používa `443`.
+- `stun_port`: Port servera STUN. Predvolene sa používa `3478`.
+- `tls`: [TLS](/configuration/shared/tls/#outbound)
+
+Nastavenie hodnoty poľa na reťazec `__SERVER__` je ekvivalentné nasledujúcej konfigurácii:
+
+```json
+{ "server": __SERVER__ }
+```
 
 Ostatné uzly sa k tomuto uzlu môžu cez DERP dostať iba vtedy, ak majú nakonfigurované rovnaké servery.
+
+Koliduje s `derp_region`.
 
 #### disable_control_derp_servers
 
@@ -187,8 +209,6 @@ Ignoruje regióny DERP poskytované koordinačným serverom.
 <Callout type="info" title="Od sing-box 1.15.0" />
 
 [Polia vytáčania](/configuration/shared/dial/) používané na priame spojenia s ostatnými uzlami.
-
-`detour` koliduje s `listen_port` a `relay_server_port`.
 
 #### listen_port
 
@@ -220,9 +240,9 @@ Prepíše MTU rozhrania TUN. Predvolene sa použije vlastné MTU Tailscale.
 
 #### udp_timeout
 
-Čas vypršania UDP NAT.
+Doba platnosti UDP NAT.
 
-Predvolene sa používa `5m`.
+Predvolene sa použije `5m`.
 
 #### ssh_server
 
@@ -308,7 +328,7 @@ Spôsob použitia pozrite v [Voľbách tagu](/configuration/shared/tag-options/)
 
 #### exit_node
 
-Názov alebo IP adresa výstupného uzla, ktorý sa má použiť.
+Názov alebo IP adresa výstupného uzla (exit node), ktorý sa má použiť.
 
 ### Interaktívne overovanie [#interactive-authentication]
 

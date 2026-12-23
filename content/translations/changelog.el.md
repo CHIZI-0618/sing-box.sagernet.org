@@ -8,6 +8,7 @@ title: Αρχείο αλλαγών
 * Προστέθηκαν επιλογές προσαρμοσμένου DERP και ξεχωριστού dialer για το τελικό σημείο Tailscale **2**
 * Προστέθηκε εξουσιοδότηση διαδρομών ανά χρήστη για τον διακομιστή MASQUE **3**
 * Προστέθηκε υποστήριξη ελέγχου ταυτότητας F5 SAML για το OpenConnect **4**
+* Ενημερώθηκαν οι επιλογές του προγράμματος-πελάτη MASQUE και του Tailcat **5**
 * Διορθώσεις και βελτιώσεις
 
 **1**:
@@ -29,6 +30,12 @@ title: Αρχείο αλλαγών
 **4**:
 
 Το τελικό σημείο [Πρόγραμμα-πελάτης OpenConnect](/configuration/endpoint/openconnect/#external_auth_disabled) υποστηρίζει πλέον έλεγχο ταυτότητας SAML για διακομιστές F5 VPN μέσω των γραφικών προγραμμάτων-πελατών του sing-box και του `sing-box api`.
+
+**5**:
+
+Το `capsule_include_context_id` στο [Πρόγραμμα-πελάτης MASQUE](/configuration/endpoint/masque-client/) αντικαθίσταται από το [`disable_capsule_context_id`](/configuration/endpoint/masque-client/#disable_capsule_context_id).
+
+Το `derp_servers` στο [Tailcat](/configuration/inbound/tailcat/#derp_servers) χρησιμοποιεί πλέον τα `server`, `server_port` και `tls` αντί για τα `host`, `derp_port` και `cert_name`. Τα `ipv4` και `ipv6` καταργήθηκαν.
 
 #### 1.14.11
 
@@ -300,7 +307,7 @@ title: Αρχείο αλλαγών
 
 Από την έκδοση 1.15.0, το sing-tun χρησιμοποιεί τη δική του στοίβα TCP/IP, με ουσιαστικές βελτιώσεις έναντι όλων των προηγούμενων υλοποιήσεων σε μέγιστη απόδοση, ενεργειακή αποδοτικότητα και χρήση μνήμης. Αφαιρέστε την επιλογή `stack` για να τη χρησιμοποιήσετε.
 
-Η επιλογή `stack` είναι παρωχημένη και θα αφαιρεθεί στο sing-box 1.17.0. Δείτε [Μετεγκατάσταση](/migration/#μετεγκατάσταση-στοίβας-tun-migrate-tun-stack).
+Η επιλογή `stack` είναι παρωχημένη και θα αφαιρεθεί στο sing-box 1.17.0. Δείτε [Μετεγκατάσταση](/migration/#migrate-tun-stack).
 
 #### 1.15.0-alpha.1
 
@@ -383,7 +390,7 @@ title: Αρχείο αλλαγών
 
 Τα προγράμματα-πελάτες για πλατφόρμες Apple μεταφέρθηκαν σε νέο λογαριασμό προγραμματιστή Apple. Τα προγράμματα-πελάτες iOS και tvOS διατίθενται ξανά στο App Store ως sing-box MT. Αν χρησιμοποιείτε την προηγούμενη έκδοση του App Store (sing-box VT), πρέπει να εγκαταστήσετε τη νέα εφαρμογή.
 
-Λόγω περιορισμών στα δικαιώματα εφαρμογών, το SFM δεν διατίθεται πλέον στο App Store για macOS. Χρησιμοποιήστε την [αυτόνομη έκδοση](/clients/apple/#λήψη-αυτόνομη-έκδοση-για-macos-download-macos-standalone-version). Τα προφίλ και οι ρυθμίσεις της προηγούμενης εφαρμογής δεν μεταφέρονται αυτόματα. Δείτε [Μετεγκατάσταση](/migration/#μετεγκατάσταση-δεδομένων-αυτόνομου-προγράμματος-πελάτη-macos-migrate-the-macos-standalone-client-data).
+Λόγω περιορισμών στα δικαιώματα εφαρμογών, το SFM δεν διατίθεται πλέον στο App Store για macOS. Χρησιμοποιήστε την [αυτόνομη έκδοση](/clients/apple/#download-macos-standalone-version). Τα προφίλ και οι ρυθμίσεις της προηγούμενης εφαρμογής δεν μεταφέρονται αυτόματα. Δείτε [Μετεγκατάσταση](/migration/#migrate-the-macos-standalone-client-data).
 
 **2**:
 
@@ -415,7 +422,7 @@ title: Αρχείο αλλαγών
 
 **7**:
 
-Η νέα [υπηρεσία API του sing-box](/configuration/service/api/) είναι ένας διακομιστής gRPC για την παρακολούθηση και τον έλεγχο της εκτελούμενης παρουσίας του sing-box. Παρέχει την ίδια διεπαφή που χρησιμοποιούν τοπικά τα γραφικά προγράμματα-πελάτες για την κατάσταση της υπηρεσίας, τα αρχεία καταγραφής, τις ομάδες outbounds (επιλογή και δοκιμές URL), τη λειτουργία Clash, την παρακολούθηση συνδέσεων και εργαλεία όπως δοκιμές ποιότητας δικτύου, δοκιμές STUN και λειτουργίες Tailscale. Με την επιλογή [`dashboard`](/configuration/service/api/#dashboard) μπορεί επίσης να κατεβάζει, να ενημερώνει και να διαθέτει το [sing-box-dashboard](/configuration/service/api/#dashboard) απευθείας μέσω της θύρας ακρόασής της.
+Η νέα [υπηρεσία API του sing-box](/configuration/service/api/) είναι ένας διακομιστής gRPC για την παρακολούθηση και τον έλεγχο της εκτελούμενης παρουσίας του sing-box. Παρέχει την ίδια διεπαφή που χρησιμοποιούν τοπικά τα γραφικά προγράμματα-πελάτες για την κατάσταση της υπηρεσίας, τα αρχεία καταγραφής, τις ομάδες outbounds (επιλογή και δοκιμές URL), τη λειτουργία Clash, την παρακολούθηση συνδέσεων και εργαλεία όπως δοκιμές ποιότητας δικτύου, δοκιμές STUN και λειτουργίες Tailscale. Με την επιλογή [`dashboard`](/configuration/service/api/#dashboard) μπορεί επίσης να κατεβάζει, να ενημερώνει και να διαθέτει το [sing-box-dashboard](https://github.com/SagerNet/sing-box-dashboard) απευθείας μέσω της θύρας ακρόασής της.
 
 Τα γραφικά προγράμματα-πελάτες μπορούν να ελέγχουν απομακρυσμένες παρουσίες του sing-box που εκτελούν την υπηρεσία API. Το [sing-box Dashboard](https://github.com/SagerNet/sing-box-dashboard) είναι ένα νέο διαδικτυακό πρόγραμμα-πελάτης για την υπηρεσία API και προσφέρει σχεδόν την ίδια εμπειρία με τα γραφικά προγράμματα-πελάτες. Μια δημόσια εγκατάσταση είναι διαθέσιμη στη διεύθυνση <http://sing-box-dashboard.sagernet.org> (συντόμευση dash.sing-box.app).
 
@@ -443,11 +450,11 @@ title: Αρχείο αλλαγών
 
 Η ενέργεια `evaluate` μπορεί να εκχωρεί ένα `tag` σε κάθε απόκριση, ώστε να συνυπάρχουν πολλές αξιολογημένες αποκρίσεις και να επιλέγονται μέσω κανόνων `match_response` με ετικέτες. Το νέο πεδίο [`race`](/configuration/dns/rule_action/#race) επιτρέπει σε κανόνες που εξαρτώνται από την απόκριση να εκτελούνται παράλληλα. Εφαρμόζεται ο πρώτος κανόνας που ταιριάζει και ακυρώνονται τα υπόλοιπα ερωτήματα. Η επιλογή `speculative` μπορεί να ξεκινά ερωτήματα `evaluate` και `route` όσο εκκρεμεί ακόμη η αξιολόγηση των κανόνων που εκτελούνται παράλληλα.
 
-Έτσι καθίστανται παρωχημένα τα παλιά πεδία φιλτραρίσματος διευθύνσεων (`ip_cidr`, `ip_is_private` χωρίς `match_response`) στους κανόνες DNS, η παλιά επιλογή `strategy` των ενεργειών κανόνων DNS και το παλιό στοιχείο κανόνα DNS `rule_set_ip_cidr_accept_empty`. Και τα τρία θα αφαιρεθούν στο sing-box 1.16.0. Δείτε [Μετεγκατάσταση](/migration/#μετεγκατάσταση-πεδίων-φιλτραρίσματος-διευθύνσεων-σε-αντιστοίχιση-απόκρισης-migrate-address-filter-fields-to-response-matching).
+Έτσι καθίστανται παρωχημένα τα παλιά πεδία φιλτραρίσματος διευθύνσεων (`ip_cidr`, `ip_is_private` χωρίς `match_response`) στους κανόνες DNS, η παλιά επιλογή `strategy` των ενεργειών κανόνων DNS και το παλιό στοιχείο κανόνα DNS `rule_set_ip_cidr_accept_empty`. Και τα τρία θα αφαιρεθούν στο sing-box 1.16.0. Δείτε [Μετεγκατάσταση](/migration/#migrate-address-filter-fields-to-response-matching).
 
 **13**:
 
-Τα `ip_version` και `query_type` στους κανόνες DNS, μαζί με το `query_type` στα σύνολα κανόνων στα οποία παραπέμπουν, ισχύουν πλέον σε κάθε αξιολόγηση κανόνα DNS. Αυτό περιλαμβάνει τις αντιστοιχίσεις κατά την εσωτερική επίλυση ονομάτων τομέα χωρίς συγκεκριμένο διακομιστή DNS (για παράδειγμα, μια ενέργεια κανόνα δρομολόγησης `resolve` χωρίς ορισμένο `server`). Ο συνδυασμός αυτών των πεδίων με οποιοδήποτε από τα παλιά πεδία DNS που χαρακτηρίστηκαν παρωχημένα στο σημείο **12** στην ίδια διαμόρφωση DNS δεν υποστηρίζεται πλέον και απορρίπτεται κατά την εκκίνηση. Δείτε [Μετεγκατάσταση](/migration/#αλλαγές-συμπεριφοράς-των-ip_version-και-query_type-στους-κανόνες-dns-ip_version-and-query_type-behavior-changes-in-dns-rules).
+Τα `ip_version` και `query_type` στους κανόνες DNS, μαζί με το `query_type` στα σύνολα κανόνων στα οποία παραπέμπουν, ισχύουν πλέον σε κάθε αξιολόγηση κανόνα DNS. Αυτό περιλαμβάνει τις αντιστοιχίσεις κατά την εσωτερική επίλυση ονομάτων τομέα χωρίς συγκεκριμένο διακομιστή DNS (για παράδειγμα, μια ενέργεια κανόνα δρομολόγησης `resolve` χωρίς ορισμένο `server`). Ο συνδυασμός αυτών των πεδίων με οποιοδήποτε από τα παλιά πεδία DNS που χαρακτηρίστηκαν παρωχημένα στο σημείο **12** στην ίδια διαμόρφωση DNS δεν υποστηρίζεται πλέον και απορρίπτεται κατά την εκκίνηση. Δείτε [Μετεγκατάσταση](/migration/#ip_version-and-query_type-behavior-changes-in-dns-rules).
 
 **14**:
 
@@ -457,7 +464,7 @@ title: Αρχείο αλλαγών
 
 Η αισιόδοξη κρυφή μνήμη DNS επιστρέφει αμέσως μια αποθηκευμένη απόκριση που έχει λήξει και την ανανεώνει στο παρασκήνιο, μειώνοντας τις ακραίες τιμές καθυστέρησης για επαναλαμβανόμενα ερωτήματα. Ενεργοποιείται μέσω του [`optimistic`](/configuration/dns/#optimistic) στις επιλογές DNS και μπορεί να διατηρείται μεταξύ επανεκκινήσεων με τη νέα επιλογή [`store_dns`](/configuration/experimental/cache-file/#store_dns) του αρχείου προσωρινής μνήμης. Το πεδίο [`disable_optimistic_cache`](/configuration/dns/rule_action/#disable_optimistic_cache) είναι επίσης διαθέσιμο ανά ερώτημα στις ενέργειες κανόνων DNS και στην ενέργεια κανόνα δρομολόγησης `resolve`.
 
-Η επιλογή DNS `independent_cache` και η επιλογή `store_rdrc` του αρχείου προσωρινής μνήμης (που αντικαθίσταται από το `store_dns`) καθίστανται παρωχημένες. Και οι δύο θα αφαιρεθούν στο sing-box 1.16.0. Δείτε [Μετεγκατάσταση](/migration/#μετεγκατάσταση-ανεξάρτητης-προσωρινής-μνήμης-dns-migrate-independent-dns-cache).
+Η επιλογή DNS `independent_cache` και η επιλογή `store_rdrc` του αρχείου προσωρινής μνήμης (που αντικαθίσταται από το `store_dns`) καθίστανται παρωχημένες. Και οι δύο θα αφαιρεθούν στο sing-box 1.16.0. Δείτε [Μετεγκατάσταση](/migration/#migrate-independent-dns-cache).
 
 **16**:
 
@@ -503,7 +510,7 @@ title: Αρχείο αλλαγών
 
 **24**:
 
-Οι ενσωματωμένες επιλογές ACME στο TLS είναι παρωχημένες και αντικαθίστανται από το σύστημα [παρόχων πιστοποιητικών](/configuration/shared/certificate-provider/), στο οποίο παραπέμπει το νέο πεδίο TLS [`certificate_provider`](/configuration/shared/tls/#certificate_provider). Ο πάροχος [ACME](/configuration/shared/certificate-provider/acme/) αποκτά τις επιλογές `account_key`, `key_type`, `profile` (με υποστήριξη και για πιστοποιητικά διευθύνσεων IP) και `http_client`, ενώ οι πάροχοι [πρόκλησης DNS-01](/configuration/shared/dns01_challenge/) αποκτούν τις επιλογές `ttl`, `propagation_delay`, `propagation_timeout`, `resolvers` και `override_domain`. Δείτε [Μετεγκατάσταση](/migration/#μετεγκατάσταση-ενσωματωμένου-acme-σε-πάροχο-πιστοποιητικών-migrate-inline-acme-to-certificate-provider).
+Οι ενσωματωμένες επιλογές ACME στο TLS είναι παρωχημένες και αντικαθίστανται από το σύστημα [παρόχων πιστοποιητικών](/configuration/shared/certificate-provider/), στο οποίο παραπέμπει το νέο πεδίο TLS [`certificate_provider`](/configuration/shared/tls/#certificate_provider). Ο πάροχος [ACME](/configuration/shared/certificate-provider/acme/) αποκτά τις επιλογές `account_key`, `key_type`, `profile` (με υποστήριξη και για πιστοποιητικά διευθύνσεων IP) και `http_client`, ενώ οι πάροχοι [πρόκλησης DNS-01](/configuration/shared/dns01_challenge/) αποκτούν τις επιλογές `ttl`, `propagation_delay`, `propagation_timeout`, `resolvers` και `override_domain`. Δείτε [Μετεγκατάσταση](/migration/#migrate-inline-acme-to-certificate-provider).
 
 **25**:
 
@@ -572,7 +579,7 @@ title: Αρχείο αλλαγών
 
 **1**:
 
-Στο αυτόνομο πρόγραμμα-πελάτη macOS τα προφίλ και οι ρυθμίσεις δεν μεταφέρονται αυτόματα. Δείτε [Μετεγκατάσταση](/migration/#μετεγκατάσταση-δεδομένων-αυτόνομου-προγράμματος-πελάτη-macos-migrate-the-macos-standalone-client-data).
+Στο αυτόνομο πρόγραμμα-πελάτη macOS τα προφίλ και οι ρυθμίσεις δεν μεταφέρονται αυτόματα. Δείτε [Μετεγκατάσταση](/migration/#migrate-the-macos-standalone-client-data).
 
 #### 1.14.0-rc.1
 
@@ -912,7 +919,7 @@ title: Αρχείο αλλαγών
 
 **1**:
 
-Το πεδίο `control_http_client` των endpoints [Tailscale](/configuration/endpoint/tailscale/) που προστέθηκε στην έκδοση `1.14.0-alpha.13` αφαιρείται και τα [πεδία Dial](/configuration/endpoint/tailscale/#πεδία-dial-dial-fields) δεν θεωρούνται πλέον παρωχημένα.
+Το πεδίο `control_http_client` των endpoints [Tailscale](/configuration/endpoint/tailscale/) που προστέθηκε στην έκδοση `1.14.0-alpha.13` αφαιρείται και τα [πεδία Dial](/configuration/endpoint/tailscale/#dial-fields) δεν θεωρούνται πλέον παρωχημένα.
 
 #### 1.13.12
 
@@ -1071,7 +1078,7 @@ title: Αρχείο αλλαγών
 
 Η αισιόδοξη κρυφή μνήμη DNS επιστρέφει αμέσως μια αποθηκευμένη απόκριση που έχει λήξει και την ανανεώνει στο παρασκήνιο, μειώνοντας τις ακραίες τιμές καθυστέρησης για επαναλαμβανόμενα ερωτήματα. Ενεργοποιείται μέσω του [`optimistic`](/configuration/dns/#optimistic) στις επιλογές DNS και μπορεί να διατηρείται μεταξύ επανεκκινήσεων με τη νέα επιλογή [`store_dns`](/configuration/experimental/cache-file/#store_dns) του αρχείου προσωρινής μνήμης. Το πεδίο [`disable_optimistic_cache`](/configuration/dns/rule_action/#disable_optimistic_cache) είναι επίσης διαθέσιμο ανά ερώτημα στις ενέργειες κανόνων DNS και στην ενέργεια κανόνα δρομολόγησης `resolve`.
 
-Η επιλογή DNS `independent_cache` και η επιλογή `store_rdrc` του αρχείου προσωρινής μνήμης (που αντικαθίσταται από το `store_dns`) καθίστανται παρωχημένες. Και οι δύο θα αφαιρεθούν στο sing-box 1.16.0. Δείτε [Μετεγκατάσταση](/migration/#μετεγκατάσταση-ανεξάρτητης-προσωρινής-μνήμης-dns-migrate-independent-dns-cache).
+Η επιλογή DNS `independent_cache` και η επιλογή `store_rdrc` του αρχείου προσωρινής μνήμης (που αντικαθίσταται από το `store_dns`) καθίστανται παρωχημένες. Και οι δύο θα αφαιρεθούν στο sing-box 1.16.0. Δείτε [Μετεγκατάσταση](/migration/#migrate-independent-dns-cache).
 
 #### 1.14.0-alpha.10
 
@@ -1085,11 +1092,11 @@ title: Αρχείο αλλαγών
 
 Τα πεδία αντιστοίχισης απόκρισης ([`response_rcode`](/configuration/dns/rule/#response_rcode), [`response_answer`](/configuration/dns/rule/#response_answer), [`response_ns`](/configuration/dns/rule/#response_ns) και [`response_extra`](/configuration/dns/rule/#response_extra)) ελέγχουν την απόκριση DNS που αξιολογήθηκε. Ενεργοποιούνται με το νέο πεδίο [`match_response`](/configuration/dns/rule/#match_response) και συμπληρώνονται από προηγούμενη ενέργεια κανόνα DNS [`evaluate`](/configuration/dns/rule_action/#evaluate). Η ενέργεια [`respond`](/configuration/dns/rule_action/#respond) μπορεί επίσης να επιστρέψει απευθείας την απόκριση που αξιολογήθηκε.
 
-Έτσι καθίστανται παρωχημένα τα παλιά πεδία φιλτραρίσματος διευθύνσεων (`ip_cidr`, `ip_is_private` χωρίς `match_response`) στους κανόνες DNS, η παλιά επιλογή `strategy` των ενεργειών κανόνων DNS και το παλιό στοιχείο κανόνα DNS `rule_set_ip_cidr_accept_empty`. Και τα τρία θα αφαιρεθούν στο sing-box 1.16.0. Δείτε [Μετεγκατάσταση](/migration/#μετεγκατάσταση-πεδίων-φιλτραρίσματος-διευθύνσεων-σε-αντιστοίχιση-απόκρισης-migrate-address-filter-fields-to-response-matching).
+Έτσι καθίστανται παρωχημένα τα παλιά πεδία φιλτραρίσματος διευθύνσεων (`ip_cidr`, `ip_is_private` χωρίς `match_response`) στους κανόνες DNS, η παλιά επιλογή `strategy` των ενεργειών κανόνων DNS και το παλιό στοιχείο κανόνα DNS `rule_set_ip_cidr_accept_empty`. Και τα τρία θα αφαιρεθούν στο sing-box 1.16.0. Δείτε [Μετεγκατάσταση](/migration/#migrate-address-filter-fields-to-response-matching).
 
 **2**:
 
-Τα `ip_version` και `query_type` στους κανόνες DNS, μαζί με το `query_type` στα σύνολα κανόνων στα οποία παραπέμπουν, ισχύουν πλέον σε κάθε αξιολόγηση κανόνα DNS. Αυτό περιλαμβάνει τις αντιστοιχίσεις κατά την εσωτερική επίλυση ονομάτων τομέα χωρίς συγκεκριμένο διακομιστή DNS (για παράδειγμα, μια ενέργεια κανόνα δρομολόγησης `resolve` χωρίς ορισμένο `server`). Ο συνδυασμός αυτών των πεδίων με οποιοδήποτε από τα παλιά πεδία DNS που χαρακτηρίστηκαν παρωχημένα στο σημείο **1** στην ίδια διαμόρφωση DNS δεν υποστηρίζεται πλέον και απορρίπτεται κατά την εκκίνηση. Δείτε [Μετεγκατάσταση](/migration/#αλλαγές-συμπεριφοράς-των-ip_version-και-query_type-στους-κανόνες-dns-ip_version-and-query_type-behavior-changes-in-dns-rules).
+Τα `ip_version` και `query_type` στους κανόνες DNS, μαζί με το `query_type` στα σύνολα κανόνων στα οποία παραπέμπουν, ισχύουν πλέον σε κάθε αξιολόγηση κανόνα DNS. Αυτό περιλαμβάνει τις αντιστοιχίσεις κατά την εσωτερική επίλυση ονομάτων τομέα χωρίς συγκεκριμένο διακομιστή DNS (για παράδειγμα, μια ενέργεια κανόνα δρομολόγησης `resolve` χωρίς ορισμένο `server`). Ο συνδυασμός αυτών των πεδίων με οποιοδήποτε από τα παλιά πεδία DNS που χαρακτηρίστηκαν παρωχημένα στο σημείο **1** στην ίδια διαμόρφωση DNS δεν υποστηρίζεται πλέον και απορρίπτεται κατά την εκκίνηση. Δείτε [Μετεγκατάσταση](/migration/#ip_version-and-query_type-behavior-changes-in-dns-rules).
 
 **3**:
 
@@ -1137,7 +1144,7 @@ title: Αρχείο αλλαγών
 
 **1**:
 
-Δείτε [Πάροχος πιστοποιητικών](/configuration/shared/certificate-provider/) και [Μετεγκατάσταση](/migration/#μετεγκατάσταση-ενσωματωμένου-acme-σε-πάροχο-πιστοποιητικών-migrate-inline-acme-to-certificate-provider).
+Δείτε [Πάροχος πιστοποιητικών](/configuration/shared/certificate-provider/) και [Μετεγκατάσταση](/migration/#migrate-inline-acme-to-certificate-provider).
 
 **2**:
 
@@ -1801,7 +1808,7 @@ __Σκοπεύουμε να επιλύσουμε το πρόβλημα διάθ�
 
 Δείτε [Διακομιστής DNS](/configuration/dns/server/).
 
-Για τη μετεγκατάσταση, δείτε [Μετεγκατάσταση στις νέες μορφές διακομιστή DNS](/migration/#μετεγκατάσταση-σε-νέες-μορφές-διακομιστών-dns-migrate-to-new-dns-server-formats).
+Για τη μετεγκατάσταση, δείτε [Μετεγκατάσταση στις νέες μορφές διακομιστή DNS](/migration/#migrate-to-new-dns-server-formats).
 
 Η συμβατότητα με τις παλιές μορφές θα αφαιρεθεί στο sing-box 1.14.0.
 
@@ -1811,7 +1818,7 @@ __Σκοπεύουμε να επιλύσουμε το πρόβλημα διάθ�
 
 Δείτε [Πεδία Dial](/configuration/shared/dial/#domain_resolver) και [Δρομολόγηση](/configuration/route/#default_domain_resolver).
 
-Για τη μετεγκατάσταση, δείτε [Μετεγκατάσταση στοιχείων κανόνα DNS outbound στον επιλυτή τομέων](/migration/#μετεγκατάσταση-στοιχείων-κανόνα-dns-outbound-σε-επιλυτή-τομέων-migrate-outbound-dns-rule-items-to-domain-resolver).
+Για τη μετεγκατάσταση, δείτε [Μετεγκατάσταση στοιχείων κανόνα DNS outbound στον επιλυτή τομέων](/migration/#migrate-outbound-dns-rule-items-to-domain-resolver).
 
 **3**:
 
@@ -2245,7 +2252,7 @@ _Αυτή η έκδοση αντικαθιστά την 1.11.2, καθώς λό�
 
 Δείτε [Διακομιστής DNS](/configuration/dns/server/).
 
-Για τη μετεγκατάσταση, δείτε [Μετεγκατάσταση στις νέες μορφές διακομιστή DNS](/migration/#μετεγκατάσταση-σε-νέες-μορφές-διακομιστών-dns-migrate-to-new-dns-server-formats).
+Για τη μετεγκατάσταση, δείτε [Μετεγκατάσταση στις νέες μορφές διακομιστή DNS](/migration/#migrate-to-new-dns-server-formats).
 
 Η συμβατότητα με τις παλιές μορφές θα αφαιρεθεί στο sing-box 1.14.0.
 
@@ -2255,7 +2262,7 @@ _Αυτή η έκδοση αντικαθιστά την 1.11.2, καθώς λό�
 
 Δείτε [Πεδία Dial](/configuration/shared/dial/#domain_resolver) και [Δρομολόγηση](/configuration/route/#default_domain_resolver).
 
-Για τη μετεγκατάσταση, δείτε [Μετεγκατάσταση στοιχείων κανόνα DNS outbound στον επιλυτή τομέων](/migration/#μετεγκατάσταση-στοιχείων-κανόνα-dns-outbound-σε-επιλυτή-τομέων-migrate-outbound-dns-rule-items-to-domain-resolver).
+Για τη μετεγκατάσταση, δείτε [Μετεγκατάσταση στοιχείων κανόνα DNS outbound στον επιλυτή τομέων](/migration/#migrate-outbound-dns-rule-items-to-domain-resolver).
 
 **3**:
 
@@ -2303,7 +2310,7 @@ _Αυτή η έκδοση αντικαθιστά την 1.11.2, καθώς λό�
 
 Δείτε [Κανόνας](/configuration/route/rule/), [Ενέργεια κανόνα](/configuration/route/rule_action/), [Κανόνας DNS](/configuration/dns/rule/) και [Ενέργεια κανόνα DNS](/configuration/dns/rule_action/).
 
-Για τη μετεγκατάσταση, δείτε [Μετεγκατάσταση παλιών ειδικών outbounds σε ενέργειες κανόνων](/migration/#μετεγκατάσταση-παλαιών-ειδικών-outbounds-σε-ενέργειες-κανόνων-migrate-legacy-special-outbounds-to-rule-actions), [Μετεγκατάσταση παλιών πεδίων inbound σε ενέργειες κανόνων](/migration/#μετεγκατάσταση-παλαιών-πεδίων-inbound-σε-ενέργειες-κανόνων-migrate-legacy-inbound-fields-to-rule-actions) και [Μετεγκατάσταση παλιών επιλογών δρομολόγησης DNS σε ενέργειες κανόνων](https://github.com/SagerNet/sing-box/blob/05ea0ca00effea4a8e58acdc6c239e153218acfe/docs/migration.md#migrate-legacy-dns-route-options-to-rule-actions).
+Για τη μετεγκατάσταση, δείτε [Μετεγκατάσταση παλιών ειδικών outbounds σε ενέργειες κανόνων](/migration/#migrate-legacy-special-outbounds-to-rule-actions), [Μετεγκατάσταση παλιών πεδίων inbound σε ενέργειες κανόνων](/migration/#migrate-legacy-inbound-fields-to-rule-actions) και [Μετεγκατάσταση παλιών επιλογών δρομολόγησης DNS σε ενέργειες κανόνων](https://github.com/SagerNet/sing-box/blob/05ea0ca00effea4a8e58acdc6c239e153218acfe/docs/migration.md#migrate-legacy-dns-route-options-to-rule-actions).
 
 **2**:
 
@@ -2343,19 +2350,19 @@ _Αυτή η έκδοση αντικαθιστά την 1.11.2, καθώς λό�
 
 **8**:
 
-Δείτε [Ενέργεια κανόνα](/configuration/route/rule_action/#override_address) και [Μετεγκατάσταση πεδίων παράκαμψης προορισμού σε επιλογές δρομολόγησης](/migration/#μετεγκατάσταση-πεδίων-παράκαμψης-προορισμού-σε-επιλογές-δρομολόγησης-migrate-destination-override-fields-to-route-options).
+Δείτε [Ενέργεια κανόνα](/configuration/route/rule_action/#override_address) και [Μετεγκατάσταση πεδίων παράκαμψης προορισμού σε επιλογές δρομολόγησης](/migration/#migrate-destination-override-fields-to-route-options).
 
 **9**:
 
 Το νέο endpoint WireGuard συνδυάζει τις δυνατότητες inbound και outbound. Το παλιό outbound θα αφαιρεθεί στο sing-box 1.13.0.
 
-Δείτε [Endpoint](/configuration/endpoint/), [Endpoint WireGuard](/configuration/endpoint/wireguard/) και [Μετεγκατάσταση πεδίων outbound WireGuard σε επιλογές δρομολόγησης](/migration/#μετεγκατάσταση-outbound-wireguard-σε-endpoint-migrate-wireguard-outbound-to-endpoint).
+Δείτε [Endpoint](/configuration/endpoint/), [Endpoint WireGuard](/configuration/endpoint/wireguard/) και [Μετεγκατάσταση πεδίων outbound WireGuard σε επιλογές δρομολόγησης](/migration/#migrate-wireguard-outbound-to-endpoint).
 
 **10**:
 
 Στο outbound και στο endpoint WireGuard, το GSO θα ενεργοποιείται αυτόματα όταν είναι διαθέσιμο. Δείτε [Outbound WireGuard](/configuration/outbound/wireguard/#gso).
 
-Στο TUN το GSO αφαιρέθηκε. Δείτε [Παρωχημένες λειτουργίες](/deprecated/#επιλογή-gso-στο-tun-gso-option-in-tun).
+Στο TUN το GSO αφαιρέθηκε. Δείτε [Παρωχημένες λειτουργίες](/deprecated/#gso-option-in-tun).
 
 **11**:
 
@@ -2447,7 +2454,7 @@ _Αυτή η έκδοση αντικαθιστά την 1.11.2, καθώς λό�
 
 Στο outbound και στο endpoint WireGuard, το GSO θα ενεργοποιείται αυτόματα όταν είναι διαθέσιμο. Δείτε [Outbound WireGuard](/configuration/outbound/wireguard/#gso).
 
-Στο TUN το GSO αφαιρέθηκε. Δείτε [Παρωχημένες λειτουργίες](/deprecated/#επιλογή-gso-στο-tun-gso-option-in-tun).
+Στο TUN το GSO αφαιρέθηκε. Δείτε [Παρωχημένες λειτουργίες](/deprecated/#gso-option-in-tun).
 
 #### 1.11.0-alpha.19
 
@@ -2458,7 +2465,7 @@ _Αυτή η έκδοση αντικαθιστά την 1.11.2, καθώς λό�
 
 Το νέο endpoint WireGuard συνδυάζει τις δυνατότητες inbound και outbound. Το παλιό outbound θα αφαιρεθεί στο sing-box 1.13.0.
 
-Δείτε [Endpoint](/configuration/endpoint/), [Endpoint WireGuard](/configuration/endpoint/wireguard/) και [Μετεγκατάσταση πεδίων outbound WireGuard σε επιλογές δρομολόγησης](/migration/#μετεγκατάσταση-outbound-wireguard-σε-endpoint-migrate-wireguard-outbound-to-endpoint).
+Δείτε [Endpoint](/configuration/endpoint/), [Endpoint WireGuard](/configuration/endpoint/wireguard/) και [Μετεγκατάσταση πεδίων outbound WireGuard σε επιλογές δρομολόγησης](/migration/#migrate-wireguard-outbound-to-endpoint).
 
 ### 1.10.2
 
@@ -2482,7 +2489,7 @@ _Αυτή η έκδοση αντικαθιστά την 1.11.2, καθώς λό�
 
 **2**:
 
-Δείτε [Ενέργεια κανόνα](/configuration/route/rule_action/#override_address) και [Μετεγκατάσταση πεδίων παράκαμψης προορισμού σε επιλογές δρομολόγησης](/migration/#μετεγκατάσταση-πεδίων-παράκαμψης-προορισμού-σε-επιλογές-δρομολόγησης-migrate-destination-override-fields-to-route-options).
+Δείτε [Ενέργεια κανόνα](/configuration/route/rule_action/#override_address) και [Μετεγκατάσταση πεδίων παράκαμψης προορισμού σε επιλογές δρομολόγησης](/migration/#migrate-destination-override-fields-to-route-options).
 
 #### 1.11.0-alpha.15
 
@@ -2549,7 +2556,7 @@ _Αυτή η έκδοση αντικαθιστά την 1.11.2, καθώς λό�
 
 Δείτε [Κανόνας](/configuration/route/rule/), [Ενέργεια κανόνα](/configuration/route/rule_action/), [Κανόνας DNS](/configuration/dns/rule/) και [Ενέργεια κανόνα DNS](/configuration/dns/rule_action/).
 
-Για τη μετεγκατάσταση, δείτε [Μετεγκατάσταση παλιών ειδικών outbounds σε ενέργειες κανόνων](/migration/#μετεγκατάσταση-παλαιών-ειδικών-outbounds-σε-ενέργειες-κανόνων-migrate-legacy-special-outbounds-to-rule-actions), [Μετεγκατάσταση παλιών πεδίων inbound σε ενέργειες κανόνων](/migration/#μετεγκατάσταση-παλαιών-πεδίων-inbound-σε-ενέργειες-κανόνων-migrate-legacy-inbound-fields-to-rule-actions) και [Μετεγκατάσταση παλιών επιλογών δρομολόγησης DNS σε ενέργειες κανόνων](https://github.com/SagerNet/sing-box/blob/05ea0ca00effea4a8e58acdc6c239e153218acfe/docs/migration.md#migrate-legacy-dns-route-options-to-rule-actions).
+Για τη μετεγκατάσταση, δείτε [Μετεγκατάσταση παλιών ειδικών outbounds σε ενέργειες κανόνων](/migration/#migrate-legacy-special-outbounds-to-rule-actions), [Μετεγκατάσταση παλιών πεδίων inbound σε ενέργειες κανόνων](/migration/#migrate-legacy-inbound-fields-to-rule-actions) και [Μετεγκατάσταση παλιών επιλογών δρομολόγησης DNS σε ενέργειες κανόνων](https://github.com/SagerNet/sing-box/blob/05ea0ca00effea4a8e58acdc6c239e153218acfe/docs/migration.md#migrate-legacy-dns-route-options-to-rule-actions).
 
 **2**:
 
@@ -2619,7 +2626,7 @@ _Αυτή η έκδοση αντικαθιστά την 1.11.2, καθώς λό�
 
 **3**:
 
-Δείτε [Μετεγκατάσταση](/migration/#συγχώνευση-πεδίων-διεύθυνσης-tun-tun-address-fields-are-merged).
+Δείτε [Μετεγκατάσταση](/migration/#tun-address-fields-are-merged).
 
 **4**:
 
@@ -2701,7 +2708,7 @@ _Οι αυτόνομες εκδόσεις του sing-box για macOS (>=1.9.5/
 
 **1**:
 
-Δείτε [Μετεγκατάσταση](/migration/#ενημερώσεις-bundle-identifier-στα-προγράμματα-πελάτες-για-πλατφόρμες-apple-bundle-identifier-updates-in-apple-platform-clients).
+Δείτε [Μετεγκατάσταση](/migration/#bundle-identifier-updates-in-apple-platform-clients).
 
 Συνεχίζουμε τις προσπάθειες επαναφοράς όλων των εφαρμογών sing-box στο App Store και αναμένουμε να ολοκληρωθούν εντός μίας εβδομάδας (το SFI διατίθεται ήδη στο App Store και οι υπόλοιπες εφαρμογές στο TestFlight).
 
@@ -2853,7 +2860,7 @@ _Λόγω προβλημάτων με τον λογαριασμό προγραμ
 
 **1**:
 
-Δείτε [Μετεγκατάσταση](/migration/#συγχώνευση-πεδίων-διεύθυνσης-tun-tun-address-fields-are-merged).
+Δείτε [Μετεγκατάσταση](/migration/#tun-address-fields-are-merged).
 
 **2**:
 
@@ -2974,29 +2981,29 @@ _Λόγω προβλημάτων με τον λογαριασμό προγραμ
 
 **1**:
 
-Δείτε [Μετεγκατάσταση](/migration/#ενημέρωση-συμπεριφοράς-του-domain_suffix-domain_suffix-behavior-update).
+Δείτε [Μετεγκατάσταση](/migration/#domain_suffix-behavior-update).
 
 **2**:
 
-Δείτε [Μετεγκατάσταση](/migration/#ενημέρωση-μορφής-του-process_path-στα-windows-process_path-format-update-on-windows).
+Δείτε [Μετεγκατάσταση](/migration/#process_path-format-update-on-windows).
 
 **3**:
 
 Η νέα λειτουργία DNS επιτρέπει να παρακάμπτετε με μεγαλύτερη ακρίβεια τη διαμεσολάβηση για κινεζικούς ιστοτόπους μέσω **διαρροών DNS**. Αν επιλέξετε αυτή τη μέθοδο, μη χρησιμοποιείτε μη κρυπτογραφημένο τοπικό DNS.
 
-Δείτε [Παλιά πεδία φιλτραρίσματος διευθύνσεων](/configuration/dns/rule#παλαιού-τύπου-πεδία-φιλτραρίσματος-διευθύνσεων-legacy-address-filter-fields).
+Δείτε [Παλιά πεδία φιλτραρίσματος διευθύνσεων](/configuration/dns/rule#legacy-address-filter-fields).
 
-Ενημερώθηκε το [παράδειγμα πελάτη](/manual/proxy/client#χρήση-παράκαμψης-κίνησης-για-χρήστες-στην-κίνα-traffic-bypass-usage-for-chinese-users).
+Ενημερώθηκε το [παράδειγμα πελάτη](/manual/proxy/client#traffic-bypass-usage-for-chinese-users).
 
 **4**:
 
 Δείτε [DNS](/configuration/dns), [Διακομιστής DNS](/configuration/dns/server) και [Κανόνες DNS](/configuration/dns/rule).
 
-Καθώς με αυτή τη λειτουργία δεν διαρρέουν πλέον αιτήματα DNS στο σενάριο που περιγράφεται στην `alpha.1`, ενημερώθηκε το [παράδειγμα πελάτη](/manual/proxy/client#χρήση-παράκαμψης-κίνησης-για-χρήστες-στην-κίνα-traffic-bypass-usage-for-chinese-users).
+Καθώς με αυτή τη λειτουργία δεν διαρρέουν πλέον αιτήματα DNS στο σενάριο που περιγράφεται στην `alpha.1`, ενημερώθηκε το [παράδειγμα πελάτη](/manual/proxy/client#traffic-bypass-usage-for-chinese-users).
 
 **5**:
 
-Η νέα λειτουργία επιτρέπει την αποθήκευση των αποτελεσμάτων ελέγχου των [παλιών πεδίων φιλτραρίσματος διευθύνσεων](/configuration/dns/rule/#παλαιού-τύπου-πεδία-φιλτραρίσματος-διευθύνσεων-legacy-address-filter-fields) στην κρυφή μνήμη μέχρι τη λήξη τους.
+Η νέα λειτουργία επιτρέπει την αποθήκευση των αποτελεσμάτων ελέγχου των [παλιών πεδίων φιλτραρίσματος διευθύνσεων](/configuration/dns/rule/#legacy-address-filter-fields) στην κρυφή μνήμη μέχρι τη λήξη τους.
 
 **6**:
 
@@ -3173,7 +3180,7 @@ _Η Apple έχει αποκλείσει προσωρινά τη διανομή �
 
 **1**:
 
-Η νέα λειτουργία επιτρέπει την αποθήκευση των αποτελεσμάτων ελέγχου των [παλιών πεδίων φιλτραρίσματος διευθύνσεων](/configuration/dns/rule/#παλαιού-τύπου-πεδία-φιλτραρίσματος-διευθύνσεων-legacy-address-filter-fields) στην κρυφή μνήμη μέχρι τη λήξη τους.
+Η νέα λειτουργία επιτρέπει την αποθήκευση των αποτελεσμάτων ελέγχου των [παλιών πεδίων φιλτραρίσματος διευθύνσεων](/configuration/dns/rule/#legacy-address-filter-fields) στην κρυφή μνήμη μέχρι τη λήξη τους.
 
 #### 1.9.0-alpha.7
 
@@ -3198,7 +3205,7 @@ _Η Apple έχει αποκλείσει προσωρινά τη διανομή �
 
 Δείτε [DNS](/configuration/dns), [Διακομιστής DNS](/configuration/dns/server) και [Κανόνες DNS](/configuration/dns/rule).
 
-Καθώς με αυτή τη λειτουργία δεν διαρρέουν πλέον αιτήματα DNS στο σενάριο που περιγράφεται στην `alpha.1`, ενημερώθηκε το [παράδειγμα πελάτη](/manual/proxy/client#χρήση-παράκαμψης-κίνησης-για-χρήστες-στην-κίνα-traffic-bypass-usage-for-chinese-users).
+Καθώς με αυτή τη λειτουργία δεν διαρρέουν πλέον αιτήματα DNS στο σενάριο που περιγράφεται στην `alpha.1`, ενημερώθηκε το [παράδειγμα πελάτη](/manual/proxy/client#traffic-bypass-usage-for-chinese-users).
 
 #### 1.9.0-alpha.1
 
@@ -3208,19 +3215,19 @@ _Η Apple έχει αποκλείσει προσωρινά τη διανομή �
 
 **1**:
 
-Δείτε [Μετεγκατάσταση](/migration/#ενημέρωση-συμπεριφοράς-του-domain_suffix-domain_suffix-behavior-update).
+Δείτε [Μετεγκατάσταση](/migration/#domain_suffix-behavior-update).
 
 **2**:
 
-Δείτε [Μετεγκατάσταση](/migration/#ενημέρωση-μορφής-του-process_path-στα-windows-process_path-format-update-on-windows).
+Δείτε [Μετεγκατάσταση](/migration/#process_path-format-update-on-windows).
 
 **3**:
 
 Η νέα λειτουργία DNS επιτρέπει να παρακάμπτετε με μεγαλύτερη ακρίβεια τη διαμεσολάβηση για κινεζικούς ιστοτόπους μέσω **διαρροών DNS**. Αν επιλέξετε αυτή τη μέθοδο, μη χρησιμοποιείτε μη κρυπτογραφημένο τοπικό DNS.
 
-Δείτε [Παλιά πεδία φιλτραρίσματος διευθύνσεων](/configuration/dns/rule#παλαιού-τύπου-πεδία-φιλτραρίσματος-διευθύνσεων-legacy-address-filter-fields).
+Δείτε [Παλιά πεδία φιλτραρίσματος διευθύνσεων](/configuration/dns/rule#legacy-address-filter-fields).
 
-Ενημερώθηκε το [παράδειγμα πελάτη](/manual/proxy/client#χρήση-παράκαμψης-κίνησης-για-χρήστες-στην-κίνα-traffic-bypass-usage-for-chinese-users).
+Ενημερώθηκε το [παράδειγμα πελάτη](/manual/proxy/client#traffic-bypass-usage-for-chinese-users).
 
 #### 1.8.5
 
@@ -3260,7 +3267,7 @@ _Η Apple έχει αποκλείσει προσωρινά τη διανομή �
 
 **1**:
 
-Δείτε [Αρχείο προσωρινής μνήμης](/configuration/experimental/cache-file/) και [Μετεγκατάσταση](/migration/#μετεγκατάσταση-αρχείου-προσωρινής-μνήμης-από-το-clash-api-σε-ανεξάρτητες-επιλογές-migrate-cache-file-from-clash-api-to-independent-options).
+Δείτε [Αρχείο προσωρινής μνήμης](/configuration/experimental/cache-file/) και [Μετεγκατάσταση](/migration/#migrate-cache-file-from-clash-api-to-independent-options).
 
 **2**:
 
@@ -3268,7 +3275,7 @@ _Η Apple έχει αποκλείσει προσωρινά τη διανομή �
 
 Δείτε [Δρομολόγηση#rule_set](/configuration/route/#rule_set), [Κανόνας δρομολόγησης](/configuration/route/rule/), [Κανόνας DNS](/configuration/dns/rule/), [Σύνολο κανόνων](/configuration/rule-set/), [Πηγαία μορφή](/configuration/rule-set/source-format/) και [Ακέφαλος κανόνας](/configuration/rule-set/headless-rule/).
 
-Για τη μετεγκατάσταση των πόρων GEO, δείτε [Μετεγκατάσταση του GeoIP σε σύνολα κανόνων](/migration/#μετεγκατάσταση-geoip-σε-σύνολα-κανόνων-migrate-geoip-to-rule-sets) και [Μετεγκατάσταση του Geosite σε σύνολα κανόνων](/migration/#μετεγκατάσταση-geosite-σε-σύνολα-κανόνων-migrate-geosite-to-rule-sets).
+Για τη μετεγκατάσταση των πόρων GEO, δείτε [Μετεγκατάσταση του GeoIP σε σύνολα κανόνων](/migration/#migrate-geoip-to-rule-sets) και [Μετεγκατάσταση του Geosite σε σύνολα κανόνων](/migration/#migrate-geosite-to-rule-sets).
 
 **3**:
 
@@ -3280,7 +3287,7 @@ _Η Apple έχει αποκλείσει προσωρινά τη διανομή �
 
 **5**:
 
-Η χώρα `private` του GeoIP δεν υπήρξε ποτέ και υλοποιούνταν στην πραγματικότητα μέσα στο V2Ray. Καθώς το GeoIP χαρακτηρίστηκε παρωχημένο, κάναμε αυτόν τον κανόνα ανεξάρτητο. Δείτε [Μετεγκατάσταση](/migration/#μετεγκατάσταση-geoip-σε-σύνολα-κανόνων-migrate-geoip-to-rule-sets).
+Η χώρα `private` του GeoIP δεν υπήρξε ποτέ και υλοποιούνταν στην πραγματικότητα μέσα στο V2Ray. Καθώς το GeoIP χαρακτηρίστηκε παρωχημένο, κάναμε αυτόν τον κανόνα ανεξάρτητο. Δείτε [Μετεγκατάσταση](/migration/#migrate-geoip-to-rule-sets).
 
 **6**:
 
@@ -3469,7 +3476,7 @@ _Λόγω της μεγάλης αναμονής, κυκλοφορούμε αυ�
 
 **1**:
 
-Η χώρα `private` του GeoIP δεν υπήρξε ποτέ και υλοποιούνταν στην πραγματικότητα μέσα στο V2Ray. Καθώς το GeoIP χαρακτηρίστηκε παρωχημένο, κάναμε αυτόν τον κανόνα ανεξάρτητο. Δείτε [Μετεγκατάσταση](/migration/#μετεγκατάσταση-geoip-σε-σύνολα-κανόνων-migrate-geoip-to-rule-sets).
+Η χώρα `private` του GeoIP δεν υπήρξε ποτέ και υλοποιούνταν στην πραγματικότητα μέσα στο V2Ray. Καθώς το GeoIP χαρακτηρίστηκε παρωχημένο, κάναμε αυτόν τον κανόνα ανεξάρτητο. Δείτε [Μετεγκατάσταση](/migration/#migrate-geoip-to-rule-sets).
 
 #### 1.8.0-alpha.1
 
@@ -3480,7 +3487,7 @@ _Λόγω της μεγάλης αναμονής, κυκλοφορούμε αυ�
 
 **1**:
 
-Δείτε [Αρχείο προσωρινής μνήμης](/configuration/experimental/cache-file/) και [Μετεγκατάσταση](/migration/#μετεγκατάσταση-αρχείου-προσωρινής-μνήμης-από-το-clash-api-σε-ανεξάρτητες-επιλογές-migrate-cache-file-from-clash-api-to-independent-options).
+Δείτε [Αρχείο προσωρινής μνήμης](/configuration/experimental/cache-file/) και [Μετεγκατάσταση](/migration/#migrate-cache-file-from-clash-api-to-independent-options).
 
 **2**:
 
@@ -3488,7 +3495,7 @@ _Λόγω της μεγάλης αναμονής, κυκλοφορούμε αυ�
 
 Δείτε [Δρομολόγηση#rule_set](/configuration/route/#rule_set), [Κανόνας δρομολόγησης](/configuration/route/rule/), [Κανόνας DNS](/configuration/dns/rule/), [Σύνολο κανόνων](/configuration/rule-set/), [Πηγαία μορφή](/configuration/rule-set/source-format/) και [Ακέφαλος κανόνας](/configuration/rule-set/headless-rule/).
 
-Για τη μετεγκατάσταση των πόρων GEO, δείτε [Μετεγκατάσταση του GeoIP σε σύνολα κανόνων](/migration/#μετεγκατάσταση-geoip-σε-σύνολα-κανόνων-migrate-geoip-to-rule-sets) και [Μετεγκατάσταση του Geosite σε σύνολα κανόνων](/migration/#μετεγκατάσταση-geosite-σε-σύνολα-κανόνων-migrate-geosite-to-rule-sets).
+Για τη μετεγκατάσταση των πόρων GEO, δείτε [Μετεγκατάσταση του GeoIP σε σύνολα κανόνων](/migration/#migrate-geoip-to-rule-sets) και [Μετεγκατάσταση του Geosite σε σύνολα κανόνων](/migration/#migrate-geosite-to-rule-sets).
 
 **3**:
 
@@ -3856,7 +3863,7 @@ _Λόγω της μεγάλης αναμονής, κυκλοφορούμε αυ�
 
 **5**:
 
-Υποστηρίζονται μόνο τα `Alibaba Cloud DNS` και `Cloudflare`. Δείτε [Πεδία ACME](/configuration/shared/tls#πεδία-acme-acme-fields) και [Πεδία πρόκλησης DNS01](/configuration/shared/dns01_challenge/).
+Υποστηρίζονται μόνο τα `Alibaba Cloud DNS` και `Cloudflare`. Δείτε [Πεδία ACME](/configuration/shared/tls#acme-fields) και [Πεδία πρόκλησης DNS01](/configuration/shared/dns01_challenge/).
 
 **6**:
 
@@ -3924,7 +3931,7 @@ Global Flags:
 
 **1**:
 
-Υποστηρίζονται μόνο τα `Alibaba Cloud DNS` και `Cloudflare`. Δείτε [Πεδία ACME](/configuration/shared/tls#πεδία-acme-acme-fields) και [Πεδία πρόκλησης DNS01](/configuration/shared/dns01_challenge/).
+Υποστηρίζονται μόνο τα `Alibaba Cloud DNS` και `Cloudflare`. Δείτε [Πεδία ACME](/configuration/shared/tls#acme-fields) και [Πεδία πρόκλησης DNS01](/configuration/shared/dns01_challenge/).
 
 #### 1.5.0-beta.10
 
@@ -4716,7 +4723,7 @@ Global Flags:
 
 *2*:
 
-Το ECH (Encrypted Client Hello) είναι μια επέκταση TLS που επιτρέπει στο πρόγραμμα-πελάτη να κρυπτογραφεί το πρώτο μέρος του μηνύματος ClientHello. Δείτε [TLS#ECH](/configuration/shared/tls/#πεδία-ech-ech-fields).
+Το ECH (Encrypted Client Hello) είναι μια επέκταση TLS που επιτρέπει στο πρόγραμμα-πελάτη να κρυπτογραφεί το πρώτο μέρος του μηνύματος ClientHello. Δείτε [TLS#ECH](/configuration/shared/tls/#ech-fields).
 
 Το uTLS είναι ένα fork του «crypto/tls» που παρέχει προστασία από την αναγνώριση μέσω αποτυπώματος ClientHello. Δείτε [TLS#uTLS](/configuration/shared/tls#utls).
 

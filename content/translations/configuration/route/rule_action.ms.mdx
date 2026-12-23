@@ -147,9 +147,9 @@ Untuk permintaan gema ICMP:
 
 #### no_drop
 
-Jika tidak didayakan, `method` akan ditulis ganti sementara kepada `drop` selepas 50 cetusan dalam 30 saat.
+Jika tidak didayakan, `method` akan ditimpa sementara kepada `drop` selepas 50 pencetusan dalam 30s.
 
-Tidak tersedia apabila `method` ditetapkan kepada `drop`.
+Tidak tersedia apabila `method` ditetapkan kepada drop.
 
 ### hijack-dns
 
@@ -346,13 +346,13 @@ Proksi mungkin menyelesaikan domain itu kepada alamat IP yang berbeza.
 
 #### disable_cache
 
-Nyahaktifkan cache dan penyimpanan cache dalam pertanyaan ini.
+Nyahdayakan cache dan simpanan cache dalam pertanyaan ini.
 
 #### disable_optimistic_cache
 
 <Callout type="info" title="Sejak sing-box 1.14.0" />
 
-Nyahaktifkan pengcachean DNS optimistik dalam pertanyaan ini.
+Nyahdayakan cache DNS optimistik dalam pertanyaan ini.
 
 #### rewrite_ttl
 
@@ -364,12 +364,12 @@ Tulis semula TTL dalam respons DNS.
 
 Tulis ganti tamat masa pertanyaan DNS untuk carian ini.
 
-Akan menulis ganti `dns.timeout`.
+Akan menggantikan `dns.timeout`.
 
 #### client_subnet
 
-Tambahkan rekod tambahan OPT `edns0-subnet` dengan awalan IP yang ditentukan pada setiap pertanyaan secara lalai.
+Tambah rekod tambahan OPT `edns0-subnet` dengan awalan IP yang ditentukan pada setiap pertanyaan secara lalai.
 
-Jika nilai ialah alamat IP dan bukannya awalan, `/32` atau `/128` akan ditambah secara automatik.
+Jika nilai ialah alamat IP dan bukan awalan, `/32` atau `/128` akan ditambah secara automatik.
 
-Akan menulis ganti `dns.client_subnet`.
+Akan menggantikan `dns.client_subnet`.

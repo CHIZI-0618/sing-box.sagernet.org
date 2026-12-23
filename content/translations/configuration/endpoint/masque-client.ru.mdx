@@ -6,7 +6,7 @@ title: Клиент MASQUE
 
 Конечная точка `masque-client` — клиент IP-проксирования поверх HTTP ([RFC 9484](https://datatracker.ietf.org/doc/html/rfc9484), CONNECT-IP).
 
-## Структура [#structure]
+### Структура [#structure]
 
 ```json
 {
@@ -24,7 +24,7 @@ title: Клиент MASQUE
   "disable_version_fallback": false,
   "connection_rotation_interval": "",
   "http2_connect_mode": "extended",
-  "capsule_include_context_id": true,
+  "disable_capsule_context_id": false,
   "tls": {},
   "address": [],
   "advertise_routes": [],
@@ -45,45 +45,45 @@ title: Клиент MASQUE
 
 </Callout>
 
-## Поля [#fields]
+### Поля [#fields]
 
-### server
+#### server
 
 **Обязательно**
 
 Адрес сервера.
 
-### server_port
+#### server_port
 
 **Обязательно**
 
 Порт сервера.
 
-### username
+#### username
 
 Имя пользователя для базовой авторизации.
 
-### password
+#### password
 
 Пароль для базовой авторизации.
 
-### protocol
+#### protocol
 
 Токен протокола, отправляемый в заголовке `Upgrade` HTTP/1.1 или в псевдозаголовке `:protocol` Extended CONNECT в HTTP/2 и HTTP/3.
 
-По умолчанию — `connect-ip`.
+По умолчанию используется `connect-ip`.
 
-### path
+#### path
 
 Путь шаблона URI ресурса IP-проксирования; может содержать переменные `target` и `ipproto`.
 
 По умолчанию используется `/.well-known/masque/ip/{target}/{ipproto}/`.
 
-### headers
+#### headers
 
 Дополнительные заголовки HTTP-запроса.
 
-### version
+#### version
 
 Версия HTTP.
 
@@ -93,44 +93,38 @@ title: Клиент MASQUE
 
 При значении `2` [поля QUIC](#quic-fields) заменяются [полями HTTP2](#http2-fields).
 
-### disable_version_fallback
+#### disable_version_fallback
 
 Отключить автоматический переход на более низкую версию HTTP.
 
-### connection_rotation_interval
+#### connection_rotation_interval
 
 О ротации соединений HTTP/2 и HTTP/3 см. [HTTP-клиент](/configuration/shared/http-client/#connection_rotation_interval).
 
-### http2_connect_mode
+#### http2_connect_mode
 
 Выбирает формат запроса CONNECT для HTTP/2, в том числе при переходе с HTTP/3.
 
 - `extended` (по умолчанию) использует Extended CONNECT с [protocol](#protocol) и [path](#path).
-- `plain` отправляет обычный запрос CONNECT на хост и порт. Псевдозаголовки `:protocol`, `:scheme` и `:path` опускаются, заголовок `Capsule-Protocol` не добавляется.
-  Заголовки, требуемые сервером, задайте в [headers](#headers).
+- `plain` использует обычный запрос CONNECT.
 
-### capsule_include_context_id
+#### disable_capsule_context_id
 
-Добавлять Context ID 0 перед каждым IP-пакетом в капсулах DATAGRAM. По умолчанию включено.
+Не включать Context ID в капсулы DATAGRAM.
 
-Отключите этот параметр для серверов, которые отправляют и принимают в капсулах DATAGRAM необработанные IP-пакеты.
-Собственные датаграммы HTTP/3 всегда содержат Context ID.
-
-### tls
+#### tls
 
 Конфигурация TLS, см. [TLS](/configuration/shared/tls/#outbound).
 
 Обязательно для HTTP/3.
 
-### address
+#### address
 
-Статические локальные адреса туннеля в нотации CIDR, например `192.0.2.2/32` и `2001:db8::2/128`.
+Список IP-префиксов, назначаемых интерфейсу.
 
-Если не задано, клиент запрашивает адреса у сервера.
-Если задано, клиент использует эти адреса при каждом подключении и игнорирует адреса, назначенные сервером.
-Помимо [advertise_routes](#advertise_routes), клиент принимает пакеты, адресованные этим префиксам.
+Если не задано, запрашивается у сервера.
 
-### advertise_routes
+#### advertise_routes
 
 Список IP-префиксов, объявляемых серверу.
 
@@ -138,7 +132,7 @@ title: Клиент MASQUE
 
 Серверы sing-box принимают только префиксы, разрешённые в [users.allowed_routes](/configuration/endpoint/masque-server/#usersallowed_routes).
 
-### system
+#### system
 
 Использовать системный интерфейс.
 
@@ -146,38 +140,38 @@ title: Клиент MASQUE
 
 Если отключено, sing-box использует внутренний сетевой стек.
 
-### name
+#### name
 
 Пользовательское имя системного интерфейса.
 
 По умолчанию используется автоматически сгенерированное имя интерфейса `masque`.
 
-### mtu
+#### mtu
 
 MTU туннеля.
 
 По умолчанию используется `1280`.
 
-### on_demand
+#### on_demand
 
 Разрешить отключение конечной точки при необходимости.
 
-## Поля HTTP2 [#http2-fields]
+### Поля HTTP2 [#http2-fields]
 
 Если `version` имеет значение `2`.
 
 Подробнее см. в разделе [Поля HTTP2](/configuration/shared/http2/).
 
-## Поля QUIC [#quic-fields]
+### Поля QUIC [#quic-fields]
 
 Если `version` имеет значение `3` (по умолчанию).
 
 Подробнее см. в разделе [Поля QUIC](/configuration/shared/quic/).
 
-## Поля UDP NAT [#udp-nat-fields]
+### Поля UDP NAT [#udp-nat-fields]
 
 Подробнее см. в разделе [Поля UDP NAT](/configuration/shared/udp-nat/).
 
-## Поля подключения [#dial-fields]
+### Поля подключения [#dial-fields]
 
 Подробнее см. в разделе [Поля подключения](/configuration/shared/dial/).

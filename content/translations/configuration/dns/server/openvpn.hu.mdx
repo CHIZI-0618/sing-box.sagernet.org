@@ -37,15 +37,11 @@ A modern `dns` beállítások és a régi `dhcp-option DNS`/`DNS6`, valamint `DO
 
 #### accept_default_resolvers
 
-A küldött feloldók használata azokhoz a lekérdezésekhez, amelyek nem egyeznek egyetlen küldött `resolve-domains`, `DOMAIN-ROUTE` vagy keresésitartomány-utótaggal sem.
-
-Ha le van tiltva, a nem egyező lekérdezésekre `NXDOMAIN` a válasz.
+A VPN DNS-kiszolgálóinak használata a hirdetett keresési tartományokon kívüli lekérdezésekhez.
 
 #### accept_search_domain
 
-Ha engedélyezve van, és vannak küldött keresési tartományok, az egycímkés lekérdezések (például `intranet`) minden keresési tartománnyal újrapróbálásra kerülnek, amíg valamelyik fel nem oldódik.
-
-Ha nincs elérhető keresési tartomány, az eredeti egycímkés lekérdezés a szokásos alapértelmezett feloldói viselkedést követi.
+Egycímkés név feloldásakor sorra kipróbálja az összes hirdetett keresési tartományt.
 
 ### Példa [#example]
 

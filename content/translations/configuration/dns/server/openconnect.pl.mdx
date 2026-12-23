@@ -35,15 +35,11 @@ Zapytania DNS są wysyłane przez punkt końcowy OpenConnect do serwerów rozpoz
 
 #### accept_default_resolvers
 
-Akceptuje ogólne serwery rozpoznawania nazw przekazane przez serwer VPN dla niedopasowanych zapytań.
-
-Gdy opcja jest włączona, ogólne serwery rozpoznawania nazw są używane jako domyślne tylko wtedy, gdy serwer wymaga przesyłania całego ruchu DNS przez tunel lub gdy nie dostarcza reguł ani sufiksów split-DNS. W przeciwnym razie niedopasowane zapytania zwracają `NXDOMAIN`.
+Używa serwerów DNS sieci VPN dla zapytań spoza ogłaszanych domen wyszukiwania.
 
 #### accept_search_domain
 
-Gdy opcja jest włączona i dostępne są przekazane domeny wyszukiwania, zapytania jednoczłonowe (np. `intranet`) są ponawiane z każdą domeną wyszukiwania, dopóki jedno nie zostanie rozwiązane.
-
-Jeśli każde rozwinięcie domeny wyszukiwania zwróci `NXDOMAIN`, pierwotna nazwa niekwalifikowana podlega standardowemu zachowaniu domyślnego serwera rozpoznawania nazw.
+Podczas rozwiązywania nazwy jednoczłonowej próbuje kolejno każdej ogłaszanej domeny wyszukiwania.
 
 ### Przykłady [#examples]
 

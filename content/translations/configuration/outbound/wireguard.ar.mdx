@@ -112,7 +112,7 @@ title: WireGuard
 
 **مطلوب**
 
-يتطلب WireGuard مفاتيح عامة وخاصة بترميز base64. يمكن إنشاؤها باستخدام الأداة wg(8):
+يتطلب WireGuard مفاتيح عامة وخاصة مرمّزة بـ base64. يمكن توليدها باستخدام الأداة wg(8):
 
 ```shell
 wg genkey
@@ -151,13 +151,13 @@ echo "private key" | wg pubkey
 
 #### workers
 
-عدد عمّال WireGuard.
+عدد عمّال (workers) WireGuard.
 
-يُستخدم عدد وحدات CPU افتراضيًا.
+يُستخدم عدد أنوية المعالج افتراضيًا.
 
 #### mtu
 
-MTU الخاص بـ WireGuard.
+قيمة MTU لـ WireGuard.
 
 سيُستخدم 1408 إذا كان فارغًا.
 

@@ -6,7 +6,7 @@ title: SSTP-Client
 
 Der `sstp-client`-Endpunkt ist ein [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/)-Client.
 
-## Struktur [#structure]
+### Struktur [#structure]
 
 ```json
 {
@@ -44,37 +44,45 @@ Der `sstp-client`-Endpunkt ist ein [SSTP](https://learn.microsoft.com/en-us/open
 }
 ```
 
-## Felder [#fields]
+### Felder [#fields]
 
-### server
+#### server
 
 **Erforderlich**
 
-Adresse des SSTP-Servers.
+Die Serveradresse.
 
-### server_port
+#### server_port
 
-Port des SSTP-Servers.
+Der Serverport.
 
-### host
+Standardmäßig wird `443` verwendet.
+
+#### host
 
 HTTP-Header `Host`.
 
-### tls
+#### tls
 
 **Erforderlich**
 
 TLS-Konfiguration, siehe [TLS](/configuration/shared/tls/#outbound).
 
-### username, password
+#### username
 
-Anmeldedaten für die kennwortbasierte PPP-Authentifizierung. Der Benutzername kann eine Windows-Domäne enthalten.
+Benutzername für die kennwortbasierte PPP-Authentifizierung.
 
-### identity
+Kann eine Windows-Domäne enthalten.
+
+#### password
+
+Kennwort für die kennwortbasierte PPP-Authentifizierung.
+
+#### identity
 
 Äußere EAP-Identität.
 
-### auth_methods
+#### auth_methods
 
 PPP-Authentifizierungsmethoden in der Reihenfolge ihrer Priorität.
 
@@ -89,52 +97,80 @@ PPP-Authentifizierungsmethoden in der Reihenfolge ihrer Priorität.
 | `eap-tls` | EAP-TLS |
 | `peap` | PEAPv0 mit EAP-MSCHAPv2 oder EAP-TLS |
 
-### eap_tls
+#### eap_tls
 
 TLS-Konfiguration für EAP-TLS und PEAP.
 
-#### server_name, insecure
+#### eap_tls.server_name
 
-Servername und Einstellungen zur Zertifikatsprüfung für die innere TLS-Verbindung, siehe [TLS](/configuration/shared/tls/#outbound).
+Servername zur Prüfung des inneren TLS-Serverzertifikats.
 
-#### certificate, certificate_path
+Standardmäßig wird der Servername aus `tls` verwendet.
 
-Vertrauenswürdige CA-Zertifikate im PEM-Format oder Pfade zu den PEM-Dateien.
+#### eap_tls.insecure
 
-#### client_certificate, client_certificate_path
+Akzeptiert jedes innere TLS-Serverzertifikat.
 
-Zertifikatskette des Clients im PEM-Format oder Pfad zur Zertifikatskette. Für EAP-TLS erforderlich.
+#### eap_tls.certificate
 
-#### client_key, client_key_path
+Zeilen-Array vertrauenswürdiger CA-Zertifikate zur Prüfung des inneren TLS-Serverzertifikats, im PEM-Format.
 
-Privater Schlüssel des Clients im PEM-Format oder Pfad zum Schlüssel. Für EAP-TLS erforderlich.
+#### eap_tls.certificate_path
 
-### mppe
+Der Pfad zu vertrauenswürdigen CA-Zertifikaten zur Prüfung des inneren TLS-Serverzertifikats, im PEM-Format.
+
+#### eap_tls.client_certificate
+
+Zeilen-Array der Client-Zertifikatskette, im PEM-Format.
+
+Für EAP-TLS erforderlich.
+
+#### eap_tls.client_certificate_path
+
+Der Pfad zur Client-Zertifikatskette, im PEM-Format.
+
+#### eap_tls.client_key
+
+Zeilen-Array des privaten Client-Schlüssels, im PEM-Format.
+
+Für EAP-TLS erforderlich.
+
+#### eap_tls.client_key_path
+
+Der Pfad zum privaten Client-Schlüssel, im PEM-Format.
+
+#### mppe
 
 Fordert bei der PPP-Aushandlung die Microsoft-Punkt-zu-Punkt-Verschlüsselung (MPPE) an.
 
-### system
+#### system
 
 Verwendet eine Systemschnittstelle.
 
-Erfordert erhöhte Rechte.
+Erfordert Privilegien und darf nicht mit vorhandenen Systemschnittstellen kollidieren.
 
-### name
+Wenn deaktiviert, verwendet sing-box den internen Netzwerkstack.
+
+#### name
 
 Benutzerdefinierter Schnittstellenname für die Systemschnittstelle.
 
-### mtu
+Standardmäßig wird ein automatisch generierter `sstp`-Schnittstellenname verwendet.
 
-Maximale Größe der PPP-Nutzdaten in Byte.
+#### mtu
 
-### on_demand
+Tunnel-MTU.
+
+Standardmäßig wird `1500` verwendet.
+
+#### on_demand
 
 Erlaubt, dass der Endpunkt bei Bedarf getrennt wird.
 
-## UDP-NAT-Felder [#udp-nat-fields]
+### UDP-NAT-Felder [#udp-nat-fields]
 
 Details findest du unter [UDP-NAT-Felder](/configuration/shared/udp-nat/).
 
-## Dial-Felder [#dial-fields]
+### Dial-Felder [#dial-fields]
 
 Details findest du unter [Dial-Felder](/configuration/shared/dial/).

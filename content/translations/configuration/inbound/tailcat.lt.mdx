@@ -70,15 +70,33 @@ Nesuderinama su `derp_servers`.
 
 #### derp_servers
 
-Pasirinktiniai DERP serveriai [DERPNode](https://pkg.go.dev/tailscale.com/tailcfg#DERPNode) formatu, su snake_case laukų pavadinimais.
+Pasirinktiniai DERP serveriai.
 
-Nesuderinama su `derp_map_url` ir `derp_region`.
-
-Masyvo reikšmės nustatymas į eilutę `__HOST__` atitinka tokią konfigūraciją:
+Objekto formatas:
 
 ```json
-{ "host": __HOST__ }
+{
+  "server": "",
+  "server_port": 0,
+  "stun_port": 0,
+  "tls": {}
+}
 ```
+
+Objekto laukai:
+
+- `server`: **Privaloma** DERP serverio adresas.
+- `server_port`: DERP serverio prievadas. Numatytoji reikšmė – `443`.
+- `stun_port`: STUN serverio prievadas. Numatytoji reikšmė – `3478`.
+- `tls`: [TLS](/configuration/shared/tls/#outbound)
+
+Masyvo reikšmės nustatymas į eilutę `__SERVER__` atitinka tokią konfigūraciją:
+
+```json
+{ "server": __SERVER__ }
+```
+
+Nesuderinama su `derp_map_url`, `derp_region` ir `http_client`.
 
 #### http_client
 

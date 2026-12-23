@@ -6,7 +6,7 @@ title: Πρόγραμμα-πελάτης MASQUE
 
 Το τελικό σημείο `masque-client` είναι πρόγραμμα-πελάτης διοχέτευσης IP μέσω HTTP ([RFC 9484](https://datatracker.ietf.org/doc/html/rfc9484), CONNECT-IP).
 
-## Δομή [#structure]
+### Δομή [#structure]
 
 ```json
 {
@@ -24,7 +24,7 @@ title: Πρόγραμμα-πελάτης MASQUE
   "disable_version_fallback": false,
   "connection_rotation_interval": "",
   "http2_connect_mode": "extended",
-  "capsule_include_context_id": true,
+  "disable_capsule_context_id": false,
   "tls": {},
   "address": [],
   "advertise_routes": [],
@@ -45,45 +45,45 @@ title: Πρόγραμμα-πελάτης MASQUE
 
 </Callout>
 
-## Πεδία [#fields]
+### Πεδία [#fields]
 
-### server
+#### server
 
 **Υποχρεωτικό**
 
 Η διεύθυνση του διακομιστή.
 
-### server_port
+#### server_port
 
 **Υποχρεωτικό**
 
 Η θύρα του διακομιστή.
 
-### username
+#### username
 
 Όνομα χρήστη για εξουσιοδότηση Basic.
 
-### password
+#### password
 
 Κωδικός πρόσβασης για εξουσιοδότηση Basic.
 
-### protocol
+#### protocol
 
 Token πρωτοκόλλου που αποστέλλεται στην κεφαλίδα `Upgrade` του HTTP/1.1 ή στην ψευδοκεφαλίδα `:protocol` του Extended CONNECT σε HTTP/2 και HTTP/3.
 
-Προεπιλογή: `connect-ip`.
+Από προεπιλογή χρησιμοποιείται `connect-ip`.
 
-### path
+#### path
 
 Διαδρομή URI template του πόρου διοχέτευσης IP· μπορεί να περιέχει τις μεταβλητές `target` και `ipproto`.
 
 Από προεπιλογή χρησιμοποιείται `/.well-known/masque/ip/{target}/{ipproto}/`.
 
-### headers
+#### headers
 
 Πρόσθετες κεφαλίδες του αιτήματος HTTP.
 
-### version
+#### version
 
 Έκδοση HTTP.
 
@@ -93,44 +93,38 @@ Token πρωτοκόλλου που αποστέλλεται στην κεφαλ
 
 Όταν είναι `2`, τα [Πεδία QUIC](#quic-fields) αντικαθίστανται από τα [Πεδία HTTP2](#http2-fields).
 
-### disable_version_fallback
+#### disable_version_fallback
 
 Απενεργοποίηση της αυτόματης υποχώρησης σε χαμηλότερη έκδοση HTTP.
 
-### connection_rotation_interval
+#### connection_rotation_interval
 
 Δείτε [Πρόγραμμα-πελάτης HTTP](/configuration/shared/http-client/#connection_rotation_interval) για την εναλλαγή συνδέσεων HTTP/2 και HTTP/3.
 
-### http2_connect_mode
+#### http2_connect_mode
 
 Επιλέγει τη μορφή του αιτήματος CONNECT για HTTP/2, συμπεριλαμβανομένης της υποχώρησης από HTTP/3.
 
 - Το `extended` (προεπιλογή) χρησιμοποιεί Extended CONNECT με [protocol](#protocol) και [path](#path).
-- Το `plain` στέλνει ένα κανονικό αίτημα CONNECT προς τον host και τη θύρα. Παραλείπει τα `:protocol`, `:scheme` και `:path` και δεν προσθέτει την κεφαλίδα `Capsule-Protocol`.
-  Χρησιμοποιήστε τα [headers](#headers) για όποιες κεφαλίδες απαιτεί ο διακομιστής.
+- Το `plain` χρησιμοποιεί ένα κανονικό αίτημα CONNECT.
 
-### capsule_include_context_id
+#### disable_capsule_context_id
 
-Συμπερίληψη του Context ID 0 πριν από κάθε πακέτο IP στις κάψουλες DATAGRAM. Ενεργοποιημένο από προεπιλογή.
+Να μη συμπεριλαμβάνεται το Context ID στις κάψουλες DATAGRAM.
 
-Απενεργοποιήστε αυτήν την επιλογή για διακομιστές που στέλνουν και λαμβάνουν ακατέργαστα πακέτα IP σε κάψουλες DATAGRAM.
-Τα εγγενή datagrams του HTTP/3 περιλαμβάνουν πάντα το Context ID.
-
-### tls
+#### tls
 
 Ρυθμίσεις TLS, δείτε το [TLS](/configuration/shared/tls/#outbound).
 
 Απαιτείται για HTTP/3.
 
-### address
+#### address
 
-Στατικές τοπικές διευθύνσεις σήραγγας σε σημειογραφία CIDR, για παράδειγμα `192.0.2.2/32` και `2001:db8::2/128`.
+Λίστα προθεμάτων IP που θα εκχωρηθούν στη διεπαφή.
 
-Αν είναι κενό, το πρόγραμμα-πελάτης ζητά διευθύνσεις από τον διακομιστή.
-Όταν έχει ρυθμιστεί, το πρόγραμμα-πελάτης χρησιμοποιεί αυτές τις διευθύνσεις σε κάθε σύνδεση και αγνοεί τις αναθέσεις διευθύνσεων από τον διακομιστή.
-Το πρόγραμμα-πελάτης δέχεται πακέτα με προορισμό αυτά τα προθέματα, επιπλέον των [advertise_routes](#advertise_routes).
+Αν είναι κενό, ζητούνται από τον διακομιστή.
 
-### advertise_routes
+#### advertise_routes
 
 Λίστα προθεμάτων IP που ανακοινώνονται στον διακομιστή.
 
@@ -138,46 +132,46 @@ Token πρωτοκόλλου που αποστέλλεται στην κεφαλ
 
 Οι διακομιστές sing-box αποδέχονται μόνο προθέματα που επιτρέπονται από το [users.allowed_routes](/configuration/endpoint/masque-server/#usersallowed_routes).
 
-### system
+#### system
 
 Χρήση διεπαφής συστήματος.
 
-Απαιτεί δικαιώματα και δεν πρέπει να συγκρούεται με υπάρχουσες διεπαφές συστήματος.
+Απαιτεί αυξημένα δικαιώματα και δεν μπορεί να έρχεται σε διένεξη με υπάρχουσες διεπαφές συστήματος.
 
 Αν είναι απενεργοποιημένο, το sing-box χρησιμοποιεί την εσωτερική στοίβα δικτύου.
 
-### name
+#### name
 
-Προσαρμοσμένο όνομα για τη διεπαφή συστήματος.
+Προσαρμοσμένο όνομα διεπαφής για τη διεπαφή συστήματος.
 
 Από προεπιλογή χρησιμοποιείται ένα αυτόματα παραγόμενο όνομα διεπαφής `masque`.
 
-### mtu
+#### mtu
 
-MTU της σήραγγας.
+MTU σήραγγας.
 
 Από προεπιλογή χρησιμοποιείται `1280`.
 
-### on_demand
+#### on_demand
 
 Επιτρέπει την αποσύνδεση του τελικού σημείου όταν χρειάζεται.
 
-## Πεδία HTTP2 [#http2-fields]
+### Πεδία HTTP2 [#http2-fields]
 
 Όταν το `version` είναι `2`.
 
 Για λεπτομέρειες, ανατρέξτε στα [Πεδία HTTP2](/configuration/shared/http2/).
 
-## Πεδία QUIC [#quic-fields]
+### Πεδία QUIC [#quic-fields]
 
 Όταν το `version` είναι `3` (προεπιλογή).
 
 Για λεπτομέρειες, ανατρέξτε στα [Πεδία QUIC](/configuration/shared/quic/).
 
-## Πεδία UDP NAT [#udp-nat-fields]
+### Πεδία UDP NAT [#udp-nat-fields]
 
 Για λεπτομέρειες, ανατρέξτε στα [Πεδία UDP NAT](/configuration/shared/udp-nat/).
 
-## Πεδία Dial [#dial-fields]
+### Πεδία Dial [#dial-fields]
 
 Για λεπτομέρειες, ανατρέξτε στα [Πεδία Dial](/configuration/shared/dial/).

@@ -6,7 +6,7 @@ title: MASQUE سرور
 
 `masque-server` اینڈ پوائنٹ HTTP کے ذریعے IP پراکسی کے لیے سرور ہے ([RFC 9484](https://datatracker.ietf.org/doc/html/rfc9484)، CONNECT-IP)۔
 
-## ساخت [#structure]
+### ساخت [#structure]
 
 ```json
 {
@@ -43,13 +43,13 @@ title: MASQUE سرور
 
 </Callout>
 
-## لسن فیلڈز [#listen-fields]
+### لسن فیلڈز [#listen-fields]
 
 تفصیلات کے لیے [لسن فیلڈز](/configuration/shared/listen/) دیکھیں۔ `udp_timeout` نیچے دیے گئے [UDP NAT فیلڈز](#udp-nat-fields) کا حصہ ہے۔
 
-## فیلڈز [#fields]
+### فیلڈز [#fields]
 
-### version
+#### version
 
 خدمت فراہم کرنے کے لیے HTTP ورژنز کی فہرست۔
 
@@ -59,17 +59,17 @@ title: MASQUE سرور
 
 `3` کے لیے TLS لازمی ہے۔
 
-### users
+#### users
 
 HTTP صارفین، جن کی توثیق `Authorization` ہیڈر کے ذریعے ہوتی ہے۔
 
 خالی ہونے پر کسی توثیق کی ضرورت نہیں۔
 
-### users.address
+#### users.address
 
 صارف کے لیے مخصوص، [address](#address) کے اندر IP پریفکسز کی فہرست۔
 
-### users.allowed_routes
+#### users.allowed_routes
 
 ان IP پریفکسز کی فہرست جنہیں صارف سرور کو مشتہر کر سکتا ہے۔
 
@@ -77,21 +77,19 @@ HTTP صارفین، جن کی توثیق `Authorization` ہیڈر کے ذریع�
 
 ڈیفالٹ طور پر کوئی مشتہر کردہ روٹ قبول نہیں کیا جاتا۔
 
-پریفکسز [address](#address) کے اندر نہیں ہونے چاہئیں اور نہ ہی دیگر صارفین کے پریفکسز سے اوورلیپ ہونے چاہئیں۔
-
-### tls
+#### tls
 
 TLS کنفیگریشن، [TLS](/configuration/shared/tls/#inbound) دیکھیں۔
 
 IP پراکسیئنگ کو TLS یا QUIC پر چلایا جانا چاہیے۔ اسے صرف اس صورت میں غیر فعال چھوڑیں جب سرور کسی ایسے HTTP واسطے کے پیچھے رکھا گیا ہو جو TLS کو ختم کرتا ہو۔
 
-### path
+#### path
 
 IP پراکسیئنگ وسائل کا URI ٹیمپلیٹ پاتھ، جس میں `target` اور `ipproto` متغیرات شامل ہو سکتے ہیں۔
 
 ڈیفالٹ طور پر `/.well-known/masque/ip/{target}/{ipproto}/` استعمال ہوتا ہے۔
 
-### address
+#### address
 
 **لازمی**
 
@@ -99,7 +97,7 @@ IP پراکسیئنگ وسائل کا URI ٹیمپلیٹ پاتھ، جس میں 
 
 پریفکس کا پتہ سرور خود استعمال کرتا ہے، پریفکس کے دیگر پتے کلائنٹس کو تفویض کیے جاتے ہیں۔
 
-### advertise_routes
+#### advertise_routes
 
 ٹنل نیٹ ورک کے علاوہ کلائنٹس کو مشتہر کرنے کے لیے IP پریفکسز کی فہرست۔
 
@@ -107,7 +105,7 @@ IP پراکسیئنگ وسائل کا URI ٹیمپلیٹ پاتھ، جس میں 
 
 ڈیفالٹ طور پر تمام پتے مشتہر کیے جاتے ہیں۔
 
-### system
+#### system
 
 سسٹم انٹرفیس استعمال کریں۔
 
@@ -115,30 +113,30 @@ IP پراکسیئنگ وسائل کا URI ٹیمپلیٹ پاتھ، جس میں 
 
 غیر فعال ہونے پر sing-box اندرونی نیٹ ورک اسٹیک استعمال کرتا ہے۔
 
-### name
+#### name
 
 سسٹم انٹرفیس کے لیے کسٹم انٹرفیس نام۔
 
 ڈیفالٹ طور پر خودکار طور پر تیار کردہ `masque` انٹرفیس نام استعمال ہوتا ہے۔
 
-### mtu
+#### mtu
 
 ٹنل MTU۔
 
 ڈیفالٹ طور پر `1280` استعمال ہوگا۔
 
-## HTTP2 فیلڈز [#http2-fields]
+### HTTP2 فیلڈز [#http2-fields]
 
 جب `version` میں `2` شامل ہو۔
 
 تفصیلات کے لیے [HTTP2 فیلڈز](/configuration/shared/http2/) دیکھیں۔
 
-## QUIC فیلڈز [#quic-fields]
+### QUIC فیلڈز [#quic-fields]
 
 جب `version` میں `3` (ڈیفالٹ) شامل ہو تو [HTTP2 فیلڈز](#http2-fields) کی جگہ QUIC فیلڈز لے لیتے ہیں۔
 
 تفصیلات کے لیے [QUIC فیلڈز](/configuration/shared/quic/) دیکھیں۔
 
-## UDP NAT فیلڈز [#udp-nat-fields]
+### UDP NAT فیلڈز [#udp-nat-fields]
 
 تفصیلات کے لیے [UDP NAT فیلڈز](/configuration/shared/udp-nat/) دیکھیں۔

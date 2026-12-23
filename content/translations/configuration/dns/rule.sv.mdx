@@ -286,7 +286,7 @@ Standardregeln använder följande matchningslogik:
 (`source_port` || `source_port_range`) &&  
 `övriga fält`
 
-När en regeluppsättning endast innehåller en enda standardregel utan `invert` anses dess fält vara sammanslagna med den yttre regeln enligt logiken ovan; annars matchas den som ett `other field`. Olika regeluppsättningar behåller alltid OR-semantik.
+När en regeluppsättning endast innehåller en enda standardregel utan `invert` betraktas dess fält som sammanslagna med den yttre regeln enligt logiken ovan; i annat fall matchas den som ett `övrigt fält`; olika regeluppsättningar behåller alltid ELLER-semantik.
 
 </Callout>
 
@@ -556,6 +556,12 @@ Matcha standardgränssnittets adress.
 #### gateway_mac_address
 
 <Callout type="info" title="Sedan sing-box 1.15.0" />
+
+<Callout type="info">
+
+Stöds endast på Linux, Windows och macOS.
+
+</Callout>
 
 Matcha standardgatewayens MAC-adress.
 

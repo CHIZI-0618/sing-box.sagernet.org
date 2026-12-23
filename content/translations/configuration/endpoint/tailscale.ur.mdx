@@ -155,8 +155,6 @@ ACL کے نفاذ کے مقاصد کے لیے اس نوڈ کے لیے مشتہر
 
 DERP سرورز سے منسلک ہونے کے لیے استعمال ہونے والے [ڈائل فیلڈز](/configuration/shared/dial/)۔
 
-`detour` کے لیے `derp_region` یا `derp_servers` درکار ہے۔
-
 #### derp_region
 
 <Callout type="info" title="sing-box 1.15.0 سے" />
@@ -173,9 +171,33 @@ DERP سرورز سے منسلک ہونے کے لیے استعمال ہونے و�
 
 ہوم خطے کے طور پر استعمال کرنے کے لیے کسٹم DERP سرورز۔
 
-ساخت کے لیے Tailcat ان باؤنڈ میں [derp_servers](/configuration/inbound/tailcat/#derp_servers) دیکھیں۔
+آبجیکٹ فارمیٹ:
+
+```json
+{
+  "server": "",
+  "server_port": 0,
+  "stun_port": 0,
+  "tls": {}
+}
+```
+
+آبجیکٹ فیلڈز:
+
+- `server`: **لازمی** DERP سرور کا پتہ۔
+- `server_port`: DERP سرور کا پورٹ۔ ڈیفالٹ طور پر `443` استعمال ہوتا ہے۔
+- `stun_port`: STUN سرور کا پورٹ۔ ڈیفالٹ طور پر `3478` استعمال ہوتا ہے۔
+- `tls`: [TLS](/configuration/shared/tls/#outbound)
+
+ایرئے کی قدر کو `__SERVER__` اسٹرنگ پر سیٹ کرنا درج ذیل کنفیگریشن کے برابر ہے:
+
+```json
+{ "server": __SERVER__ }
+```
 
 دیگر نوڈز اس نوڈ تک DERP کے ذریعے صرف اسی صورت میں پہنچ سکتے ہیں جب ان پر یہی سرورز کنفیگر ہوں۔
+
+`derp_region` کے ساتھ متصادم۔
 
 #### disable_control_derp_servers
 
@@ -188,8 +210,6 @@ DERP سرورز سے منسلک ہونے کے لیے استعمال ہونے و�
 <Callout type="info" title="sing-box 1.15.0 سے" />
 
 دیگر نوڈز سے براہ راست کنکشنز کے لیے استعمال ہونے والے [ڈائل فیلڈز](/configuration/shared/dial/)۔
-
-`detour`، `listen_port` اور `relay_server_port` کے ساتھ متصادم ہے۔
 
 #### listen_port
 

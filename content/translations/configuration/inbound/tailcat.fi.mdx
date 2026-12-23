@@ -72,16 +72,33 @@ Ristiriidassa kentän `derp_servers` kanssa.
 
 #### derp_servers
 
-Mukautetut DERP-palvelimet [DERPNode](https://pkg.go.dev/tailscale.com/tailcfg#DERPNode)-muodossa
-`snake_case`-kentännimillä.
+Mukautetut DERP-palvelimet.
 
-Ristiriidassa kenttien `derp_map_url` ja `derp_region` kanssa.
-
-Taulukon arvon asettaminen merkkijonoksi `__HOST__` vastaa seuraavaa määritystä:
+Objektimuoto:
 
 ```json
-{ "host": __HOST__ }
+{
+  "server": "",
+  "server_port": 0,
+  "stun_port": 0,
+  "tls": {}
+}
 ```
+
+Objektikentät:
+
+- `server`: **Pakollinen** DERP-palvelimen osoite.
+- `server_port`: DERP-palvelimen portti. Oletuksena käytetään arvoa `443`.
+- `stun_port`: STUN-palvelimen portti. Oletuksena käytetään arvoa `3478`.
+- `tls`: [TLS](/configuration/shared/tls/#outbound)
+
+Taulukon arvon asettaminen merkkijonoksi `__SERVER__` vastaa seuraavaa määritystä:
+
+```json
+{ "server": __SERVER__ }
+```
+
+Ristiriidassa kenttien `derp_map_url`, `derp_region` ja `http_client` kanssa.
 
 #### http_client
 

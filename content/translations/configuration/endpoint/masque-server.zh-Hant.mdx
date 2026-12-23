@@ -6,7 +6,7 @@ title: MASQUE 伺服器
 
 `masque-server` 端點是基於 HTTP 的 IP 代理（[RFC 9484](https://datatracker.ietf.org/doc/html/rfc9484)，CONNECT-IP）伺服器。
 
-## 結構
+### 結構
 
 ```json
 {
@@ -43,15 +43,15 @@ title: MASQUE 伺服器
 
 </Callout>
 
-## 監聽欄位
+### 監聽欄位
 
 詳情請參閱[監聽欄位](/configuration/shared/listen/)。`udp_timeout` 屬於下方的 [UDP NAT 欄位](#udp-nat-欄位)。
 
-## 欄位
+### 欄位
 
-### version
+#### version
 
-要提供服務的 HTTP 版本清單。
+要提供的 HTTP 版本清單。
 
 可用值：`1`、`2`、`3`。
 
@@ -59,17 +59,17 @@ title: MASQUE 伺服器
 
 `3` 需要 TLS。
 
-### users
+#### users
 
 HTTP 使用者，透過 `Authorization` 標頭驗證。
 
-若為空則不需要驗證。
+如果為空，則不需要驗證。
 
-### users.address
+#### users.address
 
 為該使用者保留的 [address](#address) 範圍內 IP 前綴清單。
 
-### users.allowed_routes
+#### users.allowed_routes
 
 允許該使用者向伺服器通告的 IP 前綴清單。
 
@@ -77,21 +77,19 @@ HTTP 使用者，透過 `Authorization` 標頭驗證。
 
 預設不接受任何通告的路由。
 
-前綴不得位於 [address](#address) 範圍內，也不得與其他使用者的前綴重疊。
-
-### tls
+#### tls
 
 TLS 設定，請參閱 [TLS](/configuration/shared/tls/#入站)。
 
 IP 代理必須在 TLS 或 QUIC 上運作。僅當伺服器位於終止 TLS 的 HTTP 中介之後時，才可停用。
 
-### path
+#### path
 
 IP 代理資源的 URI 範本路徑，可以包含 `target` 和 `ipproto` 變數。
 
 預設使用 `/.well-known/masque/ip/{target}/{ipproto}/`。
 
-### address
+#### address
 
 **必填**
 
@@ -99,7 +97,7 @@ IP 代理資源的 URI 範本路徑，可以包含 `target` 和 `ipproto` 變數
 
 前綴本身的位址由伺服器使用，前綴內的其他位址會指派給用戶端。
 
-### advertise_routes
+#### advertise_routes
 
 除通道網路外，要向用戶端通告的 IP 前綴清單。
 
@@ -107,7 +105,7 @@ IP 代理資源的 URI 範本路徑，可以包含 `target` 和 `ipproto` 變數
 
 預設通告所有位址。
 
-### system
+#### system
 
 使用系統介面。
 
@@ -115,30 +113,30 @@ IP 代理資源的 URI 範本路徑，可以包含 `target` 和 `ipproto` 變數
 
 若停用，sing-box 會使用內部網路堆疊。
 
-### name
+#### name
 
 系統介面的自訂介面名稱。
 
 預設使用自動產生的 `masque` 介面名稱。
 
-### mtu
+#### mtu
 
 通道 MTU。
 
 預設使用 `1280`。
 
-## HTTP2 欄位
+### HTTP2 欄位
 
-`version` 包含 `2` 時適用。
+當 `version` 包含 `2` 時。
 
 詳情請參閱 [HTTP2 欄位](/configuration/shared/http2/)。
 
-## QUIC 欄位
+### QUIC 欄位
 
 `version` 包含 `3`（預設）時，[HTTP2 欄位](#http2-欄位)會由 QUIC 欄位取代。
 
-詳情請參閱 [QUIC 欄位](/configuration/shared/quic/)。
+請參閱 [QUIC 欄位](/configuration/shared/quic/)了解詳情。
 
-## UDP NAT 欄位
+### UDP NAT 欄位
 
 詳情請參閱 [UDP NAT 欄位](/configuration/shared/udp-nat/)。

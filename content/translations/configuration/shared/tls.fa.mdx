@@ -332,15 +332,19 @@ TLS 1.3 فقط در Windows 11 یا Windows Server 2022 و نسخه‌های ج�
 
 آرایهٔ خطوط زنجیرهٔ گواهی‌های سرور، در قالب PEM.
 
+در ورودی با `certificate_path` تداخل دارد.
+
 #### certificate_path
 
 <Callout type="info">
 
-در صورت تغییر فایل، به‌طور خودکار بارگذاری مجدد می‌شود.
+در صورت تغییر فایل، به‌طور خودکار دوباره بارگذاری می‌شود.
 
 </Callout>
 
-مسیر زنجیرهٔ گواهی سرور، در قالب PEM.
+مسیر زنجیرهٔ گواهی سرور، با قالب PEM.
+
+در ورودی با `certificate` تداخل دارد.
 
 #### certificate_sha256
 
@@ -382,25 +386,25 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 
 **فقط کلاینت**
 
-آرایهٔ خطوط زنجیرهٔ گواهی کلاینت، در قالب PEM.
+آرایهٔ خطوط زنجیرهٔ گواهی کلاینت، با قالب PEM.
 
 #### client_certificate_path
 
 **فقط کلاینت**
 
-مسیر زنجیرهٔ گواهی کلاینت، در قالب PEM.
+مسیر زنجیرهٔ گواهی کلاینت، با قالب PEM.
 
 #### client_key
 
 **فقط کلاینت**
 
-آرایهٔ خطوط کلید خصوصی کلاینت، در قالب PEM.
+آرایهٔ خطوط کلید خصوصی کلاینت، با قالب PEM.
 
 #### client_key_path
 
 **فقط کلاینت**
 
-مسیر کلید خصوصی کلاینت، در قالب PEM.
+مسیر کلید خصوصی کلاینت، با قالب PEM.
 
 #### key
 
@@ -408,17 +412,21 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 
 آرایهٔ خطوط کلید خصوصی سرور، در قالب PEM.
 
+با `key_path` تداخل دارد.
+
 #### key_path
 
 **فقط سرور**
 
 <Callout type="info">
 
-در صورت تغییر فایل، به‌طور خودکار بارگذاری مجدد می‌شود.
+در صورت تغییر فایل، به‌طور خودکار دوباره بارگذاری می‌شود.
 
 </Callout>
 
 مسیر کلید خصوصی سرور، در قالب PEM.
+
+با `key` تداخل دارد.
 
 #### client_authentication
 
@@ -441,7 +449,9 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 
 **فقط سرور**
 
-آرایهٔ خطوط زنجیرهٔ گواهی کلاینت، در قالب PEM.
+آرایهٔ خطوط زنجیرهٔ گواهی کلاینت، با قالب PEM.
+
+با `client_certificate_path` تداخل دارد.
 
 #### client_certificate_path
 
@@ -449,11 +459,13 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 
 <Callout type="info">
 
-در صورت تغییر فایل، به‌طور خودکار بارگذاری مجدد می‌شود.
+در صورت تغییر فایل، به‌طور خودکار دوباره بارگذاری می‌شود.
 
 </Callout>
 
 فهرست مسیرهای زنجیرهٔ گواهی کلاینت، در قالب PEM.
+
+با `client_certificate` تداخل دارد.
 
 #### client_certificate_sha256
 
@@ -541,9 +553,9 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 
 یک رشته یا یک شیء.
 
-در صورت رشته بودن، برچسب یک [ارائه‌دهندهٔ گواهی](/configuration/shared/certificate-provider/) مشترک است.
+هنگامی که رشته باشد، برچسب یک [ارائه‌دهندهٔ گواهی](/configuration/shared/certificate-provider/) اشتراکی است.
 
-در صورت شیء بودن، یک ارائه‌دهندهٔ گواهی درون‌خطی است. برای انواع و فیلدهای موجود، [ارائه‌دهندهٔ گواهی](/configuration/shared/certificate-provider/) را ببینید.
+هنگامی که شیء باشد، یک ارائه‌دهندهٔ گواهی درون‌خطی (inline) است. برای انواع و فیلدهای موجود، [ارائه‌دهندهٔ گواهی](/configuration/shared/certificate-provider/) را ببینید.
 
 ## پشتیبانی سفارشی TLS [#custom-tls-support]
 
@@ -637,17 +649,21 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 
 آرایهٔ خطوط کلید ECH، در قالب PEM.
 
+با `ech.key_path` تداخل دارد.
+
 #### key_path
 
 **فقط سرور**
 
 <Callout type="info">
 
-در صورت تغییر فایل، به‌طور خودکار بارگذاری مجدد می‌شود.
+در صورت تغییر فایل، به‌طور خودکار دوباره بارگذاری می‌شود.
 
 </Callout>
 
 مسیر کلید ECH، در قالب PEM.
+
+با `ech.key` تداخل دارد.
 
 #### config
 
@@ -785,8 +801,7 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 
 #### alternative_http_port
 
-پورت جایگزین مورد استفاده برای چالش ACME HTTP؛ در صورت غیرخالی بودن، به جای پورت 80 از این پورت برای راه‌اندازی
-شنوندهٔ چالش HTTP استفاده می‌شود.
+پورت جایگزین مورد استفاده برای چالش ACME HTTP؛ در صورت غیرخالی بودن، به جای پورت 80 از این پورت برای راه‌اندازی شنوندهٔ چالش HTTP استفاده می‌شود.
 
 #### alternative_tls_port
 
@@ -794,14 +809,12 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 
 #### external_account
 
-‏EAB (مخفف External Account Binding) شامل اطلاعات لازم برای پیوند یا نگاشت یک حساب ACME به حساب دیگری است که نزد CA
-شناخته شده است.
+EAB (مخفف External Account Binding) شامل اطلاعات لازم برای پیوند یا نگاشت یک حساب ACME به حساب دیگری است که نزد CA شناخته شده است.
 
 پیوندهای حساب خارجی برای مرتبط کردن یک حساب ACME با یک حساب موجود در یک سیستم غیر ACME، مانند
 پایگاه دادهٔ مشتریان CA، استفاده می‌شوند.
 
-برای فعال کردن پیوند حساب ACME، مرجع صدور گواهی (CA) گردانندهٔ سرور ACME باید از طریق سازوکاری خارج از ACME یک کلید MAC و یک
-شناسهٔ کلید در اختیار کلاینت ACME قرار دهد. §7.3.4
+برای فعال کردن پیوند حساب ACME، مرجع صدور گواهی (CA) گردانندهٔ سرور ACME باید از طریق سازوکاری خارج از ACME یک کلید MAC و یک شناسهٔ کلید در اختیار کلاینت ACME قرار دهد. §7.3.4
 
 #### external_account.key_id
 
@@ -813,9 +826,9 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 
 #### dns01_challenge
 
-فیلد چالش ACME DNS01. در صورت پیکربندی، سایر روش‌های چالش غیرفعال خواهند شد.
+فیلد چالش ACME DNS01. در صورت پیکربندی، سایر روش‌های چالش غیرفعال می‌شوند.
 
-برای جزئیات بیشتر، [فیلدهای چالش DNS01](/configuration/shared/dns01_challenge/) را ببینید.
+برای جزئیات، [فیلدهای چالش DNS01](/configuration/shared/dns01_challenge/) را ببینید.
 
 ### فیلدهای Reality [#reality-fields]
 
@@ -825,7 +838,7 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 
 **الزامی**
 
-نشانی سرور دست‌تکانی و [فیلدهای Dial](/configuration/shared/dial/).
+نشانی سرور handshake و [فیلدهای Dial](/configuration/shared/dial/).
 
 #### private_key
 

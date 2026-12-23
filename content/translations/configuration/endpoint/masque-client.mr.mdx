@@ -6,7 +6,7 @@ title: MASQUE क्लायंट
 
 `masque-client` एंडपॉइंट हा HTTP वरील IP प्रॉक्सीसाठीचा क्लायंट आहे ([RFC 9484](https://datatracker.ietf.org/doc/html/rfc9484), CONNECT-IP).
 
-## रचना [#structure]
+### रचना [#structure]
 
 ```json
 {
@@ -24,7 +24,7 @@ title: MASQUE क्लायंट
   "disable_version_fallback": false,
   "connection_rotation_interval": "",
   "http2_connect_mode": "extended",
-  "capsule_include_context_id": true,
+  "disable_capsule_context_id": false,
   "tls": {},
   "address": [],
   "advertise_routes": [],
@@ -41,49 +41,49 @@ title: MASQUE क्लायंट
 
 <Callout type="info">
 
-फक्त एकच आयटम असल्यास JSON अ‍ॅरेचे चौकोनी कंस `[]` वगळता येतात.
+मजकुरात फक्त एकच आयटम असल्यास तुम्ही JSON Array [] टॅग वगळू शकता
 
 </Callout>
 
-## फील्ड [#fields]
+### फील्ड [#fields]
 
-### server
+#### server
 
 **आवश्यक**
 
 सर्व्हरचा ॲड्रेस.
 
-### server_port
+#### server_port
 
 **आवश्यक**
 
 सर्व्हरचा पोर्ट.
 
-### username
+#### username
 
 Basic प्रमाणीकरण वापरकर्तानाव.
 
-### password
+#### password
 
 Basic प्रमाणीकरण पासवर्ड.
 
-### protocol
+#### protocol
 
 HTTP/1.1 `Upgrade` हेडर किंवा HTTP/2 आणि HTTP/3 Extended CONNECT `:protocol` स्यूडो-हेडरमध्ये पाठवलेले प्रोटोकॉल टोकन.
 
-डिफॉल्टनुसार `connect-ip`.
+डिफॉल्टनुसार `connect-ip` वापरला जातो.
 
-### path
+#### path
 
 IP प्रॉक्सिंग संसाधनाचा URI टेम्प्लेट पाथ, ज्यामध्ये `target` आणि `ipproto` व्हेरिएबल असू शकतात.
 
 डिफॉल्टनुसार `/.well-known/masque/ip/{target}/{ipproto}/` वापरला जातो.
 
-### headers
+#### headers
 
 HTTP विनंतीचे अतिरिक्त हेडर.
 
-### version
+#### version
 
 HTTP आवृत्ती.
 
@@ -93,44 +93,38 @@ HTTP आवृत्ती.
 
 `2` असल्यास, [QUIC फील्ड](#quic-fields) ची जागा [HTTP2 फील्ड](#http2-fields) घेतात.
 
-### disable_version_fallback
+#### disable_version_fallback
 
 कमी HTTP आवृत्तीवर स्वयंचलित फॉलबॅक अक्षम करा.
 
-### connection_rotation_interval
+#### connection_rotation_interval
 
 HTTP/2 आणि HTTP/3 कनेक्शन रोटेशनसाठी [HTTP क्लायंट](/configuration/shared/http-client/#connection_rotation_interval) पहा.
 
-### http2_connect_mode
+#### http2_connect_mode
 
 HTTP/3 वरून फॉलबॅकसह HTTP/2 साठी CONNECT विनंती फॉरमॅट निवडतो.
 
 - `extended` (डिफॉल्ट) [protocol](#protocol) आणि [path](#path) सह Extended CONNECT वापरते.
-- `plain` होस्ट आणि पोर्टला नियमित CONNECT विनंती पाठवते. ते `:protocol`, `:scheme` आणि `:path` वगळते आणि `Capsule-Protocol` हेडर जोडत नाही.
-  सर्व्हरला आवश्यक असलेल्या कोणत्याही हेडरसाठी [headers](#headers) वापरा.
+- `plain` नियमित CONNECT विनंती वापरते.
 
-### capsule_include_context_id
+#### disable_capsule_context_id
 
-DATAGRAM कॅप्सूलमध्ये प्रत्येक IP पॅकेटपूर्वी Context ID 0 समाविष्ट करा. डिफॉल्टनुसार सक्षम.
+DATAGRAM कॅप्सूलमध्ये Context ID समाविष्ट करू नका.
 
-DATAGRAM कॅप्सूलमध्ये रॉ IP पॅकेट पाठवणाऱ्या आणि प्राप्त करणाऱ्या सर्व्हरसाठी हा पर्याय अक्षम करा.
-नेटिव्ह HTTP/3 डेटाग्राममध्ये नेहमी Context ID समाविष्ट असतो.
-
-### tls
+#### tls
 
 TLS कॉन्फिगरेशन, [TLS](/configuration/shared/tls/#outbound) पहा.
 
 HTTP/3 साठी आवश्यक.
 
-### address
+#### address
 
-CIDR नोटेशनमधील स्टॅटिक लोकल टनेल ॲड्रेस, उदाहरणार्थ `192.0.2.2/32` आणि `2001:db8::2/128`.
+इंटरफेसला नेमून देण्यासाठी IP प्रीफिक्सची यादी.
 
-रिकामे असल्यास, क्लायंट सर्व्हरकडून ॲड्रेसची विनंती करतो.
-कॉन्फिगर केल्यावर, क्लायंट प्रत्येक कनेक्शनवर हेच ॲड्रेस वापरतो आणि सर्व्हरकडून मिळालेले ॲड्रेस असाइनमेंट दुर्लक्षित करतो.
-क्लायंट [advertise_routes](#advertise_routes) व्यतिरिक्त या प्रीफिक्सकडे जाणारे पॅकेटही स्वीकारतो.
+रिकामे असल्यास सर्व्हरकडून विनंती केली जाते.
 
-### advertise_routes
+#### advertise_routes
 
 सर्व्हरला जाहीर करण्यासाठी IP प्रीफिक्सची यादी.
 
@@ -138,7 +132,7 @@ CIDR नोटेशनमधील स्टॅटिक लोकल टने
 
 sing-box सर्व्हर फक्त [users.allowed_routes](/configuration/endpoint/masque-server/#usersallowed_routes) ने परवानगी दिलेले प्रीफिक्स स्वीकारतात.
 
-### system
+#### system
 
 सिस्टम इंटरफेस वापरा.
 
@@ -146,38 +140,38 @@ sing-box सर्व्हर फक्त [users.allowed_routes](/configuratio
 
 अक्षम असल्यास, sing-box अंतर्गत नेटवर्क स्टॅक वापरतो.
 
-### name
+#### name
 
 सिस्टम इंटरफेससाठी कस्टम इंटरफेस नाव.
 
 डिफॉल्टनुसार आपोआप तयार केलेले `masque` इंटरफेस नाव वापरले जाते.
 
-### mtu
+#### mtu
 
 टनेल MTU.
 
 डिफॉल्टनुसार `1280` वापरला जाईल.
 
-### on_demand
+#### on_demand
 
 आवश्यक असल्यास एंडपॉइंट डिस्कनेक्ट करण्याची परवानगी द्या.
 
-## HTTP2 फील्ड [#http2-fields]
+### HTTP2 फील्ड [#http2-fields]
 
 `version` हे `2` असताना.
 
 तपशीलांसाठी [HTTP2 फील्ड](/configuration/shared/http2/) पहा.
 
-## QUIC फील्ड [#quic-fields]
+### QUIC फील्ड [#quic-fields]
 
 `version` हे `3` (डिफॉल्ट) असताना.
 
 तपशीलांसाठी [QUIC फील्ड](/configuration/shared/quic/) पहा.
 
-## UDP NAT फील्ड [#udp-nat-fields]
+### UDP NAT फील्ड [#udp-nat-fields]
 
 तपशीलांसाठी [UDP NAT फील्ड](/configuration/shared/udp-nat/) पहा.
 
-## डायल फील्ड [#dial-fields]
+### डायल फील्ड [#dial-fields]
 
 तपशीलांसाठी [डायल फील्ड](/configuration/shared/dial/) पहा.

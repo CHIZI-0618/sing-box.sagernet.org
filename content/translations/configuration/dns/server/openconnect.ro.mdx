@@ -35,15 +35,11 @@ Interogările DNS sunt trimise prin punctul final OpenConnect către resolverele
 
 #### accept_default_resolvers
 
-Acceptă resolverele generale trimise de serverul VPN pentru interogările nepotrivite.
-
-Când este activat, resolverele generale sunt folosite ca implicite doar dacă serverul solicită tot DNS-ul prin tunel sau dacă nu furnizează reguli sau sufixe split DNS. Altfel, interogările nepotrivite returnează `NXDOMAIN`.
+Folosește serverele DNS ale VPN-ului pentru interogările din afara domeniilor de căutare anunțate.
 
 #### accept_search_domain
 
-Când este activat și sunt disponibile domenii de căutare trimise, interogările cu o singură etichetă (de exemplu, `intranet`) sunt reîncercate cu fiecare domeniu de căutare până când una se rezolvă.
-
-Dacă fiecare extindere cu domeniu de căutare returnează `NXDOMAIN`, numele necalificat original urmează comportamentul normal al resolverului implicit.
+Încearcă pe rând fiecare domeniu de căutare anunțat la rezolvarea unui nume cu o singură etichetă.
 
 ### Exemple
 

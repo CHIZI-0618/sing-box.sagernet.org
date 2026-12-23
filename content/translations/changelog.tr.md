@@ -8,6 +8,7 @@ title: Değişiklik Günlüğü
 * Tailscale uç noktası için özel DERP ve ayrı çevirici seçenekleri eklendi **2**
 * MASQUE sunucusu için kullanıcıya özel rota yetkilendirmesi eklendi **3**
 * OpenConnect için F5 SAML kimlik doğrulama desteği eklendi **4**
+* MASQUE istemcisi ve Tailcat seçenekleri güncellendi **5**
 * Düzeltmeler ve iyileştirmeler
 
 **1**:
@@ -29,6 +30,12 @@ WireGuard eşlerindeki `allowed_ips` kullanımdan kaldırıldı ve sing-box 1.17
 **4**:
 
 [OpenConnect İstemcisi](/configuration/endpoint/openconnect/#external_auth_disabled) uç noktası artık sing-box grafik istemcileri ve `sing-box api` aracılığıyla F5 VPN sunucuları için SAML kimlik doğrulamasını destekliyor.
+
+**5**:
+
+[MASQUE istemcisi](/configuration/endpoint/masque-client/) içindeki `capsule_include_context_id`, [`disable_capsule_context_id`](/configuration/endpoint/masque-client/#disable_capsule_context_id) ile değiştirildi.
+
+[Tailcat](/configuration/inbound/tailcat/#derp_servers) içindeki `derp_servers` artık `host`, `derp_port` ve `cert_name` yerine `server`, `server_port` ve `tls` kullanır. `ipv4` ve `ipv6` kaldırıldı.
 
 #### 1.14.11
 
@@ -300,7 +307,7 @@ DERP hizmeti, yeni `verify_client_inbound` ve `verify_client_key` seçenekleriyl
 
 1.15.0 sürümünden itibaren sing-tun kendi TCP/IP yığınını kullanıyor. Yeni yığın, önceki tüm uygulamalara kıyasla en yüksek performans, enerji verimliliği ve bellek kullanımı açısından önemli iyileştirmeler sunuyor. Kullanmak için `stack` seçeneğini kaldırın.
 
-`stack` seçeneği kullanımdan kaldırıldı ve sing-box 1.17.0 sürümünde kaldırılacak. [Geçiş](/migration/#tun-yığınını-geçirme-migrate-tun-stack) bölümüne bakın.
+`stack` seçeneği kullanımdan kaldırıldı ve sing-box 1.17.0 sürümünde kaldırılacak. [Geçiş](/migration/#migrate-tun-stack) bölümüne bakın.
 
 #### 1.15.0-alpha.1
 
@@ -383,7 +390,7 @@ Gerektiğinde uç noktanın bağlantısının kesilmesine izin verir.
 
 Apple platformlarındaki istemciler yeni bir Apple geliştirici hesabına taşındı. iOS ve tvOS istemcileri sing-box MT adıyla yeniden App Store’da. Önceki App Store sürümünü (sing-box VT) kullananların yeni uygulamayı yüklemesi gerekiyor.
 
-Yetki kısıtlamaları nedeniyle SFM artık macOS App Store’da sunulmuyor. [Bağımsız sürümü](/clients/apple/#i̇ndirme-bağımsız-macos-sürümü-download-macos-standalone-version) kullanın. Önceki uygulamadaki profiller ve ayarlar bu sürüme aktarılmaz. [Geçiş](/migration/#macos-bağımsız-istemci-verilerini-geçirme-migrate-the-macos-standalone-client-data) bölümüne bakın.
+Yetki kısıtlamaları nedeniyle SFM artık macOS App Store’da sunulmuyor. [Bağımsız sürümü](/clients/apple/#download-macos-standalone-version) kullanın. Önceki uygulamadaki profiller ve ayarlar bu sürüme aktarılmaz. [Geçiş](/migration/#migrate-the-macos-standalone-client-data) bölümüne bakın.
 
 **2**:
 
@@ -415,7 +422,7 @@ Yeni [`network_namespaces`](/configuration/network-namespace/) seçeneği, gelen
 
 **7**:
 
-Yeni [sing-box API hizmeti](/configuration/service/api/), çalışan sing-box örneğini izlemeye ve denetlemeye yarayan bir gRPC sunucusudur. Grafik arayüzlü istemcilerin yerel olarak kullandığı arayüzü sunar. Hizmet durumuna, günlüklere, giden bağlantı gruplarına (seçim ve URL testleri), Clash moduna, bağlantı takibine ve ağ kalitesi testleri, STUN testleri ve Tailscale işlemleri gibi araçlara erişim sağlar. Ayrıca [`dashboard`](/configuration/service/api/#dashboard) seçeneğiyle [sing-box-dashboard](/configuration/service/api/#dashboard) uygulamasını indirip güncelleyebilir ve doğrudan kendi dinleyicisi üzerinden sunabilir.
+Yeni [sing-box API hizmeti](/configuration/service/api/), çalışan sing-box örneğini izlemeye ve denetlemeye yarayan bir gRPC sunucusudur. Grafik arayüzlü istemcilerin yerel olarak kullandığı arayüzü sunar. Hizmet durumuna, günlüklere, giden bağlantı gruplarına (seçim ve URL testleri), Clash moduna, bağlantı takibine ve ağ kalitesi testleri, STUN testleri ve Tailscale işlemleri gibi araçlara erişim sağlar. Ayrıca [`dashboard`](/configuration/service/api/#dashboard) seçeneğiyle [sing-box-dashboard](https://github.com/SagerNet/sing-box-dashboard) uygulamasını indirip güncelleyebilir ve doğrudan kendi dinleyicisi üzerinden sunabilir.
 
 Grafik arayüzlü istemciler, API hizmetini çalıştıran uzak sing-box örneklerini denetleyebilir. API hizmetinin yeni web istemcisi [sing-box Dashboard](https://github.com/SagerNet/sing-box-dashboard), grafik arayüzlü istemcilerle neredeyse aynı deneyimi sunar. Herkese açık örneğe <http://sing-box-dashboard.sagernet.org> adresinden veya dash.sing-box.app kısayolundan ulaşabilirsiniz.
 
@@ -443,11 +450,11 @@ Yanıt Eşleştirme Alanları ([`response_rcode`](/configuration/dns/rule/#respo
 
 `evaluate` her yanıta bir `tag` atayabilir. Böylece değerlendirilen birden çok yanıt bir arada tutulabilir ve etiketli `match_response` kurallarıyla aralarından seçim yapılabilir. Yeni [`race`](/configuration/dns/rule_action/#race) alanı, yanıta bağlı kuralların paralel olarak yarışmasına olanak tanır. İlk eşleşen kural uygulanır ve kalan sorgular iptal edilir. `speculative` seçeneği, yarışan kuralların sonucu henüz beklenirken `evaluate` ve `route` sorgularını başlatabilir.
 
-Bu değişiklikle DNS kurallarındaki Eski Adres Filtresi Alanları (`match_response` olmadan `ip_cidr` ve `ip_is_private`), eski `strategy` DNS kuralı eylem seçeneği ve eski `rule_set_ip_cidr_accept_empty` DNS kuralı öğesi kullanımdan kaldırıldı. Üçü de sing-box 1.16.0 sürümünde kaldırılacak. [Geçiş](/migration/#adres-filtresi-alanlarını-yanıt-eşleştirmeye-geçirme-migrate-address-filter-fields-to-response-matching) bölümüne bakın.
+Bu değişiklikle DNS kurallarındaki Eski Adres Filtresi Alanları (`match_response` olmadan `ip_cidr` ve `ip_is_private`), eski `strategy` DNS kuralı eylem seçeneği ve eski `rule_set_ip_cidr_accept_empty` DNS kuralı öğesi kullanımdan kaldırıldı. Üçü de sing-box 1.16.0 sürümünde kaldırılacak. [Geçiş](/migration/#migrate-address-filter-fields-to-response-matching) bölümüne bakın.
 
 **13**:
 
-DNS kurallarındaki `ip_version` ve `query_type` ile başvurulan kural setlerindeki `query_type` artık DNS kurallarının her değerlendirilmesinde geçerli. Buna belirli bir DNS sunucusunu hedeflemeyen dâhilî alan adı çözümlemelerinden kaynaklanan eşleşmeler de dâhildir (örneğin `server` ayarlanmamış bir `resolve` yönlendirme kuralı eylemi). Bu alanların **12** numaralı maddede kullanımdan kaldırılan eski DNS alanlarından herhangi biriyle aynı DNS yapılandırmasında kullanılması artık desteklenmiyor ve başlangıçta reddediliyor. [Geçiş](/migration/#dns-kurallarında-ip_version-ve-query_type-davranış-değişiklikleri-ip_version-and-query_type-behavior-changes-in-dns-rules) bölümüne bakın.
+DNS kurallarındaki `ip_version` ve `query_type` ile başvurulan kural setlerindeki `query_type` artık DNS kurallarının her değerlendirilmesinde geçerli. Buna belirli bir DNS sunucusunu hedeflemeyen dâhilî alan adı çözümlemelerinden kaynaklanan eşleşmeler de dâhildir (örneğin `server` ayarlanmamış bir `resolve` yönlendirme kuralı eylemi). Bu alanların **12** numaralı maddede kullanımdan kaldırılan eski DNS alanlarından herhangi biriyle aynı DNS yapılandırmasında kullanılması artık desteklenmiyor ve başlangıçta reddediliyor. [Geçiş](/migration/#ip_version-and-query_type-behavior-changes-in-dns-rules) bölümüne bakın.
 
 **14**:
 
@@ -457,7 +464,7 @@ Kural seti eşleştirmesini hep birleştirilmiş eşleştirme olarak tanımladı
 
 İyimser DNS önbelleği, süresi dolmuş bir yanıtı arka planda yenilerken hemen döndürür. Böylece yinelenen sorgularda en uzun bekleme süreleri kısalır. DNS seçeneklerindeki [`optimistic`](/configuration/dns/#optimistic) ile etkinleştirilir ve yeni [`store_dns`](/configuration/experimental/cache-file/#store_dns) önbellek dosyası seçeneğiyle yeniden başlatmalar arasında korunabilir. DNS kuralı eylemlerinde ve `resolve` yönlendirme kuralı eyleminde sorgu başına ayarlanabilen bir [`disable_optimistic_cache`](/configuration/dns/rule_action/#disable_optimistic_cache) alanı da vardır.
 
-Bu değişiklikle `independent_cache` DNS seçeneği ve yerini `store_dns` seçeneğine bırakan `store_rdrc` önbellek dosyası seçeneği kullanımdan kaldırıldı. İkisi de sing-box 1.16.0 sürümünde kaldırılacak. [Geçiş](/migration/#bağımsız-dns-önbelleğini-geçirme-migrate-independent-dns-cache) bölümüne bakın.
+Bu değişiklikle `independent_cache` DNS seçeneği ve yerini `store_dns` seçeneğine bırakan `store_rdrc` önbellek dosyası seçeneği kullanımdan kaldırıldı. İkisi de sing-box 1.16.0 sürümünde kaldırılacak. [Geçiş](/migration/#migrate-independent-dns-cache) bölümüne bakın.
 
 **16**:
 
@@ -503,7 +510,7 @@ Bu değişiklikle Hysteria v1’in `recv_window_conn`, `recv_window`, `recv_wind
 
 **24**:
 
-Doğrudan TLS içinde tanımlanan ACME seçenekleri kullanımdan kaldırıldı. Yerine yeni [`certificate_provider`](/configuration/shared/tls/#certificate_provider) TLS alanıyla başvurulan [sertifika sağlayıcı](/configuration/shared/tls/#certificate_provider) sistemi getirildi. [ACME](/configuration/shared/certificate-provider/acme/) sağlayıcısına `account_key`, `key_type`, `profile` (IP adresi sertifikaları dâhil) ve `http_client` seçenekleri eklendi. [DNS-01 doğrulaması](/configuration/shared/dns01_challenge/) sağlayıcılarına ise `ttl`, `propagation_delay`, `propagation_timeout`, `resolvers` ve `override_domain` seçenekleri eklendi. [Geçiş](/migration/#satır-içi-acmeyi-sertifika-sağlayıcıya-geçirme-migrate-inline-acme-to-certificate-provider) bölümüne bakın.
+Doğrudan TLS içinde tanımlanan ACME seçenekleri kullanımdan kaldırıldı. Yerine yeni [`certificate_provider`](/configuration/shared/tls/#certificate_provider) TLS alanıyla başvurulan [sertifika sağlayıcı](/configuration/shared/certificate-provider/) sistemi getirildi. [ACME](/configuration/shared/certificate-provider/acme/) sağlayıcısına `account_key`, `key_type`, `profile` (IP adresi sertifikaları dâhil) ve `http_client` seçenekleri eklendi. [DNS-01 doğrulaması](/configuration/shared/dns01_challenge/) sağlayıcılarına ise `ttl`, `propagation_delay`, `propagation_timeout`, `resolvers` ve `override_domain` seçenekleri eklendi. [Geçiş](/migration/#migrate-inline-acme-to-certificate-provider) bölümüne bakın.
 
 **25**:
 
@@ -572,7 +579,7 @@ Bakım zorlukları nedeniyle sing-box 1.14.0 sürümünü derlemek için en az G
 
 **1**:
 
-Bağımsız macOS istemcisinde önceki profiller ve ayarlar aktarılmaz. [Geçiş](/migration/#macos-bağımsız-istemci-verilerini-geçirme-migrate-the-macos-standalone-client-data) bölümüne bakın.
+Bağımsız macOS istemcisinde önceki profiller ve ayarlar aktarılmaz. [Geçiş](/migration/#migrate-the-macos-standalone-client-data) bölümüne bakın.
 
 #### 1.14.0-rc.1
 
@@ -850,7 +857,7 @@ iOS için [sing-box for Apple](/clients/apple/) istemcisinin yeni jailbreak derl
 
 **1**:
 
-[sing-box API hizmeti](/configuration/service/api/) artık yeni [`dashboard`](/configuration/service/api/#dashboard) seçeneğiyle [sing-box-dashboard](/configuration/service/api/#dashboard) uygulamasını indirip güncelleyebilir ve doğrudan kendi dinleyicisi üzerinden sunabilir.
+[sing-box API hizmeti](/configuration/service/api/) artık yeni [`dashboard`](/configuration/service/api/#dashboard) seçeneğiyle [sing-box-dashboard](https://github.com/SagerNet/sing-box-dashboard) uygulamasını indirip güncelleyebilir ve doğrudan kendi dinleyicisi üzerinden sunabilir.
 
 **2**:
 
@@ -912,7 +919,7 @@ API hizmetinin yeni web istemcisi [sing-box Dashboard](https://github.com/SagerN
 
 **1**:
 
-`1.14.0-alpha.13` sürümünde [Tailscale](/configuration/endpoint/tailscale/) uç noktalarına eklenen `control_http_client` alanı kaldırıldı ve [Dial Alanlarını](/configuration/endpoint/tailscale/#dial-alanları-dial-fields) kullanımdan kaldırma kararı geri alındı.
+`1.14.0-alpha.13` sürümünde [Tailscale](/configuration/endpoint/tailscale/) uç noktalarına eklenen `control_http_client` alanı kaldırıldı ve [Dial Alanlarını](/configuration/endpoint/tailscale/#dial-fields) kullanımdan kaldırma kararı geri alındı.
 
 #### 1.13.12
 
@@ -1071,7 +1078,7 @@ Giden TLS bağlantılarına [`spoof`](/configuration/shared/tls/#spoof) ve [`spo
 
 İyimser DNS önbelleği, süresi dolmuş bir yanıtı arka planda yenilerken hemen döndürür. Böylece yinelenen sorgularda en uzun bekleme süreleri kısalır. DNS seçeneklerindeki [`optimistic`](/configuration/dns/#optimistic) ile etkinleştirilir ve yeni [`store_dns`](/configuration/experimental/cache-file/#store_dns) önbellek dosyası seçeneğiyle yeniden başlatmalar arasında korunabilir. DNS kuralı eylemlerinde ve `resolve` yönlendirme kuralı eyleminde sorgu başına ayarlanabilen bir [`disable_optimistic_cache`](/configuration/dns/rule_action/#disable_optimistic_cache) alanı da vardır.
 
-Bu değişiklikle `independent_cache` DNS seçeneği ve yerini `store_dns` seçeneğine bırakan `store_rdrc` önbellek dosyası seçeneği kullanımdan kaldırıldı. İkisi de sing-box 1.16.0 sürümünde kaldırılacak. [Geçiş](/migration/#bağımsız-dns-önbelleğini-geçirme-migrate-independent-dns-cache) bölümüne bakın.
+Bu değişiklikle `independent_cache` DNS seçeneği ve yerini `store_dns` seçeneğine bırakan `store_rdrc` önbellek dosyası seçeneği kullanımdan kaldırıldı. İkisi de sing-box 1.16.0 sürümünde kaldırılacak. [Geçiş](/migration/#migrate-independent-dns-cache) bölümüne bakın.
 
 #### 1.14.0-alpha.10
 
@@ -1085,11 +1092,11 @@ Bu değişiklikle `independent_cache` DNS seçeneği ve yerini `store_dns` seçe
 
 Yanıt Eşleştirme Alanları ([`response_rcode`](/configuration/dns/rule/#response_rcode), [`response_answer`](/configuration/dns/rule/#response_answer), [`response_ns`](/configuration/dns/rule/#response_ns) ve [`response_extra`](/configuration/dns/rule/#response_extra)) değerlendirilen DNS yanıtını eşleştirir. Yeni [`match_response`](/configuration/dns/rule/#match_response) alanıyla etkinleştirilen bu alanları daha önce çalışan bir [`evaluate`](/configuration/dns/rule_action/#evaluate) DNS kuralı eylemi doldurur. Değerlendirilen yanıt bir [`respond`](/configuration/dns/rule_action/#respond) eylemiyle doğrudan da döndürülebilir.
 
-Bu değişiklikle DNS kurallarındaki Eski Adres Filtresi Alanları (`match_response` olmadan `ip_cidr` ve `ip_is_private`), eski `strategy` DNS kuralı eylem seçeneği ve eski `rule_set_ip_cidr_accept_empty` DNS kuralı öğesi kullanımdan kaldırıldı. Üçü de sing-box 1.16.0 sürümünde kaldırılacak. [Geçiş](/migration/#adres-filtresi-alanlarını-yanıt-eşleştirmeye-geçirme-migrate-address-filter-fields-to-response-matching) bölümüne bakın.
+Bu değişiklikle DNS kurallarındaki Eski Adres Filtresi Alanları (`match_response` olmadan `ip_cidr` ve `ip_is_private`), eski `strategy` DNS kuralı eylem seçeneği ve eski `rule_set_ip_cidr_accept_empty` DNS kuralı öğesi kullanımdan kaldırıldı. Üçü de sing-box 1.16.0 sürümünde kaldırılacak. [Geçiş](/migration/#migrate-address-filter-fields-to-response-matching) bölümüne bakın.
 
 **2**:
 
-DNS kurallarındaki `ip_version` ve `query_type` ile başvurulan kural setlerindeki `query_type` artık DNS kurallarının her değerlendirilmesinde geçerli. Buna belirli bir DNS sunucusunu hedeflemeyen dâhilî alan adı çözümlemelerinden kaynaklanan eşleşmeler de dâhildir (örneğin `server` ayarlanmamış bir `resolve` yönlendirme kuralı eylemi). Bu alanların **1** numaralı maddede kullanımdan kaldırılan eski DNS alanlarından herhangi biriyle aynı DNS yapılandırmasında kullanılması artık desteklenmiyor ve başlangıçta reddediliyor. [Geçiş](/migration/#dns-kurallarında-ip_version-ve-query_type-davranış-değişiklikleri-ip_version-and-query_type-behavior-changes-in-dns-rules) bölümüne bakın.
+DNS kurallarındaki `ip_version` ve `query_type` ile başvurulan kural setlerindeki `query_type` artık DNS kurallarının her değerlendirilmesinde geçerli. Buna belirli bir DNS sunucusunu hedeflemeyen dâhilî alan adı çözümlemelerinden kaynaklanan eşleşmeler de dâhildir (örneğin `server` ayarlanmamış bir `resolve` yönlendirme kuralı eylemi). Bu alanların **1** numaralı maddede kullanımdan kaldırılan eski DNS alanlarından herhangi biriyle aynı DNS yapılandırmasında kullanılması artık desteklenmiyor ve başlangıçta reddediliyor. [Geçiş](/migration/#ip_version-and-query_type-behavior-changes-in-dns-rules) bölümüne bakın.
 
 **3**:
 
@@ -1137,7 +1144,7 @@ DNS kurallarındaki `ip_version` ve `query_type` ile başvurulan kural setlerind
 
 **1**:
 
-[Sertifika Sağlayıcısı](/configuration/shared/certificate-provider/) ve [Geçiş](/migration/#satır-içi-acmeyi-sertifika-sağlayıcıya-geçirme-migrate-inline-acme-to-certificate-provider) bölümlerine bakın.
+[Sertifika Sağlayıcısı](/configuration/shared/certificate-provider/) ve [Geçiş](/migration/#migrate-inline-acme-to-certificate-provider) bölümlerine bakın.
 
 **2**:
 
@@ -1801,7 +1808,7 @@ DNS sunucuları performansı ve ölçeklenebilirliği artırmak için yeniden d�
 
 [DNS sunucusu](/configuration/dns/server/) bölümüne bakın.
 
-Geçiş için [Yeni DNS sunucusu biçimlerine geçirme](/migration/#yeni-dns-sunucusu-biçimlerine-geçirme-migrate-to-new-dns-server-formats) bölümüne bakın.
+Geçiş için [Yeni DNS sunucusu biçimlerine geçirme](/migration/#migrate-to-new-dns-server-formats) bölümüne bakın.
 
 Eski biçimlerle uyumluluk sing-box 1.14.0 sürümünde kaldırılacak.
 
@@ -1811,7 +1818,7 @@ Eski `outbound` DNS kuralları kullanımdan kaldırıldı. Bunların yerine yeni
 
 [Dial Alanları](/configuration/shared/dial/#domain_resolver) ve [Yönlendirme](/configuration/route/#default_domain_resolver) bölümlerine bakın.
 
-Geçiş için [Giden DNS kuralı öğelerini alan adı çözümleyiciye geçirme](/migration/#giden-dns-kuralı-öğelerini-alan-adı-çözümleyiciye-geçirme-migrate-outbound-dns-rule-items-to-domain-resolver) bölümüne bakın.
+Geçiş için [Giden DNS kuralı öğelerini alan adı çözümleyiciye geçirme](/migration/#migrate-outbound-dns-rule-items-to-domain-resolver) bölümüne bakın.
 
 **3**:
 
@@ -2245,7 +2252,7 @@ DNS sunucuları performansı ve ölçeklenebilirliği artırmak için yeniden d�
 
 [DNS sunucusu](/configuration/dns/server/) bölümüne bakın.
 
-Geçiş için [Yeni DNS sunucusu biçimlerine geçirme](/migration/#yeni-dns-sunucusu-biçimlerine-geçirme-migrate-to-new-dns-server-formats) bölümüne bakın.
+Geçiş için [Yeni DNS sunucusu biçimlerine geçirme](/migration/#migrate-to-new-dns-server-formats) bölümüne bakın.
 
 Eski biçimlerle uyumluluk sing-box 1.14.0 sürümünde kaldırılacak.
 
@@ -2255,7 +2262,7 @@ Eski `outbound` DNS kuralları kullanımdan kaldırıldı. Bunların yerine yeni
 
 [Dial Alanları](/configuration/shared/dial/#domain_resolver) ve [Yönlendirme](/configuration/route/#default_domain_resolver) bölümlerine bakın.
 
-Geçiş için [Giden DNS kuralı öğelerini alan adı çözümleyiciye geçirme](/migration/#giden-dns-kuralı-öğelerini-alan-adı-çözümleyiciye-geçirme-migrate-outbound-dns-rule-items-to-domain-resolver) bölümüne bakın.
+Geçiş için [Giden DNS kuralı öğelerini alan adı çözümleyiciye geçirme](/migration/#migrate-outbound-dns-rule-items-to-domain-resolver) bölümüne bakın.
 
 **3**:
 
@@ -2303,7 +2310,7 @@ Yeni kural eylemleri, eski gelen bağlantı alanlarının ve özel giden bağlan
 
 [Kural](/configuration/route/rule/), [Kural Eylemi](/configuration/route/rule_action/), [DNS Kuralı](/configuration/dns/rule/) ve [DNS Kuralı Eylemi](/configuration/dns/rule_action/) bölümlerine bakın.
 
-Geçiş için [Eski özel giden bağlantıları kural eylemlerine geçirme](/migration/#eski-özel-giden-bağlantıları-kural-eylemlerine-geçirme-migrate-legacy-special-outbounds-to-rule-actions), [Eski gelen bağlantı alanlarını kural eylemlerine geçirme](/migration/#eski-gelen-bağlantı-alanlarını-kural-eylemlerine-geçirme-migrate-legacy-inbound-fields-to-rule-actions) ve [Eski DNS yönlendirme seçeneklerini kural eylemlerine geçirme](https://github.com/SagerNet/sing-box/blob/05ea0ca00effea4a8e58acdc6c239e153218acfe/docs/migration.md#migrate-legacy-dns-route-options-to-rule-actions) bölümlerine bakın.
+Geçiş için [Eski özel giden bağlantıları kural eylemlerine geçirme](/migration/#migrate-legacy-special-outbounds-to-rule-actions), [Eski gelen bağlantı alanlarını kural eylemlerine geçirme](/migration/#migrate-legacy-inbound-fields-to-rule-actions) ve [Eski DNS yönlendirme seçeneklerini kural eylemlerine geçirme](https://github.com/SagerNet/sing-box/blob/05ea0ca00effea4a8e58acdc6c239e153218acfe/docs/migration.md#migrate-legacy-dns-route-options-to-rule-actions) bölümlerine bakın.
 
 **2**:
 
@@ -2343,19 +2350,19 @@ Yeni seçeneklerle birden çok ağ arayüzü üzerinden bağlanabilir, bir aray�
 
 **8**:
 
-[Kural Eylemi](/configuration/route/rule_action/#override_address) ve [Hedef geçersiz kılma alanlarını yönlendirme seçeneklerine geçirme](/migration/#hedef-geçersiz-kılma-alanlarını-yönlendirme-seçeneklerine-geçirme-migrate-destination-override-fields-to-route-options) bölümlerine bakın.
+[Kural Eylemi](/configuration/route/rule_action/#override_address) ve [Hedef geçersiz kılma alanlarını yönlendirme seçeneklerine geçirme](/migration/#migrate-destination-override-fields-to-route-options) bölümlerine bakın.
 
 **9**:
 
 Yeni WireGuard uç noktası gelen ve giden bağlantı işlevlerini birleştirir. Eski giden bağlantı sing-box 1.13.0 sürümünde kaldırılacak.
 
-[Uç Nokta](/configuration/endpoint/), [WireGuard Uç Noktası](/configuration/endpoint/wireguard/) ve [Giden WireGuard bağlantısı alanlarını yönlendirme seçeneklerine geçirme](/migration/#wireguard-giden-bağlantısını-uç-noktaya-geçirme-migrate-wireguard-outbound-to-endpoint) bölümlerine bakın.
+[Uç Nokta](/configuration/endpoint/), [WireGuard Uç Noktası](/configuration/endpoint/wireguard/) ve [Giden WireGuard bağlantısı alanlarını yönlendirme seçeneklerine geçirme](/migration/#migrate-wireguard-outbound-to-endpoint) bölümlerine bakın.
 
 **10**:
 
 Giden WireGuard bağlantısında ve WireGuard uç noktasında GSO kullanılabildiğinde otomatik olarak etkinleştirilir. [Giden WireGuard Bağlantısı](/configuration/outbound/wireguard/#gso) bölümüne bakın.
 
-TUN için GSO kaldırıldı. [Kullanımdan Kaldırılan Özellikler](/deprecated/#tun-içinde-gso-seçeneği-gso-option-in-tun) bölümüne bakın.
+TUN için GSO kaldırıldı. [Kullanımdan Kaldırılan Özellikler](/deprecated/#gso-option-in-tun) bölümüne bakın.
 
 **11**:
 
@@ -2447,7 +2454,7 @@ Android VpnService çok sayıda rotayı işleyemediğinden (DeadSystemException)
 
 Giden WireGuard bağlantısında ve WireGuard uç noktasında GSO kullanılabildiğinde otomatik olarak etkinleştirilir. [Giden WireGuard Bağlantısı](/configuration/outbound/wireguard/#gso) bölümüne bakın.
 
-TUN için GSO kaldırıldı. [Kullanımdan Kaldırılan Özellikler](/deprecated/#tun-içinde-gso-seçeneği-gso-option-in-tun) bölümüne bakın.
+TUN için GSO kaldırıldı. [Kullanımdan Kaldırılan Özellikler](/deprecated/#gso-option-in-tun) bölümüne bakın.
 
 #### 1.11.0-alpha.19
 
@@ -2458,7 +2465,7 @@ TUN için GSO kaldırıldı. [Kullanımdan Kaldırılan Özellikler](/deprecated
 
 Yeni WireGuard uç noktası gelen ve giden bağlantı işlevlerini birleştirir. Eski giden bağlantı sing-box 1.13.0 sürümünde kaldırılacak.
 
-[Uç Nokta](/configuration/endpoint/), [WireGuard Uç Noktası](/configuration/endpoint/wireguard/) ve [Giden WireGuard bağlantısı alanlarını yönlendirme seçeneklerine geçirme](/migration/#wireguard-giden-bağlantısını-uç-noktaya-geçirme-migrate-wireguard-outbound-to-endpoint) bölümlerine bakın.
+[Uç Nokta](/configuration/endpoint/), [WireGuard Uç Noktası](/configuration/endpoint/wireguard/) ve [Giden WireGuard bağlantısı alanlarını yönlendirme seçeneklerine geçirme](/migration/#migrate-wireguard-outbound-to-endpoint) bölümlerine bakın.
 
 ### 1.10.2
 
@@ -2482,7 +2489,7 @@ Yeni WireGuard uç noktası gelen ve giden bağlantı işlevlerini birleştirir.
 
 **2**:
 
-[Kural Eylemi](/configuration/route/rule_action/#override_address) ve [Hedef geçersiz kılma alanlarını yönlendirme seçeneklerine geçirme](/migration/#hedef-geçersiz-kılma-alanlarını-yönlendirme-seçeneklerine-geçirme-migrate-destination-override-fields-to-route-options) bölümlerine bakın.
+[Kural Eylemi](/configuration/route/rule_action/#override_address) ve [Hedef geçersiz kılma alanlarını yönlendirme seçeneklerine geçirme](/migration/#migrate-destination-override-fields-to-route-options) bölümlerine bakın.
 
 #### 1.11.0-alpha.15
 
@@ -2549,7 +2556,7 @@ Yeni kural eylemleri, eski gelen bağlantı alanlarının ve özel giden bağlan
 
 [Kural](/configuration/route/rule/), [Kural Eylemi](/configuration/route/rule_action/), [DNS Kuralı](/configuration/dns/rule/) ve [DNS Kuralı Eylemi](/configuration/dns/rule_action/) bölümlerine bakın.
 
-Geçiş için [Eski özel giden bağlantıları kural eylemlerine geçirme](/migration/#eski-özel-giden-bağlantıları-kural-eylemlerine-geçirme-migrate-legacy-special-outbounds-to-rule-actions), [Eski gelen bağlantı alanlarını kural eylemlerine geçirme](/migration/#eski-gelen-bağlantı-alanlarını-kural-eylemlerine-geçirme-migrate-legacy-inbound-fields-to-rule-actions) ve [Eski DNS yönlendirme seçeneklerini kural eylemlerine geçirme](https://github.com/SagerNet/sing-box/blob/05ea0ca00effea4a8e58acdc6c239e153218acfe/docs/migration.md#migrate-legacy-dns-route-options-to-rule-actions) bölümlerine bakın.
+Geçiş için [Eski özel giden bağlantıları kural eylemlerine geçirme](/migration/#migrate-legacy-special-outbounds-to-rule-actions), [Eski gelen bağlantı alanlarını kural eylemlerine geçirme](/migration/#migrate-legacy-inbound-fields-to-rule-actions) ve [Eski DNS yönlendirme seçeneklerini kural eylemlerine geçirme](https://github.com/SagerNet/sing-box/blob/05ea0ca00effea4a8e58acdc6c239e153218acfe/docs/migration.md#migrate-legacy-dns-route-options-to-rule-actions) bölümlerine bakın.
 
 **2**:
 
@@ -2619,7 +2626,7 @@ Bu yeni özellik sayesinde AdGuard Home olmadan sing-box içinde AdGuard DNS Fil
 
 **3**:
 
-[Geçiş](/migration/#tun-adres-alanları-birleştirildi-tun-address-fields-are-merged) bölümüne bakın.
+[Geçiş](/migration/#tun-address-fields-are-merged) bölümüne bakın.
 
 **4**:
 
@@ -2701,7 +2708,7 @@ _sing-box’ın bağımsız macOS sürümleri (>=1.9.5/<1.10.0-beta.11) artık b
 
 **1**:
 
-[Geçiş](/migration/#apple-platform-istemcilerinde-bundle-identifier-güncellemeleri-bundle-identifier-updates-in-apple-platform-clients) bölümüne bakın.
+[Geçiş](/migration/#bundle-identifier-updates-in-apple-platform-clients) bölümüne bakın.
 
 Tüm sing-box uygulamalarını yeniden App Store’a getirmek için çalışmalarımız sürüyor. Bir hafta içinde tamamlamayı bekliyoruz (SFI hâlihazırda App Store’da, diğerleri TestFlight’ta kullanılabilir).
 
@@ -2853,7 +2860,7 @@ Yönlendirme ve DNS kurallarındaki `rule_set_ipcidr_match_source` öğelerinin 
 
 **1**:
 
-[Geçiş](/migration/#tun-adres-alanları-birleştirildi-tun-address-fields-are-merged) bölümüne bakın.
+[Geçiş](/migration/#tun-address-fields-are-merged) bölümüne bakın.
 
 **2**:
 
@@ -2974,29 +2981,29 @@ Bu, yeniden yönlendirmenin sistemin HTTP vekil sunucusuna kıyasla kayda değer
 
 **1**:
 
-[Geçiş](/migration/#domain_suffix-davranış-güncellemesi-domain_suffix-behavior-update) bölümüne bakın.
+[Geçiş](/migration/#domain_suffix-behavior-update) bölümüne bakın.
 
 **2**:
 
-[Geçiş](/migration/#windowsta-process_path-biçim-güncellemesi-process_path-format-update-on-windows) bölümüne bakın.
+[Geçiş](/migration/#process_path-format-update-on-windows) bölümüne bakın.
 
 **3**:
 
 Yeni DNS özelliği, **DNS sızıntıları** aracılığıyla Çin’deki web sitelerini daha hassas biçimde seçerek vekil sunucu dışında tutmanıza olanak tanır. Bu yöntemi kullanıyorsanız şifrelenmemiş yerel DNS kullanmayın.
 
-[Eski Adres Filtresi Alanları](/configuration/dns/rule#eski-adres-filtreleme-alanları-legacy-address-filter-fields) bölümüne bakın.
+[Eski Adres Filtresi Alanları](/configuration/dns/rule#legacy-address-filter-fields) bölümüne bakın.
 
-[İstemci örneği](/manual/proxy/client#çinli-kullanıcılar-için-trafik-atlama-kullanımı-traffic-bypass-usage-for-chinese-users) güncellendi.
+[İstemci örneği](/manual/proxy/client#traffic-bypass-usage-for-chinese-users) güncellendi.
 
 **4**:
 
 [DNS](/configuration/dns), [DNS Sunucusu](/configuration/dns/server) ve [DNS Kuralları](/configuration/dns/rule) bölümlerine bakın.
 
-Bu özellik sayesinde `alpha.1` sürümünde bahsedilen senaryoda DNS istekleri artık sızmadığından [istemci örneği](/manual/proxy/client#çinli-kullanıcılar-için-trafik-atlama-kullanımı-traffic-bypass-usage-for-chinese-users) güncellendi.
+Bu özellik sayesinde `alpha.1` sürümünde bahsedilen senaryoda DNS istekleri artık sızmadığından [istemci örneği](/manual/proxy/client#traffic-bypass-usage-for-chinese-users) güncellendi.
 
 **5**:
 
-Yeni özellik, [Eski Adres Filtresi Alanlarının](/configuration/dns/rule/#eski-adres-filtreleme-alanları-legacy-address-filter-fields) denetim sonuçlarını süreleri dolana kadar önbellekte tutmanızı sağlar.
+Yeni özellik, [Eski Adres Filtresi Alanlarının](/configuration/dns/rule/#legacy-address-filter-fields) denetim sonuçlarını süreleri dolana kadar önbellekte tutmanızı sağlar.
 
 **6**:
 
@@ -3173,7 +3180,7 @@ Gelen [TUN](/configuration/inbound/tun) bağlantısı bölümüne bakın.
 
 **1**:
 
-Yeni özellik, [Eski Adres Filtresi Alanlarının](/configuration/dns/rule/#eski-adres-filtreleme-alanları-legacy-address-filter-fields) denetim sonuçlarını süreleri dolana kadar önbellekte tutmanızı sağlar.
+Yeni özellik, [Eski Adres Filtresi Alanlarının](/configuration/dns/rule/#legacy-address-filter-fields) denetim sonuçlarını süreleri dolana kadar önbellekte tutmanızı sağlar.
 
 #### 1.9.0-alpha.7
 
@@ -3198,7 +3205,7 @@ Yeni özellik, [Eski Adres Filtresi Alanlarının](/configuration/dns/rule/#eski
 
 [DNS](/configuration/dns), [DNS Sunucusu](/configuration/dns/server) ve [DNS Kuralları](/configuration/dns/rule) bölümlerine bakın.
 
-Bu özellik sayesinde `alpha.1` sürümünde bahsedilen senaryoda DNS istekleri artık sızmadığından [istemci örneği](/manual/proxy/client#çinli-kullanıcılar-için-trafik-atlama-kullanımı-traffic-bypass-usage-for-chinese-users) güncellendi.
+Bu özellik sayesinde `alpha.1` sürümünde bahsedilen senaryoda DNS istekleri artık sızmadığından [istemci örneği](/manual/proxy/client#traffic-bypass-usage-for-chinese-users) güncellendi.
 
 #### 1.9.0-alpha.1
 
@@ -3208,19 +3215,19 @@ Bu özellik sayesinde `alpha.1` sürümünde bahsedilen senaryoda DNS istekleri 
 
 **1**:
 
-[Geçiş](/migration/#domain_suffix-davranış-güncellemesi-domain_suffix-behavior-update) bölümüne bakın.
+[Geçiş](/migration/#domain_suffix-behavior-update) bölümüne bakın.
 
 **2**:
 
-[Geçiş](/migration/#windowsta-process_path-biçim-güncellemesi-process_path-format-update-on-windows) bölümüne bakın.
+[Geçiş](/migration/#process_path-format-update-on-windows) bölümüne bakın.
 
 **3**:
 
 Yeni DNS özelliği, **DNS sızıntıları** aracılığıyla Çin’deki web sitelerini daha hassas biçimde seçerek vekil sunucu dışında tutmanıza olanak tanır. Bu yöntemi kullanıyorsanız şifrelenmemiş yerel DNS kullanmayın.
 
-[Eski Adres Filtresi Alanları](/configuration/dns/rule#eski-adres-filtreleme-alanları-legacy-address-filter-fields) bölümüne bakın.
+[Eski Adres Filtresi Alanları](/configuration/dns/rule#legacy-address-filter-fields) bölümüne bakın.
 
-[İstemci örneği](/manual/proxy/client#çinli-kullanıcılar-için-trafik-atlama-kullanımı-traffic-bypass-usage-for-chinese-users) güncellendi.
+[İstemci örneği](/manual/proxy/client#traffic-bypass-usage-for-chinese-users) güncellendi.
 
 #### 1.8.5
 
@@ -3260,7 +3267,7 @@ Yeni DNS özelliği, **DNS sızıntıları** aracılığıyla Çin’deki web si
 
 **1**:
 
-[Önbellek Dosyası](/configuration/experimental/cache-file/) ve [Geçiş](/migration/#önbellek-dosyasını-clash-apiden-bağımsız-seçeneklere-geçirme-migrate-cache-file-from-clash-api-to-independent-options) bölümlerine bakın.
+[Önbellek Dosyası](/configuration/experimental/cache-file/) ve [Geçiş](/migration/#migrate-cache-file-from-clash-api-to-independent-options) bölümlerine bakın.
 
 **2**:
 
@@ -3268,7 +3275,7 @@ Kural seti, performansı artırmak için ikili biçime derlenebilen bağımsız 
 
 [Yönlendirme#rule_set](/configuration/route/#rule_set), [Yönlendirme Kuralı](/configuration/route/rule/), [DNS Kuralı](/configuration/dns/rule/), [Kural Seti](/configuration/rule-set/), [Kaynak Biçimi](/configuration/rule-set/source-format/) ve [Başlıksız Kural](/configuration/rule-set/headless-rule/) bölümlerine bakın.
 
-GEO kaynaklarını taşımak için [GeoIP’yi kural setlerine geçirme](/migration/#geoipyi-kural-setlerine-geçirme-migrate-geoip-to-rule-sets) ve [Geosite’ı kural setlerine geçirme](/migration/#geositeı-kural-setlerine-geçirme-migrate-geosite-to-rule-sets) bölümlerine bakın.
+GEO kaynaklarını taşımak için [GeoIP’yi kural setlerine geçirme](/migration/#migrate-geoip-to-rule-sets) ve [Geosite’ı kural setlerine geçirme](/migration/#migrate-geosite-to-rule-sets) bölümlerine bakın.
 
 **3**:
 
@@ -3280,7 +3287,7 @@ Yönlendirme kurallarındaki, DNS kurallarındaki ve yeni başlıksız kurallard
 
 **5**:
 
-GeoIP’de `private` adında bir ülke hiçbir zaman olmadı. Bu işlev aslında V2Ray içinde uygulanmıştı. GeoIP kullanımdan kaldırıldığından bu kuralı bağımsız hâle getirdik. [Geçiş](/migration/#geoipyi-kural-setlerine-geçirme-migrate-geoip-to-rule-sets) bölümüne bakın.
+GeoIP’de `private` adında bir ülke hiçbir zaman olmadı. Bu işlev aslında V2Ray içinde uygulanmıştı. GeoIP kullanımdan kaldırıldığından bu kuralı bağımsız hâle getirdik. [Geçiş](/migration/#migrate-geoip-to-rule-sets) bölümüne bakın.
 
 **6**:
 
@@ -3469,7 +3476,7 @@ Bu değişiklik hatalı kullanımları engellemeyi amaçlar ve normalde herhangi
 
 **1**:
 
-GeoIP’de `private` adında bir ülke hiçbir zaman olmadı. Bu işlev aslında V2Ray içinde uygulanmıştı. GeoIP kullanımdan kaldırıldığından bu kuralı bağımsız hâle getirdik. [Geçiş](/migration/#geoipyi-kural-setlerine-geçirme-migrate-geoip-to-rule-sets) bölümüne bakın.
+GeoIP’de `private` adında bir ülke hiçbir zaman olmadı. Bu işlev aslında V2Ray içinde uygulanmıştı. GeoIP kullanımdan kaldırıldığından bu kuralı bağımsız hâle getirdik. [Geçiş](/migration/#migrate-geoip-to-rule-sets) bölümüne bakın.
 
 #### 1.8.0-alpha.1
 
@@ -3480,7 +3487,7 @@ GeoIP’de `private` adında bir ülke hiçbir zaman olmadı. Bu işlev aslında
 
 **1**:
 
-[Önbellek Dosyası](/configuration/experimental/cache-file/) ve [Geçiş](/migration/#önbellek-dosyasını-clash-apiden-bağımsız-seçeneklere-geçirme-migrate-cache-file-from-clash-api-to-independent-options) bölümlerine bakın.
+[Önbellek Dosyası](/configuration/experimental/cache-file/) ve [Geçiş](/migration/#migrate-cache-file-from-clash-api-to-independent-options) bölümlerine bakın.
 
 **2**:
 
@@ -3488,7 +3495,7 @@ Kural seti, performansı artırmak için ikili biçime derlenebilen bağımsız 
 
 [Yönlendirme#rule_set](/configuration/route/#rule_set), [Yönlendirme Kuralı](/configuration/route/rule/), [DNS Kuralı](/configuration/dns/rule/), [Kural Seti](/configuration/rule-set/), [Kaynak Biçimi](/configuration/rule-set/source-format/) ve [Başlıksız Kural](/configuration/rule-set/headless-rule/) bölümlerine bakın.
 
-GEO kaynaklarını taşımak için [GeoIP’yi kural setlerine geçirme](/migration/#geoipyi-kural-setlerine-geçirme-migrate-geoip-to-rule-sets) ve [Geosite’ı kural setlerine geçirme](/migration/#geositeı-kural-setlerine-geçirme-migrate-geosite-to-rule-sets) bölümlerine bakın.
+GEO kaynaklarını taşımak için [GeoIP’yi kural setlerine geçirme](/migration/#migrate-geoip-to-rule-sets) ve [Geosite’ı kural setlerine geçirme](/migration/#migrate-geosite-to-rule-sets) bölümlerine bakın.
 
 **3**:
 
@@ -3856,7 +3863,7 @@ Bu ayar yalnızca gelen bağlantıları etkiler. Dâhilî bağlantılar her zama
 
 **5**:
 
-Yalnızca `Alibaba Cloud DNS` ve `Cloudflare` desteklenir. [ACME Alanları](/configuration/shared/tls#acme-alanları-acme-fields) ve [DNS01 Doğrulama Alanları](/configuration/shared/dns01_challenge/) bölümlerine bakın.
+Yalnızca `Alibaba Cloud DNS` ve `Cloudflare` desteklenir. [ACME Alanları](/configuration/shared/tls#acme-fields) ve [DNS01 Doğrulama Alanları](/configuration/shared/dns01_challenge/) bölümlerine bakın.
 
 **6**:
 
@@ -3924,7 +3931,7 @@ Global Flags:
 
 **1**:
 
-Yalnızca `Alibaba Cloud DNS` ve `Cloudflare` desteklenir. [ACME Alanları](/configuration/shared/tls#acme-alanları-acme-fields) ve [DNS01 Doğrulama Alanları](/configuration/shared/dns01_challenge/) bölümlerine bakın.
+Yalnızca `Alibaba Cloud DNS` ve `Cloudflare` desteklenir. [ACME Alanları](/configuration/shared/tls#acme-fields) ve [DNS01 Doğrulama Alanları](/configuration/shared/dns01_challenge/) bölümlerine bakın.
 
 #### 1.5.0-beta.10
 
@@ -4716,7 +4723,7 @@ Clash API üzerinden mod değiştirme ve `store-selected` artık destekleniyor. 
 
 *2*:
 
-ECH (Encrypted Client Hello), istemcinin ClientHello iletisinin ilk bölümünü şifrelemesini sağlayan bir TLS uzantısıdır. [TLS#ECH](/configuration/shared/tls/#ech-alanları-ech-fields) bölümüne bakın.
+ECH (Encrypted Client Hello), istemcinin ClientHello iletisinin ilk bölümünü şifrelemesini sağlayan bir TLS uzantısıdır. [TLS#ECH](/configuration/shared/tls/#ech-fields) bölümüne bakın.
 
 uTLS, ClientHello parmak iziyle tanınmaya karşı koruma sağlayan bir “crypto/tls” çatalıdır. [TLS#uTLS](/configuration/shared/tls#utls) bölümüne bakın.
 

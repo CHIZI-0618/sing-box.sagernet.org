@@ -6,7 +6,7 @@ title: SSTP-server
 
 Slutpunkten `sstp-server` är en [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/)-server.
 
-## Struktur [#structure]
+### Struktur [#structure]
 
 ```json
 {
@@ -46,15 +46,15 @@ Slutpunkten `sstp-server` är en [SSTP](https://learn.microsoft.com/en-us/opensp
 }
 ```
 
-## Listen-fält [#listen-fields]
+### Listen-fält [#listen-fields]
 
 Se [Listen-fält](/configuration/shared/listen/) för mer information.
 
 `listen_port` är TCP-porten för SSTP, som standard `443`.
 
-## Fält [#fields]
+### Fält [#fields]
 
-### tls
+#### tls
 
 **Obligatoriskt**
 
@@ -62,68 +62,82 @@ TLS-konfiguration, se [TLS](/configuration/shared/tls/#inbound).
 
 EAP-TLS och PEAP använder samma servercertifikat som SSTP.
 
-### address
+#### address
 
 **Obligatoriskt**
 
-Tunneladresser med prefixlängder. Servern använder varje angiven adress och tilldelar klientadresser från resten av prefixet.
+Lista över IP-prefix för tunnelnätverket.
 
-### users
+Prefixets adress används av servern själv, och övriga adresser i prefixet tilldelas klienter.
+
+#### users
 
 Användarnamn och lösenord för PPP-autentisering. Det autentiserade användarnamnet är tillgängligt för routningsregeln [auth_user](/configuration/route/rule/#auth_user).
 
-### users.address
+#### users.address
 
 Lista över IP-prefix inom [address](#address) som är reserverade för användaren.
 
-### auth_methods
+#### auth_methods
 
 [PPP-autentiseringsmetoder](/configuration/endpoint/sstp-client/#auth_methods) i prioritetsordning.
 
 Konfigurera [users](#users) eller [eap_tls](#eap_tls) för att kräva PPP-autentisering.
 
-### eap_tls
+#### eap_tls
 
-#### client_certificate, client_certificate_path
+Acceptera klienter som autentiserats med EAP-TLS.
 
-Betrodda CA-certifikat för EAP-TLS-klientautentisering, i PEM-format eller sökvägar till PEM-filer.
+Antingen `eap_tls.client_certificate` eller `eap_tls.client_certificate_path` krävs.
 
-Krävs när `eap_tls` har angetts.
+#### eap_tls.client_certificate
 
-### mppe
+Betrodda CA-certifikat som en radmatris för att verifiera klientcertifikat, i PEM-format.
+
+#### eap_tls.client_certificate_path
+
+Lista över sökvägar till betrodda CA-certifikat för att verifiera klientcertifikat, i PEM-format.
+
+#### mppe
 
 Begär Microsoft Point-to-Point Encryption (MPPE) under PPP-förhandlingen.
 
-### advertise_routes
+#### advertise_routes
 
-Lista över IP-prefix som annonseras till klienter via klasslösa statiska DHCPv4-rutter och IPv6 Router Advertisements.
+Lista över IP-prefix som annonseras till klienter.
 
-### dns
+#### dns
 
-DNS-serveradresser som annonseras till klienter.
+DNS-serveradresser som skickas till klienter.
 
-### search_domains
+#### search_domains
 
-DNS-sökdomäner som annonseras till klienter.
+DNS-sökdomäner som skickas till klienter.
 
-### wins
+#### wins
 
-IPv4-adresser till WINS-servrar (Windows Internet Name Service) som annonseras till klienter.
+IPv4-adresser till WINS-servrar (Windows Internet Name Service) som skickas till klienter.
 
-### system
+#### system
 
-Använd ett systemgränssnitt.
+Använd systemgränssnittet.
 
-Kräver behörighet.
+Kräver behörighet och får inte krocka med befintliga systemgränssnitt.
 
-### name
+Om det är inaktiverat använder sing-box den interna nätverksstacken.
+
+#### name
 
 Anpassat gränssnittsnamn för systemgränssnittet.
 
-### mtu
+Som standard används ett automatiskt genererat gränssnittsnamn för `sstp`.
 
-Största storlek på PPP-nyttolasten i byte.
+#### mtu
 
-## UDP NAT-fält [#udp-nat-fields]
+Tunnelns MTU.
+
+`1500` används som standard.
+
+### UDP NAT-fält [#udp-nat-fields]
 
 Se [UDP NAT-fält](/configuration/shared/udp-nat/) för mer information.

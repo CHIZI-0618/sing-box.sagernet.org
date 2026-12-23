@@ -35,15 +35,11 @@ DNS-aanvragen worden via het OpenConnect-endpoint verzonden naar de resolvers di
 
 #### accept_default_resolvers
 
-Accepteer de algemene resolvers die door de VPN-server worden gepusht voor niet-overeenkomende aanvragen.
-
-Indien ingeschakeld worden de algemene resolvers alleen als standaard gebruikt als de server al het DNS-verkeer via de tunnel verlangt, of geen split-DNS-regels of -achtervoegsels levert. Anders retourneren niet-overeenkomende aanvragen `NXDOMAIN`.
+Gebruik de DNS-servers van de VPN voor aanvragen buiten de aangekondigde zoekdomeinen.
 
 #### accept_search_domain
 
-Indien ingeschakeld en gepushte zoekdomeinen beschikbaar zijn, worden aanvragen met één label (bijvoorbeeld `intranet`) opnieuw geprobeerd met elk zoekdomein totdat er een wordt opgelost.
-
-Als elke zoekdomeinuitbreiding `NXDOMAIN` retourneert, volgt de oorspronkelijke niet-gekwalificeerde naam het normale standaardresolvergedrag.
+Probeer bij het omzetten van een naam met één label elk aangekondigd zoekdomein in volgorde.
 
 ### Voorbeelden [#examples]
 

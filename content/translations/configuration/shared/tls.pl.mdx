@@ -332,6 +332,8 @@ Dostępne wartości, będące jednocześnie listą domyślną:
 
 Tablica wierszy łańcucha certyfikatów serwera w formacie PEM.
 
+W połączeniach przychodzących koliduje z `certificate_path`.
+
 #### certificate_path
 
 <Callout type="info">
@@ -341,6 +343,8 @@ Zostanie automatycznie przeładowany po modyfikacji pliku.
 </Callout>
 
 Ścieżka do łańcucha certyfikatów serwera w formacie PEM.
+
+W połączeniach przychodzących koliduje z `certificate`.
 
 #### certificate_sha256
 
@@ -408,6 +412,8 @@ Tablica wierszy klucza prywatnego klienta w formacie PEM.
 
 Tablica wierszy klucza prywatnego serwera w formacie PEM.
 
+Koliduje z `key_path`.
+
 #### key_path
 
 **Tylko serwer**
@@ -419,6 +425,8 @@ Zostanie automatycznie przeładowany po modyfikacji pliku.
 </Callout>
 
 Ścieżka do klucza prywatnego serwera w formacie PEM.
+
+Koliduje z `key`.
 
 #### client_authentication
 
@@ -443,6 +451,8 @@ jeśli ta opcja ma wartość `verify-if-given` lub `require-and-verify`.
 
 Tablica wierszy łańcucha certyfikatów klienta w formacie PEM.
 
+Koliduje z `client_certificate_path`.
+
 #### client_certificate_path
 
 **Tylko serwer**
@@ -454,6 +464,8 @@ Zostanie automatycznie przeładowany po modyfikacji pliku.
 </Callout>
 
 Lista ścieżek do łańcuchów certyfikatów klienta w formacie PEM.
+
+Koliduje z `client_certificate`.
 
 #### client_certificate_sha256
 
@@ -637,6 +649,8 @@ Gdy false, rozmiar rekordów TLS może być dostosowywany w celu poprawy opóźn
 
 Tablica wierszy klucza ECH w formacie PEM.
 
+Koliduje z `ech.key_path`.
+
 #### key_path
 
 **Tylko serwer**
@@ -648,6 +662,8 @@ Zostanie automatycznie przeładowany po modyfikacji pliku.
 </Callout>
 
 Ścieżka do klucza ECH w formacie PEM.
+
+Koliduje z `ech.key`.
 
 #### config
 

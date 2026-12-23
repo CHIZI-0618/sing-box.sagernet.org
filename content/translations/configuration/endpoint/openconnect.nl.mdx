@@ -6,13 +6,14 @@ title: OpenConnect-client
 
 <Callout type="info" title="Wijzigingen in sing-box 1.15.0">
 
+- ➕ [F5 SAML-authenticatie](#external_auth_disabled)
 - ➕ [on_demand](#on_demand)
 
 </Callout>
 
 **Alleen client**
 
-## Structuur [#structure]
+### Structuur [#structure]
 
 ```json
 {
@@ -127,9 +128,9 @@ Je kunt de haken [] van de JSON-array weglaten als de inhoud uit één item best
 
 </Callout>
 
-## Velden [#fields]
+### Velden [#fields]
 
-### system
+#### system
 
 Gebruik een systeeminterface.
 
@@ -137,13 +138,13 @@ Vereist rechten en mag niet conflicteren met bestaande systeeminterfaces.
 
 Als dit is uitgeschakeld, gebruikt sing-box de interne netwerkstack.
 
-### name
+#### name
 
 Aangepaste naam voor de systeeminterface.
 
 Standaard wordt een automatisch gegenereerde `oc`-interfacenaam gebruikt.
 
-### server
+#### server
 
 **Vereist**
 
@@ -151,25 +152,25 @@ HTTPS-URL van de OpenConnect-VPN-server.
 
 Het schema `https://` wordt toegevoegd als het ontbreekt. Gebruikersinformatie, query's en fragmenten in de URL worden niet ondersteund.
 
-### flavor
+#### flavor
 
 Variant van het OpenConnect-protocol, een van `anyconnect`, `gp`, `fortinet`, `f5`, `pulse` of `nc`.
 
 Standaard wordt `anyconnect` gebruikt.
 
-### username
+#### username
 
 Gebruikersnaam waarmee overeenkomende velden van het verificatieformulier worden ingevuld.
 
-### password
+#### password
 
 Wachtwoord waarmee overeenkomende velden van het verificatieformulier worden ingevuld.
 
-### auth_group
+#### auth_group
 
 Verificatiegroep waarmee een overeenkomende groep, realm, domein of gateway vooraf wordt geselecteerd, als de gekozen variant dit ondersteunt.
 
-### cookie
+#### cookie
 
 Bestaande verificatiesessie om verbinding te maken zonder eerst om inloggegevens te vragen.
 
@@ -184,13 +185,13 @@ De geaccepteerde indeling hangt af van `flavor`:
 
 Als de server de opgegeven sessie weigert, wordt de normale verificatie geprobeerd.
 
-### token
+#### token
 
 Tokenconfiguratie om overeenkomende tokenvelden of HTTP Bearer-verificatie automatisch te beantwoorden.
 
 Een van `token.secret` of `token.secret_path` is vereist.
 
-### token.mode
+#### token.mode
 
 **Vereist**
 
@@ -201,7 +202,7 @@ Tokenmodus, een van:
 - `stoken`: RSA SecurID-softwaretoken.
 - `oidc`: OIDC-toegangstoken voor HTTP Bearer-verificatie.
 
-### token.secret
+#### token.secret
 
 Geheim van het softwaretoken.
 
@@ -213,31 +214,31 @@ Voor `oidc` is dit de waarde van het toegangstoken.
 
 Conflicteert met `token.secret_path`.
 
-### token.secret_path
+#### token.secret_path
 
 Pad naar het geheim van het softwaretoken of het OIDC-toegangstoken.
 
 Conflicteert met `token.secret`.
 
-### token.pin
+#### token.pin
 
 RSA SecurID-pincode voor de modus `stoken`.
 
-### token.password
+#### token.password
 
 Wachtwoord om een met een wachtwoord beveiligd RSA SecurID-token te ontsleutelen in de modus `stoken`.
 
-### token.device_id
+#### token.device_id
 
 Apparaat-ID om een aan een apparaat gebonden RSA SecurID-token te ontsleutelen in de modus `stoken`.
 
-### token.counter
+#### token.counter
 
 Beginteller voor de modus `hotp`.
 
 Als dit nul is, wordt de teller uit een `otpauth://`-URI gebruikt als die aanwezig is; anders begint de teller bij nul.
 
-### reported_os
+#### reported_os
 
 Identiteit van het besturingssysteem die aan de VPN-server wordt gemeld, als de gekozen variant dit ondersteunt.
 
@@ -245,71 +246,71 @@ Voor `anyconnect`, `gp` en `pulse` zijn de ondersteunde waarden `linux`, `linux-
 
 De standaardwaarde hangt af van het platform: `win` op Windows, `mac-intel` op macOS, `android` op Android, `apple-ios` op iOS en `linux-64` of `linux` op andere 64-bits- of 32-bitssystemen.
 
-### user_agent
+#### user_agent
 
 User-agent die aan de VPN-server wordt gemeld, als de gekozen variant dit ondersteunt.
 
 De standaardwaarde hangt af van de variant. AnyConnect, Network Connect, Pulse en F5 gebruiken `AnyConnect-compatible OpenConnect VPN Agent v9.21`; GlobalProtect gebruikt `PAN GlobalProtect`; Fortinet gebruikt `Mozilla/5.0 SV1`.
 
-### version
+#### version
 
 Clientversie die los van `user_agent` wordt gemeld, als de gekozen variant dit ondersteunt.
 
 Standaard wordt `v9.21` gebruikt.
 
-### local_hostname
+#### local_hostname
 
 Lokale hostnaam die aan de VPN-server wordt gemeld, als de gekozen variant dit ondersteunt.
 
 Standaard wordt de hostnaam van het systeem gebruikt, of `localhost` als die niet beschikbaar is.
 
-### mobile
+#### mobile
 
 Identiteit van de mobiele AnyConnect-client. Als dit is geconfigureerd, zijn alle drie de velden vereist.
 
-### mobile.platform_version
+#### mobile.platform_version
 
 Versie van het mobiele besturingssysteem die aan de AnyConnect-server wordt gemeld.
 
-### mobile.device_type
+#### mobile.device_type
 
 Model of type van het mobiele apparaat dat aan de AnyConnect-server wordt gemeld.
 
-### mobile.device_unique_id
+#### mobile.device_unique_id
 
 ID van het mobiele apparaat dat aan de AnyConnect-server wordt gemeld.
 
-### csd
+#### csd
 
 Nalevingsopties voor AnyConnect CSD/host scan.
 
 Standaard wordt de ingebouwde CSD-afhandeling gebruikt als de server daarom vraagt.
 
-### csd.wrapper_path
+#### csd.wrapper_path
 
 Pad naar een extern uitvoerbaar AnyConnect CSD-wrapperbestand.
 
 Als dit leeg is, wordt de ingebouwde CSD-afhandeling gebruikt.
 
-### hip
+#### hip
 
 Opties voor HIP-controle en -rapportage van GlobalProtect.
 
 Standaard wordt de ingebouwde HIP-rapportage gebruikt als de server daarom vraagt.
 
-### hip.wrapper_path
+#### hip.wrapper_path
 
 Pad naar een extern uitvoerbaar wrapperbestand voor GlobalProtect HIP-rapporten.
 
 Als dit leeg is, wordt de ingebouwde HIP-rapportage gebruikt.
 
-### tncc
+#### tncc
 
 Nalevingsopties voor Network Connect TNCC.
 
 Standaard wordt de ingebouwde TNCC-afhandeling gebruikt als de server daarom vraagt.
 
-### tncc.wrapper_path
+#### tncc.wrapper_path
 
 Pad naar een extern uitvoerbaar Network Connect TNCC-wrapperbestand.
 
@@ -317,13 +318,13 @@ Als dit leeg is, wordt de ingebouwde TNCC-afhandeling gebruikt.
 
 Conflicteert met `tncc.device_id`, `tncc.user_agent`, `tncc.machine_identification_enabled` en `tncc.certificates`.
 
-### tncc.device_id
+#### tncc.device_id
 
 Apparaat-ID dat door de ingebouwde TNCC-handler wordt gemeld.
 
 Conflicteert met `tncc.wrapper_path`.
 
-### tncc.user_agent
+#### tncc.user_agent
 
 User-agent die door de ingebouwde TNCC-handler wordt gebruikt.
 
@@ -331,13 +332,13 @@ Standaard wordt `Neoteris HC Http` gebruikt.
 
 Conflicteert met `tncc.wrapper_path`.
 
-### tncc.machine_identification_enabled
+#### tncc.machine_identification_enabled
 
 Schakel machine-identificatie van de ingebouwde TNCC in, inclusief het platform, de hostnaam en de waargenomen MAC-adressen.
 
 Conflicteert met `tncc.wrapper_path`.
 
-### tncc.certificates
+#### tncc.certificates
 
 Machinecertificaten waarmee de ingebouwde TNCC-handler certificaatverzoeken beantwoordt.
 
@@ -345,19 +346,19 @@ Vereist `tncc.machine_identification_enabled`.
 
 Conflicteert met `tncc.wrapper_path`.
 
-### tncc.certificates.certificate
+#### tncc.certificates.certificate
 
 Inhoud van het TNCC-machinecertificaat in PEM-indeling.
 
 Conflicteert met `tncc.certificates.certificate_path`.
 
-### tncc.certificates.certificate_path
+#### tncc.certificates.certificate_path
 
 Pad naar het TNCC-machinecertificaat in PEM-indeling.
 
 Conflicteert met `tncc.certificates.certificate`.
 
-### fortinet_host_check
+#### fortinet_host_check
 
 Overschrijving van het Fortinet-hostcheckresultaat, verzonden als de server daarom vraagt.
 
@@ -365,29 +366,29 @@ Uitgeschakeld als `fortinet_host_check.hostcheck` leeg is.
 
 Sommige Fortinet-servers vragen alleen om een hostcheck bij herkende FortiClient-user-agents. Configureer `user_agent` als het serverbeleid dat vereist.
 
-### fortinet_host_check.hostcheck
+#### fortinet_host_check.hostcheck
 
 Resultaatstring van de Fortinet-hostcheck.
 
 De gebruikelijke indeling is `<security-status>,<os-version>`, bijvoorbeeld `0100,10.0.19042`. `security-status` bevat vier tekens `0` of `1` die achtereenvolgens staan voor firewall van derden, antivirus van derden, FortiClient-firewall en FortiClient-antivirus.
 
-### fortinet_host_check.check_virtual_desktop
+#### fortinet_host_check.check_virtual_desktop
 
 Resultaatstring van de Fortinet-controle op virtuele desktops.
 
 FortiClient verstuurt gewoonlijk door dubbele punten gescheiden MAC-adressen, samengevoegd met `|`, bijvoorbeeld `74:78:27:4d:81:93|84:1b:77:3a:95:84`.
 
-### no_udp
+#### no_udp
 
 Schakel het secundaire DTLS- of ESP-datakanaal uit en gebruik alleen het TLS-datakanaal.
 
-### dtls_local_port
+#### dtls_local_port
 
 Lokale UDP-poort voor het directe secundaire DTLS- of ESP-datakanaal.
 
 Standaard wordt een automatisch gekozen tijdelijke poort gebruikt.
 
-### compression_disabled
+#### compression_disabled
 
 Schakel de onderhandeling over AnyConnect-compressie uit.
 
@@ -395,7 +396,7 @@ Standaard wordt stateless `oc-lz4`- en `lzs`-compressie onderhandeld voor CSTP e
 
 Conflicteert met `compression_mode` ingesteld op `all`.
 
-### compression_mode
+#### compression_mode
 
 AnyConnect-compressiemodus, een van:
 
@@ -404,27 +405,27 @@ AnyConnect-compressiemodus, een van:
 
 Standaard wordt `stateless` gebruikt.
 
-### ipv6_disabled
+#### ipv6_disabled
 
 Schakel het aanvragen en gebruiken van IPv6-tunnelconfiguratie uit.
 
-### http_keepalive_disabled
+#### http_keepalive_disabled
 
 Schakel hergebruik van HTTP-verbindingen uit tijdens verificatie- en configuratieverzoeken.
 
-### xml_post_disabled
+#### xml_post_disabled
 
 Schakel AnyConnect XML POST-verificatie uit en start de verificatie met de verouderde GET-flow.
 
-### external_auth_disabled
+#### external_auth_disabled
 
 Schakel verificatie via een externe browser, zoals SSO en SAML, uit voor AnyConnect, GlobalProtect en Fortinet.
 
-### password_authentication_disabled
+#### password_authentication_disabled
 
 Breek de AnyConnect-verificatie af als de server een niet-geslaagd verificatieformulier teruggeeft, net als het gedrag van `--no-passwd` in OpenConnect.
 
-### tcp_keep_alive_enabled
+#### tcp_keep_alive_enabled
 
 Schakel TCP-keepalive in voor directe verbindingen met de VPN-server.
 
@@ -432,11 +433,11 @@ Het wordt ook ingeschakeld door `tcp_keep_alive` of `tcp_keep_alive_interval` in
 
 Conflicteert met `disable_tcp_keep_alive`.
 
-### pfs
+#### pfs
 
 Vereis TLS-cipher suites met forward secrecy voor TLS 1.2 en eerder.
 
-### mtu
+#### mtu
 
 Voorkeurs-MTU van de tunnel.
 
@@ -444,7 +445,7 @@ De onderhandelde MTU wordt tot deze waarde beperkt.
 
 Waarden ongelijk aan nul onder `576` worden als `576` behandeld. De maximale waarde is `65535`.
 
-### base_mtu
+#### base_mtu
 
 Basis-pad-MTU waarmee de tunnel-MTU van AnyConnect, GlobalProtect, F5 en Fortinet wordt berekend na aftrek van de overhead van buitenste IP, transport en protocol.
 
@@ -452,7 +453,7 @@ Standaard wordt `1406` gebruikt.
 
 Deze varianten behandelen waarden onder `1280` als `1280`. De maximale waarde is `65535`.
 
-### dpd_interval
+#### dpd_interval
 
 Overschrijf het interval voor Dead Peer Detection.
 
@@ -460,7 +461,7 @@ Standaard wordt het door de server opgegeven of variantspecifieke interval gebru
 
 Positieve waarden onder `2s` worden als `2s` behandeld. De waarde mag niet negatief zijn.
 
-### reconnect_timeout
+#### reconnect_timeout
 
 Maximale opgebouwde backofftijd na mislukte pogingen om opnieuw verbinding te maken.
 
@@ -468,7 +469,7 @@ Standaard wordt `300s` gebruikt.
 
 De waarde mag niet negatief zijn.
 
-### trojan_interval
+#### trojan_interval
 
 Overschrijf het interval tussen GlobalProtect HIP-rapporten of Network Connect TNCC-controles.
 
@@ -476,35 +477,35 @@ Standaard wordt het door de server opgegeven interval gebruikt. GlobalProtect ge
 
 De waarde mag niet negatief zijn.
 
-### queue_length
+#### queue_length
 
 Lengte van de wachtrij voor inkomende en uitgaande pakketten tussen het VPN-transport en de tunnelinterface.
 
 Standaard wordt `32` gebruikt.
 
-### allow_insecure_crypto
+#### allow_insecure_crypto
 
 Schakel zwakke TLS- en DTLS-cipher suites en TLS 1.0-compatibiliteit in die verouderde VPN-servers vereisen.
 
 Standaard uitgeschakeld; anders worden TLS-versies lager dan 1.2 geweigerd.
 
-### tls
+#### tls
 
 TLS-configuratie van OpenConnect.
 
-### tls.insecure
+#### tls.insecure
 
 Schakel de controle van het certificaat en de hostnaam van de VPN-server uit.
 
 Standaard uitgeschakeld. Gebruik waar mogelijk liever `tls.certificate_authority` of `tls.peer_fingerprint`.
 
-### tls.server_name
+#### tls.server_name
 
 Servernaam voor TLS-SNI en de controle van de hostnaam in het certificaat.
 
 Standaard wordt de hostnaam uit `server` gebruikt.
 
-### tls.peer_fingerprint
+#### tls.peer_fingerprint
 
 Toegestane vingerafdrukken van het servercertificaat. Je kunt één tekenreeks of een lijst opgeven.
 
@@ -517,13 +518,13 @@ Ondersteunde indelingen:
 
 De gecodeerde vingerafdruk kan in elke indeling worden ingekort tot een voorvoegsel van ten minste vier tekens. Als dit is geconfigureerd, moet het certificaat van de peer overeenkomen met een van deze vingerafdrukken; een overeenkomst kan een certificaat toestaan dat anders niet vertrouwd zou worden.
 
-### tls.system_trust_disabled
+#### tls.system_trust_disabled
 
 Schakel de CA-certificaatpool van het systeem uit.
 
 Gebruik als dit is ingeschakeld `tls.certificate_authority` of `tls.peer_fingerprint` om vertrouwen op te bouwen.
 
-### tls.certificate_authority
+#### tls.certificate_authority
 
 Inhoud van extra vertrouwde CA-certificaten in PEM-indeling.
 
@@ -531,7 +532,7 @@ De certificaten worden aan de certificaatpool van het systeem toegevoegd.
 
 Conflicteert met `tls.certificate_authority_path`.
 
-### tls.certificate_authority_path
+#### tls.certificate_authority_path
 
 Pad naar extra vertrouwde CA-certificaten in PEM-indeling.
 
@@ -539,25 +540,25 @@ De certificaten worden aan de certificaatpool van het systeem toegevoegd.
 
 Conflicteert met `tls.certificate_authority`.
 
-### tls.client_certificate
+#### tls.client_certificate
 
 Inhoud van de clientcertificaatketen in PEM-indeling.
 
 Conflicteert met `tls.client_certificate_path`.
 
-### tls.client_certificate_path
+#### tls.client_certificate_path
 
 Pad naar de clientcertificaatketen in PEM-indeling.
 
 Conflicteert met `tls.client_certificate`.
 
-### tls.client_key
+#### tls.client_key
 
 Inhoud van de privésleutel van de client in PEM-indeling.
 
 Conflicteert met `tls.client_key_path`.
 
-### tls.client_key_path
+#### tls.client_key_path
 
 Pad naar de privésleutel van de client in PEM-indeling.
 
@@ -565,29 +566,29 @@ Conflicteert met `tls.client_key`.
 
 Het clientcertificaat en de sleutel moeten allebei zijn ingesteld of allebei leeg zijn.
 
-### tls.client_key_password
+#### tls.client_key_password
 
 Wachtwoord voor de versleutelde privésleutel van de client.
 
-### tls.mca_certificate
+#### tls.mca_certificate
 
 Inhoud van de certificaatketen voor AnyConnect-verificatie met meerdere certificaten (MCA) in PEM-indeling.
 
 Conflicteert met `tls.mca_certificate_path`.
 
-### tls.mca_certificate_path
+#### tls.mca_certificate_path
 
 Pad naar de certificaatketen voor AnyConnect-verificatie met meerdere certificaten (MCA) in PEM-indeling.
 
 Conflicteert met `tls.mca_certificate`.
 
-### tls.mca_key
+#### tls.mca_key
 
 Inhoud van de privésleutel voor AnyConnect-verificatie met meerdere certificaten (MCA) in PEM-indeling.
 
 Conflicteert met `tls.mca_key_path`.
 
-### tls.mca_key_path
+#### tls.mca_key_path
 
 Pad naar de privésleutel voor AnyConnect-verificatie met meerdere certificaten (MCA) in PEM-indeling.
 
@@ -595,60 +596,60 @@ Conflicteert met `tls.mca_key`.
 
 Het MCA-certificaat en de sleutel moeten allebei zijn ingesteld of allebei leeg zijn.
 
-### tls.mca_key_password
+#### tls.mca_key_password
 
 Wachtwoord voor de versleutelde MCA-privésleutel.
 
-### form_entries
+#### form_entries
 
 Overschrijvingen voor velden van het verificatieformulier.
 
 Een item komt overeen via `submission_key` als dat is ingesteld, of via de combinatie van `form_id` en `name`. Latere overeenkomende items hebben voorrang.
 
-### form_entries.form_id
+#### form_entries.form_id
 
 ID van het verificatieformulier dat met `form_entries.name` wordt gebruikt als `form_entries.submission_key` leeg is.
 
-### form_entries.submission_key
+#### form_entries.submission_key
 
 Verzendsleutel van het verificatieveld.
 
 Ofwel `form_entries.submission_key`, ofwel zowel `form_entries.form_id` als `form_entries.name` is vereist.
 
-### form_entries.name
+#### form_entries.name
 
 Naam van het verificatieveld die met `form_entries.form_id` wordt gebruikt als `form_entries.submission_key` leeg is.
 
-### form_entries.value
+#### form_entries.value
 
 Waarde die automatisch voor het overeenkomende verificatieveld wordt ingevuld.
 
 Conflicteert met `form_entries.promote`.
 
-### form_entries.promote
+#### form_entries.promote
 
 Vraag interactief om het overeenkomende verificatieveld in plaats van automatisch een waarde in te vullen.
 
 Conflicteert met `form_entries.value`.
 
-### on_demand
+#### on_demand
 
 <Callout type="info" title="Sinds sing-box 1.15.0" />
 
 Sta toe dat het eindpunt wordt losgekoppeld als dat nodig is.
 
-## UDP-NAT-velden [#udp-nat-fields]
+### UDP-NAT-velden [#udp-nat-fields]
 
 Zie [UDP-NAT-velden](/configuration/shared/udp-nat/) voor meer informatie.
 
-## Verbindingsvelden [#dial-fields]
+### Verbindingsvelden [#dial-fields]
 
 Zie [Verbindingsvelden](/configuration/shared/dial/) voor meer informatie.
 
-## Interactieve verificatie [#interactive-authentication]
+### Interactieve verificatie [#interactive-authentication]
 
 Gebruik `Hulpmiddelen` > `Eindpunten` in het sing-box-dashboard of een grafische sing-box-client om het eindpunt te verifiëren en te beheren.
 
-## DNS
+### DNS
 
 Configureer een [OpenConnect-DNS-server](/configuration/dns/server/openconnect/) om de gepushte DNS-instellingen te gebruiken.

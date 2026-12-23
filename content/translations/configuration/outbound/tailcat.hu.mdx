@@ -64,9 +64,33 @@ DERP régióazonosító a DERP-térképben.
 
 #### derp_servers
 
-Egyéni DERP-szerverek; lásd a Tailcat inbound [derp_servers](/configuration/inbound/tailcat/#derp_servers) mezőjét.
+Egyéni DERP-szerverek.
 
-Ütközik a `derp_map_url` és `derp_region` mezőkkel.
+Objektumformátum:
+
+```json
+{
+  "server": "",
+  "server_port": 0,
+  "stun_port": 0,
+  "tls": {}
+}
+```
+
+Objektummezők:
+
+- `server`: **Kötelező** DERP-szerver címe.
+- `server_port`: DERP-szerver portja. Alapértelmezés szerint `443`.
+- `stun_port`: STUN-szerver portja. Alapértelmezés szerint `3478`.
+- `tls`: [TLS](/configuration/shared/tls/#outbound)
+
+Ha a tömb értékét egy `__SERVER__` karakterláncra állítja, az a következő konfigurációval egyenértékű:
+
+```json
+{ "server": __SERVER__ }
+```
+
+Ütközik a `derp_map_url`, `derp_region` és `http_client` mezőkkel.
 
 #### http_client
 

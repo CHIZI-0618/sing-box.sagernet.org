@@ -6,7 +6,7 @@ title: Ứng dụng khách IKEv2
 
 Điểm cuối `ikev2-client` là ứng dụng khách IKEv2/IPsec ([RFC 7296](https://datatracker.ietf.org/doc/html/rfc7296)).
 
-## Cấu trúc [#structure]
+### Cấu trúc [#structure]
 
 ```json
 {
@@ -56,45 +56,51 @@ title: Ứng dụng khách IKEv2
 }
 ```
 
-## Các trường [#fields]
+### Các trường [#fields]
 
-### server
+#### server
 
 **Bắt buộc**
 
 Địa chỉ máy chủ.
 
-### server_port
+#### server_port
 
-Cổng ban đầu cho giao thức truyền tải đã chọn. Mặc định là `500` cho `udp` và `4500` cho `udp_encapsulation` và `tcp`.
+Cổng máy chủ.
 
-### transport
+Mặc định sử dụng `500`, hoặc `4500` nếu `transport` là `udp_encapsulation` hoặc `tcp`.
+
+#### transport
 
 | Giá trị             | Hành vi |
 |---------------------|---------|
-| `udp`               | Bắt đầu trên `server_port`, sau đó chuyển sang `nat_traversal_port` ([RFC 3948](https://datatracker.ietf.org/doc/html/rfc3948)). |
+| `udp`               | Bắt đầu trên `server_port`, sau đó chuyển sang `nat_traversal_port`. |
 | `udp_encapsulation` | Sử dụng đóng gói UDP trên `server_port` ngay từ thông điệp đầu tiên. |
-| `tcp`               | Sử dụng đóng gói TCP trên `server_port` ([RFC 9329](https://datatracker.ietf.org/doc/html/rfc9329)). |
+| `tcp`               | Sử dụng đóng gói TCP trên `server_port`. |
 
-Mặc định là `udp`.
+Mặc định sử dụng `udp`.
 
-### nat_traversal_port
+#### nat_traversal_port
 
-Cổng UDP cho NAT traversal. Chỉ khả dụng với `udp`. Mặc định là `4500`.
+Cổng UDP cho NAT traversal.
 
-Nếu đặt cùng cổng với `server_port`, đóng gói UDP sẽ bắt đầu ngay từ thông điệp đầu tiên.
+Chỉ khả dụng khi `transport` là `udp`.
 
-### tcp_fallback
+Mặc định sử dụng `4500`.
+
+#### tcp_fallback
 
 Thử lại qua TCP nếu giao thức truyền tải `udp` hoặc `udp_encapsulation` thất bại trong quá trình thiết lập kết nối.
 
 Tắt theo mặc định.
 
-### tcp_fallback_port
+#### tcp_fallback_port
 
-Cổng TCP sử dụng khi bật `tcp_fallback`. Mặc định là `4500`.
+Cổng TCP sử dụng khi bật `tcp_fallback`.
 
-### local_id
+Mặc định sử dụng `4500`.
+
+#### local_id
 
 Định danh IKE của ứng dụng khách.
 
@@ -109,11 +115,9 @@ Cổng TCP sử dụng khi bật `tcp_fallback`. Mặc định là `4500`.
 
 Tên phân biệt được viết theo thứ tự chủ thể của chứng chỉ, như được in bởi `openssl x509 -subject`, ví dụ `dn:C=US, O=Example, CN=client`.
 
-Mặc định là định danh chứng chỉ cho xác thực chứng chỉ, định danh EAP cho EAP-TLS, `username` cho EAP-MSCHAPv2 và một key ID ngẫu nhiên cho khóa chia sẻ trước.
+Mặc định định danh được chọn tự động.
 
-Khi xác thực bằng chứng chỉ, giá trị này phải khớp với chứng chỉ.
-
-### remote_id
+#### remote_id
 
 Định danh IKE của máy chủ, theo cùng định dạng như `local_id`.
 
@@ -121,7 +125,7 @@ Khi được đặt, máy chủ phải xác thực bằng định danh này.
 
 Theo mặc định, chứng chỉ máy chủ phải hợp lệ cho `server`.
 
-### certificate
+#### certificate
 
 Mảng dòng chứng chỉ CA đáng tin cậy để xác minh chứng chỉ máy chủ, ở định dạng PEM.
 
@@ -129,11 +133,11 @@ Nếu để trống, các chứng chỉ CA đáng tin cậy được cấu hình
 
 Chứng chỉ máy chủ không được xác minh khi sử dụng khóa chia sẻ trước.
 
-### certificate_path
+#### certificate_path
 
 Đường dẫn đến các chứng chỉ CA đáng tin cậy để xác minh chứng chỉ máy chủ, ở định dạng PEM.
 
-### pre_shared_key
+#### pre_shared_key
 
 Xác thực bằng khóa chia sẻ trước.
 
@@ -141,142 +145,143 @@ Máy chủ được xác thực bằng cùng một khóa.
 
 Phải đặt chính xác một trong các trường `pre_shared_key`, `username`, `client_certificate` hoặc `client_certificate_path`, và `eap_tls`.
 
-### username
+#### username
 
 Tên người dùng EAP-MSCHAPv2.
 
-### password
+#### password
 
 Mật khẩu EAP-MSCHAPv2.
 
-### client_certificate
+#### client_certificate
 
 Mảng dòng chuỗi chứng chỉ ứng dụng khách cho xác thực chứng chỉ IKEv2, ở định dạng PEM.
 
-### client_certificate_path
+#### client_certificate_path
 
 Đường dẫn đến chuỗi chứng chỉ ứng dụng khách cho xác thực chứng chỉ IKEv2, ở định dạng PEM.
 
-### client_key
+#### client_key
 
 Mảng dòng khóa riêng tư ứng dụng khách cho xác thực chứng chỉ IKEv2, ở định dạng PEM.
 
-### client_key_path
+#### client_key_path
 
 Đường dẫn đến khóa riêng tư ứng dụng khách cho xác thực chứng chỉ IKEv2, ở định dạng PEM.
 
-### eap_tls
+#### eap_tls
 
 Xác thực bằng EAP-TLS.
 
 Đặt một trong `client_certificate` hoặc `client_certificate_path` và một trong `client_key` hoặc `client_key_path` bên trong `eap_tls`.
 
-#### identity
+#### eap_tls.identity
 
 Định danh EAP.
 
 Mặc định sử dụng định danh chứng chỉ ứng dụng khách.
 
-#### server_name
+#### eap_tls.server_name
 
 Tên máy chủ để xác minh chứng chỉ máy chủ TLS bên trong.
 
 Mặc định sử dụng `remote_id`, hoặc `server`.
 
-#### certificate
+#### eap_tls.certificate
 
 Mảng dòng chứng chỉ CA đáng tin cậy để xác minh chứng chỉ máy chủ TLS bên trong, ở định dạng PEM.
 
 Mặc định sử dụng các chứng chỉ CA đáng tin cậy bên ngoài.
 
-#### certificate_path
+#### eap_tls.certificate_path
 
 Đường dẫn đến các chứng chỉ CA đáng tin cậy để xác minh chứng chỉ máy chủ TLS bên trong, ở định dạng PEM.
 
-#### client_certificate
+#### eap_tls.client_certificate
 
 Mảng dòng chuỗi chứng chỉ ứng dụng khách, ở định dạng PEM.
 
-#### client_certificate_path
+#### eap_tls.client_certificate_path
 
 Đường dẫn đến chuỗi chứng chỉ ứng dụng khách, ở định dạng PEM.
 
-#### client_key
+#### eap_tls.client_key
 
 Mảng dòng khóa riêng tư ứng dụng khách, ở định dạng PEM.
 
-#### client_key_path
+#### eap_tls.client_key_path
 
 Đường dẫn đến khóa riêng tư ứng dụng khách, ở định dạng PEM.
 
-### ike_proposals
+#### ike_proposals
 
 Các đề xuất IKE SA theo định dạng strongSwan.
 
 Đối với các peer cũ hơn, đề xuất IKE và ESP hỗ trợ `sha1` và `modp1024`. Đề xuất IKE cũng hỗ trợ `prfsha1`. Các thuật toán này bị tắt theo mặc định.
 
-Loại trừ lẫn nhau với `post_quantum`.
+Xung đột với `post_quantum`.
 
-### esp_proposals
+#### esp_proposals
 
 Các đề xuất ESP (Child SA) theo định dạng strongSwan. Các phương thức trao đổi khóa trong những đề xuất này được áp dụng khi tạo lại khóa Child SA.
 
-### post_quantum
+#### post_quantum
 
-Sử dụng ML-KEM làm trao đổi khóa bổ sung cho IKE SA ([RFC 9370](https://datatracker.ietf.org/doc/html/rfc9370)).
+Sử dụng ML-KEM làm trao đổi khóa bổ sung cho IKE SA.
 
 | Giá trị     | Hành vi |
 |-------------|---------|
 | `preferred` | Ưu tiên trao đổi khóa lai và cho phép trao đổi khóa cổ điển. |
 | `required`  | Yêu cầu trao đổi khóa lai. |
 
-Tắt theo mặc định. Cài đặt này không thay đổi các đề xuất ESP.
+Tắt theo mặc định.
 
-### dpd_interval
+#### dpd_interval
 
-Khoảng thời gian nhàn rỗi trước khi thăm dò peer. Mặc định là `2m`.
+Khoảng thời gian nhàn rỗi trước khi thăm dò peer.
 
-### ike_lifetime
+Mặc định sử dụng `2m`.
 
-Thời gian tồn tại tối đa của một IKE SA. Mặc định là `4h`.
+#### ike_lifetime
 
-### child_lifetime
+Thời gian tồn tại tối đa của một IKE SA.
 
-Thời gian tồn tại tối đa của một Child SA. Mặc định là `2h`.
+Mặc định sử dụng `4h`.
 
-### system
+#### child_lifetime
+
+Thời gian tồn tại tối đa của một Child SA.
+
+Mặc định sử dụng `2h`.
+
+#### system
 
 Sử dụng giao diện hệ thống.
 
 Yêu cầu quyền nâng cao và không thể xung đột với các giao diện hệ thống hiện có.
 
-Điểm cuối cấu hình địa chỉ giao diện và MTU nhưng không cài đặt
-các tuyến của hệ điều hành hoặc cài đặt DNS.
-
 Nếu tắt, sing-box sử dụng ngăn xếp mạng nội bộ.
 
-### name
+#### name
 
 Tên giao diện tùy chỉnh cho giao diện hệ thống.
 
 Mặc định sử dụng tên giao diện `ikev2` được tạo tự động.
 
-### mtu
+#### mtu
 
 MTU của đường hầm.
 
-Khi được đặt, giá trị này vẫn được dùng ngay cả khi đường dẫn 1500 byte không thể tải được (ví dụ: trên liên kết jumbo-frame), và chỉ giảm xuống khi phát hiện MTU đường dẫn nhỏ hơn.
+Mặc định sử dụng MTU lớn nhất phù hợp với đường dẫn 1500 byte.
 
-Theo mặc định, MTU lớn nhất phù hợp với đường dẫn 1500 byte sẽ được dùng và giảm xuống khi phát hiện MTU đường dẫn nhỏ hơn.
-
-### on_demand
+#### on_demand
 
 Cho phép ngắt kết nối điểm cuối khi cần thiết.
 
-## Trường UDP NAT [#udp-nat-fields]
+### Trường UDP NAT [#udp-nat-fields]
 
 Xem [Trường UDP NAT](/configuration/shared/udp-nat/) để biết chi tiết.
 
-## Trường Dial [#dial-fields]
+### Trường Dial [#dial-fields]
 
 Xem [Trường Dial](/configuration/shared/dial/) để biết chi tiết.

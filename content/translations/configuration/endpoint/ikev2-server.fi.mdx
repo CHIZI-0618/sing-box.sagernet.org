@@ -6,7 +6,7 @@ title: IKEv2-palvelin
 
 `ikev2-server`-päätepiste on IKEv2/IPsec-palvelin ([RFC 7296](https://datatracker.ietf.org/doc/html/rfc7296)).
 
-## Rakenne [#structure]
+### Rakenne [#structure]
 
 ```json
 {
@@ -56,7 +56,7 @@ title: IKEv2-palvelin
 }
 ```
 
-## Listen-kentät [#listen-fields]
+### Listen-kentät [#listen-fields]
 
 Katso lisätietoja kohdasta [Listen-kentät](/configuration/shared/listen/). `udp_timeout` kuuluu alla oleviin [UDP NAT -kenttiin](#udp-nat-fields).
 
@@ -75,55 +75,49 @@ Set-VpnConnectionIPsecConfiguration -ConnectionName <name> -AuthenticationTransf
 
 </Callout>
 
-## Kentät [#fields]
+### Kentät [#fields]
 
-### nat_traversal_port
+#### nat_traversal_port
 
-NAT-läpäisyn UDP-portti ([RFC 3948](https://datatracker.ietf.org/doc/html/rfc3948)).
+NAT-läpäisyn UDP-portti.
 
 Oletuksena käytetään arvoa `4500`.
 
 Jos arvo on sama kuin `listen_port`, käytetään vain kyseistä porttia, ja asiakkaiden on käytettävä NAT-läpäisyn kehystystä ensimmäisestä viestistä alkaen.
 
-### tcp_encapsulation
+#### tcp_encapsulation
 
-Hyväksy myös TCP:n kautta tulevat yhteydet ([RFC 9329](https://datatracker.ietf.org/doc/html/rfc9329)).
+Hyväksy myös TCP:n kautta tulevat yhteydet.
 
-### tcp_port
+#### tcp_port
 
 `tcp_encapsulation`-asetuksen TCP-portti.
 
 Oletuksena käytetään arvoa `4500`.
 
-### local_id
+#### local_id
 
 Palvelimen IKE-identiteetti, katso muoto IKEv2-asiakkaan kohdasta [local_id](/configuration/endpoint/ikev2-client/#local_id).
 
-Oletuksena käytetään varmenteen identiteettiä.
+Oletuksena identiteetti valitaan automaattisesti.
 
-Ilman varmennetta käytetään oletuksena paikallista osoitetta, johon asiakas muodostaa yhteyden.
-
-Varmennetta käytettäessä sen on vastattava varmennetta.
-
-Asiakkaiden, jotka määrittävät etäidentiteetin, on käytettävä tätä arvoa.
-
-### certificate
+#### certificate
 
 Palvelinvarmenneketju rivitaulukkona PEM-muodossa.
 
-### certificate_path
+#### certificate_path
 
 Polku palvelinvarmenneketjuun PEM-muodossa.
 
-### key
+#### key
 
 Palvelimen yksityinen avain rivitaulukkona PEM-muodossa.
 
-### key_path
+#### key_path
 
 Polku palvelimen yksityiseen avaimeen PEM-muodossa.
 
-### certificate_provider
+#### certificate_provider
 
 Merkkijono tai objekti.
 
@@ -131,29 +125,25 @@ Merkkijonona jaetun [varmenteen tarjoajan](/configuration/shared/certificate-pro
 
 Objektina upotettu varmenteen tarjoaja. Katso käytettävissä olevat tyypit ja kentät kohdasta [Varmenteen tarjoaja](/configuration/shared/certificate-provider/).
 
-Ei voi käyttää yhdessä kenttien `certificate`, `certificate_path`, `key` ja `key_path` kanssa.
+Ristiriidassa kenttien `certificate`, `certificate_path`, `key` ja `key_path` kanssa.
 
-Varmennetta pyydetään käyttäen palvelimen nimenä asiakkaan pyytämää verkkotunnusidentiteettiä (sen `remote_id`).
-Kun asiakas ei pyydä identiteettiä tai pyytää muuta kuin verkkotunnusidentiteettiä, palvelimen nimi on tyhjä,
-joten tarjoajan on tarjottava varmenne ilman palvelimen nimeä, esimerkiksi ACME-tarjoajan [default_server_name](/configuration/shared/certificate-provider/acme/#default_server_name).
-
-### pre_shared_key
+#### pre_shared_key
 
 Hyväksy asiakkaat, jotka on todennettu tällä esijaetulla avaimella.
 
 Vähintään yksi kentistä `pre_shared_key`, `users`, `client_certificate` tai `client_certificate_path` ja `eap_tls` on määritettävä.
 
-### users
+#### users
 
 Hyväksy EAP-MSCHAPv2-käyttäjät.
 
 Vaatii palvelinvarmenteen.
 
-### users.address
+#### users.address
 
 Luettelo [address](#address)-alueeseen kuuluvista IP-etuliitteistä, jotka on varattu käyttäjälle.
 
-### client_certificate
+#### client_certificate
 
 Luotetut CA-varmenteet rivitaulukkona asiakasvarmenteiden tarkistamiseen PEM-muodossa.
 
@@ -161,11 +151,11 @@ Hyväksy asiakkaat, jotka on todennettu IKEv2-varmennetodennuksella.
 
 Vaatii palvelinvarmenteen.
 
-### client_certificate_path
+#### client_certificate_path
 
 Polku luotettuihin CA-varmenteisiin asiakasvarmenteiden tarkistamista varten PEM-muodossa.
 
-### eap_tls
+#### eap_tls
 
 Hyväksy asiakkaat, jotka on todennettu EAP-TLS:llä.
 
@@ -173,50 +163,56 @@ Palvelinvarmennetta käytetään sisempänä TLS-palvelinvarmenteena.
 
 EAP-TLS-asiakasvarmenteiden tarkistamiseksi määritä joko `eap_tls.client_certificate` tai `eap_tls.client_certificate_path`.
 
-#### client_certificate
+#### eap_tls.client_certificate
 
 Luotetut CA-varmenteet rivitaulukkona asiakasvarmenteiden tarkistamiseen PEM-muodossa.
 
-#### client_certificate_path
+#### eap_tls.client_certificate_path
 
 Polku luotettuihin CA-varmenteisiin asiakasvarmenteiden tarkistamista varten PEM-muodossa.
 
-### ike_proposals
+#### ike_proposals
 
 IKE SA -ehdotukset strongSwan-muodossa.
 
 Vanhempia vastapuolia varten IKE- ja ESP-ehdotukset tukevat algoritmeja `sha1` ja `modp1024`. IKE-ehdotukset tukevat myös algoritmia `prfsha1`. Nämä algoritmit ovat oletuksena pois käytöstä.
 
-Ei voi käyttää yhdessä `post_quantum`-kentän kanssa.
+Ristiriidassa kentän `post_quantum` kanssa.
 
-### esp_proposals
+#### esp_proposals
 
 ESP (Child SA) -ehdotukset strongSwan-muodossa. Näiden ehdotusten avaintenvaihtomenetelmiä sovelletaan, kun Child SA:n avaimet uusitaan.
 
-### post_quantum
+#### post_quantum
 
-Käytä ML-KEM:iä IKE SA:n lisäavaintenvaihtona ([RFC 9370](https://datatracker.ietf.org/doc/html/rfc9370)).
+Käytä ML-KEM:iä IKE SA:n lisäavaintenvaihtona.
 
 | Arvo | Toiminta |
 |-------------|----------|
 | `preferred` | Suosi hybridiavaintenvaihtoa ja salli perinteinen avaintenvaihto. |
 | `required` | Vaadi hybridiavaintenvaihto. |
 
-Oletuksena pois käytöstä. Tämä asetus ei muuta ESP-ehdotuksia.
+Poissa käytöstä oletuksena.
 
-### dpd_interval
+#### dpd_interval
 
-Joutoaika ennen vastapuolen tarkistamista. Oletusarvo on `2m`.
+Joutoaika ennen vastapuolen tarkistamista.
 
-### ike_lifetime
+Oletuksena käytetään arvoa `2m`.
 
-IKE SA:n enimmäiselinikä. Oletusarvo on `4h`.
+#### ike_lifetime
 
-### child_lifetime
+IKE SA:n enimmäiselinikä.
 
-Child SA:n enimmäiselinikä. Oletusarvo on `2h`.
+Oletuksena käytetään arvoa `4h`.
 
-### address
+#### child_lifetime
+
+Child SA:n enimmäiselinikä.
+
+Oletuksena käytetään arvoa `2h`.
+
+#### address
 
 **Pakollinen**
 
@@ -224,7 +220,7 @@ Luettelo tunneliverkon IP-etuliitteistä.
 
 Palvelin käyttää itse etuliitteen osoitetta, ja etuliitteen muut osoitteet jaetaan asiakkaille.
 
-### advertise_routes
+#### advertise_routes
 
 Luettelo IP-etuliitteistä, jotka mainostetaan asiakkaille tunneliverkon lisäksi.
 
@@ -232,45 +228,38 @@ Asiakkaiden liikenne muihin kohteisiin hylätään.
 
 Oletuksena kaikki osoitteet mainostetaan.
 
-### dns
+#### dns
 
 Asiakkaille lähetettävät DNS-palvelinten osoitteet.
 
-### split_dns_domains
+#### split_dns_domains
 
-Luettelo asiakkaille lähetettävistä jaetun DNS:n verkkotunnuksista ([RFC 8598](https://datatracker.ietf.org/doc/html/rfc8598)).
+Luettelo asiakkaille lähetettävistä jaetun DNS:n verkkotunnuksista.
 
 Näiden verkkotunnusten alaiset nimet selvitetään lähetetyillä DNS-palvelimilla.
 
 Vaatii kentän `dns`.
 
-### system
+#### system
 
 Käytä järjestelmän liitäntää.
 
 Vaatii käyttöoikeudet, eikä se saa olla ristiriidassa olemassa olevien järjestelmäliitäntöjen kanssa.
 
-Päätepiste määrittää liitännän osoitteet ja MTU:n, mutta ei asenna
-käyttöjärjestelmän reittejä tai DNS-asetuksia.
-
 Jos tämä ei ole käytössä, sing-box käyttää sisäistä verkkopinoa.
 
-### name
+#### name
 
 Järjestelmäliitännän mukautettu nimi.
 
 Oletuksena käytetään automaattisesti luotua `ikev2`-liitännän nimeä.
 
-### mtu
+#### mtu
 
 Tunnelin MTU.
 
-Jos arvo on määritetty, sitä käytetään, vaikka 1500 tavun polku ei pystyisi välittämään sitä (esimerkiksi jumbokehyksiä käyttävillä linkeillä).
+Oletuksena käytetään suurinta MTU-arvoa, joka mahtuu 1500 tavun polkuun.
 
-Oletuksena käytetään suurinta MTU:ta, joka mahtuu 1500 tavun polulle.
-
-Kummassakin tapauksessa, kun asiakkaalle havaitaan pienempi polun MTU, sitä lasketaan vain kyseiselle asiakkaalle.
-
-## UDP NAT -kentät [#udp-nat-fields]
+### UDP NAT -kentät [#udp-nat-fields]
 
 Katso lisätietoja kohdasta [UDP NAT -kentät](/configuration/shared/udp-nat/).

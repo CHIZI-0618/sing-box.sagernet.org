@@ -88,7 +88,7 @@ sing-box를 공식 프로그램과 함께 사용하려면 해당 조합을 실�
 
 #### obfs.type
 
-QUIC 트래픽 난독화 유형으로, `salamander` `gecko` 중 하나입니다.
+QUIC 트래픽 난독화 유형으로, `salamander` 또는 `gecko` 중 하나입니다.
 
 비어 있으면 비활성화됩니다.
 
@@ -100,17 +100,17 @@ QUIC 트래픽 난독화 비밀번호입니다.
 
 <Callout type="info" title="sing-box 1.14.0부터" />
 
-전송되는 패킷의 최소 크기(바이트 단위)입니다. Gecko 전용입니다.
+전송 시 최소 패킷 크기(바이트)입니다. Gecko 전용입니다.
 
-기본값은 `512`입니다.
+기본적으로 `512`가 사용됩니다.
 
 #### obfs.max_packet_size
 
 <Callout type="info" title="sing-box 1.14.0부터" />
 
-전송되는 패킷의 최대 크기(바이트 단위)입니다. Gecko 전용입니다.
+전송 시 최대 패킷 크기(바이트)입니다. Gecko 전용입니다.
 
-기본값은 `1200`입니다.
+기본적으로 `1200`이 사용됩니다.
 
 #### users
 
@@ -195,9 +195,9 @@ masquerade가 설정되지 않은 경우 404 페이지가 반환됩니다.
 
 <Callout type="info" title="sing-box 1.14.0부터" />
 
-BBR 혼잡 제어 알고리즘 프로필로, `conservative` `standard` `aggressive` 중 하나입니다.
+BBR 혼잡 제어 알고리즘 프로필로, `conservative`, `standard`, `aggressive` 중 하나입니다.
 
-기본값은 `standard`입니다.
+기본적으로 `standard`가 사용됩니다.
 
 #### brutal_debug
 
@@ -251,7 +251,7 @@ STUN 서버 도메인 이름을 확인하는 데 사용할 도메인 리졸버�
 
 Realm 연결(STUN, 홀 펀칭 및 그 결과로 생성되는 QUIC 경로)을 단일 IP 버전으로 제한합니다.
 
-`4` 또는 `6`입니다. 비어 있으면 둘 다 사용합니다.
+`4` 또는 `6`입니다. 비어 있으면 둘 다 사용됩니다.
 
 `listen` 주소는 선택한 버전과 호환되어야 합니다.
 
@@ -261,7 +261,7 @@ UPnP 또는 NAT-PMP를 통해 로컬 게이트웨이에서 UDP 포트 매핑을 
 
 이를 지원하는 게이트웨이 뒤에서 홀 펀칭의 안정성이 향상됩니다.
 
-IPv4가 필요하며, `"ip_version": 6`과 충돌합니다.
+IPv4가 필요합니다. `"ip_version": 6`과 충돌합니다.
 
 #### realm.port_mapping.enabled
 
@@ -269,18 +269,18 @@ IPv4가 필요하며, `"ip_version": 6`과 충돌합니다.
 
 #### realm.port_mapping.timeout
 
-게이트웨이 검색 및 매핑 작업의 타임아웃입니다.
+게이트웨이 검색 및 매핑 작업의 시간 제한입니다.
 
-기본값은 `10s`입니다.
+기본적으로 `10s`가 사용됩니다.
 
 #### realm.port_mapping.lifetime
 
 매핑의 임대 기간입니다.
 
-기본값은 `10m`입니다.
+기본적으로 `10m`이 사용됩니다.
 
 #### realm.http_client
 
-Realm과 통신하는 데 사용하는 HTTP 클라이언트입니다.
+Realm과 통신하는 데 사용되는 HTTP 클라이언트입니다.
 
 자세한 내용은 [HTTP 클라이언트](/configuration/shared/http-client/)를 참조하세요.

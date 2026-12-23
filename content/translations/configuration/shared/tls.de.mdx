@@ -332,6 +332,8 @@ Verfügbare Werte, zugleich die Standardliste:
 
 Zeilen-Array der Serverzertifikatskette im PEM-Format.
 
+Im Inbound nicht kombinierbar mit `certificate_path`.
+
 #### certificate_path
 
 <Callout type="info">
@@ -341,6 +343,8 @@ Wird bei Änderung der Datei automatisch neu geladen.
 </Callout>
 
 Der Pfad zur Server-Zertifikatskette, im PEM-Format.
+
+Im Inbound nicht kombinierbar mit `certificate`.
 
 #### certificate_sha256
 
@@ -408,6 +412,8 @@ Der Pfad zum privaten Client-Schlüssel, im PEM-Format.
 
 Zeilen-Array des privaten Serverschlüssels im PEM-Format.
 
+Nicht kombinierbar mit `key_path`.
+
 #### key_path
 
 **Nur Server**
@@ -419,6 +425,8 @@ Wird bei Änderung der Datei automatisch neu geladen.
 </Callout>
 
 Pfad zum privaten Serverschlüssel im PEM-Format.
+
+Nicht kombinierbar mit `key`.
 
 #### client_authentication
 
@@ -443,6 +451,8 @@ erforderlich.
 
 Zeilen-Array der Client-Zertifikatskette, im PEM-Format.
 
+Nicht kombinierbar mit `client_certificate_path`.
+
 #### client_certificate_path
 
 **Nur Server**
@@ -454,6 +464,8 @@ Wird bei Änderung der Datei automatisch neu geladen.
 </Callout>
 
 Liste von Pfaden zur Client-Zertifikatskette im PEM-Format.
+
+Nicht kombinierbar mit `client_certificate`.
 
 #### client_certificate_sha256
 
@@ -637,6 +649,8 @@ Bei false kann die Größe der TLS-Records angepasst werden, um die Latenz zu ve
 
 Zeilen-Array des ECH-Schlüssels im PEM-Format.
 
+Nicht kombinierbar mit `ech.key_path`.
+
 #### key_path
 
 **Nur Server**
@@ -648,6 +662,8 @@ Wird bei Änderung der Datei automatisch neu geladen.
 </Callout>
 
 Pfad zum ECH-Schlüssel im PEM-Format.
+
+Nicht kombinierbar mit `ech.key`.
 
 #### config
 

@@ -154,8 +154,6 @@ ACL നടപ്പിലാക്കൽ ആവശ്യങ്ങൾക്കാ
 
 DERP സെർവറുകളിലേക്ക് കണക്റ്റ് ചെയ്യാൻ ഉപയോഗിക്കുന്ന [ഡയൽ ഫീൽഡുകൾ](/configuration/shared/dial/).
 
-`detour`-ന് `derp_region` അല്ലെങ്കിൽ `derp_servers` ആവശ്യമാണ്.
-
 #### derp_region
 
 <Callout type="info" title="sing-box 1.15.0 മുതൽ" />
@@ -172,9 +170,33 @@ DERP സെർവറുകളിലേക്ക് കണക്റ്റ് ച�
 
 ഹോം റീജിയനായി ഉപയോഗിക്കേണ്ട ഇഷ്ടാനുസൃത DERP സെർവറുകൾ.
 
-ഘടനയ്ക്കായി Tailcat ഇൻബൗണ്ടിലെ [derp_servers](/configuration/inbound/tailcat/#derp_servers) കാണുക.
+ഒബ്ജക്റ്റ് ഫോർമാറ്റ്:
+
+```json
+{
+  "server": "",
+  "server_port": 0,
+  "stun_port": 0,
+  "tls": {}
+}
+```
+
+ഒബ്ജക്റ്റ് ഫീൽഡുകൾ:
+
+- `server`: **ആവശ്യമാണ്** DERP സെർവർ വിലാസം.
+- `server_port`: DERP സെർവർ പോർട്ട്. ഡിഫോൾട്ടായി `443` ഉപയോഗിക്കുന്നു.
+- `stun_port`: STUN സെർവർ പോർട്ട്. ഡിഫോൾട്ടായി `3478` ഉപയോഗിക്കുന്നു.
+- `tls`: [TLS](/configuration/shared/tls/#outbound)
+
+അറേ മൂല്യം `__SERVER__` എന്ന സ്ട്രിംഗായി സജ്ജീകരിക്കുന്നത് താഴെ പറയുന്നത് കോൺഫിഗർ ചെയ്യുന്നതിന് തുല്യമാണ്:
+
+```json
+{ "server": __SERVER__ }
+```
 
 മറ്റ് നോഡുകളിൽ ഇതേ സെർവറുകൾ കോൺഫിഗർ ചെയ്തിട്ടുണ്ടെങ്കിൽ മാത്രമേ അവയ്ക്ക് DERP വഴി ഈ നോഡിൽ എത്താൻ കഴിയൂ.
+
+`derp_region`-മായി വൈരുദ്ധ്യമുണ്ട്.
 
 #### disable_control_derp_servers
 
@@ -187,8 +209,6 @@ DERP സെർവറുകളിലേക്ക് കണക്റ്റ് ച�
 <Callout type="info" title="sing-box 1.15.0 മുതൽ" />
 
 മറ്റ് നോഡുകളിലേക്കുള്ള നേരിട്ടുള്ള കണക്ഷനുകൾക്ക് ഉപയോഗിക്കുന്ന [ഡയൽ ഫീൽഡുകൾ](/configuration/shared/dial/).
-
-`detour`-ന് `listen_port`, `relay_server_port` എന്നിവയുമായി വൈരുദ്ധ്യമുണ്ട്.
 
 #### listen_port
 

@@ -10,7 +10,7 @@ title: OpenVPN serveris
 
 </Callout>
 
-## Struktūra [#structure]
+### Struktūra [#structure]
 
 ```json
 {
@@ -110,13 +110,13 @@ Kai turinys yra tik vienas elementas, JSON masyvo [] žymės galima nenurodyti
 
 </Callout>
 
-## Listen laukai [#listen-fields]
+### Listen laukai [#listen-fields]
 
 Išsamiau žr. [Listen laukai](/configuration/shared/listen/). `udp_timeout` yra žemiau esančių [UDP NAT laukų](#udp-nat-fields) dalis.
 
-## Laukai [#fields]
+### Laukai [#fields]
 
-### system
+#### system
 
 Naudoti sistemos sąsają.
 
@@ -124,19 +124,19 @@ Reikia privilegijų, be to, ji negali konfliktuoti su esamomis sistemos sąsajom
 
 Jei išjungta, sing-box naudoja vidinį tinklo steką.
 
-### name
+#### name
 
 Pasirinktinis sistemos sąsajos pavadinimas.
 
 Pagal numatytuosius nustatymus naudojamas automatiškai sugeneruotas `ovpn` sąsajos pavadinimas.
 
-### mtu
+#### mtu
 
 OpenVPN sąsajos MTU.
 
 Numatytoji reikšmė – `1500`.
 
-### mode
+#### mode
 
 OpenVPN seanso režimas: `tls` arba `static_key`.
 
@@ -144,7 +144,7 @@ Numatytoji reikšmė – `tls`.
 
 `static_key` aptarnauja vieną partnerį be TLS valdymo kanalo ir be priekinio slaptumo.
 
-### network
+#### network
 
 OpenVPN transporto tinklas: `udp` arba `tcp`.
 
@@ -152,19 +152,19 @@ Numatytoji reikšmė – `udp`.
 
 Vienam galiniam taškui aptarnaujamas tik vienas transporto tinklas; norėdami aptarnauti ir TCP, ir UDP, sukonfigūruokite du galinius taškus su atskirais `address` potinkliais.
 
-### remote
+#### remote
 
 Fiksuotas nuotolinio partnerio adresas UDP `static_key` serveriui.
 
 Privaloma su `remote_port` UDP `static_key` režime.
 
-### remote_port
+#### remote_port
 
 Fiksuotas nuotolinio partnerio prievadas UDP `static_key` serveriui.
 
 Privaloma su `remote` UDP `static_key` režime.
 
-### max_clients
+#### max_clients
 
 Didžiausias užmegztų ir laukiančių TLS kliento seansų skaičius.
 
@@ -172,7 +172,7 @@ Numatytoji reikšmė – `1024`. Didžiausia reikšmė – `16777215`.
 
 `static_key` režime turi būti `0` arba `1`.
 
-### address
+#### address
 
 **Privaloma**
 
@@ -186,25 +186,25 @@ Pirmieji IPv4 ir IPv6 prefiksų adresai naudojami kaip vietiniai galinio taško 
 
 `static_key` režime tai yra vietiniai tunelio prefiksai, o ne adresų telkiniai.
 
-### peer_address
+#### peer_address
 
 IPv4 tunelio partnerio adresas.
 
 Privaloma, kai `static_key` režime sukonfigūruotas IPv4 `address`.
 
-### peer_address_ipv6
+#### peer_address_ipv6
 
 IPv6 tunelio partnerio adresas.
 
 Privaloma, kai `static_key` režime sukonfigūruotas IPv6 `address`.
 
-### topology
+#### topology
 
 Klientams siunčiama OpenVPN topologija: `subnet`, `p2p` arba `net30`.
 
 TLS režime numatytoji reikšmė – `subnet`. `static_key` režime numatytoji reikšmė – `p2p`.
 
-### duplicate_cn
+#### duplicate_cn
 
 Leisti kelis aktyvius klientus su tuo pačiu autentifikuotu sertifikato bendruoju vardu (CN) arba naudotojo vardu.
 
@@ -214,7 +214,7 @@ Pagal numatytuosius nustatymus išjungta.
 
 Galima tik TLS režime.
 
-### users
+#### users
 
 OpenVPN naudotojo vardo ir slaptažodžio naudotojų sąrašas.
 
@@ -222,21 +222,21 @@ Nustačius, klientai turi praeiti autentifikavimą naudotojo vardu ir slaptažod
 
 Galima tik TLS režime.
 
-### users.username
+#### users.username
 
 Naudotojo vardas.
 
-### users.password
+#### users.password
 
 Slaptažodis.
 
-### users.address
+#### users.address
 
 <Callout type="info" title="Nuo sing-box 1.15.0" />
 
 Naudotojui rezervuotų IP prefiksų, esančių [address](#address) ribose, sąrašas.
 
-### static_key
+#### static_key
 
 OpenVPN statinio rakto turinys.
 
@@ -244,7 +244,7 @@ Privaloma `static_key` režime.
 
 Nesuderinama su `static_key_path`.
 
-### static_key_path
+#### static_key_path
 
 Kelias iki OpenVPN statinio rakto.
 
@@ -252,7 +252,7 @@ Privaloma `static_key` režime, kai `static_key` nenustatytas.
 
 Nesuderinama su `static_key`.
 
-### key_direction
+#### key_direction
 
 Statinio rakto kryptis: `server` arba `client`.
 
@@ -260,13 +260,13 @@ Jei tuščia, raktas naudojamas abiem kryptimis. Įprastai serveris naudoja `ser
 
 Galima tik `static_key` režime.
 
-### tls
+#### tls
 
 Privaloma TLS režime.
 
 OpenVPN valdymo kanalo TLS konfigūracija.
 
-### tls.certificate
+#### tls.certificate
 
 TLS serverio sertifikato turinys.
 
@@ -274,7 +274,7 @@ Privaloma nurodyti `tls.certificate` arba `tls.certificate_path`.
 
 Nesuderinama su `tls.certificate_path`.
 
-### tls.certificate_path
+#### tls.certificate_path
 
 Kelias iki TLS serverio sertifikato.
 
@@ -282,7 +282,7 @@ Privaloma nurodyti `tls.certificate` arba `tls.certificate_path`.
 
 Nesuderinama su `tls.certificate`.
 
-### tls.key
+#### tls.key
 
 TLS serverio privačiojo rakto turinys.
 
@@ -290,7 +290,7 @@ Privaloma nurodyti `tls.key` arba `tls.key_path`.
 
 Nesuderinama su `tls.key_path`.
 
-### tls.key_path
+#### tls.key_path
 
 Kelias iki TLS serverio privačiojo rakto.
 
@@ -298,7 +298,7 @@ Privaloma nurodyti `tls.key` arba `tls.key_path`.
 
 Nesuderinama su `tls.key`.
 
-### tls.client_certificate
+#### tls.client_certificate
 
 TLS CA sertifikato turinys, naudojamas klientų sertifikatams tikrinti.
 
@@ -306,7 +306,7 @@ Kai `tls.verify_client_certificate` yra `require` arba `optional`, privaloma nur
 
 Nesuderinama su `tls.client_certificate_path`.
 
-### tls.client_certificate_path
+#### tls.client_certificate_path
 
 Kelias iki TLS CA sertifikato, naudojamo klientų sertifikatams tikrinti.
 
@@ -314,7 +314,7 @@ Kai `tls.verify_client_certificate` yra `require` arba `optional`, privaloma nur
 
 Nesuderinama su `tls.client_certificate`.
 
-### tls.verify_client_certificate
+#### tls.verify_client_certificate
 
 OpenVPN kliento sertifikato politika: `require`, `optional` arba `none`.
 
@@ -324,37 +324,37 @@ Nustačius `optional`, pateiktas kliento sertifikatas tikrinamas, bet leidžiami
 
 Nustačius `none`, klientų sertifikatų neprašoma.
 
-### tls.client_name
+#### tls.client_name
 
 Tikėtinas kliento sertifikato vardas. Išjungta, kai tuščia.
 
-### tls.client_name_type
+#### tls.client_name_type
 
 Sertifikato laukas, kurį atitinka `tls.client_name`: `subject`, `name` arba `name-prefix`.
 
 Sukonfigūravus `tls.client_name`, pagal numatytuosius nustatymus naudojama `name`.
 
-### tls.peer_fingerprint
+#### tls.peer_fingerprint
 
 Leidžiami klientų galinių (leaf) sertifikatų SHA-256 kontroliniai kodai. Tikrinimas tik pagal kontrolinį kodą gali būti naudojamas be kliento CA.
 
-### tls.crl_path
+#### tls.crl_path
 
 Kelias iki sertifikatų atšaukimo sąrašo (CRL), skirto atšauktiems klientų sertifikatams atmesti.
 
-### tls.remote_certificate_ku
+#### tls.remote_certificate_ku
 
 Privalomos kliento sertifikato rakto naudojimo kaukės OpenVPN `remote-cert-ku` formatu.
 
-### tls.remote_certificate_eku
+#### tls.remote_certificate_eku
 
 Privalomas kliento sertifikato išplėstinis rakto naudojimas. Nesuderinama su aiškiai sukonfigūruotu `tls.remote_certificate_tls`.
 
-### tls.remote_certificate_tls
+#### tls.remote_certificate_tls
 
 Kliento sertifikato paskirties patikra: `server`, `client` arba `none`. Numatytoji reikšmė – `client`.
 
-### tls.certificate_profile
+#### tls.certificate_profile
 
 Sertifikato profilis: `insecure`, `legacy`, `preferred` arba `suiteb`.
 
@@ -364,25 +364,25 @@ Numatytoji reikšmė – `legacy`.
 
 Pasirinkus `suiteb`, TLS 1.2 šifrų sąrašas, kai `tls.cipher` tuščias, pagal numatytuosius nustatymus naudoja Suite B ECDHE-ECDSA AES-GCM rinkinius, o TLS grupės, kai `tls.groups` tuščias, – `secp256r1` ir `secp384r1`.
 
-### tls.ns_certificate_type
+#### tls.ns_certificate_type
 
 Pasenusi Netscape sertifikato tipo patikra: `server` arba `client`.
 
-### tls.version_min
+#### tls.version_min
 
 Minimali TLS versija. Numatytoji reikšmė – `1.2`.
 
-### tls.version_max
+#### tls.version_max
 
 Maksimali TLS versija. Pagal numatytuosius nustatymus naudojama didžiausia palaikoma versija.
 
-### tls.cipher
+#### tls.cipher
 
 Dvitaškiais atskirti OpenSSL arba IANA šifrų rinkinių pavadinimai, leidžiami TLS 1.2 ir ankstesnėms versijoms, pvz., `ECDHE-ECDSA-AES256-GCM-SHA384` arba `TLS-ECDHE-ECDSA-WITH-AES-256-GCM-SHA384`. Sąrašo tvarka ignoruojama.
 
 Jei tuščia, naudojami numatytieji TLS šifrų rinkiniai.
 
-### tls.groups
+#### tls.groups
 
 Dvitaškiais atskirtos TLS raktų mainų grupės. Sąrašo tvarka ignoruojama.
 
@@ -390,7 +390,7 @@ Palaikomos grupės: `X25519`, `X25519MLKEM768`, `secp256r1`, `secp384r1` ir `sec
 
 Jei tuščia, naudojamos numatytosios TLS grupės.
 
-### tls.control_wrap
+#### tls.control_wrap
 
 OpenVPN valdymo kanalo apgaubimas.
 
@@ -398,7 +398,7 @@ Atitinka OpenVPN `tls-auth`, `tls-crypt` ir `tls-crypt-v2`.
 
 Pagal numatytuosius nustatymus išjungta.
 
-### tls.control_wrap.type
+#### tls.control_wrap.type
 
 **Privaloma**
 
@@ -406,7 +406,7 @@ Valdymo kanalo apgaubimo tipas: `tls_auth`, `tls_crypt` arba `tls_crypt_v2`.
 
 `tls_crypt_v2` atveju raktas yra serverio raktas.
 
-### tls.control_wrap.key
+#### tls.control_wrap.key
 
 Valdymo kanalo apgaubimo rakto turinys.
 
@@ -414,7 +414,7 @@ Privaloma nurodyti `tls.control_wrap.key` arba `tls.control_wrap.key_path`.
 
 Nesuderinama su `tls.control_wrap.key_path`.
 
-### tls.control_wrap.key_path
+#### tls.control_wrap.key_path
 
 Kelias iki valdymo kanalo apgaubimo rakto.
 
@@ -422,7 +422,7 @@ Privaloma nurodyti `tls.control_wrap.key` arba `tls.control_wrap.key_path`.
 
 Nesuderinama su `tls.control_wrap.key`.
 
-### tls.control_wrap.direction
+#### tls.control_wrap.direction
 
 OpenVPN `tls-auth` rakto kryptis: `server` arba `client`.
 
@@ -432,7 +432,7 @@ Galima tik kai `tls.control_wrap.type` yra `tls_auth`.
 
 Jei tuščia, raktas naudojamas abiem kryptimis, atitinkant abiejuose partneriuose nenurodytą `key-direction`.
 
-### tls.control_wrap.force_cookie
+#### tls.control_wrap.force_cookie
 
 Reikalauti, kad `tls-crypt-v2` klientai per UDP palaikytų be būsenos seanso slapukus.
 
@@ -440,7 +440,7 @@ Galima tik kai `tls.control_wrap.type` yra `tls_crypt_v2`. Išjungus, klientai b
 
 Pagal numatytuosius nustatymus išjungta.
 
-### cipher
+#### cipher
 
 Duomenų kanalo šifras, naudojamas `static_key` režime.
 
@@ -448,7 +448,7 @@ Jei tuščias, naudojamas numatytasis statinio rakto šifras `BF-CBC`. Palaikomi
 
 Galima tik `static_key` režime.
 
-### data_ciphers
+#### data_ciphers
 
 Leidžiami OpenVPN duomenų kanalo šifrai.
 
@@ -458,7 +458,7 @@ AES-GCM šeima apima ir `AES-192-GCM`. Išlaikyti šifrai apima AES, ARIA, Camel
 
 Galima tik TLS režime.
 
-### data_ciphers_fallback
+#### data_ciphers_fallback
 
 OpenVPN duomenų kanalo šifras seniems klientams, nepalaikantiems šifro derinimo.
 
@@ -468,69 +468,69 @@ Pagal numatytuosius nustatymus išjungta.
 
 Galima tik TLS režime.
 
-### auth
+#### auth
 
 OpenVPN duomenų kanalo autentifikavimo maišos funkcija (digest).
 
 Numatytoji reikšmė – `SHA1`. Taikoma tik ne AEAD duomenų šiframs ir `tls_auth`.
 
-### mss_fix
+#### mss_fix
 
 Didžiausias inkapsuliuoto paketo dydis, naudojamas TCP MSS ribojimui. Numatytasis skaičiavimas naudoja `1492` su numatytuoju MTU.
 
-### mss_fix_disabled
+#### mss_fix_disabled
 
 Išjungti MSS ribojimą, įskaitant numatytąjį ribojimą.
 
-### mss_fix_mode
+#### mss_fix_mode
 
 Skaičiavimo režimas aiškiai nustatytam `mss_fix`: `mtu` arba `fixed`. Reikia `mss_fix`.
 
-### replay_window
+#### replay_window
 
 UDP duomenų kanalo pakartojimo apsaugos lango dydis. Numatytoji reikšmė – `64`.
 
-### replay_window_time
+#### replay_window_time
 
 UDP pakartojimo apsaugos lango trukmė. Numatytoji reikšmė – `15s`. Reikšmė turi būti nurodyta sveikomis sekundėmis.
 
-### push
+#### push
 
 Parinktys, siunčiamos klientams.
 
-### push.routes
+#### push.routes
 
 Maršrutai, siunčiami klientams.
 
 IPv4 ir IPv6 prefiksus galima maišyti.
 
-### push.dns
+#### push.dns
 
 DNS serverių adresai, siunčiami klientams.
 
 Naudoja senąją `dhcp-option DNS`/`DNS6`. Atsiųsta šiuolaikinė DNS serverių grupė suderinamuose klientuose perrašo šiuos adresus.
 
-### push.dns_servers
+#### push.dns_servers
 
 Siunčiamos šiuolaikinės OpenVPN DNS serverių grupės. Kiekviename įraše yra `priority`, `addresses`, pasirinktinai `resolve_domains`, `dnssec`, `transport` ir `sni`.
 
 Adresai priima IP adresą arba `IP:port` (IPv6 prievadai rašomi `[IPv6]:port`). `transport` yra vienas iš `plain`, `dot` arba `doh`; `dnssec` – vienas iš `yes`, `optional` arba `no`. OpenVPN klientai taiko tik grupę su mažiausiu prioriteto skaičiumi.
 
-### push.search_domains
+#### push.search_domains
 
 Siunčiami šiuolaikiniai OpenVPN paieškos domenai.
 
-### push.dhcp_options
+#### push.dhcp_options
 
 Papildomos siunčiamos senosios `dhcp-option` reikšmės be prefikso `dhcp-option`.
 
-### push.redirect_gateway
+#### push.redirect_gateway
 
 Siųsti klientams `redirect-gateway`, kuris nukreipia kliento srautą per VPN pagal `push.redirect_gateway_flags`.
 
 Kai `push.redirect_gateway_flags` tuščia, pagal numatytuosius nustatymus naudojama `def1`.
 
-### push.redirect_gateway_flags
+#### push.redirect_gateway_flags
 
 Klientams siunčiamos OpenVPN `redirect-gateway` vėliavėlės.
 
@@ -538,11 +538,11 @@ Galima tik kai įjungta `push.redirect_gateway`.
 
 Numatytoji reikšmė – `def1`.
 
-### push.block_outside_dns
+#### push.block_outside_dns
 
 Siųsti klientams `block-outside-dns`, kuris Windows klientuose blokuoja DNS užklausas už VPN ribų.
 
-### push.ping_interval
+#### push.ping_interval
 
 Klientams siunčiamas OpenVPN `ping` intervalas.
 
@@ -552,7 +552,7 @@ Reikšmė turi būti nurodyta sveikomis sekundėmis.
 
 Pagal numatytuosius nustatymus išjungta.
 
-### push.ping_restart
+#### push.ping_restart
 
 Klientams siunčiamas OpenVPN `ping-restart` laukimo laikas.
 
@@ -562,7 +562,7 @@ Reikšmė turi būti nurodyta sveikomis sekundėmis.
 
 Pagal numatytuosius nustatymus išjungta.
 
-### ping_interval
+#### ping_interval
 
 Intervalas, po kurio serveris siunčia duomenų kanalo ping, kai klientui nebuvo išsiųstas joks paketas.
 
@@ -572,7 +572,7 @@ Reikšmė turi būti nurodyta sveikomis sekundėmis.
 
 Pagal numatytuosius nustatymus išjungta.
 
-### ping_restart
+#### ping_restart
 
 Laikas be gauto paketo, po kurio serveris uždaro kliento seansą.
 
@@ -582,33 +582,33 @@ Reikšmė turi būti nurodyta sveikomis sekundėmis.
 
 Pagal numatytuosius nustatymus išjungta.
 
-### renegotiate_interval
+#### renegotiate_interval
 
-OpenVPN TLS raktų atnaujinimo intervalas.
+OpenVPN TLS raktų atnaujinimo (renegotiation) intervalas.
 
 Jei tuščia, naudojama numatytoji OpenVPN reikšmė `1h`.
 
 Galima tik TLS režime.
 
-### renegotiate_disabled
+#### renegotiate_disabled
 
 Išjungti laiku pagrįstą TLS raktų atnaujinimą, įskaitant numatytąjį intervalą.
 
 Galima tik TLS režime.
 
-### renegotiate_bytes
+#### renegotiate_bytes
 
 Atnaujinti duomenų kanalo raktus po šio baitų skaičiaus. `0` naudoja nuo šifro priklausomą OpenVPN numatytąją reikšmę.
 
 Galima tik TLS režime.
 
-### renegotiate_packets
+#### renegotiate_packets
 
 Atnaujinti duomenų kanalo raktus po šio paketų skaičiaus. `0` naudoja nuo šifro priklausomą OpenVPN numatytąją reikšmę.
 
 Galima tik TLS režime.
 
-### handshake_window
+#### handshake_window
 
 Didžiausias leidžiamas laikas pradiniam TLS rankos paspaudimui ir kiekvienam TLS raktų atnaujinimui.
 
@@ -616,7 +616,7 @@ Numatytoji reikšmė – `1m`.
 
 Galima tik TLS režime.
 
-## UDP NAT laukai [#udp-nat-fields]
+### UDP NAT laukai [#udp-nat-fields]
 
 Šie laukai konfigūruoja UDP seansus srautui per OpenVPN sąsają.
 

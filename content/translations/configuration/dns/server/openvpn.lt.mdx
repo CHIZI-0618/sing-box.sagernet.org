@@ -37,15 +37,11 @@ Palaikomos ir šiuolaikinės `dns` parinktys, ir senosios `dhcp-option DNS`/`DNS
 
 #### accept_default_resolvers
 
-Naudoti perduotus sprendiklius užklausoms, kurios neatitinka jokios perduotos `resolve-domains`, `DOMAIN-ROUTE` ar paieškos domeno priesagos.
-
-Išjungus, neatitikusioms užklausoms grąžinamas `NXDOMAIN`.
+Naudoti VPN DNS serverius užklausoms už skelbiamų paieškos domenų ribų.
 
 #### accept_search_domain
 
-Įjungus ir esant perduotiems paieškos domenams, vienos žymės užklausos (pavyzdžiui, `intranet`) kartojamos su kiekvienu paieškos domenu, kol kuri nors išsprendžiama.
-
-Jei paieškos domenų nėra, pradinė vienos žymės užklausa apdorojama įprasta numatytojo sprendiklio elgsena.
+Sprendžiant vienos žymės vardą, iš eilės bandyti kiekvieną skelbiamą paieškos domeną.
 
 ### Pavyzdys [#example]
 

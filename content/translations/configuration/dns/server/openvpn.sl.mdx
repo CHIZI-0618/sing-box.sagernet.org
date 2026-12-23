@@ -37,15 +37,11 @@ Podprte so sodobne možnosti `dns` in stare možnosti `dhcp-option DNS`/`DNS6` t
 
 #### accept_default_resolvers
 
-Potisnjene razreševalnike uporabi za poizvedbe, ki se ne ujemajo s potisnjeno pripono `resolve-domains`, `DOMAIN-ROUTE` ali iskalne domene.
-
-Če je onemogočeno, neujemajoče se poizvedbe vrnejo `NXDOMAIN`.
+Strežnike DNS omrežja VPN uporabi za poizvedbe zunaj oglaševanih iskalnih domen.
 
 #### accept_search_domain
 
-Če je omogočeno in so na voljo potisnjene iskalne domene, se poizvedbe z eno oznako (na primer `intranet`) ponovijo z vsako iskalno domeno, dokler se ena ne razreši.
-
-Če ni na voljo nobene iskalne domene, se izvirna poizvedba z eno oznako obravnava po običajnem vedenju privzetega razreševalnika.
+Pri razreševanju imena z eno oznako po vrsti poskusi vsako oglaševano iskalno domeno.
 
 ### Primer
 

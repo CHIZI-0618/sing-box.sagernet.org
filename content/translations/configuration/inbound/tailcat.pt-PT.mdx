@@ -72,16 +72,33 @@ Entra em conflito com `derp_servers`.
 
 #### derp_servers
 
-Servidores DERP personalizados no formato [DERPNode](https://pkg.go.dev/tailscale.com/tailcfg#DERPNode), com
-nomes de campo em snake_case.
+Servidores DERP personalizados.
 
-Entra em conflito com `derp_map_url` e `derp_region`.
-
-Definir o valor do array como a cadeia `__HOST__` equivale a configurar:
+Formato do objeto:
 
 ```json
-{ "host": __HOST__ }
+{
+  "server": "",
+  "server_port": 0,
+  "stun_port": 0,
+  "tls": {}
+}
 ```
+
+Campos do objeto:
+
+- `server`: **Obrigatório** Endereço do servidor DERP.
+- `server_port`: Porta do servidor DERP. Por predefinição, é utilizado `443`.
+- `stun_port`: Porta do servidor STUN. Por predefinição, é utilizado `3478`.
+- `tls`: [TLS](/configuration/shared/tls/#outbound)
+
+Definir o valor do array como uma cadeia `__SERVER__` equivale a configurar:
+
+```json
+{ "server": __SERVER__ }
+```
+
+Entra em conflito com `derp_map_url`, `derp_region` e `http_client`.
 
 #### http_client
 

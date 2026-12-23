@@ -35,15 +35,11 @@ A DNS-lekérdezések az OpenConnect endpointon keresztül a VPN-kiszolgáló ál
 
 #### accept_default_resolvers
 
-A VPN-kiszolgáló által küldött általános feloldók elfogadása a nem egyező lekérdezésekhez.
-
-Ha engedélyezve van, az általános feloldók csak akkor szolgálnak alapértelmezettként, ha a kiszolgáló minden DNS-forgalmat az alagúton keresztül kér, vagy ha nem ad meg split DNS-szabályokat vagy -utótagokat. Egyébként a nem egyező lekérdezésekre `NXDOMAIN` a válasz.
+A VPN DNS-kiszolgálóinak használata a hirdetett keresési tartományokon kívüli lekérdezésekhez.
 
 #### accept_search_domain
 
-Ha engedélyezve van, és vannak küldött keresési tartományok, az egycímkés lekérdezések (például `intranet`) minden keresési tartománnyal újrapróbálásra kerülnek, amíg valamelyik fel nem oldódik.
-
-Ha minden keresésitartomány-kiegészítés `NXDOMAIN` választ ad, az eredeti, minősítetlen név a szokásos alapértelmezett feloldói viselkedést követi.
+Egycímkés név feloldásakor sorra kipróbálja az összes hirdetett keresési tartományt.
 
 ### Példák [#examples]
 

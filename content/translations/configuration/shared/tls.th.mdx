@@ -331,6 +331,8 @@ TLS 1.3 จะถูกเจรจาเฉพาะบน Windows 11 หรื
 
 อาร์เรย์บรรทัดของห่วงโซ่ใบรับรองเซิร์ฟเวอร์ในรูปแบบ PEM
 
+ขัดแย้งกับ `certificate_path` ในขาเข้า
+
 #### certificate_path
 
 <Callout type="info">
@@ -340,6 +342,8 @@ TLS 1.3 จะถูกเจรจาเฉพาะบน Windows 11 หรื
 </Callout>
 
 พาธไปยังห่วงโซ่ใบรับรองเซิร์ฟเวอร์ในรูปแบบ PEM
+
+ขัดแย้งกับ `certificate` ในขาเข้า
 
 #### certificate_sha256
 
@@ -407,6 +411,8 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 
 อาร์เรย์บรรทัดของคีย์ส่วนตัวเซิร์ฟเวอร์ในรูปแบบ PEM
 
+ขัดแย้งกับ `key_path`
+
 #### key_path
 
 **สำหรับเซิร์ฟเวอร์เท่านั้น**
@@ -418,6 +424,8 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 </Callout>
 
 พาธไปยังคีย์ส่วนตัวเซิร์ฟเวอร์ในรูปแบบ PEM
+
+ขัดแย้งกับ `key`
 
 #### client_authentication
 
@@ -442,6 +450,8 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 
 อาร์เรย์บรรทัดของห่วงโซ่ใบรับรองไคลเอนต์ในรูปแบบ PEM
 
+ขัดแย้งกับ `client_certificate_path`
+
 #### client_certificate_path
 
 **สำหรับเซิร์ฟเวอร์เท่านั้น**
@@ -453,6 +463,8 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 </Callout>
 
 รายการพาธไปยังห่วงโซ่ใบรับรองไคลเอนต์ในรูปแบบ PEM
+
+ขัดแย้งกับ `client_certificate`
 
 #### client_certificate_sha256
 
@@ -538,11 +550,11 @@ kTLS RX จะทำให้ประสิทธิภาพลดลงอย
 
 **สำหรับเซิร์ฟเวอร์เท่านั้น**
 
-สตริงหรือออบเจ็กต์
+สตริงหรืออ็อบเจกต์
 
-เมื่อเป็นสตริง คือ tag ของ[ผู้ให้บริการใบรับรอง](/configuration/shared/certificate-provider/) ที่ใช้ร่วมกัน
+เมื่อเป็นสตริง คือแท็กของ[ผู้ให้บริการใบรับรอง](/configuration/shared/certificate-provider/)ที่ใช้ร่วมกัน
 
-เมื่อเป็นออบเจ็กต์ คือผู้ให้บริการใบรับรองแบบอินไลน์ ดู[ผู้ให้บริการใบรับรอง](/configuration/shared/certificate-provider/)สำหรับประเภทและฟิลด์ที่ใช้ได้
+เมื่อเป็นอ็อบเจกต์ คือผู้ให้บริการใบรับรองแบบอินไลน์ ดูประเภทและฟิลด์ที่ใช้ได้ที่[ผู้ให้บริการใบรับรอง](/configuration/shared/certificate-provider/)
 
 ## การรองรับ TLS แบบกำหนดเอง [#custom-tls-support]
 
@@ -635,6 +647,8 @@ ECH (Encrypted Client Hello) เป็นส่วนขยาย TLS ที่�
 
 อาร์เรย์บรรทัดของคีย์ ECH ในรูปแบบ PEM
 
+ขัดแย้งกับ `ech.key_path`
+
 #### key_path
 
 **สำหรับเซิร์ฟเวอร์เท่านั้น**
@@ -646,6 +660,8 @@ ECH (Encrypted Client Hello) เป็นส่วนขยาย TLS ที่�
 </Callout>
 
 พาธไปยังคีย์ ECH ในรูปแบบ PEM
+
+ขัดแย้งกับ `ech.key`
 
 #### config
 

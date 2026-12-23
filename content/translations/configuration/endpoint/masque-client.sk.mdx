@@ -6,7 +6,7 @@ title: Klient MASQUE
 
 Koncový bod `masque-client` je klient na proxovanie IP cez HTTP ([RFC 9484](https://datatracker.ietf.org/doc/html/rfc9484), CONNECT-IP).
 
-## Štruktúra [#structure]
+### Štruktúra [#structure]
 
 ```json
 {
@@ -24,7 +24,7 @@ Koncový bod `masque-client` je klient na proxovanie IP cez HTTP ([RFC 9484](htt
   "disable_version_fallback": false,
   "connection_rotation_interval": "",
   "http2_connect_mode": "extended",
-  "capsule_include_context_id": true,
+  "disable_capsule_context_id": false,
   "tls": {},
   "address": [],
   "advertise_routes": [],
@@ -45,45 +45,45 @@ Zátvorky poľa JSON `[]` možno vynechať, ak obsah tvorí iba jedna položka
 
 </Callout>
 
-## Polia [#fields]
+### Polia [#fields]
 
-### server
+#### server
 
 **Povinné**
 
 Adresa servera.
 
-### server_port
+#### server_port
 
 **Povinné**
 
 Port servera.
 
-### username
+#### username
 
 Používateľské meno pre overenie Basic.
 
-### password
+#### password
 
 Heslo pre overenie Basic.
 
-### protocol
+#### protocol
 
 Token protokolu odosielaný v hlavičke HTTP/1.1 `Upgrade` alebo v pseudohlavičke `:protocol` požiadavky Extended CONNECT v HTTP/2 a HTTP/3.
 
-Predvolená hodnota je `connect-ip`.
+Predvolene sa používa `connect-ip`.
 
-### path
+#### path
 
 Cesta šablóny URI prostriedku na proxovanie IP, môže obsahovať premenné `target` a `ipproto`.
 
 Predvolene sa používa `/.well-known/masque/ip/{target}/{ipproto}/`.
 
-### headers
+#### headers
 
-Ďalšie hlavičky HTTP požiadavky.
+Dodatočné hlavičky požiadavky HTTP.
 
-### version
+#### version
 
 Verzia HTTP.
 
@@ -93,44 +93,38 @@ Predvolene sa používa `3`.
 
 Pri hodnote `2` sú [Polia QUIC](#quic-fields) nahradené [Poľami HTTP2](#http2-fields).
 
-### disable_version_fallback
+#### disable_version_fallback
 
 Vypne automatický prechod na nižšiu verziu HTTP.
 
-### connection_rotation_interval
+#### connection_rotation_interval
 
 Rotáciu spojení HTTP/2 a HTTP/3 popisuje [Klient HTTP](/configuration/shared/http-client/#connection_rotation_interval).
 
-### http2_connect_mode
+#### http2_connect_mode
 
 Vyberá formát požiadavky CONNECT pre HTTP/2 vrátane prechodu z HTTP/3.
 
 - `extended` (predvolené) používa Extended CONNECT s poľami [protocol](#protocol) a [path](#path).
-- `plain` odošle bežnú požiadavku CONNECT na hostiteľa a port. Vynecháva `:protocol`, `:scheme` a `:path` a nepridáva hlavičku `Capsule-Protocol`.
-  Pre akékoľvek hlavičky vyžadované serverom použite [headers](#headers).
+- `plain` používa bežnú požiadavku CONNECT.
 
-### capsule_include_context_id
+#### disable_capsule_context_id
 
-Vloží Context ID 0 pred každý IP paket v kapsulách DATAGRAM. Predvolene zapnuté.
+Nevkladá Context ID do kapsúl DATAGRAM.
 
-Túto voľbu vypnite pre servery, ktoré v kapsulách DATAGRAM odosielajú a prijímajú surové IP pakety.
-Natívne datagramy HTTP/3 vždy obsahujú Context ID.
-
-### tls
+#### tls
 
 Konfigurácia TLS, pozrite [TLS](/configuration/shared/tls/#outbound).
 
 Vyžadované pre HTTP/3.
 
-### address
+#### address
 
-Statické lokálne adresy tunela v zápise CIDR, napríklad `192.0.2.2/32` a `2001:db8::2/128`.
+Zoznam IP prefixov priradených rozhraniu.
 
-Ak je prázdne, klient si vyžiada adresy od servera.
-Pri konfigurácii klient použije tieto adresy pri každom pripojení a ignoruje priradenia adries zo servera.
-Klient prijíma pakety určené pre tieto prefixy navyše k [advertise_routes](#advertise_routes).
+Ak je prázdne, vyžiada sa od servera.
 
-### advertise_routes
+#### advertise_routes
 
 Zoznam IP prefixov oznamovaných serveru.
 
@@ -138,7 +132,7 @@ Server smeruje prevádzku pre prijaté prefixy do tohto koncového bodu, kde sa 
 
 Servery sing-box prijímajú iba prefixy povolené v [users.allowed_routes](/configuration/endpoint/masque-server/#usersallowed_routes).
 
-### system
+#### system
 
 Použije systémové rozhranie.
 
@@ -146,38 +140,38 @@ Vyžaduje oprávnenia a nesmie kolidovať s existujúcimi systémovými rozhrani
 
 Ak je vypnuté, sing-box používa interný sieťový zásobník.
 
-### name
+#### name
 
 Vlastný názov rozhrania pre systémové rozhranie.
 
 Predvolene sa používa automaticky vygenerovaný názov rozhrania `masque`.
 
-### mtu
+#### mtu
 
 MTU tunela.
 
 Predvolene sa používa `1280`.
 
-### on_demand
+#### on_demand
 
 Umožňuje v prípade potreby koncový bod odpojiť.
 
-## Polia HTTP2 [#http2-fields]
+### Polia HTTP2 [#http2-fields]
 
 Keď `version` je `2`.
 
 Podrobnosti pozrite v [Poliach HTTP2](/configuration/shared/http2/).
 
-## Polia QUIC [#quic-fields]
+### Polia QUIC [#quic-fields]
 
 Keď `version` je `3` (predvolené).
 
 Podrobnosti pozrite v [Poliach QUIC](/configuration/shared/quic/).
 
-## Polia UDP NAT [#udp-nat-fields]
+### Polia UDP NAT [#udp-nat-fields]
 
 Podrobnosti pozrite v [Poliach UDP NAT](/configuration/shared/udp-nat/).
 
-## Polia vytáčania [#dial-fields]
+### Polia vytáčania [#dial-fields]
 
 Podrobnosti pozrite v [Poliach vytáčania](/configuration/shared/dial/).

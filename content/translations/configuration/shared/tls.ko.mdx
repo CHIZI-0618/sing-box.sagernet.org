@@ -332,6 +332,8 @@ Golang 내부의 우선순위 순서에 따라 이 목록에서 선택됩니다.
 
 PEM 형식의 서버 인증서 체인 행 배열입니다.
 
+인바운드에서는 `certificate_path`와 충돌합니다.
+
 #### certificate_path
 
 <Callout type="info">
@@ -341,6 +343,8 @@ PEM 형식의 서버 인증서 체인 행 배열입니다.
 </Callout>
 
 PEM 형식의 서버 인증서 체인 경로입니다.
+
+인바운드에서는 `certificate`와 충돌합니다.
 
 #### certificate_sha256
 
@@ -408,6 +412,8 @@ PEM 형식의 클라이언트 개인 키 경로입니다.
 
 PEM 형식의 서버 개인 키 행 배열입니다.
 
+`key_path`와 충돌합니다.
+
 #### key_path
 
 **서버 전용**
@@ -419,6 +425,8 @@ PEM 형식의 서버 개인 키 행 배열입니다.
 </Callout>
 
 PEM 형식의 서버 개인 키 경로입니다.
+
+`key`와 충돌합니다.
 
 #### client_authentication
 
@@ -443,6 +451,8 @@ PEM 형식의 서버 개인 키 경로입니다.
 
 PEM 형식의 클라이언트 인증서 체인 행 배열입니다.
 
+`client_certificate_path`와 충돌합니다.
+
 #### client_certificate_path
 
 **서버 전용**
@@ -454,6 +464,8 @@ PEM 형식의 클라이언트 인증서 체인 행 배열입니다.
 </Callout>
 
 PEM 형식의 클라이언트 인증서 체인 경로 목록입니다.
+
+`client_certificate`와 충돌합니다.
 
 #### client_certificate_sha256
 
@@ -541,9 +553,9 @@ TLS 핸드셰이크 시간 제한으로, golang의 Duration 형식입니다.
 
 문자열 또는 객체입니다.
 
-문자열인 경우, 공유 [인증서 제공자](/configuration/shared/certificate-provider/)의 태그입니다.
+문자열인 경우 공유 [인증서 공급자](/configuration/shared/certificate-provider/)의 태그입니다.
 
-객체인 경우, 인라인 인증서 제공자입니다. 사용 가능한 유형과 필드는 [인증서 제공자](/configuration/shared/certificate-provider/)를 참조하세요.
+객체인 경우 인라인 인증서 공급자입니다. 사용 가능한 유형과 필드는 [인증서 공급자](/configuration/shared/certificate-provider/)를 참조하십시오.
 
 ## 사용자 정의 TLS 지원
 
@@ -636,6 +648,8 @@ false이면 지연 시간을 개선하기 위해 TLS 레코드 크기가 조정�
 
 PEM 형식의 ECH 키 행 배열입니다.
 
+`ech.key_path`와 충돌합니다.
+
 #### key_path
 
 **서버 전용**
@@ -647,6 +661,8 @@ PEM 형식의 ECH 키 행 배열입니다.
 </Callout>
 
 PEM 형식의 ECH 키 경로입니다.
+
+`ech.key`와 충돌합니다.
 
 #### config
 

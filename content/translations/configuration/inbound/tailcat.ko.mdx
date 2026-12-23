@@ -72,15 +72,33 @@ DERP 맵의 DERP 리전 ID입니다.
 
 #### derp_servers
 
-[DERPNode](https://pkg.go.dev/tailscale.com/tailcfg#DERPNode) 형식(필드 이름은 snake_case)의 사용자 지정 DERP 서버입니다.
+사용자 지정 DERP 서버입니다.
 
-`derp_map_url` 및 `derp_region`과 충돌합니다.
-
-배열 항목을 문자열 `__HOST__`로 설정하는 것은 다음과 같이 구성하는 것과 같습니다.
+객체 형식:
 
 ```json
-{ "host": __HOST__ }
+{
+  "server": "",
+  "server_port": 0,
+  "stun_port": 0,
+  "tls": {}
+}
 ```
+
+객체 필드:
+
+- `server`: **필수** DERP 서버 주소입니다.
+- `server_port`: DERP 서버 포트입니다. 기본적으로 `443`이 사용됩니다.
+- `stun_port`: STUN 서버 포트입니다. 기본적으로 `3478`이 사용됩니다.
+- `tls`: [TLS](/configuration/shared/tls/#아웃바운드)
+
+배열 항목을 문자열 `__SERVER__`로 설정하는 것은 다음과 같이 구성하는 것과 같습니다.
+
+```json
+{ "server": __SERVER__ }
+```
+
+`derp_map_url`, `derp_region` 및 `http_client`와 충돌합니다.
 
 #### http_client
 

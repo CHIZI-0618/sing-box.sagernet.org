@@ -332,6 +332,8 @@ Nilai yang tersedia, juga senarai lalai:
 
 Tatasusunan baris rantai sijil pelayan, dalam format PEM.
 
+Bercanggah dengan `certificate_path` dalam inbound.
+
 #### certificate_path
 
 <Callout type="info">
@@ -341,6 +343,8 @@ Akan dimuat semula secara automatik jika fail diubah suai.
 </Callout>
 
 Laluan ke rantai sijil pelayan, dalam format PEM.
+
+Bercanggah dengan `certificate` dalam inbound.
 
 #### certificate_sha256
 
@@ -408,6 +412,8 @@ Laluan ke kunci peribadi klien, dalam format PEM.
 
 Tatasusunan baris kunci peribadi pelayan, dalam format PEM.
 
+Bercanggah dengan `key_path`.
+
 #### key_path
 
 **Pelayan sahaja**
@@ -419,6 +425,8 @@ Akan dimuat semula secara automatik jika fail diubah suai.
 </Callout>
 
 Laluan ke kunci peribadi pelayan, dalam format PEM.
+
+Bercanggah dengan `key`.
 
 #### client_authentication
 
@@ -437,13 +445,15 @@ Nilai yang tersedia:
 Salah satu daripada `client_certificate`, `client_certificate_path`, `client_certificate_sha256` atau `client_certificate_public_key_sha256` diperlukan
 jika pilihan ini ditetapkan kepada `verify-if-given` atau `require-and-verify`.
 
-#### client_certificate [#client_certificate-1]
+#### client_certificate
 
 **Pelayan sahaja**
 
 Tatasusunan baris rantai sijil klien, dalam format PEM.
 
-#### client_certificate_path [#client_certificate_path-1]
+Bercanggah dengan `client_certificate_path`.
+
+#### client_certificate_path
 
 **Pelayan sahaja**
 
@@ -454,6 +464,8 @@ Akan dimuat semula secara automatik jika fail diubah suai.
 </Callout>
 
 Senarai laluan ke rantai sijil klien, dalam format PEM.
+
+Bercanggah dengan `client_certificate`.
 
 #### client_certificate_sha256
 
@@ -630,13 +642,15 @@ Nyahaktifkan pelarasan saiz adaptif bagi rekod TLS.
 Apabila true, saiz rekod TLS terbesar yang mungkin sentiasa digunakan.  
 Apabila false, saiz rekod TLS mungkin dilaraskan dalam usaha menambah baik kependaman.
 
-#### key [#key-1]
+#### key
 
 **Pelayan sahaja**
 
 Tatasusunan baris kunci ECH, dalam format PEM.
 
-#### key_path [#key_path-1]
+Bercanggah dengan `ech.key_path`.
+
+#### key_path
 
 **Pelayan sahaja**
 
@@ -647,6 +661,8 @@ Akan dimuat semula secara automatik jika fail diubah suai.
 </Callout>
 
 Laluan ke kunci ECH, dalam format PEM.
+
+Bercanggah dengan `ech.key`.
 
 #### config
 

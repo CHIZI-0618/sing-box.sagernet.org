@@ -6,7 +6,7 @@ title: MASQUE-server
 
 Slutpunktet `masque-server` er en server til IP-proxy over HTTP ([RFC 9484](https://datatracker.ietf.org/doc/html/rfc9484), CONNECT-IP).
 
-## Struktur [#structure]
+### Struktur [#structure]
 
 ```json
 {
@@ -43,13 +43,13 @@ Du kan udelade JSON-arrayens [] når indholdet kun består af ét element
 
 </Callout>
 
-## Listen-felter [#listen-fields]
+### Listen-felter [#listen-fields]
 
 Se [Listen-felter](/configuration/shared/listen/) for flere oplysninger. `udp_timeout` er en del af [UDP NAT-felter](#udp-nat-fields) nedenfor.
 
-## Felter [#fields]
+### Felter [#fields]
 
-### version
+#### version
 
 Liste over HTTP-versioner, der skal betjenes.
 
@@ -59,17 +59,17 @@ Alle versioner bruges som standard.
 
 TLS er påkrævet for `3`.
 
-### users
+#### users
 
 HTTP-brugere, verificeres med headeren `Authorization`.
 
 Ingen godkendelse kræves, hvis feltet er tomt.
 
-### users.address
+#### users.address
 
 Liste over IP-præfikser inden for [address](#address), der er reserveret til brugeren.
 
-### users.allowed_routes
+#### users.allowed_routes
 
 Liste over IP-præfikser, som brugeren må annoncere til serveren.
 
@@ -77,21 +77,19 @@ Annoncerede ruter begrænses til disse præfikser, undtagen tunnelnetværket.
 
 Som standard accepteres ingen annoncerede ruter.
 
-Præfikser må ikke ligge inden for [address](#address) eller overlappe med andre brugeres præfikser.
-
-### tls
+#### tls
 
 TLS-konfiguration, se [TLS](/configuration/shared/tls/#inbound).
 
 IP-proxy skal køre over TLS eller QUIC. Lad det kun være deaktiveret, når serveren er placeret bag en HTTP-mellemmand, der afslutter TLS.
 
-### path
+#### path
 
 Sti i form af URI-skabelon for IP-proxyressourcen, kan indeholde variablerne `target` og `ipproto`.
 
 `/.well-known/masque/ip/{target}/{ipproto}/` bruges som standard.
 
-### address
+#### address
 
 **Påkrævet**
 
@@ -99,7 +97,7 @@ Liste over IP-præfikser for tunnelnetværket, højst ét pr. IP-version.
 
 Præfiksets adresse bruges af serveren selv, og de øvrige adresser i præfikset tildeles klienter.
 
-### advertise_routes
+#### advertise_routes
 
 Liste over IP-præfikser, der annonceres til klienter ud over tunnelnetværket.
 
@@ -107,7 +105,7 @@ Trafik fra klienter til andre destinationer afvises.
 
 Alle adresser annonceres som standard.
 
-### system
+#### system
 
 Brug systemgrænsefladen.
 
@@ -115,30 +113,30 @@ Kræver rettigheder og må ikke være i konflikt med eksisterende systemgrænsef
 
 Hvis det er deaktiveret, bruger sing-box den interne netværksstak.
 
-### name
+#### name
 
 Brugerdefineret navn på systemgrænsefladen.
 
 Som standard bruges et automatisk genereret grænsefladenavn til `masque`.
 
-### mtu
+#### mtu
 
 Tunnelens MTU.
 
 `1280` bruges som standard.
 
-## HTTP2-felter [#http2-fields]
+### HTTP2-felter [#http2-fields]
 
 Når `version` indeholder `2`.
 
 Se [HTTP2-felter](/configuration/shared/http2/) for flere oplysninger.
 
-## QUIC-felter [#quic-fields]
+### QUIC-felter [#quic-fields]
 
 Når `version` indeholder `3` (standard), erstattes [HTTP2-felter](#http2-fields) af QUIC-felter.
 
 Se [QUIC-felter](/configuration/shared/quic/) for flere oplysninger.
 
-## UDP NAT-felter [#udp-nat-fields]
+### UDP NAT-felter [#udp-nat-fields]
 
 Se [UDP NAT-felter](/configuration/shared/udp-nat/) for flere oplysninger.

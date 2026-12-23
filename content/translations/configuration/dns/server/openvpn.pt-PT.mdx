@@ -37,15 +37,11 @@ São suportadas tanto as opções modernas `dns` como as opções antigas `dhcp-
 
 #### accept_default_resolvers
 
-Utiliza os resolvedores enviados para as consultas que não correspondem a nenhum sufixo `resolve-domains`, `DOMAIN-ROUTE` ou de domínio de pesquisa enviado.
-
-Quando desativado, as consultas sem correspondência devolvem `NXDOMAIN`.
+Utiliza os servidores DNS da VPN para consultas fora dos domínios de pesquisa anunciados.
 
 #### accept_search_domain
 
-Quando ativado e existirem domínios de pesquisa enviados disponíveis, as consultas de etiqueta única (por exemplo, `intranet`) são repetidas com cada domínio de pesquisa até que uma seja resolvida.
-
-Se não existir nenhum domínio de pesquisa disponível, a consulta original de etiqueta única segue o comportamento normal do resolvedor predefinido.
+Ao resolver um nome com um único rótulo, tenta cada domínio de pesquisa anunciado por ordem.
 
 ### Exemplo
 

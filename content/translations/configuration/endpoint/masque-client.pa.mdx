@@ -6,7 +6,7 @@ title: MASQUE ਕਲਾਇੰਟ
 
 `masque-client` ਐਂਡਪੁਆਇੰਟ HTTP ਰਾਹੀਂ IP ਪ੍ਰੌਕਸੀ ਲਈ ਕਲਾਇੰਟ ਹੈ ([RFC 9484](https://datatracker.ietf.org/doc/html/rfc9484), CONNECT-IP)।
 
-## ਢਾਂਚਾ [#structure]
+### ਢਾਂਚਾ [#structure]
 
 ```json
 {
@@ -24,7 +24,7 @@ title: MASQUE ਕਲਾਇੰਟ
   "disable_version_fallback": false,
   "connection_rotation_interval": "",
   "http2_connect_mode": "extended",
-  "capsule_include_context_id": true,
+  "disable_capsule_context_id": false,
   "tls": {},
   "address": [],
   "advertise_routes": [],
@@ -45,45 +45,45 @@ title: MASQUE ਕਲਾਇੰਟ
 
 </Callout>
 
-## ਫ਼ੀਲਡ [#fields]
+### ਫ਼ੀਲਡ [#fields]
 
-### server
+#### server
 
 **ਲੋੜੀਂਦਾ**
 
 ਸਰਵਰ ਦਾ ਪਤਾ।
 
-### server_port
+#### server_port
 
 **ਲੋੜੀਂਦਾ**
 
 ਸਰਵਰ ਦਾ ਪੋਰਟ।
 
-### username
+#### username
 
 ਬੇਸਿਕ ਪ੍ਰਮਾਣੀਕਰਨ ਵਰਤੋਂਕਾਰ ਨਾਮ।
 
-### password
+#### password
 
 ਬੇਸਿਕ ਪ੍ਰਮਾਣੀਕਰਨ ਪਾਸਵਰਡ।
 
-### protocol
+#### protocol
 
 HTTP/1.1 `Upgrade` ਹੈਡਰ ਜਾਂ HTTP/2 ਅਤੇ HTTP/3 Extended CONNECT `:protocol` ਸੂਡੋ-ਹੈਡਰ ਵਿੱਚ ਭੇਜਿਆ ਜਾਣ ਵਾਲਾ ਪ੍ਰੋਟੋਕੋਲ ਟੋਕਨ।
 
-ਡਿਫ਼ੌਲਟ ਤੌਰ 'ਤੇ `connect-ip`।
+ਡਿਫ਼ੌਲਟ ਤੌਰ 'ਤੇ `connect-ip` ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ।
 
-### path
+#### path
 
 IP ਪ੍ਰੌਕਸੀਇੰਗ ਸਰੋਤ ਦਾ URI ਟੈਂਪਲੇਟ ਪਾਥ, ਜਿਸ ਵਿੱਚ `target` ਅਤੇ `ipproto` ਵੇਰੀਏਬਲ ਹੋ ਸਕਦੇ ਹਨ।
 
 ਡਿਫ਼ੌਲਟ ਤੌਰ 'ਤੇ `/.well-known/masque/ip/{target}/{ipproto}/` ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ।
 
-### headers
+#### headers
 
 HTTP ਬੇਨਤੀ ਦੇ ਵਾਧੂ ਹੈਡਰ।
 
-### version
+#### version
 
 HTTP ਵਰਜਨ।
 
@@ -93,44 +93,38 @@ HTTP ਵਰਜਨ।
 
 ਜਦੋਂ `2` ਹੋਵੇ, ਤਾਂ [QUIC ਫ਼ੀਲਡ](#quic-fields) ਨੂੰ [HTTP2 ਫ਼ੀਲਡ](#http2-fields) ਨਾਲ ਬਦਲ ਦਿੱਤਾ ਜਾਂਦਾ ਹੈ।
 
-### disable_version_fallback
+#### disable_version_fallback
 
 ਹੇਠਲੇ HTTP ਵਰਜਨ 'ਤੇ ਆਪਣੇ ਆਪ ਫ਼ਾਲਬੈਕ ਨੂੰ ਅਸਮਰੱਥ ਕਰੋ।
 
-### connection_rotation_interval
+#### connection_rotation_interval
 
 HTTP/2 ਅਤੇ HTTP/3 ਕਨੈਕਸ਼ਨ ਰੋਟੇਸ਼ਨ ਲਈ [HTTP ਕਲਾਇੰਟ](/configuration/shared/http-client/#connection_rotation_interval) ਦੇਖੋ।
 
-### http2_connect_mode
+#### http2_connect_mode
 
 HTTP/2 ਲਈ CONNECT ਬੇਨਤੀ ਫ਼ਾਰਮੈਟ ਚੁਣਦਾ ਹੈ, ਜਿਸ ਵਿੱਚ HTTP/3 ਤੋਂ ਫ਼ਾਲਬੈਕ ਵੀ ਸ਼ਾਮਲ ਹੈ।
 
 - `extended` (ਡਿਫ਼ੌਲਟ) [protocol](#protocol) ਅਤੇ [path](#path) ਨਾਲ Extended CONNECT ਵਰਤਦਾ ਹੈ।
-- `plain` ਹੋਸਟ ਅਤੇ ਪੋਰਟ ਨੂੰ ਇੱਕ ਆਮ CONNECT ਬੇਨਤੀ ਭੇਜਦਾ ਹੈ। ਇਹ `:protocol`, `:scheme` ਅਤੇ `:path` ਨੂੰ ਛੱਡ ਦਿੰਦਾ ਹੈ ਅਤੇ `Capsule-Protocol` ਹੈਡਰ ਨਹੀਂ ਜੋੜਦਾ।
-  ਸਰਵਰ ਵੱਲੋਂ ਲੋੜੀਂਦੇ ਕਿਸੇ ਵੀ ਹੈਡਰ ਲਈ [headers](#headers) ਵਰਤੋ।
+- `plain` ਇੱਕ ਆਮ CONNECT ਬੇਨਤੀ ਵਰਤਦਾ ਹੈ।
 
-### capsule_include_context_id
+#### disable_capsule_context_id
 
-DATAGRAM ਕੈਪਸੂਲਾਂ ਵਿੱਚ ਹਰੇਕ IP ਪੈਕੇਟ ਤੋਂ ਪਹਿਲਾਂ Context ID 0 ਸ਼ਾਮਲ ਕਰੋ। ਡਿਫ਼ੌਲਟ ਤੌਰ 'ਤੇ ਸਮਰੱਥ।
+DATAGRAM ਕੈਪਸੂਲਾਂ ਵਿੱਚ Context ID ਸ਼ਾਮਲ ਨਾ ਕਰੋ।
 
-ਉਹਨਾਂ ਸਰਵਰਾਂ ਲਈ ਇਹ ਵਿਕਲਪ ਅਸਮਰੱਥ ਕਰੋ ਜੋ DATAGRAM ਕੈਪਸੂਲਾਂ ਵਿੱਚ ਕੱਚੇ IP ਪੈਕੇਟ ਭੇਜਦੇ ਅਤੇ ਪ੍ਰਾਪਤ ਕਰਦੇ ਹਨ।
-ਮੂਲ HTTP/3 ਡੇਟਾਗ੍ਰਾਮਾਂ ਵਿੱਚ ਹਮੇਸ਼ਾਂ Context ID ਸ਼ਾਮਲ ਹੁੰਦਾ ਹੈ।
-
-### tls
+#### tls
 
 TLS ਸੰਰਚਨਾ, [TLS](/configuration/shared/tls/#outbound) ਦੇਖੋ।
 
 HTTP/3 ਲਈ ਲੋੜੀਂਦਾ।
 
-### address
+#### address
 
-CIDR ਨੋਟੇਸ਼ਨ ਵਿੱਚ ਸਥਿਰ ਲੋਕਲ ਟਨਲ ਪਤੇ, ਉਦਾਹਰਨ ਲਈ `192.0.2.2/32` ਅਤੇ `2001:db8::2/128`।
+ਇੰਟਰਫ਼ੇਸ ਨੂੰ ਨਿਰਧਾਰਤ ਕੀਤੇ ਜਾਣ ਵਾਲੇ IP ਪ੍ਰੀਫ਼ਿਕਸਾਂ ਦੀ ਸੂਚੀ।
 
-ਜੇ ਖਾਲੀ ਹੋਵੇ, ਤਾਂ ਕਲਾਇੰਟ ਸਰਵਰ ਤੋਂ ਪਤਿਆਂ ਦੀ ਬੇਨਤੀ ਕਰਦਾ ਹੈ।
-ਜਦੋਂ ਸੰਰਚਿਤ ਕੀਤਾ ਜਾਵੇ, ਤਾਂ ਕਲਾਇੰਟ ਹਰੇਕ ਕਨੈਕਸ਼ਨ 'ਤੇ ਇਹ ਪਤੇ ਵਰਤਦਾ ਹੈ ਅਤੇ ਸਰਵਰ ਤੋਂ ਪਤਾ ਅਸਾਈਨਮੈਂਟਾਂ ਨੂੰ ਅਣਡਿੱਠ ਕਰਦਾ ਹੈ।
-ਕਲਾਇੰਟ [advertise_routes](#advertise_routes) ਤੋਂ ਇਲਾਵਾ ਇਹਨਾਂ ਪ੍ਰੀਫ਼ਿਕਸਾਂ ਲਈ ਭੇਜੇ ਗਏ ਪੈਕੇਟ ਸਵੀਕਾਰ ਕਰਦਾ ਹੈ।
+ਜੇ ਖਾਲੀ ਹੋਵੇ ਤਾਂ ਸਰਵਰ ਤੋਂ ਬੇਨਤੀ ਕੀਤੀ ਜਾਂਦੀ ਹੈ।
 
-### advertise_routes
+#### advertise_routes
 
 ਸਰਵਰ ਨੂੰ ਇਸ਼ਤਿਹਾਰ ਦੇਣ ਲਈ IP ਪ੍ਰੀਫ਼ਿਕਸਾਂ ਦੀ ਸੂਚੀ।
 
@@ -138,7 +132,7 @@ CIDR ਨੋਟੇਸ਼ਨ ਵਿੱਚ ਸਥਿਰ ਲੋਕਲ ਟਨਲ ਪ�
 
 sing-box ਸਰਵਰ ਸਿਰਫ਼ [users.allowed_routes](/configuration/endpoint/masque-server/#usersallowed_routes) ਵੱਲੋਂ ਮਨਜ਼ੂਰ ਪ੍ਰੀਫ਼ਿਕਸ ਸਵੀਕਾਰ ਕਰਦੇ ਹਨ।
 
-### system
+#### system
 
 ਸਿਸਟਮ ਇੰਟਰਫ਼ੇਸ ਵਰਤੋ।
 
@@ -146,38 +140,38 @@ sing-box ਸਰਵਰ ਸਿਰਫ਼ [users.allowed_routes](/configuration/endp
 
 ਜੇ ਅਸਮਰੱਥ ਹੋਵੇ, ਤਾਂ sing-box ਅੰਦਰੂਨੀ ਨੈੱਟਵਰਕ ਸਟੈਕ ਵਰਤਦਾ ਹੈ।
 
-### name
+#### name
 
 ਸਿਸਟਮ ਇੰਟਰਫ਼ੇਸ ਲਈ ਕਸਟਮ ਇੰਟਰਫ਼ੇਸ ਨਾਮ।
 
 ਡਿਫ਼ੌਲਟ ਤੌਰ 'ਤੇ ਆਪਣੇ ਆਪ ਤਿਆਰ ਕੀਤਾ `masque` ਇੰਟਰਫ਼ੇਸ ਨਾਮ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ।
 
-### mtu
+#### mtu
 
 ਟਨਲ MTU।
 
 ਡਿਫ਼ੌਲਟ ਤੌਰ 'ਤੇ `1280` ਵਰਤਿਆ ਜਾਵੇਗਾ।
 
-### on_demand
+#### on_demand
 
 ਲੋੜ ਪੈਣ 'ਤੇ ਐਂਡਪੁਆਇੰਟ ਨੂੰ ਡਿਸਕਨੈਕਟ ਹੋਣ ਦੀ ਆਗਿਆ ਦਿਓ।
 
-## HTTP2 ਫ਼ੀਲਡ [#http2-fields]
+### HTTP2 ਫ਼ੀਲਡ [#http2-fields]
 
 ਜਦੋਂ `version` `2` ਹੋਵੇ।
 
 ਵੇਰਵਿਆਂ ਲਈ [HTTP2 ਫ਼ੀਲਡ](/configuration/shared/http2/) ਦੇਖੋ।
 
-## QUIC ਫ਼ੀਲਡ [#quic-fields]
+### QUIC ਫ਼ੀਲਡ [#quic-fields]
 
 ਜਦੋਂ `version` `3` (ਡਿਫ਼ੌਲਟ) ਹੋਵੇ।
 
 ਵੇਰਵਿਆਂ ਲਈ [QUIC ਫ਼ੀਲਡ](/configuration/shared/quic/) ਦੇਖੋ।
 
-## UDP NAT ਫ਼ੀਲਡ [#udp-nat-fields]
+### UDP NAT ਫ਼ੀਲਡ [#udp-nat-fields]
 
 ਵੇਰਵਿਆਂ ਲਈ [UDP NAT ਫ਼ੀਲਡ](/configuration/shared/udp-nat/) ਦੇਖੋ।
 
-## ਡਾਇਲ ਫ਼ੀਲਡ [#dial-fields]
+### ਡਾਇਲ ਫ਼ੀਲਡ [#dial-fields]
 
 ਵੇਰਵਿਆਂ ਲਈ [ਡਾਇਲ ਫ਼ੀਲਡ](/configuration/shared/dial/) ਦੇਖੋ।

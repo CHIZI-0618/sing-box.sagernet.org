@@ -271,7 +271,7 @@ title: DNS-szabály
 
 <Callout type="info">
 
-Ha a tartalom csak egy elemből áll, a JSON-tömb [] jelölés elhagyható
+A JSON-tömb [] jelölése elhagyható, ha a tartalom csak egyetlen elemből áll.
 
 </Callout>
 
@@ -286,13 +286,13 @@ Az alapértelmezett szabály a következő egyeztetési logikát használja:
 (`source_port` || `source_port_range`) &&  
 `egyéb mezők`
 
-Ha egy rule-set csak egyetlen, `invert` nélküli alapértelmezett szabályt tartalmaz, a mezői a fenti logika szerint a külső szabályba olvasztottnak tekintendők; ellenkező esetben `other field`-ként egyeztetődik. A különböző rule-setek között mindig VAGY kapcsolat áll fenn.
+Ha egy szabálykészlet csak egyetlen alapértelmezett szabályt tartalmaz `invert` nélkül, annak mezői a fenti logika szerint beolvadnak a külső szabályba; ellenkező esetben `egyéb mezőként` kerül illesztésre; a különböző szabálykészletek mindig megtartják a VAGY (OR) szemantikát.
 
 </Callout>
 
 #### inbound
 
-[Inboundok](/configuration/inbound/) címkéi.
+[Bejövő](/configuration/inbound/) elemek címkéi.
 
 #### ip_version
 
@@ -315,7 +315,7 @@ DNS-szabályelemmel. Címalapú szűréssel való kombináláshoz használja az
 
 4 (A típusú DNS-lekérdezés) vagy 6 (AAAA típusú DNS-lekérdezés).
 
-Ha üres, nincs korlátozás.
+Üres érték esetén nincs korlátozva.
 
 #### query_type
 
@@ -368,19 +368,19 @@ Szimatolással észlelt protokoll; részletekért lásd: [Szimatolás](/configur
 
 #### domain
 
-Teljes tartománynév egyeztetése.
+Teljes tartománynév illesztése.
 
 #### domain_suffix
 
-Tartományutótag egyeztetése.
+Tartománynév-utótag illesztése.
 
 #### domain_keyword
 
-Tartomány egyeztetése kulcsszóval.
+Tartománynév illesztése kulcsszó alapján.
 
 #### domain_regex
 
-Tartomány egyeztetése reguláris kifejezéssel.
+Tartománynév illesztése reguláris kifejezéssel.
 
 #### geosite
 
@@ -390,7 +390,7 @@ A Geosite elavult, és a sing-box 1.12.0 verziójában eltávolításra kerül; 
 
 </Callout>
 
-Geosite egyeztetése.
+Geosite illesztése.
 
 #### source_geoip
 
@@ -400,162 +400,168 @@ A GeoIP elavult, és a sing-box 1.12.0 verziójában eltávolításra kerül; l�
 
 </Callout>
 
-Forrás-GeoIP egyeztetése.
+Forrás GeoIP illesztése.
 
 #### source_ip_cidr
 
-Forrás IP CIDR egyeztetése.
+Forrás IP CIDR illesztése.
 
 #### source_ip_is_private
 
-Nem nyilvános forrás-IP egyeztetése.
+Nem nyilvános forrás IP-cím illesztése.
 
 #### source_port
 
-Forrásport egyeztetése.
+Forrásport illesztése.
 
 #### source_port_range
 
-Forrásport-tartomány egyeztetése.
+Forrásport-tartomány illesztése.
 
 #### port
 
-Port egyeztetése.
+Port illesztése.
 
 #### port_range
 
-Porttartomány egyeztetése.
+Porttartomány illesztése.
 
 #### process_name
 
 <Callout type="info">
 
-Csak Linuxon, Windowson és macOS-en támogatott.
+Csak Linux, Windows és macOS rendszeren támogatott.
 
 </Callout>
 
-Folyamatnév egyeztetése.
+Folyamatnév illesztése.
 
 #### process_path
 
 <Callout type="info">
 
-Csak Linuxon, Windowson és macOS-en támogatott.
+Csak Linux, Windows és macOS rendszeren támogatott.
 
 </Callout>
 
-Folyamat elérési útjának egyeztetése.
+Folyamat elérési útjának illesztése.
 
 #### process_path_regex
 
 <Callout type="info">
 
-Csak Linuxon, Windowson és macOS-en támogatott.
+Csak Linux, Windows és macOS rendszeren támogatott.
 
 </Callout>
 
-Folyamat elérési útjának egyeztetése reguláris kifejezéssel.
+Folyamat elérési útjának illesztése reguláris kifejezéssel.
 
 #### package_name
 
-Android-csomagnév egyeztetése.
+Android csomagnév illesztése.
 
 #### package_name_regex
 
 <Callout type="info" title="A sing-box 1.14.0 verziója óta" />
 
-Android-csomagnév egyeztetése reguláris kifejezéssel.
+Android csomagnév illesztése reguláris kifejezéssel.
 
 #### user
 
 <Callout type="info">
 
-Csak Linuxon támogatott.
+Csak Linux rendszeren támogatott.
 
 </Callout>
 
-Felhasználónév egyeztetése.
+Felhasználónév illesztése.
 
 #### user_id
 
 <Callout type="info">
 
-Csak Linuxon támogatott.
+Csak Linux rendszeren támogatott.
 
 </Callout>
 
-Felhasználóazonosító egyeztetése.
+Felhasználói azonosító (UID) illesztése.
 
 #### clash_mode
 
-Clash-mód egyeztetése.
+Clash mód illesztése.
 
 #### network_type
 
 <Callout type="info">
 
-Csak az Android és Apple platformok grafikus klienseiben támogatott.
+Csak Android és Apple-platformok grafikus klienseiben támogatott.
 
 </Callout>
 
-Hálózattípus egyeztetése.
+Hálózattípus illesztése.
 
-Lehetséges értékek: `wifi`, `cellular`, `ethernet` és `other`.
+Elérhető értékek: `wifi`, `cellular`, `ethernet` és `other`.
 
 #### network_is_expensive
 
 <Callout type="info">
 
-Csak az Android és Apple platformok grafikus klienseiben támogatott.
+Csak Android és Apple-platformok grafikus klienseiben támogatott.
 
 </Callout>
 
-Akkor egyezik, ha a hálózat forgalomkorlátosnak (Androidon) vagy költségesnek számít,
-például mobilhálózat vagy Személyes hotspot (Apple platformokon).
+Akkor illeszkedik, ha a hálózat forgalmi díjasnak (Androidon Metered) vagy költségesnek minősül,
+például mobilhálózat vagy személyes hotspot (Apple-platformokon).
 
 #### network_is_constrained
 
 <Callout type="info">
 
-Csak az Apple platformok grafikus klienseiben támogatott.
+Csak az Apple-platformok grafikus klienseiben támogatott.
 
 </Callout>
 
-Akkor egyezik, ha a hálózat Alacsony adatforgalmú módban van.
+Akkor illeszkedik, ha a hálózat Alacsony adatforgalmi módban van.
 
 #### interface_address
 
 <Callout type="info">
 
-Csak Linuxon, Windowson és macOS-en támogatott.
+Csak Linux, Windows és macOS rendszeren támogatott.
 
 </Callout>
 
-Interfészcím egyeztetése.
+Interfészcím illesztése.
 
 #### network_interface_address
 
 <Callout type="info">
 
-Csak az Android és Apple platformok grafikus klienseiben támogatott.
+Csak Android és Apple-platformok grafikus klienseiben támogatott.
 
 </Callout>
 
-A hálózati interfész (a `network_type` értékeivel azonos) címének egyeztetése.
+A hálózati interfész (a `network_type` értékeivel megegyező) címére illeszkedik.
 
 #### default_interface_address
 
 <Callout type="info">
 
-Csak Linuxon, Windowson és macOS-en támogatott.
+Csak Linux, Windows és macOS rendszeren támogatott.
 
 </Callout>
 
-Az alapértelmezett interfész címének egyeztetése.
+Az alapértelmezett interfész címének illesztése.
 
 #### gateway_mac_address
 
 <Callout type="info" title="A sing-box 1.15.0 verziója óta" />
+
+<Callout type="info">
+
+Csak Linux, Windows és macOS rendszeren támogatott.
+
+</Callout>
 
 Az alapértelmezett átjáró MAC-címének illesztése.
 
@@ -565,11 +571,11 @@ Az alapértelmezett átjáró MAC-címének illesztése.
 
 <Callout type="info">
 
-Csak Linuxon, macOS-en, illetve az Android és macOS grafikus klienseiben támogatott. A beállításhoz lásd: [Szomszédfeloldás](/configuration/shared/neighbor/).
+Csak Linuxon, macOS-en, valamint az Android és macOS grafikus kliensekben támogatott. A beállításhoz lásd: [Szomszédfeloldás](/configuration/shared/neighbor/).
 
 </Callout>
 
-A forráseszköz MAC-címének egyeztetése.
+A forráseszköz MAC-címének illesztése.
 
 #### source_hostname
 
@@ -577,11 +583,11 @@ A forráseszköz MAC-címének egyeztetése.
 
 <Callout type="info">
 
-Csak Linuxon, macOS-en, illetve az Android és macOS grafikus klienseiben támogatott. A beállításhoz lásd: [Szomszédfeloldás](/configuration/shared/neighbor/).
+Csak Linuxon, macOS-en, valamint az Android és macOS grafikus kliensekben támogatott. A beállításhoz lásd: [Szomszédfeloldás](/configuration/shared/neighbor/).
 
 </Callout>
 
-A forráseszköz DHCP-bérletekből származó gazdagépnevének egyeztetése.
+A forráseszköz DHCP-bérletekből származó állomásnevének illesztése.
 
 #### preferred_by
 
@@ -605,35 +611,35 @@ A megadott DNS-kiszolgálók előnyben részesített tartományainak egyeztetés
 
 <Callout type="info" title="A sing-box 1.15.0 verziója óta" />
 
-A megadott DNS-kiszolgálók kiszolgálócímeinek egyeztetése.
+A megadott DNS-kiszolgálók szervercímeinek illesztése.
 
-| Típus         | Egyeztetés                                    |
-|---------------|-----------------------------------------------|
-| `local`       | A rendszer DNS-kiszolgálói                    |
-| `dhcp`        | A DHCP-ből származó DNS-kiszolgálók           |
-| `resolved`    | A systemd-resolved kapcsolatokból származó DNS-kiszolgálók |
-| `tailscale`   | A tailnet DNS-feloldói                        |
-| `openvpn`     | A VPN-kiszolgáló által küldött DNS-kiszolgálók |
-| `openconnect` | A VPN-kiszolgáló által küldött DNS-kiszolgálók |
-| `ikev2`       | A VPN-kiszolgáló által küldött DNS-kiszolgálók |
-| `sstp`        | Az SSTP-n keresztül egyeztetett DNS-kiszolgálók |
+| Típus         | Illesztés                                                         |
+|---------------|-------------------------------------------------------------------|
+| `local`       | Rendszer DNS-kiszolgálóinak illesztése                            |
+| `dhcp`        | DHCP-ből kapott DNS-kiszolgálók illesztése                        |
+| `resolved`    | systemd-resolved linkekből származó DNS-kiszolgálók illesztése    |
+| `tailscale`   | A tailnet DNS-feloldóinak illesztése                              |
+| `openvpn`     | A VPN-szerver által küldött DNS-kiszolgálók illesztése            |
+| `openconnect` | A VPN-szerver által küldött DNS-kiszolgálók illesztése            |
+| `ikev2`       | A VPN-szerver által küldött DNS-kiszolgálók illesztése            |
+| `sstp`        | Az SSTP-n keresztül egyeztetett DNS-kiszolgálók illesztése        |
 
 #### dns_search_domain
 
 <Callout type="info" title="A sing-box 1.15.0 verziója óta" />
 
-A megadott DNS-kiszolgálók keresési tartományainak egyeztetése.
+A megadott DNS-kiszolgálók keresési tartományainak illesztése.
 
-| Típus         | Egyeztetés                                       |
-|---------------|--------------------------------------------------|
-| `local`       | A rendszer keresési tartományai                  |
-| `dhcp`        | A DHCP-ből származó keresési tartományok         |
-| `resolved`    | A systemd-resolved kapcsolatokból származó keresési tartományok |
-| `tailscale`   | A tailnet keresési tartományai                   |
-| `openvpn`     | A VPN-kiszolgáló által küldött keresési tartományok |
-| `openconnect` | A VPN-kiszolgáló által küldött keresési tartományok |
-| `ikev2`       | A VPN-kiszolgáló által küldött split DNS-tartományok |
-| `sstp`        | A VPN-kiszolgáló által hirdetett keresési tartományok |
+| Típus         | Illesztés                                                           |
+|---------------|---------------------------------------------------------------------|
+| `local`       | Rendszer keresési tartományainak illesztése                         |
+| `dhcp`        | DHCP-ből kapott keresési tartományok illesztése                     |
+| `resolved`    | systemd-resolved linkekből származó keresési tartományok illesztése |
+| `tailscale`   | A tailnet keresési tartományainak illesztése                        |
+| `openvpn`     | A VPN-szerver által küldött keresési tartományok illesztése         |
+| `openconnect` | A VPN-szerver által küldött keresési tartományok illesztése         |
+| `ikev2`       | A VPN-szerver által küldött split DNS tartományok illesztése        |
+| `sstp`        | A VPN-szerver által hirdetett keresési tartományok illesztése      |
 
 #### wifi_ssid
 
@@ -643,7 +649,7 @@ Csak az Android és Apple platformok grafikus klienseiben, illetve Linuxon támo
 
 </Callout>
 
-Wi-Fi SSID egyeztetése.
+Wi-Fi SSID illesztése.
 
 #### wifi_bssid
 
@@ -653,17 +659,17 @@ Csak az Android és Apple platformok grafikus klienseiben, illetve Linuxon támo
 
 </Callout>
 
-Wi-Fi BSSID egyeztetése.
+Wi-Fi BSSID illesztése.
 
 #### rule_set
 
-[Rule-set](/configuration/route/#rule_set) egyeztetése.
+[Szabálykészlet](/configuration/route/#rule_set) illesztése.
 
 #### rule_set_ipcidr_match_source
 
 <Callout type="error" title="Elavulttá vált a sing-box 1.10.0 verziójában">
 
-A `rule_set_ipcidr_match_source` új neve `rule_set_ip_cidr_match_source`, a régi név a sing-box 1.11.0 verziójában eltávolításra kerül.
+A `rule_set_ipcidr_match_source` átnevezésre került `rule_set_ip_cidr_match_source` névre, és a sing-box 1.11.0 verziójában eltávolításra kerül.
 
 </Callout>
 
@@ -696,7 +702,7 @@ Akkor egyezik, ha a DNS-lekérdezés válasza legalább egy címet tartalmaz.
 
 #### invert
 
-Az egyeztetés eredményének megfordítása.
+Az illesztési eredmény megfordítása.
 
 #### outbound
 
@@ -851,4 +857,4 @@ A rekordformátum megegyezik a [predefined művelet extra](/configuration/dns/ru
 
 #### rules
 
-A belefoglalt szabályok.
+A befoglalt szabályok.

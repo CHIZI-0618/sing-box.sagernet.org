@@ -147,9 +147,9 @@ Za zahteve ICMP echo:
 
 #### no_drop
 
-Če ni omogočeno, bo `method` po 50 sprožitvah v 30s začasno prepisan v `drop`.
+Če ni omogočeno, se `method` po 50 sprožitvah v 30 s začasno prepiše na `drop`.
 
-Ni na voljo, kadar je `method` nastavljen na `drop`.
+Ni na voljo, kadar je `method` nastavljeno na drop.
 
 ### hijack-dns
 
@@ -345,7 +345,7 @@ Proxy lahko domeno razreši v drug naslov IP.
 
 #### disable_cache
 
-Onemogoči uporabo in shranjevanje predpomnilnika za to poizvedbo.
+Onemogoči predpomnilnik in shranjevanje v predpomnilnik za to poizvedbo.
 
 #### disable_optimistic_cache
 
@@ -367,7 +367,7 @@ Preglasi `dns.timeout`.
 
 #### client_subnet
 
-Privzeto vsaki poizvedbi doda dodaten zapis OPT `edns0-subnet` z navedeno predpono IP.
+Privzeto vsaki poizvedbi doda dodatni zapis OPT `edns0-subnet` z navedeno predpono IP.
 
 Če je vrednost naslov IP namesto predpone, se samodejno doda `/32` ali `/128`.
 

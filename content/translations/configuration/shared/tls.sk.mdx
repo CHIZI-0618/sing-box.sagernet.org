@@ -332,6 +332,8 @@ Dostupné hodnoty, zároveň predvolený zoznam:
 
 Pole riadkov reťazca certifikátov servera vo formáte PEM.
 
+Pri prichádzajúcich spojeniach koliduje s `certificate_path`.
+
 #### certificate_path
 
 <Callout type="info">
@@ -341,6 +343,8 @@ Pri zmene súboru sa automaticky znovu načíta.
 </Callout>
 
 Cesta k reťazcu certifikátov servera vo formáte PEM.
+
+Pri prichádzajúcich spojeniach koliduje s `certificate`.
 
 #### certificate_sha256
 
@@ -408,6 +412,8 @@ Cesta k súkromnému kľúču klienta vo formáte PEM.
 
 Pole riadkov súkromného kľúča servera vo formáte PEM.
 
+Koliduje s `key_path`.
+
 #### key_path
 
 **Iba server**
@@ -419,6 +425,8 @@ Pri zmene súboru sa automaticky znovu načíta.
 </Callout>
 
 Cesta k súkromnému kľúču servera vo formáte PEM.
+
+Koliduje s `key`.
 
 #### client_authentication
 
@@ -442,6 +450,8 @@ Ak má táto voľba hodnotu `verify-if-given` alebo `require-and-verify`, vyžad
 
 Pole riadkov reťazca certifikátov klienta vo formáte PEM.
 
+Koliduje s `client_certificate_path`.
+
 #### client_certificate_path
 
 **Iba server**
@@ -453,6 +463,8 @@ Pri zmene súboru sa automaticky znovu načíta.
 </Callout>
 
 Zoznam ciest k reťazcom certifikátov klienta vo formáte PEM.
+
+Koliduje s `client_certificate`.
 
 #### client_certificate_sha256
 
@@ -636,6 +648,8 @@ Pri false sa veľkosť záznamov TLS môže upravovať v snahe zlepšiť latenci
 
 Pole riadkov kľúča ECH vo formáte PEM.
 
+Koliduje s `ech.key_path`.
+
 #### key_path
 
 **Iba server**
@@ -647,6 +661,8 @@ Pri zmene súboru sa automaticky znovu načíta.
 </Callout>
 
 Cesta ku kľúču ECH vo formáte PEM.
+
+Koliduje s `ech.key`.
 
 #### config
 

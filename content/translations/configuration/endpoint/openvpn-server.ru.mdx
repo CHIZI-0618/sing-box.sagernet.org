@@ -10,7 +10,7 @@ title: Сервер OpenVPN
 
 </Callout>
 
-## Структура [#structure]
+### Структура [#structure]
 
 ```json
 {
@@ -110,13 +110,13 @@ title: Сервер OpenVPN
 
 </Callout>
 
-## Поля прослушивания [#listen-fields]
+### Поля прослушивания [#listen-fields]
 
 Подробнее см. в разделе [Поля прослушивания](/configuration/shared/listen/). `udp_timeout` входит в [поля UDP NAT](#udp-nat-fields) ниже.
 
-## Поля [#fields]
+### Поля [#fields]
 
-### system
+#### system
 
 Использовать системный интерфейс.
 
@@ -124,19 +124,19 @@ title: Сервер OpenVPN
 
 Если отключено, sing-box использует внутренний сетевой стек.
 
-### name
+#### name
 
 Пользовательское имя системного интерфейса.
 
 По умолчанию используется автоматически сгенерированное имя интерфейса `ovpn`.
 
-### mtu
+#### mtu
 
 MTU интерфейса OpenVPN.
 
 По умолчанию используется `1500`.
 
-### mode
+#### mode
 
 Режим сеанса OpenVPN: `tls` или `static_key`.
 
@@ -144,7 +144,7 @@ MTU интерфейса OpenVPN.
 
 `static_key` обслуживает один узел без управляющего канала TLS и прямой секретности.
 
-### network
+#### network
 
 Транспортная сеть OpenVPN: `udp` или `tcp`.
 
@@ -153,19 +153,19 @@ MTU интерфейса OpenVPN.
 Каждая конечная точка обслуживает только одну транспортную сеть; чтобы обслуживать и TCP, и UDP,
 настройте две конечные точки с разными подсетями `address`.
 
-### remote
+#### remote
 
 Фиксированный адрес удаленного узла для UDP-сервера `static_key`.
 
 Обязательно вместе с `remote_port` в режиме UDP `static_key`.
 
-### remote_port
+#### remote_port
 
 Фиксированный порт удаленного узла для UDP-сервера `static_key`.
 
 Обязательно вместе с `remote` в режиме UDP `static_key`.
 
-### max_clients
+#### max_clients
 
 Максимальное количество установленных и ожидающих клиентских сеансов TLS.
 
@@ -173,7 +173,7 @@ MTU интерфейса OpenVPN.
 
 В режиме `static_key` должно быть `0` или `1`.
 
-### address
+#### address
 
 **Обязательно**
 
@@ -187,26 +187,26 @@ MTU интерфейса OpenVPN.
 
 В режиме `static_key` это локальные префиксы туннеля, а не пулы адресов.
 
-### peer_address
+#### peer_address
 
 Адрес узла туннеля IPv4.
 
 Обязательно, если в режиме `static_key` задан IPv4-адрес в `address`.
 
-### peer_address_ipv6
+#### peer_address_ipv6
 
 Адрес узла туннеля IPv6.
 
 Обязательно, если в режиме `static_key` задан IPv6-адрес в `address`.
 
-### topology
+#### topology
 
 Топология OpenVPN, передаваемая клиентам: `subnet`, `p2p` или `net30`.
 
 В режиме TLS по умолчанию используется `subnet`. В режиме
 `static_key` по умолчанию используется `p2p`.
 
-### duplicate_cn
+#### duplicate_cn
 
 Разрешить несколько активных клиентов с одинаковым общим именем аутентифицированного сертификата или именем пользователя.
 
@@ -216,7 +216,7 @@ MTU интерфейса OpenVPN.
 
 Доступно только в режиме TLS.
 
-### users
+#### users
 
 Список пользователей OpenVPN с именем пользователя и паролем.
 
@@ -224,21 +224,21 @@ MTU интерфейса OpenVPN.
 
 Доступно только в режиме TLS.
 
-### users.username
+#### users.username
 
 Имя пользователя.
 
-### users.password
+#### users.password
 
 Пароль.
 
-### users.address
+#### users.address
 
 <Callout type="info" title="Начиная с sing-box 1.15.0" />
 
 Список IP-префиксов в пределах [address](#address), зарезервированных за пользователем.
 
-### static_key
+#### static_key
 
 Содержимое статического ключа OpenVPN.
 
@@ -246,7 +246,7 @@ MTU интерфейса OpenVPN.
 
 Конфликтует с `static_key_path`.
 
-### static_key_path
+#### static_key_path
 
 Путь к статическому ключу OpenVPN.
 
@@ -254,7 +254,7 @@ MTU интерфейса OpenVPN.
 
 Конфликтует с `static_key`.
 
-### key_direction
+#### key_direction
 
 Направление статического ключа: `server` или `client`.
 
@@ -263,13 +263,13 @@ MTU интерфейса OpenVPN.
 
 Доступно только в режиме `static_key`.
 
-### tls
+#### tls
 
 Обязательно в режиме TLS.
 
 Конфигурация TLS управляющего канала OpenVPN.
 
-### tls.certificate
+#### tls.certificate
 
 Содержимое сертификата TLS-сервера.
 
@@ -277,7 +277,7 @@ MTU интерфейса OpenVPN.
 
 Конфликтует с `tls.certificate_path`.
 
-### tls.certificate_path
+#### tls.certificate_path
 
 Путь к сертификату TLS-сервера.
 
@@ -285,7 +285,7 @@ MTU интерфейса OpenVPN.
 
 Конфликтует с `tls.certificate`.
 
-### tls.key
+#### tls.key
 
 Содержимое закрытого ключа TLS-сервера.
 
@@ -293,7 +293,7 @@ MTU интерфейса OpenVPN.
 
 Конфликтует с `tls.key_path`.
 
-### tls.key_path
+#### tls.key_path
 
 Путь к закрытому ключу TLS-сервера.
 
@@ -301,7 +301,7 @@ MTU интерфейса OpenVPN.
 
 Конфликтует с `tls.key`.
 
-### tls.client_certificate
+#### tls.client_certificate
 
 Содержимое сертификата CA TLS для проверки сертификатов клиентов.
 
@@ -309,7 +309,7 @@ MTU интерфейса OpenVPN.
 
 Конфликтует с `tls.client_certificate_path`.
 
-### tls.client_certificate_path
+#### tls.client_certificate_path
 
 Путь к сертификату CA TLS для проверки сертификатов клиентов.
 
@@ -317,7 +317,7 @@ MTU интерфейса OpenVPN.
 
 Конфликтует с `tls.client_certificate`.
 
-### tls.verify_client_certificate
+#### tls.verify_client_certificate
 
 Политика сертификатов клиентов OpenVPN: `require`, `optional` или `none`.
 
@@ -327,37 +327,37 @@ MTU интерфейса OpenVPN.
 
 При значении `none` сертификаты клиентов не запрашиваются.
 
-### tls.client_name
+#### tls.client_name
 
 Ожидаемое имя сертификата клиента. Если не задано, отключено.
 
-### tls.client_name_type
+#### tls.client_name_type
 
 Поле сертификата, сопоставляемое с `tls.client_name`: `subject`, `name` или `name-prefix`.
 
 Если задан `tls.client_name`, по умолчанию используется `name`.
 
-### tls.peer_fingerprint
+#### tls.peer_fingerprint
 
 Разрешенные отпечатки SHA-256 конечных сертификатов клиентов. Проверку только по отпечатку можно использовать без CA клиентов.
 
-### tls.crl_path
+#### tls.crl_path
 
 Путь к списку отзыва сертификатов для отклонения отозванных сертификатов клиентов.
 
-### tls.remote_certificate_ku
+#### tls.remote_certificate_ku
 
 Обязательные маски использования ключа сертификата клиента в формате `remote-cert-ku` OpenVPN.
 
-### tls.remote_certificate_eku
+#### tls.remote_certificate_eku
 
 Обязательное расширенное использование ключа сертификата клиента. Конфликтует с явно заданным `tls.remote_certificate_tls`.
 
-### tls.remote_certificate_tls
+#### tls.remote_certificate_tls
 
 Проверка назначения сертификата клиента: `server`, `client` или `none`. По умолчанию используется `client`.
 
-### tls.certificate_profile
+#### tls.certificate_profile
 
 Профиль сертификатов: `insecure`, `legacy`, `preferred` или `suiteb`.
 
@@ -370,25 +370,25 @@ MTU интерфейса OpenVPN.
 
 Если выбран `suiteb`, при пустом `tls.cipher` список шифров TLS 1.2 по умолчанию состоит из наборов Suite B ECDHE-ECDSA AES-GCM, а при пустом `tls.groups` группами TLS по умолчанию являются `secp256r1` и `secp384r1`.
 
-### tls.ns_certificate_type
+#### tls.ns_certificate_type
 
 Устаревшая проверка типа сертификата Netscape: `server` или `client`.
 
-### tls.version_min
+#### tls.version_min
 
 Минимальная версия TLS. По умолчанию — `1.2`.
 
-### tls.version_max
+#### tls.version_max
 
 Максимальная версия TLS. По умолчанию используется максимальная поддерживаемая версия.
 
-### tls.cipher
+#### tls.cipher
 
 Разделенные двоеточиями имена наборов шифров OpenSSL или IANA, разрешенных для TLS 1.2 и более ранних версий, например `ECDHE-ECDSA-AES256-GCM-SHA384` или `TLS-ECDHE-ECDSA-WITH-AES-256-GCM-SHA384`. Порядок в списке игнорируется.
 
 Если не задано, используются наборы шифров TLS по умолчанию.
 
-### tls.groups
+#### tls.groups
 
 Разделенные двоеточиями группы обмена ключами TLS. Порядок в списке игнорируется.
 
@@ -396,7 +396,7 @@ MTU интерфейса OpenVPN.
 
 Если не задано, используются группы TLS по умолчанию.
 
-### tls.control_wrap
+#### tls.control_wrap
 
 Обертывание управляющего канала OpenVPN.
 
@@ -404,7 +404,7 @@ MTU интерфейса OpenVPN.
 
 По умолчанию отключено.
 
-### tls.control_wrap.type
+#### tls.control_wrap.type
 
 **Обязательно**
 
@@ -412,7 +412,7 @@ MTU интерфейса OpenVPN.
 
 Для `tls_crypt_v2` ключом является ключ сервера.
 
-### tls.control_wrap.key
+#### tls.control_wrap.key
 
 Содержимое ключа обертывания управляющего канала.
 
@@ -420,7 +420,7 @@ MTU интерфейса OpenVPN.
 
 Конфликтует с `tls.control_wrap.key_path`.
 
-### tls.control_wrap.key_path
+#### tls.control_wrap.key_path
 
 Путь к ключу обертывания управляющего канала.
 
@@ -428,7 +428,7 @@ MTU интерфейса OpenVPN.
 
 Конфликтует с `tls.control_wrap.key`.
 
-### tls.control_wrap.direction
+#### tls.control_wrap.direction
 
 Направление ключа `tls-auth` OpenVPN: `server` или `client`.
 
@@ -438,7 +438,7 @@ MTU интерфейса OpenVPN.
 
 Если не задано, ключ используется в обоих направлениях, что соответствует отсутствию `key-direction` на обоих узлах.
 
-### tls.control_wrap.force_cookie
+#### tls.control_wrap.force_cookie
 
 Требовать от клиентов `tls-crypt-v2` через UDP поддержки cookie сеансов без сохранения состояния.
 
@@ -447,7 +447,7 @@ MTU интерфейса OpenVPN.
 
 По умолчанию отключено.
 
-### cipher
+#### cipher
 
 Шифр канала данных, используемый в режиме `static_key`.
 
@@ -457,7 +457,7 @@ Blowfish-CBC, CAST5-CBC, а также `SEED-CBC`, `SM4-CBC` и `NONE`.
 
 Доступно только в режиме `static_key`.
 
-### data_ciphers
+#### data_ciphers
 
 Разрешенные шифры канала данных OpenVPN.
 
@@ -470,7 +470,7 @@ CFB и OFB для SEED и SM4, а также `NONE`. CFB и OFB доступны
 
 Доступно только в режиме TLS.
 
-### data_ciphers_fallback
+#### data_ciphers_fallback
 
 Шифр канала данных OpenVPN для устаревших клиентов, не поддерживающих согласование шифров.
 
@@ -480,69 +480,69 @@ CFB и OFB для SEED и SM4, а также `NONE`. CFB и OFB доступны
 
 Доступно только в режиме TLS.
 
-### auth
+#### auth
 
 Дайджест аутентификации канала данных OpenVPN.
 
 По умолчанию используется `SHA1`. Применяется только к шифрам данных без AEAD и к `tls_auth`.
 
-### mss_fix
+#### mss_fix
 
 Максимальный размер инкапсулированного пакета для ограничения TCP MSS. Расчет по умолчанию исходного OpenVPN использует `1492` при MTU по умолчанию.
 
-### mss_fix_disabled
+#### mss_fix_disabled
 
 Отключить ограничение MSS, в том числе ограничение по умолчанию.
 
-### mss_fix_mode
+#### mss_fix_mode
 
 Режим расчета для явно заданного `mss_fix`: `mtu` или `fixed`. Требуется `mss_fix`.
 
-### replay_window
+#### replay_window
 
 Размер окна защиты от повторов канала данных UDP. По умолчанию — `64`.
 
-### replay_window_time
+#### replay_window_time
 
 Длительность окна защиты от повторов UDP. По умолчанию — `15s`. Значение должно быть задано в целых секундах.
 
-### push
+#### push
 
 Параметры, передаваемые клиентам.
 
-### push.routes
+#### push.routes
 
 Маршруты, передаваемые клиентам.
 
 Префиксы IPv4 и IPv6 можно смешивать.
 
-### push.dns
+#### push.dns
 
 Адреса DNS-серверов, передаваемые клиентам.
 
 Используются устаревшие `dhcp-option DNS`/`DNS6`. На совместимых клиентах переданная современная группа DNS-серверов переопределяет эти адреса.
 
-### push.dns_servers
+#### push.dns_servers
 
 Передаваемые современные группы DNS-серверов OpenVPN. Каждая запись содержит `priority`, `addresses` и необязательные `resolve_domains`, `dnssec`, `transport` и `sni`.
 
 Адреса принимают IP-адрес или `IP:port` (порты IPv6 записываются как `[IPv6]:port`). `transport` — одно из `plain`, `dot` или `doh`; `dnssec` — одно из `yes`, `optional` или `no`. Клиенты OpenVPN применяют только группу с наименьшим номером приоритета.
 
-### push.search_domains
+#### push.search_domains
 
 Передаваемые современные домены поиска OpenVPN.
 
-### push.dhcp_options
+#### push.dhcp_options
 
 Дополнительные передаваемые устаревшие значения `dhcp-option` без префикса `dhcp-option`.
 
-### push.redirect_gateway
+#### push.redirect_gateway
 
 Передавать клиентам `redirect-gateway`, который направляет трафик клиентов через VPN согласно `push.redirect_gateway_flags`.
 
 Если `push.redirect_gateway_flags` пуст, по умолчанию используется `def1`.
 
-### push.redirect_gateway_flags
+#### push.redirect_gateway_flags
 
 Флаги `redirect-gateway` OpenVPN, передаваемые клиентам.
 
@@ -550,11 +550,11 @@ CFB и OFB для SEED и SM4, а также `NONE`. CFB и OFB доступны
 
 По умолчанию используется `def1`.
 
-### push.block_outside_dns
+#### push.block_outside_dns
 
 Передавать клиентам `block-outside-dns`, который блокирует DNS-запросы вне VPN на клиентах Windows.
 
-### push.ping_interval
+#### push.ping_interval
 
 Интервал `ping` OpenVPN, передаваемый клиентам.
 
@@ -564,7 +564,7 @@ CFB и OFB для SEED и SM4, а также `NONE`. CFB и OFB доступны
 
 По умолчанию отключено.
 
-### push.ping_restart
+#### push.ping_restart
 
 Тайм-аут `ping-restart` OpenVPN, передаваемый клиентам.
 
@@ -574,7 +574,7 @@ CFB и OFB для SEED и SM4, а также `NONE`. CFB и OFB доступны
 
 По умолчанию отключено.
 
-### ping_interval
+#### ping_interval
 
 Интервал, по истечении которого сервер отправляет ping по каналу данных, если клиенту не было отправлено ни одного пакета.
 
@@ -584,7 +584,7 @@ CFB и OFB для SEED и SM4, а также `NONE`. CFB и OFB доступны
 
 По умолчанию отключено.
 
-### ping_restart
+#### ping_restart
 
 Время без получения пакетов, по истечении которого сервер закрывает сеанс клиента.
 
@@ -594,7 +594,7 @@ CFB и OFB для SEED и SM4, а также `NONE`. CFB и OFB доступны
 
 По умолчанию отключено.
 
-### renegotiate_interval
+#### renegotiate_interval
 
 Интервал повторного согласования TLS OpenVPN.
 
@@ -602,25 +602,25 @@ CFB и OFB для SEED и SM4, а также `NONE`. CFB и OFB доступны
 
 Доступно только в режиме TLS.
 
-### renegotiate_disabled
+#### renegotiate_disabled
 
 Отключить повторное согласование TLS по времени, в том числе с интервалом по умолчанию.
 
 Доступно только в режиме TLS.
 
-### renegotiate_bytes
+#### renegotiate_bytes
 
 Повторно согласовывать ключи канала данных после указанного количества байт. `0` означает зависящее от шифра значение OpenVPN по умолчанию.
 
 Доступно только в режиме TLS.
 
-### renegotiate_packets
+#### renegotiate_packets
 
 Повторно согласовывать ключи канала данных после указанного количества пакетов. `0` означает зависящее от шифра значение OpenVPN по умолчанию.
 
 Доступно только в режиме TLS.
 
-### handshake_window
+#### handshake_window
 
 Максимальное время, отводимое на начальное рукопожатие TLS и каждое повторное согласование TLS.
 
@@ -628,7 +628,7 @@ CFB и OFB для SEED и SM4, а также `NONE`. CFB и OFB доступны
 
 Доступно только в режиме TLS.
 
-## Поля UDP NAT [#udp-nat-fields]
+### Поля UDP NAT [#udp-nat-fields]
 
 Эти поля настраивают UDP-сеансы для трафика через интерфейс OpenVPN.
 

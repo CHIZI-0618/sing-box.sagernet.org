@@ -8,6 +8,7 @@ title: Registre de canvis
 * Afegeix opcions de DERP personalitzat i de marcadors de connexió separats per al punt final Tailscale **2**
 * Afegeix l’autorització de rutes per usuari al servidor MASQUE **3**
 * Afegeix compatibilitat amb l’autenticació SAML F5 per a OpenConnect **4**
+* Actualitza les opcions del client MASQUE i de Tailcat **5**
 * Correccions i millores
 
 **1**:
@@ -29,6 +30,12 @@ El punt final [Tailscale](/configuration/endpoint/tailscale/) afegeix [`derp_reg
 **4**:
 
 El punt final [Client OpenConnect](/configuration/endpoint/openconnect/#external_auth_disabled) ara admet l’autenticació SAML per als servidors VPN F5 mitjançant els clients gràfics de sing-box i `sing-box api`.
+
+**5**:
+
+`capsule_include_context_id` al [Client MASQUE](/configuration/endpoint/masque-client/) se substitueix per [`disable_capsule_context_id`](/configuration/endpoint/masque-client/#disable_capsule_context_id).
+
+`derp_servers` a [Tailcat](/configuration/inbound/tailcat/#derp_servers) ara utilitza `server`, `server_port` i `tls` en lloc de `host`, `derp_port` i `cert_name`. S’han eliminat `ipv4` i `ipv6`.
 
 #### 1.14.11
 

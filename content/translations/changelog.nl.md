@@ -8,6 +8,7 @@ title: Wijzigingslogboek
 * Aangepaste DERP-opties en afzonderlijke dialeropties voor het Tailscale-endpoint toegevoegd **2**
 * Routeautorisatie per gebruiker voor de MASQUE-server toegevoegd **3**
 * Ondersteuning voor F5 SAML-authenticatie in OpenConnect toegevoegd **4**
+* Opties voor de MASQUE-client en Tailcat bijgewerkt **5**
 * Oplossingen en verbeteringen
 
 **1**:
@@ -29,6 +30,12 @@ Het [Tailscale](/configuration/endpoint/tailscale/)-endpoint voegt [`derp_region
 **4**:
 
 Het endpoint [OpenConnect-client](/configuration/endpoint/openconnect/#external_auth_disabled) ondersteunt nu SAML-authenticatie voor F5 VPN-servers via de grafische clients van sing-box en `sing-box api`.
+
+**5**:
+
+`capsule_include_context_id` in [MASQUE-client](/configuration/endpoint/masque-client/) is vervangen door [`disable_capsule_context_id`](/configuration/endpoint/masque-client/#disable_capsule_context_id).
+
+`derp_servers` in [Tailcat](/configuration/inbound/tailcat/#derp_servers) gebruikt nu `server`, `server_port` en `tls` in plaats van `host`, `derp_port` en `cert_name`. `ipv4` en `ipv6` zijn verwijderd.
 
 #### 1.14.11
 
@@ -300,7 +307,7 @@ Met de nieuwe opties `verify_client_inbound` en `verify_client_key` kan de DERP-
 
 Sinds 1.15.0 gebruikt sing-tun zijn eigen TCP/IP-stack, met aanzienlijke verbeteringen ten opzichte van alle eerdere implementaties in piekprestaties, energie-efficiëntie en geheugengebruik. Verwijder de optie `stack` om deze te gebruiken.
 
-De optie `stack` is verouderd en wordt verwijderd in sing-box 1.17.0. Zie [Migratie](/migration/#tun-stack-migreren-migrate-tun-stack).
+De optie `stack` is verouderd en wordt verwijderd in sing-box 1.17.0. Zie [Migratie](/migration/#migrate-tun-stack).
 
 #### 1.15.0-alpha.1
 
@@ -383,7 +390,7 @@ Belangrijke wijzigingen sinds 1.13
 
 De clients voor Apple-platforms zijn overgezet naar een nieuwe ontwikkelaarsaccount bij Apple. De clients voor iOS en tvOS zijn weer beschikbaar in de App Store onder de naam sing-box MT. Als je de vorige App Store-versie (sing-box VT) gebruikt, moet je de nieuwe app installeren.
 
-Vanwege beperkingen op de toegestane bevoegdheden is SFM niet meer beschikbaar in de App Store voor macOS. Gebruik de [zelfstandige versie](/clients/apple/#downloaden-zelfstandige-macos-versie-download-macos-standalone-version). Profielen en instellingen van de vorige app worden niet overgenomen. Zie [Migratie](/migration/#gegevens-van-de-zelfstandige-macos-client-migreren-migrate-the-macos-standalone-client-data).
+Vanwege beperkingen op de toegestane bevoegdheden is SFM niet meer beschikbaar in de App Store voor macOS. Gebruik de [zelfstandige versie](/clients/apple/#download-macos-standalone-version). Profielen en instellingen van de vorige app worden niet overgenomen. Zie [Migratie](/migration/#migrate-the-macos-standalone-client-data).
 
 **2**:
 
@@ -415,7 +422,7 @@ Het type [`unshare`](/configuration/network-namespace/unshare/) maakt de naamrui
 
 **7**:
 
-De nieuwe [sing-box API-service](/configuration/service/api/) is een gRPC-server waarmee je de actieve sing-box-instantie kunt bewaken en bedienen. De service biedt dezelfde interface die de grafische clients lokaal gebruiken voor de servicestatus, logboeken, outboundgroepen (selectie en URL-tests), de Clash-modus, het volgen van verbindingen en hulpmiddelen zoals netwerkkwaliteitstests, STUN-tests en Tailscale-bewerkingen. Met de optie [`dashboard`](/configuration/service/api/#dashboard) kan de service ook [sing-box-dashboard](/configuration/service/api/#dashboard) downloaden, bijwerken en rechtstreeks via de eigen listener aanbieden.
+De nieuwe [sing-box API-service](/configuration/service/api/) is een gRPC-server waarmee je de actieve sing-box-instantie kunt bewaken en bedienen. De service biedt dezelfde interface die de grafische clients lokaal gebruiken voor de servicestatus, logboeken, outboundgroepen (selectie en URL-tests), de Clash-modus, het volgen van verbindingen en hulpmiddelen zoals netwerkkwaliteitstests, STUN-tests en Tailscale-bewerkingen. Met de optie [`dashboard`](/configuration/service/api/#dashboard) kan de service ook [sing-box-dashboard](https://github.com/SagerNet/sing-box-dashboard) downloaden, bijwerken en rechtstreeks via de eigen listener aanbieden.
 
 Met de grafische clients kun je sing-box-instanties op afstand bedienen als de API-service daar actief is. [sing-box Dashboard](https://github.com/SagerNet/sing-box-dashboard) is een nieuwe webclient voor de API-service die vrijwel dezelfde gebruikservaring biedt als de grafische clients. Er is een openbare instantie beschikbaar op <http://sing-box-dashboard.sagernet.org> (verkorte link dash.sing-box.app).
 
@@ -443,11 +450,11 @@ De velden [`response_rcode`](/configuration/dns/rule/#response_rcode), [`respons
 
 Met `evaluate` kun je aan elk antwoord een `tag` toekennen. Zo kun je meerdere geëvalueerde antwoorden naast elkaar bewaren en er met een tag in een `match_response`-regel een kiezen. Met het nieuwe veld [`race`](/configuration/dns/rule_action/#race) kun je regels die van het antwoord afhangen parallel laten uitvoeren. De eerste regel die overeenkomt, wordt toegepast en de overige query’s worden geannuleerd. Met de optie `speculative` kun je al query’s voor `evaluate` en `route` starten terwijl de parallelle regels nog worden geëvalueerd.
 
-De oude adresfiltervelden (`ip_cidr` en `ip_is_private` zonder `match_response`) in DNS-regels, de optie `strategy` voor DNS-regelacties en het DNS-regelitem `rule_set_ip_cidr_accept_empty` zijn hiermee verouderd. Alle drie worden in sing-box 1.16.0 verwijderd. Zie [Migratie](/migration/#velden-voor-adresfilters-migreren-naar-antwoordmatching-migrate-address-filter-fields-to-response-matching).
+De oude adresfiltervelden (`ip_cidr` en `ip_is_private` zonder `match_response`) in DNS-regels, de optie `strategy` voor DNS-regelacties en het DNS-regelitem `rule_set_ip_cidr_accept_empty` zijn hiermee verouderd. Alle drie worden in sing-box 1.16.0 verwijderd. Zie [Migratie](/migration/#migrate-address-filter-fields-to-response-matching).
 
 **13**:
 
-De velden `ip_version` en `query_type` in DNS-regels en `query_type` in regelsets waarnaar wordt verwezen, gelden nu bij elke evaluatie van DNS-regels. Dit geldt ook voor interne domeinnaamomzettingen zonder specifieke DNS-server (bijvoorbeeld een routeregelactie `resolve` waarvoor `server` niet is ingesteld). Je kunt deze velden niet meer in dezelfde DNS-configuratie combineren met de oude DNS-velden die in **12** als verouderd zijn aangemerkt. Bij het opstarten wordt zo’n configuratie geweigerd. Zie [Migratie](/migration/#gedragswijzigingen-voor-ip_version-en-query_type-in-dns-regels-ip_version-and-query_type-behavior-changes-in-dns-rules).
+De velden `ip_version` en `query_type` in DNS-regels en `query_type` in regelsets waarnaar wordt verwezen, gelden nu bij elke evaluatie van DNS-regels. Dit geldt ook voor interne domeinnaamomzettingen zonder specifieke DNS-server (bijvoorbeeld een routeregelactie `resolve` waarvoor `server` niet is ingesteld). Je kunt deze velden niet meer in dezelfde DNS-configuratie combineren met de oude DNS-velden die in **12** als verouderd zijn aangemerkt. Bij het opstarten wordt zo’n configuratie geweigerd. Zie [Migratie](/migration/#ip_version-and-query_type-behavior-changes-in-dns-rules).
 
 **14**:
 
@@ -457,7 +464,7 @@ De documentatie heeft het toetsen aan een regelset altijd beschreven als een sam
 
 De optimistische DNS-cache geeft een verlopen antwoord uit de cache direct terug en vernieuwt het op de achtergrond. Zo nemen de langste wachttijden bij herhaalde query’s af. Je schakelt de functie in met [`optimistic`](/configuration/dns/#optimistic) in de DNS-opties. Met de nieuwe cachebestandsoptie [`store_dns`](/configuration/experimental/cache-file/#store_dns) blijft de cache ook na een herstart behouden. Bij DNS-regelacties en de routeregelactie `resolve` kun je ook per query het veld [`disable_optimistic_cache`](/configuration/dns/rule_action/#disable_optimistic_cache) instellen.
 
-Hiermee zijn de DNS-optie `independent_cache` en de cachebestandsoptie `store_rdrc` (vervangen door `store_dns`) verouderd. Beide worden in sing-box 1.16.0 verwijderd. Zie [Migratie](/migration/#onafhankelijke-dns-cache-migreren-migrate-independent-dns-cache).
+Hiermee zijn de DNS-optie `independent_cache` en de cachebestandsoptie `store_rdrc` (vervangen door `store_dns`) verouderd. Beide worden in sing-box 1.16.0 verwijderd. Zie [Migratie](/migration/#migrate-independent-dns-cache).
 
 **16**:
 
@@ -503,7 +510,7 @@ Hiermee zijn de velden `recv_window_conn`, `recv_window`, `recv_window_client`, 
 
 **24**:
 
-De inline ACME-opties in TLS zijn verouderd. Ze zijn vervangen door het systeem van [certificaatproviders](/configuration/shared/certificate-provider/), waarnaar je verwijst via het nieuwe TLS-veld [`certificate_provider`](/configuration/shared/tls/#certificate_provider). De [ACME](/configuration/shared/certificate-provider/acme/)-provider heeft nu de opties `account_key`, `key_type`, `profile` (ook voor IP-adrescertificaten) en `http_client`. Providers voor de [DNS-01-challenge](/configuration/shared/dns01_challenge/) hebben nu de opties `ttl`, `propagation_delay`, `propagation_timeout`, `resolvers` en `override_domain`. Zie [Migratie](/migration/#inline-acme-migreren-naar-certificaatprovider-migrate-inline-acme-to-certificate-provider).
+De inline ACME-opties in TLS zijn verouderd. Ze zijn vervangen door het systeem van [certificaatproviders](/configuration/shared/certificate-provider/), waarnaar je verwijst via het nieuwe TLS-veld [`certificate_provider`](/configuration/shared/tls/#certificate_provider). De [ACME](/configuration/shared/certificate-provider/acme/)-provider heeft nu de opties `account_key`, `key_type`, `profile` (ook voor IP-adrescertificaten) en `http_client`. Providers voor de [DNS-01-challenge](/configuration/shared/dns01_challenge/) hebben nu de opties `ttl`, `propagation_delay`, `propagation_timeout`, `resolvers` en `override_domain`. Zie [Migratie](/migration/#migrate-inline-acme-to-certificate-provider).
 
 **25**:
 
@@ -572,7 +579,7 @@ Vanwege onderhoudsproblemen heb je voor het compileren van sing-box 1.14.0 ten m
 
 **1**:
 
-De zelfstandige macOS-client neemt profielen en instellingen niet over. Zie [Migratie](/migration/#gegevens-van-de-zelfstandige-macos-client-migreren-migrate-the-macos-standalone-client-data).
+De zelfstandige macOS-client neemt profielen en instellingen niet over. Zie [Migratie](/migration/#migrate-the-macos-standalone-client-data).
 
 #### 1.14.0-rc.1
 
@@ -912,7 +919,7 @@ Naast het bestaande `salamander` is `gecko` toegevoegd als nieuw obfuscatietype 
 
 **1**:
 
-Het veld `control_http_client` dat in `1.14.0-alpha.13` aan [Tailscale](/configuration/endpoint/tailscale/)-endpoints is toegevoegd, is verwijderd. De [verbindingsvelden](/configuration/endpoint/tailscale/#verbindingsvelden-dial-fields) gelden niet meer als verouderd.
+Het veld `control_http_client` dat in `1.14.0-alpha.13` aan [Tailscale](/configuration/endpoint/tailscale/)-endpoints is toegevoegd, is verwijderd. De [verbindingsvelden](/configuration/endpoint/tailscale/#dial-fields) gelden niet meer als verouderd.
 
 #### 1.13.12
 
@@ -1071,7 +1078,7 @@ De velden [`spoof`](/configuration/shared/tls/#spoof) en [`spoof_method`](/confi
 
 De optimistische DNS-cache geeft een verlopen antwoord uit de cache direct terug en vernieuwt het op de achtergrond. Zo nemen de langste wachttijden bij herhaalde query’s af. Je schakelt de functie in met [`optimistic`](/configuration/dns/#optimistic) in de DNS-opties. Met de nieuwe cachebestandsoptie [`store_dns`](/configuration/experimental/cache-file/#store_dns) blijft de cache ook na een herstart behouden. Bij DNS-regelacties en de routeregelactie `resolve` kun je ook per query het veld [`disable_optimistic_cache`](/configuration/dns/rule_action/#disable_optimistic_cache) instellen.
 
-Hiermee zijn de DNS-optie `independent_cache` en de cachebestandsoptie `store_rdrc` (vervangen door `store_dns`) verouderd. Beide worden in sing-box 1.16.0 verwijderd. Zie [Migratie](/migration/#onafhankelijke-dns-cache-migreren-migrate-independent-dns-cache).
+Hiermee zijn de DNS-optie `independent_cache` en de cachebestandsoptie `store_rdrc` (vervangen door `store_dns`) verouderd. Beide worden in sing-box 1.16.0 verwijderd. Zie [Migratie](/migration/#migrate-independent-dns-cache).
 
 #### 1.14.0-alpha.10
 
@@ -1085,11 +1092,11 @@ Hiermee zijn de DNS-optie `independent_cache` en de cachebestandsoptie `store_rd
 
 De velden [`response_rcode`](/configuration/dns/rule/#response_rcode), [`response_answer`](/configuration/dns/rule/#response_answer), [`response_ns`](/configuration/dns/rule/#response_ns) en [`response_extra`](/configuration/dns/rule/#response_extra) toetsen het geëvalueerde DNS-antwoord aan de opgegeven criteria. Je schakelt ze in met het nieuwe veld [`match_response`](/configuration/dns/rule/#match_response). Een voorafgaande DNS-regelactie [`evaluate`](/configuration/dns/rule_action/#evaluate) vult de velden in. Een actie [`respond`](/configuration/dns/rule_action/#respond) kan het geëvalueerde antwoord ook rechtstreeks teruggeven.
 
-De oude adresfiltervelden (`ip_cidr` en `ip_is_private` zonder `match_response`) in DNS-regels, de optie `strategy` voor DNS-regelacties en het DNS-regelitem `rule_set_ip_cidr_accept_empty` zijn hiermee verouderd. Alle drie worden in sing-box 1.16.0 verwijderd. Zie [Migratie](/migration/#velden-voor-adresfilters-migreren-naar-antwoordmatching-migrate-address-filter-fields-to-response-matching).
+De oude adresfiltervelden (`ip_cidr` en `ip_is_private` zonder `match_response`) in DNS-regels, de optie `strategy` voor DNS-regelacties en het DNS-regelitem `rule_set_ip_cidr_accept_empty` zijn hiermee verouderd. Alle drie worden in sing-box 1.16.0 verwijderd. Zie [Migratie](/migration/#migrate-address-filter-fields-to-response-matching).
 
 **2**:
 
-De velden `ip_version` en `query_type` in DNS-regels en `query_type` in regelsets waarnaar wordt verwezen, gelden nu bij elke evaluatie van DNS-regels. Dit geldt ook voor interne domeinnaamomzettingen zonder specifieke DNS-server (bijvoorbeeld een routeregelactie `resolve` waarvoor `server` niet is ingesteld). Je kunt deze velden niet meer in dezelfde DNS-configuratie combineren met de oude DNS-velden die in **1** als verouderd zijn aangemerkt. Bij het opstarten wordt zo’n configuratie geweigerd. Zie [Migratie](/migration/#gedragswijzigingen-voor-ip_version-en-query_type-in-dns-regels-ip_version-and-query_type-behavior-changes-in-dns-rules).
+De velden `ip_version` en `query_type` in DNS-regels en `query_type` in regelsets waarnaar wordt verwezen, gelden nu bij elke evaluatie van DNS-regels. Dit geldt ook voor interne domeinnaamomzettingen zonder specifieke DNS-server (bijvoorbeeld een routeregelactie `resolve` waarvoor `server` niet is ingesteld). Je kunt deze velden niet meer in dezelfde DNS-configuratie combineren met de oude DNS-velden die in **1** als verouderd zijn aangemerkt. Bij het opstarten wordt zo’n configuratie geweigerd. Zie [Migratie](/migration/#ip_version-and-query_type-behavior-changes-in-dns-rules).
 
 **3**:
 
@@ -1137,7 +1144,7 @@ Zie [Hysteria2-inbound](/configuration/inbound/hysteria2/#bbr_profile) en [Hyste
 
 **1**:
 
-Zie [Certificaatprovider](/configuration/shared/certificate-provider/) en [Migratie](/migration/#inline-acme-migreren-naar-certificaatprovider-migrate-inline-acme-to-certificate-provider).
+Zie [Certificaatprovider](/configuration/shared/certificate-provider/) en [Migratie](/migration/#migrate-inline-acme-to-certificate-provider).
 
 **2**:
 
@@ -1801,7 +1808,7 @@ De DNS-servers zijn herzien voor betere prestaties en schaalbaarheid.
 
 Zie [DNS-server](/configuration/dns/server/).
 
-Zie [Migreren naar nieuwe indelingen voor DNS-servers](/migration/#migreren-naar-nieuwe-indelingen-voor-dns-servers-migrate-to-new-dns-server-formats) voor de migratie.
+Zie [Migreren naar nieuwe indelingen voor DNS-servers](/migration/#migrate-to-new-dns-server-formats) voor de migratie.
 
 De ondersteuning voor de oude indelingen vervalt in sing-box 1.14.0.
 
@@ -1811,7 +1818,7 @@ De oude DNS-regels met `outbound` zijn verouderd. Je kunt ze vervangen door de n
 
 Zie [Verbindingsvelden](/configuration/shared/dial/#domain_resolver) en [Route](/configuration/route/#default_domain_resolver).
 
-Zie [Outbound-DNS-regelitems migreren naar domeinresolver](/migration/#outbound-dns-regelitems-migreren-naar-domeinresolver-migrate-outbound-dns-rule-items-to-domain-resolver) voor de migratie.
+Zie [Outbound-DNS-regelitems migreren naar domeinresolver](/migration/#migrate-outbound-dns-rule-items-to-domain-resolver) voor de migratie.
 
 **3**:
 
@@ -2245,7 +2252,7 @@ De DNS-servers zijn herzien voor betere prestaties en schaalbaarheid.
 
 Zie [DNS-server](/configuration/dns/server/).
 
-Zie [Migreren naar nieuwe indelingen voor DNS-servers](/migration/#migreren-naar-nieuwe-indelingen-voor-dns-servers-migrate-to-new-dns-server-formats) voor de migratie.
+Zie [Migreren naar nieuwe indelingen voor DNS-servers](/migration/#migrate-to-new-dns-server-formats) voor de migratie.
 
 De ondersteuning voor de oude indelingen vervalt in sing-box 1.14.0.
 
@@ -2255,7 +2262,7 @@ De oude DNS-regels met `outbound` zijn verouderd. Je kunt ze vervangen door de n
 
 Zie [Verbindingsvelden](/configuration/shared/dial/#domain_resolver) en [Route](/configuration/route/#default_domain_resolver).
 
-Zie [Outbound-DNS-regelitems migreren naar domeinresolver](/migration/#outbound-dns-regelitems-migreren-naar-domeinresolver-migrate-outbound-dns-rule-items-to-domain-resolver) voor de migratie.
+Zie [Outbound-DNS-regelitems migreren naar domeinresolver](/migration/#migrate-outbound-dns-rule-items-to-domain-resolver) voor de migratie.
 
 **3**:
 
@@ -2303,7 +2310,7 @@ De nieuwe regelacties vervangen de oude inboundvelden en speciale outboundvelden
 
 Zie [Regel](/configuration/route/rule/), [Regelactie](/configuration/route/rule_action/), [DNS-regel](/configuration/dns/rule/) en [DNS-regelactie](/configuration/dns/rule_action/).
 
-Zie voor de migratie [Verouderde speciale outbounds migreren naar regelacties](/migration/#verouderde-speciale-outbounds-migreren-naar-regelacties-migrate-legacy-special-outbounds-to-rule-actions), [Verouderde inboundvelden migreren naar regelacties](/migration/#verouderde-inboundvelden-migreren-naar-regelacties-migrate-legacy-inbound-fields-to-rule-actions) en [Verouderde DNS-routeopties migreren naar regelacties](https://github.com/SagerNet/sing-box/blob/05ea0ca00effea4a8e58acdc6c239e153218acfe/docs/migration.md#migrate-legacy-dns-route-options-to-rule-actions).
+Zie voor de migratie [Verouderde speciale outbounds migreren naar regelacties](/migration/#migrate-legacy-special-outbounds-to-rule-actions), [Verouderde inboundvelden migreren naar regelacties](/migration/#migrate-legacy-inbound-fields-to-rule-actions) en [Verouderde DNS-routeopties migreren naar regelacties](https://github.com/SagerNet/sing-box/blob/05ea0ca00effea4a8e58acdc6c239e153218acfe/docs/migration.md#migrate-legacy-dns-route-options-to-rule-actions).
 
 **2**:
 
@@ -2343,19 +2350,19 @@ Zie [DNS](/configuration/dns/#cache_capacity).
 
 **8**:
 
-Zie [Regelactie](/configuration/route/rule_action/#override_address) en [Velden voor het overschrijven van de bestemming migreren naar routeopties](/migration/#velden-voor-bestemmingsoverschrijving-migreren-naar-routeopties-migrate-destination-override-fields-to-route-options).
+Zie [Regelactie](/configuration/route/rule_action/#override_address) en [Velden voor het overschrijven van de bestemming migreren naar routeopties](/migration/#migrate-destination-override-fields-to-route-options).
 
 **9**:
 
 Het nieuwe WireGuard-endpoint combineert de functies van een inbound en een outbound. De oude outbound wordt in sing-box 1.13.0 verwijderd.
 
-Zie [Endpoint](/configuration/endpoint/), [WireGuard-endpoint](/configuration/endpoint/wireguard/) en [WireGuard-outboundvelden migreren naar routeopties](/migration/#wireguard-outbound-migreren-naar-endpoint-migrate-wireguard-outbound-to-endpoint).
+Zie [Endpoint](/configuration/endpoint/), [WireGuard-endpoint](/configuration/endpoint/wireguard/) en [WireGuard-outboundvelden migreren naar routeopties](/migration/#migrate-wireguard-outbound-to-endpoint).
 
 **10**:
 
 Voor de WireGuard-outbound en het WireGuard-endpoint wordt GSO automatisch ingeschakeld als het beschikbaar is. Zie [WireGuard-outbound](/configuration/outbound/wireguard/#gso).
 
-Voor TUN is GSO verwijderd. Zie [Verouderde functies](/deprecated/#gso-optie-in-tun-gso-option-in-tun).
+Voor TUN is GSO verwijderd. Zie [Verouderde functies](/deprecated/#gso-option-in-tun).
 
 **11**:
 
@@ -2447,7 +2454,7 @@ Zie [Regelactie](/configuration/route/rule_action/#udp_timeout).
 
 Voor de WireGuard-outbound en het WireGuard-endpoint wordt GSO automatisch ingeschakeld als het beschikbaar is. Zie [WireGuard-outbound](/configuration/outbound/wireguard/#gso).
 
-Voor TUN is GSO verwijderd. Zie [Verouderde functies](/deprecated/#gso-optie-in-tun-gso-option-in-tun).
+Voor TUN is GSO verwijderd. Zie [Verouderde functies](/deprecated/#gso-option-in-tun).
 
 #### 1.11.0-alpha.19
 
@@ -2458,7 +2465,7 @@ Voor TUN is GSO verwijderd. Zie [Verouderde functies](/deprecated/#gso-optie-in-
 
 Het nieuwe WireGuard-endpoint combineert de functies van een inbound en een outbound. De oude outbound wordt in sing-box 1.13.0 verwijderd.
 
-Zie [Endpoint](/configuration/endpoint/), [WireGuard-endpoint](/configuration/endpoint/wireguard/) en [WireGuard-outboundvelden migreren naar routeopties](/migration/#wireguard-outbound-migreren-naar-endpoint-migrate-wireguard-outbound-to-endpoint).
+Zie [Endpoint](/configuration/endpoint/), [WireGuard-endpoint](/configuration/endpoint/wireguard/) en [WireGuard-outboundvelden migreren naar routeopties](/migration/#migrate-wireguard-outbound-to-endpoint).
 
 ### 1.10.2
 
@@ -2482,7 +2489,7 @@ Zie [DNS](/configuration/dns/#cache_capacity).
 
 **2**:
 
-Zie [Regelactie](/configuration/route/rule_action/#override_address) en [Velden voor het overschrijven van de bestemming migreren naar routeopties](/migration/#velden-voor-bestemmingsoverschrijving-migreren-naar-routeopties-migrate-destination-override-fields-to-route-options).
+Zie [Regelactie](/configuration/route/rule_action/#override_address) en [Velden voor het overschrijven van de bestemming migreren naar routeopties](/migration/#migrate-destination-override-fields-to-route-options).
 
 #### 1.11.0-alpha.15
 
@@ -2549,7 +2556,7 @@ De nieuwe regelacties vervangen de oude inboundvelden en speciale outboundvelden
 
 Zie [Regel](/configuration/route/rule/), [Regelactie](/configuration/route/rule_action/), [DNS-regel](/configuration/dns/rule/) en [DNS-regelactie](/configuration/dns/rule_action/).
 
-Zie voor de migratie [Verouderde speciale outbounds migreren naar regelacties](/migration/#verouderde-speciale-outbounds-migreren-naar-regelacties-migrate-legacy-special-outbounds-to-rule-actions), [Verouderde inboundvelden migreren naar regelacties](/migration/#verouderde-inboundvelden-migreren-naar-regelacties-migrate-legacy-inbound-fields-to-rule-actions) en [Verouderde DNS-routeopties migreren naar regelacties](https://github.com/SagerNet/sing-box/blob/05ea0ca00effea4a8e58acdc6c239e153218acfe/docs/migration.md#migrate-legacy-dns-route-options-to-rule-actions).
+Zie voor de migratie [Verouderde speciale outbounds migreren naar regelacties](/migration/#migrate-legacy-special-outbounds-to-rule-actions), [Verouderde inboundvelden migreren naar regelacties](/migration/#migrate-legacy-inbound-fields-to-rule-actions) en [Verouderde DNS-routeopties migreren naar regelacties](https://github.com/SagerNet/sing-box/blob/05ea0ca00effea4a8e58acdc6c239e153218acfe/docs/migration.md#migrate-legacy-dns-route-options-to-rule-actions).
 
 **2**:
 
@@ -2619,7 +2626,7 @@ Zie [AdGuard DNS Filter](/configuration/rule-set/adguard/).
 
 **3**:
 
-Zie [Migratie](/migration/#tun-adresvelden-zijn-samengevoegd-tun-address-fields-are-merged).
+Zie [Migratie](/migration/#tun-address-fields-are-merged).
 
 **4**:
 
@@ -2701,7 +2708,7 @@ _De zelfstandige macOS-versies van sing-box (>=1.9.5/<1.10.0-beta.11) starten ni
 
 **1**:
 
-Zie [Migratie](/migration/#updates-van-de-bundle-identifier-in-clients-voor-apple-platforms-bundle-identifier-updates-in-apple-platform-clients).
+Zie [Migratie](/migration/#bundle-identifier-updates-in-apple-platform-clients).
 
 We werken er nog aan om alle sing-box-apps weer in de App Store te krijgen. We verwachten dit binnen een week af te ronden. SFI is al beschikbaar in de App Store en de overige apps via TestFlight.
 
@@ -2853,7 +2860,7 @@ Zie [iproute2_table_index](/configuration/inbound/tun/#iproute2_table_index), [i
 
 **1**:
 
-Zie [Migratie](/migration/#tun-adresvelden-zijn-samengevoegd-tun-address-fields-are-merged).
+Zie [Migratie](/migration/#tun-address-fields-are-merged).
 
 **2**:
 
@@ -2974,29 +2981,29 @@ Belangrijke wijzigingen sinds 1.8
 
 **1**:
 
-Zie [Migratie](/migration/#gedragsupdate-voor-domain_suffix-domain_suffix-behavior-update).
+Zie [Migratie](/migration/#domain_suffix-behavior-update).
 
 **2**:
 
-Zie [Migratie](/migration/#indelingsupdate-voor-process_path-in-windows-process_path-format-update-on-windows).
+Zie [Migratie](/migration/#process_path-format-update-on-windows).
 
 **3**:
 
 Met de nieuwe DNS-functie kun je via **DNS-lekken** nauwkeuriger bepalen voor welke Chinese websites je de proxy overslaat. Gebruik bij deze methode geen onversleutelde lokale DNS.
 
-Zie [Oude adresfiltervelden](/configuration/dns/rule#verouderde-velden-voor-adresfilters-legacy-address-filter-fields).
+Zie [Oude adresfiltervelden](/configuration/dns/rule#legacy-address-filter-fields).
 
-[Clientvoorbeeld](/manual/proxy/client#verkeersomleiding-voor-chinese-gebruikers-traffic-bypass-usage-for-chinese-users) bijgewerkt.
+[Clientvoorbeeld](/manual/proxy/client#traffic-bypass-usage-for-chinese-users) bijgewerkt.
 
 **4**:
 
 Zie [DNS](/configuration/dns), [DNS-server](/configuration/dns/server) en [DNS-regels](/configuration/dns/rule).
 
-Dankzij deze functie lekken er in de situatie uit `alpha.1` geen DNS-verzoeken meer. Daarom is het [clientvoorbeeld](/manual/proxy/client#verkeersomleiding-voor-chinese-gebruikers-traffic-bypass-usage-for-chinese-users) bijgewerkt.
+Dankzij deze functie lekken er in de situatie uit `alpha.1` geen DNS-verzoeken meer. Daarom is het [clientvoorbeeld](/manual/proxy/client#traffic-bypass-usage-for-chinese-users) bijgewerkt.
 
 **5**:
 
-Met de nieuwe functie kun je de resultaten van controles met de [oude adresfiltervelden](/configuration/dns/rule/#verouderde-velden-voor-adresfilters-legacy-address-filter-fields) in de cache bewaren totdat ze verlopen.
+Met de nieuwe functie kun je de resultaten van controles met de [oude adresfiltervelden](/configuration/dns/rule/#legacy-address-filter-fields) in de cache bewaren totdat ze verlopen.
 
 **6**:
 
@@ -3173,7 +3180,7 @@ Zie de [TUN](/configuration/inbound/tun)-inbound.
 
 **1**:
 
-Met de nieuwe functie kun je de resultaten van controles met de [oude adresfiltervelden](/configuration/dns/rule/#verouderde-velden-voor-adresfilters-legacy-address-filter-fields) in de cache bewaren totdat ze verlopen.
+Met de nieuwe functie kun je de resultaten van controles met de [oude adresfiltervelden](/configuration/dns/rule/#legacy-address-filter-fields) in de cache bewaren totdat ze verlopen.
 
 #### 1.9.0-alpha.7
 
@@ -3198,7 +3205,7 @@ Met de nieuwe functie kun je de resultaten van controles met de [oude adresfilte
 
 Zie [DNS](/configuration/dns), [DNS-server](/configuration/dns/server) en [DNS-regels](/configuration/dns/rule).
 
-Dankzij deze functie lekken er in de situatie uit `alpha.1` geen DNS-verzoeken meer. Daarom is het [clientvoorbeeld](/manual/proxy/client#verkeersomleiding-voor-chinese-gebruikers-traffic-bypass-usage-for-chinese-users) bijgewerkt.
+Dankzij deze functie lekken er in de situatie uit `alpha.1` geen DNS-verzoeken meer. Daarom is het [clientvoorbeeld](/manual/proxy/client#traffic-bypass-usage-for-chinese-users) bijgewerkt.
 
 #### 1.9.0-alpha.1
 
@@ -3208,19 +3215,19 @@ Dankzij deze functie lekken er in de situatie uit `alpha.1` geen DNS-verzoeken m
 
 **1**:
 
-Zie [Migratie](/migration/#gedragsupdate-voor-domain_suffix-domain_suffix-behavior-update).
+Zie [Migratie](/migration/#domain_suffix-behavior-update).
 
 **2**:
 
-Zie [Migratie](/migration/#indelingsupdate-voor-process_path-in-windows-process_path-format-update-on-windows).
+Zie [Migratie](/migration/#process_path-format-update-on-windows).
 
 **3**:
 
 Met de nieuwe DNS-functie kun je via **DNS-lekken** nauwkeuriger bepalen voor welke Chinese websites je de proxy overslaat. Gebruik bij deze methode geen onversleutelde lokale DNS.
 
-Zie [Oude adresfiltervelden](/configuration/dns/rule#verouderde-velden-voor-adresfilters-legacy-address-filter-fields).
+Zie [Oude adresfiltervelden](/configuration/dns/rule#legacy-address-filter-fields).
 
-[Clientvoorbeeld](/manual/proxy/client#verkeersomleiding-voor-chinese-gebruikers-traffic-bypass-usage-for-chinese-users) bijgewerkt.
+[Clientvoorbeeld](/manual/proxy/client#traffic-bypass-usage-for-chinese-users) bijgewerkt.
 
 #### 1.8.5
 
@@ -3260,7 +3267,7 @@ Belangrijke wijzigingen sinds 1.7
 
 **1**:
 
-Zie [Cachebestand](/configuration/experimental/cache-file/) en [Migratie](/migration/#cachebestand-migreren-van-clash-api-naar-onafhankelijke-opties-migrate-cache-file-from-clash-api-to-independent-options).
+Zie [Cachebestand](/configuration/experimental/cache-file/) en [Migratie](/migration/#migrate-cache-file-from-clash-api-to-independent-options).
 
 **2**:
 
@@ -3268,7 +3275,7 @@ Een regelset is een zelfstandige verzameling regels die je voor betere prestatie
 
 Zie [Route#rule_set](/configuration/route/#rule_set), [Routeregel](/configuration/route/rule/), [DNS-regel](/configuration/dns/rule/), [Regelset](/configuration/rule-set/), [Bronindeling](/configuration/rule-set/source-format/) en [Headless-regel](/configuration/rule-set/headless-rule/).
 
-Zie [GeoIP migreren naar regelsets](/migration/#geoip-migreren-naar-regelsets-migrate-geoip-to-rule-sets) en [Geosite migreren naar regelsets](/migration/#geosite-migreren-naar-regelsets-migrate-geosite-to-rule-sets) voor de migratie van GEO-gegevens.
+Zie [GeoIP migreren naar regelsets](/migration/#migrate-geoip-to-rule-sets) en [Geosite migreren naar regelsets](/migration/#migrate-geosite-to-rule-sets) voor de migratie van GEO-gegevens.
 
 **3**:
 
@@ -3280,7 +3287,7 @@ In routeregels, DNS-regels en de nieuwe headless-regels kun je logische regels n
 
 **5**:
 
-GeoIP heeft nooit een land met de naam `private` gehad. V2Ray implementeerde dit intern. Omdat GeoIP is verouderd, hebben we hier een zelfstandige regel van gemaakt. Zie [Migratie](/migration/#geoip-migreren-naar-regelsets-migrate-geoip-to-rule-sets).
+GeoIP heeft nooit een land met de naam `private` gehad. V2Ray implementeerde dit intern. Omdat GeoIP is verouderd, hebben we hier een zelfstandige regel van gemaakt. Zie [Migratie](/migration/#migrate-geoip-to-rule-sets).
 
 **6**:
 
@@ -3469,7 +3476,7 @@ De regels in het regelitem `rule_set` kun je nu beschouwen als logisch samengevo
 
 **1**:
 
-GeoIP heeft nooit een land met de naam `private` gehad. V2Ray implementeerde dit intern. Omdat GeoIP is verouderd, hebben we hier een zelfstandige regel van gemaakt. Zie [Migratie](/migration/#geoip-migreren-naar-regelsets-migrate-geoip-to-rule-sets).
+GeoIP heeft nooit een land met de naam `private` gehad. V2Ray implementeerde dit intern. Omdat GeoIP is verouderd, hebben we hier een zelfstandige regel van gemaakt. Zie [Migratie](/migration/#migrate-geoip-to-rule-sets).
 
 #### 1.8.0-alpha.1
 
@@ -3480,7 +3487,7 @@ GeoIP heeft nooit een land met de naam `private` gehad. V2Ray implementeerde dit
 
 **1**:
 
-Zie [Cachebestand](/configuration/experimental/cache-file/) en [Migratie](/migration/#cachebestand-migreren-van-clash-api-naar-onafhankelijke-opties-migrate-cache-file-from-clash-api-to-independent-options).
+Zie [Cachebestand](/configuration/experimental/cache-file/) en [Migratie](/migration/#migrate-cache-file-from-clash-api-to-independent-options).
 
 **2**:
 
@@ -3488,7 +3495,7 @@ Een regelset is een zelfstandige verzameling regels die je voor betere prestatie
 
 Zie [Route#rule_set](/configuration/route/#rule_set), [Routeregel](/configuration/route/rule/), [DNS-regel](/configuration/dns/rule/), [Regelset](/configuration/rule-set/), [Bronindeling](/configuration/rule-set/source-format/) en [Headless-regel](/configuration/rule-set/headless-rule/).
 
-Zie [GeoIP migreren naar regelsets](/migration/#geoip-migreren-naar-regelsets-migrate-geoip-to-rule-sets) en [Geosite migreren naar regelsets](/migration/#geosite-migreren-naar-regelsets-migrate-geosite-to-rule-sets) voor de migratie van GEO-gegevens.
+Zie [GeoIP migreren naar regelsets](/migration/#migrate-geoip-to-rule-sets) en [Geosite migreren naar regelsets](/migration/#migrate-geosite-to-rule-sets) voor de migratie van GEO-gegevens.
 
 **3**:
 
@@ -3856,7 +3863,7 @@ Deze instelling geldt alleen voor inkomende verbindingen. Interne verbindingen w
 
 **5**:
 
-Alleen `Alibaba Cloud DNS` en `Cloudflare` worden ondersteund. Zie [ACME-velden](/configuration/shared/tls#acme-velden-acme-fields) en [Velden voor de DNS01-challenge](/configuration/shared/dns01_challenge/).
+Alleen `Alibaba Cloud DNS` en `Cloudflare` worden ondersteund. Zie [ACME-velden](/configuration/shared/tls#acme-fields) en [Velden voor de DNS01-challenge](/configuration/shared/dns01_challenge/).
 
 **6**:
 
@@ -3924,7 +3931,7 @@ Global Flags:
 
 **1**:
 
-Alleen `Alibaba Cloud DNS` en `Cloudflare` worden ondersteund. Zie [ACME-velden](/configuration/shared/tls#acme-velden-acme-fields) en [Velden voor de DNS01-challenge](/configuration/shared/dns01_challenge/).
+Alleen `Alibaba Cloud DNS` en `Cloudflare` worden ondersteund. Zie [ACME-velden](/configuration/shared/tls#acme-fields) en [Velden voor de DNS01-challenge](/configuration/shared/dns01_challenge/).
 
 #### 1.5.0-beta.10
 
@@ -4716,7 +4723,7 @@ Je kunt nu via de Clash API van modus wisselen. Ook `store-selected` wordt nu on
 
 *2*:
 
-ECH (Encrypted Client Hello) is een TLS-extensie waarmee een client het eerste gedeelte van het ClientHello-bericht kan versleutelen. Zie [TLS#ECH](/configuration/shared/tls/#ech-velden-ech-fields).
+ECH (Encrypted Client Hello) is een TLS-extensie waarmee een client het eerste gedeelte van het ClientHello-bericht kan versleutelen. Zie [TLS#ECH](/configuration/shared/tls/#ech-fields).
 
 uTLS is een afsplitsing van 'crypto/tls' die herkenning via de vingerafdruk van ClientHello tegengaat. Zie [TLS#uTLS](/configuration/shared/tls#utls).
 

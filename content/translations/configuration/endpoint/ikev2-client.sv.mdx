@@ -6,7 +6,7 @@ title: IKEv2-klient
 
 Slutpunkten `ikev2-client` är en IKEv2/IPsec-klient ([RFC 7296](https://datatracker.ietf.org/doc/html/rfc7296)).
 
-## Struktur [#structure]
+### Struktur [#structure]
 
 ```json
 {
@@ -56,45 +56,51 @@ Slutpunkten `ikev2-client` är en IKEv2/IPsec-klient ([RFC 7296](https://datatra
 }
 ```
 
-## Fält [#fields]
+### Fält [#fields]
 
-### server
+#### server
 
 **Obligatoriskt**
 
 Serveradressen.
 
-### server_port
+#### server_port
 
-Startport för den valda transporten. Standardvärdet är `500` för `udp` och `4500` för `udp_encapsulation` och `tcp`.
+Serverporten.
 
-### transport
+`500` används som standard, eller `4500` om `transport` är `udp_encapsulation` eller `tcp`.
+
+#### transport
 
 | Värde | Beteende |
 |---------------------|----------|
-| `udp` | Starta på `server_port` och byt sedan till `nat_traversal_port` ([RFC 3948](https://datatracker.ietf.org/doc/html/rfc3948)). |
+| `udp` | Starta på `server_port` och byt sedan till `nat_traversal_port`. |
 | `udp_encapsulation` | Använd UDP-inkapsling på `server_port` från första meddelandet. |
-| `tcp` | Använd TCP-inkapsling på `server_port` ([RFC 9329](https://datatracker.ietf.org/doc/html/rfc9329)). |
+| `tcp` | Använd TCP-inkapsling på `server_port`. |
 
-Standardvärdet är `udp`.
+`udp` används som standard.
 
-### nat_traversal_port
+#### nat_traversal_port
 
-UDP-port för NAT-traversering. Endast tillgängligt med `udp`. Standardvärdet är `4500`.
+UDP-port för NAT-traversering.
 
-Om den anges till samma port som `server_port` startar UDP-inkapslingen med det första meddelandet.
+Endast tillgängligt när `transport` är `udp`.
 
-### tcp_fallback
+`4500` används som standard.
+
+#### tcp_fallback
 
 Försök igen över TCP om transporten `udp` eller `udp_encapsulation` misslyckas när anslutningen upprättas.
 
 Inaktiverat som standard.
 
-### tcp_fallback_port
+#### tcp_fallback_port
 
-TCP-port som används när `tcp_fallback` är aktiverat. Standardvärdet är `4500`.
+TCP-port som används när `tcp_fallback` är aktiverat.
 
-### local_id
+`4500` används som standard.
+
+#### local_id
 
 Klientens IKE-identitet.
 
@@ -109,11 +115,9 @@ Klientens IKE-identitet.
 
 Ett unikt namn skrivs i samma ordning som certifikatets subjekt, så som det skrivs ut av `openssl x509 -subject`, till exempel `dn:C=US, O=Example, CN=client`.
 
-Standardvärdet är certifikatets identitet vid certifikatautentisering, EAP-identiteten för EAP-TLS, `username` för EAP-MSCHAPv2 och ett slumpmässigt nyckel-ID för en i förväg delad nyckel.
+Som standard väljs en identitet automatiskt.
 
-Vid autentisering med certifikat måste den matcha certifikatet.
-
-### remote_id
+#### remote_id
 
 Serverns IKE-identitet, i samma format som `local_id`.
 
@@ -121,7 +125,7 @@ Om den anges måste servern autentisera sig med denna identitet.
 
 Som standard måste servercertifikatet vara giltigt för `server`.
 
-### certificate
+#### certificate
 
 Betrodda CA-certifikat som en radmatris för att verifiera servercertifikatet, i PEM-format.
 
@@ -129,11 +133,11 @@ Om fältet är tomt används de betrodda CA-certifikat som konfigurerats i [Cert
 
 Servercertifikatet verifieras inte vid användning av en i förväg delad nyckel.
 
-### certificate_path
+#### certificate_path
 
 Sökvägen till betrodda CA-certifikat för att verifiera servercertifikatet, i PEM-format.
 
-### pre_shared_key
+#### pre_shared_key
 
 Autentisera med en i förväg delad nyckel.
 
@@ -141,142 +145,143 @@ Servern autentiseras med samma nyckel.
 
 Exakt ett av `pre_shared_key`, `username`, `client_certificate` eller `client_certificate_path` samt `eap_tls` måste anges.
 
-### username
+#### username
 
 Användarnamn för EAP-MSCHAPv2.
 
-### password
+#### password
 
 Lösenord för EAP-MSCHAPv2.
 
-### client_certificate
+#### client_certificate
 
 Klientcertifikatkedjan som en radmatris för IKEv2-certifikatautentisering, i PEM-format.
 
-### client_certificate_path
+#### client_certificate_path
 
 Sökvägen till klientcertifikatkedjan för IKEv2-certifikatautentisering, i PEM-format.
 
-### client_key
+#### client_key
 
 Klientens privata nyckel som en radmatris för IKEv2-certifikatautentisering, i PEM-format.
 
-### client_key_path
+#### client_key_path
 
 Sökvägen till klientens privata nyckel för IKEv2-certifikatautentisering, i PEM-format.
 
-### eap_tls
+#### eap_tls
 
 Autentisera med EAP-TLS.
 
 Ange antingen `client_certificate` eller `client_certificate_path` och antingen `client_key` eller `client_key_path` i `eap_tls`.
 
-#### identity
+#### eap_tls.identity
 
 EAP-identitet.
 
 Klientcertifikatets identitet används som standard.
 
-#### server_name
+#### eap_tls.server_name
 
 Servernamn för att verifiera det inre TLS-servercertifikatet.
 
 `remote_id`, eller `server`, används som standard.
 
-#### certificate
+#### eap_tls.certificate
 
 Betrodda CA-certifikat som en radmatris för att verifiera det inre TLS-servercertifikatet, i PEM-format.
 
 De yttre betrodda CA-certifikaten används som standard.
 
-#### certificate_path
+#### eap_tls.certificate_path
 
 Sökvägen till betrodda CA-certifikat för att verifiera det inre TLS-servercertifikatet, i PEM-format.
 
-#### client_certificate
+#### eap_tls.client_certificate
 
 Klientcertifikatkedjan som en radmatris i PEM-format.
 
-#### client_certificate_path
+#### eap_tls.client_certificate_path
 
 Sökvägen till klientcertifikatkedjan i PEM-format.
 
-#### client_key
+#### eap_tls.client_key
 
 Klientens privata nyckel som en radmatris i PEM-format.
 
-#### client_key_path
+#### eap_tls.client_key_path
 
 Sökvägen till klientens privata nyckel i PEM-format.
 
-### ike_proposals
+#### ike_proposals
 
 IKE SA-förslag i strongSwan-format.
 
 För äldre motparter stöder IKE- och ESP-förslag `sha1` och `modp1024`. IKE-förslag stöder även `prfsha1`. Dessa algoritmer är inaktiverade som standard.
 
-Kan inte kombineras med `post_quantum`.
+I konflikt med `post_quantum`.
 
-### esp_proposals
+#### esp_proposals
 
 ESP-förslag (Child SA) i strongSwan-format. Nyckelutbytesmetoderna i dessa förslag tillämpas vid nyckelförnyelse av en Child SA.
 
-### post_quantum
+#### post_quantum
 
-Använd ML-KEM som ytterligare nyckelutbyte för IKE SA ([RFC 9370](https://datatracker.ietf.org/doc/html/rfc9370)).
+Använd ML-KEM som ytterligare nyckelutbyte för IKE SA.
 
 | Värde | Beteende |
 |-------------|----------|
 | `preferred` | Föredra hybridnyckelutbyte och tillåt klassiskt nyckelutbyte. |
 | `required` | Kräv hybridnyckelutbyte. |
 
-Inaktiverat som standard. Inställningen ändrar inte ESP-förslagen.
+Inaktiverat som standard.
 
-### dpd_interval
+#### dpd_interval
 
-Inaktivitetsintervall innan motparten avsöks. Standardvärdet är `2m`.
+Inaktivitetsintervall innan motparten avsöks.
 
-### ike_lifetime
+`2m` används som standard.
 
-Största livslängd för en IKE SA. Standardvärdet är `4h`.
+#### ike_lifetime
 
-### child_lifetime
+Största livslängd för en IKE SA.
 
-Största livslängd för en Child SA. Standardvärdet är `2h`.
+`4h` används som standard.
 
-### system
+#### child_lifetime
+
+Största livslängd för en Child SA.
+
+`2h` används som standard.
+
+#### system
 
 Använd systemgränssnittet.
 
 Kräver behörighet och får inte krocka med befintliga systemgränssnitt.
 
-Slutpunkten konfigurerar gränssnittsadresser och MTU men installerar inte
-operativsystemets rutter eller DNS-inställningar.
-
 Om det är inaktiverat använder sing-box den interna nätverksstacken.
 
-### name
+#### name
 
 Anpassat gränssnittsnamn för systemgränssnittet.
 
 Som standard används ett automatiskt genererat gränssnittsnamn för `ikev2`.
 
-### mtu
+#### mtu
 
 Tunnelns MTU.
 
-Om det anges används det även om en sökväg med 1500 byte inte kan bära det (till exempel på länkar med jumboramar), och sänks endast när en mindre sökvägs-MTU upptäcks.
+Som standard används den största MTU som ryms i en sökväg med 1500 byte.
 
-Som standard används den största MTU som ryms i en sökväg med 1500 byte, och den sänks när en mindre sökvägs-MTU upptäcks.
-
-### on_demand
+#### on_demand
 
 Tillåt att slutpunkten kopplas från vid behov.
 
-## UDP NAT-fält [#udp-nat-fields]
+### UDP NAT-fält [#udp-nat-fields]
 
 Se [UDP NAT-fält](/configuration/shared/udp-nat/) för mer information.
 
-## Dial-fält [#dial-fields]
+### Dial-fält [#dial-fields]
 
 Se [Dial-fält](/configuration/shared/dial/) för mer information.

@@ -6,7 +6,7 @@ title: Pelayan MASQUE
 
 Titik akhir `masque-server` ialah pelayan pemproksian IP melalui HTTP ([RFC 9484](https://datatracker.ietf.org/doc/html/rfc9484), CONNECT-IP).
 
-## Struktur [#structure]
+### Struktur [#structure]
 
 ```json
 {
@@ -39,17 +39,17 @@ Titik akhir `masque-server` ialah pelayan pemproksian IP melalui HTTP ([RFC 9484
 
 <Callout type="info">
 
-Jika hanya ada satu item, tanda kurung siku `[]` pada tatasusunan JSON boleh diabaikan.
+Anda boleh mengabaikan tanda JSON Array `[]` apabila kandungannya hanya satu item.
 
 </Callout>
 
-## Medan Dengar [#listen-fields]
+### Medan Dengar [#listen-fields]
 
 Lihat [Medan Dengar](/configuration/shared/listen/) untuk butiran. `udp_timeout` ialah sebahagian daripada [Medan UDP NAT](#udp-nat-fields) di bawah.
 
-## Medan [#fields]
+### Medan [#fields]
 
-### version
+#### version
 
 Senarai versi HTTP untuk disajikan.
 
@@ -59,17 +59,17 @@ Semua versi digunakan secara lalai.
 
 TLS wajib untuk `3`.
 
-### users
+#### users
 
 Pengguna HTTP, disahkan melalui pengepala `Authorization`.
 
 Tiada pengesahan diperlukan jika kosong.
 
-### users.address
+#### users.address
 
 Senarai awalan IP dalam [address](#address) yang dikhaskan untuk pengguna.
 
-### users.allowed_routes
+#### users.allowed_routes
 
 Senarai awalan IP yang dibenarkan untuk diiklankan oleh pengguna kepada pelayan.
 
@@ -77,21 +77,19 @@ Laluan yang diiklankan dihadkan kepada awalan ini, tidak termasuk rangkaian tero
 
 Secara lalai, tiada laluan yang diiklankan diterima.
 
-Awalan tidak boleh berada dalam [address](#address) atau bertindih dengan awalan pengguna lain.
-
-### tls
+#### tls
 
 Konfigurasi TLS, lihat [TLS](/configuration/shared/tls/#inbound).
 
 Pemproksian IP mesti dikendalikan melalui TLS atau QUIC. Biarkan ia dinyahaktifkan hanya apabila pelayan diletakkan di belakang perantara HTTP yang menamatkan TLS.
 
-### path
+#### path
 
 Laluan templat URI sumber pemproksian IP, boleh mengandungi pemboleh ubah `target` dan `ipproto`.
 
 `/.well-known/masque/ip/{target}/{ipproto}/` digunakan secara lalai.
 
-### address
+#### address
 
 **Wajib**
 
@@ -99,7 +97,7 @@ Senarai awalan IP bagi rangkaian terowong, maksimum satu untuk setiap versi IP.
 
 Alamat awalan digunakan oleh pelayan itu sendiri, manakala alamat lain dalam awalan diperuntukkan kepada klien.
 
-### advertise_routes
+#### advertise_routes
 
 Senarai awalan IP untuk diiklankan kepada klien, sebagai tambahan kepada rangkaian terowong.
 
@@ -107,7 +105,7 @@ Trafik daripada klien ke destinasi lain akan ditolak.
 
 Semua alamat diiklankan secara lalai.
 
-### system
+#### system
 
 Gunakan antara muka sistem.
 
@@ -115,30 +113,30 @@ Memerlukan keistimewaan dan tidak boleh bercanggah dengan antara muka sistem sed
 
 Jika dinyahaktifkan, sing-box menggunakan tindanan rangkaian dalaman.
 
-### name
+#### name
 
 Nama antara muka tersuai untuk antara muka sistem.
 
 Nama antara muka `masque` yang dijana secara automatik digunakan secara lalai.
 
-### mtu
+#### mtu
 
 MTU terowong.
 
 `1280` akan digunakan secara lalai.
 
-## Medan HTTP2 [#http2-fields]
+### Medan HTTP2 [#http2-fields]
 
 Apabila `version` mengandungi `2`.
 
 Lihat [Medan HTTP2](/configuration/shared/http2/) untuk butiran.
 
-## Medan QUIC [#quic-fields]
+### Medan QUIC [#quic-fields]
 
 Apabila `version` mengandungi `3` (lalai), [Medan HTTP2](#http2-fields) digantikan oleh Medan QUIC.
 
 Lihat [Medan QUIC](/configuration/shared/quic/) untuk butiran.
 
-## Medan UDP NAT [#udp-nat-fields]
+### Medan UDP NAT [#udp-nat-fields]
 
 Lihat [Medan UDP NAT](/configuration/shared/udp-nat/) untuk butiran.

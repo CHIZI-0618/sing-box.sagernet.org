@@ -6,7 +6,7 @@ title: Ứng dụng khách MASQUE
 
 Điểm cuối `masque-client` là ứng dụng khách proxy IP qua HTTP ([RFC 9484](https://datatracker.ietf.org/doc/html/rfc9484), CONNECT-IP).
 
-## Cấu trúc [#structure]
+### Cấu trúc [#structure]
 
 ```json
 {
@@ -24,7 +24,7 @@ title: Ứng dụng khách MASQUE
   "disable_version_fallback": false,
   "connection_rotation_interval": "",
   "http2_connect_mode": "extended",
-  "capsule_include_context_id": true,
+  "disable_capsule_context_id": false,
   "tls": {},
   "address": [],
   "advertise_routes": [],
@@ -45,45 +45,45 @@ Bạn có thể bỏ qua dấu mảng JSON `[]` khi nội dung chỉ có một m
 
 </Callout>
 
-## Các trường [#fields]
+### Các trường [#fields]
 
-### server
+#### server
 
 **Bắt buộc**
 
 Địa chỉ máy chủ.
 
-### server_port
+#### server_port
 
 **Bắt buộc**
 
 Cổng máy chủ.
 
-### username
+#### username
 
 Tên người dùng xác thực cơ bản.
 
-### password
+#### password
 
 Mật khẩu xác thực cơ bản.
 
-### protocol
+#### protocol
 
 Token giao thức được gửi trong tiêu đề `Upgrade` của HTTP/1.1 hoặc giả tiêu đề `:protocol` của Extended CONNECT trên HTTP/2 và HTTP/3.
 
-Mặc định là `connect-ip`.
+Mặc định sử dụng `connect-ip`.
 
-### path
+#### path
 
 Đường dẫn mẫu URI của tài nguyên proxy IP, có thể chứa các biến `target` và `ipproto`.
 
 Mặc định sử dụng `/.well-known/masque/ip/{target}/{ipproto}/`.
 
-### headers
+#### headers
 
 Các tiêu đề bổ sung của yêu cầu HTTP.
 
-### version
+#### version
 
 Phiên bản HTTP.
 
@@ -93,44 +93,38 @@ Mặc định sử dụng `3`.
 
 Khi là `2`, [Trường QUIC](#quic-fields) được thay thế bằng [Trường HTTP2](#http2-fields).
 
-### disable_version_fallback
+#### disable_version_fallback
 
 Tắt tự động quay về phiên bản HTTP thấp hơn.
 
-### connection_rotation_interval
+#### connection_rotation_interval
 
 Xem [Ứng dụng khách HTTP](/configuration/shared/http-client/#connection_rotation_interval) để biết về xoay vòng kết nối HTTP/2 và HTTP/3.
 
-### http2_connect_mode
+#### http2_connect_mode
 
 Chọn định dạng yêu cầu CONNECT cho HTTP/2, bao gồm cả khi quay về từ HTTP/3.
 
 - `extended` (mặc định) sử dụng Extended CONNECT với [protocol](#protocol) và [path](#path).
-- `plain` gửi yêu cầu CONNECT thông thường đến máy chủ và cổng. Chế độ này bỏ qua `:protocol`, `:scheme` và `:path` đồng thời không thêm tiêu đề `Capsule-Protocol`.
-  Hãy dùng [headers](#headers) cho mọi tiêu đề mà máy chủ yêu cầu.
+- `plain` sử dụng yêu cầu CONNECT thông thường.
 
-### capsule_include_context_id
+#### disable_capsule_context_id
 
-Bao gồm Context ID 0 trước mỗi gói tin IP trong các capsule DATAGRAM. Được bật theo mặc định.
+Không bao gồm Context ID trong các capsule DATAGRAM.
 
-Tắt tùy chọn này đối với các máy chủ gửi và nhận gói tin IP thô trong capsule DATAGRAM.
-Datagram HTTP/3 gốc luôn bao gồm Context ID.
-
-### tls
+#### tls
 
 Cấu hình TLS, xem [TLS](/configuration/shared/tls/#outbound).
 
 Bắt buộc đối với HTTP/3.
 
-### address
+#### address
 
-Các địa chỉ đường hầm cục bộ tĩnh theo ký hiệu CIDR, ví dụ `192.0.2.2/32` và `2001:db8::2/128`.
+Danh sách các tiền tố IP được gán cho giao diện.
 
-Nếu để trống, ứng dụng khách yêu cầu địa chỉ từ máy chủ.
-Khi được cấu hình, ứng dụng khách sử dụng các địa chỉ này trên mọi kết nối và bỏ qua việc cấp phát địa chỉ từ máy chủ.
-Ứng dụng khách chấp nhận các gói tin gửi tới các tiền tố này bên cạnh [advertise_routes](#advertise_routes).
+Được yêu cầu từ máy chủ nếu để trống.
 
-### advertise_routes
+#### advertise_routes
 
 Danh sách các tiền tố IP để quảng bá tới máy chủ.
 
@@ -138,7 +132,7 @@ Máy chủ định tuyến lưu lượng cho các tiền tố được chấp nh
 
 Máy chủ sing-box chỉ chấp nhận các tiền tố được [users.allowed_routes](/configuration/endpoint/masque-server/#usersallowed_routes) cho phép.
 
-### system
+#### system
 
 Sử dụng giao diện hệ thống.
 
@@ -146,38 +140,38 @@ Yêu cầu quyền nâng cao và không thể xung đột với các giao diện
 
 Nếu tắt, sing-box sử dụng ngăn xếp mạng nội bộ.
 
-### name
+#### name
 
 Tên giao diện tùy chỉnh cho giao diện hệ thống.
 
 Mặc định sử dụng tên giao diện `masque` được tạo tự động.
 
-### mtu
+#### mtu
 
 MTU của đường hầm.
 
 Mặc định sử dụng `1280`.
 
-### on_demand
+#### on_demand
 
 Cho phép ngắt kết nối điểm cuối khi cần thiết.
 
-## Trường HTTP2 [#http2-fields]
+### Trường HTTP2 [#http2-fields]
 
 Khi `version` là `2`.
 
 Xem [Trường HTTP2](/configuration/shared/http2/) để biết chi tiết.
 
-## Trường QUIC [#quic-fields]
+### Trường QUIC [#quic-fields]
 
 Khi `version` là `3` (mặc định).
 
 Xem [Trường QUIC](/configuration/shared/quic/) để biết chi tiết.
 
-## Trường UDP NAT [#udp-nat-fields]
+### Trường UDP NAT [#udp-nat-fields]
 
 Xem [Trường UDP NAT](/configuration/shared/udp-nat/) để biết chi tiết.
 
-## Trường Dial [#dial-fields]
+### Trường Dial [#dial-fields]
 
 Xem [Trường Dial](/configuration/shared/dial/) để biết chi tiết.

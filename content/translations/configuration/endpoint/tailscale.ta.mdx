@@ -154,8 +154,6 @@ ACL அமலாக்க நோக்கங்களுக்காக இந�
 
 DERP சர்வர்களுடன் இணைக்கப் பயன்படும் [டயல் புலங்கள்](/configuration/shared/dial/).
 
-`detour` க்கு `derp_region` அல்லது `derp_servers` தேவை.
-
 #### derp_region
 
 <Callout type="info" title="sing-box 1.15.0 முதல்" />
@@ -172,9 +170,33 @@ DERP சர்வர்களுடன் இணைக்கப் பயன்�
 
 முகப்புப் பகுதியாகப் பயன்படுத்த வேண்டிய தனிப்பயன் DERP சர்வர்கள்.
 
-கட்டமைப்புக்கு Tailcat உள்வரும் அமைப்பில் உள்ள [derp_servers](/configuration/inbound/tailcat/#derp_servers) ஐப் பார்க்கவும்.
+பொருள் வடிவம்:
+
+```json
+{
+  "server": "",
+  "server_port": 0,
+  "stun_port": 0,
+  "tls": {}
+}
+```
+
+பொருள் புலங்கள்:
+
+- `server`: **அவசியம்** DERP சர்வர் முகவரி.
+- `server_port`: DERP சர்வர் போர்ட். இயல்புநிலையாக `443` பயன்படுத்தப்படும்.
+- `stun_port`: STUN சர்வர் போர்ட். இயல்புநிலையாக `3478` பயன்படுத்தப்படும்.
+- `tls`: [TLS](/configuration/shared/tls/#outbound)
+
+அணி மதிப்பை `__SERVER__` என்ற சரமாக அமைப்பது பின்வருமாறு உள்ளமைப்பதற்குச் சமம்:
+
+```json
+{ "server": __SERVER__ }
+```
 
 பிற முனைகளில் அதே சர்வர்கள் உள்ளமைக்கப்பட்டிருந்தால் மட்டுமே அவை DERP வழியாக இந்த முனையை அடைய முடியும்.
+
+`derp_region` உடன் முரண்படுகிறது.
 
 #### disable_control_derp_servers
 
@@ -187,8 +209,6 @@ DERP சர்வர்களுடன் இணைக்கப் பயன்�
 <Callout type="info" title="sing-box 1.15.0 முதல்" />
 
 பிற முனைகளுடனான நேரடி இணைப்புகளுக்குப் பயன்படும் [டயல் புலங்கள்](/configuration/shared/dial/).
-
-`detour` ஆனது `listen_port` மற்றும் `relay_server_port` உடன் முரண்படுகிறது.
 
 #### listen_port
 
@@ -308,7 +328,7 @@ Tailscale எண்ட்பாயின்ட்களில் உள்ள �
 
 #### exit_node
 
-பயன்படுத்த வேண்டிய வெளியேறும் முனையின் பெயர் அல்லது IP முகவரி.
+பயன்படுத்த வேண்டிய வெளியேறும் முனையின் (exit node) பெயர் அல்லது IP முகவரி.
 
 ### ஊடாடும் அங்கீகாரம் [#interactive-authentication]
 

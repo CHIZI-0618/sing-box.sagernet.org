@@ -70,15 +70,33 @@ URL ของ [DERP map](https://pkg.go.dev/tailscale.com/tailcfg#DERPMap)
 
 #### derp_servers
 
-เซิร์ฟเวอร์ DERP แบบกำหนดเองในรูปแบบ [DERPNode](https://pkg.go.dev/tailscale.com/tailcfg#DERPNode) โดยใช้ชื่อฟิลด์แบบ snake_case
+เซิร์ฟเวอร์ DERP แบบกำหนดเอง
 
-ขัดแย้งกับ `derp_map_url` และ `derp_region`
-
-การตั้งค่าสมาชิกอาร์เรย์เป็นสตริง `__HOST__` เทียบเท่ากับการกำหนดค่า:
+รูปแบบออบเจ็กต์:
 
 ```json
-{ "host": __HOST__ }
+{
+  "server": "",
+  "server_port": 0,
+  "stun_port": 0,
+  "tls": {}
+}
 ```
+
+ฟิลด์ของออบเจ็กต์:
+
+- `server`: **จำเป็น** ที่อยู่เซิร์ฟเวอร์ DERP
+- `server_port`: พอร์ตเซิร์ฟเวอร์ DERP ค่าเริ่มต้นคือ `443`
+- `stun_port`: พอร์ตเซิร์ฟเวอร์ STUN ค่าเริ่มต้นคือ `3478`
+- `tls`: [TLS](/configuration/shared/tls/#outbound)
+
+การตั้งค่าสมาชิกอาร์เรย์เป็นสตริง `__SERVER__` เทียบเท่ากับการกำหนดค่า:
+
+```json
+{ "server": __SERVER__ }
+```
+
+ขัดแย้งกับ `derp_map_url`, `derp_region` และ `http_client`
 
 #### http_client
 

@@ -332,6 +332,8 @@ Dostupne vrijednosti, ujedno i zadani popis:
 
 Polje redaka lanca certifikata poslužitelja u PEM formatu.
 
+Kod dolaznih veza u sukobu s `certificate_path`.
+
 #### certificate_path
 
 <Callout type="info">
@@ -341,6 +343,8 @@ Automatski se ponovno učitava ako se datoteka izmijeni.
 </Callout>
 
 Putanja do lanca certifikata poslužitelja u PEM formatu.
+
+Kod dolaznih veza u sukobu s `certificate`.
 
 #### certificate_sha256
 
@@ -408,6 +412,8 @@ Putanja do privatnog ključa klijenta u PEM formatu.
 
 Polje redaka privatnog ključa poslužitelja u PEM formatu.
 
+U sukobu s `key_path`.
+
 #### key_path
 
 **Samo poslužitelj**
@@ -419,6 +425,8 @@ Automatski se ponovno učitava ako se datoteka izmijeni.
 </Callout>
 
 Putanja do privatnog ključa poslužitelja u PEM formatu.
+
+U sukobu s `key`.
 
 #### client_authentication
 
@@ -443,6 +451,8 @@ ako je ova opcija postavljena na `verify-if-given` ili `require-and-verify`.
 
 Polje redaka lanca certifikata klijenta u PEM formatu.
 
+U sukobu s `client_certificate_path`.
+
 #### client_certificate_path
 
 **Samo poslužitelj**
@@ -454,6 +464,8 @@ Automatski se ponovno učitava ako se datoteka izmijeni.
 </Callout>
 
 Popis putanja do lanca certifikata klijenta u PEM formatu.
+
+U sukobu s `client_certificate`.
 
 #### client_certificate_sha256
 
@@ -636,6 +648,8 @@ Kada je `false`, veličina TLS zapisa može se prilagođavati radi smanjenja lat
 
 Polje redaka ECH ključa u PEM formatu.
 
+U sukobu s `ech.key_path`.
+
 #### key_path
 
 **Samo poslužitelj**
@@ -647,6 +661,8 @@ Automatski se ponovno učitava ako se datoteka izmijeni.
 </Callout>
 
 Putanja do ECH ključa u PEM formatu.
+
+U sukobu s `ech.key`.
 
 #### config
 

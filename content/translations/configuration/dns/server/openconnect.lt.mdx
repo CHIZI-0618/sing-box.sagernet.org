@@ -35,15 +35,11 @@ DNS užklausos per OpenConnect endpoint siunčiamos VPN serverio perduotiems spr
 
 #### accept_default_resolvers
 
-Priimti VPN serverio perduotus bendruosius sprendiklius neatitikusioms užklausoms.
-
-Įjungus, bendrieji sprendikliai naudojami kaip numatytieji tik tada, kai serveris reikalauja viso DNS srauto per tunelį arba nepateikia split DNS taisyklių ar priesagų. Kitu atveju neatitikusioms užklausoms grąžinamas `NXDOMAIN`.
+Naudoti VPN DNS serverius užklausoms už skelbiamų paieškos domenų ribų.
 
 #### accept_search_domain
 
-Įjungus ir esant perduotiems paieškos domenams, vienos žymės užklausos (pavyzdžiui, `intranet`) kartojamos su kiekvienu paieškos domenu, kol kuri nors išsprendžiama.
-
-Jei kiekvienas papildymas paieškos domenu grąžina `NXDOMAIN`, pradinis nekvalifikuotas vardas apdorojamas įprasta numatytojo sprendiklio elgsena.
+Sprendžiant vienos žymės vardą, iš eilės bandyti kiekvieną skelbiamą paieškos domeną.
 
 ### Pavyzdžiai [#examples]
 

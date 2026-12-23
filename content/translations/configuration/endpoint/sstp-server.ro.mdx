@@ -6,7 +6,7 @@ title: Server SSTP
 
 Punctul final `sstp-server` este un server [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/).
 
-## Structură [#structure]
+### Structură [#structure]
 
 ```json
 {
@@ -46,84 +46,98 @@ Punctul final `sstp-server` este un server [SSTP](https://learn.microsoft.com/en
 }
 ```
 
-## Câmpuri de ascultare [#listen-fields]
+### Câmpuri de ascultare [#listen-fields]
 
 Consultați [Câmpuri de ascultare](/configuration/shared/listen/) pentru detalii.
 
 `listen_port` este portul TCP pentru SSTP, implicit `443`.
 
-## Câmpuri [#fields]
+### Câmpuri [#fields]
 
-### tls
+#### tls
 
 **Obligatoriu**
 
-Configurația TLS, consultați [TLS](/configuration/shared/tls/#inbound).
+Configurare TLS, consultați [TLS](/configuration/shared/tls/#inbound).
 
 EAP-TLS și PEAP folosesc același certificat de server ca SSTP.
 
-### address
+#### address
 
 **Obligatoriu**
 
-Adresele tunelului cu lungimile prefixelor. Serverul folosește fiecare adresă specificată și atribuie adrese clienților din restul prefixului.
+Listă de prefixe IP ale rețelei tunelului.
 
-### users
+Adresa prefixului este folosită de serverul însuși, celelalte adrese din prefix sunt atribuite clienților.
+
+#### users
 
 Nume de utilizator și parole pentru autentificarea PPP. Numele de utilizator autentificat este disponibil pentru regula de rutare [auth_user](/configuration/route/rule/#auth_user).
 
-### users.address
+#### users.address
 
 Lista prefixelor IP din [address](#address) rezervate pentru utilizator.
 
-### auth_methods
+#### auth_methods
 
 [Metodele de autentificare PPP](/configuration/endpoint/sstp-client/#auth_methods), în ordinea preferinței.
 
 Configurați [users](#users) sau [eap_tls](#eap_tls) pentru a impune autentificarea PPP.
 
-### eap_tls
+#### eap_tls
 
-#### client_certificate, client_certificate_path
+Acceptă clienții autentificați cu EAP-TLS.
 
-Certificatele CA de încredere pentru autentificarea clienților EAP-TLS, în format PEM sau căile către fișierele PEM.
+Este obligatoriu fie `eap_tls.client_certificate`, fie `eap_tls.client_certificate_path`.
 
-Obligatoriu când `eap_tls` este setat.
+#### eap_tls.client_certificate
 
-### mppe
+Tabloul de linii ale certificatelor CA de încredere pentru verificarea certificatelor client, în format PEM.
+
+#### eap_tls.client_certificate_path
+
+Listă de căi către certificatele CA de încredere pentru verificarea certificatelor client, în format PEM.
+
+#### mppe
 
 Solicită Microsoft Point-to-Point Encryption (MPPE) în timpul negocierii PPP.
 
-### advertise_routes
+#### advertise_routes
 
-Listă de prefixe IP de anunțat clienților prin rute statice fără clasă DHCPv4 și IPv6 Router Advertisements.
+Listă de prefixe IP de anunțat clienților.
 
-### dns
+#### dns
 
-Adresele serverelor DNS de anunțat clienților.
+Adresele serverelor DNS de trimis clienților.
 
-### search_domains
+#### search_domains
 
-Domeniile de căutare DNS de anunțat clienților.
+Domeniile de căutare DNS de trimis clienților.
 
-### wins
+#### wins
 
-Adresele IPv4 ale serverelor Windows Internet Name Service (WINS) de anunțat clienților.
+Adresele IPv4 ale serverelor Windows Internet Name Service (WINS) de trimis clienților.
 
-### system
+#### system
 
 Folosește interfața de sistem.
 
-Necesită privilegii.
+Necesită privilegii și nu poate intra în conflict cu interfețele de sistem existente.
 
-### name
+Dacă este dezactivat, sing-box folosește stiva de rețea internă.
+
+#### name
 
 Nume personalizat pentru interfața de sistem.
 
-### mtu
+Implicit se folosește un nume de interfață `sstp` generat automat.
 
-Dimensiunea maximă a sarcinii utile PPP, în octeți.
+#### mtu
 
-## Câmpuri UDP NAT [#udp-nat-fields]
+MTU-ul tunelului.
+
+Implicit se folosește `1500`.
+
+### Câmpuri UDP NAT [#udp-nat-fields]
 
 Consultați [Câmpuri UDP NAT](/configuration/shared/udp-nat/) pentru detalii.

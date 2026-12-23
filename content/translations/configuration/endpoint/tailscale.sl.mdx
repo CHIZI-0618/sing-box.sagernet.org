@@ -154,8 +154,6 @@ Primer: `["tag:server"]`
 
 [Polja za povezovanje](/configuration/shared/dial/), ki se uporabljajo za povezovanje s strežniki DERP.
 
-`detour` zahteva `derp_region` ali `derp_servers`.
-
 #### derp_region
 
 <Callout type="info" title="Od različice sing-box 1.15.0" />
@@ -172,9 +170,33 @@ V sporu z `derp_servers` in `disable_control_derp_servers`.
 
 Strežniki DERP po meri, ki se uporabijo kot domača regija.
 
-Strukturo si oglejte v [derp_servers](/configuration/inbound/tailcat/#derp_servers) v dohodni povezavi Tailcat.
+Oblika objekta:
+
+```json
+{
+  "server": "",
+  "server_port": 0,
+  "stun_port": 0,
+  "tls": {}
+}
+```
+
+Polja objekta:
+
+- `server`: **Obvezno** Naslov strežnika DERP.
+- `server_port`: Vrata strežnika DERP. Privzeto se uporablja `443`.
+- `stun_port`: Vrata strežnika STUN. Privzeto se uporablja `3478`.
+- `tls`: [TLS](/configuration/shared/tls/#outbound)
+
+Nastavitev vrednosti polja na niz `__SERVER__` je enakovredna nastavitvi:
+
+```json
+{ "server": __SERVER__ }
+```
 
 Druga vozlišča lahko to vozlišče prek DERP dosežejo samo, če imajo nastavljene iste strežnike.
+
+V sporu z `derp_region`.
 
 #### disable_control_derp_servers
 
@@ -187,8 +209,6 @@ Prezre regije DERP, ki jih zagotavlja koordinacijski strežnik.
 <Callout type="info" title="Od različice sing-box 1.15.0" />
 
 [Polja za povezovanje](/configuration/shared/dial/), ki se uporabljajo za neposredne povezave z drugimi vozlišči.
-
-`detour` je v sporu z `listen_port` in `relay_server_port`.
 
 #### listen_port
 
@@ -222,7 +242,7 @@ Preglasi MTU za TUN. Privzeto se uporablja lastni MTU storitve Tailscale.
 
 Čas poteka UDP NAT.
 
-Privzeto se uporablja `5m`.
+Privzeto se uporabi `5m`.
 
 #### ssh_server
 
@@ -282,7 +302,7 @@ Privzeto se uporablja `Taildrop`.
 
 <Callout type="info" title="Od različice sing-box 1.15.0" />
 
-Omogoči prekinitev povezave končne točke, kadar je to potrebno.
+Dovoli, da se končna točka po potrebi odklopi.
 
 ### Polja za povezovanje [#dial-fields]
 

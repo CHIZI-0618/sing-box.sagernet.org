@@ -37,15 +37,11 @@ Sunt acceptate atât opțiunile moderne `dns`, cât și opțiunile vechi `dhcp-o
 
 #### accept_default_resolvers
 
-Folosește resolverele trimise pentru interogările care nu se potrivesc cu un sufix `resolve-domains`, `DOMAIN-ROUTE` sau de domeniu de căutare trimis.
-
-Când este dezactivat, interogările nepotrivite returnează `NXDOMAIN`.
+Folosește serverele DNS ale VPN-ului pentru interogările din afara domeniilor de căutare anunțate.
 
 #### accept_search_domain
 
-Când este activat și sunt disponibile domenii de căutare trimise, interogările cu o singură etichetă (de exemplu, `intranet`) sunt reîncercate cu fiecare domeniu de căutare până când una se rezolvă.
-
-Dacă nu este disponibil niciun domeniu de căutare, interogarea originală cu o singură etichetă urmează comportamentul normal al resolverului implicit.
+Încearcă pe rând fiecare domeniu de căutare anunțat la rezolvarea unui nume cu o singură etichetă.
 
 ### Exemplu
 

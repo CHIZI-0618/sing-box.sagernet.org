@@ -72,16 +72,33 @@ URL [карти DERP](https://pkg.go.dev/tailscale.com/tailcfg#DERPMap).
 
 #### derp_servers
 
-Користувацькі DERP-сервери у форматі [DERPNode](https://pkg.go.dev/tailscale.com/tailcfg#DERPNode) з
-іменами полів у snake_case.
+Користувацькі DERP-сервери.
 
-Конфліктує з `derp_map_url` і `derp_region`.
-
-Зазначення замість масиву рядка `__HOST__` рівнозначне конфігурації:
+Формат обʼєкта:
 
 ```json
-{ "host": __HOST__ }
+{
+  "server": "",
+  "server_port": 0,
+  "stun_port": 0,
+  "tls": {}
+}
 ```
+
+Поля обʼєкта:
+
+- `server`: **Обов’язково** Адреса DERP-сервера.
+- `server_port`: Порт DERP-сервера. За замовчуванням використовується `443`.
+- `stun_port`: Порт STUN-сервера. За замовчуванням використовується `3478`.
+- `tls`: [TLS](/configuration/shared/tls/#outbound)
+
+Зазначення рядка `__SERVER__` як значення масиву рівнозначне конфігурації:
+
+```json
+{ "server": __SERVER__ }
+```
+
+Конфліктує з `derp_map_url`, `derp_region` і `http_client`.
 
 #### http_client
 

@@ -6,7 +6,7 @@ title: SSTP-client
 
 Het `sstp-client`-eindpunt is een [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/)-client.
 
-## Structuur [#structure]
+### Structuur [#structure]
 
 ```json
 {
@@ -44,37 +44,45 @@ Het `sstp-client`-eindpunt is een [SSTP](https://learn.microsoft.com/en-us/opens
 }
 ```
 
-## Velden [#fields]
+### Velden [#fields]
 
-### server
+#### server
 
 **Vereist**
 
-Het adres van de SSTP-server.
+Het serveradres.
 
-### server_port
+#### server_port
 
-De poort van de SSTP-server.
+De serverpoort.
 
-### host
+Standaard wordt `443` gebruikt.
+
+#### host
 
 HTTP-header `Host`.
 
-### tls
+#### tls
 
 **Vereist**
 
 TLS-configuratie, zie [TLS](/configuration/shared/tls/#outbound).
 
-### username, password
+#### username
 
-Inloggegevens voor PPP-authenticatie op basis van een wachtwoord. De gebruikersnaam kan een Windows-domein bevatten.
+Gebruikersnaam voor PPP-authenticatie op basis van een wachtwoord.
 
-### identity
+Kan een Windows-domein bevatten.
+
+#### password
+
+Wachtwoord voor PPP-authenticatie op basis van een wachtwoord.
+
+#### identity
 
 Buitenste EAP-identiteit.
 
-### auth_methods
+#### auth_methods
 
 PPP-authenticatiemethoden in volgorde van voorkeur.
 
@@ -89,52 +97,80 @@ PPP-authenticatiemethoden in volgorde van voorkeur.
 | `eap-tls` | EAP-TLS |
 | `peap` | PEAPv0 met EAP-MSCHAPv2 of EAP-TLS |
 
-### eap_tls
+#### eap_tls
 
 TLS-configuratie voor EAP-TLS en PEAP.
 
-#### server_name, insecure
+#### eap_tls.server_name
 
-Servernaam en instellingen voor certificaatverificatie van de interne TLS-verbinding, zie [TLS](/configuration/shared/tls/#outbound).
+Servernaam om het interne TLS-servercertificaat te controleren.
 
-#### certificate, certificate_path
+Standaard wordt de servernaam van `tls` gebruikt.
 
-Vertrouwde CA-certificaten in PEM-indeling of paden naar de PEM-bestanden.
+#### eap_tls.insecure
 
-#### client_certificate, client_certificate_path
+Accepteer elk intern TLS-servercertificaat.
 
-Certificaatketen van de client in PEM-indeling of het pad naar de keten. Vereist voor EAP-TLS.
+#### eap_tls.certificate
 
-#### client_key, client_key_path
+Array met regels van vertrouwde CA-certificaten om het interne TLS-servercertificaat te controleren, in PEM-indeling.
 
-Privésleutel van de client in PEM-indeling of het pad naar de sleutel. Vereist voor EAP-TLS.
+#### eap_tls.certificate_path
 
-### mppe
+Pad naar vertrouwde CA-certificaten om het interne TLS-servercertificaat te controleren, in PEM-indeling.
+
+#### eap_tls.client_certificate
+
+Array met regels van de certificaatketen van de client, in PEM-indeling.
+
+Vereist voor EAP-TLS.
+
+#### eap_tls.client_certificate_path
+
+Het pad naar de certificaatketen van de client, in PEM-indeling.
+
+#### eap_tls.client_key
+
+Array met regels van de privésleutel van de client, in PEM-indeling.
+
+Vereist voor EAP-TLS.
+
+#### eap_tls.client_key_path
+
+Het pad naar de privésleutel van de client, in PEM-indeling.
+
+#### mppe
 
 Vraag Microsoft Point-to-Point Encryption (MPPE) aan tijdens de PPP-onderhandeling.
 
-### system
+#### system
 
 Gebruik een systeeminterface.
 
-Vereist rechten.
+Vereist rechten en mag niet conflicteren met bestaande systeeminterfaces.
 
-### name
+Als dit is uitgeschakeld, gebruikt sing-box de interne netwerkstack.
+
+#### name
 
 Aangepaste naam voor de systeeminterface.
 
-### mtu
+Standaard wordt een automatisch gegenereerde `sstp`-interfacenaam gebruikt.
 
-Maximale grootte van de PPP-payload in bytes.
+#### mtu
 
-### on_demand
+Tunnel-MTU.
+
+Standaard wordt `1500` gebruikt.
+
+#### on_demand
 
 Sta toe dat het eindpunt wordt losgekoppeld als dat nodig is.
 
-## UDP-NAT-velden [#udp-nat-fields]
+### UDP-NAT-velden [#udp-nat-fields]
 
 Zie [UDP-NAT-velden](/configuration/shared/udp-nat/) voor meer informatie.
 
-## Verbindingsvelden [#dial-fields]
+### Verbindingsvelden [#dial-fields]
 
 Zie [Verbindingsvelden](/configuration/shared/dial/) voor meer informatie.

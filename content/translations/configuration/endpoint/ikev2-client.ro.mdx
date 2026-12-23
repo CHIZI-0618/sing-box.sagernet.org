@@ -6,7 +6,7 @@ title: Client IKEv2
 
 Punctul final `ikev2-client` este un client IKEv2/IPsec ([RFC 7296](https://datatracker.ietf.org/doc/html/rfc7296)).
 
-## Structură
+### Structură
 
 ```json
 {
@@ -56,45 +56,51 @@ Punctul final `ikev2-client` este un client IKEv2/IPsec ([RFC 7296](https://data
 }
 ```
 
-## Câmpuri
+### Câmpuri
 
-### server
+#### server
 
 **Obligatoriu**
 
 Adresa serverului.
 
-### server_port
+#### server_port
 
-Portul inițial pentru transportul selectat. Implicit `500` pentru `udp` și `4500` pentru `udp_encapsulation` și `tcp`.
+Portul serverului.
 
-### transport
+Implicit se folosește `500` sau `4500` dacă `transport` este `udp_encapsulation` sau `tcp`.
+
+#### transport
 
 | Valoare             | Comportament |
 |---------------------|----------|
-| `udp`               | Începe pe `server_port`, apoi comută la `nat_traversal_port` ([RFC 3948](https://datatracker.ietf.org/doc/html/rfc3948)). |
+| `udp`               | Începe pe `server_port`, apoi comută la `nat_traversal_port`. |
 | `udp_encapsulation` | Folosește încapsularea UDP pe `server_port` de la primul mesaj. |
-| `tcp`               | Folosește încapsularea TCP pe `server_port` ([RFC 9329](https://datatracker.ietf.org/doc/html/rfc9329)). |
+| `tcp`               | Folosește încapsularea TCP pe `server_port`. |
 
-Implicit `udp`.
+Implicit se folosește `udp`.
 
-### nat_traversal_port
+#### nat_traversal_port
 
-Portul UDP pentru traversarea NAT. Disponibil doar cu `udp`. Implicit `4500`.
+Portul UDP pentru traversarea NAT.
 
-Dacă este setat la același port ca `server_port`, încapsularea UDP începe de la primul mesaj.
+Disponibil doar când `transport` este `udp`.
 
-### tcp_fallback
+Implicit se folosește `4500`.
+
+#### tcp_fallback
 
 Reîncearcă prin TCP dacă transportul `udp` sau `udp_encapsulation` eșuează în timpul stabilirii conexiunii.
 
 Dezactivat implicit.
 
-### tcp_fallback_port
+#### tcp_fallback_port
 
-Portul TCP folosit când `tcp_fallback` este activat. Implicit `4500`.
+Portul TCP folosit când `tcp_fallback` este activat.
 
-### local_id
+Implicit se folosește `4500`.
+
+#### local_id
 
 Identitatea IKE a clientului.
 
@@ -109,19 +115,17 @@ Identitatea IKE a clientului.
 
 Un nume distinctiv se scrie în ordinea subiectului certificatului, așa cum este afișat de `openssl x509 -subject`, de exemplu `dn:C=US, O=Example, CN=client`.
 
-Implicit este identitatea certificatului pentru autentificarea cu certificat, identitatea EAP pentru EAP-TLS, `username` pentru EAP-MSCHAPv2 și un ID de cheie aleatoriu pentru o cheie prepartajată.
+Implicit se selectează automat o identitate.
 
-La autentificarea cu certificat, trebuie să corespundă certificatului.
-
-### remote_id
+#### remote_id
 
 Identitatea IKE a serverului, în același format ca `local_id`.
 
-Când este setat, serverul trebuie să se autentifice cu această identitate.
+Când este setat, serverul trebuie să se autentifice cu această identitate sau cu un certificat valid pentru aceasta.
 
 Implicit, certificatul serverului trebuie să fie valid pentru `server`.
 
-### certificate
+#### certificate
 
 Tabloul de linii ale certificatelor CA de încredere pentru verificarea certificatului serverului, în format PEM.
 
@@ -129,11 +133,11 @@ Dacă este gol, se folosesc certificatele CA de încredere configurate în [Cert
 
 Certificatul serverului nu este verificat în cazul unei chei prepartajate.
 
-### certificate_path
+#### certificate_path
 
 Calea către certificatele CA de încredere pentru verificarea certificatului serverului, în format PEM.
 
-### pre_shared_key
+#### pre_shared_key
 
 Autentificare cu o cheie prepartajată.
 
@@ -141,142 +145,143 @@ Serverul este autentificat cu aceeași cheie.
 
 Trebuie setat exact unul dintre `pre_shared_key`, `username`, `client_certificate` sau `client_certificate_path` și `eap_tls`.
 
-### username
+#### username
 
 Numele de utilizator EAP-MSCHAPv2.
 
-### password
+#### password
 
 Parola EAP-MSCHAPv2.
 
-### client_certificate
+#### client_certificate
 
 Tabloul de linii ale lanțului de certificate client pentru autentificarea cu certificat IKEv2, în format PEM.
 
-### client_certificate_path
+#### client_certificate_path
 
 Calea către lanțul de certificate client pentru autentificarea cu certificat IKEv2, în format PEM.
 
-### client_key
+#### client_key
 
 Tabloul de linii ale cheii private a clientului pentru autentificarea cu certificat IKEv2, în format PEM.
 
-### client_key_path
+#### client_key_path
 
 Calea către cheia privată a clientului pentru autentificarea cu certificat IKEv2, în format PEM.
 
-### eap_tls
+#### eap_tls
 
 Autentificare cu EAP-TLS.
 
 Setați în `eap_tls` fie `client_certificate`, fie `client_certificate_path` și fie `client_key`, fie `client_key_path`.
 
-#### identity
+#### eap_tls.identity
 
 Identitatea EAP.
 
 Implicit se folosește identitatea certificatului client.
 
-#### server_name
+#### eap_tls.server_name
 
 Numele serverului pentru verificarea certificatului serverului TLS interior.
 
 Implicit se folosește `remote_id` sau `server`.
 
-#### certificate
+#### eap_tls.certificate
 
 Tabloul de linii ale certificatelor CA de încredere pentru verificarea certificatului serverului TLS interior, în format PEM.
 
 Implicit se folosesc certificatele CA de încredere exterioare.
 
-#### certificate_path
+#### eap_tls.certificate_path
 
 Calea către certificatele CA de încredere pentru verificarea certificatului serverului TLS interior, în format PEM.
 
-#### client_certificate
+#### eap_tls.client_certificate
 
 Tabloul de linii ale lanțului de certificate client, în format PEM.
 
-#### client_certificate_path
+#### eap_tls.client_certificate_path
 
 Calea către lanțul de certificate client, în format PEM.
 
-#### client_key
+#### eap_tls.client_key
 
 Tabloul de linii ale cheii private a clientului, în format PEM.
 
-#### client_key_path
+#### eap_tls.client_key_path
 
 Calea către cheia privată a clientului, în format PEM.
 
-### ike_proposals
+#### ike_proposals
 
 Propuneri IKE SA în format strongSwan.
 
 Pentru omologii mai vechi, propunerile IKE și ESP acceptă `sha1` și `modp1024`. Propunerile IKE acceptă și `prfsha1`. Acești algoritmi sunt dezactivați implicit.
 
-Se exclude reciproc cu `post_quantum`.
+Intră în conflict cu `post_quantum`.
 
-### esp_proposals
+#### esp_proposals
 
 Propuneri ESP (Child SA) în format strongSwan. Metodele de schimb de chei din aceste propuneri se aplică la reînnoirea cheilor unui Child SA.
 
-### post_quantum
+#### post_quantum
 
-Folosește ML-KEM ca schimb de chei suplimentar pentru IKE SA ([RFC 9370](https://datatracker.ietf.org/doc/html/rfc9370)).
+Folosește ML-KEM ca schimb de chei suplimentar pentru IKE SA.
 
 | Valoare     | Comportament |
 |-------------|----------|
 | `preferred` | Preferă schimbul de chei hibrid și permite schimbul de chei clasic. |
 | `required`  | Necesită schimbul de chei hibrid. |
 
-Dezactivat implicit. Această setare nu modifică propunerile ESP.
+Dezactivat implicit.
 
-### dpd_interval
+#### dpd_interval
 
-Intervalul de inactivitate înainte de sondarea omologului. Implicit `2m`.
+Intervalul de inactivitate înainte de sondarea omologului.
 
-### ike_lifetime
+Implicit se folosește `2m`.
 
-Durata maximă de viață a unui IKE SA. Implicit `4h`.
+#### ike_lifetime
 
-### child_lifetime
+Durata maximă de viață a unui IKE SA.
 
-Durata maximă de viață a unui Child SA. Implicit `2h`.
+Implicit se folosește `4h`.
 
-### system
+#### child_lifetime
+
+Durata maximă de viață a unui Child SA.
+
+Implicit se folosește `2h`.
+
+#### system
 
 Folosește interfața de sistem.
 
 Necesită privilegii și nu poate intra în conflict cu interfețele de sistem existente.
 
-Punctul final configurează adresele interfeței și MTU-ul, dar nu instalează
-rute sau setări DNS ale sistemului de operare.
-
 Dacă este dezactivat, sing-box folosește stiva de rețea internă.
 
-### name
+#### name
 
 Nume personalizat pentru interfața de sistem.
 
 Implicit se folosește un nume de interfață `ikev2` generat automat.
 
-### mtu
+#### mtu
 
 MTU-ul tunelului.
 
-Când este setat, este folosit chiar dacă o cale de 1500 de octeți nu îl poate transporta (de exemplu, pe legături cu cadre jumbo) și este redus doar când se detectează un MTU de cale mai mic.
+Implicit, se folosește cel mai mare MTU care încape într-o cale de 1500 de octeți.
 
-Implicit, se folosește cel mai mare MTU care încape într-o cale de 1500 de octeți, redus atunci când se detectează un MTU de cale mai mic.
-
-### on_demand
+#### on_demand
 
 Permite deconectarea punctului final atunci când este necesar.
 
-## Câmpuri UDP NAT
+### Câmpuri UDP NAT
 
 Consultați [Câmpuri UDP NAT](/configuration/shared/udp-nat/) pentru detalii.
 
-## Câmpuri de conectare
+### Câmpuri de conectare
 
 Consultați [Câmpuri de conectare](/configuration/shared/dial/) pentru detalii.

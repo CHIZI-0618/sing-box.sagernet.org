@@ -35,15 +35,11 @@ As consultas DNS são enviadas através do ponto final OpenConnect para os resol
 
 #### accept_default_resolvers
 
-Aceita os resolvedores gerais enviados pelo servidor VPN para as consultas sem correspondência.
-
-Quando ativado, os resolvedores gerais só são utilizados como predefinidos se o servidor pedir que todo o DNS passe pelo túnel ou se não fornecer regras nem sufixos de DNS dividido. Caso contrário, as consultas sem correspondência devolvem `NXDOMAIN`.
+Utiliza os servidores DNS da VPN para consultas fora dos domínios de pesquisa anunciados.
 
 #### accept_search_domain
 
-Quando ativado e existirem domínios de pesquisa enviados disponíveis, as consultas de etiqueta única (por exemplo, `intranet`) são repetidas com cada domínio de pesquisa até que uma seja resolvida.
-
-Se todas as expansões com domínios de pesquisa devolverem `NXDOMAIN`, o nome original não qualificado segue o comportamento normal do resolvedor predefinido.
+Ao resolver um nome com um único rótulo, tenta cada domínio de pesquisa anunciado por ordem.
 
 ### Exemplos
 

@@ -6,7 +6,7 @@ title: خادم MASQUE
 
 نقطة النهاية `masque-server` هي خادم لوكيل IP عبر HTTP ([RFC 9484](https://datatracker.ietf.org/doc/html/rfc9484)،‏ CONNECT-IP).
 
-## الهيكل [#structure]
+### الهيكل [#structure]
 
 ```json
 {
@@ -43,13 +43,13 @@ title: خادم MASQUE
 
 </Callout>
 
-## حقول الاستماع [#listen-fields]
+### حقول الاستماع [#listen-fields]
 
 راجع [حقول الاستماع](/configuration/shared/listen/) للتفاصيل. يُعد `udp_timeout` جزءًا من [حقول UDP NAT](#udp-nat-fields) أدناه.
 
-## الحقول [#fields]
+### الحقول [#fields]
 
-### version
+#### version
 
 قائمة إصدارات HTTP المقدَّمة.
 
@@ -59,17 +59,17 @@ title: خادم MASQUE
 
 يلزم TLS للإصدار `3`.
 
-### users
+#### users
 
 مستخدمو HTTP، ويُتحقَّق منهم عبر ترويسة `Authorization`.
 
-لا تلزم مصادقة إذا كانت فارغة.
+لا تلزم المصادقة إذا كان فارغًا.
 
-### users.address
+#### users.address
 
 قائمة ببادئات IP ضمن [address](#address) المحجوزة للمستخدم.
 
-### users.allowed_routes
+#### users.allowed_routes
 
 قائمة ببادئات IP المسموح للمستخدم بالإعلان عنها للخادم.
 
@@ -77,21 +77,19 @@ title: خادم MASQUE
 
 لا تُقبل أي مسارات مُعلَن عنها افتراضيًا.
 
-يجب ألا تقع البادئات ضمن [address](#address) وألا تتداخل مع بادئات المستخدمين الآخرين.
-
-### tls
+#### tls
 
 إعدادات TLS، راجع [TLS](/configuration/shared/tls/#inbound).
 
 يجب تشغيل وكيل IP عبر TLS أو QUIC. اتركه معطّلًا فقط عندما يكون الخادم خلف وسيط HTTP يتولى إنهاء TLS.
 
-### path
+#### path
 
 مسار قالب URI لمورد وكيل IP، ويمكن أن يحتوي على المتغيرين `target` و `ipproto`.
 
 يُستخدم `/.well-known/masque/ip/{target}/{ipproto}/` افتراضيًا.
 
-### address
+#### address
 
 **مطلوب**
 
@@ -99,7 +97,7 @@ title: خادم MASQUE
 
 يستخدم الخادم نفسه عنوان البادئة، وتُعيَّن العناوين الأخرى داخل البادئة للعملاء.
 
-### advertise_routes
+#### advertise_routes
 
 قائمة بادئات IP للإعلان عنها للعملاء، إضافةً إلى شبكة النفق.
 
@@ -107,7 +105,7 @@ title: خادم MASQUE
 
 يُعلَن عن جميع العناوين افتراضيًا.
 
-### system
+#### system
 
 استخدام واجهة النظام.
 
@@ -115,30 +113,30 @@ title: خادم MASQUE
 
 إذا كان معطّلًا، يستخدم sing-box مكدس الشبكة الداخلي.
 
-### name
+#### name
 
 اسم واجهة مخصص لواجهة النظام.
 
 يُستخدم اسم واجهة `masque` مُولَّد تلقائيًا افتراضيًا.
 
-### mtu
+#### mtu
 
 قيمة MTU للنفق.
 
 يُستخدم `1280` افتراضيًا.
 
-## حقول HTTP2 [#http2-fields]
+### حقول HTTP2 [#http2-fields]
 
 عندما يحتوي `version` على `2`.
 
 راجع [حقول HTTP2](/configuration/shared/http2/) للتفاصيل.
 
-## حقول QUIC [#quic-fields]
+### حقول QUIC [#quic-fields]
 
 عندما يحتوي `version` على `3` (افتراضيًا)، تُستبدل [حقول HTTP2](#http2-fields) بحقول QUIC.
 
 راجع [حقول QUIC](/configuration/shared/quic/) للتفاصيل.
 
-## حقول UDP NAT [#udp-nat-fields]
+### حقول UDP NAT [#udp-nat-fields]
 
 راجع [حقول UDP NAT](/configuration/shared/udp-nat/) للتفاصيل.

@@ -10,7 +10,7 @@ title: OpenVPN సర్వర్
 
 </Callout>
 
-## నిర్మాణం [#structure]
+### నిర్మాణం [#structure]
 
 ```json
 {
@@ -106,17 +106,17 @@ title: OpenVPN సర్వర్
 
 <Callout type="info">
 
-ఒకే అంశం ఉంటే, JSON అర్రేలోని చదరపు బ్రాకెట్లను `[]` వదిలివేయవచ్చు.
+కంటెంట్ కేవలం ఒకే అంశంగా ఉన్నప్పుడు JSON Array [] ట్యాగ్‌ను వదిలివేయవచ్చు
 
 </Callout>
 
-## లిజెన్ ఫీల్డ్‌లు [#listen-fields]
+### లిజెన్ ఫీల్డ్‌లు [#listen-fields]
 
 వివరాల కోసం [లిజెన్ ఫీల్డ్‌లు](/configuration/shared/listen/) చూడండి. `udp_timeout` కింద ఉన్న [UDP NAT ఫీల్డ్‌లు](#udp-nat-fields) లో భాగం.
 
-## ఫీల్డ్‌లు [#fields]
+### ఫీల్డ్‌లు [#fields]
 
-### system
+#### system
 
 సిస్టమ్ ఇంటర్‌ఫేస్ ఉపయోగించండి.
 
@@ -124,19 +124,19 @@ title: OpenVPN సర్వర్
 
 నిలిపివేస్తే, sing-box అంతర్గత నెట్‌వర్క్ స్టాక్‌ను ఉపయోగిస్తుంది.
 
-### name
+#### name
 
 సిస్టమ్ ఇంటర్‌ఫేస్ కోసం కస్టమ్ ఇంటర్‌ఫేస్ పేరు.
 
 డిఫాల్ట్‌గా స్వయంచాలకంగా రూపొందించబడిన `ovpn` ఇంటర్‌ఫేస్ పేరు ఉపయోగించబడుతుంది.
 
-### mtu
+#### mtu
 
 OpenVPN ఇంటర్‌ఫేస్ MTU.
 
 డిఫాల్ట్‌గా `1500` ఉపయోగించబడుతుంది.
 
-### mode
+#### mode
 
 OpenVPN సెషన్ మోడ్; `tls` లేదా `static_key` లో ఒకటి.
 
@@ -144,7 +144,7 @@ OpenVPN సెషన్ మోడ్; `tls` లేదా `static_key` లో ఒ
 
 `static_key` TLS కంట్రోల్ ఛానెల్ లేదా ఫార్వర్డ్ సీక్రెసీ లేకుండా ఒక పీర్‌కు సేవ అందిస్తుంది.
 
-### network
+#### network
 
 OpenVPN ట్రాన్స్‌పోర్ట్ నెట్‌వర్క్; `udp` లేదా `tcp` లో ఒకటి.
 
@@ -152,19 +152,19 @@ OpenVPN ట్రాన్స్‌పోర్ట్ నెట్‌వర్�
 
 ఒక ఎండ్‌పాయింట్‌కు ఒకే ట్రాన్స్‌పోర్ట్ నెట్‌వర్క్ అందించబడుతుంది; TCP మరియు UDP రెండింటినీ అందించడానికి, వేర్వేరు `address` సబ్‌నెట్‌లతో రెండు ఎండ్‌పాయింట్‌లను కాన్ఫిగర్ చేయండి.
 
-### remote
+#### remote
 
 UDP `static_key` సర్వర్ కోసం స్థిర రిమోట్ పీర్ అడ్రస్.
 
 UDP `static_key` మోడ్‌లో `remote_port` తో అవసరం.
 
-### remote_port
+#### remote_port
 
 UDP `static_key` సర్వర్ కోసం స్థిర రిమోట్ పీర్ పోర్ట్.
 
 UDP `static_key` మోడ్‌లో `remote` తో అవసరం.
 
-### max_clients
+#### max_clients
 
 స్థాపించబడిన మరియు పెండింగ్‌లో ఉన్న TLS క్లయెంట్ సెషన్‌ల గరిష్ఠ సంఖ్య.
 
@@ -172,7 +172,7 @@ UDP `static_key` మోడ్‌లో `remote` తో అవసరం.
 
 `static_key` మోడ్‌లో `0` లేదా `1` ఉండాలి.
 
-### address
+#### address
 
 **అవసరం**
 
@@ -186,25 +186,25 @@ OpenVPN సర్వర్ అడ్రస్ ప్రిఫిక్స్‌�
 
 `static_key` మోడ్‌లో ఇవి అడ్రస్ పూల్‌లకు బదులుగా స్థానిక టన్నెల్ ప్రిఫిక్స్‌లు.
 
-### peer_address
+#### peer_address
 
 IPv4 టన్నెల్ పీర్ అడ్రస్.
 
 `static_key` మోడ్‌లో IPv4 `address` కాన్ఫిగర్ చేసినప్పుడు అవసరం.
 
-### peer_address_ipv6
+#### peer_address_ipv6
 
 IPv6 టన్నెల్ పీర్ అడ్రస్.
 
 `static_key` మోడ్‌లో IPv6 `address` కాన్ఫిగర్ చేసినప్పుడు అవసరం.
 
-### topology
+#### topology
 
 క్లయెంట్‌లకు పంపబడే OpenVPN టోపాలజీ; `subnet`, `p2p` లేదా `net30` లో ఒకటి.
 
 TLS మోడ్‌లో డిఫాల్ట్‌గా `subnet` ఉపయోగించబడుతుంది. `static_key` మోడ్‌లో డిఫాల్ట్‌గా `p2p` ఉపయోగించబడుతుంది.
 
-### duplicate_cn
+#### duplicate_cn
 
 ఒకే ప్రమాణీకరించబడిన సర్టిఫికెట్ కామన్ నేమ్ లేదా వినియోగదారు పేరుతో అనేక యాక్టివ్ క్లయెంట్‌లను అనుమతించండి.
 
@@ -214,7 +214,7 @@ TLS మోడ్‌లో డిఫాల్ట్‌గా `subnet` ఉపయ�
 
 TLS మోడ్‌లో మాత్రమే అందుబాటులో ఉంటుంది.
 
-### users
+#### users
 
 OpenVPN వినియోగదారు పేరు/పాస్‌వర్డ్ వినియోగదారుల జాబితా.
 
@@ -222,21 +222,21 @@ OpenVPN వినియోగదారు పేరు/పాస్‌వర్�
 
 TLS మోడ్‌లో మాత్రమే అందుబాటులో ఉంటుంది.
 
-### users.username
+#### users.username
 
 వినియోగదారు పేరు.
 
-### users.password
+#### users.password
 
 పాస్‌వర్డ్.
 
-### users.address
+#### users.address
 
 <Callout type="info" title="sing-box 1.15.0 నుండి" />
 
 వినియోగదారు కోసం రిజర్వ్ చేసిన, [address](#address) పరిధిలోని IP ప్రిఫిక్స్‌ల జాబితా.
 
-### static_key
+#### static_key
 
 OpenVPN స్టాటిక్ కీ కంటెంట్.
 
@@ -244,7 +244,7 @@ OpenVPN స్టాటిక్ కీ కంటెంట్.
 
 `static_key_path` తో విరుద్ధం.
 
-### static_key_path
+#### static_key_path
 
 OpenVPN స్టాటిక్ కీ మార్గం.
 
@@ -252,7 +252,7 @@ OpenVPN స్టాటిక్ కీ మార్గం.
 
 `static_key` తో విరుద్ధం.
 
-### key_direction
+#### key_direction
 
 స్టాటిక్ కీ దిశ; `server` లేదా `client` లో ఒకటి.
 
@@ -260,13 +260,13 @@ OpenVPN స్టాటిక్ కీ మార్గం.
 
 `static_key` మోడ్‌లో మాత్రమే అందుబాటులో ఉంటుంది.
 
-### tls
+#### tls
 
 TLS మోడ్‌లో అవసరం.
 
 OpenVPN కంట్రోల్ ఛానెల్ TLS కాన్ఫిగరేషన్.
 
-### tls.certificate
+#### tls.certificate
 
 TLS సర్వర్ సర్టిఫికెట్ కంటెంట్.
 
@@ -274,7 +274,7 @@ TLS సర్వర్ సర్టిఫికెట్ కంటెంట్.
 
 `tls.certificate_path` తో విరుద్ధం.
 
-### tls.certificate_path
+#### tls.certificate_path
 
 TLS సర్వర్ సర్టిఫికెట్ మార్గం.
 
@@ -282,7 +282,7 @@ TLS సర్వర్ సర్టిఫికెట్ మార్గం.
 
 `tls.certificate` తో విరుద్ధం.
 
-### tls.key
+#### tls.key
 
 TLS సర్వర్ ప్రైవేట్ కీ కంటెంట్.
 
@@ -290,7 +290,7 @@ TLS సర్వర్ ప్రైవేట్ కీ కంటెంట్.
 
 `tls.key_path` తో విరుద్ధం.
 
-### tls.key_path
+#### tls.key_path
 
 TLS సర్వర్ ప్రైవేట్ కీ మార్గం.
 
@@ -298,7 +298,7 @@ TLS సర్వర్ ప్రైవేట్ కీ మార్గం.
 
 `tls.key` తో విరుద్ధం.
 
-### tls.client_certificate
+#### tls.client_certificate
 
 క్లయెంట్ సర్టిఫికెట్‌లను ధృవీకరించడానికి ఉపయోగించే TLS CA సర్టిఫికెట్ కంటెంట్.
 
@@ -306,7 +306,7 @@ TLS సర్వర్ ప్రైవేట్ కీ మార్గం.
 
 `tls.client_certificate_path` తో విరుద్ధం.
 
-### tls.client_certificate_path
+#### tls.client_certificate_path
 
 క్లయెంట్ సర్టిఫికెట్‌లను ధృవీకరించడానికి ఉపయోగించే TLS CA సర్టిఫికెట్ మార్గం.
 
@@ -314,7 +314,7 @@ TLS సర్వర్ ప్రైవేట్ కీ మార్గం.
 
 `tls.client_certificate` తో విరుద్ధం.
 
-### tls.verify_client_certificate
+#### tls.verify_client_certificate
 
 OpenVPN క్లయెంట్ సర్టిఫికెట్ విధానం; `require`, `optional` లేదా `none` లో ఒకటి.
 
@@ -324,37 +324,37 @@ OpenVPN క్లయెంట్ సర్టిఫికెట్ విధా�
 
 `none` గా సెట్ చేస్తే, క్లయెంట్ సర్టిఫికెట్‌లు అభ్యర్థించబడవు.
 
-### tls.client_name
+#### tls.client_name
 
 ఆశించిన క్లయెంట్ సర్టిఫికెట్ పేరు. ఖాళీగా ఉన్నప్పుడు నిలిపివేయబడుతుంది.
 
-### tls.client_name_type
+#### tls.client_name_type
 
 `tls.client_name` ద్వారా మ్యాచ్ చేయబడే సర్టిఫికెట్ ఫీల్డ్; `subject`, `name`, లేదా `name-prefix` లో ఒకటి.
 
 `tls.client_name` కాన్ఫిగర్ చేసినప్పుడు డిఫాల్ట్‌గా `name` ఉపయోగించబడుతుంది.
 
-### tls.peer_fingerprint
+#### tls.peer_fingerprint
 
 క్లయెంట్ లీఫ్ సర్టిఫికెట్‌ల యొక్క అనుమతించబడిన SHA-256 ఫింగర్‌ప్రింట్‌లు. క్లయెంట్ CA లేకుండా కూడా ఫింగర్‌ప్రింట్-మాత్రమే ధృవీకరణను ఉపయోగించవచ్చు.
 
-### tls.crl_path
+#### tls.crl_path
 
 రద్దు చేయబడిన క్లయెంట్ సర్టిఫికెట్‌లను తిరస్కరించడానికి ఉపయోగించే సర్టిఫికెట్ రద్దు జాబితా మార్గం.
 
-### tls.remote_certificate_ku
+#### tls.remote_certificate_ku
 
 OpenVPN `remote-cert-ku` ఫార్మాట్‌లో అవసరమైన క్లయెంట్ సర్టిఫికెట్ కీ వినియోగ మాస్క్‌లు.
 
-### tls.remote_certificate_eku
+#### tls.remote_certificate_eku
 
 అవసరమైన క్లయెంట్ సర్టిఫికెట్ ఎక్స్‌టెండెడ్ కీ వినియోగం. స్పష్టంగా కాన్ఫిగర్ చేసిన `tls.remote_certificate_tls` తో విరుద్ధం.
 
-### tls.remote_certificate_tls
+#### tls.remote_certificate_tls
 
 క్లయెంట్ సర్టిఫికెట్ ప్రయోజన తనిఖీ; `server`, `client`, లేదా `none` లో ఒకటి. డిఫాల్ట్‌గా `client` ఉపయోగించబడుతుంది.
 
-### tls.certificate_profile
+#### tls.certificate_profile
 
 సర్టిఫికెట్ ప్రొఫైల్; `insecure`, `legacy`, `preferred`, లేదా `suiteb` లో ఒకటి.
 
@@ -364,25 +364,25 @@ OpenVPN `remote-cert-ku` ఫార్మాట్‌లో అవసరమైన
 
 `suiteb` ఎంచుకున్నప్పుడు, `tls.cipher` ఖాళీగా ఉంటే TLS 1.2 సైఫర్ జాబితా డిఫాల్ట్‌గా Suite B ECDHE-ECDSA AES-GCM సూట్‌లను ఉపయోగిస్తుంది, మరియు `tls.groups` ఖాళీగా ఉంటే TLS గ్రూప్‌లు డిఫాల్ట్‌గా `secp256r1` మరియు `secp384r1` ను ఉపయోగిస్తాయి.
 
-### tls.ns_certificate_type
+#### tls.ns_certificate_type
 
 నిలిపివేయబడిన Netscape సర్టిఫికెట్ రకం తనిఖీ; `server` లేదా `client` లో ఒకటి.
 
-### tls.version_min
+#### tls.version_min
 
 కనీస TLS వెర్షన్. డిఫాల్ట్‌గా `1.2` ఉపయోగించబడుతుంది.
 
-### tls.version_max
+#### tls.version_max
 
 గరిష్ఠ TLS వెర్షన్. డిఫాల్ట్‌గా మద్దతు ఉన్న గరిష్ఠ వెర్షన్ ఉపయోగించబడుతుంది.
 
-### tls.cipher
+#### tls.cipher
 
 TLS 1.2 మరియు అంతకుముందు వెర్షన్‌లకు అనుమతించబడిన కోలన్-వేరుచేసిన OpenSSL లేదా IANA సైఫర్ సూట్ పేర్లు, ఉదాహరణకు `ECDHE-ECDSA-AES256-GCM-SHA384` లేదా `TLS-ECDHE-ECDSA-WITH-AES-256-GCM-SHA384`. జాబితా క్రమం విస్మరించబడుతుంది.
 
 ఖాళీగా ఉన్నప్పుడు డిఫాల్ట్ TLS సైఫర్ సూట్‌లు ఉపయోగించబడతాయి.
 
-### tls.groups
+#### tls.groups
 
 కోలన్-వేరుచేసిన TLS కీ ఎక్స్‌ఛేంజ్ గ్రూప్‌లు. జాబితా క్రమం విస్మరించబడుతుంది.
 
@@ -390,7 +390,7 @@ TLS 1.2 మరియు అంతకుముందు వెర్షన్‌�
 
 ఖాళీగా ఉన్నప్పుడు డిఫాల్ట్ TLS గ్రూప్‌లు ఉపయోగించబడతాయి.
 
-### tls.control_wrap
+#### tls.control_wrap
 
 OpenVPN కంట్రోల్ ఛానెల్ ర్యాపింగ్.
 
@@ -398,7 +398,7 @@ OpenVPN `tls-auth`, `tls-crypt` మరియు `tls-crypt-v2` లకు సమ�
 
 డిఫాల్ట్‌గా నిలిపివేయబడింది.
 
-### tls.control_wrap.type
+#### tls.control_wrap.type
 
 **అవసరం**
 
@@ -406,7 +406,7 @@ OpenVPN `tls-auth`, `tls-crypt` మరియు `tls-crypt-v2` లకు సమ�
 
 `tls_crypt_v2` కోసం, కీ అనేది సర్వర్ కీ.
 
-### tls.control_wrap.key
+#### tls.control_wrap.key
 
 కంట్రోల్ ఛానెల్ ర్యాపింగ్ కీ కంటెంట్.
 
@@ -414,7 +414,7 @@ OpenVPN `tls-auth`, `tls-crypt` మరియు `tls-crypt-v2` లకు సమ�
 
 `tls.control_wrap.key_path` తో విరుద్ధం.
 
-### tls.control_wrap.key_path
+#### tls.control_wrap.key_path
 
 కంట్రోల్ ఛానెల్ ర్యాపింగ్ కీ మార్గం.
 
@@ -422,7 +422,7 @@ OpenVPN `tls-auth`, `tls-crypt` మరియు `tls-crypt-v2` లకు సమ�
 
 `tls.control_wrap.key` తో విరుద్ధం.
 
-### tls.control_wrap.direction
+#### tls.control_wrap.direction
 
 OpenVPN `tls-auth` కీ దిశ; `server` లేదా `client` లో ఒకటి.
 
@@ -432,7 +432,7 @@ OpenVPN `tls-auth` కీ దిశ; `server` లేదా `client` లో ఒ�
 
 ఖాళీగా ఉంటే, రెండు పీర్‌లలో వదిలివేసిన `key-direction` కు అనుగుణంగా కీ రెండు దిశలలో ఉపయోగించబడుతుంది.
 
-### tls.control_wrap.force_cookie
+#### tls.control_wrap.force_cookie
 
 UDP ద్వారా `tls-crypt-v2` క్లయెంట్‌లు స్టేట్‌లెస్ సెషన్ కుకీలకు మద్దతు ఇవ్వాలని కోరండి.
 
@@ -440,7 +440,7 @@ UDP ద్వారా `tls-crypt-v2` క్లయెంట్‌లు స్�
 
 డిఫాల్ట్‌గా నిలిపివేయబడింది.
 
-### cipher
+#### cipher
 
 `static_key` మోడ్‌లో ఉపయోగించే డేటా-ఛానెల్ సైఫర్.
 
@@ -448,7 +448,7 @@ UDP ద్వారా `tls-crypt-v2` క్లయెంట్‌లు స్�
 
 `static_key` మోడ్‌లో మాత్రమే అందుబాటులో ఉంటుంది.
 
-### data_ciphers
+#### data_ciphers
 
 అనుమతించబడిన OpenVPN డేటా ఛానెల్ సైఫర్‌లు.
 
@@ -458,7 +458,7 @@ AES-GCM కుటుంబంలో `AES-192-GCM` ఉంది. నిలుప�
 
 TLS మోడ్‌లో మాత్రమే అందుబాటులో ఉంటుంది.
 
-### data_ciphers_fallback
+#### data_ciphers_fallback
 
 సైఫర్ చర్చకు మద్దతు ఇవ్వని పాత క్లయెంట్‌ల కోసం OpenVPN డేటా ఛానెల్ సైఫర్.
 
@@ -468,69 +468,69 @@ OpenVPN `data-ciphers-fallback` కు సమానం.
 
 TLS మోడ్‌లో మాత్రమే అందుబాటులో ఉంటుంది.
 
-### auth
+#### auth
 
 OpenVPN డేటా ఛానెల్ ప్రమాణీకరణ డైజెస్ట్.
 
 డిఫాల్ట్‌గా `SHA1` ఉపయోగించబడుతుంది. ఇది AEAD కాని డేటా సైఫర్‌లకు మరియు `tls_auth` కు మాత్రమే వర్తిస్తుంది.
 
-### mss_fix
+#### mss_fix
 
 TCP MSS ను క్లాంప్ చేయడానికి ఉపయోగించే గరిష్ఠ ఎన్‌క్యాప్సులేట్ చేసిన ప్యాకెట్ పరిమాణం. అప్‌స్ట్రీమ్ డిఫాల్ట్ గణన డిఫాల్ట్ MTU తో `1492` ఉపయోగిస్తుంది.
 
-### mss_fix_disabled
+#### mss_fix_disabled
 
 డిఫాల్ట్ క్లాంప్‌తో సహా MSS క్లాంపింగ్‌ను నిలిపివేయండి.
 
-### mss_fix_mode
+#### mss_fix_mode
 
 స్పష్టమైన `mss_fix` కోసం గణన మోడ్; `mtu` లేదా `fixed` లో ఒకటి. `mss_fix` అవసరం.
 
-### replay_window
+#### replay_window
 
 UDP డేటా-ఛానెల్ రీప్లే విండో పరిమాణం. డిఫాల్ట్‌గా `64` ఉపయోగించబడుతుంది.
 
-### replay_window_time
+#### replay_window_time
 
 UDP రీప్లే విండో వ్యవధి. డిఫాల్ట్‌గా `15s` ఉపయోగించబడుతుంది. విలువ పూర్తి సెకన్లను ఉపయోగించాలి.
 
-### push
+#### push
 
 క్లయెంట్‌లకు పంపబడే ఎంపికలు.
 
-### push.routes
+#### push.routes
 
 క్లయెంట్‌లకు పంపడానికి రూట్‌లు.
 
 IPv4 మరియు IPv6 ప్రిఫిక్స్‌లను కలిపి ఉపయోగించవచ్చు.
 
-### push.dns
+#### push.dns
 
 క్లయెంట్‌లకు పంపడానికి DNS సర్వర్ అడ్రస్‌లు.
 
 పాత `dhcp-option DNS`/`DNS6` ఉపయోగిస్తుంది. పంపబడిన ఆధునిక DNS సర్వర్ గ్రూప్ అనుకూల క్లయెంట్‌లలో ఈ అడ్రస్‌లను ఓవర్‌రైడ్ చేస్తుంది.
 
-### push.dns_servers
+#### push.dns_servers
 
 పంపడానికి ఆధునిక OpenVPN DNS సర్వర్ గ్రూప్‌లు. ప్రతి ఎంట్రీలో `priority`, `addresses`, ఐచ్ఛిక `resolve_domains`, `dnssec`, `transport` మరియు `sni` ఉంటాయి.
 
 అడ్రస్‌లు IP అడ్రస్ లేదా `IP:port` (IPv6 పోర్ట్‌లు `[IPv6]:port` ఉపయోగిస్తాయి) ను ఆమోదిస్తాయి. `transport` అనేది `plain`, `dot`, లేదా `doh` లో ఒకటి; `dnssec` అనేది `yes`, `optional`, లేదా `no` లో ఒకటి. OpenVPN క్లయెంట్‌లు అత్యల్ప ప్రాధాన్యత సంఖ్య ఉన్న గ్రూప్‌ను మాత్రమే వర్తింపజేస్తాయి.
 
-### push.search_domains
+#### push.search_domains
 
 పంపడానికి ఆధునిక OpenVPN సెర్చ్ డొమైన్‌లు.
 
-### push.dhcp_options
+#### push.dhcp_options
 
 `dhcp-option` ప్రిఫిక్స్ లేకుండా పంపడానికి అదనపు పాత `dhcp-option` విలువలు.
 
-### push.redirect_gateway
+#### push.redirect_gateway
 
 క్లయెంట్‌లకు `redirect-gateway` ను పంపండి; ఇది `push.redirect_gateway_flags` ప్రకారం క్లయెంట్ ట్రాఫిక్‌ను VPN ద్వారా రూట్ చేస్తుంది.
 
 `push.redirect_gateway_flags` ఖాళీగా ఉన్నప్పుడు డిఫాల్ట్‌గా `def1` ఉపయోగించబడుతుంది.
 
-### push.redirect_gateway_flags
+#### push.redirect_gateway_flags
 
 క్లయెంట్‌లకు పంపడానికి OpenVPN `redirect-gateway` ఫ్లాగ్‌లు.
 
@@ -538,11 +538,11 @@ IPv4 మరియు IPv6 ప్రిఫిక్స్‌లను కలి�
 
 డిఫాల్ట్‌గా `def1` ఉపయోగించబడుతుంది.
 
-### push.block_outside_dns
+#### push.block_outside_dns
 
 క్లయెంట్‌లకు `block-outside-dns` ను పంపండి; ఇది Windows క్లయెంట్‌లలో VPN వెలుపల ఉన్న DNS క్వెరీలను బ్లాక్ చేస్తుంది.
 
-### push.ping_interval
+#### push.ping_interval
 
 క్లయెంట్‌లకు పంపబడే OpenVPN `ping` విరామం.
 
@@ -552,7 +552,7 @@ IPv4 మరియు IPv6 ప్రిఫిక్స్‌లను కలి�
 
 డిఫాల్ట్‌గా నిలిపివేయబడింది.
 
-### push.ping_restart
+#### push.ping_restart
 
 క్లయెంట్‌లకు పంపబడే OpenVPN `ping-restart` టైమ్‌అవుట్.
 
@@ -562,7 +562,7 @@ IPv4 మరియు IPv6 ప్రిఫిక్స్‌లను కలి�
 
 డిఫాల్ట్‌గా నిలిపివేయబడింది.
 
-### ping_interval
+#### ping_interval
 
 క్లయెంట్‌కు ఏ ప్యాకెట్ పంపబడనప్పుడు సర్వర్ డేటా-ఛానెల్ పింగ్ పంపడానికి ముందు విరామం.
 
@@ -572,7 +572,7 @@ IPv4 మరియు IPv6 ప్రిఫిక్స్‌లను కలి�
 
 డిఫాల్ట్‌గా నిలిపివేయబడింది.
 
-### ping_restart
+#### ping_restart
 
 ప్యాకెట్ స్వీకరించకుండా సర్వర్ క్లయెంట్ సెషన్‌ను మూసివేసే ముందు సమయం.
 
@@ -582,7 +582,7 @@ IPv4 మరియు IPv6 ప్రిఫిక్స్‌లను కలి�
 
 డిఫాల్ట్‌గా నిలిపివేయబడింది.
 
-### renegotiate_interval
+#### renegotiate_interval
 
 OpenVPN TLS రీనెగోషియేషన్ విరామం.
 
@@ -590,25 +590,25 @@ OpenVPN TLS రీనెగోషియేషన్ విరామం.
 
 TLS మోడ్‌లో మాత్రమే అందుబాటులో ఉంటుంది.
 
-### renegotiate_disabled
+#### renegotiate_disabled
 
 డిఫాల్ట్ విరామంతో సహా సమయ-ఆధారిత TLS రీనెగోషియేషన్‌ను నిలిపివేయండి.
 
 TLS మోడ్‌లో మాత్రమే అందుబాటులో ఉంటుంది.
 
-### renegotiate_bytes
+#### renegotiate_bytes
 
 ఇన్ని బైట్‌ల తర్వాత డేటా-ఛానెల్ కీలను రీనెగోషియేట్ చేయండి. `0` సైఫర్‌పై ఆధారపడిన OpenVPN డిఫాల్ట్‌ను ఉపయోగిస్తుంది.
 
 TLS మోడ్‌లో మాత్రమే అందుబాటులో ఉంటుంది.
 
-### renegotiate_packets
+#### renegotiate_packets
 
 ఇన్ని ప్యాకెట్‌ల తర్వాత డేటా-ఛానెల్ కీలను రీనెగోషియేట్ చేయండి. `0` సైఫర్‌పై ఆధారపడిన OpenVPN డిఫాల్ట్‌ను ఉపయోగిస్తుంది.
 
 TLS మోడ్‌లో మాత్రమే అందుబాటులో ఉంటుంది.
 
-### handshake_window
+#### handshake_window
 
 ప్రారంభ TLS హ్యాండ్‌షేక్ మరియు ప్రతి TLS రీనెగోషియేషన్ కోసం అనుమతించబడిన గరిష్ఠ సమయం.
 
@@ -616,7 +616,7 @@ TLS మోడ్‌లో మాత్రమే అందుబాటులో �
 
 TLS మోడ్‌లో మాత్రమే అందుబాటులో ఉంటుంది.
 
-## UDP NAT ఫీల్డ్‌లు [#udp-nat-fields]
+### UDP NAT ఫీల్డ్‌లు [#udp-nat-fields]
 
 ఈ ఫీల్డ్‌లు OpenVPN ఇంటర్‌ఫేస్ ద్వారా ట్రాఫిక్ కోసం UDP సెషన్‌లను కాన్ఫిగర్ చేస్తాయి.
 

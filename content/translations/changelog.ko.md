@@ -8,6 +8,7 @@ title: 변경 내역
 * Tailscale 엔드포인트에 사용자 지정 DERP 및 별도 다이얼러 옵션 추가 **2**
 * MASQUE 서버에 사용자별 라우트 인가 추가 **3**
 * OpenConnect에 F5 SAML 인증 지원 추가 **4**
+* MASQUE 클라이언트 및 Tailcat 옵션 업데이트 **5**
 * 버그 수정 및 개선
 
 **1**:
@@ -29,6 +30,12 @@ WireGuard 피어의 `allowed_ips`는 지원이 중단되었으며 sing-box 1.17.
 **4**:
 
 [OpenConnect 클라이언트](/configuration/endpoint/openconnect/#external_auth_disabled) 엔드포인트가 이제 sing-box 그래픽 클라이언트 및 `sing-box api`를 통해 F5 VPN 서버에 대한 SAML 인증을 지원합니다.
+
+**5**:
+
+[MASQUE 클라이언트](/configuration/endpoint/masque-client/)의 `capsule_include_context_id`가 [`disable_capsule_context_id`](/configuration/endpoint/masque-client/#disable_capsule_context_id)로 대체되었습니다.
+
+[Tailcat](/configuration/inbound/tailcat/#derp_servers)의 `derp_servers`가 이제 `host`, `derp_port` 및 `cert_name` 대신 `server`, `server_port` 및 `tls`를 사용합니다. `ipv4` 및 `ipv6`는 제거되었습니다.
 
 #### 1.14.11
 

@@ -332,6 +332,8 @@ Dostupné hodnoty, zároveň výchozí seznam:
 
 Pole řádků řetězu certifikátů serveru ve formátu PEM.
 
+U příchozích spojení koliduje s `certificate_path`.
+
 #### certificate_path
 
 <Callout type="info">
@@ -341,6 +343,8 @@ Při změně souboru se automaticky znovu načte.
 </Callout>
 
 Cesta k řetězu certifikátů serveru ve formátu PEM.
+
+U příchozích spojení koliduje s `certificate`.
 
 #### certificate_sha256
 
@@ -408,6 +412,8 @@ Cesta k soukromému klíči klienta ve formátu PEM.
 
 Pole řádků soukromého klíče serveru ve formátu PEM.
 
+Koliduje s `key_path`.
+
 #### key_path
 
 **Pouze server**
@@ -419,6 +425,8 @@ Při změně souboru se automaticky znovu načte.
 </Callout>
 
 Cesta k soukromému klíči serveru ve formátu PEM.
+
+Koliduje s `key`.
 
 #### client_authentication
 
@@ -442,6 +450,8 @@ Pokud má tato volba hodnotu `verify-if-given` nebo `require-and-verify`, je vy�
 
 Pole řádků řetězu certifikátů klienta ve formátu PEM.
 
+Koliduje s `client_certificate_path`.
+
 #### client_certificate_path
 
 **Pouze server**
@@ -453,6 +463,8 @@ Při změně souboru se automaticky znovu načte.
 </Callout>
 
 Seznam cest k řetězům certifikátů klienta ve formátu PEM.
+
+Koliduje s `client_certificate`.
 
 #### client_certificate_sha256
 
@@ -636,6 +648,8 @@ Při false se velikost záznamů TLS může upravovat ve snaze zlepšit latenci.
 
 Pole řádků klíče ECH ve formátu PEM.
 
+Koliduje s `ech.key_path`.
+
 #### key_path
 
 **Pouze server**
@@ -647,6 +661,8 @@ Při změně souboru se automaticky znovu načte.
 </Callout>
 
 Cesta ke klíči ECH ve formátu PEM.
+
+Koliduje s `ech.key`.
 
 #### config
 

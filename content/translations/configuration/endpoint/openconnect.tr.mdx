@@ -6,13 +6,14 @@ title: OpenConnect İstemcisi
 
 <Callout type="info" title="sing-box 1.15.0 sürümündeki değişiklikler">
 
+- ➕ [F5 SAML kimlik doğrulaması](#external_auth_disabled)
 - ➕ [on_demand](#on_demand)
 
 </Callout>
 
 **Yalnızca istemci**
 
-## Yapı [#structure]
+### Yapı [#structure]
 
 ```json
 {
@@ -127,9 +128,9 @@ title: OpenConnect İstemcisi
 
 </Callout>
 
-## Alanlar [#fields]
+### Alanlar [#fields]
 
-### system
+#### system
 
 Sistem arayüzünü kullanır.
 
@@ -137,13 +138,13 @@ Ayrıcalık gerektirir ve mevcut sistem arayüzleriyle çakışmamalıdır.
 
 Devre dışı bırakılırsa sing-box dahili ağ yığınını kullanır.
 
-### name
+#### name
 
 Sistem arayüzü için özel arayüz adı.
 
 Varsayılan olarak otomatik oluşturulan bir `oc` arayüz adı kullanılır.
 
-### server
+#### server
 
 **Zorunlu**
 
@@ -151,25 +152,25 @@ OpenConnect VPN sunucusunun HTTPS URL’si.
 
 Belirtilmezse `https://` şeması eklenir. URL kullanıcı bilgileri, sorguları ve parçaları desteklenmez.
 
-### flavor
+#### flavor
 
 OpenConnect protokol türü: `anyconnect`, `gp`, `fortinet`, `f5`, `pulse` veya `nc` değerlerinden biri.
 
 Varsayılan olarak `anyconnect` kullanılır.
 
-### username
+#### username
 
 Eşleşen kimlik doğrulama form alanlarını doldurmak için kullanılan kullanıcı adı.
 
-### password
+#### password
 
 Eşleşen kimlik doğrulama form alanlarını doldurmak için kullanılan parola.
 
-### auth_group
+#### auth_group
 
 Seçilen tür tarafından desteklendiğinde eşleşen bir grup, bölge (realm), etki alanı veya ağ geçidi seçimini önceden seçmek için kullanılan kimlik doğrulama grubu.
 
-### cookie
+#### cookie
 
 Önce kimlik bilgisi istemeden bağlanmak için kullanılan mevcut kimlik doğrulama oturumu.
 
@@ -184,13 +185,13 @@ Kabul edilen biçim `flavor` değerine bağlıdır:
 
 Sunucu sağlanan oturumu reddederse normal kimlik doğrulama denenir.
 
-### token
+#### token
 
 Eşleşen belirteç (token) alanlarını veya HTTP Bearer kimlik doğrulamasını otomatik yanıtlamak için belirteç yapılandırması.
 
 `token.secret` veya `token.secret_path` alanlarından biri zorunludur.
 
-### token.mode
+#### token.mode
 
 **Zorunlu**
 
@@ -201,7 +202,7 @@ Belirteç modu, aşağıdakilerden biri:
 - `stoken`: RSA SecurID yazılım belirteci.
 - `oidc`: HTTP Bearer kimlik doğrulaması için kullanılan OIDC erişim belirteci.
 
-### token.secret
+#### token.secret
 
 Yazılım belirteci gizli anahtarı.
 
@@ -213,31 +214,31 @@ Yazılım belirteci gizli anahtarı.
 
 `token.secret_path` ile çakışır.
 
-### token.secret_path
+#### token.secret_path
 
 Yazılım belirteci gizli anahtarının veya OIDC erişim belirtecinin dosya yolu.
 
 `token.secret` ile çakışır.
 
-### token.pin
+#### token.pin
 
 `stoken` modu için RSA SecurID PIN kodu.
 
-### token.password
+#### token.password
 
 `stoken` modunda parola korumalı RSA SecurID belirtecinin şifresini çözmek için parola.
 
-### token.device_id
+#### token.device_id
 
 `stoken` modunda aygıta bağlı RSA SecurID belirtecinin şifresini çözmek için aygıt kimliği.
 
-### token.counter
+#### token.counter
 
 `hotp` modu için başlangıç sayacı.
 
 Sıfırsa varsa `otpauth://` URI’sindeki sayaç kullanılır; aksi hâlde sayaç sıfırdan başlar.
 
-### reported_os
+#### reported_os
 
 Seçilen tür tarafından desteklendiğinde VPN sunucusuna bildirilen işletim sistemi kimliği.
 
@@ -245,71 +246,71 @@ Seçilen tür tarafından desteklendiğinde VPN sunucusuna bildirilen işletim s
 
 Varsayılan değer sistem platformuna göre seçilir: Windows’ta `win`, macOS’te `mac-intel`, Android’de `android`, iOS’te `apple-ios` ve diğer 64 bit veya 32 bit sistemlerde `linux-64` veya `linux`.
 
-### user_agent
+#### user_agent
 
 Seçilen tür tarafından desteklendiğinde VPN sunucusuna bildirilen kullanıcı aracısı (User-Agent).
 
 Varsayılan değer türe özgüdür. AnyConnect, Network Connect, Pulse ve F5 `AnyConnect-compatible OpenConnect VPN Agent v9.21`; GlobalProtect `PAN GlobalProtect`; Fortinet `Mozilla/5.0 SV1` kullanır.
 
-### version
+#### version
 
 Seçilen tür tarafından desteklendiğinde `user_agent` alanından ayrı olarak bildirilen istemci sürümü.
 
 Varsayılan olarak `v9.21` kullanılır.
 
-### local_hostname
+#### local_hostname
 
 Seçilen tür tarafından desteklendiğinde VPN sunucusuna bildirilen yerel ana makine adı.
 
 Varsayılan olarak sistem ana makine adı veya kullanılamıyorsa `localhost` kullanılır.
 
-### mobile
+#### mobile
 
 AnyConnect mobil istemci kimliği. Yapılandırıldığında her üç alan da zorunludur.
 
-### mobile.platform_version
+#### mobile.platform_version
 
 AnyConnect sunucusuna bildirilen mobil işletim sistemi sürümü.
 
-### mobile.device_type
+#### mobile.device_type
 
 AnyConnect sunucusuna bildirilen mobil aygıt modeli veya türü.
 
-### mobile.device_unique_id
+#### mobile.device_unique_id
 
 AnyConnect sunucusuna bildirilen mobil aygıt tanımlayıcısı.
 
-### csd
+#### csd
 
 AnyConnect CSD/ana makine taraması uyumluluk seçenekleri.
 
 Sunucu tarafından istendiğinde varsayılan olarak yerleşik CSD işleme kullanılır.
 
-### csd.wrapper_path
+#### csd.wrapper_path
 
 Harici bir AnyConnect CSD sarmalayıcı (wrapper) çalıştırılabilir dosyasının yolu.
 
 Boş bırakılırsa yerleşik CSD işleme kullanılır.
 
-### hip
+#### hip
 
 GlobalProtect HIP denetim ve rapor seçenekleri.
 
 Sunucu tarafından istendiğinde varsayılan olarak yerleşik HIP raporlaması kullanılır.
 
-### hip.wrapper_path
+#### hip.wrapper_path
 
 Harici bir GlobalProtect HIP rapor sarmalayıcı çalıştırılabilir dosyasının yolu.
 
 Boş bırakılırsa yerleşik HIP raporlaması kullanılır.
 
-### tncc
+#### tncc
 
 Network Connect TNCC uyumluluk seçenekleri.
 
 Sunucu tarafından istendiğinde varsayılan olarak yerleşik TNCC işleme kullanılır.
 
-### tncc.wrapper_path
+#### tncc.wrapper_path
 
 Harici bir Network Connect TNCC sarmalayıcı çalıştırılabilir dosyasının yolu.
 
@@ -317,13 +318,13 @@ Boş bırakılırsa yerleşik TNCC işleme kullanılır.
 
 `tncc.device_id`, `tncc.user_agent`, `tncc.machine_identification_enabled` ve `tncc.certificates` ile çakışır.
 
-### tncc.device_id
+#### tncc.device_id
 
 Yerleşik TNCC işleyicisi tarafından bildirilen aygıt kimliği.
 
 `tncc.wrapper_path` ile çakışır.
 
-### tncc.user_agent
+#### tncc.user_agent
 
 Yerleşik TNCC işleyicisi tarafından kullanılan kullanıcı aracısı.
 
@@ -331,13 +332,13 @@ Varsayılan olarak `Neoteris HC Http` kullanılır.
 
 `tncc.wrapper_path` ile çakışır.
 
-### tncc.machine_identification_enabled
+#### tncc.machine_identification_enabled
 
 Platform, ana makine adı ve gözlemlenen MAC adresleri dâhil yerleşik TNCC makine tanımlamasını etkinleştirir.
 
 `tncc.wrapper_path` ile çakışır.
 
-### tncc.certificates
+#### tncc.certificates
 
 Sertifika isteklerini yanıtlamak için yerleşik TNCC işleyicisi tarafından kullanılan makine sertifikaları.
 
@@ -345,19 +346,19 @@ Sertifika isteklerini yanıtlamak için yerleşik TNCC işleyicisi tarafından k
 
 `tncc.wrapper_path` ile çakışır.
 
-### tncc.certificates.certificate
+#### tncc.certificates.certificate
 
 PEM biçiminde TNCC makine sertifikası içeriği.
 
 `tncc.certificates.certificate_path` ile çakışır.
 
-### tncc.certificates.certificate_path
+#### tncc.certificates.certificate_path
 
 PEM biçiminde TNCC makine sertifikası yolu.
 
 `tncc.certificates.certificate` ile çakışır.
 
-### fortinet_host_check
+#### fortinet_host_check
 
 Sunucu tarafından istendiğinde gönderilen Fortinet hostcheck sonucu geçersiz kılması.
 
@@ -365,29 +366,29 @@ Sunucu tarafından istendiğinde gönderilen Fortinet hostcheck sonucu geçersiz
 
 Bazı Fortinet sunucuları yalnızca tanınan FortiClient kullanıcı aracılarından hostcheck ister. Sunucu politikası gerektiriyorsa `user_agent` alanını yapılandırın.
 
-### fortinet_host_check.hostcheck
+#### fortinet_host_check.hostcheck
 
 Fortinet hostcheck sonuç dizesi.
 
 Alışılagelmiş biçim `<security-status>,<os-version>` şeklindedir, örneğin `0100,10.0.19042`. `security-status` sırasıyla üçüncü taraf güvenlik duvarı, üçüncü taraf antivirüs, FortiClient güvenlik duvarı ve FortiClient antivirüsü temsil eden dört `0` veya `1` karakteri içerir.
 
-### fortinet_host_check.check_virtual_desktop
+#### fortinet_host_check.check_virtual_desktop
 
 Fortinet sanal masaüstü denetim sonuç dizesi.
 
 FortiClient alışılagelmiş olarak iki nokta üst üste ile ayrılmış MAC adreslerini `|` ile birleştirerek gönderir, örneğin `74:78:27:4d:81:93|84:1b:77:3a:95:84`.
 
-### no_udp
+#### no_udp
 
 İkincil DTLS veya ESP veri kanalını devre dışı bırakır ve yalnızca TLS veri kanalını kullanır.
 
-### dtls_local_port
+#### dtls_local_port
 
 Doğrudan DTLS veya ESP ikincil veri kanalı tarafından kullanılan yerel UDP bağlantı noktası.
 
 Varsayılan olarak otomatik seçilen geçici bir bağlantı noktası kullanılır.
 
-### compression_disabled
+#### compression_disabled
 
 AnyConnect sıkıştırma anlaşmasını devre dışı bırakır.
 
@@ -395,7 +396,7 @@ Varsayılan olarak sunucu desteklediğinde CSTP ve DTLS için durumsuz `oc-lz4` 
 
 `all` olarak ayarlanan `compression_mode` ile çakışır.
 
-### compression_mode
+#### compression_mode
 
 AnyConnect sıkıştırma modu, aşağıdakilerden biri:
 
@@ -404,27 +405,27 @@ AnyConnect sıkıştırma modu, aşağıdakilerden biri:
 
 Varsayılan olarak `stateless` kullanılır.
 
-### ipv6_disabled
+#### ipv6_disabled
 
 IPv6 tünel yapılandırması istemeyi ve kullanmayı devre dışı bırakır.
 
-### http_keepalive_disabled
+#### http_keepalive_disabled
 
 Kimlik doğrulama ve yapılandırma istekleri sırasında HTTP bağlantısının yeniden kullanımını devre dışı bırakır.
 
-### xml_post_disabled
+#### xml_post_disabled
 
 AnyConnect XML POST kimlik doğrulamasını devre dışı bırakır ve kimlik doğrulamayı eski GET akışıyla başlatır.
 
-### external_auth_disabled
+#### external_auth_disabled
 
 AnyConnect, GlobalProtect ve Fortinet için SSO ve SAML gibi harici tarayıcı kimlik doğrulamasını devre dışı bırakır.
 
-### password_authentication_disabled
+#### password_authentication_disabled
 
 Sunucu başarısız bir kimlik doğrulama formu döndürürse OpenConnect `--no-passwd` davranışına uygun olarak AnyConnect kimlik doğrulamasını sonlandırır.
 
-### tcp_keep_alive_enabled
+#### tcp_keep_alive_enabled
 
 Doğrudan VPN sunucu bağlantıları için TCP keep-alive özelliğini etkinleştirir.
 
@@ -432,11 +433,11 @@ Doğrudan VPN sunucu bağlantıları için TCP keep-alive özelliğini etkinleş
 
 `disable_tcp_keep_alive` ile çakışır.
 
-### pfs
+#### pfs
 
 TLS 1.2 ve daha önceki sürümler için ileri gizlilik (forward secrecy) sağlayan TLS şifre paketlerini zorunlu kılar.
 
-### mtu
+#### mtu
 
 Tercih edilen tünel MTU değeri.
 
@@ -444,7 +445,7 @@ Tercih edilen tünel MTU değeri.
 
 `576` altındaki sıfır olmayan değerler `576` olarak kabul edilir. En büyük değer `65535`’tir.
 
-### base_mtu
+#### base_mtu
 
 Dış IP, aktarım ve protokol ek yükünden sonra AnyConnect, GlobalProtect, F5 ve Fortinet tünel MTU’sunu hesaplamak için kullanılan temel yol MTU’su.
 
@@ -452,7 +453,7 @@ Varsayılan olarak `1406` kullanılır.
 
 Bu türler `1280` altındaki değerleri `1280` olarak kabul eder. En büyük değer `65535`’tir.
 
-### dpd_interval
+#### dpd_interval
 
 Dead Peer Detection aralığını geçersiz kılar.
 
@@ -460,7 +461,7 @@ Varsayılan olarak sunucu tarafından sağlanan veya türe özgü aralık kullan
 
 `2s` altındaki pozitif değerler `2s` olarak kabul edilir. Değer negatif olamaz.
 
-### reconnect_timeout
+#### reconnect_timeout
 
 Başarısız yeniden bağlanma denemelerinden sonra biriken en fazla geri çekilme (backoff) süresi.
 
@@ -468,7 +469,7 @@ Varsayılan olarak `300s` kullanılır.
 
 Değer negatif olamaz.
 
-### trojan_interval
+#### trojan_interval
 
 GlobalProtect HIP raporları veya Network Connect TNCC denetimleri arasındaki aralığı geçersiz kılar.
 
@@ -476,35 +477,35 @@ Varsayılan olarak sunucu tarafından sağlanan aralık kullanılır. Sunucu sa�
 
 Değer negatif olamaz.
 
-### queue_length
+#### queue_length
 
 VPN aktarımı ile tünel arayüzü arasındaki gelen ve giden paket kuyruğu uzunluğu.
 
 Varsayılan olarak `32` kullanılır.
 
-### allow_insecure_crypto
+#### allow_insecure_crypto
 
 Eski VPN sunucularının gerektirdiği zayıf TLS ve DTLS şifre paketlerini ve TLS 1.0 uyumluluğunu etkinleştirir.
 
 Varsayılan olarak devre dışıdır; aksi hâlde 1.2 altındaki TLS sürümleri reddedilir.
 
-### tls
+#### tls
 
 OpenConnect TLS yapılandırması.
 
-### tls.insecure
+#### tls.insecure
 
 VPN sunucu sertifikası ve ana makine adı doğrulamasını devre dışı bırakır.
 
 Varsayılan olarak devre dışıdır. Mümkünse `tls.certificate_authority` veya `tls.peer_fingerprint` kullanın.
 
-### tls.server_name
+#### tls.server_name
 
 TLS SNI ve sertifika ana makine adı doğrulaması için kullanılan sunucu adı.
 
 Varsayılan olarak `server` içindeki ana makine adı kullanılır.
 
-### tls.peer_fingerprint
+#### tls.peer_fingerprint
 
 İzin verilen sunucu sertifikası parmak izleri. Tek bir dize veya liste belirtilebilir.
 
@@ -517,13 +518,13 @@ Desteklenen biçimler:
 
 Her biçimdeki kodlanmış parmak izi en az dört karakterlik bir öneke kısaltılabilir. Yapılandırıldığında eş sertifikasının bu parmak izlerinden biriyle eşleşmesi gerekir; bir eşleşme aksi hâlde güvenilmeyen bir sertifikaya yetki verebilir.
 
-### tls.system_trust_disabled
+#### tls.system_trust_disabled
 
 Sistem CA sertifika havuzunu devre dışı bırakır.
 
 Etkinleştirildiğinde güven oluşturmak için `tls.certificate_authority` veya `tls.peer_fingerprint` kullanın.
 
-### tls.certificate_authority
+#### tls.certificate_authority
 
 PEM biçiminde ek güvenilen CA sertifikası içeriği.
 
@@ -531,7 +532,7 @@ Sertifikalar sistem sertifika havuzuna eklenir.
 
 `tls.certificate_authority_path` ile çakışır.
 
-### tls.certificate_authority_path
+#### tls.certificate_authority_path
 
 PEM biçiminde ek güvenilen CA sertifikalarının yolu.
 
@@ -539,25 +540,25 @@ Sertifikalar sistem sertifika havuzuna eklenir.
 
 `tls.certificate_authority` ile çakışır.
 
-### tls.client_certificate
+#### tls.client_certificate
 
 PEM biçiminde istemci sertifika zinciri içeriği.
 
 `tls.client_certificate_path` ile çakışır.
 
-### tls.client_certificate_path
+#### tls.client_certificate_path
 
 PEM biçiminde istemci sertifika zinciri yolu.
 
 `tls.client_certificate` ile çakışır.
 
-### tls.client_key
+#### tls.client_key
 
 PEM biçiminde istemci özel anahtarı içeriği.
 
 `tls.client_key_path` ile çakışır.
 
-### tls.client_key_path
+#### tls.client_key_path
 
 PEM biçiminde istemci özel anahtarı yolu.
 
@@ -565,29 +566,29 @@ PEM biçiminde istemci özel anahtarı yolu.
 
 İstemci sertifikası ve anahtarının her ikisi de ayarlı veya her ikisi de boş olmalıdır.
 
-### tls.client_key_password
+#### tls.client_key_password
 
 Şifrelenmiş istemci özel anahtarı için parola.
 
-### tls.mca_certificate
+#### tls.mca_certificate
 
 PEM biçiminde AnyConnect çoklu sertifika kimlik doğrulaması (MCA) sertifika zinciri içeriği.
 
 `tls.mca_certificate_path` ile çakışır.
 
-### tls.mca_certificate_path
+#### tls.mca_certificate_path
 
 PEM biçiminde AnyConnect çoklu sertifika kimlik doğrulaması (MCA) sertifika zinciri yolu.
 
 `tls.mca_certificate` ile çakışır.
 
-### tls.mca_key
+#### tls.mca_key
 
 PEM biçiminde AnyConnect çoklu sertifika kimlik doğrulaması (MCA) özel anahtarı içeriği.
 
 `tls.mca_key_path` ile çakışır.
 
-### tls.mca_key_path
+#### tls.mca_key_path
 
 PEM biçiminde AnyConnect çoklu sertifika kimlik doğrulaması (MCA) özel anahtarı yolu.
 
@@ -595,60 +596,60 @@ PEM biçiminde AnyConnect çoklu sertifika kimlik doğrulaması (MCA) özel anah
 
 MCA sertifikası ve anahtarının her ikisi de ayarlı veya her ikisi de boş olmalıdır.
 
-### tls.mca_key_password
+#### tls.mca_key_password
 
 Şifrelenmiş MCA özel anahtarı için parola.
 
-### form_entries
+#### form_entries
 
 Kimlik doğrulama form alanı geçersiz kılmaları.
 
 Bir girdi ayarlıysa `submission_key` ile, değilse `form_id` ve `name` bileşimiyle eşleşir. Daha sonraki eşleşen girdiler önceliklidir.
 
-### form_entries.form_id
+#### form_entries.form_id
 
 `form_entries.submission_key` boş olduğunda `form_entries.name` ile birlikte kullanılan kimlik doğrulama form tanımlayıcısı.
 
-### form_entries.submission_key
+#### form_entries.submission_key
 
 Kimlik doğrulama alanı gönderim anahtarı.
 
 `form_entries.submission_key` veya hem `form_entries.form_id` hem de `form_entries.name` zorunludur.
 
-### form_entries.name
+#### form_entries.name
 
 `form_entries.submission_key` boş olduğunda `form_entries.form_id` ile birlikte kullanılan kimlik doğrulama alan adı.
 
-### form_entries.value
+#### form_entries.value
 
 Eşleşen kimlik doğrulama alanı için otomatik olarak sağlanan değer.
 
 `form_entries.promote` ile çakışır.
 
-### form_entries.promote
+#### form_entries.promote
 
 Otomatik değer sağlamak yerine eşleşen kimlik doğrulama alanını etkileşimli olarak ister.
 
 `form_entries.value` ile çakışır.
 
-### on_demand
+#### on_demand
 
 <Callout type="info" title="sing-box 1.15.0 sürümünden itibaren" />
 
 Gerektiğinde uç nokta bağlantısının kesilmesine izin verir.
 
-## UDP NAT alanları [#udp-nat-fields]
+### UDP NAT alanları [#udp-nat-fields]
 
 Ayrıntılar için [UDP NAT alanları](/configuration/shared/udp-nat/) bölümüne bakın.
 
-## Dial alanları [#dial-fields]
+### Dial alanları [#dial-fields]
 
 Ayrıntılar için [Dial alanları](/configuration/shared/dial/) bölümüne bakın.
 
-## Etkileşimli kimlik doğrulama [#interactive-authentication]
+### Etkileşimli kimlik doğrulama [#interactive-authentication]
 
 Uç noktada kimlik doğrulaması yapmak ve uç noktayı yönetmek için sing-box kontrol panelinde veya herhangi bir sing-box grafik istemcisinde `Araçlar` > `Uç noktalar` menüsünü kullanın.
 
-## DNS
+### DNS
 
 Gönderilen DNS ayarlarını kullanmak için bir [OpenConnect DNS sunucusu](/configuration/dns/server/openconnect/) yapılandırın.

@@ -70,15 +70,33 @@ DERP картасындағы DERP аймағының идентификатор
 
 #### derp_servers
 
-snake_case өріс атауларымен [DERPNode](https://pkg.go.dev/tailscale.com/tailcfg#DERPNode) пішіміндегі теңшелетін DERP серверлері.
+Теңшелетін DERP серверлері.
 
-`derp_map_url` және `derp_region` өрістерімен үйлеспейді.
-
-Массив мәнін `__HOST__` жолына орнату мынаны баптауға баламалы:
+Нысан пішімі:
 
 ```json
-{ "host": __HOST__ }
+{
+  "server": "",
+  "server_port": 0,
+  "stun_port": 0,
+  "tls": {}
+}
 ```
+
+Нысан өрістері:
+
+- `server`: **Міндетті** DERP серверінің мекенжайы.
+- `server_port`: DERP серверінің порты. Әдепкі бойынша `443` қолданылады.
+- `stun_port`: STUN серверінің порты. Әдепкі бойынша `3478` қолданылады.
+- `tls`: [TLS](/configuration/shared/tls/#outbound)
+
+Массив мәнін `__SERVER__` жолына орнату мынаны баптауға баламалы:
+
+```json
+{ "server": __SERVER__ }
+```
+
+`derp_map_url`, `derp_region` және `http_client` өрістерімен үйлеспейді.
 
 #### http_client
 

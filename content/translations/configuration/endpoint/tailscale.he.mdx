@@ -154,8 +154,6 @@ title: Tailscale
 
 [שדות חיוג](/configuration/shared/dial/) המשמשים לחיבור לשרתי DERP.
 
-‏`detour` דורש את `derp_region` או את `derp_servers`.
-
 #### derp_region
 
 <Callout type="info" title="החל מ-sing-box 1.15.0" />
@@ -172,9 +170,33 @@ title: Tailscale
 
 שרתי DERP מותאמים אישית שישמשו כאזור הבית.
 
-למבנה, ראו את [derp_servers](/configuration/inbound/tailcat/#derp_servers) ב-Inbound מסוג Tailcat.
+פורמט האובייקט:
+
+```json
+{
+  "server": "",
+  "server_port": 0,
+  "stun_port": 0,
+  "tls": {}
+}
+```
+
+שדות האובייקט:
+
+- `server`: **חובה** כתובת שרת DERP.
+- `server_port`: פורט שרת DERP. כברירת מחדל נעשה שימוש ב-`443`.
+- `stun_port`: פורט שרת STUN. כברירת מחדל נעשה שימוש ב-`3478`.
+- `tls`: [TLS](/configuration/shared/tls/#outbound)
+
+הגדרת ערך המערך למחרוזת `__SERVER__` שקולה להגדרה הבאה:
+
+```json
+{ "server": __SERVER__ }
+```
 
 צמתים אחרים יכולים להגיע לצומת זה דרך DERP רק אם הוגדרו אצלם אותם שרתים.
+
+מתנגש עם `derp_region`.
 
 #### disable_control_derp_servers
 
@@ -187,8 +209,6 @@ title: Tailscale
 <Callout type="info" title="החל מ-sing-box 1.15.0" />
 
 [שדות חיוג](/configuration/shared/dial/) המשמשים לחיבורים ישירים לצמתים אחרים.
-
-‏`detour` מתנגש עם `listen_port` ו-`relay_server_port`.
 
 #### listen_port
 

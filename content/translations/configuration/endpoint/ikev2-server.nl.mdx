@@ -6,7 +6,7 @@ title: IKEv2-server
 
 Het `ikev2-server`-eindpunt is een IKEv2/IPsec-server ([RFC 7296](https://datatracker.ietf.org/doc/html/rfc7296)).
 
-## Structuur [#structure]
+### Structuur [#structure]
 
 ```json
 {
@@ -56,7 +56,7 @@ Het `ikev2-server`-eindpunt is een IKEv2/IPsec-server ([RFC 7296](https://datatr
 }
 ```
 
-## Luistervelden [#listen-fields]
+### Luistervelden [#listen-fields]
 
 Zie [Luistervelden](/configuration/shared/listen/) voor meer informatie. `udp_timeout` maakt deel uit van de [UDP-NAT-velden](#udp-nat-fields) hieronder.
 
@@ -75,55 +75,49 @@ Set-VpnConnectionIPsecConfiguration -ConnectionName <name> -AuthenticationTransf
 
 </Callout>
 
-## Velden [#fields]
+### Velden [#fields]
 
-### nat_traversal_port
+#### nat_traversal_port
 
-UDP-poort voor NAT-traversal ([RFC 3948](https://datatracker.ietf.org/doc/html/rfc3948)).
+UDP-poort voor NAT-traversal.
 
 Standaard wordt `4500` gebruikt.
 
 Als dit gelijk is aan `listen_port`, wordt alleen die poort gebruikt en moeten clients vanaf het eerste bericht NAT-traversal-framing gebruiken.
 
-### tcp_encapsulation
+#### tcp_encapsulation
 
-Accepteer ook verbindingen via TCP ([RFC 9329](https://datatracker.ietf.org/doc/html/rfc9329)).
+Accepteer ook verbindingen via TCP.
 
-### tcp_port
+#### tcp_port
 
 TCP-poort voor `tcp_encapsulation`.
 
 Standaard wordt `4500` gebruikt.
 
-### local_id
+#### local_id
 
 IKE-identiteit van de server; zie [local_id](/configuration/endpoint/ikev2-client/#local_id) van de IKEv2-client voor de indeling.
 
-Standaard wordt de certificaatidentiteit gebruikt.
+Standaard wordt automatisch een identiteit geselecteerd.
 
-Zonder certificaat wordt standaard het lokale adres gebruikt waarmee de client verbinding maakt.
-
-Met een certificaat moet deze overeenkomen met het certificaat.
-
-Clients die een externe identiteit opgeven, moeten deze waarde gebruiken.
-
-### certificate
+#### certificate
 
 Array met regels van de servercertificaatketen, in PEM-indeling.
 
-### certificate_path
+#### certificate_path
 
 Het pad naar de certificaatketen van de server, in PEM-indeling.
 
-### key
+#### key
 
 Array met regels van de privésleutel van de server, in PEM-indeling.
 
-### key_path
+#### key_path
 
 Pad naar de privésleutel van de server, in PEM-indeling.
 
-### certificate_provider
+#### certificate_provider
 
 Een tekenreeks of een object.
 
@@ -133,27 +127,23 @@ Als het een object is: een inline certificaatprovider. Zie [Certificaatprovider]
 
 Conflicteert met `certificate`, `certificate_path`, `key` en `key_path`.
 
-Het certificaat wordt aangevraagd met de door de client gevraagde domeinnaamidentiteit (diens `remote_id`) als servernaam.
-Als de client geen identiteit of een identiteit zonder domein vraagt, is de servernaam leeg,
-dus de provider moet een certificaat zonder servernaam leveren, bijvoorbeeld via [default_server_name](/configuration/shared/certificate-provider/acme/#default_server_name) van de ACME-provider.
-
-### pre_shared_key
+#### pre_shared_key
 
 Accepteer clients die met deze vooraf gedeelde sleutel zijn geverifieerd.
 
 Ten minste één van `pre_shared_key`, `users`, `client_certificate` of `client_certificate_path`, en `eap_tls` moet zijn ingesteld.
 
-### users
+#### users
 
 Accepteer EAP-MSCHAPv2-gebruikers.
 
 Vereist een servercertificaat.
 
-### users.address
+#### users.address
 
 Lijst met IP-prefixen binnen [address](#address) die voor de gebruiker zijn gereserveerd.
 
-### client_certificate
+#### client_certificate
 
 Array met regels van vertrouwde CA-certificaten om clientcertificaten te controleren, in PEM-indeling.
 
@@ -161,11 +151,11 @@ Accepteer clients die via IKEv2-certificaatverificatie zijn geverifieerd.
 
 Vereist een servercertificaat.
 
-### client_certificate_path
+#### client_certificate_path
 
 Pad naar vertrouwde CA-certificaten om clientcertificaten te controleren, in PEM-indeling.
 
-### eap_tls
+#### eap_tls
 
 Accepteer clients die met EAP-TLS zijn geverifieerd.
 
@@ -173,50 +163,56 @@ Het servercertificaat wordt gebruikt als het interne TLS-servercertificaat.
 
 Stel `eap_tls.client_certificate` of `eap_tls.client_certificate_path` in om EAP-TLS-clientcertificaten te controleren.
 
-#### client_certificate
+#### eap_tls.client_certificate
 
 Array met regels van vertrouwde CA-certificaten om clientcertificaten te controleren, in PEM-indeling.
 
-#### client_certificate_path
+#### eap_tls.client_certificate_path
 
 Pad naar vertrouwde CA-certificaten om clientcertificaten te controleren, in PEM-indeling.
 
-### ike_proposals
+#### ike_proposals
 
 IKE SA-voorstellen in strongSwan-indeling.
 
 Voor oudere peers ondersteunen IKE- en ESP-voorstellen `sha1` en `modp1024`. IKE-voorstellen ondersteunen ook `prfsha1`. Deze algoritmen zijn standaard uitgeschakeld.
 
-Sluit `post_quantum` uit.
+Conflicteert met `post_quantum`.
 
-### esp_proposals
+#### esp_proposals
 
 ESP-voorstellen (Child SA) in strongSwan-indeling. Methoden voor sleuteluitwisseling in deze voorstellen gelden bij het vernieuwen van de sleutels van een Child SA.
 
-### post_quantum
+#### post_quantum
 
-Gebruik ML-KEM als extra sleuteluitwisseling voor de IKE SA ([RFC 9370](https://datatracker.ietf.org/doc/html/rfc9370)).
+Gebruik ML-KEM als extra sleuteluitwisseling voor de IKE SA.
 
 | Waarde      | Gedrag |
 |-------------|----------|
 | `preferred` | Verkies hybride sleuteluitwisseling en sta klassieke sleuteluitwisseling toe. |
 | `required`  | Vereis hybride sleuteluitwisseling. |
 
-Standaard uitgeschakeld. Deze instelling wijzigt de ESP-voorstellen niet.
+Standaard uitgeschakeld.
 
-### dpd_interval
+#### dpd_interval
 
-Inactiviteitsinterval voordat de peer wordt gepeild. Standaard `2m`.
+Inactiviteitsinterval voordat de peer wordt gepeild.
 
-### ike_lifetime
+Standaard wordt `2m` gebruikt.
 
-Maximale levensduur van een IKE SA. Standaard `4h`.
+#### ike_lifetime
 
-### child_lifetime
+Maximale levensduur van een IKE SA.
 
-Maximale levensduur van een Child SA. Standaard `2h`.
+Standaard wordt `4h` gebruikt.
 
-### address
+#### child_lifetime
+
+Maximale levensduur van een Child SA.
+
+Standaard wordt `2h` gebruikt.
+
+#### address
 
 **Vereist**
 
@@ -224,7 +220,7 @@ Lijst met IP-prefixen van het tunnelnetwerk.
 
 Het adres van het prefix wordt door de server zelf gebruikt; de andere adressen in het prefix worden aan clients toegewezen.
 
-### advertise_routes
+#### advertise_routes
 
 Lijst met IP-prefixen om naast het tunnelnetwerk aan clients te adverteren.
 
@@ -232,45 +228,38 @@ Verkeer van clients naar andere bestemmingen wordt geweigerd.
 
 Standaard worden alle adressen geadverteerd.
 
-### dns
+#### dns
 
 DNS-serveradressen om naar clients te pushen.
 
-### split_dns_domains
+#### split_dns_domains
 
-Lijst met split-DNS-domeinen om naar clients te pushen ([RFC 8598](https://datatracker.ietf.org/doc/html/rfc8598)).
+Lijst met split-DNS-domeinen om naar clients te pushen.
 
 Namen onder deze domeinen worden omgezet met de gepushte DNS-servers.
 
 Vereist `dns`.
 
-### system
+#### system
 
 Gebruik een systeeminterface.
 
 Vereist rechten en mag niet conflicteren met bestaande systeeminterfaces.
 
-Het eindpunt configureert de interfaceadressen en MTU, maar installeert geen
-routes of DNS-instellingen in het besturingssysteem.
-
 Als dit is uitgeschakeld, gebruikt sing-box de interne netwerkstack.
 
-### name
+#### name
 
 Aangepaste naam voor de systeeminterface.
 
 Standaard wordt een automatisch gegenereerde `ikev2`-interfacenaam gebruikt.
 
-### mtu
+#### mtu
 
 Tunnel-MTU.
 
-Als dit is ingesteld, wordt deze gebruikt, ook als een pad van 1500 bytes die niet kan dragen (bijvoorbeeld op jumboframe-verbindingen).
-
 Standaard wordt de grootste MTU gebruikt die in een pad van 1500 bytes past.
 
-In beide gevallen wordt de MTU, als voor een client een kleinere pad-MTU wordt gedetecteerd, alleen voor die client verlaagd.
-
-## UDP-NAT-velden [#udp-nat-fields]
+### UDP-NAT-velden [#udp-nat-fields]
 
 Zie [UDP-NAT-velden](/configuration/shared/udp-nat/) voor meer informatie.

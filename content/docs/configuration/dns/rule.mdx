@@ -7,6 +7,7 @@ title: DNS Rule
 - ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
+- ➕ [ip_match_ptr](#ip_match_ptr)
 
 </Callout>
 
@@ -225,6 +226,7 @@ title: DNS Rule
         ],
         "rule_set_ip_cidr_match_source": false,
         "match_response": false,
+        "ip_match_ptr": false,
         "ip_cidr": [
           "10.0.0.0/24",
           "192.168.0.1"
@@ -695,6 +697,14 @@ in a rule with a `match_response` tag, `respond` returns the tagged response.
 
 Required for Response Match Fields (`response_rcode`, `response_answer`, `response_ns`, `response_extra`).
 Also required for `ip_cidr`, `ip_is_private`, and `ip_accept_any` when used with `evaluate` or Response Match Fields.
+
+#### ip_match_ptr
+
+<Callout type="info" title="Since sing-box 1.15.0" />
+
+Make IP rule items match the IP in the PTR query name.
+
+Conflict with `rule_set_ip_cidr_match_source` and `match_response`.
 
 #### ip_accept_any
 

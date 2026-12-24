@@ -7,6 +7,7 @@ title: DNS-regel
 - ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
+- ➕ [ip_match_ptr](#ip_match_ptr)
 
 </Callout>
 
@@ -225,6 +226,7 @@ title: DNS-regel
         ],
         "rule_set_ip_cidr_match_source": false,
         "match_response": false,
+        "ip_match_ptr": false,
         "ip_cidr": [
           "10.0.0.0/24",
           "192.168.0.1"
@@ -695,6 +697,14 @@ i en regel med en `match_response`-tagg returnerar `respond` det taggade svaret.
 
 Krävs för fälten för svarsmatchning (`response_rcode`, `response_answer`, `response_ns`, `response_extra`).
 Krävs även för `ip_cidr`, `ip_is_private` och `ip_accept_any` när de används med `evaluate` eller fälten för svarsmatchning.
+
+#### ip_match_ptr
+
+<Callout type="info" title="Sedan sing-box 1.15.0" />
+
+Låt IP-regelposter matcha IP-adressen i PTR-frågans namn.
+
+Står i konflikt med `rule_set_ip_cidr_match_source` och `match_response`.
 
 #### ip_accept_any
 

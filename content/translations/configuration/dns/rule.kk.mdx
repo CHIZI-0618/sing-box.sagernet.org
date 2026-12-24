@@ -7,6 +7,7 @@ title: DNS ережесі
 - ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
+- ➕ [ip_match_ptr](#ip_match_ptr)
 
 </Callout>
 
@@ -225,6 +226,7 @@ title: DNS ережесі
         ],
         "rule_set_ip_cidr_match_source": false,
         "match_response": false,
+        "ip_match_ptr": false,
         "ip_cidr": [
           "10.0.0.0/24",
           "192.168.0.1"
@@ -690,6 +692,14 @@ Rule-set ішіндегі `ip_cidr` ереже элементтерін баст
 
 Жауапты сәйкестендіру өрістері (`response_rcode`, `response_answer`, `response_ns`, `response_extra`) үшін міндетті.
 Сондай-ақ `ip_cidr`, `ip_is_private` және `ip_accept_any` өрістері `evaluate` немесе жауапты сәйкестендіру өрістерімен бірге пайдаланылғанда міндетті.
+
+#### ip_match_ptr
+
+<Callout type="info" title="sing-box 1.15.0 нұсқасынан бастап" />
+
+IP ереже элементтерін PTR сұрауының атауындағы IP бойынша сәйкестендіреді.
+
+`rule_set_ip_cidr_match_source` және `match_response` параметрлерімен үйлеспейді.
 
 #### ip_accept_any
 

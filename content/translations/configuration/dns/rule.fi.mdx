@@ -7,6 +7,7 @@ title: DNS-sääntö
 - ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
+- ➕ [ip_match_ptr](#ip_match_ptr)
 
 </Callout>
 
@@ -225,6 +226,7 @@ title: DNS-sääntö
         ],
         "rule_set_ip_cidr_match_source": false,
         "match_response": false,
+        "ip_match_ptr": false,
         "ip_cidr": [
           "10.0.0.0/24",
           "192.168.0.1"
@@ -695,6 +697,14 @@ säännössä, jossa on `match_response`-tunniste, `respond` palauttaa tunnistee
 
 Vaaditaan vastauksen täsmäyskentille (`response_rcode`, `response_answer`, `response_ns`, `response_extra`).
 Vaaditaan myös kentille `ip_cidr`, `ip_is_private` ja `ip_accept_any`, kun niitä käytetään `evaluate`-toiminnon tai vastauksen täsmäyskenttien kanssa.
+
+#### ip_match_ptr
+
+<Callout type="info" title="sing-box 1.15.0:sta alkaen" />
+
+Saa IP-sääntökohteet täsmäämään PTR-kyselyn nimessä olevaan IP-osoitteeseen.
+
+Ristiriidassa kenttien `rule_set_ip_cidr_match_source` ja `match_response` kanssa.
 
 #### ip_accept_any
 

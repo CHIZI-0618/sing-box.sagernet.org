@@ -7,6 +7,7 @@ title: DNS kuralı
 - ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
+- ➕ [ip_match_ptr](#ip_match_ptr)
 
 </Callout>
 
@@ -225,6 +226,7 @@ title: DNS kuralı
         ],
         "rule_set_ip_cidr_match_source": false,
         "match_response": false,
+        "ip_match_ptr": false,
         "ip_cidr": [
           "10.0.0.0/24",
           "192.168.0.1"
@@ -690,6 +692,14 @@ Değerlendirilen yanıt, sonraki bir [`respond`](/configuration/dns/rule_action/
 
 Yanıt eşleştirme alanları (`response_rcode`, `response_answer`, `response_ns`, `response_extra`) için zorunludur.
 `ip_cidr`, `ip_is_private` ve `ip_accept_any`, `evaluate` veya yanıt eşleştirme alanlarıyla birlikte kullanıldığında da zorunludur.
+
+#### ip_match_ptr
+
+<Callout type="info" title="sing-box 1.15.0 sürümünden itibaren" />
+
+IP kural öğelerinin PTR sorgusunun adındaki IP ile eşleşmesini sağlar.
+
+`rule_set_ip_cidr_match_source` ve `match_response` ile çakışır.
 
 #### ip_accept_any
 

@@ -7,6 +7,7 @@ title: DNS-regel
 - ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
+- ➕ [ip_match_ptr](#ip_match_ptr)
 
 </Callout>
 
@@ -225,6 +226,7 @@ title: DNS-regel
         ],
         "rule_set_ip_cidr_match_source": false,
         "match_response": false,
+        "ip_match_ptr": false,
         "ip_cidr": [
           "10.0.0.0/24",
           "192.168.0.1"
@@ -695,6 +697,14 @@ i en regel med et `match_response`-tag returnerer `respond` det taggede svar.
 
 Kræves til felterne til svarmatchning (`response_rcode`, `response_answer`, `response_ns`, `response_extra`).
 Kræves også til `ip_cidr`, `ip_is_private` og `ip_accept_any`, når de bruges med `evaluate` eller felterne til svarmatchning.
+
+#### ip_match_ptr
+
+<Callout type="info" title="Siden sing-box 1.15.0" />
+
+Lad IP-regelelementer matche IP-adressen i PTR-forespørgslens navn.
+
+Er i konflikt med `rule_set_ip_cidr_match_source` og `match_response`.
 
 #### ip_accept_any
 

@@ -7,6 +7,7 @@ title: DNS-szabály
 - ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
+- ➕ [ip_match_ptr](#ip_match_ptr)
 
 </Callout>
 
@@ -225,6 +226,7 @@ title: DNS-szabály
         ],
         "rule_set_ip_cidr_match_source": false,
         "match_response": false,
+        "ip_match_ptr": false,
         "ip_cidr": [
           "10.0.0.0/24",
           "192.168.0.1"
@@ -695,6 +697,14 @@ A kiértékelt választ egy későbbi [`respond`](/configuration/dns/rule_action
 
 A válaszegyeztetési mezőkhöz (`response_rcode`, `response_answer`, `response_ns`, `response_extra`) kötelező.
 Az `ip_cidr`, `ip_is_private` és `ip_accept_any` mezőkhöz is kötelező, ha `evaluate` művelettel vagy válaszegyeztetési mezőkkel együtt használják őket.
+
+#### ip_match_ptr
+
+<Callout type="info" title="A sing-box 1.15.0 verziója óta" />
+
+Az IP-szabályelemek a PTR-lekérdezés nevében szereplő IP-re egyeztetnek.
+
+Ütközik a `rule_set_ip_cidr_match_source` és a `match_response` beállítással.
 
 #### ip_accept_any
 

@@ -7,6 +7,7 @@ title: כלל DNS
 - ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
+- ➕ [ip_match_ptr](#ip_match_ptr)
 
 </Callout>
 
@@ -225,6 +226,7 @@ title: כלל DNS
         ],
         "rule_set_ip_cidr_match_source": false,
         "match_response": false,
+        "ip_match_ptr": false,
         "ip_cidr": [
           "10.0.0.0/24",
           "192.168.0.1"
@@ -695,6 +697,14 @@ title: כלל DNS
 
 נדרש עבור שדות התאמת תגובה (`response_rcode`, ‏`response_answer`, ‏`response_ns`, ‏`response_extra`).
 נדרש גם עבור `ip_cidr`, ‏`ip_is_private` ו-`ip_accept_any` כאשר משתמשים בהם עם `evaluate` או עם שדות התאמת תגובה.
+
+#### ip_match_ptr
+
+<Callout type="info" title="החל מ-sing-box 1.15.0" />
+
+גורם לפריטי כלל IP להתאים לכתובת ה-IP שבשם שאילתת ה-PTR.
+
+מתנגש עם `rule_set_ip_cidr_match_source` ו-`match_response`.
 
 #### ip_accept_any
 

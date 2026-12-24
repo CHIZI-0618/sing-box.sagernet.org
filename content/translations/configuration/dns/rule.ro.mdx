@@ -7,6 +7,7 @@ title: Regulă DNS
 - ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
+- ➕ [ip_match_ptr](#ip_match_ptr)
 
 </Callout>
 
@@ -225,6 +226,7 @@ title: Regulă DNS
         ],
         "rule_set_ip_cidr_match_source": false,
         "match_response": false,
+        "ip_match_ptr": false,
         "ip_cidr": [
           "10.0.0.0/24",
           "192.168.0.1"
@@ -695,6 +697,14 @@ Răspunsul evaluat poate fi returnat direct și de o acțiune [`respond`](/confi
 
 Necesar pentru câmpurile de potrivire a răspunsului (`response_rcode`, `response_answer`, `response_ns`, `response_extra`).
 Necesar și pentru `ip_cidr`, `ip_is_private` și `ip_accept_any` când sunt folosite cu `evaluate` sau cu câmpurile de potrivire a răspunsului.
+
+#### ip_match_ptr
+
+<Callout type="info" title="Începând cu sing-box 1.15.0" />
+
+Face ca elementele de regulă IP să se potrivească cu IP-ul din numele interogării PTR.
+
+Intră în conflict cu `rule_set_ip_cidr_match_source` și `match_response`.
 
 #### ip_accept_any
 

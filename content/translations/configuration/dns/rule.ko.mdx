@@ -7,6 +7,7 @@ title: DNS 규칙
 - ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
+- ➕ [ip_match_ptr](#ip_match_ptr)
 
 </Callout>
 
@@ -225,6 +226,7 @@ title: DNS 규칙
         ],
         "rule_set_ip_cidr_match_source": false,
         "match_response": false,
+        "ip_match_ptr": false,
         "ip_cidr": [
           "10.0.0.0/24",
           "192.168.0.1"
@@ -690,6 +692,14 @@ Wi-Fi BSSID를 매칭합니다.
 
 응답 매칭 필드(`response_rcode`, `response_answer`, `response_ns`, `response_extra`)에 필요합니다.
 `evaluate` 또는 응답 매칭 필드와 함께 사용하는 경우 `ip_cidr`, `ip_is_private`, `ip_accept_any`에도 필요합니다.
+
+#### ip_match_ptr
+
+<Callout type="info" title="sing-box 1.15.0부터" />
+
+IP 규칙 항목이 PTR 쿼리 이름의 IP와 일치하도록 합니다.
+
+`rule_set_ip_cidr_match_source` 및 `match_response`와 충돌합니다.
 
 #### ip_accept_any
 

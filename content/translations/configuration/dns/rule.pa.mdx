@@ -7,6 +7,7 @@ title: DNS ਨਿਯਮ
 - ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
+- ➕ [ip_match_ptr](#ip_match_ptr)
 
 </Callout>
 
@@ -225,6 +226,7 @@ title: DNS ਨਿਯਮ
         ],
         "rule_set_ip_cidr_match_source": false,
         "match_response": false,
+        "ip_match_ptr": false,
         "ip_cidr": [
           "10.0.0.0/24",
           "192.168.0.1"
@@ -688,6 +690,14 @@ WiFi BSSID ਨਾਲ ਮੇਲ ਕਰੋ।
 
 ਰਿਸਪਾਂਸ ਮੈਚ ਫ਼ੀਲਡਾਂ (`response_rcode`, `response_answer`, `response_ns`, `response_extra`) ਲਈ ਲੋੜੀਂਦਾ ਹੈ।
 `evaluate` ਜਾਂ ਰਿਸਪਾਂਸ ਮੈਚ ਫ਼ੀਲਡਾਂ ਨਾਲ ਵਰਤਣ 'ਤੇ `ip_cidr`, `ip_is_private` ਅਤੇ `ip_accept_any` ਲਈ ਵੀ ਲੋੜੀਂਦਾ ਹੈ।
+
+#### ip_match_ptr
+
+<Callout type="info" title="sing-box 1.15.0 ਤੋਂ" />
+
+IP ਨਿਯਮ ਆਈਟਮਾਂ ਨੂੰ PTR ਕੁਐਰੀ ਦੇ ਨਾਂ ਵਿਚਲੇ IP ਨਾਲ ਮੇਲ ਕਰਾਓ।
+
+`rule_set_ip_cidr_match_source` ਅਤੇ `match_response` ਨਾਲ ਟਕਰਾਉਂਦਾ ਹੈ।
 
 #### ip_accept_any
 

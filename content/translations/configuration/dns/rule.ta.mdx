@@ -7,6 +7,7 @@ title: DNS விதி
 - ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
+- ➕ [ip_match_ptr](#ip_match_ptr)
 
 </Callout>
 
@@ -225,6 +226,7 @@ title: DNS விதி
         ],
         "rule_set_ip_cidr_match_source": false,
         "match_response": false,
+        "ip_match_ptr": false,
         "ip_cidr": [
           "10.0.0.0/24",
           "192.168.0.1"
@@ -671,6 +673,14 @@ WiFi BSSID ஐப் பொருத்து.
 மதிப்பீடு செய்யப்பட்ட பதிலைப் பிந்தைய [`respond`](/configuration/dns/rule_action/#respond) செயலால் நேரடியாகவும் திருப்பி அனுப்பலாம்; `match_response` குறிச்சொல் கொண்ட விதியில், `respond` அந்தக் குறிச்சொல்லிடப்பட்ட பதிலைத் திருப்பி அனுப்பும்.
 
 பதில் பொருத்தப் புலங்களுக்கு (`response_rcode`, `response_answer`, `response_ns`, `response_extra`) அவசியம். `evaluate` அல்லது பதில் பொருத்தப் புலங்களுடன் பயன்படுத்தப்படும்போது `ip_cidr`, `ip_is_private` மற்றும் `ip_accept_any` ஆகியவற்றிற்கும் அவசியம்.
+
+#### ip_match_ptr
+
+<Callout type="info" title="sing-box 1.15.0 முதல்" />
+
+IP விதி உருப்படிகளை PTR வினவல் பெயரில் உள்ள IP உடன் பொருத்தச் செய்.
+
+`rule_set_ip_cidr_match_source` மற்றும் `match_response` உடன் முரண்படுகிறது.
 
 #### ip_accept_any
 

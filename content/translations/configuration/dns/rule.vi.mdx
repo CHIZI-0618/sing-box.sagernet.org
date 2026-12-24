@@ -7,6 +7,7 @@ title: Quy tắc DNS
 - ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
+- ➕ [ip_match_ptr](#ip_match_ptr)
 
 </Callout>
 
@@ -225,6 +226,7 @@ title: Quy tắc DNS
         ],
         "rule_set_ip_cidr_match_source": false,
         "match_response": false,
+        "ip_match_ptr": false,
         "ip_cidr": [
           "10.0.0.0/24",
           "192.168.0.1"
@@ -691,6 +693,14 @@ trong một quy tắc có tag `match_response`, `respond` sẽ trả về phản
 
 Bắt buộc đối với Các trường khớp phản hồi (`response_rcode`, `response_answer`, `response_ns`, `response_extra`).
 Cũng bắt buộc đối với `ip_cidr`, `ip_is_private` và `ip_accept_any` khi dùng cùng `evaluate` hoặc Các trường khớp phản hồi.
+
+#### ip_match_ptr
+
+<Callout type="info" title="Kể từ sing-box 1.15.0" />
+
+Làm cho các mục quy tắc IP khớp với IP trong tên truy vấn PTR.
+
+Xung đột với `rule_set_ip_cidr_match_source` và `match_response`.
 
 #### ip_accept_any
 

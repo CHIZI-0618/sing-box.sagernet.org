@@ -7,6 +7,7 @@ title: DNS правило
 - ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
+- ➕ [ip_match_ptr](#ip_match_ptr)
 
 </Callout>
 
@@ -225,6 +226,7 @@ title: DNS правило
         ],
         "rule_set_ip_cidr_match_source": false,
         "match_response": false,
+        "ip_match_ptr": false,
         "ip_cidr": [
           "10.0.0.0/24",
           "192.168.0.1"
@@ -695,6 +697,14 @@ GeoIP е остарял и ще бъде премахнат в sing-box 1.12.0, 
 
 Задължително за полетата за съвпадение на отговора (`response_rcode`, `response_answer`, `response_ns`, `response_extra`).
 Задължително е и за `ip_cidr`, `ip_is_private` и `ip_accept_any`, когато се използват с `evaluate` или с полетата за съвпадение на отговора.
+
+#### ip_match_ptr
+
+<Callout type="info" title="От sing-box 1.15.0" />
+
+Елементите на правила за IP се съпоставят с IP адреса в името на PTR заявката.
+
+В конфликт с `rule_set_ip_cidr_match_source` и `match_response`.
 
 #### ip_accept_any
 

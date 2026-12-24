@@ -7,6 +7,7 @@ title: DNSルール
 - ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
+- ➕ [ip_match_ptr](#ip_match_ptr)
 
 </Callout>
 
@@ -225,6 +226,7 @@ title: DNSルール
         ],
         "rule_set_ip_cidr_match_source": false,
         "match_response": false,
+        "ip_match_ptr": false,
         "ip_cidr": [
           "10.0.0.0/24",
           "192.168.0.1"
@@ -691,6 +693,14 @@ Wi-Fi BSSIDにマッチします。
 
 レスポンスマッチフィールド（`response_rcode`、`response_answer`、`response_ns`、`response_extra`）に必要です。
 `evaluate`またはレスポンスマッチフィールドと併用する場合は、`ip_cidr`、`ip_is_private`、および`ip_accept_any`にも必要です。
+
+#### ip_match_ptr
+
+<Callout type="info" title="sing-box 1.15.0以降" />
+
+IPルール項目をPTRクエリ名に含まれるIPにマッチさせます。
+
+`rule_set_ip_cidr_match_source`および`match_response`と競合します。
 
 #### ip_accept_any
 

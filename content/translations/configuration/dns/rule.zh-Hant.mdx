@@ -7,6 +7,7 @@ title: DNS 規則
 - ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
+- ➕ [ip_match_ptr](#ip_match_ptr)
 
 </Callout>
 
@@ -225,6 +226,7 @@ title: DNS 規則
         ],
         "rule_set_ip_cidr_match_source": false,
         "match_response": false,
+        "ip_match_ptr": false,
         "ip_cidr": [
           "10.0.0.0/24",
           "192.168.0.1"
@@ -677,6 +679,14 @@ GeoIP 已棄用，並將在 sing-box 1.12.0 中移除，請參閱[遷移指南](
 
 使用回應比對欄位（`response_rcode`、`response_answer`、`response_ns`、`response_extra`）時必須設定。
 `ip_cidr`、`ip_is_private` 和 `ip_accept_any` 與 `evaluate` 或回應比對欄位搭配使用時，也必須設定。
+
+#### ip_match_ptr
+
+<Callout type="info" title="自 sing-box 1.15.0 起" />
+
+讓 IP 規則項目比對 PTR 查詢名稱中的 IP。
+
+與 `rule_set_ip_cidr_match_source` 和 `match_response` 衝突。
 
 #### ip_accept_any
 

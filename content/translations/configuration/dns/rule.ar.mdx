@@ -7,6 +7,7 @@ title: قاعدة DNS
 - ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
+- ➕ [ip_match_ptr](#ip_match_ptr)
 
 </Callout>
 
@@ -225,6 +226,7 @@ title: قاعدة DNS
         ],
         "rule_set_ip_cidr_match_source": false,
         "match_response": false,
+        "ip_match_ptr": false,
         "ip_cidr": [
           "10.0.0.0/24",
           "192.168.0.1"
@@ -695,6 +697,14 @@ GeoIP مُهمَل وستتم إزالته في sing-box 1.12.0، راجع [ال
 
 مطلوب لحقول مطابقة الاستجابة (`response_rcode` و`response_answer` و`response_ns` و`response_extra`).
 مطلوب أيضًا لـ `ip_cidr` و`ip_is_private` و`ip_accept_any` عند استخدامها مع `evaluate` أو حقول مطابقة الاستجابة.
+
+#### ip_match_ptr
+
+<Callout type="info" title="منذ sing-box 1.15.0" />
+
+جعل عناصر قاعدة IP تطابق عنوان IP في اسم استعلام PTR.
+
+يتعارض مع `rule_set_ip_cidr_match_source` و`match_response`.
 
 #### ip_accept_any
 

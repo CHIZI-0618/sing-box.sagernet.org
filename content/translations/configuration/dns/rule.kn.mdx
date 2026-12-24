@@ -7,6 +7,7 @@ title: DNS ನಿಯಮ
 - ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
+- ➕ [ip_match_ptr](#ip_match_ptr)
 
 </Callout>
 
@@ -225,6 +226,7 @@ title: DNS ನಿಯಮ
         ],
         "rule_set_ip_cidr_match_source": false,
         "match_response": false,
+        "ip_match_ptr": false,
         "ip_cidr": [
           "10.0.0.0/24",
           "192.168.0.1"
@@ -671,6 +673,14 @@ WiFi BSSID ಹೊಂದಿಸಿ.
 ಮೌಲ್ಯಮಾಪನ ಮಾಡಿದ ಪ್ರತಿಕ್ರಿಯೆಯನ್ನು ನಂತರದ [`respond`](/configuration/dns/rule_action/#respond) ಕ್ರಿಯೆಯ ಮೂಲಕ ನೇರವಾಗಿಯೂ ಹಿಂತಿರುಗಿಸಬಹುದು; `match_response` ಟ್ಯಾಗ್ ಹೊಂದಿರುವ ನಿಯಮದಲ್ಲಿ, `respond` ಟ್ಯಾಗ್ ಮಾಡಿದ ಪ್ರತಿಕ್ರಿಯೆಯನ್ನು ಹಿಂತಿರುಗಿಸುತ್ತದೆ.
 
 ಪ್ರತಿಕ್ರಿಯೆ ಹೊಂದಾಣಿಕೆ ಕ್ಷೇತ್ರಗಳಿಗೆ (`response_rcode`, `response_answer`, `response_ns`, `response_extra`) ಅಗತ್ಯವಿದೆ. `evaluate` ಅಥವಾ ಪ್ರತಿಕ್ರಿಯೆ ಹೊಂದಾಣಿಕೆ ಕ್ಷೇತ್ರಗಳೊಂದಿಗೆ ಬಳಸಿದಾಗ `ip_cidr`, `ip_is_private` ಮತ್ತು `ip_accept_any` ಗೂ ಸಹ ಅಗತ್ಯವಿದೆ.
+
+#### ip_match_ptr
+
+<Callout type="info" title="sing-box 1.15.0 ರಿಂದ" />
+
+IP ನಿಯಮ ಐಟಂಗಳು PTR ಪ್ರಶ್ನೆಯ ಹೆಸರಿನಲ್ಲಿರುವ IP ಗೆ ಹೊಂದಿಕೆಯಾಗುವಂತೆ ಮಾಡಿ.
+
+`rule_set_ip_cidr_match_source` ಮತ್ತು `match_response` ಜೊತೆಗೆ ಸಂಘರ್ಷಿಸುತ್ತದೆ.
 
 #### ip_accept_any
 

@@ -7,6 +7,7 @@ title: DNS નિયમ
 - ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
+- ➕ [ip_match_ptr](#ip_match_ptr)
 
 </Callout>
 
@@ -225,6 +226,7 @@ title: DNS નિયમ
         ],
         "rule_set_ip_cidr_match_source": false,
         "match_response": false,
+        "ip_match_ptr": false,
         "ip_cidr": [
           "10.0.0.0/24",
           "192.168.0.1"
@@ -688,6 +690,14 @@ WiFi BSSID મૅચ કરો.
 
 રિસ્પૉન્સ મૅચ ફીલ્ડ (`response_rcode`, `response_answer`, `response_ns`, `response_extra`) માટે આવશ્યક.
 `evaluate` અથવા રિસ્પૉન્સ મૅચ ફીલ્ડ સાથે વપરાય ત્યારે `ip_cidr`, `ip_is_private` અને `ip_accept_any` માટે પણ આવશ્યક.
+
+#### ip_match_ptr
+
+<Callout type="info" title="sing-box 1.15.0 થી" />
+
+IP નિયમ આઇટમને PTR ક્વેરીના નામમાંના IP સાથે મૅચ કરાવો.
+
+`rule_set_ip_cidr_match_source` અને `match_response` સાથે વિરોધાભાસી.
 
 #### ip_accept_any
 

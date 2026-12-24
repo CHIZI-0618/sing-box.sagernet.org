@@ -7,6 +7,7 @@ title: Pravilo DNS
 - ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
+- ➕ [ip_match_ptr](#ip_match_ptr)
 
 </Callout>
 
@@ -225,6 +226,7 @@ title: Pravilo DNS
         ],
         "rule_set_ip_cidr_match_source": false,
         "match_response": false,
+        "ip_match_ptr": false,
         "ip_cidr": [
           "10.0.0.0/24",
           "192.168.0.1"
@@ -695,6 +697,14 @@ v pravilu z oznako `match_response` dejanje `respond` vrne označeni odgovor.
 
 Zahtevano za polja ujemanja odgovora (`response_rcode`, `response_answer`, `response_ns`, `response_extra`).
 Zahtevano tudi za `ip_cidr`, `ip_is_private` in `ip_accept_any`, kadar se uporabljajo z `evaluate` ali s polji ujemanja odgovora.
+
+#### ip_match_ptr
+
+<Callout type="info" title="Od različice sing-box 1.15.0" />
+
+Elementi pravil IP se ujemajo z naslovom IP v imenu poizvedbe PTR.
+
+V sporu z `rule_set_ip_cidr_match_source` in `match_response`.
 
 #### ip_accept_any
 

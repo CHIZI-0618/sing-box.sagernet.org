@@ -7,6 +7,7 @@ title: DNS नियम
 - ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
+- ➕ [ip_match_ptr](#ip_match_ptr)
 
 </Callout>
 
@@ -225,6 +226,7 @@ title: DNS नियम
         ],
         "rule_set_ip_cidr_match_source": false,
         "match_response": false,
+        "ip_match_ptr": false,
         "ip_cidr": [
           "10.0.0.0/24",
           "192.168.0.1"
@@ -688,6 +690,14 @@ WiFi BSSID जुळवा.
 
 प्रतिसाद मॅच फील्डसाठी (`response_rcode`, `response_answer`, `response_ns`, `response_extra`) आवश्यक.
 `evaluate` किंवा प्रतिसाद मॅच फील्डसोबत वापरताना `ip_cidr`, `ip_is_private` आणि `ip_accept_any` साठीही आवश्यक.
+
+#### ip_match_ptr
+
+<Callout type="info" title="sing-box 1.15.0 पासून" />
+
+IP नियम आयटम PTR क्वेरीच्या नावातील IP शी जुळवा.
+
+`rule_set_ip_cidr_match_source` आणि `match_response` शी विसंगत.
 
 #### ip_accept_any
 

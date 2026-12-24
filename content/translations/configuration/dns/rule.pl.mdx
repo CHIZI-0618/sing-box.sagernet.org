@@ -7,6 +7,7 @@ title: Reguła DNS
 - ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
+- ➕ [ip_match_ptr](#ip_match_ptr)
 
 </Callout>
 
@@ -225,6 +226,7 @@ title: Reguła DNS
         ],
         "rule_set_ip_cidr_match_source": false,
         "match_response": false,
+        "ip_match_ptr": false,
         "ip_cidr": [
           "10.0.0.0/24",
           "192.168.0.1"
@@ -693,6 +695,14 @@ w regule z tagiem `match_response` akcja `respond` zwraca oznaczoną odpowiedź.
 
 Wymagane dla pól dopasowania odpowiedzi (`response_rcode`, `response_answer`, `response_ns`, `response_extra`).
 Wymagane również dla `ip_cidr`, `ip_is_private` i `ip_accept_any`, gdy są używane z `evaluate` lub polami dopasowania odpowiedzi.
+
+#### ip_match_ptr
+
+<Callout type="info" title="Od sing-box 1.15.0" />
+
+Sprawia, że elementy reguł IP dopasowują adres IP z nazwy zapytania PTR.
+
+Koliduje z `rule_set_ip_cidr_match_source` i `match_response`.
 
 #### ip_accept_any
 

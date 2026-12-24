@@ -7,6 +7,7 @@ title: DNS اصول
 - ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
+- ➕ [ip_match_ptr](#ip_match_ptr)
 
 </Callout>
 
@@ -225,6 +226,7 @@ title: DNS اصول
         ],
         "rule_set_ip_cidr_match_source": false,
         "match_response": false,
+        "ip_match_ptr": false,
         "ip_cidr": [
           "10.0.0.0/24",
           "192.168.0.1"
@@ -688,6 +690,14 @@ WiFi BSSID میچ کریں۔
 
 جواب میچ فیلڈز (`response_rcode`، `response_answer`، `response_ns`، `response_extra`) کے لیے لازمی۔
 `evaluate` یا جواب میچ فیلڈز کے ساتھ استعمال ہونے پر `ip_cidr`، `ip_is_private` اور `ip_accept_any` کے لیے بھی لازمی۔
+
+#### ip_match_ptr
+
+<Callout type="info" title="sing-box 1.15.0 سے" />
+
+IP اصول آئٹمز کو PTR کوئری کے نام میں موجود IP سے میچ کروائیں۔
+
+`rule_set_ip_cidr_match_source` اور `match_response` سے متصادم ہے۔
 
 #### ip_accept_any
 

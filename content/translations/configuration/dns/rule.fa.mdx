@@ -7,6 +7,7 @@ title: قانون DNS
 - ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
+- ➕ [ip_match_ptr](#ip_match_ptr)
 
 </Callout>
 
@@ -225,6 +226,7 @@ title: قانون DNS
         ],
         "rule_set_ip_cidr_match_source": false,
         "match_response": false,
+        "ip_match_ptr": false,
         "ip_cidr": [
           "10.0.0.0/24",
           "192.168.0.1"
@@ -695,6 +697,14 @@ GeoIP منسوخ شده است و در sing-box 1.12.0 حذف خواهد شد؛ 
 
 برای فیلدهای تطبیق پاسخ (`response_rcode`، `response_answer`، `response_ns`، `response_extra`) الزامی است.
 همچنین برای `ip_cidr`، `ip_is_private` و `ip_accept_any` هنگامی که همراه با `evaluate` یا فیلدهای تطبیق پاسخ استفاده می‌شوند الزامی است.
+
+#### ip_match_ptr
+
+<Callout type="info" title="از sing-box 1.15.0" />
+
+باعث می‌شود آیتم‌های قانون IP با IP موجود در نام پرس‌وجوی PTR تطبیق داده شوند.
+
+با `rule_set_ip_cidr_match_source` و `match_response` تداخل دارد.
 
 #### ip_accept_any
 

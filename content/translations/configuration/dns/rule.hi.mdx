@@ -7,6 +7,7 @@ title: DNS नियम
 - ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
+- ➕ [ip_match_ptr](#ip_match_ptr)
 
 </Callout>
 
@@ -225,6 +226,7 @@ title: DNS नियम
         ],
         "rule_set_ip_cidr_match_source": false,
         "match_response": false,
+        "ip_match_ptr": false,
         "ip_cidr": [
           "10.0.0.0/24",
           "192.168.0.1"
@@ -688,6 +690,14 @@ WiFi BSSID से मैच करें।
 
 रिस्पॉन्स मैच फ़ील्ड (`response_rcode`, `response_answer`, `response_ns`, `response_extra`) के लिए ज़रूरी है।
 `evaluate` या रिस्पॉन्स मैच फ़ील्ड के साथ इस्तेमाल होने पर `ip_cidr`, `ip_is_private` और `ip_accept_any` के लिए भी ज़रूरी है।
+
+#### ip_match_ptr
+
+<Callout type="info" title="sing-box 1.15.0 से" />
+
+IP नियम आइटम को PTR क्वेरी के नाम में मौजूद IP से मैच कराएँ।
+
+`rule_set_ip_cidr_match_source` और `match_response` के साथ टकराता है।
 
 #### ip_accept_any
 

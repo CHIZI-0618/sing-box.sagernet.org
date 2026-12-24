@@ -7,6 +7,7 @@ title: DNS నియమం
 - ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
+- ➕ [ip_match_ptr](#ip_match_ptr)
 
 </Callout>
 
@@ -225,6 +226,7 @@ title: DNS నియమం
         ],
         "rule_set_ip_cidr_match_source": false,
         "match_response": false,
+        "ip_match_ptr": false,
         "ip_cidr": [
           "10.0.0.0/24",
           "192.168.0.1"
@@ -671,6 +673,14 @@ WiFi BSSID ని మ్యాచ్ చేయండి.
 మూల్యాంకనం చేయబడిన ప్రతిస్పందనను తర్వాతి [`respond`](/configuration/dns/rule_action/#respond) చర్య ద్వారా నేరుగా తిరిగి ఇవ్వవచ్చు; `match_response` ట్యాగ్ ఉన్న నియమంలో, `respond` ఆ ట్యాగ్ చేయబడిన ప్రతిస్పందనను తిరిగి ఇస్తుంది.
 
 ప్రతిస్పందన మ్యాచ్ ఫీల్డ్‌లకు (`response_rcode`, `response_answer`, `response_ns`, `response_extra`) అవసరం. `evaluate` లేదా ప్రతిస్పందన మ్యాచ్ ఫీల్డ్‌లతో ఉపయోగించినప్పుడు `ip_cidr`, `ip_is_private` మరియు `ip_accept_any` లకు కూడా అవసరం.
+
+#### ip_match_ptr
+
+<Callout type="info" title="sing-box 1.15.0 నుండి" />
+
+IP నియమ అంశాలను PTR క్వెరీ పేరులోని IP తో మ్యాచ్ చేయండి.
+
+`rule_set_ip_cidr_match_source` మరియు `match_response` తో విరుద్ధం.
 
 #### ip_accept_any
 

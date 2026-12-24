@@ -7,6 +7,7 @@ title: Peraturan DNS
 - ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
+- ➕ [ip_match_ptr](#ip_match_ptr)
 
 </Callout>
 
@@ -225,6 +226,7 @@ title: Peraturan DNS
         ],
         "rule_set_ip_cidr_match_source": false,
         "match_response": false,
+        "ip_match_ptr": false,
         "ip_cidr": [
           "10.0.0.0/24",
           "192.168.0.1"
@@ -691,6 +693,14 @@ dalam peraturan dengan tag `match_response`, `respond` mengembalikan respons ber
 
 Wajib untuk Medan Pemadanan Respons (`response_rcode`, `response_answer`, `response_ns`, `response_extra`).
 Juga wajib untuk `ip_cidr`, `ip_is_private` dan `ip_accept_any` apabila digunakan dengan `evaluate` atau Medan Pemadanan Respons.
+
+#### ip_match_ptr
+
+<Callout type="info" title="Sejak sing-box 1.15.0" />
+
+Jadikan item peraturan IP memadankan IP dalam nama pertanyaan PTR.
+
+Bercanggah dengan `rule_set_ip_cidr_match_source` dan `match_response`.
 
 #### ip_accept_any
 

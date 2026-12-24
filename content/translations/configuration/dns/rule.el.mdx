@@ -7,6 +7,7 @@ title: Κανόνας DNS
 - ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
+- ➕ [ip_match_ptr](#ip_match_ptr)
 
 </Callout>
 
@@ -225,6 +226,7 @@ title: Κανόνας DNS
         ],
         "rule_set_ip_cidr_match_source": false,
         "match_response": false,
+        "ip_match_ptr": false,
         "ip_cidr": [
           "10.0.0.0/24",
           "192.168.0.1"
@@ -694,6 +696,14 @@ title: Κανόνας DNS
 
 Απαιτείται για τα πεδία αντιστοίχισης απόκρισης (`response_rcode`, `response_answer`, `response_ns`, `response_extra`).
 Απαιτείται επίσης για τα `ip_cidr`, `ip_is_private` και `ip_accept_any` όταν χρησιμοποιούνται με `evaluate` ή με πεδία αντιστοίχισης απόκρισης.
+
+#### ip_match_ptr
+
+<Callout type="info" title="Από το sing-box 1.15.0" />
+
+Κάνει τα στοιχεία κανόνων IP να αντιστοιχίζουν την IP στο όνομα του ερωτήματος PTR.
+
+Συγκρούεται με τα `rule_set_ip_cidr_match_source` και `match_response`.
 
 #### ip_accept_any
 

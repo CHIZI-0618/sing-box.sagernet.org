@@ -30,8 +30,11 @@ done
 if command -v pacman >/dev/null 2>&1; then
   os="linux"
   arch=$(uname -m)
+  if [ "$arch" = "armv7l" ]; then
+    arch="armv7h"
+  fi
   package_suffix=".pkg.tar.zst"
-  package_install="pacman -U --noconfirm"
+  package_install="pacman -U --noconfirm --ask 4"
 elif command -v dpkg >/dev/null 2>&1; then
   os="linux"
   arch=$(dpkg --print-architecture)
@@ -41,12 +44,12 @@ elif command -v dnf >/dev/null 2>&1; then
   os="linux"
   arch=$(uname -m)
   package_suffix=".rpm"
-  package_install="dnf install -y"
+  package_install="dnf install -y --allowerasing"
 elif command -v rpm >/dev/null 2>&1; then
   os="linux"
   arch=$(uname -m)
   package_suffix=".rpm"
-  package_install="rpm -i"
+  package_install="rpm -U"
 elif command -v apk >/dev/null 2>&1 && [ -f /etc/os-release ] && grep -q OPENWRT_ARCH /etc/os-release; then
   os="openwrt"
   . /etc/os-release
@@ -70,48 +73,24 @@ else
 fi
 
 if [ -z "$download_version" ]; then
-  if [ "$download_beta" != "true" ]; then
-    if [ -n "$GITHUB_TOKEN" ]; then
-      latest_release=$(curl -s -H "Authorization: token ${GITHUB_TOKEN}" https://api.github.com/repos/SagerNet/sing-box/releases/latest)
-    else
-      latest_release=$(curl -s https://api.github.com/repos/SagerNet/sing-box/releases/latest)
-    fi
-    curl_exit_status=$?
-    if [ $curl_exit_status -ne 0 ]; then
-      exit $curl_exit_status
-    fi
-    if [ "$(echo "$latest_release" | grep tag_name | wc -l)" -eq 0 ]; then
-      echo "$latest_release"
-      exit 1
-    fi
-    download_version=$(echo "$latest_release" | grep tag_name | head -n 1 | awk -F: '{print $2}' | sed 's/[", v]//g')
+  if [ "$download_beta" = "true" ]; then
+    release_track="testing"
   else
-    if [ -n "$GITHUB_TOKEN" ]; then
-      latest_release=$(curl -s -H "Authorization: token ${GITHUB_TOKEN}" https://api.github.com/repos/SagerNet/sing-box/releases)
-    else
-      latest_release=$(curl -s https://api.github.com/repos/SagerNet/sing-box/releases)
-    fi
-    curl_exit_status=$?
-    if [ $curl_exit_status -ne 0 ]; then
-      exit $curl_exit_status
-    fi
-    if [ "$(echo "$latest_release" | grep tag_name | wc -l)" -eq 0 ]; then
-      echo "$latest_release"
-      exit 1
-    fi
-    download_version=$(echo "$latest_release" | grep tag_name | head -n 1 | awk -F: '{print $2}' | sed 's/[", v]//g')
+    release_track="stable"
   fi
+  latest_release=$(curl -fsSL "https://packages.sagernet.org/releases/${release_track}.json")
+  curl_exit_status=$?
+  if [ $curl_exit_status -ne 0 ]; then
+    exit $curl_exit_status
+  fi
+  download_version=$(printf '%s\n' "$latest_release" | grep '"tag_name"' | head -n 1 | awk -F: '{print $2}' | sed 's/[", v]//g')
 fi
 
 package_name="sing-box_${download_version}_${os}_${arch}${package_suffix}"
 package_url="https://github.com/SagerNet/sing-box/releases/download/v${download_version}/${package_name}"
 
 echo "Downloading $package_url"
-if [ -n "$GITHUB_TOKEN" ]; then
-  curl --fail -Lo "$package_name" -H "Authorization: token ${GITHUB_TOKEN}" "$package_url"
-else
-  curl --fail -Lo "$package_name" "$package_url"
-fi
+curl --fail -Lo "$package_name" "$package_url"
 
 curl_exit_status=$?
 if [ $curl_exit_status -ne 0 ]; then

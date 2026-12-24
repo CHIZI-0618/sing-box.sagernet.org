@@ -4,16 +4,16 @@ title: पैकेज मैनेजर
 
 ## रिपॉजिटरी इंस्टॉलेशन [#repository-installation]
 
-<Tabs items={["Debian / APT", "Redhat / DNF 5", "Redhat / DNF 4"]}>
+<Tabs items={["Debian / APT", "Redhat / DNF 5", "Redhat / DNF 4", "Arch Linux / pacman"]}>
 <Tab value="Debian / APT">
 
 ```bash
 sudo mkdir -p /etc/apt/keyrings &&
-   sudo curl -fsSL https://sing-box.app/gpg.key -o /etc/apt/keyrings/sagernet.asc &&
+   sudo curl -fsSL https://packages.sagernet.org/gpg.key -o /etc/apt/keyrings/sagernet.asc &&
    sudo chmod a+r /etc/apt/keyrings/sagernet.asc &&
    echo '
 Types: deb
-URIs: https://deb.sagernet.org/
+URIs: https://packages.sagernet.org/deb/
 Suites: *
 Components: *
 Enabled: yes
@@ -27,7 +27,7 @@ Signed-By: /etc/apt/keyrings/sagernet.asc
 <Tab value="Redhat / DNF 5">
 
 ```bash
-sudo dnf config-manager addrepo --from-repofile=https://sing-box.app/sing-box.repo &&
+sudo dnf config-manager addrepo --from-repofile=https://packages.sagernet.org/sing-box.repo &&
 sudo dnf install sing-box # या sing-box-testing
 ```
 
@@ -36,8 +36,22 @@ sudo dnf install sing-box # या sing-box-testing
 
 ```bash
 sudo dnf -y install dnf-plugins-core &&
-sudo dnf config-manager --add-repo https://sing-box.app/sing-box.repo &&
+sudo dnf config-manager --add-repo https://packages.sagernet.org/sing-box.repo &&
 sudo dnf install sing-box # या sing-box-testing
+```
+
+</Tab>
+<Tab value="Arch Linux / pacman">
+
+```bash
+curl -fsSL https://packages.sagernet.org/gpg.key | sudo pacman-key --add - &&
+   sudo pacman-key --lsign-key 2C317FBD5D886B4E89BAE8DA6D9152172A2B2F0C &&
+   sudo sed -i '/^\[core\]/i \
+[sagernet]\
+SigLevel = DatabaseRequired PackageNever\
+Server = https://packages.sagernet.org/pacman/$arch\
+' /etc/pacman.conf &&
+   sudo pacman -Syu sing-box # या sing-box-testing
 ```
 
 </Tab>
@@ -47,7 +61,7 @@ sudo dnf install sing-box # या sing-box-testing
 
 अगर आपके सिस्टम पर पहले से `sing-box-beta` इंस्टॉल है, तो `/etc/sing-box/config.json` खोए बिना `sing-box-testing` पर स्विच करें :
 
-- Debian / APT: `sudo apt-get update && sudo apt-get remove sing-box-beta && sudo apt-get install sing-box-testing` (`purge` का उपयोग न करें; पूछे जाने पर मौजूदा कॉन्फ़िगरेशन फ़ाइल को बनाए रखें)
+- Debian / APT: `sudo apt-get update && sudo apt-get install sing-box-testing` (पूछे जाने पर मौजूदा कॉन्फ़िगरेशन फ़ाइल को बनाए रखें)
 - Redhat / DNF: `sudo dnf swap sing-box-beta sing-box-testing`
 
 अगर `sing-box` सेवा पहले से चल रही थी, तो स्विच करने के बाद `sudo systemctl restart sing-box` चलाएँ।

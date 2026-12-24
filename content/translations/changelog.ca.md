@@ -2,6 +2,10 @@
 title: Registre de canvis
 ---
 
+#### 1.15.0-beta.6
+
+* Correccions i millores
+
 #### 1.15.0-beta.5
 
 * Admet la connexió simultània a múltiples iguals de WireGuard i nodes de sortida de Tailscale **1**

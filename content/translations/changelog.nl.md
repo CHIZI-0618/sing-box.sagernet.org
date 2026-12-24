@@ -2,6 +2,10 @@
 title: Wijzigingslogboek
 ---
 
+#### 1.15.0-beta.6
+
+* Oplossingen en verbeteringen
+
 #### 1.15.0-beta.5
 
 * Ondersteuning voor het gelijktijdig verbinden met meerdere WireGuard-peers en Tailscale-exitnodes toegevoegd **1**

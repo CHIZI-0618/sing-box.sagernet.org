@@ -2,6 +2,10 @@
 title: Registro de cambios
 ---
 
+#### 1.15.0-beta.6
+
+* Correcciones y mejoras
+
 #### 1.15.0-beta.5
 
 * Admitir la conexión simultánea a múltiples peers de WireGuard y nodos de salida de Tailscale **1**

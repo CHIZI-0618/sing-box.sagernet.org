@@ -2,6 +2,10 @@
 title: Zoznam zmien
 ---
 
+#### 1.15.0-beta.6
+
+* Opravy a vylepšenia
+
 #### 1.15.0-beta.5
 
 * Pridaná podpora súčasného pripojenia k viacerým peerom WireGuard a výstupným uzlom Tailscale **1**

@@ -2,6 +2,10 @@
 title: Nhật ký thay đổi
 ---
 
+#### 1.15.0-beta.6
+
+* Sửa lỗi và cải tiến
+
 #### 1.15.0-beta.5
 
 * Hỗ trợ kết nối đồng thời tới nhiều peer WireGuard và nút thoát Tailscale **1**

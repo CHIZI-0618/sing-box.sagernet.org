@@ -2,6 +2,10 @@
 title: Journal des modifications
 ---
 
+#### 1.15.0-beta.6
+
+* Corrections de bogues et améliorations
+
 #### 1.15.0-beta.5
 
 * Prise en charge de la connexion simultanée à plusieurs pairs WireGuard et nœuds de sortie Tailscale **1**

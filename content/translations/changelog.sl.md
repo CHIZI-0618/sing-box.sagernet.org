@@ -2,6 +2,10 @@
 title: Seznam sprememb
 ---
 
+#### 1.15.0-beta.6
+
+* Popravki in izboljšave
+
 #### 1.15.0-beta.5
 
 * Dodana podpora za hkratno povezovanje z več soležniki WireGuard in izhodnimi vozlišči Tailscale **1**

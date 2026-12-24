@@ -2,6 +2,10 @@
 title: Pakeitimų žurnalas
 ---
 
+#### 1.15.0-beta.6
+
+* Pataisymai ir patobulinimai
+
 #### 1.15.0-beta.5
 
 * Pridėtas vienalaikio prisijungimo prie kelių WireGuard lygiaverčių mazgų ir Tailscale išėjimo mazgų palaikymas **1**

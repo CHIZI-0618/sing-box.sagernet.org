@@ -2,6 +2,10 @@
 title: Jurnal de modificări
 ---
 
+#### 1.15.0-beta.6
+
+* Remedieri și îmbunătățiri
+
 #### 1.15.0-beta.5
 
 * Suport pentru conectarea simultană la mai multe peer-uri WireGuard și noduri de ieșire Tailscale **1**

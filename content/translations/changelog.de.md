@@ -2,6 +2,10 @@
 title: Änderungsprotokoll
 ---
 
+#### 1.15.0-beta.6
+
+* Fehlerbehebungen und Verbesserungen
+
 #### 1.15.0-beta.5
 
 * Unterstützung für gleichzeitige Verbindungen zu mehreren WireGuard-Peers und Tailscale-Exit-Nodes hinzugefügt **1**

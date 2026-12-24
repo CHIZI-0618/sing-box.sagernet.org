@@ -2,6 +2,10 @@
 title: Change Log
 ---
 
+#### 1.15.0-beta.6
+
+* Fixes and improvements
+
 #### 1.15.0-beta.5
 
 * Support connecting to multiple WireGuard peers and Tailscale exit nodes simultaneously **1**

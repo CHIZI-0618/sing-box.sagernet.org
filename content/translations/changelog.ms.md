@@ -2,6 +2,10 @@
 title: Log Perubahan
 ---
 
+#### 1.15.0-beta.6
+
+* Pembaikan dan penambahbaikan
+
 #### 1.15.0-beta.5
 
 * Menyokong sambungan ke berbilang peer WireGuard dan nod keluar Tailscale secara serentak **1**

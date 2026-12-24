@@ -2,6 +2,10 @@
 title: Endringslogg
 ---
 
+#### 1.15.0-beta.6
+
+* Rettelser og forbedringer
+
 #### 1.15.0-beta.5
 
 * Støtte for å koble til flere WireGuard-peers og Tailscale-utgangsnoder samtidig **1**

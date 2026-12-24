@@ -2,6 +2,10 @@
 title: Muutosloki
 ---
 
+#### 1.15.0-beta.6
+
+* Korjauksia ja parannuksia
+
 #### 1.15.0-beta.5
 
 * Lisätty tuki samanaikaiselle yhdistämiselle useisiin WireGuard-vertaissolmuihin ja Tailscale-poistumissolmuihin **1**

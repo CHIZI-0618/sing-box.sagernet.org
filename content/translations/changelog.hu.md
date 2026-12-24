@@ -2,6 +2,10 @@
 title: Változásnapló
 ---
 
+#### 1.15.0-beta.6
+
+* Javítások és fejlesztések
+
 #### 1.15.0-beta.5
 
 * Egyidejű csatlakozás támogatása több WireGuard-peerhez és Tailscale kilépési csomóponthoz **1**

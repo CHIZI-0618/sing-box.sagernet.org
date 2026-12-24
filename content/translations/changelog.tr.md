@@ -2,6 +2,10 @@
 title: Değişiklik Günlüğü
 ---
 
+#### 1.15.0-beta.6
+
+* Düzeltmeler ve iyileştirmeler
+
 #### 1.15.0-beta.5
 
 * Aynı anda birden fazla WireGuard eşine ve Tailscale çıkış düğümüne bağlanma desteği eklendi **1**

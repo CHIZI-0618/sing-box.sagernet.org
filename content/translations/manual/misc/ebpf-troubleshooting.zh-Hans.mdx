@@ -1,0 +1,121 @@
+---
+title: eBPF 故障排查
+---
+
+请收集从启动、复现问题到正常关闭期间的日志和运行时诊断。单条启动日志通常不足以解释间歇性断流或资源增长。
+
+### 报告内容
+
+请提供：
+
+1. 完整的 `sing-box version` 输出、提交版本和构建标签。
+2. eBPF 配置及相关路由/DNS 规则，并移除凭据。
+3. 设备、操作系统和完整内核版本；Android 还需提供 build fingerprint。
+4. 覆盖启动、首次错误、问题复现和关闭过程的 debug 日志。
+5. 受影响协议、本机/下游范围、源 UID 或客户端、复现步骤，以及重启是否改变问题。
+6. 问题前后的能力报告和运行时报告。
+
+使用与服务相同的权限和环境运行能力检查：
+
+```sh
+sing-box tools ebpf status --local-data-plane cgroup --network tcp,udp --json
+sing-box tools ebpf status --shared-data-plane packet_rewrite --interface br-lan --json
+```
+
+组合配置请同时指定两个数据面。该检查会加载对象，但不会附加流量 hook，也不会验证所有入站策略；成功不代表流量已通过测试。
+
+启用 [API 服务](/configuration/service/api/) 后，可查询运行中的实例：
+
+```sh
+sing-box api ebpf --url http://127.0.0.1:9090
+sing-box api ebpf --url http://127.0.0.1:9090 --deep
+```
+
+启用 API 认证时使用 `--secret` 或 `BOX_API_SECRET`。deep 检查会枚举本实例拥有的内核资源，适合偶尔排障，不应频繁轮询。
+
+### 运行状态
+
+在运行时报告中确认实际选中的数据面和附件。初步能力探测成功不等于后端已被选中。回退原因说明为何选择了受支持的替代路径，本身不代表故障。
+
+映射占用率不可用不等于占用为零，也不能单独证明映射异常。仅比较同一运行实例的计数器；缺失样本不是零。报告恢复状态时，请区分内核事件丢失和用户态队列溢出。
+
+当 `tc.udp_delivery` 选中 `private_sk_lookup` 时，即使有 UDP 流量，`sb_tc_udplook` 映射也可能为空。请查看 UDP 数据包计数器确认流量。
+
+### 启动失败
+
+参阅[内核要求](/manual/misc/ebpf-kernel-requirements/)并保留完整错误，包括 verifier 输出。
+
+| 失败 | 检查 |
+| --- | --- |
+| BPF 对象加载被拒绝 | 服务能力、内核配置、verifier 输出、lockdown 和 SELinux/LSM 策略。 |
+| cgroup 附加被拒绝或冲突 | 选定的 cgroup v2 子树、现有 hook 所有者及服务权限。 |
+| 预检成功后 TC 附加失败 | 实际接口帧格式、当前 TC 状态、附件归属和完整 netlink 错误。 |
+| 命名空间或交付链路创建失败 | 命名空间权限、netkit/veth、路由和可写 sysctl。 |
+| LPM 策略被拒绝 | 完整内核版本及内核要求中说明的 LPM 安全检查。 |
+
+不要为绕过 hook 冲突而删除厂商策略/计费程序。可选快路径不可用时可能会采用受支持的回退；运行时报告会显示实际选择。
+
+### 接口和网络变化
+
+本机 cgroup 跟随配置的 cgroup 子树。本机 socket assignment 跟随默认接口。shared 接管跟随配置的客户端接口；除非启用 `shared.allow_default_upstream_interface`，作为默认上游的接口会被排除。
+
+如系统提供相应工具，请在网络事件前后记录接口和路由状态：
+
+```sh
+ip -details link show
+ip route show table all
+ip -6 route show table all
+tc -details qdisc show
+tc -statistics -details filter show dev wlan0 ingress
+tc -statistics -details filter show dev wlan0 egress
+```
+
+将 `wlan0` 替换为实际接口。TCX 附件可能不会显示在 clsact 输出中，请同时附上 API 附件报告。sing-box 运行时不要删除交付链路或 filter。
+
+### UDP 错误和绕过流量
+
+`lookup TC eBPF UDP assignment: no such file or directory` 表示该次查询没有找到有效 assignment。可能涉及超时、发布失败或网络 generation 变化。应围绕受控流量比较发布、查询和 generation 计数器，再判断是否为 map 故障。
+
+对于 `bind ...: address already in use`，请确认发生错误的 socket、命名空间、数据面及其他运行实例。不要清空系统 conntrack 或删除无关 socket。
+
+如果流量被绕过，请先确认实际附件，并使用不匹配 UID/客户端、端口或目标绕过规则的目的地址测试。测试委托 DNS 时还需检查 DNS 模式和 socket 所有者。
+
+### 内核崩溃和关闭
+
+Android 重启后应在下一次崩溃覆盖文件前复制 `/sys/fs/pstore`。请附上可用的 ramoops 文件和完整内核版本。用户态日志突然结束本身不能证明内核故障原因。
+
+应正常停止服务，或在适用时发送 `SIGTERM`。`SIGKILL` 会跳过用户态清理。保留清理错误和准确资源标识；仅移除能够确认由本实例拥有的状态。
+
+### 陈旧 eBPF 状态
+
+异常退出后，可检查并回收实例遗留的状态：
+
+```sh
+sing-box tools ebpf reclaim
+```
+
+命令以 JSON 报告结果。默认检查当前可见的 cgroup v2 根及其子树、陈旧的
+eBPF redirect 路由和 shared `route_localnet` 状态，并保留活动实例的 slot。
+如果入站配置了显式的 `local.cgroup_path`，请传入相同路径以检查对应的 cgroup
+子树：
+
+```sh
+sing-box tools ebpf reclaim --cgroup-path /sys/fs/cgroup/sing-box
+```
+
+如果接口上遗留了 classic TC filter，先预览精确候选项：
+
+```sh
+sing-box tools ebpf cleanup-tc --interface wlan0
+```
+
+检查报告后，才添加 `--apply` 删除匹配的陈旧 sing-ebpf filter。该命令不会删除
+未知 filter、`clsact` qdisc 或 TCX link，并会跳过正被实例占用的 slot。不要在
+sing-box 正在重新配置该接口时运行清理。
+
+随附的 systemd unit 会在服务进程退出后通过 `ExecStopPost` 运行
+`tools ebpf reclaim`；清理错误会记录，但不会阻止服务停止。它不会运行
+`cleanup-tc`，因为后者要求明确指定接口，并且只有显式传入 `--apply` 才会删除内容。
+如果设置了 `local.cgroup_path`，请调整 unit 的 `ExecStopPost` 命令，使其传入相同路径。
+
+日志和抓包可能含有地址、域名、包名和路径。分享前移除凭据，同时保留时间戳、错误和事件顺序。

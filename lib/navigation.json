@@ -50,7 +50,12 @@
   },
   "manual/misc": {
     "title": "Misc",
-    "pages": ["tunnelvision", "anytls-client-metadata"]
+    "pages": [
+      "tunnelvision",
+      "anytls-client-metadata",
+      "ebpf-kernel-requirements",
+      "ebpf-troubleshooting"
+    ]
   },
   "configuration": {
     "root": true,
@@ -177,6 +182,7 @@
       "anytls",
       "snell",
       "tun",
+      "ebpf",
       "redirect",
       "tproxy",
       "cloudflared",

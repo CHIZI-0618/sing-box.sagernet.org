@@ -1,0 +1,107 @@
+---
+title: eBPF
+---
+
+<Callout type="warning" title="实验性功能">
+
+仅 Linux 和 Android 的 `with_ebpf` 构建支持。内核及厂商实现存在差异；启用前请参阅[内核要求](/manual/misc/ebpf-kernel-requirements/)。
+
+</Callout>
+
+eBPF 入站可透明接管本机产生或从下游接口进入的 TCP、UDP 流量。它不会配置系统转发、NAT、DHCP 或热点服务。
+
+### 结构
+
+```json
+{
+  "type": "ebpf",
+  "tag": "ebpf-in",
+  "network": ["tcp", "udp"],
+  "udp_timeout": "5m",
+  "local": {
+    "enabled": true,
+    "data_plane": "cgroup",
+    "dns_mode": "respect_policy",
+    "ipv6": true,
+    "bypass_private_address": true
+  },
+  "shared": {
+    "enabled": false,
+    "data_plane": "packet_rewrite",
+    "interface": ["br-lan"]
+  }
+}
+```
+
+`local` 和 `shared` 相互独立。两者均未指定 `enabled` 时，默认启用 local、禁用 shared。一旦指定任一字段，仅运行显式启用的范围；至少启用一个范围。每个 sing-box 实例仅允许一个 eBPF 入站启用 local 接管。
+
+### 数据面
+
+| 范围 | 值 | 说明 |
+| --- | --- | --- |
+| 本机 | `cgroup` | 在 cgroup v2 子树接管本机 socket 流量。默认值。 |
+| 本机 | `socket_assign` | 在当前默认接口接管本机流量，不改写地址或端口。 |
+| 下游 | `packet_rewrite` | 改写下游报文并恢复回包。默认值。 |
+| 下游 | `socket_assign` | 接管下游流量，不改写地址或端口。 |
+
+local 和 shared 数据面可独立组合。`cgroup` 和 `packet_rewrite` 是兼容性优先的默认值；`socket_assign` 需要额外内核和命名空间能力，仍为实验性路径。配置的数据面无法初始化时会启动失败，不会静默切换到其他数据面。
+
+### 字段
+
+#### network
+
+接管协议：`tcp`、`udp` 或两者。默认同时启用。
+
+#### udp_timeout
+
+UDP 空闲超时，默认 `5m`，最小值为 `5s`。
+
+#### udp_fragment
+
+允许超大 UDP 回包分片，默认关闭。此选项不会启用对已分片输入报文的接管。
+
+#### tc_priority
+
+TC 优先级范围为 `1` 至 `65535`，默认 `1`。仅在需要与其他 TC 程序协调时修改。
+
+#### fakeip_icmp
+
+`off`（默认）或 `reply`。启用后，发往已配置 FakeIP 前缀的安全、未分片 ICMP Echo Request 会由本机响应。需要配置 FakeIP 范围并启用基于 TC 的路径：local `socket_assign` 或任一 shared 数据面。仅启用 local `cgroup` 时不能响应 ICMP。
+
+#### local
+
+本机流量选项。
+
+`data_plane` 为 `cgroup`（默认）或 `socket_assign`。`cgroup_path` 指定绝对 cgroup v2 子树路径，仅适用于 `cgroup`；留空时使用可见的 cgroup v2 根及其子层级。可选的 `netns_filter` 将接管限制在与常规入站监听器处于相同网络命名空间的 socket。若内核不支持所需能力，启动会失败，不会部分应用过滤条件。
+
+`dns_mode` 控制目标端口 53：
+
+| 值 | 行为 |
+| --- | --- |
+| `hijack` | 在 UID 和包名筛选前接管。 |
+| `respect_policy` | 先应用 UID/包名筛选。默认值。 |
+| `off` | 绕过 DNS 流量。 |
+
+仅影响配置启用的 TCP/UDP 协议，不识别 DoH 或 DoT。系统解析器的流量按 socket 所有者 UID 匹配。
+
+`ipv6` 和 `bypass_private_address` 默认启用。`bypass_exclude` 指定在普通端口和目标地址绕过策略前强制接管的目标 CIDR；安全和自身绕过检查仍然生效。`bypass_rule_set` 指定目标 IP CIDR 命中时应绕过接管的规则集，非 IP 规则会被忽略。
+
+UID 和 Android 包名筛选包括 `include_uid`、`include_uid_range`、`exclude_uid`、`exclude_uid_range`、`include_android_user`、`include_package` 和 `exclude_package`。配置任一 include 筛选后，未匹配 UID 会绕过；exclude 优先于 include。Android 包名筛选仅在 Android 上可用，共用 UID 的应用无法区分。
+
+`bypass_port` 和 `bypass_port_range` 用于绕过指定目标端口。DNS 接管和 `bypass_exclude` 优先于端口绕过。
+
+高级选项 `bypass_mark` 会在 `(mark & mask) == mark` 时绕过本机流量。每项包含 32 位 `mark` 和非零 `mask`。cgroup 数据面检查 socket mark，TC 数据面检查报文 mark。请与主机的路由和防火墙规则协调标记位。此选项不作用于 shared 流量。
+
+#### shared
+
+从客户端接口进入的流量选项。
+
+启用 shared 接管时必须设置 `interface`。缺失接口会持续重试。当前作为默认上游的接口会被排除，除非启用 `allow_default_upstream_interface`。该布尔选项允许列表中的接口同时作为下游和默认上游；不会自动选择接口。
+
+`data_plane` 为 `packet_rewrite`（默认）或 `socket_assign`。`packet_rewrite` 要求以太网帧；`socket_assign` 也支持部分 raw-IP 和隧道链路。`ipv6` 和 `bypass_private_address` 默认启用。客户端地址配置、转发、防火墙规则和 NAT 需要单独设置。
+
+`dns_mode`、`bypass_exclude`、`bypass_rule_set`、`bypass_port` 和 `bypass_port_range` 与 local 选项行为相同。客户端筛选可使用 `include_source_cidr`、`exclude_source_cidr`、`include_mac_address` 和 `exclude_mac_address`。配置 include 列表后，CIDR 或 MAC 任一匹配即可；MAC 筛选要求以太网帧，exclude 优先。
+
+### 诊断
+
+使用 `sing-box tools ebpf status` 检查能力并加载对象，不会附加流量 hook。运行中的实例可在启用 [API 服务](/configuration/service/api/) 后使用 `sing-box api ebpf` 查询。报告收集和运行状态检查请参阅[故障排查指南](/manual/misc/ebpf-troubleshooting/)。

@@ -1,0 +1,104 @@
+---
+title: eBPF kernel requirements
+---
+
+The [eBPF inbound](/configuration/inbound/ebpf/) is available on Linux and
+rooted Android builds compiled with `with_ebpf`. Kernel version alone does not
+prove support: vendor backports, kernel configuration, permissions and security
+policy all matter.
+
+### Data planes
+
+| Requirement | Local `cgroup` | Shared `packet_rewrite` | `socket_assign` |
+| --- | --- | --- | --- |
+| BPF syscall and selected programs/maps | Required | Required | Required |
+| cgroup v2 and cgroup BPF | Required | Not required | Optional for process tracking and self-bypass |
+| TC classifier and attachment | Not required | Required | Required |
+| Network namespaces and permissions | Not required | Not required | Required |
+| Netkit or veth delivery link | Not required | Not required | Required |
+| Socket-assignment helpers | Not required | Not required | Required |
+
+`packet_rewrite` requires Ethernet-framed traffic. `socket_assign` supports
+Ethernet and selected raw-IP or tunnel interfaces. Local and shared modes are
+independent. MAC-address matching requires Ethernet framing.
+
+The upstream introduction of cgroup UDP hooks (Linux 5.2) and `bpf_sk_assign`
+(Linux 5.7) are feature-history references, not blanket minimum-version
+promises. Vendor kernels may backport or omit individual features.
+
+Netkit is optional and is available in upstream Linux from 6.7 with
+`CONFIG_NETKIT`. When available and usable, it is preferred for the private
+delivery link; setup failure falls back to veth. TCX is also optional; it does
+not require clsact, while the fallback uses clsact. These optional paths do not
+raise the compatibility requirement of the fallback.
+
+When shared `socket_assign` uses veth, sing-box can use `bpf_redirect_peer`
+for untagged Ethernet traffic. The helper is available in upstream Linux
+from 5.10. If the kernel lacks support or the delivery check cannot open
+a raw packet socket, sing-box uses `bpf_redirect` automatically.
+
+### Standard Linux
+
+Run sing-box as root, or grant the service the BPF, network administration and
+namespace permissions required by the selected path. Namespace creation and
+entry require `CAP_SYS_ADMIN`. Older kernels may also require permission to
+raise the memlock limit. SELinux, other LSMs and kernel lockdown can deny an
+operation even when the process is root.
+
+Enable `CONFIG_BPF` and `CONFIG_BPF_SYSCALL`. TC paths also need the classifier
+and ingress/clsact facilities. Local cgroup interception needs a mounted cgroup
+v2 hierarchy and cgroup BPF support. Socket assignment needs `CONFIG_NET_NS`
+and a usable netkit or veth link. Enable IPv6 facilities when IPv6 interception
+is requested. `CONFIG_BPF_JIT` is recommended.
+
+Normal builds and operation do not require clang, cgo, libbpf, `bpftool`, `tc`
+or `ip`. These system tools may help with optional diagnostics.
+
+### Android
+
+Test using the service's actual root environment and SELinux domain. Root in an
+interactive shell does not prove that a managed service can load BPF, attach
+hooks or modify routes and sysctls.
+
+Local cgroup requires access to the selected cgroup v2 subtree. Socket
+assignment additionally requires namespace operations, a delivery link, TC,
+transparent sockets, routes and writable sysctls. Wi-Fi/mobile/hotspot
+transitions and vendor raw-IP interfaces should be tested on the target device.
+
+Record the device model, build fingerprint, full kernel release and relevant
+SELinux denials when reporting compatibility issues.
+
+### LPM trie safety
+
+Linux 6.6.0 through 6.6.46 has a known LPM trie key-layout defect on affected
+UBSAN/fortify builds. sing-box refuses unsafe LPM policy writes unless the
+runtime can verify the fixed BTF layout; a kernel containing the fix, including
+6.6.47 or a vendor backport, is required for policies that need those writes.
+There is no unsafe override.
+
+This guard matters when the configured eBPF policy publishes CIDR prefixes,
+including applicable UID/source selection, private-address policy, force
+interception prefixes or eBPF bypass rule sets. Empty maps alone do not require
+an update. Ordinary routing rule sets are not automatically eBPF bypass rule
+sets.
+
+### Preflight
+
+Run the capability check under the same identity and service environment as the
+inbound:
+
+```sh
+sing-box tools ebpf status --local-data-plane cgroup --network tcp,udp --json
+sing-box tools ebpf status --shared-data-plane packet_rewrite --interface br-lan --json
+sing-box tools ebpf status --local-data-plane socket_assign --shared-data-plane socket_assign --interface br-lan --json
+```
+
+The command loads and closes BPF objects but does not attach traffic hooks,
+create delivery links, configure routes or change sysctls. A successful
+preflight is not a traffic test. Follow it with a real startup, TCP/UDP traffic
+checks and graceful shutdown.
+
+For system forwarding, firewall, NAT and client setup, see the
+[eBPF inbound configuration](/configuration/inbound/ebpf/). For the current
+library compatibility matrix, see the
+[sing-ebpf platform notes](https://github.com/CHIZI-0618/sing-ebpf/blob/v0.1.0-beta.6/docs/platforms.md).

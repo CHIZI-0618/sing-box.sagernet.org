@@ -1,0 +1,162 @@
+---
+title: eBPF troubleshooting
+---
+
+Collect logs and runtime diagnostics from startup through reproduction and
+graceful shutdown. A startup message alone rarely explains intermittent loss or
+resource growth.
+
+### Report checklist
+
+Include:
+
+1. Full `sing-box version` output, commit and build tags.
+2. The eBPF configuration and relevant routing/DNS rules, with credentials removed.
+3. Device, OS and full kernel release. On Android, include the build fingerprint.
+4. Debug logs covering startup, the first error, reproduction and shutdown.
+5. Affected protocol, local/shared scope, source UID or client, reproduction
+   steps and whether restarting changes the result.
+6. A capability report and runtime report captured before and after the failure.
+
+Run the capability check with the same permissions and environment as the
+service:
+
+```sh
+sing-box tools ebpf status --local-data-plane cgroup --network tcp,udp --json
+sing-box tools ebpf status --shared-data-plane packet_rewrite --interface br-lan --json
+```
+
+Use both data-plane flags for a combined configuration. The check loads objects
+but does not attach traffic hooks or validate all inbound policies; success is
+not a traffic test.
+
+With the [API service](/configuration/service/api/) enabled, query the running
+instance:
+
+```sh
+sing-box api ebpf --url http://127.0.0.1:9090
+sing-box api ebpf --url http://127.0.0.1:9090 --deep
+```
+
+Use `--secret` or `BOX_API_SECRET` when API authentication is enabled. Deep
+inspection enumerates owned kernel resources and is intended for occasional
+diagnostics, not frequent polling.
+
+### Runtime status
+
+Check the actual selected data plane and attachment in the runtime report.
+A successful preliminary probe alone does not prove that a backend was
+selected. A fallback reason describes why a supported alternative was chosen;
+it does not by itself indicate a failure.
+
+For maps, unavailable occupancy is not zero and does not by itself indicate an
+unhealthy map. Compare counters only between samples from the same running
+instance. Missing samples are not zero. Keep kernel event loss and userspace
+queue overflow distinct when reporting recovery state.
+
+When `tc.udp_delivery` selects `private_sk_lookup`, the `sb_tc_udplook` map can
+remain empty while UDP traffic is active. Check the UDP packet counters to
+confirm traffic.
+
+### Startup failures
+
+See the [kernel requirements](/manual/misc/ebpf-kernel-requirements/) and retain
+the complete error, including verifier output.
+
+| Failure | Check |
+| --- | --- |
+| BPF object load denied | Service capabilities, kernel configuration, verifier output, lockdown and SELinux/LSM policy. |
+| Cgroup attach denied or occupied | Selected cgroup v2 subtree, existing hook owners and service permissions. |
+| TC attach fails after preflight | Actual interface framing, current TC state, attachment ownership and the complete netlink error. |
+| Namespace or delivery setup fails | Namespace permissions, netkit/veth availability, routes and writable sysctls. |
+| LPM policy refused | Full kernel release and the LPM safety check described in the requirements. |
+
+Do not remove vendor policy/accounting programs to work around an occupied-hook
+error. An unavailable optional fast path can use a supported fallback; the
+runtime report shows what was actually selected.
+
+### Interface and network changes
+
+Local cgroup follows its configured cgroup subtree. Local socket assignment
+follows the default interface. Shared interception follows the configured
+client-facing interfaces; an interface used as the default upstream is
+excluded unless `shared.allow_default_upstream_interface` is enabled.
+
+When available, capture interface and route state before and after the event:
+
+```sh
+ip -details link show
+ip route show table all
+ip -6 route show table all
+tc -details qdisc show
+tc -statistics -details filter show dev wlan0 ingress
+tc -statistics -details filter show dev wlan0 egress
+```
+
+Replace `wlan0` with the actual interface. TCX attachments may not appear in
+clsact output; include the API attachment report too. Do not delete delivery
+links or filters while sing-box is running.
+
+### UDP errors and bypassed traffic
+
+`lookup TC eBPF UDP assignment: no such file or directory` means no valid
+assignment was found for that lookup. Expiry, a failed publication or a network
+generation change may be involved. Compare publication, lookup and generation
+counters around a controlled flow before attributing it to a map failure.
+
+For `bind ...: address already in use`, identify the socket, namespace, data
+plane and other running instances. Do not flush host conntrack or delete
+unrelated sockets.
+
+For traffic that bypasses, confirm the attachment and test a destination that
+does not match UID/client, port or destination bypass rules. Check DNS mode and
+the socket owner when testing delegated DNS.
+
+### Kernel crashes and shutdown
+
+After an Android reboot, copy `/sys/fs/pstore` before another crash overwrites
+it. Include available ramoops files and the full kernel release. Userspace logs
+ending abruptly cannot identify a kernel fault by themselves.
+
+Stop the service normally or use `SIGTERM` where appropriate. `SIGKILL` skips
+userspace cleanup. Preserve cleanup errors and exact resource identities; remove
+only state positively identified as owned by this instance.
+
+### Stale eBPF state
+
+After an unclean exit, inspect and reclaim state left by an instance with:
+
+```sh
+sing-box tools ebpf reclaim
+```
+
+The command reports its results as JSON. By default it checks the visible cgroup
+v2 root and its descendants, stale eBPF redirect routes, and shared
+`route_localnet` state. Active instance slots are preserved. If the inbound uses
+an explicit `local.cgroup_path`, pass the same path with `--cgroup-path` so the
+matching cgroup subtree is checked:
+
+```sh
+sing-box tools ebpf reclaim --cgroup-path /sys/fs/cgroup/sing-box
+```
+
+For a classic TC filter left on an interface, first preview the exact candidates:
+
+```sh
+sing-box tools ebpf cleanup-tc --interface wlan0
+```
+
+Add `--apply` only after checking the report to remove matching stale sing-ebpf
+filters. The command does not remove unknown filters, a `clsact` qdisc, or TCX
+links. It skips busy instance slots. Do not run it against an interface while
+sing-box is actively reconfiguring that interface.
+
+The packaged systemd units run `tools ebpf reclaim` from `ExecStopPost` after
+the service process exits; cleanup errors are logged but do not block shutdown.
+This does not run `cleanup-tc`, which requires an explicitly selected interface
+and an explicit `--apply` to delete anything. If `local.cgroup_path` is set,
+adjust the unit's `ExecStopPost` command to pass that same path.
+
+Logs and captures can contain addresses, domains, package names and paths.
+Remove credentials before sharing while preserving timestamps, errors and
+event order.

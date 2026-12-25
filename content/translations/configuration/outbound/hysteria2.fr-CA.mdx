@@ -126,7 +126,7 @@ S’il est défini, l’intervalle de saut réel est choisi aléatoirement entre
 
 Bande passante maximale, en Mbps.
 
-Si ce champ est vide, l’algorithme de contrôle de congestion BBR est utilisé au lieu du contrôle de congestion Hysteria.
+Si ce champ est vide, l’algorithme de régulation de la congestion BBR est utilisé au lieu de la régulation de la congestion Hysteria.
 
 #### obfs.type
 
@@ -180,13 +180,13 @@ Voir [Champs QUIC](/configuration/shared/quic/) pour plus de détails.
 
 <Callout type="info" title="Depuis sing-box 1.14.0" />
 
-Profil de l’algorithme de contrôle de congestion BBR : `conservative`, `standard` ou `aggressive`.
+Profil de l’algorithme de régulation de la congestion BBR : `conservative`, `standard` ou `aggressive`.
 
 `standard` est utilisé par défaut.
 
 #### brutal_debug
 
-Active la journalisation des informations de débogage du contrôle de congestion Hysteria Brutal.
+Active la journalisation des informations de débogage de la régulation de la congestion Hysteria Brutal.
 
 #### disable_chrome_parrot
 

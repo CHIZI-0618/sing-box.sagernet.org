@@ -126,7 +126,7 @@ Wenn gesetzt, wird das tatsächliche Hopping-Intervall zufällig zwischen `hop_i
 
 Maximale Bandbreite, in Mbps.
 
-Wenn leer, wird statt der Hysteria-Überlastkontrolle der BBR-Algorithmus verwendet.
+Wenn leer, wird statt der Hysteria-Überlastungssteuerung der BBR-Überlastungssteuerungsalgorithmus verwendet.
 
 #### obfs.type
 
@@ -180,13 +180,13 @@ Details findest du unter [QUIC-Felder](/configuration/shared/quic/).
 
 <Callout type="info" title="Seit sing-box 1.14.0" />
 
-Profil des BBR-Überlastkontrollalgorithmus, einer der Werte `conservative`, `standard` oder `aggressive`.
+Profil des BBR-Überlastungssteuerungsalgorithmus, einer der Werte `conservative`, `standard` oder `aggressive`.
 
 Standardmäßig wird `standard` verwendet.
 
 #### brutal_debug
 
-Aktiviert die Protokollierung von Debug-Informationen für die Hysteria-Brutal-Überlastkontrolle.
+Aktiviert die Protokollierung von Debug-Informationen für die Hysteria-Brutal-Überlastungssteuerung.
 
 #### disable_chrome_parrot
 

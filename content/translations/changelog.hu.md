@@ -2,6 +2,24 @@
 title: Változásnapló
 ---
 
+#### 1.15.0-beta.7
+
+* Új NetBird-végpont és NetBird DNS-szerver **1**
+* Új DNS-szabályelem: `ip_match_ptr` **2**
+* Javítások és fejlesztések
+
+**1**:
+
+Lásd a [NetBird](/configuration/endpoint/netbird/) és a [NetBird DNS-szerver](/configuration/dns/server/netbird/) leírását.
+
+**2**:
+
+Az [`ip_match_ptr`](/configuration/dns/rule/#ip_match_ptr) hatására az IP-szabályelemek a PTR-lekérdezés nevében szereplő IP-re egyeztetnek.
+
+#### 1.14.12
+
+* Javítások és fejlesztések
+
 #### 1.15.0-beta.6
 
 * Javítások és fejlesztések

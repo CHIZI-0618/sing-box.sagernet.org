@@ -2,6 +2,24 @@
 title: บันทึกการเปลี่ยนแปลง
 ---
 
+#### 1.15.0-beta.7
+
+* เพิ่มปลายทางและเซิร์ฟเวอร์ DNS ของ NetBird **1**
+* เพิ่มรายการกฎ DNS `ip_match_ptr` **2**
+* แก้ไขข้อบกพร่องและปรับปรุงการทำงาน
+
+**1**:
+
+ดู [NetBird](/configuration/endpoint/netbird/) และ[เซิร์ฟเวอร์ DNS NetBird](/configuration/dns/server/netbird/)
+
+**2**:
+
+[`ip_match_ptr`](/configuration/dns/rule/#ip_match_ptr) ทำให้รายการกฎ IP จับคู่กับ IP ในชื่อของคำขอ PTR
+
+#### 1.14.12
+
+* แก้ไขข้อบกพร่องและปรับปรุงการทำงาน
+
 #### 1.15.0-beta.6
 
 * แก้ไขข้อบกพร่องและปรับปรุงการทำงาน

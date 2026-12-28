@@ -2,6 +2,24 @@
 title: 更新日誌
 ---
 
+#### 1.15.0-beta.7
+
+* 新增 NetBird 端點和 DNS 伺服器 **1**
+* 新增 DNS 規則項 `ip_match_ptr` **2**
+* 修正與改進
+
+**1**:
+
+參閱 [NetBird](/configuration/endpoint/netbird/)及 [NetBird DNS 伺服器](/configuration/dns/server/netbird/)。
+
+**2**:
+
+[`ip_match_ptr`](/configuration/dns/rule/#ip_match_ptr) 令 IP 規則項目匹配 PTR 查詢名稱中的 IP。
+
+#### 1.14.12
+
+* 修正與改進
+
 #### 1.15.0-beta.6
 
 * 修正與改進

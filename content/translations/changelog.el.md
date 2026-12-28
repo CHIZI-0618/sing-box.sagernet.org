@@ -2,6 +2,24 @@
 title: Αρχείο αλλαγών
 ---
 
+#### 1.15.0-beta.7
+
+* Προστέθηκαν endpoint και διακομιστής DNS για το NetBird **1**
+* Προστέθηκε το στοιχείο κανόνα DNS `ip_match_ptr` **2**
+* Διορθώσεις και βελτιώσεις
+
+**1**:
+
+Δείτε [NetBird](/configuration/endpoint/netbird/) και [Διακομιστής DNS NetBird](/configuration/dns/server/netbird/).
+
+**2**:
+
+Το [`ip_match_ptr`](/configuration/dns/rule/#ip_match_ptr) κάνει τα στοιχεία κανόνων IP να αντιστοιχίζουν την IP στο όνομα του ερωτήματος PTR.
+
+#### 1.14.12
+
+* Διορθώσεις και βελτιώσεις
+
 #### 1.15.0-beta.6
 
 * Διορθώσεις και βελτιώσεις

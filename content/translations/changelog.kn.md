@@ -2,6 +2,24 @@
 title: ಬದಲಾವಣೆಗಳ ಪಟ್ಟಿ
 ---
 
+#### 1.15.0-beta.7
+
+* NetBird ಎಂಡ್‌ಪಾಯಿಂಟ್ ಮತ್ತು DNS ಸರ್ವರ್ ಸೇರಿಸಲಾಗಿದೆ **1**
+* `ip_match_ptr` DNS ನಿಯಮದ ಅಂಶವನ್ನು ಸೇರಿಸಲಾಗಿದೆ **2**
+* ದೋಷ ಪರಿಹಾರಗಳು ಮತ್ತು ಸುಧಾರಣೆಗಳು
+
+**1**:
+
+[NetBird](/configuration/endpoint/netbird/) ಮತ್ತು [NetBird DNS ಸರ್ವರ್](/configuration/dns/server/netbird/) ನೋಡಿ.
+
+**2**:
+
+[`ip_match_ptr`](/configuration/dns/rule/#ip_match_ptr) IP ನಿಯಮ ಐಟಂಗಳು PTR ಪ್ರಶ್ನೆಯ ಹೆಸರಿನಲ್ಲಿರುವ IP ಗೆ ಹೊಂದಿಕೆಯಾಗುವಂತೆ ಮಾಡುತ್ತದೆ.
+
+#### 1.14.12
+
+* ದೋಷ ಪರಿಹಾರಗಳು ಮತ್ತು ಸುಧಾರಣೆಗಳು
+
 #### 1.15.0-beta.6
 
 * ದೋಷ ಪರಿಹಾರಗಳು ಮತ್ತು ಸುಧಾರಣೆಗಳು

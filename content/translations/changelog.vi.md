@@ -2,6 +2,24 @@
 title: Nhật ký thay đổi
 ---
 
+#### 1.15.0-beta.7
+
+* Thêm điểm cuối và máy chủ DNS NetBird **1**
+* Thêm mục quy tắc DNS `ip_match_ptr` **2**
+* Sửa lỗi và cải tiến
+
+**1**:
+
+Xem [NetBird](/configuration/endpoint/netbird/) và [Máy chủ DNS NetBird](/configuration/dns/server/netbird/).
+
+**2**:
+
+[`ip_match_ptr`](/configuration/dns/rule/#ip_match_ptr) làm cho các mục quy tắc IP khớp với IP trong tên truy vấn PTR.
+
+#### 1.14.12
+
+* Sửa lỗi và cải tiến
+
 #### 1.15.0-beta.6
 
 * Sửa lỗi và cải tiến

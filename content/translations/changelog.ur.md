@@ -2,6 +2,24 @@
 title: تبدیلیوں کی فہرست
 ---
 
+#### 1.15.0-beta.7
+
+* NetBird اینڈ پوائنٹ اور DNS سرور شامل کیا گیا **1**
+* `ip_match_ptr` DNS اصول آئٹم کا اضافہ **2**
+* اصلاحات اور بہتری
+
+**1**:
+
+[NetBird](/configuration/endpoint/netbird/) اور [NetBird DNS سرور](/configuration/dns/server/netbird/) دیکھیں۔
+
+**2**:
+
+[`ip_match_ptr`](/configuration/dns/rule/#ip_match_ptr) IP اصول آئٹمز کو PTR کوئری کے نام میں موجود IP سے میچ کرواتا ہے۔
+
+#### 1.14.12
+
+* اصلاحات اور بہتری
+
 #### 1.15.0-beta.6
 
 * اصلاحات اور بہتری

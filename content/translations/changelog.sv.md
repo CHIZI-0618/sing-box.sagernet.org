@@ -2,6 +2,24 @@
 title: Ändringslogg
 ---
 
+#### 1.15.0-beta.7
+
+* Lägg till en slutpunkt och en DNS-server för NetBird **1**
+* Lägg till DNS-regelvillkoret `ip_match_ptr` **2**
+* Buggfixar och förbättringar
+
+**1**:
+
+Se [NetBird](/configuration/endpoint/netbird/) och [NetBird DNS-server](/configuration/dns/server/netbird/).
+
+**2**:
+
+Med [`ip_match_ptr`](/configuration/dns/rule/#ip_match_ptr) matchar IP-regelposter IP-adressen i PTR-frågans namn.
+
+#### 1.14.12
+
+* Buggfixar och förbättringar
+
 #### 1.15.0-beta.6
 
 * Buggfixar och förbättringar

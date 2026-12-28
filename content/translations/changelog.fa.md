@@ -2,6 +2,24 @@
 title: فهرست تغییرات
 ---
 
+#### 1.15.0-beta.7
+
+* افزودن نقطه پایانی و سرور DNS برای NetBird **1**
+* افزودن مورد قانون DNS `ip_match_ptr` **2**
+* رفع اشکالات و بهبودها
+
+**1**:
+
+[NetBird](/configuration/endpoint/netbird/) و [سرور DNS NetBird](/configuration/dns/server/netbird/) را ببینید.
+
+**2**:
+
+[`ip_match_ptr`](/configuration/dns/rule/#ip_match_ptr) باعث می‌شود آیتم‌های قانون IP با IP موجود در نام پرس‌وجوی PTR تطبیق داده شوند.
+
+#### 1.14.12
+
+* رفع اشکالات و بهبودها
+
 #### 1.15.0-beta.6
 
 * رفع اشکالات و بهبودها

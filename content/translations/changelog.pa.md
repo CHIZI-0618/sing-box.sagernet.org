@@ -2,6 +2,25 @@
 title: ਤਬਦੀਲੀਆਂ ਦੀ ਸੂਚੀ
 ---
 
+#### 1.15.0-beta.7
+
+* NetBird ਐਂਡਪੁਆਇੰਟ ਅਤੇ DNS ਸਰਵਰ ਸ਼ਾਮਲ ਕੀਤੇ ਗਏ **1**
+* `ip_match_ptr` DNS ਨਿਯਮ ਆਈਟਮ ਸ਼ਾਮਲ ਕੀਤੀ ਗਈ **2**
+* ਬੱਗ ਠੀਕ ਕੀਤੇ ਗਏ ਅਤੇ ਸੁਧਾਰ
+
+**1**:
+
+[NetBird](/configuration/endpoint/netbird/) ਅਤੇ
+[NetBird DNS ਸਰਵਰ](/configuration/dns/server/netbird/) ਦੇਖੋ।
+
+**2**:
+
+[`ip_match_ptr`](/configuration/dns/rule/#ip_match_ptr) IP ਨਿਯਮ ਆਈਟਮਾਂ ਨੂੰ PTR ਕੁਐਰੀ ਦੇ ਨਾਂ ਵਿਚਲੇ IP ਨਾਲ ਮੇਲ ਕਰਾਉਂਦਾ ਹੈ।
+
+#### 1.14.12
+
+* ਬੱਗ ਠੀਕ ਕੀਤੇ ਗਏ ਅਤੇ ਸੁਧਾਰ
+
 #### 1.15.0-beta.6
 
 * ਬੱਗ ਠੀਕ ਕੀਤੇ ਗਏ ਅਤੇ ਸੁਧਾਰ

@@ -2,6 +2,25 @@
 title: ફેરફારોની સૂચિ
 ---
 
+#### 1.15.0-beta.7
+
+* NetBird એન્ડપોઇન્ટ અને DNS સર્વર ઉમેરવામાં આવ્યાં **1**
+* `ip_match_ptr` DNS નિયમ આઇટમ ઉમેરવામાં આવી **2**
+* ફિક્સ અને સુધારાઓ
+
+**1**:
+
+[NetBird](/configuration/endpoint/netbird/) અને
+[NetBird DNS સર્વર](/configuration/dns/server/netbird/) જુઓ.
+
+**2**:
+
+[`ip_match_ptr`](/configuration/dns/rule/#ip_match_ptr) IP નિયમ આઇટમને PTR ક્વેરીના નામમાંના IP સાથે મૅચ કરાવે છે.
+
+#### 1.14.12
+
+* ફિક્સ અને સુધારાઓ
+
 #### 1.15.0-beta.6
 
 * ફિક્સ અને સુધારાઓ

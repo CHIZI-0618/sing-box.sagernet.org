@@ -2,6 +2,24 @@
 title: পরিবর্তনের তালিকা
 ---
 
+#### 1.15.0-beta.7
+
+* NetBird এন্ডপয়েন্ট ও DNS সার্ভার যুক্ত করা হয়েছে **1**
+* `ip_match_ptr` DNS রুল আইটেম যুক্ত করা হয়েছে **2**
+* ত্রুটি সংশোধন এবং উন্নতি
+
+**1**:
+
+[NetBird](/configuration/endpoint/netbird/) এবং [NetBird DNS সার্ভার](/configuration/dns/server/netbird/) দেখুন।
+
+**2**:
+
+[`ip_match_ptr`](/configuration/dns/rule/#ip_match_ptr) IP রুল আইটেমগুলিকে PTR কোয়েরির নামে থাকা IP-র সাথে ম্যাচ করায়।
+
+#### 1.14.12
+
+* ত্রুটি সংশোধন এবং উন্নতি
+
 #### 1.15.0-beta.6
 
 * ত্রুটি সংশোধন এবং উন্নতি

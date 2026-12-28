@@ -2,6 +2,24 @@
 title: Muutosloki
 ---
 
+#### 1.15.0-beta.7
+
+* Lisätty NetBird-päätepiste ja -DNS-palvelin **1**
+* Lisätty DNS-sääntöehto `ip_match_ptr` **2**
+* Korjauksia ja parannuksia
+
+**1**:
+
+Katso [NetBird](/configuration/endpoint/netbird/) ja [NetBirdin DNS-palvelin](/configuration/dns/server/netbird/).
+
+**2**:
+
+[`ip_match_ptr`](/configuration/dns/rule/#ip_match_ptr) saa IP-sääntökohteet täsmäämään PTR-kyselyn nimessä olevaan IP-osoitteeseen.
+
+#### 1.14.12
+
+* Korjauksia ja parannuksia
+
 #### 1.15.0-beta.6
 
 * Korjauksia ja parannuksia

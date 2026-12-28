@@ -2,6 +2,24 @@
 title: మార్పుల జాబితా
 ---
 
+#### 1.15.0-beta.7
+
+* NetBird ఎండ్‌పాయింట్, DNS సర్వర్ జోడించబడ్డాయి **1**
+* `ip_match_ptr` DNS నియమ అంశం జోడించబడింది **2**
+* దోష పరిష్కారాలు, మెరుగుదలలు
+
+**1**:
+
+[NetBird](/configuration/endpoint/netbird/), [NetBird DNS సర్వర్](/configuration/dns/server/netbird/) చూడండి.
+
+**2**:
+
+[`ip_match_ptr`](/configuration/dns/rule/#ip_match_ptr) IP నియమ అంశాలను PTR క్వెరీ పేరులోని IP తో మ్యాచ్ చేస్తుంది.
+
+#### 1.14.12
+
+* దోష పరిష్కారాలు, మెరుగుదలలు
+
 #### 1.15.0-beta.6
 
 * దోష పరిష్కారాలు, మెరుగుదలలు

@@ -2,6 +2,25 @@
 title: बदलांची यादी
 ---
 
+#### 1.15.0-beta.7
+
+* NetBird एंडपॉइंट आणि DNS सर्व्हर जोडा **1**
+* `ip_match_ptr` DNS नियम आयटम जोडा **2**
+* दुरुस्त्या आणि सुधारणा
+
+**1**:
+
+[NetBird](/configuration/endpoint/netbird/) आणि
+[NetBird DNS सर्व्हर](/configuration/dns/server/netbird/) पहा.
+
+**2**:
+
+[`ip_match_ptr`](/configuration/dns/rule/#ip_match_ptr) मुळे IP नियम आयटम PTR क्वेरीच्या नावातील IP शी जुळवले जातात.
+
+#### 1.14.12
+
+* दुरुस्त्या आणि सुधारणा
+
 #### 1.15.0-beta.6
 
 * दुरुस्त्या आणि सुधारणा

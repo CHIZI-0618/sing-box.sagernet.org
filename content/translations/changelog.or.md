@@ -2,6 +2,24 @@
 title: ପରିବର୍ତ୍ତନ ତାଲିକା
 ---
 
+#### 1.15.0-beta.7
+
+* NetBird ଏଣ୍ଡପଏଣ୍ଟ ଓ DNS ସର୍ଭର ଯୋଗ କରାଯାଇଛି **1**
+* `ip_match_ptr` DNS ନିୟମ ଆଇଟମ୍ ଯୋଗ କରାଯାଇଛି **2**
+* ତ୍ରୁଟି ସୁଧାର ଓ ଉନ୍ନତି
+
+**1**:
+
+[NetBird](/configuration/endpoint/netbird/) ଓ [NetBird DNS ସର୍ଭର](/configuration/dns/server/netbird/) ଦେଖନ୍ତୁ।
+
+**2**:
+
+[`ip_match_ptr`](/configuration/dns/rule/#ip_match_ptr) IP ନିୟମ ଆଇଟମ୍‌ଗୁଡ଼ିକୁ PTR କ୍ୱେରି ନାମରେ ଥିବା IP ସହ ମ୍ୟାଚ୍ କରାଏ।
+
+#### 1.14.12
+
+* ତ୍ରୁଟି ସୁଧାର ଓ ଉନ୍ନତି
+
 #### 1.15.0-beta.6
 
 * ତ୍ରୁଟି ସୁଧାର ଓ ଉନ୍ନତି

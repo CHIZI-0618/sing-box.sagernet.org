@@ -2,6 +2,24 @@
 title: Pakeitimų žurnalas
 ---
 
+#### 1.15.0-beta.7
+
+* Pridėtas NetBird galinis taškas ir DNS serveris **1**
+* Pridėtas DNS taisyklės elementas `ip_match_ptr` **2**
+* Pataisymai ir patobulinimai
+
+**1**:
+
+Žr. [NetBird](/configuration/endpoint/netbird/) ir [NetBird DNS serveris](/configuration/dns/server/netbird/).
+
+**2**:
+
+Naudojant [`ip_match_ptr`](/configuration/dns/rule/#ip_match_ptr), IP taisyklių elementai tikrina IP PTR užklausos varde.
+
+#### 1.14.12
+
+* Pataisymai ir patobulinimai
+
 #### 1.15.0-beta.6
 
 * Pataisymai ir patobulinimai

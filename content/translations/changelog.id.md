@@ -2,6 +2,24 @@
 title: Log Perubahan
 ---
 
+#### 1.15.0-beta.7
+
+* Menambahkan endpoint dan server DNS NetBird **1**
+* Menambahkan item aturan DNS `ip_match_ptr` **2**
+* Perbaikan dan penyempurnaan
+
+**1**:
+
+Lihat [NetBird](/configuration/endpoint/netbird/) dan [Server DNS NetBird](/configuration/dns/server/netbird/).
+
+**2**:
+
+[`ip_match_ptr`](/configuration/dns/rule/#ip_match_ptr) membuat item aturan IP mencocokkan IP dalam nama kueri PTR.
+
+#### 1.14.12
+
+* Perbaikan dan penyempurnaan
+
 #### 1.15.0-beta.6
 
 * Perbaikan dan penyempurnaan

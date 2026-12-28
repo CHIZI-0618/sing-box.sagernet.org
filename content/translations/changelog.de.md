@@ -2,6 +2,24 @@
 title: Änderungsprotokoll
 ---
 
+#### 1.15.0-beta.7
+
+* NetBird-Endpunkt und -DNS-Server hinzugefügt **1**
+* DNS-Regelelement `ip_match_ptr` hinzugefügt **2**
+* Fehlerbehebungen und Verbesserungen
+
+**1**:
+
+Siehe [NetBird](/configuration/endpoint/netbird/) und [NetBird-DNS-Server](/configuration/dns/server/netbird/).
+
+**2**:
+
+[`ip_match_ptr`](/configuration/dns/rule/#ip_match_ptr) lässt IP-Regelelemente die IP im Namen der PTR-Abfrage abgleichen.
+
+#### 1.14.12
+
+* Fehlerbehebungen und Verbesserungen
+
 #### 1.15.0-beta.6
 
 * Fehlerbehebungen und Verbesserungen

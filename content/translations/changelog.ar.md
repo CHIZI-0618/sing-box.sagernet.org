@@ -2,6 +2,24 @@
 title: سجل التغييرات
 ---
 
+#### 1.15.0-beta.7
+
+* إضافة نقطة نهاية NetBird وخادم DNS **1**
+* إضافة عنصر قاعدة DNS `ip_match_ptr` **2**
+* إصلاحات وتحسينات
+
+**1**:
+
+راجع [NetBird](/configuration/endpoint/netbird/) و[خادم NetBird DNS](/configuration/dns/server/netbird/).
+
+**2**:
+
+يجعل [`ip_match_ptr`](/configuration/dns/rule/#ip_match_ptr) عناصر قاعدة IP تطابق عنوان IP في اسم استعلام PTR.
+
+#### 1.14.12
+
+* إصلاحات وتحسينات
+
 #### 1.15.0-beta.6
 
 * إصلاحات وتحسينات

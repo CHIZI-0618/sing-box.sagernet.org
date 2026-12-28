@@ -2,6 +2,24 @@
 title: Seznam změn
 ---
 
+#### 1.15.0-beta.7
+
+* Nový koncový bod a DNS server NetBird **1**
+* Nová položka pravidel DNS `ip_match_ptr` **2**
+* Opravy a vylepšení
+
+**1**:
+
+Viz [NetBird](/configuration/endpoint/netbird/) a [DNS server NetBird](/configuration/dns/server/netbird/).
+
+**2**:
+
+[`ip_match_ptr`](/configuration/dns/rule/#ip_match_ptr) způsobí, že položky pravidel pro IP porovnávají IP adresu v názvu dotazu PTR.
+
+#### 1.14.12
+
+* Opravy a vylepšení
+
 #### 1.15.0-beta.6
 
 * Opravy a vylepšení

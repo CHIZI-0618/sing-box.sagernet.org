@@ -2,6 +2,24 @@
 title: Списък с промени
 ---
 
+#### 1.15.0-beta.7
+
+* Добавени са крайна точка и DNS сървър за NetBird **1**
+* Добавено е условието `ip_match_ptr` за DNS правила **2**
+* Поправки и подобрения
+
+**1**:
+
+Вижте [NetBird](/configuration/endpoint/netbird/) и [DNS сървър за NetBird](/configuration/dns/server/netbird/).
+
+**2**:
+
+[`ip_match_ptr`](/configuration/dns/rule/#ip_match_ptr) съпоставя елементите на правила за IP с IP адреса в името на PTR заявката.
+
+#### 1.14.12
+
+* Поправки и подобрения
+
 #### 1.15.0-beta.6
 
 * Поправки и подобрения

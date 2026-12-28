@@ -2,6 +2,24 @@
 title: Өзгерістер тізімі
 ---
 
+#### 1.15.0-beta.7
+
+* NetBird соңғы нүктесі мен DNS сервері қосылды **1**
+* DNS ережесіне `ip_match_ptr` элементі қосылды **2**
+* Түзетулер мен жақсартулар
+
+**1**:
+
+[NetBird](/configuration/endpoint/netbird/) және [NetBird DNS сервері](/configuration/dns/server/netbird/) бөлімдерін қараңыз.
+
+**2**:
+
+[`ip_match_ptr`](/configuration/dns/rule/#ip_match_ptr) IP ереже элементтерін PTR сұрауының атауындағы IP бойынша сәйкестендіреді.
+
+#### 1.14.12
+
+* Түзетулер мен жақсартулар
+
 #### 1.15.0-beta.6
 
 * Түзетулер мен жақсартулар

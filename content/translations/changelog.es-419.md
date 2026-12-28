@@ -2,6 +2,24 @@
 title: Registro de cambios
 ---
 
+#### 1.15.0-beta.7
+
+* Agregar el endpoint y el servidor DNS de NetBird **1**
+* Agregar el elemento de regla DNS `ip_match_ptr` **2**
+* Correcciones y mejoras
+
+**1**:
+
+Consulta [NetBird](/configuration/endpoint/netbird/) y [Servidor DNS de NetBird](/configuration/dns/server/netbird/).
+
+**2**:
+
+[`ip_match_ptr`](/configuration/dns/rule/#ip_match_ptr) hace que los elementos de regla de IP coincidan con la IP del nombre de la consulta PTR.
+
+#### 1.14.12
+
+* Correcciones y mejoras
+
 #### 1.15.0-beta.6
 
 * Correcciones y mejoras

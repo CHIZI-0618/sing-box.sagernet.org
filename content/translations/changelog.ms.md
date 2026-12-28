@@ -2,6 +2,24 @@
 title: Log Perubahan
 ---
 
+#### 1.15.0-beta.7
+
+* Menambah titik akhir dan pelayan DNS NetBird **1**
+* Menambah item peraturan DNS `ip_match_ptr` **2**
+* Pembaikan dan penambahbaikan
+
+**1**:
+
+Lihat [NetBird](/configuration/endpoint/netbird/) dan [Pelayan DNS NetBird](/configuration/dns/server/netbird/).
+
+**2**:
+
+[`ip_match_ptr`](/configuration/dns/rule/#ip_match_ptr) menjadikan item peraturan IP memadankan IP dalam nama pertanyaan PTR.
+
+#### 1.14.12
+
+* Pembaikan dan penambahbaikan
+
 #### 1.15.0-beta.6
 
 * Pembaikan dan penambahbaikan

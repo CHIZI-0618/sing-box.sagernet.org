@@ -2,6 +2,26 @@
 title: Change Log
 ---
 
+#### 1.15.0-beta.7
+
+* Add NetBird endpoint and DNS server **1**
+* Add `ip_match_ptr` DNS rule item **2**
+* Fixes and improvements
+
+**1**:
+
+See [NetBird](/configuration/endpoint/netbird/) and
+[NetBird DNS Server](/configuration/dns/server/netbird/).
+
+**2**:
+
+[`ip_match_ptr`](/configuration/dns/rule/#ip_match_ptr) makes IP rule items match
+the IP in the PTR query name.
+
+#### 1.14.12
+
+* Fixes and improvements
+
 #### 1.15.0-beta.6
 
 * Fixes and improvements

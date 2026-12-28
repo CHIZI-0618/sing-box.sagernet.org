@@ -2,6 +2,24 @@
 title: Journal des modifications
 ---
 
+#### 1.15.0-beta.7
+
+* Ajout du point de terminaison et du serveur DNS NetBird **1**
+* Ajout du critère de règle DNS `ip_match_ptr` **2**
+* Corrections de bogues et améliorations
+
+**1**:
+
+Voir [NetBird](/configuration/endpoint/netbird/) et [Serveur DNS NetBird](/configuration/dns/server/netbird/).
+
+**2**:
+
+[`ip_match_ptr`](/configuration/dns/rule/#ip_match_ptr) fait correspondre les éléments de règle IP à l’adresse IP du nom de la requête PTR.
+
+#### 1.14.12
+
+* Corrections de bogues et améliorations
+
 #### 1.15.0-beta.6
 
 * Corrections de bogues et améliorations

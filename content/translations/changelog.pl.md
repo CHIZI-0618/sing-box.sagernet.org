@@ -2,6 +2,24 @@
 title: Lista zmian
 ---
 
+#### 1.15.0-beta.7
+
+* Dodano punkt końcowy i serwer DNS NetBird **1**
+* Dodano element reguł DNS `ip_match_ptr` **2**
+* Poprawki i ulepszenia
+
+**1**:
+
+Zob. [NetBird](/configuration/endpoint/netbird/) i [Serwer DNS NetBird](/configuration/dns/server/netbird/).
+
+**2**:
+
+[`ip_match_ptr`](/configuration/dns/rule/#ip_match_ptr) sprawia, że elementy reguł IP dopasowują adres IP z nazwy zapytania PTR.
+
+#### 1.14.12
+
+* Poprawki i ulepszenia
+
 #### 1.15.0-beta.6
 
 * Poprawki i ulepszenia

@@ -2,6 +2,24 @@
 title: 변경 내역
 ---
 
+#### 1.15.0-beta.7
+
+* NetBird 엔드포인트 및 DNS 서버 추가 **1**
+* DNS 규칙에 `ip_match_ptr` 항목 추가 **2**
+* 버그 수정 및 개선
+
+**1**:
+
+[NetBird](/configuration/endpoint/netbird/) 및 [NetBird DNS 서버](/configuration/dns/server/netbird/)를 참조하십시오.
+
+**2**:
+
+[`ip_match_ptr`](/configuration/dns/rule/#ip_match_ptr)를 사용하면 IP 규칙 항목이 PTR 쿼리 이름의 IP와 일치하도록 합니다.
+
+#### 1.14.12
+
+* 버그 수정 및 개선
+
 #### 1.15.0-beta.6
 
 * 버그 수정 및 개선

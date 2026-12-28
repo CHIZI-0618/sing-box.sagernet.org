@@ -2,6 +2,24 @@
 title: Jurnal de modificări
 ---
 
+#### 1.15.0-beta.7
+
+* Adăugarea punctului final și a serverului DNS NetBird **1**
+* Adăugarea criteriului `ip_match_ptr` pentru regulile DNS **2**
+* Remedieri și îmbunătățiri
+
+**1**:
+
+Consultați [NetBird](/configuration/endpoint/netbird/) și [Server DNS NetBird](/configuration/dns/server/netbird/).
+
+**2**:
+
+[`ip_match_ptr`](/configuration/dns/rule/#ip_match_ptr) face ca elementele de regulă IP să se potrivească cu IP-ul din numele interogării PTR.
+
+#### 1.14.12
+
+* Remedieri și îmbunătățiri
+
 #### 1.15.0-beta.6
 
 * Remedieri și îmbunătățiri

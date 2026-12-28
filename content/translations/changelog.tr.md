@@ -2,6 +2,24 @@
 title: Değişiklik Günlüğü
 ---
 
+#### 1.15.0-beta.7
+
+* NetBird uç noktası ve DNS sunucusu eklendi **1**
+* `ip_match_ptr` DNS kuralı öğesi eklendi **2**
+* Düzeltmeler ve iyileştirmeler
+
+**1**:
+
+[NetBird](/configuration/endpoint/netbird/) ve [NetBird DNS Sunucusu](/configuration/dns/server/netbird/) bölümlerine bakın.
+
+**2**:
+
+[`ip_match_ptr`](/configuration/dns/rule/#ip_match_ptr), IP kural öğelerinin PTR sorgusunun adındaki IP ile eşleşmesini sağlar.
+
+#### 1.14.12
+
+* Düzeltmeler ve iyileştirmeler
+
 #### 1.15.0-beta.6
 
 * Düzeltmeler ve iyileştirmeler

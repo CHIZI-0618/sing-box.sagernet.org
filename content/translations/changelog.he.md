@@ -2,6 +2,24 @@
 title: יומן שינויים
 ---
 
+#### 1.15.0-beta.7
+
+* הוספת נקודת קצה ושרת DNS של NetBird **1**
+* הוספת פריט כלל DNS מסוג `ip_match_ptr` **2**
+* תיקונים ושיפורים
+
+**1**:
+
+ראו [NetBird](/configuration/endpoint/netbird/) ו[שרת DNS של NetBird](/configuration/dns/server/netbird/).
+
+**2**:
+
+[`ip_match_ptr`](/configuration/dns/rule/#ip_match_ptr) גורם לפריטי כלל IP להתאים לכתובת ה-IP שבשם שאילתת ה-PTR.
+
+#### 1.14.12
+
+* תיקונים ושיפורים
+
 #### 1.15.0-beta.6
 
 * תיקונים ושיפורים

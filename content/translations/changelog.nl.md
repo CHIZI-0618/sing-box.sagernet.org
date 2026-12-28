@@ -2,6 +2,24 @@
 title: Wijzigingslogboek
 ---
 
+#### 1.15.0-beta.7
+
+* NetBird-endpoint en -DNS-server toegevoegd **1**
+* DNS-regelitem `ip_match_ptr` toegevoegd **2**
+* Oplossingen en verbeteringen
+
+**1**:
+
+Zie [NetBird](/configuration/endpoint/netbird/) en [NetBird-DNS-server](/configuration/dns/server/netbird/).
+
+**2**:
+
+[`ip_match_ptr`](/configuration/dns/rule/#ip_match_ptr) laat IP-regelitems overeenkomen met het IP in de naam van de PTR-aanvraag.
+
+#### 1.14.12
+
+* Oplossingen en verbeteringen
+
 #### 1.15.0-beta.6
 
 * Oplossingen en verbeteringen

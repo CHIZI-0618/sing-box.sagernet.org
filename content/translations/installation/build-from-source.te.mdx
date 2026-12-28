@@ -56,18 +56,21 @@ go build -tags "tag_a tag_b" ./cmd/sing-box
 | `with_quic` | ✅ | QUIC మద్దతుతో బిల్డ్ చేయండి, [QUIC మరియు HTTP3 DNS ట్రాన్స్‌పోర్ట్‌లు](/configuration/dns/server/), [Naive ఇన్‌బౌండ్](/configuration/inbound/naive/), [Hysteria ఇన్‌బౌండ్](/configuration/inbound/hysteria/), [Hysteria అవుట్‌బౌండ్](/configuration/outbound/hysteria/) మరియు [V2Ray ట్రాన్స్‌పోర్ట్#QUIC](/configuration/shared/v2ray-transport/#quic) చూడండి. |
 | `with_grpc` | ❌ | ప్రామాణిక gRPC మద్దతుతో బిల్డ్ చేయండి, [V2Ray ట్రాన్స్‌పోర్ట్#gRPC](/configuration/shared/v2ray-transport/#grpc) చూడండి. |
 | `with_dhcp` | ✅ | DHCP మద్దతుతో బిల్డ్ చేయండి, [DHCP DNS ట్రాన్స్‌పోర్ట్](/configuration/dns/server/) చూడండి. |
-| `with_wireguard` | ✅ | WireGuard మద్దతుతో బిల్డ్ చేయండి, [WireGuard అవుట్‌బౌండ్](/configuration/outbound/wireguard/) చూడండి. |
+| `with_wireguard` | ✅ | WireGuard మద్దతుతో బిల్డ్ చేయండి, [WireGuard ఎండ్‌పాయింట్](/configuration/endpoint/wireguard/) చూడండి. |
+| `with_openvpn` | ✅ | OpenVPN మద్దతుతో బిల్డ్ చేయండి, [OpenVPN క్లయింట్ ఎండ్‌పాయింట్](/configuration/endpoint/openvpn-client/), [OpenVPN సర్వర్ ఎండ్‌పాయింట్](/configuration/endpoint/openvpn-server/) మరియు [OpenVPN DNS సర్వర్](/configuration/dns/server/openvpn/) చూడండి. |
+| `with_openconnect` | ✅ | OpenConnect మద్దతుతో బిల్డ్ చేయండి, [OpenConnect ఎండ్‌పాయింట్](/configuration/endpoint/openconnect/) మరియు [OpenConnect DNS సర్వర్](/configuration/dns/server/openconnect/) చూడండి. |
 | `with_ikev2` | ✅ | IKEv2 మద్దతుతో బిల్డ్ చేయండి, [IKEv2 క్లయింట్ ఎండ్‌పాయింట్](/configuration/endpoint/ikev2-client/), [IKEv2 సర్వర్ ఎండ్‌పాయింట్](/configuration/endpoint/ikev2-server/) మరియు [IKEv2 DNS సర్వర్](/configuration/dns/server/ikev2/) చూడండి. |
 | `with_sstp` | ✅ | SSTP మద్దతుతో బిల్డ్ చేయండి, [SSTP క్లయెంట్ ఎండ్‌పాయింట్](/configuration/endpoint/sstp-client/), [SSTP సర్వర్ ఎండ్‌పాయింట్](/configuration/endpoint/sstp-server/) మరియు [SSTP DNS సర్వర్](/configuration/dns/server/sstp/) చూడండి. |
 | `with_utls` | ✅ | TLS అవుట్‌బౌండ్ కోసం [uTLS](https://github.com/refraction-networking/utls) మద్దతుతో బిల్డ్ చేయండి, [TLS](/configuration/shared/tls/#utls) చూడండి. |
-| `with_acme` | ✅ | ACME TLS సర్టిఫికెట్ జారీదారు మద్దతుతో బిల్డ్ చేయండి, [TLS](/configuration/shared/tls/) చూడండి. |
+| `with_acme` | ✅ | ACME TLS సర్టిఫికెట్ జారీదారు మద్దతుతో బిల్డ్ చేయండి, [ACME సర్టిఫికెట్ ప్రొవైడర్](/configuration/shared/certificate-provider/acme/) చూడండి. |
 | `with_clash_api` | ✅ | Clash API మద్దతుతో బిల్డ్ చేయండి, [Clash API](/configuration/experimental/clash-api/) చూడండి. |
 | `with_v2ray_api` | ❌ | V2Ray API మద్దతుతో బిల్డ్ చేయండి, [V2Ray API](/configuration/experimental/v2ray-api/) చూడండి. |
 | `with_gvisor` | ❌ | gVisor మద్దతుతో బిల్డ్ చేయండి, నిలిపివేయబడిన `gvisor` / `mixed` [Tun స్టాక్‌లకు](/configuration/inbound/tun/#stack) అవసరం. |
-| `with_embedded_tor` (CGO అవసరం) | ❌ | ఎంబెడెడ్ Tor మద్దతుతో బిల్డ్ చేయండి, [Tor అవుట్‌బౌండ్](/configuration/outbound/tor/) చూడండి. |
-| `with_tailscale` | ✅ | Tailscale మద్దతుతో బిల్డ్ చేయండి, [Tailscale ఎండ్‌పాయింట్](/configuration/endpoint/tailscale/) చూడండి. |
+| `with_tailscale` | ✅ | Tailscale మద్దతుతో బిల్డ్ చేయండి, [Tailscale ఎండ్‌పాయింట్](/configuration/endpoint/tailscale/), [Tailscale DNS సర్వర్](/configuration/dns/server/tailscale/), [Tailscale సర్టిఫికెట్ ప్రొవైడర్](/configuration/shared/certificate-provider/tailscale/), [Tailcat ఇన్‌బౌండ్](/configuration/inbound/tailcat/), [Tailcat అవుట్‌బౌండ్](/configuration/outbound/tailcat/) మరియు [DERP సేవ](/configuration/service/derp/) చూడండి. |
+| `with_netbird` | ✅ | NetBird మద్దతుతో బిల్డ్ చేయండి, [NetBird ఎండ్‌పాయింట్](/configuration/endpoint/netbird/) మరియు [NetBird DNS సర్వర్](/configuration/dns/server/netbird/) చూడండి. |
 | `with_naive_outbound` | ✅ | NaiveProxy అవుట్‌బౌండ్ మద్దతుతో బిల్డ్ చేయండి, [NaiveProxy అవుట్‌బౌండ్](/configuration/outbound/naive/) చూడండి. |
 | `with_cloudflared` | ✅ | Cloudflare Tunnel ఇన్‌బౌండ్ మద్దతుతో బిల్డ్ చేయండి, [Cloudflared ఇన్‌బౌండ్](/configuration/inbound/cloudflared/) చూడండి. |
+| `with_usbip` | ✅ | USB/IP మద్దతుతో బిల్డ్ చేయండి, [USB/IP సర్వర్](/configuration/service/usbip-server/) మరియు [USB/IP క్లయింట్](/configuration/service/usbip-client/) చూడండి. |
 | `badlinkname` | ✅ | అంతర్గత స్టాండర్డ్ లైబ్రరీ ఫంక్షన్‌లకు `go:linkname` యాక్సెస్‌ను ప్రారంభించండి. |
 | `tfogo_checklinkname0` | ✅ | బిల్డ్ `-checklinkname=0` లింకర్ ఫ్లాగ్‌ను ఉపయోగిస్తుందని సూచిస్తుంది. `badlinkname` తో కలిపి అవసరం. |
 

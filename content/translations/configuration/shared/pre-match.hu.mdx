@@ -19,7 +19,7 @@ Az előillesztés (pre-match) olyan szabályillesztés, amely még a kapcsolat l
 
 ### Működése [#how-it-works]
 
-Amikor egy L3 inbound (TUN, WireGuard vagy Tailscale) csatlakozási kérést fogad, a kapcsolat még nem jött létre:
+Amikor egy L3 inbound (TUN, Tailcat vagy endpoint) csatlakozási kérést fogad, a kapcsolat még nem jött létre:
 TCP-kapcsolatoknál még nem áll rendelkezésre kapcsolatadat, míg UDP-kapcsolatoknál csak az első csomag érhető el.
 Ebben a fázisban a sing-box előillesztési (pre-match) módban futtatja az útválasztási szabályokat.
 
@@ -47,8 +47,8 @@ L3–L4 átalakítás nélkül.
 
 Támogatott célok:
 
-- ICMP-kapcsolatok: Direct és Bridge outboundok, valamint WireGuard / Tailscale endpointok.
-- TCP- és UDP-kapcsolatok: Bridge outboundok, valamint WireGuard / Tailscale endpointok.
+- ICMP-kapcsolatok: Direct és Bridge outboundok, valamint endpointok.
+- TCP- és UDP-kapcsolatok: Bridge outboundok, valamint endpointok.
 
 Az L3 továbbítás akkor is érvényesül, ha egyetlen szabály sem illeszkedik és az alapértelmezett outbound támogatott
 cél; outbound csoportoknál az aktuálisan kiválasztott outbound kerül felhasználásra.

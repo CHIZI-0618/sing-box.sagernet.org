@@ -56,18 +56,21 @@ go build -tags "tag_a tag_b" ./cmd/sing-box
 | `with_quic` | ✅ | Збирання з підтримкою QUIC, див. [DNS-транспорти QUIC і HTTP3](/configuration/dns/server/), [вхідне Naive](/configuration/inbound/naive/), [вхідне Hysteria](/configuration/inbound/hysteria/), [вихідне Hysteria](/configuration/outbound/hysteria/) і [Транспорт V2Ray#QUIC](/configuration/shared/v2ray-transport/#quic). |
 | `with_grpc` | ❌ | Збирання зі стандартною підтримкою gRPC, див. [Транспорт V2Ray#gRPC](/configuration/shared/v2ray-transport/#grpc). |
 | `with_dhcp` | ✅ | Збирання з підтримкою DHCP, див. [DNS-транспорт DHCP](/configuration/dns/server/). |
-| `with_wireguard` | ✅ | Збирання з підтримкою WireGuard, див. [вихідне WireGuard](/configuration/outbound/wireguard/). |
+| `with_wireguard` | ✅ | Збирання з підтримкою WireGuard, див. [кінцеву точку WireGuard](/configuration/endpoint/wireguard/).                                                                                                                                 |
+| `with_openvpn` | ✅ | Збирання з підтримкою OpenVPN, див. [кінцеву точку клієнта OpenVPN](/configuration/endpoint/openvpn-client/), [кінцеву точку сервера OpenVPN](/configuration/endpoint/openvpn-server/) і [DNS-сервер OpenVPN](/configuration/dns/server/openvpn/). |
+| `with_openconnect` | ✅ | Збирання з підтримкою OpenConnect, див. [кінцеву точку OpenConnect](/configuration/endpoint/openconnect/) і [DNS-сервер OpenConnect](/configuration/dns/server/openconnect/).                                                        |
 | `with_ikev2` | ✅ | Збирання з підтримкою IKEv2, див. [кінцеву точку клієнта IKEv2](/configuration/endpoint/ikev2-client/), [кінцеву точку сервера IKEv2](/configuration/endpoint/ikev2-server/) і [DNS-сервер IKEv2](/configuration/dns/server/ikev2/). |
 | `with_sstp` | ✅ | Збирання з підтримкою SSTP, див. [кінцеву точку клієнта SSTP](/configuration/endpoint/sstp-client/), [кінцеву точку сервера SSTP](/configuration/endpoint/sstp-server/) і [DNS-сервер SSTP](/configuration/dns/server/sstp/). |
 | `with_utls` | ✅ | Збирання з підтримкою [uTLS](https://github.com/refraction-networking/utls) для вихідного TLS, див. [TLS](/configuration/shared/tls/#utls). |
-| `with_acme` | ✅ | Збирання з підтримкою випуску TLS-сертифікатів через ACME, див. [TLS](/configuration/shared/tls/). |
+| `with_acme`  | ✅ | Збирання з підтримкою випуску TLS-сертифікатів через ACME, див. [постачальника сертифікатів ACME](/configuration/shared/certificate-provider/acme/).                                                                                 |
 | `with_clash_api` | ✅ | Збирання з підтримкою Clash API, див. [Clash API](/configuration/experimental/clash-api/). |
 | `with_v2ray_api` | ❌ | Збирання з підтримкою V2Ray API, див. [V2Ray API](/configuration/experimental/v2ray-api/). |
 | `with_gvisor` | ❌ | Збирання з підтримкою gVisor, потрібною для застарілих [стеків Tun](/configuration/inbound/tun/#stack) `gvisor` / `mixed`. |
-| `with_embedded_tor` (потрібен CGO) | ❌ | Збирання з вбудованою підтримкою Tor, див. [вихідне Tor](/configuration/outbound/tor/). |
-| `with_tailscale` | ✅ | Збирання з підтримкою Tailscale, див. [кінцеву точку Tailscale](/configuration/endpoint/tailscale/). |
+| `with_tailscale` | ✅ | Збирання з підтримкою Tailscale, див. [кінцеву точку Tailscale](/configuration/endpoint/tailscale/), [DNS-сервер Tailscale](/configuration/dns/server/tailscale/), [постачальника сертифікатів Tailscale](/configuration/shared/certificate-provider/tailscale/), [вхідне Tailcat](/configuration/inbound/tailcat/), [вихідне Tailcat](/configuration/outbound/tailcat/) і [службу DERP](/configuration/service/derp/). |
+| `with_netbird` | ✅ | Збирання з підтримкою NetBird, див. [кінцеву точку NetBird](/configuration/endpoint/netbird/) і [DNS-сервер NetBird](/configuration/dns/server/netbird/).                                                                            |
 | `with_naive_outbound` | ✅ | Збирання з підтримкою вихідного NaiveProxy, див. [вихідне NaiveProxy](/configuration/outbound/naive/). |
 | `with_cloudflared` | ✅ | Збирання з підтримкою вхідного Cloudflare Tunnel, див. [вхідне Cloudflared](/configuration/inbound/cloudflared/). |
+| `with_usbip` | ✅ | Збирання з підтримкою USB/IP, див. [USB/IP-сервер](/configuration/service/usbip-server/) і [USB/IP-клієнт](/configuration/service/usbip-client/).                                                                                    |
 | `badlinkname` | ✅ | Вмикає доступ через `go:linkname` до внутрішніх функцій стандартної бібліотеки. |
 | `tfogo_checklinkname0` | ✅ | Вказує, що під час збирання використовується прапорець компонувальника `-checklinkname=0`. Потрібен разом із `badlinkname`. |
 

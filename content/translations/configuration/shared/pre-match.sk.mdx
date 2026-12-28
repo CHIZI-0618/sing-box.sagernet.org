@@ -19,7 +19,7 @@ Predbežná zhoda je vyhodnocovanie pravidiel, ktoré prebieha pred nadviazaním
 
 ### Ako to funguje [#how-it-works]
 
-Keď prichádzajúce spojenie L3 (TUN, WireGuard alebo Tailscale) dostane požiadavku na spojenie, spojenie ešte nie je nadviazané:
+Keď prichádzajúce spojenie L3 (TUN, Tailcat alebo koncový bod) dostane požiadavku na spojenie, spojenie ešte nie je nadviazané:
 pri spojeniach TCP nie sú dostupné žiadne údaje spojenia, pri spojeniach UDP je dostupný iba prvý paket.
 V tejto fáze sing-box vyhodnocuje pravidlá smerovania v režime predbežnej zhody.
 
@@ -47,8 +47,8 @@ bez prevodu z L3 na L4.
 
 Podporované ciele:
 
-- Spojenia ICMP: odchádzajúce spojenia Direct a Bridge a koncové body WireGuard / Tailscale.
-- Spojenia TCP a UDP: odchádzajúce spojenia Bridge a koncové body WireGuard / Tailscale.
+- Spojenia ICMP: odchádzajúce spojenia Direct a Bridge a koncové body.
+- Spojenia TCP a UDP: odchádzajúce spojenia Bridge a koncové body.
 
 Preposielanie L3 sa uplatní aj vtedy, keď žiadne pravidlo nezodpovedá a predvolené odchádzajúce spojenie je podporovaným
 cieľom; pri skupinách odchádzajúcich spojení sa použije aktuálne vybrané odchádzajúce spojenie.

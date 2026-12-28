@@ -56,18 +56,21 @@ go build -tags "tag_a tag_b" ./cmd/sing-box
 | `with_quic` | ✅ | Zostavenie s podporou QUIC, pozrite [transporty DNS QUIC a HTTP3](/configuration/dns/server/), [prichádzajúce spojenie Naive](/configuration/inbound/naive/), [prichádzajúce spojenie Hysteria](/configuration/inbound/hysteria/), [odchádzajúce spojenie Hysteria](/configuration/outbound/hysteria/) a [Prenos V2Ray#QUIC](/configuration/shared/v2ray-transport/#quic). |
 | `with_grpc` | ❌ | Zostavenie so štandardnou podporou gRPC, pozrite [Prenos V2Ray#gRPC](/configuration/shared/v2ray-transport/#grpc). |
 | `with_dhcp` | ✅ | Zostavenie s podporou DHCP, pozrite [transport DNS DHCP](/configuration/dns/server/). |
-| `with_wireguard` | ✅ | Zostavenie s podporou WireGuard, pozrite [odchádzajúce spojenie WireGuard](/configuration/outbound/wireguard/). |
+| `with_wireguard` | ✅ | Zostavenie s podporou WireGuard, pozrite [koncový bod WireGuard](/configuration/endpoint/wireguard/).                                                                                                                               |
+| `with_openvpn` | ✅ | Zostavenie s podporou OpenVPN, pozrite [koncový bod klienta OpenVPN](/configuration/endpoint/openvpn-client/), [koncový bod servera OpenVPN](/configuration/endpoint/openvpn-server/) a [server DNS OpenVPN](/configuration/dns/server/openvpn/). |
+| `with_openconnect` | ✅ | Zostavenie s podporou OpenConnect, pozrite [koncový bod OpenConnect](/configuration/endpoint/openconnect/) a [server DNS OpenConnect](/configuration/dns/server/openconnect/).                                                      |
 | `with_ikev2` | ✅ | Zostavenie s podporou IKEv2, pozrite [koncový bod klienta IKEv2](/configuration/endpoint/ikev2-client/), [koncový bod servera IKEv2](/configuration/endpoint/ikev2-server/) a [server DNS IKEv2](/configuration/dns/server/ikev2/). |
 | `with_sstp`  | ✅ | Zostavenie s podporou SSTP, pozrite [koncový bod klienta SSTP](/configuration/endpoint/sstp-client/), [koncový bod servera SSTP](/configuration/endpoint/sstp-server/) a [server DNS SSTP](/configuration/dns/server/sstp/). |
 | `with_utls` | ✅ | Zostavenie s podporou [uTLS](https://github.com/refraction-networking/utls) pre odchádzajúce TLS, pozrite [TLS](/configuration/shared/tls/#utls). |
-| `with_acme` | ✅ | Zostavenie s podporou vydavateľa certifikátov TLS ACME, pozrite [TLS](/configuration/shared/tls/). |
+| `with_acme`  | ✅ | Zostavenie s podporou vydavateľa certifikátov TLS ACME, pozrite [poskytovateľ certifikátov ACME](/configuration/shared/certificate-provider/acme/).                                                                                 |
 | `with_clash_api` | ✅ | Zostavenie s podporou Clash API, pozrite [Clash API](/configuration/experimental/clash-api/). |
 | `with_v2ray_api` | ❌ | Zostavenie s podporou V2Ray API, pozrite [V2Ray API](/configuration/experimental/v2ray-api/). |
 | `with_gvisor` | ❌ | Zostavenie s podporou gVisor, ktorú vyžadujú zastarané [zásobníky TUN](/configuration/inbound/tun/#stack) `gvisor` / `mixed`. |
-| `with_embedded_tor` (vyžaduje CGO) | ❌ | Zostavenie s podporou vstavaného Tor, pozrite [odchádzajúce spojenie Tor](/configuration/outbound/tor/). |
-| `with_tailscale` | ✅ | Zostavenie s podporou Tailscale, pozrite [koncový bod Tailscale](/configuration/endpoint/tailscale/). |
+| `with_tailscale` | ✅ | Zostavenie s podporou Tailscale, pozrite [koncový bod Tailscale](/configuration/endpoint/tailscale/), [server DNS Tailscale](/configuration/dns/server/tailscale/), [poskytovateľ certifikátov Tailscale](/configuration/shared/certificate-provider/tailscale/), [prichádzajúce spojenie Tailcat](/configuration/inbound/tailcat/), [odchádzajúce spojenie Tailcat](/configuration/outbound/tailcat/) a [služba DERP](/configuration/service/derp/). |
+| `with_netbird` | ✅ | Zostavenie s podporou NetBird, pozrite [koncový bod NetBird](/configuration/endpoint/netbird/) a [server DNS NetBird](/configuration/dns/server/netbird/).                                                                          |
 | `with_naive_outbound` | ✅ | Zostavenie s podporou odchádzajúceho spojenia NaiveProxy, pozrite [odchádzajúce spojenie NaiveProxy](/configuration/outbound/naive/). |
 | `with_cloudflared` | ✅ | Zostavenie s podporou prichádzajúceho spojenia Cloudflare Tunnel, pozrite [prichádzajúce spojenie Cloudflared](/configuration/inbound/cloudflared/). |
+| `with_usbip` | ✅ | Zostavenie s podporou USB/IP, pozrite [server USB/IP](/configuration/service/usbip-server/) a [klient USB/IP](/configuration/service/usbip-client/).                                                                                |
 | `badlinkname` | ✅ | Zapne prístup `go:linkname` k interným funkciám štandardnej knižnice. |
 | `tfogo_checklinkname0` | ✅ | Označuje, že zostavenie používa príznak linkera `-checklinkname=0`. Vyžaduje sa spolu s `badlinkname`. |
 

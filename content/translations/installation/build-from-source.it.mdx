@@ -56,18 +56,21 @@ go build -tags "tag_a tag_b" ./cmd/sing-box
 | `with_quic`                        | ✅     | Compila con il supporto QUIC, vedi [trasporti DNS QUIC e HTTP3](/configuration/dns/server/), [inbound Naive](/configuration/inbound/naive/), [inbound Hysteria](/configuration/inbound/hysteria/), [outbound Hysteria](/configuration/outbound/hysteria/) e [Trasporto V2Ray#QUIC](/configuration/shared/v2ray-transport/#quic). |
 | `with_grpc`                        | ❌    | Compila con il supporto gRPC standard, vedi [Trasporto V2Ray#gRPC](/configuration/shared/v2ray-transport/#grpc). |
 | `with_dhcp`                        | ✅     | Compila con il supporto DHCP, vedi [trasporto DNS DHCP](/configuration/dns/server/). |
-| `with_wireguard`                   | ✅     | Compila con il supporto WireGuard, vedi [outbound WireGuard](/configuration/outbound/wireguard/). |
+| `with_wireguard`                   | ✅     | Compila con il supporto WireGuard, vedi [endpoint WireGuard](/configuration/endpoint/wireguard/). |
+| `with_openvpn`                     | ✅     | Compila con il supporto OpenVPN, vedi [endpoint client OpenVPN](/configuration/endpoint/openvpn-client/), [endpoint server OpenVPN](/configuration/endpoint/openvpn-server/) e [server DNS OpenVPN](/configuration/dns/server/openvpn/). |
+| `with_openconnect`                 | ✅     | Compila con il supporto OpenConnect, vedi [endpoint OpenConnect](/configuration/endpoint/openconnect/) e [server DNS OpenConnect](/configuration/dns/server/openconnect/). |
 | `with_ikev2`                       | ✅     | Compila con il supporto IKEv2, vedi [endpoint client IKEv2](/configuration/endpoint/ikev2-client/), [endpoint server IKEv2](/configuration/endpoint/ikev2-server/) e [server DNS IKEv2](/configuration/dns/server/ikev2/). |
 | `with_sstp`                        | ✅     | Compila con il supporto SSTP, vedi [endpoint client SSTP](/configuration/endpoint/sstp-client/), [endpoint server SSTP](/configuration/endpoint/sstp-server/) e [server DNS SSTP](/configuration/dns/server/sstp/). |
 | `with_utls`                        | ✅     | Compila con il supporto [uTLS](https://github.com/refraction-networking/utls) per il TLS in uscita, vedi [TLS](/configuration/shared/tls/#utls). |
-| `with_acme`                        | ✅     | Compila con il supporto per l’emissione di certificati TLS tramite ACME, vedi [TLS](/configuration/shared/tls/). |
+| `with_acme`                        | ✅     | Compila con il supporto per l’emissione di certificati TLS tramite ACME, vedi [provider di certificati ACME](/configuration/shared/certificate-provider/acme/). |
 | `with_clash_api`                   | ✅     | Compila con il supporto Clash API, vedi [Clash API](/configuration/experimental/clash-api/). |
 | `with_v2ray_api`                   | ❌    | Compila con il supporto V2Ray API, vedi [V2Ray API](/configuration/experimental/v2ray-api/). |
 | `with_gvisor`                      | ❌     | Compila con il supporto gVisor, richiesto dagli [stack Tun](/configuration/inbound/tun/#stack) deprecati `gvisor` / `mixed`. |
-| `with_embedded_tor` (richiede CGO) | ❌    | Compila con il supporto Tor integrato, vedi [outbound Tor](/configuration/outbound/tor/). |
-| `with_tailscale`                   | ✅     | Compila con il supporto Tailscale, vedi [endpoint Tailscale](/configuration/endpoint/tailscale/). |
+| `with_tailscale`                   | ✅     | Compila con il supporto Tailscale, vedi [endpoint Tailscale](/configuration/endpoint/tailscale/), [server DNS Tailscale](/configuration/dns/server/tailscale/), [provider di certificati Tailscale](/configuration/shared/certificate-provider/tailscale/), [inbound Tailcat](/configuration/inbound/tailcat/), [outbound Tailcat](/configuration/outbound/tailcat/) e [servizio DERP](/configuration/service/derp/). |
+| `with_netbird`                     | ✅     | Compila con il supporto NetBird, vedi [endpoint NetBird](/configuration/endpoint/netbird/) e [server DNS NetBird](/configuration/dns/server/netbird/). |
 | `with_naive_outbound`              | ✅     | Compila con il supporto per l’outbound NaiveProxy, vedi [outbound NaiveProxy](/configuration/outbound/naive/). |
 | `with_cloudflared`                 | ✅     | Compila con il supporto per l’inbound Cloudflare Tunnel, vedi [inbound Cloudflared](/configuration/inbound/cloudflared/). |
+| `with_usbip`                       | ✅     | Compila con il supporto USB/IP, vedi [server USB/IP](/configuration/service/usbip-server/) e [client USB/IP](/configuration/service/usbip-client/). |
 | `badlinkname`                      | ✅     | Abilita l’accesso `go:linkname` alle funzioni interne della libreria standard. |
 | `tfogo_checklinkname0`             | ✅     | Indica che la compilazione usa il flag del linker `-checklinkname=0`. Richiesto insieme a `badlinkname`. |
 

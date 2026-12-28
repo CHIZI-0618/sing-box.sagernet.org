@@ -19,7 +19,7 @@ Pre-potrivirea (pre-match) reprezintă potrivirea regulilor care rulează înain
 
 ### Cum funcționează [#how-it-works]
 
-Când o intrare de nivel L3 (TUN, WireGuard sau Tailscale) primește o cerere de conexiune, conexiunea nu a fost încă stabilită:
+Când o intrare de nivel L3 (TUN, Tailcat sau puncte finale) primește o cerere de conexiune, conexiunea nu a fost încă stabilită:
 pentru conexiunile TCP nu sunt disponibile date ale conexiunii, iar pentru conexiunile UDP este disponibil doar primul pachet.
 În această etapă, sing-box rulează regulile de rutare în modul de pre-potrivire.
 
@@ -47,8 +47,8 @@ fără a trece prin traducerea de la L3 la L4.
 
 Ținte acceptate:
 
-- Conexiuni ICMP: ieșiri Direct și Bridge și puncte finale WireGuard / Tailscale.
-- Conexiuni TCP și UDP: ieșiri Bridge și puncte finale WireGuard / Tailscale.
+- Conexiuni ICMP: ieșiri Direct și Bridge și puncte finale.
+- Conexiuni TCP și UDP: ieșiri Bridge și puncte finale.
 
 Redirecționarea L3 se aplică și atunci când nicio regulă nu se potrivește, iar ieșirea implicită este o țintă
 acceptată; pentru grupurile de ieșiri, se utilizează ieșirea selectată curent.

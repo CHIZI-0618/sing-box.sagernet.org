@@ -19,7 +19,7 @@ Forhåndssamsvar er regelsamsvar som kjøres før tilkoblingen opprettes.
 
 ### Slik fungerer det [#how-it-works]
 
-Når en L3-inbound (TUN, WireGuard eller Tailscale) mottar en tilkoblingsforespørsel, er tilkoblingen ennå ikke opprettet:
+Når en L3-inbound (TUN, Tailcat eller endepunkter) mottar en tilkoblingsforespørsel, er tilkoblingen ennå ikke opprettet:
 for TCP-tilkoblinger finnes ingen tilkoblingsdata, mens bare den første pakken er tilgjengelig for UDP-tilkoblinger.
 I denne fasen kjører sing-box rutingsreglene i forhåndssamsvarsmodus.
 
@@ -47,8 +47,8 @@ uten oversetting fra L3 til L4.
 
 Støttede mål:
 
-- ICMP-tilkoblinger: Direct- og Bridge-outbounds samt WireGuard-/Tailscale-endepunkter.
-- TCP- og UDP-tilkoblinger: Bridge-outbounds samt WireGuard-/Tailscale-endepunkter.
+- ICMP-tilkoblinger: Direct- og Bridge-outbounds samt endepunkter.
+- TCP- og UDP-tilkoblinger: Bridge-outbounds samt endepunkter.
 
 L3-videresending gjelder også når ingen regel samsvarer og standard-outbound er et støttet
 mål; for outbound-grupper brukes den gjeldende valgte outbounden.

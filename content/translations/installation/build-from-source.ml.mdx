@@ -56,18 +56,21 @@ go build -tags "tag_a tag_b" ./cmd/sing-box
 | `with_quic` | ✅ | QUIC പിന്തുണയോടെ ബിൽഡ് ചെയ്യുക, [QUIC, HTTP3 DNS ട്രാൻസ്പോർട്ടുകൾ](/configuration/dns/server/), [Naive ഇൻബൗണ്ട്](/configuration/inbound/naive/), [Hysteria ഇൻബൗണ്ട്](/configuration/inbound/hysteria/), [Hysteria ഔട്ട്‌ബൗണ്ട്](/configuration/outbound/hysteria/), [V2Ray ട്രാൻസ്പോർട്ട്#QUIC](/configuration/shared/v2ray-transport/#quic) എന്നിവ കാണുക. |
 | `with_grpc` | ❌ | സ്റ്റാൻഡേർഡ് gRPC പിന്തുണയോടെ ബിൽഡ് ചെയ്യുക, [V2Ray ട്രാൻസ്പോർട്ട്#gRPC](/configuration/shared/v2ray-transport/#grpc) കാണുക. |
 | `with_dhcp` | ✅ | DHCP പിന്തുണയോടെ ബിൽഡ് ചെയ്യുക, [DHCP DNS ട്രാൻസ്പോർട്ട്](/configuration/dns/server/) കാണുക. |
-| `with_wireguard` | ✅ | WireGuard പിന്തുണയോടെ ബിൽഡ് ചെയ്യുക, [WireGuard ഔട്ട്‌ബൗണ്ട്](/configuration/outbound/wireguard/) കാണുക. |
+| `with_wireguard` | ✅ | WireGuard പിന്തുണയോടെ ബിൽഡ് ചെയ്യുക, [WireGuard എൻഡ്‌പോയിന്റ്](/configuration/endpoint/wireguard/) കാണുക. |
+| `with_openvpn` | ✅ | OpenVPN പിന്തുണയോടെ ബിൽഡ് ചെയ്യുക, [OpenVPN ക്ലയന്റ് എൻഡ്‌പോയിന്റ്](/configuration/endpoint/openvpn-client/), [OpenVPN സെർവർ എൻഡ്‌പോയിന്റ്](/configuration/endpoint/openvpn-server/), [OpenVPN DNS സെർവർ](/configuration/dns/server/openvpn/) എന്നിവ കാണുക. |
+| `with_openconnect` | ✅ | OpenConnect പിന്തുണയോടെ ബിൽഡ് ചെയ്യുക, [OpenConnect എൻഡ്‌പോയിന്റ്](/configuration/endpoint/openconnect/), [OpenConnect DNS സെർവർ](/configuration/dns/server/openconnect/) എന്നിവ കാണുക. |
 | `with_ikev2` | ✅ | IKEv2 പിന്തുണയോടെ ബിൽഡ് ചെയ്യുക, [IKEv2 ക്ലയന്റ് എൻഡ്‌പോയിന്റ്](/configuration/endpoint/ikev2-client/), [IKEv2 സെർവർ എൻഡ്‌പോയിന്റ്](/configuration/endpoint/ikev2-server/), [IKEv2 DNS സെർവർ](/configuration/dns/server/ikev2/) എന്നിവ കാണുക. |
 | `with_sstp`  | ✅ | SSTP പിന്തുണയോടെ ബിൽഡ് ചെയ്യുക, [SSTP ക്ലയന്റ് എൻഡ്‌പോയിന്റ്](/configuration/endpoint/sstp-client/), [SSTP സെർവർ എൻഡ്‌പോയിന്റ്](/configuration/endpoint/sstp-server/), [SSTP DNS സെർവർ](/configuration/dns/server/sstp/) എന്നിവ കാണുക. |
 | `with_utls` | ✅ | TLS ഔട്ട്‌ബൗണ്ടിനായി [uTLS](https://github.com/refraction-networking/utls) പിന്തുണയോടെ ബിൽഡ് ചെയ്യുക, [TLS](/configuration/shared/tls/#utls) കാണുക. |
-| `with_acme` | ✅ | ACME TLS സർട്ടിഫിക്കറ്റ് വിതരണക്കാരൻ പിന്തുണയോടെ ബിൽഡ് ചെയ്യുക, [TLS](/configuration/shared/tls/) കാണുക. |
+| `with_acme` | ✅ | ACME TLS സർട്ടിഫിക്കറ്റ് വിതരണക്കാരൻ പിന്തുണയോടെ ബിൽഡ് ചെയ്യുക, [ACME സർട്ടിഫിക്കറ്റ് ദാതാവ്](/configuration/shared/certificate-provider/acme/) കാണുക. |
 | `with_clash_api` | ✅ | Clash API പിന്തുണയോടെ ബിൽഡ് ചെയ്യുക, [Clash API](/configuration/experimental/clash-api/) കാണുക. |
 | `with_v2ray_api` | ❌ | V2Ray API പിന്തുണയോടെ ബിൽഡ് ചെയ്യുക, [V2Ray API](/configuration/experimental/v2ray-api/) കാണുക. |
 | `with_gvisor` | ❌ | gVisor പിന്തുണയോടെ ബിൽഡ് ചെയ്യുക, ഒഴിവാക്കിയ `gvisor` / `mixed` [Tun സ്റ്റാക്കുകൾക്ക്](/configuration/inbound/tun/#stack) ആവശ്യമാണ്. |
-| `with_embedded_tor` (CGO ആവശ്യമാണ്) | ❌ | എംബെഡഡ് Tor പിന്തുണയോടെ ബിൽഡ് ചെയ്യുക, [Tor ഔട്ട്‌ബൗണ്ട്](/configuration/outbound/tor/) കാണുക. |
-| `with_tailscale` | ✅ | Tailscale പിന്തുണയോടെ ബിൽഡ് ചെയ്യുക, [Tailscale എൻഡ്‌പോയിന്റ്](/configuration/endpoint/tailscale/) കാണുക. |
+| `with_tailscale` | ✅ | Tailscale പിന്തുണയോടെ ബിൽഡ് ചെയ്യുക, [Tailscale എൻഡ്‌പോയിന്റ്](/configuration/endpoint/tailscale/), [Tailscale DNS സെർവർ](/configuration/dns/server/tailscale/), [Tailscale സർട്ടിഫിക്കറ്റ് ദാതാവ്](/configuration/shared/certificate-provider/tailscale/), [Tailcat ഇൻബൗണ്ട്](/configuration/inbound/tailcat/), [Tailcat ഔട്ട്‌ബൗണ്ട്](/configuration/outbound/tailcat/), [DERP സേവനം](/configuration/service/derp/) എന്നിവ കാണുക. |
+| `with_netbird` | ✅ | NetBird പിന്തുണയോടെ ബിൽഡ് ചെയ്യുക, [NetBird എൻഡ്‌പോയിന്റ്](/configuration/endpoint/netbird/), [NetBird DNS സെർവർ](/configuration/dns/server/netbird/) എന്നിവ കാണുക. |
 | `with_naive_outbound` | ✅ | NaiveProxy ഔട്ട്‌ബൗണ്ട് പിന്തുണയോടെ ബിൽഡ് ചെയ്യുക, [NaiveProxy ഔട്ട്‌ബൗണ്ട്](/configuration/outbound/naive/) കാണുക. |
 | `with_cloudflared` | ✅ | Cloudflare Tunnel ഇൻബൗണ്ട് പിന്തുണയോടെ ബിൽഡ് ചെയ്യുക, [Cloudflared ഇൻബൗണ്ട്](/configuration/inbound/cloudflared/) കാണുക. |
+| `with_usbip` | ✅ | USB/IP പിന്തുണയോടെ ബിൽഡ് ചെയ്യുക, [USB/IP സെർവർ](/configuration/service/usbip-server/), [USB/IP ക്ലയന്റ്](/configuration/service/usbip-client/) എന്നിവ കാണുക. |
 | `badlinkname` | ✅ | ആന്തരിക സ്റ്റാൻഡേർഡ് ലൈബ്രറി ഫംഗ്ഷനുകളിലേക്ക് `go:linkname` ആക്സസ് പ്രവർത്തനക്ഷമമാക്കുക. |
 | `tfogo_checklinkname0` | ✅ | ബിൽഡ് `-checklinkname=0` ലിങ്കർ ഫ്ലാഗ് ഉപയോഗിക്കുന്നു എന്ന് സൂചിപ്പിക്കുന്നു. `badlinkname`-നൊപ്പം ആവശ്യമാണ്. |
 

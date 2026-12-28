@@ -19,7 +19,7 @@ title: 預先比對
 
 ### 運作方式
 
-當 L3 入站（TUN、WireGuard 或 Tailscale）收到連線請求時，連線尚未建立：
+當 L3 入站（TUN、Tailcat 或端點）收到連線請求時，連線尚未建立：
 TCP 連線還沒有任何連線資料，UDP 連線則只有第一個封包可用。在這個階段，sing-box 會以預先比對模式執行路由規則。
 
 當規則比對到的動作需要比目前更多的連線資料時，預先比對會在該規則處停止。
@@ -44,8 +44,8 @@ TCP 連線還沒有任何連線資料，UDP 連線則只有第一個封包可用
 
 支援的目標：
 
-- ICMP 連線：Direct 和 Bridge 出站，以及 WireGuard/Tailscale 端點。
-- TCP 和 UDP 連線：Bridge 出站，以及 WireGuard/Tailscale 端點。
+- ICMP 連線：Direct 和 Bridge 出站，以及端點。
+- TCP 和 UDP 連線：Bridge 出站，以及端點。
 
 沒有規則相符且預設出站為支援的目標時，L3 轉送同樣適用；若為出站群組，則使用目前選取的出站。
 

@@ -19,7 +19,7 @@ Khớp trước là quá trình khớp quy tắc chạy trước khi kết nối
 
 ### Cách hoạt động [#how-it-works]
 
-Khi một inbound L3 (TUN, WireGuard hoặc Tailscale) nhận được yêu cầu kết nối, kết nối vẫn chưa được thiết lập:
+Khi một inbound L3 (TUN, Tailcat hoặc endpoint) nhận được yêu cầu kết nối, kết nối vẫn chưa được thiết lập:
 đối với kết nối TCP chưa có dữ liệu kết nối, còn đối với kết nối UDP chỉ có gói tin đầu tiên.
 Trong giai đoạn này, sing-box chạy các quy tắc định tuyến ở chế độ khớp trước.
 
@@ -47,8 +47,8 @@ mà không cần trải qua chuyển đổi từ L3 sang L4.
 
 Các đích được hỗ trợ:
 
-- Kết nối ICMP: Outbound Direct và Bridge, cùng các endpoint WireGuard / Tailscale.
-- Kết nối TCP và UDP: Outbound Bridge, cùng các endpoint WireGuard / Tailscale.
+- Kết nối ICMP: Outbound Direct và Bridge, cùng các endpoint.
+- Kết nối TCP và UDP: Outbound Bridge, cùng các endpoint.
 
 Chuyển tiếp L3 cũng áp dụng khi không có quy tắc nào khớp và outbound mặc định là một đích
 được hỗ trợ; đối với nhóm outbound, outbound đang được chọn sẽ được sử dụng.

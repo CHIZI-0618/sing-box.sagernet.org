@@ -19,7 +19,7 @@ title: การจับคู่ล่วงหน้า
 
 ### วิธีการทำงาน [#how-it-works]
 
-เมื่อ inbound ระดับ L3 (TUN, WireGuard หรือ Tailscale) ได้รับคำขอเชื่อมต่อ การเชื่อมต่อจะยังไม่ถูกสร้างขึ้น:
+เมื่อ inbound ระดับ L3 (TUN, Tailcat หรือ endpoint) ได้รับคำขอเชื่อมต่อ การเชื่อมต่อจะยังไม่ถูกสร้างขึ้น:
 สำหรับการเชื่อมต่อ TCP จะยังไม่มีข้อมูลการเชื่อมต่อ ส่วนการเชื่อมต่อ UDP จะมีเฉพาะแพ็กเก็ตแรกเท่านั้น
 ในขั้นตอนนี้ sing-box จะรันกฎการกำหนดเส้นทางในโหมดจับคู่ล่วงหน้า
 
@@ -47,8 +47,8 @@ title: การจับคู่ล่วงหน้า
 
 เป้าหมายที่รองรับ:
 
-- การเชื่อมต่อ ICMP: outbound แบบ Direct และ Bridge รวมถึง endpoint แบบ WireGuard / Tailscale
-- การเชื่อมต่อ TCP และ UDP: outbound แบบ Bridge รวมถึง endpoint แบบ WireGuard / Tailscale
+- การเชื่อมต่อ ICMP: outbound แบบ Direct และ Bridge รวมถึง endpoint
+- การเชื่อมต่อ TCP และ UDP: outbound แบบ Bridge รวมถึง endpoint
 
 การส่งต่อระดับ L3 ยังมีผลเมื่อไม่มีกฎใดตรงกันและ outbound เริ่มต้นเป็นเป้าหมาย
 ที่รองรับ สำหรับกลุ่ม outbound จะใช้ outbound ที่เลือกอยู่ในขณะนั้น

@@ -19,7 +19,7 @@ Išankstinis atitikimas (pre-match) yra taisyklių tikrinimas, vykdomas dar prie
 
 ### Kaip tai veikia [#how-it-works]
 
-Kai L3 įeinantysis ryšys (TUN, WireGuard arba Tailscale) gauna prisijungimo užklausą, ryšys dar nėra užmegztas:
+Kai L3 įeinantysis ryšys (TUN, Tailcat arba galinis taškas) gauna prisijungimo užklausą, ryšys dar nėra užmegztas:
 TCP ryšiams dar nėra jokių ryšio duomenų, o UDP ryšiams pasiekiamas tik pirmasis paketas.
 Šiame etape sing-box vykdo maršrutizavimo taisykles išankstinio atitikimo režimu.
 
@@ -47,8 +47,8 @@ neatliekant L3 į L4 konvertavimo.
 
 Palaikomi tikslai:
 
-- ICMP ryšiai: Direct ir Bridge išeinantieji ryšiai bei WireGuard / Tailscale galiniai taškai.
-- TCP ir UDP ryšiai: Bridge išeinantieji ryšiai bei WireGuard / Tailscale galiniai taškai.
+- ICMP ryšiai: Direct ir Bridge išeinantieji ryšiai bei galiniai taškai.
+- TCP ir UDP ryšiai: Bridge išeinantieji ryšiai bei galiniai taškai.
 
 L3 persiuntimas taip pat taikomas, kai neatitinka nė viena taisyklė, o numatytasis išeinantysis ryšys yra palaikomas
 tikslas; išeinančiųjų ryšių grupėms naudojamas šiuo metu pasirinktas išeinantysis ryšys.

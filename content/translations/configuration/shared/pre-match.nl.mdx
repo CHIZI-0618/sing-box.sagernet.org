@@ -19,7 +19,7 @@ Pre-match is het matchen van regels dat plaatsvindt voordat de verbinding tot st
 
 ### Hoe het werkt [#how-it-works]
 
-Wanneer een L3-inbound (TUN, WireGuard of Tailscale) een verbindingsverzoek ontvangt, is de verbinding nog niet tot stand gebracht:
+Wanneer een L3-inbound (TUN, Tailcat of endpoints) een verbindingsverzoek ontvangt, is de verbinding nog niet tot stand gebracht:
 voor TCP-verbindingen zijn nog geen verbindingsgegevens beschikbaar, terwijl voor UDP-verbindingen alleen het eerste pakket beschikbaar is.
 In deze fase voert sing-box de routeringsregels uit in pre-matchmodus.
 
@@ -47,8 +47,8 @@ zonder vertaling van L3 naar L4.
 
 Ondersteunde doelen:
 
-- ICMP-verbindingen: Direct- en Bridge-outbounds, en WireGuard-/Tailscale-endpoints.
-- TCP- en UDP-verbindingen: Bridge-outbounds, en WireGuard-/Tailscale-endpoints.
+- ICMP-verbindingen: Direct- en Bridge-outbounds, en endpoints.
+- TCP- en UDP-verbindingen: Bridge-outbounds, en endpoints.
 
 Doorsturen op L3 geldt ook als geen enkele regel overeenkomt en de standaard-outbound een ondersteund
 doel is. Bij outboundgroepen wordt de momenteel geselecteerde outbound gebruikt.

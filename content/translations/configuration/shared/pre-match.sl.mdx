@@ -19,7 +19,7 @@ Predhodno ujemanje (pre-match) je ujemanje pravil, ki se izvede pred vzpostavitv
 
 ### Kako deluje [#how-it-works]
 
-Kadar dohodna povezava plasti L3 (TUN, WireGuard ali Tailscale) prejme zahtevo za povezavo, povezava še ni vzpostavljena:
+Kadar dohodna povezava plasti L3 (TUN, Tailcat ali končna točka) prejme zahtevo za povezavo, povezava še ni vzpostavljena:
 pri povezavah TCP podatki povezave še niso na voljo, pri povezavah UDP pa je na voljo samo prvi paket.
 V tej fazi sing-box izvede pravila usmerjanja v načinu predhodnega ujemanja.
 
@@ -47,8 +47,8 @@ brez pretvorbe s plasti L3 na L4.
 
 Podprti cilji:
 
-- Povezave ICMP: odhodni povezavi Direct in Bridge ter končni točki WireGuard / Tailscale.
-- Povezave TCP in UDP: odhodna povezava Bridge ter končni točki WireGuard / Tailscale.
+- Povezave ICMP: odhodni povezavi Direct in Bridge ter končne točke.
+- Povezave TCP in UDP: odhodna povezava Bridge ter končne točke.
 
 Posredovanje na plasti L3 velja tudi, kadar se nobeno pravilo ne ujema in je privzeta odhodna povezava podprt
 cilj; pri skupinah odhodnih povezav se uporabi trenutno izbrana odhodna povezava.

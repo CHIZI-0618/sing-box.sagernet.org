@@ -56,18 +56,21 @@ go build -tags "tag_a tag_b" ./cmd/sing-box
 | `with_quic`                        | ✅     | Compileer met QUIC-ondersteuning, zie [QUIC- en HTTP3-DNS-transports](/configuration/dns/server/), [Naive-inbound](/configuration/inbound/naive/), [Hysteria-inbound](/configuration/inbound/hysteria/), [Hysteria-outbound](/configuration/outbound/hysteria/) en [V2Ray-transport#QUIC](/configuration/shared/v2ray-transport/#quic). |
 | `with_grpc`                        | ❌    | Compileer met standaard gRPC-ondersteuning, zie [V2Ray-transport#gRPC](/configuration/shared/v2ray-transport/#grpc). |
 | `with_dhcp`                        | ✅     | Compileer met DHCP-ondersteuning, zie [DHCP-DNS-transport](/configuration/dns/server/). |
-| `with_wireguard`                   | ✅     | Compileer met WireGuard-ondersteuning, zie [WireGuard-outbound](/configuration/outbound/wireguard/). |
+| `with_wireguard`                   | ✅     | Compileer met WireGuard-ondersteuning, zie [WireGuard-endpoint](/configuration/endpoint/wireguard/). |
+| `with_openvpn`                     | ✅     | Compileer met OpenVPN-ondersteuning, zie [OpenVPN-clientendpoint](/configuration/endpoint/openvpn-client/), [OpenVPN-serverendpoint](/configuration/endpoint/openvpn-server/) en [OpenVPN-DNS-server](/configuration/dns/server/openvpn/). |
+| `with_openconnect`                 | ✅     | Compileer met OpenConnect-ondersteuning, zie [OpenConnect-endpoint](/configuration/endpoint/openconnect/) en [OpenConnect-DNS-server](/configuration/dns/server/openconnect/).                                               |
 | `with_ikev2`                       | ✅     | Compileer met IKEv2-ondersteuning, zie [IKEv2-clientendpoint](/configuration/endpoint/ikev2-client/), [IKEv2-serverendpoint](/configuration/endpoint/ikev2-server/) en [IKEv2-DNS-server](/configuration/dns/server/ikev2/). |
 | `with_sstp`                        | ✅     | Compileer met SSTP-ondersteuning, zie [SSTP-clientendpoint](/configuration/endpoint/sstp-client/), [SSTP-serverendpoint](/configuration/endpoint/sstp-server/) en [SSTP-DNS-server](/configuration/dns/server/sstp/). |
 | `with_utls`                        | ✅     | Compileer met [uTLS](https://github.com/refraction-networking/utls)-ondersteuning voor uitgaande TLS, zie [TLS](/configuration/shared/tls/#utls). |
-| `with_acme`                        | ✅     | Compileer met ondersteuning voor het uitgeven van TLS-certificaten via ACME, zie [TLS](/configuration/shared/tls/). |
+| `with_acme`                        | ✅     | Compileer met ondersteuning voor het uitgeven van TLS-certificaten via ACME, zie [ACME-certificaatprovider](/configuration/shared/certificate-provider/acme/). |
 | `with_clash_api`                   | ✅     | Compileer met Clash API-ondersteuning, zie [Clash API](/configuration/experimental/clash-api/). |
 | `with_v2ray_api`                   | ❌    | Compileer met V2Ray API-ondersteuning, zie [V2Ray API](/configuration/experimental/v2ray-api/). |
 | `with_gvisor`                      | ❌     | Compileer met gVisor-ondersteuning, vereist voor de verouderde [Tun-stacks](/configuration/inbound/tun/#stack) `gvisor` / `mixed`. |
-| `with_embedded_tor` (CGO vereist)  | ❌    | Compileer met ingebouwde Tor-ondersteuning, zie [Tor-outbound](/configuration/outbound/tor/). |
-| `with_tailscale`                   | ✅     | Compileer met Tailscale-ondersteuning, zie [Tailscale-endpoint](/configuration/endpoint/tailscale/). |
+| `with_tailscale`                   | ✅     | Compileer met Tailscale-ondersteuning, zie [Tailscale-endpoint](/configuration/endpoint/tailscale/), [Tailscale-DNS-server](/configuration/dns/server/tailscale/), [Tailscale-certificaatprovider](/configuration/shared/certificate-provider/tailscale/), [Tailcat-inbound](/configuration/inbound/tailcat/), [Tailcat-outbound](/configuration/outbound/tailcat/) en [DERP-service](/configuration/service/derp/). |
+| `with_netbird`                     | ✅     | Compileer met NetBird-ondersteuning, zie [NetBird-endpoint](/configuration/endpoint/netbird/) en [NetBird-DNS-server](/configuration/dns/server/netbird/).                                                                   |
 | `with_naive_outbound`              | ✅     | Compileer met ondersteuning voor de NaiveProxy-outbound, zie [NaiveProxy-outbound](/configuration/outbound/naive/). |
 | `with_cloudflared`                 | ✅     | Compileer met ondersteuning voor de Cloudflare Tunnel-inbound, zie [Cloudflared-inbound](/configuration/inbound/cloudflared/). |
+| `with_usbip`                       | ✅     | Compileer met USB/IP-ondersteuning, zie [USB/IP-server](/configuration/service/usbip-server/) en [USB/IP-client](/configuration/service/usbip-client/).                                                                      |
 | `badlinkname`                      | ✅     | Schakel `go:linkname`-toegang tot interne functies van de standaardbibliotheek in. |
 | `tfogo_checklinkname0`             | ✅     | Geeft aan dat de build de linkervlag `-checklinkname=0` gebruikt. Vereist in combinatie met `badlinkname`. |
 

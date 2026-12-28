@@ -56,18 +56,21 @@ go build -tags "tag_a tag_b" ./cmd/sing-box
 | `with_quic` | ✅ | Sestavení s podporou QUIC, viz [transporty DNS QUIC a HTTP3](/configuration/dns/server/), [příchozí spojení Naive](/configuration/inbound/naive/), [příchozí spojení Hysteria](/configuration/inbound/hysteria/), [odchozí spojení Hysteria](/configuration/outbound/hysteria/) a [Přenos V2Ray#QUIC](/configuration/shared/v2ray-transport/#quic). |
 | `with_grpc` | ❌ | Sestavení se standardní podporou gRPC, viz [Přenos V2Ray#gRPC](/configuration/shared/v2ray-transport/#grpc). |
 | `with_dhcp` | ✅ | Sestavení s podporou DHCP, viz [transport DNS DHCP](/configuration/dns/server/). |
-| `with_wireguard` | ✅ | Sestavení s podporou WireGuard, viz [odchozí spojení WireGuard](/configuration/outbound/wireguard/). |
+| `with_wireguard` | ✅ | Sestavení s podporou WireGuard, viz [koncový bod WireGuard](/configuration/endpoint/wireguard/).                                                                                                                               |
+| `with_openvpn` | ✅ | Sestavení s podporou OpenVPN, viz [koncový bod klienta OpenVPN](/configuration/endpoint/openvpn-client/), [koncový bod serveru OpenVPN](/configuration/endpoint/openvpn-server/) a [server DNS OpenVPN](/configuration/dns/server/openvpn/). |
+| `with_openconnect` | ✅ | Sestavení s podporou OpenConnect, viz [koncový bod OpenConnect](/configuration/endpoint/openconnect/) a [server DNS OpenConnect](/configuration/dns/server/openconnect/).                                                      |
 | `with_ikev2` | ✅ | Sestavení s podporou IKEv2, viz [koncový bod klienta IKEv2](/configuration/endpoint/ikev2-client/), [koncový bod serveru IKEv2](/configuration/endpoint/ikev2-server/) a [server DNS IKEv2](/configuration/dns/server/ikev2/). |
 | `with_sstp`  | ✅ | Sestavení s podporou SSTP, viz [koncový bod klienta SSTP](/configuration/endpoint/sstp-client/), [koncový bod serveru SSTP](/configuration/endpoint/sstp-server/) a [server DNS SSTP](/configuration/dns/server/sstp/). |
 | `with_utls` | ✅ | Sestavení s podporou [uTLS](https://github.com/refraction-networking/utls) pro odchozí TLS, viz [TLS](/configuration/shared/tls/#utls). |
-| `with_acme` | ✅ | Sestavení s podporou vydavatele certifikátů TLS ACME, viz [TLS](/configuration/shared/tls/). |
+| `with_acme`  | ✅ | Sestavení s podporou vydavatele certifikátů TLS ACME, viz [poskytovatel certifikátů ACME](/configuration/shared/certificate-provider/acme/).                                                                                   |
 | `with_clash_api` | ✅ | Sestavení s podporou Clash API, viz [Clash API](/configuration/experimental/clash-api/). |
 | `with_v2ray_api` | ❌ | Sestavení s podporou V2Ray API, viz [V2Ray API](/configuration/experimental/v2ray-api/). |
 | `with_gvisor` | ❌ | Sestavení s podporou gVisor, kterou vyžadují zastaralé [zásobníky TUN](/configuration/inbound/tun/#stack) `gvisor` / `mixed`. |
-| `with_embedded_tor` (vyžaduje CGO) | ❌ | Sestavení s podporou vestavěného Tor, viz [odchozí spojení Tor](/configuration/outbound/tor/). |
-| `with_tailscale` | ✅ | Sestavení s podporou Tailscale, viz [koncový bod Tailscale](/configuration/endpoint/tailscale/). |
+| `with_tailscale` | ✅ | Sestavení s podporou Tailscale, viz [koncový bod Tailscale](/configuration/endpoint/tailscale/), [server DNS Tailscale](/configuration/dns/server/tailscale/), [poskytovatel certifikátů Tailscale](/configuration/shared/certificate-provider/tailscale/), [příchozí spojení Tailcat](/configuration/inbound/tailcat/), [odchozí spojení Tailcat](/configuration/outbound/tailcat/) a [služba DERP](/configuration/service/derp/). |
+| `with_netbird` | ✅ | Sestavení s podporou NetBird, viz [koncový bod NetBird](/configuration/endpoint/netbird/) a [server DNS NetBird](/configuration/dns/server/netbird/).                                                                          |
 | `with_naive_outbound` | ✅ | Sestavení s podporou odchozího spojení NaiveProxy, viz [odchozí spojení NaiveProxy](/configuration/outbound/naive/). |
 | `with_cloudflared` | ✅ | Sestavení s podporou příchozího spojení Cloudflare Tunnel, viz [příchozí spojení Cloudflared](/configuration/inbound/cloudflared/). |
+| `with_usbip` | ✅ | Sestavení s podporou USB/IP, viz [server USB/IP](/configuration/service/usbip-server/) a [klient USB/IP](/configuration/service/usbip-client/).                                                                                |
 | `badlinkname` | ✅ | Povolí přístup `go:linkname` k interním funkcím standardní knihovny. |
 | `tfogo_checklinkname0` | ✅ | Označuje, že sestavení používá příznak linkeru `-checklinkname=0`. Vyžadováno společně s `badlinkname`. |
 

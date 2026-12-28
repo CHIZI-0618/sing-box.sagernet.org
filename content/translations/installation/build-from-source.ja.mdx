@@ -56,18 +56,21 @@ go build -tags "tag_a tag_b" ./cmd/sing-box
 | `with_quic` | ✅ | QUICサポートを含めてビルドします。[QUICおよびHTTP3 DNSトランスポート](/configuration/dns/server/)、[Naiveインバウンド](/configuration/inbound/naive/)、[Hysteriaインバウンド](/configuration/inbound/hysteria/)、[Hysteriaアウトバウンド](/configuration/outbound/hysteria/)、および[V2Rayトランスポート#QUIC](/configuration/shared/v2ray-transport/#quic)を参照してください。 |
 | `with_grpc` | ❌ | 標準のgRPCサポートを含めてビルドします。[V2Rayトランスポート#gRPC](/configuration/shared/v2ray-transport/#grpc)を参照してください。 |
 | `with_dhcp` | ✅ | DHCPサポートを含めてビルドします。[DHCP DNSトランスポート](/configuration/dns/server/)を参照してください。 |
-| `with_wireguard` | ✅ | WireGuardサポートを含めてビルドします。[WireGuardアウトバウンド](/configuration/outbound/wireguard/)を参照してください。 |
+| `with_wireguard` | ✅ | WireGuardサポートを含めてビルドします。[WireGuardエンドポイント](/configuration/endpoint/wireguard/)を参照してください。 |
+| `with_openvpn` | ✅ | OpenVPNサポートを含めてビルドします。[OpenVPNクライアントエンドポイント](/configuration/endpoint/openvpn-client/)、[OpenVPNサーバエンドポイント](/configuration/endpoint/openvpn-server/)、および[OpenVPN DNSサーバ](/configuration/dns/server/openvpn/)を参照してください。 |
+| `with_openconnect` | ✅ | OpenConnectサポートを含めてビルドします。[OpenConnectエンドポイント](/configuration/endpoint/openconnect/)と[OpenConnect DNSサーバ](/configuration/dns/server/openconnect/)を参照してください。 |
 | `with_ikev2` | ✅ | IKEv2サポートを含めてビルドします。[IKEv2クライアントエンドポイント](/configuration/endpoint/ikev2-client/)、[IKEv2サーバエンドポイント](/configuration/endpoint/ikev2-server/)、および[IKEv2 DNSサーバ](/configuration/dns/server/ikev2/)を参照してください。 |
 | `with_sstp` | ✅ | SSTPサポートを含めてビルドします。[SSTPクライアントエンドポイント](/configuration/endpoint/sstp-client/)、[SSTPサーバエンドポイント](/configuration/endpoint/sstp-server/)、および[SSTP DNSサーバ](/configuration/dns/server/sstp/)を参照してください。 |
 | `with_utls` | ✅ | TLSアウトバウンド向けの[uTLS](https://github.com/refraction-networking/utls)サポートを含めてビルドします。[TLS](/configuration/shared/tls/#utls)を参照してください。 |
-| `with_acme` | ✅ | ACME TLS証明書発行サポートを含めてビルドします。[TLS](/configuration/shared/tls/)を参照してください。 |
+| `with_acme` | ✅ | ACME TLS証明書発行サポートを含めてビルドします。[ACME証明書プロバイダ](/configuration/shared/certificate-provider/acme/)を参照してください。 |
 | `with_clash_api` | ✅ | Clash APIサポートを含めてビルドします。[Clash API](/configuration/experimental/clash-api/)を参照してください。 |
 | `with_v2ray_api` | ❌ | V2Ray APIサポートを含めてビルドします。[V2Ray API](/configuration/experimental/v2ray-api/)を参照してください。 |
 | `with_gvisor` | ❌ | gVisorサポートを含めてビルドします。非推奨の`gvisor` / `mixed` [Tunスタック](/configuration/inbound/tun/#stack)に必要です。 |
-| `with_embedded_tor`（CGOが必要） | ❌ | 組み込みTorサポートを含めてビルドします。[Torアウトバウンド](/configuration/outbound/tor/)を参照してください。 |
-| `with_tailscale` | ✅ | Tailscaleサポートを含めてビルドします。[Tailscaleエンドポイント](/configuration/endpoint/tailscale/)を参照してください。 |
+| `with_tailscale` | ✅ | Tailscaleサポートを含めてビルドします。[Tailscaleエンドポイント](/configuration/endpoint/tailscale/)、[Tailscale DNSサーバ](/configuration/dns/server/tailscale/)、[Tailscale証明書プロバイダ](/configuration/shared/certificate-provider/tailscale/)、[Tailcatインバウンド](/configuration/inbound/tailcat/)、[Tailcatアウトバウンド](/configuration/outbound/tailcat/)、および[DERPサービス](/configuration/service/derp/)を参照してください。 |
+| `with_netbird` | ✅ | NetBirdサポートを含めてビルドします。[NetBirdエンドポイント](/configuration/endpoint/netbird/)と[NetBird DNSサーバ](/configuration/dns/server/netbird/)を参照してください。 |
 | `with_naive_outbound` | ✅ | NaiveProxyアウトバウンドのサポートを含めてビルドします。[NaiveProxyアウトバウンド](/configuration/outbound/naive/)を参照してください。 |
 | `with_cloudflared` | ✅ | Cloudflare Tunnelインバウンドのサポートを含めてビルドします。[Cloudflaredインバウンド](/configuration/inbound/cloudflared/)を参照してください。 |
+| `with_usbip` | ✅ | USB/IPサポートを含めてビルドします。[USB/IPサーバ](/configuration/service/usbip-server/)と[USB/IPクライアント](/configuration/service/usbip-client/)を参照してください。 |
 | `badlinkname` | ✅ | `go:linkname`による標準ライブラリ内部関数へのアクセスを有効にします。 |
 | `tfogo_checklinkname0` | ✅ | ビルドで`-checklinkname=0`リンカフラグを使用することを示します。`badlinkname`と併せて指定する必要があります。 |
 

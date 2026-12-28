@@ -56,18 +56,21 @@ go build -tags "tag_a tag_b" ./cmd/sing-box
 | `with_quic` | ✅ | QUIC 지원을 포함하여 빌드합니다. [QUIC 및 HTTP3 DNS 전송](/configuration/dns/server/), [Naive 인바운드](/configuration/inbound/naive/), [Hysteria 인바운드](/configuration/inbound/hysteria/), [Hysteria 아웃바운드](/configuration/outbound/hysteria/) 및 [V2Ray 전송#QUIC](/configuration/shared/v2ray-transport/#quic)을 참조하세요. |
 | `with_grpc` | ❌ | 표준 gRPC 지원을 포함하여 빌드합니다. [V2Ray 전송#gRPC](/configuration/shared/v2ray-transport/#grpc)를 참조하세요. |
 | `with_dhcp` | ✅ | DHCP 지원을 포함하여 빌드합니다. [DHCP DNS 전송](/configuration/dns/server/)을 참조하세요. |
-| `with_wireguard` | ✅ | WireGuard 지원을 포함하여 빌드합니다. [WireGuard 아웃바운드](/configuration/outbound/wireguard/)를 참조하세요. |
+| `with_wireguard` | ✅ | WireGuard 지원을 포함하여 빌드합니다. [WireGuard 엔드포인트](/configuration/endpoint/wireguard/)를 참조하세요. |
+| `with_openvpn` | ✅ | OpenVPN 지원을 포함하여 빌드합니다. [OpenVPN 클라이언트 엔드포인트](/configuration/endpoint/openvpn-client/), [OpenVPN 서버 엔드포인트](/configuration/endpoint/openvpn-server/) 및 [OpenVPN DNS 서버](/configuration/dns/server/openvpn/)를 참조하세요. |
+| `with_openconnect` | ✅ | OpenConnect 지원을 포함하여 빌드합니다. [OpenConnect 엔드포인트](/configuration/endpoint/openconnect/) 및 [OpenConnect DNS 서버](/configuration/dns/server/openconnect/)를 참조하세요. |
 | `with_ikev2` | ✅ | IKEv2 지원을 포함하여 빌드합니다. [IKEv2 클라이언트 엔드포인트](/configuration/endpoint/ikev2-client/), [IKEv2 서버 엔드포인트](/configuration/endpoint/ikev2-server/) 및 [IKEv2 DNS 서버](/configuration/dns/server/ikev2/)를 참조하세요. |
 | `with_sstp` | ✅ | SSTP 지원을 포함하여 빌드합니다. [SSTP 클라이언트 엔드포인트](/configuration/endpoint/sstp-client/), [SSTP 서버 엔드포인트](/configuration/endpoint/sstp-server/) 및 [SSTP DNS 서버](/configuration/dns/server/sstp/)를 참조하세요. |
 | `with_utls` | ✅ | TLS 아웃바운드용 [uTLS](https://github.com/refraction-networking/utls) 지원을 포함하여 빌드합니다. [TLS](/configuration/shared/tls/#utls)를 참조하세요. |
-| `with_acme` | ✅ | ACME TLS 인증서 발급 지원을 포함하여 빌드합니다. [TLS](/configuration/shared/tls/)를 참조하세요. |
+| `with_acme` | ✅ | ACME TLS 인증서 발급 지원을 포함하여 빌드합니다. [ACME 인증서 제공자](/configuration/shared/certificate-provider/acme/)를 참조하세요. |
 | `with_clash_api` | ✅ | Clash API 지원을 포함하여 빌드합니다. [Clash API](/configuration/experimental/clash-api/)를 참조하세요. |
 | `with_v2ray_api` | ❌ | V2Ray API 지원을 포함하여 빌드합니다. [V2Ray API](/configuration/experimental/v2ray-api/)를 참조하세요. |
 | `with_gvisor` | ❌ | gVisor 지원을 포함하여 빌드합니다. 지원 중단된 `gvisor` / `mixed` [Tun 스택](/configuration/inbound/tun/#stack)에 필요합니다. |
-| `with_embedded_tor` (CGO 필요) | ❌ | 내장 Tor 지원을 포함하여 빌드합니다. [Tor 아웃바운드](/configuration/outbound/tor/)를 참조하세요. |
-| `with_tailscale` | ✅ | Tailscale 지원을 포함하여 빌드합니다. [Tailscale 엔드포인트](/configuration/endpoint/tailscale/)를 참조하세요. |
+| `with_tailscale` | ✅ | Tailscale 지원을 포함하여 빌드합니다. [Tailscale 엔드포인트](/configuration/endpoint/tailscale/), [Tailscale DNS 서버](/configuration/dns/server/tailscale/), [Tailscale 인증서 제공자](/configuration/shared/certificate-provider/tailscale/), [Tailcat 인바운드](/configuration/inbound/tailcat/), [Tailcat 아웃바운드](/configuration/outbound/tailcat/) 및 [DERP 서비스](/configuration/service/derp/)를 참조하세요. |
+| `with_netbird` | ✅ | NetBird 지원을 포함하여 빌드합니다. [NetBird 엔드포인트](/configuration/endpoint/netbird/) 및 [NetBird DNS 서버](/configuration/dns/server/netbird/)를 참조하세요. |
 | `with_naive_outbound` | ✅ | NaiveProxy 아웃바운드 지원을 포함하여 빌드합니다. [NaiveProxy 아웃바운드](/configuration/outbound/naive/)를 참조하세요. |
 | `with_cloudflared` | ✅ | Cloudflare Tunnel 인바운드 지원을 포함하여 빌드합니다. [Cloudflared 인바운드](/configuration/inbound/cloudflared/)를 참조하세요. |
+| `with_usbip` | ✅ | USB/IP 지원을 포함하여 빌드합니다. [USB/IP 서버](/configuration/service/usbip-server/) 및 [USB/IP 클라이언트](/configuration/service/usbip-client/)를 참조하세요. |
 | `badlinkname` | ✅ | `go:linkname`을 통한 표준 라이브러리 내부 함수 접근을 활성화합니다. |
 | `tfogo_checklinkname0` | ✅ | 빌드에서 `-checklinkname=0` 링커 플래그를 사용함을 나타냅니다. `badlinkname`과 함께 사용해야 합니다. |
 

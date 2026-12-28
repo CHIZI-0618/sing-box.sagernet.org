@@ -19,7 +19,7 @@ Prethodno podudaranje (pre-match) jest podudaranje pravila koje se izvršava pri
 
 ### Kako radi [#how-it-works]
 
-Kada dolazna veza sloja L3 (TUN, WireGuard ili Tailscale) primi zahtjev za povezivanje, veza još nije uspostavljena:
+Kada dolazna veza sloja L3 (TUN, Tailcat ili krajnja točka) primi zahtjev za povezivanje, veza još nije uspostavljena:
 za TCP veze još nisu dostupni podaci veze, dok je za UDP veze dostupan samo prvi paket.
 U ovoj fazi sing-box izvršava pravila usmjeravanja u načinu prethodnog podudaranja.
 
@@ -47,8 +47,8 @@ bez prolaska kroz pretvorbu iz sloja L3 u L4.
 
 Podržani ciljevi:
 
-- ICMP veze: odlazne veze Direct i Bridge te krajnje točke WireGuard / Tailscale.
-- TCP i UDP veze: odlazne veze Bridge te krajnje točke WireGuard / Tailscale.
+- ICMP veze: odlazne veze Direct i Bridge te krajnje točke.
+- TCP i UDP veze: odlazne veze Bridge te krajnje točke.
 
 L3 prosljeđivanje primjenjuje se i kada nijedno pravilo ne odgovara, a zadana je odlazna veza podržani
 cilj; za grupe odlaznih veza koristi se trenutačno odabrana odlazna veza.

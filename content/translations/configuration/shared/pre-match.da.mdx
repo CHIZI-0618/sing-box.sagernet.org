@@ -19,7 +19,7 @@ Formatchning er regelmatchning, der kører, før forbindelsen etableres.
 
 ### Sådan fungerer det [#how-it-works]
 
-Når en L3-inbound (TUN, WireGuard eller Tailscale) modtager en forbindelsesanmodning, er forbindelsen endnu ikke etableret:
+Når en L3-inbound (TUN, Tailcat eller endpoints) modtager en forbindelsesanmodning, er forbindelsen endnu ikke etableret:
 for TCP-forbindelser er der ingen forbindelsesdata, mens kun den første pakke er tilgængelig for UDP-forbindelser.
 I denne fase kører sing-box routingreglerne i formatchningstilstand.
 
@@ -47,8 +47,8 @@ uden oversættelse fra L3 til L4.
 
 Understøttede mål:
 
-- ICMP-forbindelser: Direct- og Bridge-outbounds samt WireGuard-/Tailscale-endpoints.
-- TCP- og UDP-forbindelser: Bridge-outbounds samt WireGuard-/Tailscale-endpoints.
+- ICMP-forbindelser: Direct- og Bridge-outbounds samt endpoints.
+- TCP- og UDP-forbindelser: Bridge-outbounds samt endpoints.
 
 L3-videresendelse gælder også, når ingen regel matcher, og standard-outbound er et understøttet
 mål; for outbound-grupper bruges den aktuelt valgte outbound.

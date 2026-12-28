@@ -19,7 +19,7 @@ A pré-correspondência é a avaliação de regras executada antes de a conexão
 
 ### Como funciona
 
-Quando uma entrada de L3 (TUN, WireGuard ou Tailscale) recebe uma solicitação de conexão, a conexão ainda não foi estabelecida:
+Quando uma entrada de L3 (TUN, Tailcat ou endpoints) recebe uma solicitação de conexão, a conexão ainda não foi estabelecida:
 em conexões TCP não há dados de conexão disponíveis, enquanto em conexões UDP apenas o primeiro pacote está disponível.
 Nesta fase, o sing-box executa as regras de roteamento no modo de pré-correspondência.
 
@@ -47,8 +47,8 @@ sem passar pela tradução de L3 para L4.
 
 Destinos suportados:
 
-- Conexões ICMP: saídas Direct e Bridge, e endpoints WireGuard / Tailscale.
-- Conexões TCP e UDP: saídas Bridge, e endpoints WireGuard / Tailscale.
+- Conexões ICMP: saídas Direct e Bridge, e endpoints.
+- Conexões TCP e UDP: saídas Bridge, e endpoints.
 
 O encaminhamento em L3 também se aplica quando nenhuma regra corresponde e a saída padrão é um destino
 suportado; em grupos de saída, a saída selecionada no momento é usada.

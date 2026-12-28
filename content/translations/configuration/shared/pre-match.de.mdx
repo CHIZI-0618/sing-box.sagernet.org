@@ -19,7 +19,7 @@ Der Vorabgleich ist ein Regelabgleich, der vor dem Aufbau der Verbindung ausgef�
 
 ### Funktionsweise [#how-it-works]
 
-Empf채ngt ein L3-Inbound (TUN, WireGuard oder Tailscale) eine Verbindungsanfrage, ist die Verbindung noch nicht aufgebaut:
+Empf채ngt ein L3-Inbound (TUN, Tailcat oder Endpunkte) eine Verbindungsanfrage, ist die Verbindung noch nicht aufgebaut:
 Bei TCP-Verbindungen sind keine Verbindungsdaten verf체gbar, bei UDP-Verbindungen nur das erste Paket.
 In dieser Phase f체hrt sing-box die Routing-Regeln im Vorabgleichsmodus aus.
 
@@ -47,8 +47,8 @@ ohne Umsetzung von L3 auf L4.
 
 Unterst체tzte Ziele:
 
-- ICMP-Verbindungen: Outbounds Direct und Bridge sowie Endpunkte WireGuard / Tailscale.
-- TCP- und UDP-Verbindungen: Bridge-Outbounds sowie Endpunkte WireGuard / Tailscale.
+- ICMP-Verbindungen: Outbounds Direct und Bridge sowie Endpunkte.
+- TCP- und UDP-Verbindungen: Bridge-Outbounds sowie Endpunkte.
 
 L3-Weiterleitung gilt auch, wenn keine Regel zutrifft und das Standard-Outbound ein unterst체tztes
 Ziel ist; bei Outbound-Gruppen wird das aktuell ausgew채hlte Outbound verwendet.

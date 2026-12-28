@@ -19,7 +19,7 @@ El pre-match és la coincidència de regles que s’executa abans que s’establ
 
 ### Com funciona [#how-it-works]
 
-Quan una entrada L3 (TUN, WireGuard o Tailscale) rep una sol·licitud de connexió, la connexió encara no s’ha establert:
+Quan una entrada L3 (TUN, Tailcat o punts finals) rep una sol·licitud de connexió, la connexió encara no s’ha establert:
 per a les connexions TCP no hi ha cap dada de connexió disponible, mentre que per a les connexions UDP només hi ha disponible el primer paquet.
 En aquesta fase, sing-box executa les regles d’encaminament en mode pre-match.
 
@@ -47,8 +47,8 @@ sense passar per la traducció de L3 a L4.
 
 Destinacions compatibles:
 
-- Connexions ICMP: sortides Direct i Bridge, i punts finals WireGuard / Tailscale.
-- Connexions TCP i UDP: sortides Bridge, i punts finals WireGuard / Tailscale.
+- Connexions ICMP: sortides Direct i Bridge, i punts finals.
+- Connexions TCP i UDP: sortides Bridge, i punts finals.
 
 El reenviament L3 també s’aplica quan cap regla coincideix i la sortida per defecte és una destinació
 compatible; per als grups de sortides, s’utilitza la sortida seleccionada actualment.

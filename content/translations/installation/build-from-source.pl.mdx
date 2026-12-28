@@ -56,18 +56,21 @@ go build -tags "tag_a tag_b" ./cmd/sing-box
 | `with_quic` | ✅ | Kompilacja z obsługą QUIC, zobacz [transporty DNS QUIC i HTTP3](/configuration/dns/server/), [połączenie przychodzące Naive](/configuration/inbound/naive/), [połączenie przychodzące Hysteria](/configuration/inbound/hysteria/), [połączenie wychodzące Hysteria](/configuration/outbound/hysteria/) oraz [Transport V2Ray#QUIC](/configuration/shared/v2ray-transport/#quic). |
 | `with_grpc` | ❌ | Kompilacja ze standardową obsługą gRPC, zobacz [Transport V2Ray#gRPC](/configuration/shared/v2ray-transport/#grpc). |
 | `with_dhcp` | ✅ | Kompilacja z obsługą DHCP, zobacz [transport DNS DHCP](/configuration/dns/server/). |
-| `with_wireguard` | ✅ | Kompilacja z obsługą WireGuard, zobacz [połączenie wychodzące WireGuard](/configuration/outbound/wireguard/). |
+| `with_wireguard` | ✅ | Kompilacja z obsługą WireGuard, zobacz [punkt końcowy WireGuard](/configuration/endpoint/wireguard/).                                                                                                                                    |
+| `with_openvpn` | ✅ | Kompilacja z obsługą OpenVPN, zobacz [punkt końcowy klienta OpenVPN](/configuration/endpoint/openvpn-client/), [punkt końcowy serwera OpenVPN](/configuration/endpoint/openvpn-server/) oraz [serwer DNS OpenVPN](/configuration/dns/server/openvpn/). |
+| `with_openconnect` | ✅ | Kompilacja z obsługą OpenConnect, zobacz [punkt końcowy OpenConnect](/configuration/endpoint/openconnect/) oraz [serwer DNS OpenConnect](/configuration/dns/server/openconnect/).                                                        |
 | `with_ikev2` | ✅ | Kompilacja z obsługą IKEv2, zobacz [punkt końcowy klienta IKEv2](/configuration/endpoint/ikev2-client/), [punkt końcowy serwera IKEv2](/configuration/endpoint/ikev2-server/) oraz [serwer DNS IKEv2](/configuration/dns/server/ikev2/). |
 | `with_sstp`  | ✅ | Kompilacja z obsługą SSTP, zobacz [punkt końcowy klienta SSTP](/configuration/endpoint/sstp-client/), [punkt końcowy serwera SSTP](/configuration/endpoint/sstp-server/) oraz [serwer DNS SSTP](/configuration/dns/server/sstp/). |
 | `with_utls` | ✅ | Kompilacja z obsługą [uTLS](https://github.com/refraction-networking/utls) dla wychodzącego TLS, zobacz [TLS](/configuration/shared/tls/#utls). |
-| `with_acme` | ✅ | Kompilacja z obsługą wystawcy certyfikatów TLS ACME, zobacz [TLS](/configuration/shared/tls/). |
+| `with_acme`  | ✅ | Kompilacja z obsługą wystawcy certyfikatów TLS ACME, zobacz [dostawca certyfikatów ACME](/configuration/shared/certificate-provider/acme/).                                                                                              |
 | `with_clash_api` | ✅ | Kompilacja z obsługą Clash API, zobacz [Clash API](/configuration/experimental/clash-api/). |
 | `with_v2ray_api` | ❌ | Kompilacja z obsługą V2Ray API, zobacz [V2Ray API](/configuration/experimental/v2ray-api/). |
 | `with_gvisor` | ❌ | Kompilacja z obsługą gVisor, wymaganą przez przestarzałe [stosy TUN](/configuration/inbound/tun/#stack) `gvisor` / `mixed`. |
-| `with_embedded_tor` (wymaga CGO) | ❌ | Kompilacja z obsługą wbudowanego Tor, zobacz [połączenie wychodzące Tor](/configuration/outbound/tor/). |
-| `with_tailscale` | ✅ | Kompilacja z obsługą Tailscale, zobacz [punkt końcowy Tailscale](/configuration/endpoint/tailscale/). |
+| `with_tailscale` | ✅ | Kompilacja z obsługą Tailscale, zobacz [punkt końcowy Tailscale](/configuration/endpoint/tailscale/), [serwer DNS Tailscale](/configuration/dns/server/tailscale/), [dostawca certyfikatów Tailscale](/configuration/shared/certificate-provider/tailscale/), [połączenie przychodzące Tailcat](/configuration/inbound/tailcat/), [połączenie wychodzące Tailcat](/configuration/outbound/tailcat/) oraz [usługa DERP](/configuration/service/derp/). |
+| `with_netbird` | ✅ | Kompilacja z obsługą NetBird, zobacz [punkt końcowy NetBird](/configuration/endpoint/netbird/) oraz [serwer DNS NetBird](/configuration/dns/server/netbird/).                                                                            |
 | `with_naive_outbound` | ✅ | Kompilacja z obsługą połączenia wychodzącego NaiveProxy, zobacz [połączenie wychodzące NaiveProxy](/configuration/outbound/naive/). |
 | `with_cloudflared` | ✅ | Kompilacja z obsługą połączenia przychodzącego Cloudflare Tunnel, zobacz [połączenie przychodzące Cloudflared](/configuration/inbound/cloudflared/). |
+| `with_usbip` | ✅ | Kompilacja z obsługą USB/IP, zobacz [serwer USB/IP](/configuration/service/usbip-server/) oraz [klient USB/IP](/configuration/service/usbip-client/).                                                                                    |
 | `badlinkname` | ✅ | Włącza dostęp `go:linkname` do wewnętrznych funkcji biblioteki standardowej. |
 | `tfogo_checklinkname0` | ✅ | Oznacza, że kompilacja używa flagi linkera `-checklinkname=0`. Wymagany razem z `badlinkname`. |
 

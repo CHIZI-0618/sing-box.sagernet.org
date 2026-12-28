@@ -56,18 +56,21 @@ go build -tags "tag_a tag_b" ./cmd/sing-box
 | `with_quic` | ✅ | Käännä QUIC-tuella, katso [QUIC- ja HTTP3-DNS-siirrot](/configuration/dns/server/), [Naive-inbound](/configuration/inbound/naive/), [Hysteria-inbound](/configuration/inbound/hysteria/), [Hysteria-outbound](/configuration/outbound/hysteria/) ja [V2Ray-siirto#QUIC](/configuration/shared/v2ray-transport/#quic). |
 | `with_grpc` | ❌ | Käännä tavallisen gRPC:n tuella, katso [V2Ray-siirto#gRPC](/configuration/shared/v2ray-transport/#grpc). |
 | `with_dhcp` | ✅ | Käännä DHCP-tuella, katso [DHCP-DNS-siirto](/configuration/dns/server/). |
-| `with_wireguard` | ✅ | Käännä WireGuard-tuella, katso [WireGuard-outbound](/configuration/outbound/wireguard/). |
+| `with_wireguard` | ✅ | Käännä WireGuard-tuella, katso [WireGuard-endpoint](/configuration/endpoint/wireguard/). |
+| `with_openvpn` | ✅ | Käännä OpenVPN-tuella, katso [OpenVPN-asiakasendpoint](/configuration/endpoint/openvpn-client/), [OpenVPN-palvelinendpoint](/configuration/endpoint/openvpn-server/) ja [OpenVPN-DNS-palvelin](/configuration/dns/server/openvpn/). |
+| `with_openconnect` | ✅ | Käännä OpenConnect-tuella, katso [OpenConnect-endpoint](/configuration/endpoint/openconnect/) ja [OpenConnect-DNS-palvelin](/configuration/dns/server/openconnect/).                                                  |
 | `with_ikev2` | ✅ | Käännä IKEv2-tuella, katso [IKEv2-asiakasendpoint](/configuration/endpoint/ikev2-client/), [IKEv2-palvelinendpoint](/configuration/endpoint/ikev2-server/) ja [IKEv2-DNS-palvelin](/configuration/dns/server/ikev2/). |
 | `with_sstp` | ✅ | Käännä SSTP-tuella, katso [SSTP-asiakasendpoint](/configuration/endpoint/sstp-client/), [SSTP-palvelinendpoint](/configuration/endpoint/sstp-server/) ja [SSTP-DNS-palvelin](/configuration/dns/server/sstp/). |
 | `with_utls` | ✅ | Käännä [uTLS](https://github.com/refraction-networking/utls)-tuella lähtevää TLS:ää varten, katso [TLS](/configuration/shared/tls/#utls). |
-| `with_acme` | ✅ | Käännä ACME-TLS-varmenteiden myöntäjän tuella, katso [TLS](/configuration/shared/tls/). |
+| `with_acme` | ✅ | Käännä ACME-TLS-varmenteiden myöntäjän tuella, katso [ACME-varmenteen tarjoaja](/configuration/shared/certificate-provider/acme/). |
 | `with_clash_api` | ✅ | Käännä Clash API -tuella, katso [Clash API](/configuration/experimental/clash-api/). |
 | `with_v2ray_api` | ❌ | Käännä V2Ray API -tuella, katso [V2Ray API](/configuration/experimental/v2ray-api/). |
 | `with_gvisor` | ❌ | Käännä gVisor-tuella, vaaditaan vanhentuneille [Tun-pinoille](/configuration/inbound/tun/#stack) `gvisor` / `mixed`. |
-| `with_embedded_tor` (vaatii CGO:n) | ❌ | Käännä sulautetun Torin tuella, katso [Tor-outbound](/configuration/outbound/tor/). |
-| `with_tailscale` | ✅ | Käännä Tailscale-tuella, katso [Tailscale-endpoint](/configuration/endpoint/tailscale/). |
+| `with_tailscale` | ✅ | Käännä Tailscale-tuella, katso [Tailscale-endpoint](/configuration/endpoint/tailscale/), [Tailscale-DNS-palvelin](/configuration/dns/server/tailscale/), [Tailscale-varmenteen tarjoaja](/configuration/shared/certificate-provider/tailscale/), [Tailcat-inbound](/configuration/inbound/tailcat/), [Tailcat-outbound](/configuration/outbound/tailcat/) ja [DERP-palvelu](/configuration/service/derp/). |
+| `with_netbird` | ✅ | Käännä NetBird-tuella, katso [NetBird-endpoint](/configuration/endpoint/netbird/) ja [NetBird-DNS-palvelin](/configuration/dns/server/netbird/).                                                                      |
 | `with_naive_outbound` | ✅ | Käännä NaiveProxy-outboundin tuella, katso [NaiveProxy-outbound](/configuration/outbound/naive/). |
 | `with_cloudflared` | ✅ | Käännä Cloudflare Tunnel -inboundin tuella, katso [Cloudflared-inbound](/configuration/inbound/cloudflared/). |
+| `with_usbip` | ✅ | Käännä USB/IP-tuella, katso [USB/IP-palvelin](/configuration/service/usbip-server/) ja [USB/IP-asiakas](/configuration/service/usbip-client/).                                                                        |
 | `badlinkname` | ✅ | Ota käyttöön `go:linkname`-pääsy vakiokirjaston sisäisiin funktioihin. |
 | `tfogo_checklinkname0` | ✅ | Ilmaisee, että käännöksessä käytetään linkittäjän lippua `-checklinkname=0`. Vaaditaan yhdessä `badlinkname`-tunnisteen kanssa. |
 

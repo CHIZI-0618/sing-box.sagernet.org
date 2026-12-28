@@ -56,18 +56,21 @@ go build -tags "tag_a tag_b" ./cmd/sing-box
 | `with_quic` | ✅ | QUIC ಬೆಂಬಲದೊಂದಿಗೆ ನಿರ್ಮಿಸಿ, [QUIC ಮತ್ತು HTTP3 DNS ಟ್ರಾನ್ಸ್‌ಪೋರ್ಟ್‌ಗಳು](/configuration/dns/server/), [Naive ಇನ್‌ಬೌಂಡ್](/configuration/inbound/naive/), [Hysteria ಇನ್‌ಬೌಂಡ್](/configuration/inbound/hysteria/), [Hysteria ಔಟ್‌ಬೌಂಡ್](/configuration/outbound/hysteria/) ಮತ್ತು [V2Ray ಟ್ರಾನ್ಸ್‌ಪೋರ್ಟ್#QUIC](/configuration/shared/v2ray-transport/#quic) ನೋಡಿ. |
 | `with_grpc` | ❌ | ಪ್ರಮಾಣಿತ gRPC ಬೆಂಬಲದೊಂದಿಗೆ ನಿರ್ಮಿಸಿ, [V2Ray ಟ್ರಾನ್ಸ್‌ಪೋರ್ಟ್#gRPC](/configuration/shared/v2ray-transport/#grpc) ನೋಡಿ. |
 | `with_dhcp` | ✅ | DHCP ಬೆಂಬಲದೊಂದಿಗೆ ನಿರ್ಮಿಸಿ, [DHCP DNS ಟ್ರಾನ್ಸ್‌ಪೋರ್ಟ್](/configuration/dns/server/) ನೋಡಿ. |
-| `with_wireguard` | ✅ | WireGuard ಬೆಂಬಲದೊಂದಿಗೆ ನಿರ್ಮಿಸಿ, [WireGuard ಔಟ್‌ಬೌಂಡ್](/configuration/outbound/wireguard/) ನೋಡಿ. |
+| `with_wireguard` | ✅ | WireGuard ಬೆಂಬಲದೊಂದಿಗೆ ನಿರ್ಮಿಸಿ, [WireGuard ಎಂಡ್‌ಪಾಯಿಂಟ್](/configuration/endpoint/wireguard/) ನೋಡಿ. |
+| `with_openvpn` | ✅ | OpenVPN ಬೆಂಬಲದೊಂದಿಗೆ ನಿರ್ಮಿಸಿ, [OpenVPN ಕ್ಲೈಂಟ್ ಎಂಡ್‌ಪಾಯಿಂಟ್](/configuration/endpoint/openvpn-client/), [OpenVPN ಸರ್ವರ್ ಎಂಡ್‌ಪಾಯಿಂಟ್](/configuration/endpoint/openvpn-server/) ಮತ್ತು [OpenVPN DNS ಸರ್ವರ್](/configuration/dns/server/openvpn/) ನೋಡಿ. |
+| `with_openconnect` | ✅ | OpenConnect ಬೆಂಬಲದೊಂದಿಗೆ ನಿರ್ಮಿಸಿ, [OpenConnect ಎಂಡ್‌ಪಾಯಿಂಟ್](/configuration/endpoint/openconnect/) ಮತ್ತು [OpenConnect DNS ಸರ್ವರ್](/configuration/dns/server/openconnect/) ನೋಡಿ. |
 | `with_ikev2` | ✅ | IKEv2 ಬೆಂಬಲದೊಂದಿಗೆ ನಿರ್ಮಿಸಿ, [IKEv2 ಕ್ಲೈಂಟ್ ಎಂಡ್‌ಪಾಯಿಂಟ್](/configuration/endpoint/ikev2-client/), [IKEv2 ಸರ್ವರ್ ಎಂಡ್‌ಪಾಯಿಂಟ್](/configuration/endpoint/ikev2-server/) ಮತ್ತು [IKEv2 DNS ಸರ್ವರ್](/configuration/dns/server/ikev2/) ನೋಡಿ. |
 | `with_sstp` | ✅ | SSTP ಬೆಂಬಲದೊಂದಿಗೆ ನಿರ್ಮಿಸಿ, [SSTP ಕ್ಲೈಂಟ್ ಎಂಡ್‌ಪಾಯಿಂಟ್](/configuration/endpoint/sstp-client/), [SSTP ಸರ್ವರ್ ಎಂಡ್‌ಪಾಯಿಂಟ್](/configuration/endpoint/sstp-server/) ಮತ್ತು [SSTP DNS ಸರ್ವರ್](/configuration/dns/server/sstp/) ನೋಡಿ. |
 | `with_utls` | ✅ | TLS ಔಟ್‌ಬೌಂಡ್‌ಗಾಗಿ [uTLS](https://github.com/refraction-networking/utls) ಬೆಂಬಲದೊಂದಿಗೆ ನಿರ್ಮಿಸಿ, [TLS](/configuration/shared/tls/#utls) ನೋಡಿ. |
-| `with_acme` | ✅ | ACME TLS ಪ್ರಮಾಣಪತ್ರ ವಿತರಕ ಬೆಂಬಲದೊಂದಿಗೆ ನಿರ್ಮಿಸಿ, [TLS](/configuration/shared/tls/) ನೋಡಿ. |
+| `with_acme` | ✅ | ACME TLS ಪ್ರಮಾಣಪತ್ರ ವಿತರಕ ಬೆಂಬಲದೊಂದಿಗೆ ನಿರ್ಮಿಸಿ, [ACME ಪ್ರಮಾಣಪತ್ರ ಪೂರೈಕೆದಾರ](/configuration/shared/certificate-provider/acme/) ನೋಡಿ. |
 | `with_clash_api` | ✅ | Clash API ಬೆಂಬಲದೊಂದಿಗೆ ನಿರ್ಮಿಸಿ, [Clash API](/configuration/experimental/clash-api/) ನೋಡಿ. |
 | `with_v2ray_api` | ❌ | V2Ray API ಬೆಂಬಲದೊಂದಿಗೆ ನಿರ್ಮಿಸಿ, [V2Ray API](/configuration/experimental/v2ray-api/) ನೋಡಿ. |
 | `with_gvisor` | ❌ | gVisor ಬೆಂಬಲದೊಂದಿಗೆ ನಿರ್ಮಿಸಿ, ಅಸಮ್ಮತಗೊಳಿಸಿದ `gvisor` / `mixed` [Tun ಸ್ಟ್ಯಾಕ್‌ಗಳಿಗೆ](/configuration/inbound/tun/#stack) ಅಗತ್ಯವಿದೆ. |
-| `with_embedded_tor` (CGO ಅಗತ್ಯವಿದೆ) | ❌ | ಎಂಬೆಡೆಡ್ Tor ಬೆಂಬಲದೊಂದಿಗೆ ನಿರ್ಮಿಸಿ, [Tor ಔಟ್‌ಬೌಂಡ್](/configuration/outbound/tor/) ನೋಡಿ. |
-| `with_tailscale` | ✅ | Tailscale ಬೆಂಬಲದೊಂದಿಗೆ ನಿರ್ಮಿಸಿ, [Tailscale ಎಂಡ್‌ಪಾಯಿಂಟ್](/configuration/endpoint/tailscale/) ನೋಡಿ. |
+| `with_tailscale` | ✅ | Tailscale ಬೆಂಬಲದೊಂದಿಗೆ ನಿರ್ಮಿಸಿ, [Tailscale ಎಂಡ್‌ಪಾಯಿಂಟ್](/configuration/endpoint/tailscale/), [Tailscale DNS ಸರ್ವರ್](/configuration/dns/server/tailscale/), [Tailscale ಪ್ರಮಾಣಪತ್ರ ಪೂರೈಕೆದಾರ](/configuration/shared/certificate-provider/tailscale/), [Tailcat ಇನ್‌ಬೌಂಡ್](/configuration/inbound/tailcat/), [Tailcat ಔಟ್‌ಬೌಂಡ್](/configuration/outbound/tailcat/) ಮತ್ತು [DERP ಸೇವೆ](/configuration/service/derp/) ನೋಡಿ. |
+| `with_netbird` | ✅ | NetBird ಬೆಂಬಲದೊಂದಿಗೆ ನಿರ್ಮಿಸಿ, [NetBird ಎಂಡ್‌ಪಾಯಿಂಟ್](/configuration/endpoint/netbird/) ಮತ್ತು [NetBird DNS ಸರ್ವರ್](/configuration/dns/server/netbird/) ನೋಡಿ. |
 | `with_naive_outbound` | ✅ | NaiveProxy ಔಟ್‌ಬೌಂಡ್ ಬೆಂಬಲದೊಂದಿಗೆ ನಿರ್ಮಿಸಿ, [NaiveProxy ಔಟ್‌ಬೌಂಡ್](/configuration/outbound/naive/) ನೋಡಿ. |
 | `with_cloudflared` | ✅ | Cloudflare Tunnel ಇನ್‌ಬೌಂಡ್ ಬೆಂಬಲದೊಂದಿಗೆ ನಿರ್ಮಿಸಿ, [Cloudflared ಇನ್‌ಬೌಂಡ್](/configuration/inbound/cloudflared/) ನೋಡಿ. |
+| `with_usbip` | ✅ | USB/IP ಬೆಂಬಲದೊಂದಿಗೆ ನಿರ್ಮಿಸಿ, [USB/IP ಸರ್ವರ್](/configuration/service/usbip-server/) ಮತ್ತು [USB/IP ಕ್ಲೈಂಟ್](/configuration/service/usbip-client/) ನೋಡಿ. |
 | `badlinkname` | ✅ | ಆಂತರಿಕ ಸ್ಟ್ಯಾಂಡರ್ಡ್ ಲೈಬ್ರರಿ ಫಂಕ್ಷನ್‌ಗಳಿಗೆ `go:linkname` ಪ್ರವೇಶ ಸಕ್ರಿಯಗೊಳಿಸಿ. |
 | `tfogo_checklinkname0` | ✅ | ಬಿಲ್ಡ್ `-checklinkname=0` ಲಿಂಕರ್ ಫ್ಲ್ಯಾಗ್ ಬಳಸುತ್ತದೆ ಎಂದು ಸೂಚಿಸುತ್ತದೆ. `badlinkname` ಜೊತೆಗೆ ಅಗತ್ಯವಿದೆ. |
 

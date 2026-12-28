@@ -19,7 +19,7 @@ title: Ön Eşleme
 
 ### Nasıl çalışır [#how-it-works]
 
-Bir L3 gelen bağlantısı (TUN, WireGuard veya Tailscale) bir bağlantı isteği aldığında bağlantı henüz kurulmamıştır:
+Bir L3 gelen bağlantısı (TUN, Tailcat veya uç noktalar) bir bağlantı isteği aldığında bağlantı henüz kurulmamıştır:
 TCP bağlantıları için bağlantı verisi yoktur; UDP bağlantıları için yalnızca ilk paket mevcuttur.
 Bu aşamada sing-box, yönlendirme kurallarını ön eşleme modunda çalıştırır.
 
@@ -45,8 +45,8 @@ L3’ten L4’e çeviri yapmadan bağlantıları doğrudan L3 düzeyinde belirti
 
 Desteklenen hedefler:
 
-- ICMP bağlantıları: Direct ve Bridge giden bağlantıları ile WireGuard / Tailscale uç noktaları.
-- TCP ve UDP bağlantıları: Bridge giden bağlantıları ile WireGuard / Tailscale uç noktaları.
+- ICMP bağlantıları: Direct ve Bridge giden bağlantıları ile uç noktalar.
+- TCP ve UDP bağlantıları: Bridge giden bağlantıları ile uç noktalar.
 
 Hiçbir kural eşleşmediğinde ve varsayılan giden bağlantı desteklenen bir hedef olduğunda da L3 iletimi uygulanır; giden bağlantı grupları için o anda seçili olan giden bağlantı kullanılır.
 

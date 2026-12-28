@@ -56,18 +56,21 @@ go build -tags "tag_a tag_b" ./cmd/sing-box
 | `with_quic` | ✅ | Bygg med QUIC-støtte, se [DNS-transportene QUIC og HTTP3](/configuration/dns/server/), [Naive-inbound](/configuration/inbound/naive/), [Hysteria-inbound](/configuration/inbound/hysteria/), [Hysteria-outbound](/configuration/outbound/hysteria/) og [V2Ray-transport#QUIC](/configuration/shared/v2ray-transport/#quic). |
 | `with_grpc` | ❌ | Bygg med støtte for standard-gRPC, se [V2Ray-transport#gRPC](/configuration/shared/v2ray-transport/#grpc). |
 | `with_dhcp` | ✅ | Bygg med DHCP-støtte, se [DNS-transporten DHCP](/configuration/dns/server/). |
-| `with_wireguard` | ✅ | Bygg med WireGuard-støtte, se [WireGuard-outbound](/configuration/outbound/wireguard/). |
+| `with_wireguard` | ✅ | Bygg med WireGuard-støtte, se [WireGuard-endepunkt](/configuration/endpoint/wireguard/). |
+| `with_openvpn` | ✅ | Bygg med OpenVPN-støtte, se [OpenVPN-klientendepunkt](/configuration/endpoint/openvpn-client/), [OpenVPN-serverendepunkt](/configuration/endpoint/openvpn-server/) og [OpenVPN-DNS-server](/configuration/dns/server/openvpn/). |
+| `with_openconnect` | ✅ | Bygg med OpenConnect-støtte, se [OpenConnect-endepunkt](/configuration/endpoint/openconnect/) og [OpenConnect-DNS-server](/configuration/dns/server/openconnect/).                                                |
 | `with_ikev2` | ✅ | Bygg med IKEv2-støtte, se [IKEv2-klientendepunkt](/configuration/endpoint/ikev2-client/), [IKEv2-serverendepunkt](/configuration/endpoint/ikev2-server/) og [IKEv2-DNS-server](/configuration/dns/server/ikev2/). |
 | `with_sstp`  | ✅ | Bygg med SSTP-støtte, se [SSTP-klientendepunkt](/configuration/endpoint/sstp-client/), [SSTP-serverendepunkt](/configuration/endpoint/sstp-server/) og [SSTP-DNS-server](/configuration/dns/server/sstp/). |
 | `with_utls` | ✅ | Bygg med [uTLS](https://github.com/refraction-networking/utls)-støtte for utgående TLS, se [TLS](/configuration/shared/tls/#utls). |
-| `with_acme` | ✅ | Bygg med støtte for ACME-utsteder av TLS-sertifikater, se [TLS](/configuration/shared/tls/). |
+| `with_acme` | ✅ | Bygg med støtte for ACME-utsteder av TLS-sertifikater, se [ACME-sertifikatleverandør](/configuration/shared/certificate-provider/acme/). |
 | `with_clash_api` | ✅ | Bygg med støtte for Clash API, se [Clash API](/configuration/experimental/clash-api/). |
 | `with_v2ray_api` | ❌ | Bygg med støtte for V2Ray API, se [V2Ray API](/configuration/experimental/v2ray-api/). |
 | `with_gvisor` | ❌ | Bygg med gVisor-støtte, kreves av de avviklede [Tun-stakkene](/configuration/inbound/tun/#stack) `gvisor` / `mixed`. |
-| `with_embedded_tor` (krever CGO) | ❌ | Bygg med støtte for innebygd Tor, se [Tor-outbound](/configuration/outbound/tor/). |
-| `with_tailscale` | ✅ | Bygg med Tailscale-støtte, se [Tailscale-endepunkt](/configuration/endpoint/tailscale/). |
+| `with_tailscale` | ✅ | Bygg med Tailscale-støtte, se [Tailscale-endepunkt](/configuration/endpoint/tailscale/), [Tailscale-DNS-server](/configuration/dns/server/tailscale/), [Tailscale-sertifikatleverandør](/configuration/shared/certificate-provider/tailscale/), [Tailcat-inbound](/configuration/inbound/tailcat/), [Tailcat-outbound](/configuration/outbound/tailcat/) og [DERP-tjeneste](/configuration/service/derp/). |
+| `with_netbird` | ✅ | Bygg med NetBird-støtte, se [NetBird-endepunkt](/configuration/endpoint/netbird/) og [NetBird-DNS-server](/configuration/dns/server/netbird/).                                                                    |
 | `with_naive_outbound` | ✅ | Bygg med støtte for NaiveProxy-outbound, se [NaiveProxy-outbound](/configuration/outbound/naive/). |
 | `with_cloudflared` | ✅ | Bygg med støtte for Cloudflare Tunnel-inbound, se [Cloudflared-inbound](/configuration/inbound/cloudflared/). |
+| `with_usbip` | ✅ | Bygg med USB/IP-støtte, se [USB/IP-server](/configuration/service/usbip-server/) og [USB/IP-klient](/configuration/service/usbip-client/).                                                                        |
 | `badlinkname` | ✅ | Aktiver `go:linkname`-tilgang til interne funksjoner i standardbiblioteket. |
 | `tfogo_checklinkname0` | ✅ | Angir at byggingen bruker linkerflagget `-checklinkname=0`. Kreves sammen med `badlinkname`. |
 

@@ -19,7 +19,7 @@ Esitäsmäys on sääntöjen täsmäystä, joka suoritetaan ennen yhteyden muodo
 
 ### Toimintaperiaate [#how-it-works]
 
-Kun L3-inbound (TUN, WireGuard tai Tailscale) vastaanottaa yhteyspyynnön, yhteyttä ei ole vielä muodostettu:
+Kun L3-inbound (TUN, Tailcat tai endpointit) vastaanottaa yhteyspyynnön, yhteyttä ei ole vielä muodostettu:
 TCP-yhteyksille ei ole saatavilla yhteystietoja, ja UDP-yhteyksille on saatavilla vain ensimmäinen paketti.
 Tässä vaiheessa sing-box suorittaa reitityssäännöt esitäsmäystilassa.
 
@@ -47,8 +47,8 @@ ilman L3–L4-muunnosta.
 
 Tuetut kohteet:
 
-- ICMP-yhteydet: Direct- ja Bridge-outboundit sekä WireGuard-/Tailscale-endpointit.
-- TCP- ja UDP-yhteydet: Bridge-outboundit sekä WireGuard-/Tailscale-endpointit.
+- ICMP-yhteydet: Direct- ja Bridge-outboundit sekä endpointit.
+- TCP- ja UDP-yhteydet: Bridge-outboundit sekä endpointit.
 
 L3-välitystä sovelletaan myös, kun mikään sääntö ei täsmää ja oletus-outbound on tuettu
 kohde; outbound-ryhmissä käytetään parhaillaan valittua outboundia.

@@ -19,7 +19,7 @@ title: התאמה מוקדמת (Pre-match)
 
 ### איך זה עובד [#how-it-works]
 
-כאשר Inbound בשכבה L3 ‏(TUN, WireGuard או Tailscale) מקבל בקשת חיבור, החיבור טרם הוקם:
+כאשר Inbound בשכבה L3 ‏(TUN, Tailcat או Endpoints) מקבל בקשת חיבור, החיבור טרם הוקם:
 עבור חיבורי TCP אין נתוני חיבור זמינים, בעוד שעבור חיבורי UDP זמינה רק המנה הראשונה.
 בשלב זה, sing-box מריץ את כללי הניתוב במצב התאמה מוקדמת.
 
@@ -47,8 +47,8 @@ title: התאמה מוקדמת (Pre-match)
 
 יעדים נתמכים:
 
-- חיבורי ICMP: ‏Outbounds מסוג Direct ו-Bridge, ו-Endpoints מסוג WireGuard / Tailscale.
-- חיבורי TCP ו-UDP: ‏Outbounds מסוג Bridge, ו-Endpoints מסוג WireGuard / Tailscale.
+- חיבורי ICMP: ‏Outbounds מסוג Direct ו-Bridge, ו-Endpoints.
+- חיבורי TCP ו-UDP: ‏Outbounds מסוג Bridge, ו-Endpoints.
 
 העברה ב-L3 חלה גם כאשר אף כלל אינו תואם ו-Outbound ברירת המחדל הוא יעד נתמך;
 עבור קבוצות Outbound, נעשה שימוש ב-Outbound הנבחר כרגע.

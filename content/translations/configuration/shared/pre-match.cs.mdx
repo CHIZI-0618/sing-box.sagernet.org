@@ -19,7 +19,7 @@ Předběžná shoda je vyhodnocování pravidel, které probíhá před navázá
 
 ### Jak to funguje [#how-it-works]
 
-Když příchozí spojení L3 (TUN, WireGuard nebo Tailscale) obdrží požadavek na spojení, spojení ještě není navázáno:
+Když příchozí spojení L3 (TUN, Tailcat nebo koncový bod) obdrží požadavek na spojení, spojení ještě není navázáno:
 u spojení TCP nejsou k dispozici žádná data spojení, u spojení UDP je k dispozici pouze první paket.
 V této fázi sing-box vyhodnocuje pravidla směrování v režimu předběžné shody.
 
@@ -47,8 +47,8 @@ bez převodu z L3 na L4.
 
 Podporované cíle:
 
-- Spojení ICMP: odchozí spojení Direct a Bridge a koncové body WireGuard / Tailscale.
-- Spojení TCP a UDP: odchozí spojení Bridge a koncové body WireGuard / Tailscale.
+- Spojení ICMP: odchozí spojení Direct a Bridge a koncové body.
+- Spojení TCP a UDP: odchozí spojení Bridge a koncové body.
 
 Přeposílání L3 se uplatní i tehdy, když žádné pravidlo neodpovídá a výchozí odchozí spojení je podporovaným
 cílem; u skupin odchozích spojení se použije aktuálně vybrané odchozí spojení.

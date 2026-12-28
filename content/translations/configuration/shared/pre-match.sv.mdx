@@ -19,7 +19,7 @@ Förmatchning är regelmatchning som körs innan anslutningen upprättas.
 
 ### Så fungerar det [#how-it-works]
 
-När en L3-inbound (TUN, WireGuard eller Tailscale) tar emot en anslutningsbegäran har anslutningen ännu inte upprättats:
+När en L3-inbound (TUN, Tailcat eller endpoints) tar emot en anslutningsbegäran har anslutningen ännu inte upprättats:
 för TCP-anslutningar finns inga anslutningsdata, medan endast det första paketet finns för UDP-anslutningar.
 I den här fasen kör sing-box routningsreglerna i förmatchningsläge.
 
@@ -47,8 +47,8 @@ utan översättning från L3 till L4.
 
 Mål som stöds:
 
-- ICMP-anslutningar: Direct- och Bridge-outbounds samt WireGuard-/Tailscale-endpoints.
-- TCP- och UDP-anslutningar: Bridge-outbounds samt WireGuard-/Tailscale-endpoints.
+- ICMP-anslutningar: Direct- och Bridge-outbounds samt endpoints.
+- TCP- och UDP-anslutningar: Bridge-outbounds samt endpoints.
 
 L3-vidarebefordran gäller även när ingen regel matchar och standard-outbound är ett mål
 som stöds; för outbound-grupper används den outbound som för närvarande är vald.

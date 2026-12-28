@@ -56,18 +56,21 @@ go build -tags "tag_a tag_b" ./cmd/sing-box
 | `with_quic` | ✅ | 建置 QUIC 支援，請參閱 [QUIC 與 HTTP3 DNS 傳輸](/configuration/dns/server/)、[Naive 入站](/configuration/inbound/naive/)、[Hysteria 入站](/configuration/inbound/hysteria/)、[Hysteria 出站](/configuration/outbound/hysteria/)與 [V2Ray 傳輸層#QUIC](/configuration/shared/v2ray-transport/#quic)。 |
 | `with_grpc` | ❌ | 建置標準 gRPC 支援，請參閱 [V2Ray 傳輸層#gRPC](/configuration/shared/v2ray-transport/#grpc)。 |
 | `with_dhcp` | ✅ | 建置 DHCP 支援，請參閱 [DHCP DNS 傳輸](/configuration/dns/server/)。 |
-| `with_wireguard` | ✅ | 建置 WireGuard 支援，請參閱 [WireGuard 出站](/configuration/outbound/wireguard/)。 |
+| `with_wireguard` | ✅ | 建置 WireGuard 支援，請參閱 [WireGuard 端點](/configuration/endpoint/wireguard/)。 |
+| `with_openvpn` | ✅ | 建置 OpenVPN 支援，請參閱 [OpenVPN 用戶端端點](/configuration/endpoint/openvpn-client/)、[OpenVPN 伺服器端點](/configuration/endpoint/openvpn-server/)與 [OpenVPN DNS 伺服器](/configuration/dns/server/openvpn/)。 |
+| `with_openconnect` | ✅ | 建置 OpenConnect 支援，請參閱 [OpenConnect 端點](/configuration/endpoint/openconnect/)與 [OpenConnect DNS 伺服器](/configuration/dns/server/openconnect/)。 |
 | `with_ikev2` | ✅ | 建置 IKEv2 支援，請參閱 [IKEv2 用戶端端點](/configuration/endpoint/ikev2-client/)、[IKEv2 伺服器端點](/configuration/endpoint/ikev2-server/)與 [IKEv2 DNS 伺服器](/configuration/dns/server/ikev2/)。 |
 | `with_sstp` | ✅ | 建置 SSTP 支援，請參閱 [SSTP 用戶端端點](/configuration/endpoint/sstp-client/)、[SSTP 伺服器端點](/configuration/endpoint/sstp-server/)與 [SSTP DNS 伺服器](/configuration/dns/server/sstp/)。 |
 | `with_utls` | ✅ | 為 TLS 出站建置 [uTLS](https://github.com/refraction-networking/utls) 支援，請參閱 [TLS](/configuration/shared/tls/#utls)。 |
-| `with_acme` | ✅ | 建置 ACME TLS 憑證簽發支援，請參閱 [TLS](/configuration/shared/tls/)。 |
+| `with_acme` | ✅ | 建置 ACME TLS 憑證簽發支援，請參閱 [ACME 憑證提供者](/configuration/shared/certificate-provider/acme/)。 |
 | `with_clash_api` | ✅ | 建置 Clash API 支援，請參閱 [Clash API](/configuration/experimental/clash-api/)。 |
 | `with_v2ray_api` | ❌ | 建置 V2Ray API 支援，請參閱 [V2Ray API](/configuration/experimental/v2ray-api/)。 |
 | `with_gvisor` | ❌ | 建置 gVisor 支援，已棄用的 `gvisor` / `mixed` [Tun 堆疊](/configuration/inbound/tun/#stack)需要此標記。 |
-| `with_embedded_tor`（需要 CGO） | ❌ | 建置內嵌 Tor 支援，請參閱 [Tor 出站](/configuration/outbound/tor/)。 |
-| `with_tailscale` | ✅ | 建置 Tailscale 支援，請參閱 [Tailscale 端點](/configuration/endpoint/tailscale/)。 |
+| `with_tailscale` | ✅ | 建置 Tailscale 支援，請參閱 [Tailscale 端點](/configuration/endpoint/tailscale/)、[Tailscale DNS 伺服器](/configuration/dns/server/tailscale/)、[Tailscale 憑證提供者](/configuration/shared/certificate-provider/tailscale/)、[Tailcat 入站](/configuration/inbound/tailcat/)、[Tailcat 出站](/configuration/outbound/tailcat/)與 [DERP 服務](/configuration/service/derp/)。 |
+| `with_netbird` | ✅ | 建置 NetBird 支援，請參閱 [NetBird 端點](/configuration/endpoint/netbird/)與 [NetBird DNS 伺服器](/configuration/dns/server/netbird/)。 |
 | `with_naive_outbound` | ✅ | 建置 NaiveProxy 出站支援，請參閱 [NaiveProxy 出站](/configuration/outbound/naive/)。 |
 | `with_cloudflared` | ✅ | 建置 Cloudflare Tunnel 入站支援，請參閱 [Cloudflared 入站](/configuration/inbound/cloudflared/)。 |
+| `with_usbip` | ✅ | 建置 USB/IP 支援，請參閱 [USB/IP 伺服器](/configuration/service/usbip-server/)與 [USB/IP 用戶端](/configuration/service/usbip-client/)。 |
 | `badlinkname` | ✅ | 啟用 `go:linkname` 以存取標準程式庫的內部函式。 |
 | `tfogo_checklinkname0` | ✅ | 表示建置使用 `-checklinkname=0` 連結器旗標，必須與 `badlinkname` 一起使用。 |
 

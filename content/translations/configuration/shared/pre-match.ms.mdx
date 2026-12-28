@@ -19,7 +19,7 @@ Pra-padanan ialah pemadanan peraturan yang berjalan sebelum sambungan terjalin.
 
 ### Cara ia berfungsi [#how-it-works]
 
-Apabila inbound L3 (TUN, WireGuard atau Tailscale) menerima permintaan sambungan, sambungan belum lagi terjalin:
+Apabila inbound L3 (TUN, Tailcat atau titik akhir) menerima permintaan sambungan, sambungan belum lagi terjalin:
 untuk sambungan TCP tiada data sambungan tersedia, manakala untuk sambungan UDP hanya paket pertama tersedia.
 Dalam fasa ini, sing-box menjalankan peraturan penghalaan dalam mod pra-padanan.
 
@@ -47,8 +47,8 @@ tanpa melalui terjemahan L3 kepada L4.
 
 Sasaran yang disokong:
 
-- Sambungan ICMP: Outbound Direct dan Bridge serta titik akhir WireGuard / Tailscale.
-- Sambungan TCP dan UDP: Outbound Bridge serta titik akhir WireGuard / Tailscale.
+- Sambungan ICMP: Outbound Direct dan Bridge serta titik akhir.
+- Sambungan TCP dan UDP: Outbound Bridge serta titik akhir.
 
 Pemajuan L3 juga terpakai apabila tiada peraturan yang sepadan dan outbound lalai ialah sasaran
 yang disokong; bagi kumpulan outbound, outbound yang sedang dipilih akan digunakan.

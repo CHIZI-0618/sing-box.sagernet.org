@@ -1,0 +1,156 @@
+---
+title: NetBird
+---
+
+<Callout type="info" title="Sejak sing-box 1.15.0" />
+
+### Struktur [#structure]
+
+```json
+{
+  "type": "netbird",
+  "tag": "nb-ep",
+
+  "state_directory": "",
+  "management_url": "",
+  "setup_key": "",
+  "hostname": "",
+  "extra_dns_labels": [],
+  "pre_shared_key": "",
+  "post_quantum": "",
+  "exit_node": "",
+  "relay_dialer": {},
+  "wireguard_dialer": {},
+  "listen_port": 0,
+  "system": false,
+  "name": "",
+  "mtu": 1280,
+  "on_demand": false,
+
+  ... // UDP NAT Fields
+  ... // Dial Fields
+}
+```
+
+### Field [#fields]
+
+#### state_directory
+
+Direktori tempat menyimpan status NetBird.
+
+`netbird` digunakan secara default.
+
+#### management_url
+
+URL server manajemen.
+
+`https://api.netbird.io:443` digunakan secara default.
+
+#### setup_key
+
+Kunci penyiapan (setup key) untuk mendaftarkan peer.
+
+#### hostname
+
+Nama host peer.
+
+Nama host sistem digunakan secara default, atau nama perangkat di iOS, tvOS, dan Android.
+
+#### extra_dns_labels
+
+Label DNS tambahan untuk peer.
+
+Memerlukan kunci penyiapan yang mengizinkan label DNS tambahan.
+
+#### pre_shared_key
+
+Kunci pra-berbagi WireGuard.
+
+#### post_quantum
+
+Menggunakan ML-KEM untuk pertukaran kunci WireGuard.
+
+| Nilai       | Perilaku |
+|-------------|----------|
+| `preferred` | Mengutamakan pertukaran kunci hibrida dan mengizinkan pertukaran kunci klasik. |
+| `required`  | Mewajibkan pertukaran kunci hibrida. |
+
+Dinonaktifkan secara default.
+
+#### exit_node
+
+ID jaringan exit node, atau nama, alamat IP, atau kunci publik peer yang akan digunakan.
+
+Exit node yang diterapkan secara otomatis oleh server manajemen digunakan secara default.
+
+#### relay_dialer
+
+[Field Dial](/configuration/shared/dial/) yang digunakan untuk terhubung ke server relay.
+
+#### wireguard_dialer
+
+[Field Dial](/configuration/shared/dial/) yang digunakan untuk koneksi langsung ke peer lain.
+
+#### listen_port
+
+Port UDP yang didengarkan.
+
+Port dipilih secara otomatis secara default.
+
+Bertentangan dengan `wireguard_dialer.detour`.
+
+#### system
+
+Menggunakan antarmuka sistem.
+
+Memerlukan hak akses dan tidak boleh bertentangan dengan antarmuka sistem yang ada.
+
+#### name
+
+Nama antarmuka kustom untuk antarmuka sistem.
+
+Nama antarmuka `netbird` yang dibuat otomatis digunakan secara default.
+
+#### mtu
+
+MTU terowongan.
+
+`1280` akan digunakan secara default.
+
+#### on_demand
+
+Mengizinkan endpoint diputus koneksinya saat diperlukan.
+
+### Field UDP NAT [#udp-nat-fields]
+
+Lihat [Field UDP NAT](/configuration/shared/udp-nat/) untuk detailnya.
+
+### Field Dial [#dial-fields]
+
+<Callout type="info">
+
+Field Dial pada endpoint NetBird hanya mengendalikan cara koneksi ke bidang kontrol (control plane).
+
+</Callout>
+
+Lihat [Field Dial](/configuration/shared/dial/) untuk detailnya.
+
+### Opsi Tag [#tag-options]
+
+Lihat [Opsi Tag](/configuration/shared/tag-options/) untuk penggunaannya.
+
+```json
+{
+  "exit_node": ""
+}
+```
+
+#### exit_node
+
+**Wajib**
+
+ID jaringan exit node, atau nama, alamat IP, atau kunci publik peer yang akan digunakan.
+
+### Autentikasi interaktif [#interactive-authentication]
+
+Gunakan `Alat` > `Endpoint` di dasbor sing-box atau klien grafis sing-box mana pun untuk mengautentikasi dan mengelola endpoint.

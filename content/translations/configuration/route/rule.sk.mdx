@@ -279,7 +279,7 @@ Detegovaný typ klienta, podrobnosti pozrite v [Detekcii protokolu](/configurati
 
 Môžete porovnávať požiadavky ICMP echo (ping) pomocou novej siete `icmp`.
 
-Takáto prevádzka pochádza z prichádzajúcich spojení `TUN`, `WireGuard` a `Tailscale` a možno ju smerovať do odchádzajúcich spojení `Direct`, `WireGuard` a `Tailscale`.
+Takáto prevádzka pochádza z prichádzajúcich spojení `TUN`, `Tailcat` a `Cloudflared` a z koncových bodov a možno ju smerovať do odchádzajúcich spojení `Direct` a `Bridge` a do koncových bodov.
 
 </Callout>
 
@@ -523,6 +523,7 @@ Porovnáva preferované trasy zadaných odchádzajúcich spojení.
 | Typ | Zhoda |
 |---|---|
 | `tailscale` | Porovnáva domény MagicDNS a povolené IP adresy protistrán |
+| `netbird`   | Porovnáva domény DNS, partnerov a trasy NetBird           |
 | `wireguard` | Porovnáva povolené IP adresy protistrán |
 | `openvpn-client` | Porovnáva trasy tunela, domény split DNS a vyhľadávacie domény |
 | `openconnect` | Porovnáva trasy tunela, domény split DNS a vyhľadávacie domény |
@@ -546,6 +547,7 @@ Porovnáva adresy serverov zadaných serverov DNS.
 | `dhcp` | Porovnáva servery DNS z DHCP |
 | `resolved` | Porovnáva servery DNS z liniek systemd-resolved |
 | `tailscale` | Porovnáva prekladače DNS siete tailnet |
+| `netbird`   | Porovnáva menné servery siete NetBird  |
 | `openvpn` | Porovnáva servery DNS poskytnuté serverom VPN |
 | `openconnect` | Porovnáva servery DNS poskytnuté serverom VPN |
 | `ikev2` | Porovnáva servery DNS poskytnuté serverom VPN |
@@ -563,6 +565,7 @@ Porovnáva vyhľadávacie domény zadaných serverov DNS.
 | `dhcp` | Porovnáva vyhľadávacie domény z DHCP |
 | `resolved` | Porovnáva vyhľadávacie domény z liniek systemd-resolved |
 | `tailscale` | Porovnáva vyhľadávacie domény siete tailnet |
+| `netbird`   | Porovnáva vyhľadávacie domény siete NetBird |
 | `openvpn` | Porovnáva vyhľadávacie domény poskytnuté serverom VPN |
 | `openconnect` | Porovnáva vyhľadávacie domény poskytnuté serverom VPN |
 | `ikev2` | Porovnáva domény split DNS poskytnuté serverom VPN |

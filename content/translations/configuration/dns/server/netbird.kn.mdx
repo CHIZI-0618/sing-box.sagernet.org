@@ -1,0 +1,68 @@
+---
+title: NetBird
+---
+
+<Callout type="info" title="sing-box 1.15.0 ರಿಂದ" />
+
+### ರಚನೆ [#structure]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "netbird",
+        "tag": "",
+
+        "endpoint": "nb-ep",
+        "accept_default_resolvers": false,
+        "accept_search_domain": false
+      }
+    ]
+  }
+}
+```
+
+### ಕ್ಷೇತ್ರಗಳು [#fields]
+
+#### endpoint
+
+**ಅಗತ್ಯವಿದೆ**
+
+[NetBird ಎಂಡ್‌ಪಾಯಿಂಟ್](/configuration/endpoint/netbird/) ನ ಟ್ಯಾಗ್.
+
+#### accept_default_resolvers
+
+ಇತರ ಪ್ರಶ್ನೆಗಳಿಗೆ ಹೊಂದಾಣಿಕೆ ಡೊಮೇನ್‌ಗಳಿಲ್ಲದ ನೇಮ್‌ಸರ್ವರ್‌ಗಳನ್ನು ಬಳಸಿ.
+
+#### accept_search_domain
+
+ಏಕ-ಲೇಬಲ್ ಹೆಸರನ್ನು ರೆಸಾಲ್ವ್ ಮಾಡುವಾಗ ಪ್ರತಿಯೊಂದು ಹುಡುಕಾಟ ಡೊಮೇನ್ ಅನ್ನು ಕ್ರಮವಾಗಿ ಪ್ರಯತ್ನಿಸಿ.
+
+### ಉದಾಹರಣೆ [#example]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "local",
+        "tag": "local"
+      },
+      {
+        "type": "netbird",
+        "tag": "nb",
+        "endpoint": "nb-ep"
+      }
+    ],
+    "rules": [
+      {
+        "preferred_by": "nb",
+        "action": "route",
+        "server": "nb"
+      }
+    ],
+    "final": "local"
+  }
+}
+```

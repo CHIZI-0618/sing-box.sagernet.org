@@ -279,7 +279,7 @@ Gesnifft clienttype, zie [Protocolsniffing](/configuration/route/sniff/) voor de
 
 Je kunt ICMP-echoverzoeken (ping) matchen via het nieuwe netwerk `icmp`.
 
-Dergelijk verkeer is afkomstig van `TUN`-, `WireGuard`- en `Tailscale`-inbounds en kan worden gerouteerd naar `Direct`-, `WireGuard`- en `Tailscale`-outbounds.
+Dergelijk verkeer is afkomstig van `TUN`-, `Tailcat`- en `Cloudflared`-inbounds en endpoints, en kan worden gerouteerd naar `Direct`- en `Bridge`-outbounds en endpoints.
 
 </Callout>
 
@@ -523,6 +523,7 @@ Komt overeen met de voorkeursroutes van opgegeven outbounds.
 | Type           | Overeenkomst                                                                                              |
 |----------------|-----------------------------------------------------------------------------------------------------------|
 | `tailscale`    | Komt overeen met MagicDNS-domeinen en toegestane IP’s van peers                                           |
+| `netbird`      | Komt overeen met NetBird-DNS-domeinen, peers en routes                                                    |
 | `wireguard`    | Komt overeen met toegestane IP’s van peers                                                                |
 | `openvpn-client` | Komt overeen met tunnelroutes, split-DNS-domeinen en zoekdomeinen |
 | `openconnect` | Komt overeen met tunnelroutes, split-DNS-domeinen en zoekdomeinen |
@@ -546,6 +547,7 @@ Komt overeen met de serveradressen van opgegeven DNS-servers.
 | `dhcp`        | Komt overeen met DNS-servers uit DHCP                        |
 | `resolved`    | Komt overeen met DNS-servers uit systemd-resolved-koppelingen |
 | `tailscale`   | Komt overeen met DNS-resolvers van het tailnet               |
+| `netbird`     | Komt overeen met nameservers van het NetBird-netwerk         |
 | `openvpn`     | Komt overeen met DNS-servers die door de VPN-server zijn gepusht |
 | `openconnect` | Komt overeen met DNS-servers die door de VPN-server zijn gepusht |
 | `ikev2`       | Komt overeen met DNS-servers die door de VPN-server zijn gepusht |
@@ -563,6 +565,7 @@ Komt overeen met de zoekdomeinen van opgegeven DNS-servers.
 | `dhcp`        | Komt overeen met zoekdomeinen uit DHCP                          |
 | `resolved`    | Komt overeen met zoekdomeinen uit systemd-resolved-koppelingen  |
 | `tailscale`   | Komt overeen met zoekdomeinen van het tailnet                   |
+| `netbird`     | Komt overeen met zoekdomeinen van het NetBird-netwerk           |
 | `openvpn`     | Komt overeen met zoekdomeinen die door de VPN-server zijn gepusht |
 | `openconnect` | Komt overeen met zoekdomeinen die door de VPN-server zijn gepusht |
 | `ikev2`       | Komt overeen met split-DNS-domeinen die door de VPN-server zijn gepusht |

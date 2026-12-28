@@ -1,0 +1,68 @@
+---
+title: NetBird
+---
+
+<Callout type="info" title="自 sing-box 1.15.0 起" />
+
+### 結構
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "netbird",
+        "tag": "",
+
+        "endpoint": "nb-ep",
+        "accept_default_resolvers": false,
+        "accept_search_domain": false
+      }
+    ]
+  }
+}
+```
+
+### 欄位
+
+#### endpoint
+
+**必填**
+
+[NetBird 端點](/configuration/endpoint/netbird/)的標籤。
+
+#### accept_default_resolvers
+
+將未設定比對網域的名稱伺服器用於其他查詢。
+
+#### accept_search_domain
+
+解析單標籤名稱時，依序嘗試每個搜尋網域。
+
+### 範例
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "local",
+        "tag": "local"
+      },
+      {
+        "type": "netbird",
+        "tag": "nb",
+        "endpoint": "nb-ep"
+      }
+    ],
+    "rules": [
+      {
+        "preferred_by": "nb",
+        "action": "route",
+        "server": "nb"
+      }
+    ],
+    "final": "local"
+  }
+}
+```

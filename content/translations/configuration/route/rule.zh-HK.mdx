@@ -279,7 +279,7 @@ title: 路由規則
 
 你可以經新的 `icmp` 網絡匹配 ICMP echo（ping）請求。
 
-此類流量來自 `TUN`、`WireGuard` 與 `Tailscale` 入站，並可路由至 `Direct`、`WireGuard` 與 `Tailscale` 出站。
+此類流量來自 `TUN`、`Tailcat` 與 `Cloudflared` 入站以及端點，並可路由至 `Direct` 與 `Bridge` 出站以及端點。
 
 </Callout>
 
@@ -522,6 +522,7 @@ GeoIP 已棄用，並將在 sing-box 1.12.0 中移除，請參閱[遷移指南](
 | 類型          | 匹配                                                 |
 |-------------|----------------------------------------------------|
 | `tailscale` | 匹配 MagicDNS 域名與對等端的允許 IP                          |
+| `netbird`   | 匹配 NetBird DNS 域名、對等端與路由                          |
 | `wireguard` | 匹配對等端的允許 IP                                        |
 | `openvpn-client` | 匹配隧道路由、分割 DNS 域名與搜尋域名 |
 | `openconnect` | 匹配隧道路由、分割 DNS 域名與搜尋域名 |
@@ -545,6 +546,7 @@ GeoIP 已棄用，並將在 sing-box 1.12.0 中移除，請參閱[遷移指南](
 | `dhcp`        | 匹配來自 DHCP 的 DNS 伺服器                           |
 | `resolved`    | 匹配來自 systemd-resolved 連結的 DNS 伺服器             |
 | `tailscale`   | 匹配 tailnet 的 DNS 解析器                          |
+| `netbird`     | 匹配 NetBird 網絡的名稱伺服器                           |
 | `openvpn`     | 匹配 VPN 伺服器推送的 DNS 伺服器                         |
 | `openconnect` | 匹配 VPN 伺服器推送的 DNS 伺服器                         |
 | `ikev2`       | 匹配 VPN 伺服器推送的 DNS 伺服器                         |
@@ -562,6 +564,7 @@ GeoIP 已棄用，並將在 sing-box 1.12.0 中移除，請參閱[遷移指南](
 | `dhcp`        | 匹配來自 DHCP 的搜尋域名                                  |
 | `resolved`    | 匹配來自 systemd-resolved 連結的搜尋域名                    |
 | `tailscale`   | 匹配 tailnet 的搜尋域名                                 |
+| `netbird`     | 匹配 NetBird 網絡的搜尋域名                               |
 | `openvpn`     | 匹配 VPN 伺服器推送的搜尋域名                                |
 | `openconnect` | 匹配 VPN 伺服器推送的搜尋域名                                |
 | `ikev2`       | 匹配 VPN 伺服器推送的分割 DNS 域名                           |

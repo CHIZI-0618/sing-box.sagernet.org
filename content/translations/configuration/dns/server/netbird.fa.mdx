@@ -1,0 +1,68 @@
+---
+title: NetBird
+---
+
+<Callout type="info" title="از sing-box 1.15.0" />
+
+### ساختار [#structure]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "netbird",
+        "tag": "",
+
+        "endpoint": "nb-ep",
+        "accept_default_resolvers": false,
+        "accept_search_domain": false
+      }
+    ]
+  }
+}
+```
+
+### فیلدها [#fields]
+
+#### endpoint
+
+**الزامی**
+
+tag مربوط به [Endpoint از نوع NetBird](/configuration/endpoint/netbird/).
+
+#### accept_default_resolvers
+
+استفاده از سرورهای نام بدون دامنهٔ تطبیق برای پرس‌وجوهای دیگر.
+
+#### accept_search_domain
+
+امتحان کردن هر دامنهٔ جست‌وجو به‌ترتیب هنگام تفکیک نامی تک‌برچسبی.
+
+### نمونه [#example]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "local",
+        "tag": "local"
+      },
+      {
+        "type": "netbird",
+        "tag": "nb",
+        "endpoint": "nb-ep"
+      }
+    ],
+    "rules": [
+      {
+        "preferred_by": "nb",
+        "action": "route",
+        "server": "nb"
+      }
+    ],
+    "final": "local"
+  }
+}
+```

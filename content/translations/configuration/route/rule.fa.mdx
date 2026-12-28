@@ -279,7 +279,7 @@ tagهای [ورودی](/configuration/inbound/).
 
 می‌توانید درخواست‌های ICMP echo (ping) را از طریق شبکهٔ جدید `icmp` تطبیق دهید.
 
-چنین ترافیکی از ورودی‌های `TUN`، `WireGuard` و `Tailscale` سرچشمه می‌گیرد و می‌تواند به خروجی‌های `Direct`، `WireGuard` و `Tailscale` هدایت شود.
+چنین ترافیکی از ورودی‌های `TUN`، `Tailcat` و `Cloudflared` و از endpointها سرچشمه می‌گیرد و می‌تواند به خروجی‌های `Direct` و `Bridge` و به endpointها هدایت شود.
 
 </Callout>
 
@@ -523,6 +523,7 @@ GeoIP منسوخ شده است و در sing-box 1.12.0 حذف خواهد شد؛ 
 | نوع         | تطبیق                                              |
 |-------------|----------------------------------------------------|
 | `tailscale` | تطبیق دامنه‌های MagicDNS و IPهای مجاز peerها      |
+| `netbird`   | تطبیق دامنه‌های DNS، peerها و مسیرهای NetBird     |
 | `wireguard` | تطبیق IPهای مجاز peerها |
 | `openvpn-client` | تطبیق مسیرهای تونل، دامنه‌های split DNS و دامنه‌های جست‌وجو |
 | `openconnect` | تطبیق مسیرهای تونل، دامنه‌های split DNS و دامنه‌های جست‌وجو |
@@ -546,6 +547,7 @@ GeoIP منسوخ شده است و در sing-box 1.12.0 حذف خواهد شد؛ 
 | `dhcp`        | تطبیق سرورهای DNS دریافتی از DHCP |
 | `resolved`    | تطبیق سرورهای DNS از پیوندهای systemd-resolved |
 | `tailscale`   | تطبیق resolverهای DNS در tailnet |
+| `netbird`     | تطبیق سرورهای نام شبکهٔ NetBird  |
 | `openvpn`     | تطبیق سرورهای DNS ارسال‌شده توسط سرور VPN |
 | `openconnect` | تطبیق سرورهای DNS ارسال‌شده توسط سرور VPN |
 | `ikev2`       | تطبیق سرورهای DNS ارسال‌شده توسط سرور VPN |
@@ -563,6 +565,7 @@ GeoIP منسوخ شده است و در sing-box 1.12.0 حذف خواهد شد؛ 
 | `dhcp`        | تطبیق دامنه‌های جست‌وجوی دریافتی از DHCP |
 | `resolved`    | تطبیق دامنه‌های جست‌وجو از پیوندهای systemd-resolved |
 | `tailscale`   | تطبیق دامنه‌های جست‌وجوی tailnet |
+| `netbird`     | تطبیق دامنه‌های جست‌وجوی شبکهٔ NetBird |
 | `openvpn`     | تطبیق دامنه‌های جست‌وجوی ارسال‌شده توسط سرور VPN |
 | `openconnect` | تطبیق دامنه‌های جست‌وجوی ارسال‌شده توسط سرور VPN |
 | `ikev2`       | تطبیق دامنه‌های split DNS ارسال‌شده توسط سرور VPN |

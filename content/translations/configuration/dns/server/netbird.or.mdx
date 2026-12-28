@@ -1,0 +1,68 @@
+---
+title: NetBird
+---
+
+<Callout type="info" title="sing-box 1.15.0 ଠାରୁ" />
+
+### ଗଠନ [#structure]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "netbird",
+        "tag": "",
+
+        "endpoint": "nb-ep",
+        "accept_default_resolvers": false,
+        "accept_search_domain": false
+      }
+    ]
+  }
+}
+```
+
+### ଫିଲ୍ଡଗୁଡ଼ିକ [#fields]
+
+#### endpoint
+
+**ଆବଶ୍ୟକ**
+
+[NetBird ଏଣ୍ଡପଏଣ୍ଟ](/configuration/endpoint/netbird/) ର ଟ୍ୟାଗ୍।
+
+#### accept_default_resolvers
+
+ଅନ୍ୟ କ୍ୱେରୀ ପାଇଁ ମ୍ୟାଚ୍ ଡୋମେନ୍ ନଥିବା ନେମସର୍ଭରଗୁଡ଼ିକୁ ବ୍ୟବହାର କରନ୍ତୁ।
+
+#### accept_search_domain
+
+ଏକକ-ଲେବଲ୍ ନାମ ସମାଧାନ କରିବା ସମୟରେ ପ୍ରତ୍ୟେକ ସନ୍ଧାନ ଡୋମେନ୍‌କୁ କ୍ରମାନୁସାରେ ଚେଷ୍ଟା କରନ୍ତୁ।
+
+### ଉଦାହରଣ [#example]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "local",
+        "tag": "local"
+      },
+      {
+        "type": "netbird",
+        "tag": "nb",
+        "endpoint": "nb-ep"
+      }
+    ],
+    "rules": [
+      {
+        "preferred_by": "nb",
+        "action": "route",
+        "server": "nb"
+      }
+    ],
+    "final": "local"
+  }
+}
+```

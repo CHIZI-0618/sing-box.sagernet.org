@@ -279,7 +279,7 @@ Avlyssnad klienttyp, se [Protokollavlyssning](/configuration/route/sniff/) för 
 
 Du kan matcha ICMP-ekobegäranden (ping) via den nya nätverkstypen `icmp`.
 
-Sådan trafik kommer från `TUN`-, `WireGuard`- och `Tailscale`-inbounds och kan routas till `Direct`-, `WireGuard`- och `Tailscale`-outbounds.
+Sådan trafik kommer från `TUN`-, `Tailcat`- och `Cloudflared`-inbounds samt endpoints och kan routas till `Direct`- och `Bridge`-outbounds samt endpoints.
 
 </Callout>
 
@@ -523,6 +523,7 @@ Matcha föredragna rutter för angivna outbounds.
 | Typ | Matchning |
 |-------------|----------------------------------------------------|
 | `tailscale` | Matcha MagicDNS-domäner och peers tillåtna IP-adresser |
+| `netbird`   | Matcha NetBird-DNS-domäner, peers och rutter           |
 | `wireguard` | Matcha peers tillåtna IP-adresser |
 | `openvpn-client` | Matcha tunnelrutter, split DNS-domäner och sökdomäner |
 | `openconnect` | Matcha tunnelrutter, split DNS-domäner och sökdomäner |
@@ -546,6 +547,7 @@ Matcha de angivna DNS-servrarnas serveradresser.
 | `dhcp` | Matchar DNS-servrar från DHCP |
 | `resolved` | Matchar DNS-servrar från systemd-resolved-länkar |
 | `tailscale` | Matchar tailnetets DNS-resolvrar |
+| `netbird`   | Matchar NetBird-nätverkets namnservrar |
 | `openvpn` | Matchar DNS-servrar som VPN-servern skickar ut |
 | `openconnect` | Matchar DNS-servrar som VPN-servern skickar ut |
 | `ikev2` | Matchar DNS-servrar som VPN-servern skickar ut |
@@ -563,6 +565,7 @@ Matcha de angivna DNS-servrarnas sökdomäner.
 | `dhcp` | Matchar sökdomäner från DHCP |
 | `resolved` | Matchar sökdomäner från systemd-resolved-länkar |
 | `tailscale` | Matchar tailnetets sökdomäner |
+| `netbird`   | Matchar NetBird-nätverkets sökdomäner |
 | `openvpn` | Matchar sökdomäner som VPN-servern skickar ut |
 | `openconnect` | Matchar sökdomäner som VPN-servern skickar ut |
 | `ikev2` | Matchar split DNS-domäner som VPN-servern skickar ut |

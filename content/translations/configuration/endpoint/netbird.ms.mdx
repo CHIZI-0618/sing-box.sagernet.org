@@ -1,0 +1,156 @@
+---
+title: NetBird
+---
+
+<Callout type="info" title="Sejak sing-box 1.15.0" />
+
+### Struktur [#structure]
+
+```json
+{
+  "type": "netbird",
+  "tag": "nb-ep",
+
+  "state_directory": "",
+  "management_url": "",
+  "setup_key": "",
+  "hostname": "",
+  "extra_dns_labels": [],
+  "pre_shared_key": "",
+  "post_quantum": "",
+  "exit_node": "",
+  "relay_dialer": {},
+  "wireguard_dialer": {},
+  "listen_port": 0,
+  "system": false,
+  "name": "",
+  "mtu": 1280,
+  "on_demand": false,
+
+  ... // UDP NAT Fields
+  ... // Dial Fields
+}
+```
+
+### Medan [#fields]
+
+#### state_directory
+
+Direktori tempat keadaan NetBird disimpan.
+
+`netbird` digunakan secara lalai.
+
+#### management_url
+
+URL pelayan pengurusan.
+
+`https://api.netbird.io:443` digunakan secara lalai.
+
+#### setup_key
+
+Kunci persediaan (setup key) untuk mendaftarkan rakan.
+
+#### hostname
+
+Nama hos rakan.
+
+Nama hos sistem digunakan secara lalai, atau nama peranti pada iOS, tvOS dan Android.
+
+#### extra_dns_labels
+
+Label DNS tambahan bagi rakan.
+
+Memerlukan kunci persediaan yang membenarkan label DNS tambahan.
+
+#### pre_shared_key
+
+Kunci pradikongsi WireGuard.
+
+#### post_quantum
+
+Gunakan ML-KEM untuk pertukaran kunci WireGuard.
+
+| Nilai       | Tingkah laku |
+|-------------|--------------|
+| `preferred` | Utamakan pertukaran kunci hibrid dan benarkan pertukaran kunci klasik. |
+| `required`  | Wajibkan pertukaran kunci hibrid. |
+
+Dinyahaktifkan secara lalai.
+
+#### exit_node
+
+ID rangkaian nod keluar, atau nama, alamat IP atau kunci awam rakan untuk digunakan.
+
+Nod keluar yang digunakan secara automatik oleh pelayan pengurusan ialah pilihan lalai.
+
+#### relay_dialer
+
+[Medan Dail](/configuration/shared/dial/) yang digunakan untuk menyambung ke pelayan geganti.
+
+#### wireguard_dialer
+
+[Medan Dail](/configuration/shared/dial/) yang digunakan untuk sambungan terus ke rakan lain.
+
+#### listen_port
+
+Port UDP untuk didengar.
+
+Port dipilih secara automatik secara lalai.
+
+Bercanggah dengan `wireguard_dialer.detour`.
+
+#### system
+
+Gunakan antara muka sistem.
+
+Memerlukan keistimewaan dan tidak boleh bercanggah dengan antara muka sistem sedia ada.
+
+#### name
+
+Nama antara muka tersuai untuk antara muka sistem.
+
+Nama antara muka `netbird` yang dijana secara automatik digunakan secara lalai.
+
+#### mtu
+
+MTU terowong.
+
+`1280` akan digunakan secara lalai.
+
+#### on_demand
+
+Benarkan titik akhir diputuskan sambungannya apabila perlu.
+
+### Medan UDP NAT [#udp-nat-fields]
+
+Lihat [Medan UDP NAT](/configuration/shared/udp-nat/) untuk butiran.
+
+### Medan Dail [#dial-fields]
+
+<Callout type="info">
+
+Medan Dail dalam titik akhir NetBird hanya mengawal cara ia menyambung ke satah kawalan.
+
+</Callout>
+
+Lihat [Medan Dail](/configuration/shared/dial/) untuk butiran.
+
+### Pilihan Tag [#tag-options]
+
+Lihat [Pilihan Tag](/configuration/shared/tag-options/) untuk penggunaan.
+
+```json
+{
+  "exit_node": ""
+}
+```
+
+#### exit_node
+
+**Wajib**
+
+ID rangkaian nod keluar, atau nama, alamat IP atau kunci awam rakan untuk digunakan.
+
+### Pengesahan interaktif [#interactive-authentication]
+
+Gunakan `Alatan` > `Titik Akhir` dalam papan pemuka sing-box atau mana-mana klien grafik sing-box untuk mengesahkan dan mengurus titik akhir.

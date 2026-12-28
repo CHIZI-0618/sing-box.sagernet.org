@@ -279,7 +279,7 @@ Avlyttet klienttype, se [Protokollavlytting](/configuration/route/sniff/) for de
 
 Du kan matche ICMP-ekkoforespørsler (ping) via det nye nettverket `icmp`.
 
-Slik trafikk kommer fra `TUN`-, `WireGuard`- og `Tailscale`-inbounds og kan rutes til `Direct`-, `WireGuard`- og `Tailscale`-outbounds.
+Slik trafikk kommer fra `TUN`-, `Tailcat`- og `Cloudflared`-inbounds samt endepunkter og kan rutes til `Direct`- og `Bridge`-outbounds samt endepunkter.
 
 </Callout>
 
@@ -523,6 +523,7 @@ Match foretrukne ruter for de angitte outbound-ene.
 | Type | Match |
 |-------------|----------------------------------------------------|
 | `tailscale` | Match MagicDNS-domener og peers’ tillatte IP-adresser |
+| `netbird`   | Match NetBird-DNS-domener, peers og ruter             |
 | `wireguard` | Match peers’ tillatte IP-adresser |
 | `openvpn-client` | Match tunnelruter, split DNS-domener og søkedomener |
 | `openconnect` | Match tunnelruter, split DNS-domener og søkedomener |
@@ -546,6 +547,7 @@ Samsvar med serveradressene til de angitte DNS-serverne.
 | `dhcp` | Samsvarer med DNS-servere fra DHCP |
 | `resolved` | Samsvarer med DNS-servere fra systemd-resolved-lenker |
 | `tailscale` | Samsvarer med DNS-resolverne i tailnettet |
+| `netbird`   | Samsvarer med navneserverne i NetBird-nettverket |
 | `openvpn` | Samsvarer med DNS-servere som VPN-serveren sender ut |
 | `openconnect` | Samsvarer med DNS-servere som VPN-serveren sender ut |
 | `ikev2` | Samsvarer med DNS-servere som VPN-serveren sender ut |
@@ -563,6 +565,7 @@ Samsvar med søkedomenene til de angitte DNS-serverne.
 | `dhcp` | Samsvarer med søkedomener fra DHCP |
 | `resolved` | Samsvarer med søkedomener fra systemd-resolved-lenker |
 | `tailscale` | Samsvarer med søkedomenene i tailnettet |
+| `netbird`   | Samsvarer med søkedomenene i NetBird-nettverket |
 | `openvpn` | Samsvarer med søkedomener som VPN-serveren sender ut |
 | `openconnect` | Samsvarer med søkedomener som VPN-serveren sender ut |
 | `ikev2` | Samsvarer med split DNS-domener som VPN-serveren sender ut |

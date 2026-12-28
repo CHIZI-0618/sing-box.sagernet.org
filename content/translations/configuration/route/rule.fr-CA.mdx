@@ -279,7 +279,7 @@ Type de client détecté; voir [Détection de protocole](/configuration/route/sn
 
 Vous pouvez faire correspondre les requêtes ICMP echo (ping) grâce au nouveau réseau `icmp`.
 
-Ce trafic provient des entrants `TUN`, `WireGuard` et `Tailscale` et peut être acheminé vers les sortants `Direct`, `WireGuard` et `Tailscale`.
+Ce trafic provient des entrants `TUN`, `Tailcat` et `Cloudflared` ainsi que des points de terminaison, et peut être acheminé vers les sortants `Direct` et `Bridge` ainsi que vers les points de terminaison.
 
 </Callout>
 
@@ -523,6 +523,7 @@ Correspond aux routes préférées des sortants indiqués.
 | Type        | Correspondance                                     |
 |-------------|----------------------------------------------------|
 | `tailscale` | Domaines MagicDNS et adresses IP autorisées des pairs |
+| `netbird`   | Domaines DNS, pairs et routes NetBird                 |
 | `wireguard` | Adresses IP autorisées des pairs                   |
 | `openvpn-client` | Routes du tunnel, domaines DNS fractionné et domaines de recherche |
 | `openconnect` | Routes du tunnel, domaines DNS fractionné et domaines de recherche |
@@ -546,6 +547,7 @@ Correspond aux adresses des serveurs DNS indiqués.
 | `dhcp`        | Serveurs DNS obtenus par DHCP                 |
 | `resolved`    | Serveurs DNS des liens systemd-resolved       |
 | `tailscale`   | Résolveurs DNS du tailnet                     |
+| `netbird`     | Serveurs de noms du réseau NetBird            |
 | `openvpn`     | Serveurs DNS envoyés par le serveur RPV       |
 | `openconnect` | Serveurs DNS envoyés par le serveur RPV       |
 | `ikev2`       | Serveurs DNS envoyés par le serveur RPV       |
@@ -563,6 +565,7 @@ Correspond aux domaines de recherche des serveurs DNS indiqués.
 | `dhcp`        | Domaines de recherche obtenus par DHCP           |
 | `resolved`    | Domaines de recherche des liens systemd-resolved |
 | `tailscale`   | Domaines de recherche du tailnet                 |
+| `netbird`     | Domaines de recherche du réseau NetBird          |
 | `openvpn`     | Domaines de recherche envoyés par le serveur RPV |
 | `openconnect` | Domaines de recherche envoyés par le serveur RPV |
 | `ikev2`       | Domaines DNS fractionné envoyés par le serveur RPV |

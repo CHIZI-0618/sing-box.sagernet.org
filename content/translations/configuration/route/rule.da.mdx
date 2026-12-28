@@ -279,7 +279,7 @@ Aflyttet klienttype, se [Protokolaflytning](/configuration/route/sniff/) for det
 
 Du kan matche ICMP-ekkoanmodninger (ping) via det nye netværk `icmp`.
 
-Sådan trafik stammer fra `TUN`-, `WireGuard`- og `Tailscale`-inbounds og kan routes til `Direct`-, `WireGuard`- og `Tailscale`-outbounds.
+Sådan trafik stammer fra `TUN`-, `Tailcat`- og `Cloudflared`-inbounds samt endpoints og kan routes til `Direct`- og `Bridge`-outbounds samt endpoints.
 
 </Callout>
 
@@ -523,6 +523,7 @@ Match foretrukne ruter for de angivne outbounds.
 | Type | Match |
 |-------------|----------------------------------------------------|
 | `tailscale` | Match MagicDNS-domæner og peers’ tilladte IP-adresser |
+| `netbird`   | Match NetBird-DNS-domæner, peers og ruter             |
 | `wireguard` | Match peers’ tilladte IP-adresser |
 | `openvpn-client` | Match tunnelruter, split DNS-domæner og søgedomæner |
 | `openconnect` | Match tunnelruter, split DNS-domæner og søgedomæner |
@@ -546,6 +547,7 @@ Match de angivne DNS-serveres serveradresser.
 | `dhcp` | Matcher DNS-servere fra DHCP |
 | `resolved` | Matcher DNS-servere fra systemd-resolved-links |
 | `tailscale` | Matcher tailnettets DNS-resolvere |
+| `netbird`   | Matcher NetBird-netværkets navneservere |
 | `openvpn` | Matcher DNS-servere, som VPN-serveren pusher |
 | `openconnect` | Matcher DNS-servere, som VPN-serveren pusher |
 | `ikev2` | Matcher DNS-servere, som VPN-serveren pusher |
@@ -563,6 +565,7 @@ Match de angivne DNS-serveres søgedomæner.
 | `dhcp` | Matcher søgedomæner fra DHCP |
 | `resolved` | Matcher søgedomæner fra systemd-resolved-links |
 | `tailscale` | Matcher tailnettets søgedomæner |
+| `netbird`   | Matcher NetBird-netværkets søgedomæner |
 | `openvpn` | Matcher søgedomæner, som VPN-serveren pusher |
 | `openconnect` | Matcher søgedomæner, som VPN-serveren pusher |
 | `ikev2` | Matcher split DNS-domæner, som VPN-serveren pusher |

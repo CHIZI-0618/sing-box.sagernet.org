@@ -279,7 +279,7 @@ title: रूट नियम
 
 तुम्ही नवीन `icmp` नेटवर्कद्वारे ICMP इको (पिंग) विनंत्या जुळवू शकता.
 
-असे ट्रॅफिक `TUN`, `WireGuard` आणि `Tailscale` इनबाउंडवरून येते आणि ते `Direct`, `WireGuard` आणि `Tailscale` आउटबाउंडवर रूट केले जाऊ शकते.
+असे ट्रॅफिक `TUN`, `Tailcat` आणि `Cloudflared` इनबाउंड तसेच एंडपॉइंटवरून येते आणि ते `Direct` आणि `Bridge` आउटबाउंड तसेच एंडपॉइंटवर रूट केले जाऊ शकते.
 
 </Callout>
 
@@ -523,6 +523,7 @@ WiFi BSSID जुळवा.
 | प्रकार        | जुळणी                                              |
 |-------------|----------------------------------------------------|
 | `tailscale` | MagicDNS डोमेन आणि पीअरचे अनुमत IP जुळवा      |
+| `netbird`   | NetBird DNS डोमेन, पीअर आणि रूट जुळवा         |
 | `wireguard` | पीअरचे अनुमत IP जुळवा                          |
 | `openvpn-client` | टनेल रूट, split DNS डोमेन आणि शोध डोमेन जुळवा |
 | `openconnect` | टनेल रूट, split DNS डोमेन आणि शोध डोमेन जुळवा |
@@ -546,6 +547,7 @@ WiFi BSSID जुळवा.
 | `dhcp`        | DHCP मधून मिळालेले DNS सर्व्हर जुळवा                   |
 | `resolved`    | systemd-resolved लिंकमधील DNS सर्व्हर जुळवा |
 | `tailscale`   | tailnet चे DNS रिझॉल्व्हर जुळवा            |
+| `netbird`     | NetBird नेटवर्कचे नेमसर्व्हर जुळवा         |
 | `openvpn`     | VPN सर्व्हरने पुश केलेले DNS सर्व्हर जुळवा    |
 | `openconnect` | VPN सर्व्हरने पुश केलेले DNS सर्व्हर जुळवा    |
 | `ikev2`       | VPN सर्व्हरने पुश केलेले DNS सर्व्हर जुळवा    |
@@ -563,6 +565,7 @@ WiFi BSSID जुळवा.
 | `dhcp`        | DHCP मधून मिळालेले सर्च डोमेन जुळवा                   |
 | `resolved`    | systemd-resolved लिंकमधील सर्च डोमेन जुळवा |
 | `tailscale`   | tailnet चे सर्च डोमेन जुळवा              |
+| `netbird`     | NetBird नेटवर्कचे सर्च डोमेन जुळवा       |
 | `openvpn`     | VPN सर्व्हरने पुश केलेले सर्च डोमेन जुळवा    |
 | `openconnect` | VPN सर्व्हरने पुश केलेले सर्च डोमेन जुळवा    |
 | `ikev2`       | VPN सर्व्हरने पुश केलेले split DNS डोमेन जुळवा |

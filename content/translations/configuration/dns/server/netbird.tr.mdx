@@ -1,0 +1,68 @@
+---
+title: NetBird
+---
+
+<Callout type="info" title="sing-box 1.15.0 sürümünden itibaren" />
+
+### Yapı [#structure]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "netbird",
+        "tag": "",
+
+        "endpoint": "nb-ep",
+        "accept_default_resolvers": false,
+        "accept_search_domain": false
+      }
+    ]
+  }
+}
+```
+
+### Alanlar [#fields]
+
+#### endpoint
+
+**Zorunlu**
+
+[NetBird endpoint’inin](/configuration/endpoint/netbird/) etiketi.
+
+#### accept_default_resolvers
+
+Diğer sorgular için eşleşme alan adı bulunmayan ad sunucularını kullanır.
+
+#### accept_search_domain
+
+Tek etiketli bir adı çözümlerken arama alan adlarını sırayla dener.
+
+### Örnek [#example]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "local",
+        "tag": "local"
+      },
+      {
+        "type": "netbird",
+        "tag": "nb",
+        "endpoint": "nb-ep"
+      }
+    ],
+    "rules": [
+      {
+        "preferred_by": "nb",
+        "action": "route",
+        "server": "nb"
+      }
+    ],
+    "final": "local"
+  }
+}
+```

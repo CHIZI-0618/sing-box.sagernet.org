@@ -279,7 +279,7 @@ Jenis klien yang dihidu, lihat [Hidu Protokol](/configuration/route/sniff/) untu
 
 Anda boleh memadankan permintaan gema ICMP (ping) melalui rangkaian `icmp` baharu.
 
-Trafik sedemikian berasal daripada inbound `TUN`, `WireGuard` dan `Tailscale` serta boleh dihalakan ke outbound `Direct`, `WireGuard` dan `Tailscale`.
+Trafik sedemikian berasal daripada inbound `TUN`, `Tailcat` dan `Cloudflared` serta titik akhir, dan boleh dihalakan ke outbound `Direct` dan `Bridge` serta titik akhir.
 
 </Callout>
 
@@ -523,6 +523,7 @@ Padankan laluan pilihan bagi outbound yang ditentukan.
 | Jenis          | Padanan                                                                                                    |
 |----------------|------------------------------------------------------------------------------------------------------------|
 | `tailscale`    | Padankan domain MagicDNS dan IP dibenarkan rakan                                                           |
+| `netbird`      | Padankan domain DNS, rakan dan laluan NetBird                                                              |
 | `wireguard`    | Padankan IP dibenarkan rakan                                                                               |
 | `openvpn-client` | Padankan laluan terowong, domain split DNS dan domain carian |
 | `openconnect` | Padankan laluan terowong, domain split DNS dan domain carian |
@@ -546,6 +547,7 @@ Padankan alamat pelayan bagi pelayan DNS yang ditentukan.
 | `dhcp`        | Padankan pelayan DNS daripada DHCP                    |
 | `resolved`    | Padankan pelayan DNS daripada pautan systemd-resolved |
 | `tailscale`   | Padankan penyelesai DNS tailnet                       |
+| `netbird`     | Padankan pelayan nama rangkaian NetBird               |
 | `openvpn`     | Padankan pelayan DNS yang dihantar oleh pelayan VPN   |
 | `openconnect` | Padankan pelayan DNS yang dihantar oleh pelayan VPN   |
 | `ikev2`       | Padankan pelayan DNS yang dihantar oleh pelayan VPN   |
@@ -563,6 +565,7 @@ Padankan domain carian bagi pelayan DNS yang ditentukan.
 | `dhcp`        | Padankan domain carian daripada DHCP                      |
 | `resolved`    | Padankan domain carian daripada pautan systemd-resolved   |
 | `tailscale`   | Padankan domain carian tailnet                            |
+| `netbird`     | Padankan domain carian rangkaian NetBird                  |
 | `openvpn`     | Padankan domain carian yang dihantar oleh pelayan VPN     |
 | `openconnect` | Padankan domain carian yang dihantar oleh pelayan VPN     |
 | `ikev2`       | Padankan domain split DNS yang dihantar oleh pelayan VPN  |

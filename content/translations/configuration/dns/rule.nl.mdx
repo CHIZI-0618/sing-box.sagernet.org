@@ -603,6 +603,7 @@ Komt overeen met de voorkeursdomeinen van opgegeven DNS-servers.
 | `local`       | Komt overeen met hosts-items, via buren opgeloste hosts en lokale mDNS-domeinen   |
 | `mdns`        | Komt overeen met lokale mDNS-domeinen (`*.local.` en IPv4/IPv6 link-local reverse-zones) |
 | `tailscale`   | Komt overeen met MagicDNS-hosts en DNS-routeachtervoegsels                        |
+| `netbird`     | Komt overeen met NetBird-DNS-namen, -zones en matchdomeinen                       |
 | `openvpn`     | Komt overeen met split-DNS- en zoekdomeinen die door de VPN-server zijn gepusht   |
 | `openconnect` | Komt overeen met split-DNS- en zoekdomeinen die door de VPN-server zijn gepusht   |
 | `ikev2`       | Komt overeen met split-DNS-domeinen die door de VPN-server zijn gepusht           |
@@ -621,6 +622,7 @@ Komt overeen met de serveradressen van opgegeven DNS-servers.
 | `dhcp`        | Komt overeen met DNS-servers uit DHCP                        |
 | `resolved`    | Komt overeen met DNS-servers uit systemd-resolved-koppelingen |
 | `tailscale`   | Komt overeen met DNS-resolvers van het tailnet               |
+| `netbird`     | Komt overeen met nameservers van het NetBird-netwerk         |
 | `openvpn`     | Komt overeen met DNS-servers die door de VPN-server zijn gepusht |
 | `openconnect` | Komt overeen met DNS-servers die door de VPN-server zijn gepusht |
 | `ikev2`       | Komt overeen met DNS-servers die door de VPN-server zijn gepusht |
@@ -638,6 +640,7 @@ Komt overeen met de zoekdomeinen van opgegeven DNS-servers.
 | `dhcp`        | Komt overeen met zoekdomeinen uit DHCP                          |
 | `resolved`    | Komt overeen met zoekdomeinen uit systemd-resolved-koppelingen  |
 | `tailscale`   | Komt overeen met zoekdomeinen van het tailnet                   |
+| `netbird`     | Komt overeen met zoekdomeinen van het NetBird-netwerk           |
 | `openvpn`     | Komt overeen met zoekdomeinen die door de VPN-server zijn gepusht |
 | `openconnect` | Komt overeen met zoekdomeinen die door de VPN-server zijn gepusht |
 | `ikev2`       | Komt overeen met split-DNS-domeinen die door de VPN-server zijn gepusht |

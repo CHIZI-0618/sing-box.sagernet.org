@@ -1,0 +1,156 @@
+---
+title: NetBird
+---
+
+<Callout type="info" title="Sinds sing-box 1.15.0" />
+
+### Structuur [#structure]
+
+```json
+{
+  "type": "netbird",
+  "tag": "nb-ep",
+
+  "state_directory": "",
+  "management_url": "",
+  "setup_key": "",
+  "hostname": "",
+  "extra_dns_labels": [],
+  "pre_shared_key": "",
+  "post_quantum": "",
+  "exit_node": "",
+  "relay_dialer": {},
+  "wireguard_dialer": {},
+  "listen_port": 0,
+  "system": false,
+  "name": "",
+  "mtu": 1280,
+  "on_demand": false,
+
+  ... // UDP-NAT-velden
+  ... // Verbindingsvelden
+}
+```
+
+### Velden [#fields]
+
+#### state_directory
+
+De map waarin de NetBird-status wordt opgeslagen.
+
+Standaard wordt `netbird` gebruikt.
+
+#### management_url
+
+De URL van de beheerserver.
+
+Standaard wordt `https://api.netbird.io:443` gebruikt.
+
+#### setup_key
+
+De setupsleutel om de peer te registreren.
+
+#### hostname
+
+De hostnaam van de peer.
+
+Standaard wordt de hostnaam van het systeem gebruikt, of de apparaatnaam op iOS, tvOS en Android.
+
+#### extra_dns_labels
+
+Extra DNS-labels van de peer.
+
+Vereist een setupsleutel die extra DNS-labels toestaat.
+
+#### pre_shared_key
+
+Vooraf gedeelde sleutel van WireGuard.
+
+#### post_quantum
+
+Gebruik ML-KEM voor de WireGuard-sleuteluitwisseling.
+
+| Waarde      | Gedrag |
+|-------------|----------|
+| `preferred` | Verkies hybride sleuteluitwisseling en sta klassieke sleuteluitwisseling toe. |
+| `required`  | Vereis hybride sleuteluitwisseling. |
+
+Standaard uitgeschakeld.
+
+#### exit_node
+
+De netwerk-ID van de exitnode, of de naam, het IP-adres of de publieke sleutel van de te gebruiken peer.
+
+Standaard wordt de exitnode gebruikt die automatisch door de beheerserver wordt toegepast.
+
+#### relay_dialer
+
+[Verbindingsvelden](/configuration/shared/dial/) die worden gebruikt om verbinding te maken met relayservers.
+
+#### wireguard_dialer
+
+[Verbindingsvelden](/configuration/shared/dial/) die worden gebruikt voor directe verbindingen met andere peers.
+
+#### listen_port
+
+De UDP-poort waarop wordt geluisterd.
+
+Standaard wordt automatisch een poort gekozen.
+
+Conflicteert met `wireguard_dialer.detour`.
+
+#### system
+
+Gebruik een systeeminterface.
+
+Vereist rechten en mag niet conflicteren met bestaande systeeminterfaces.
+
+#### name
+
+Aangepaste naam voor de systeeminterface.
+
+Standaard wordt een automatisch gegenereerde `netbird`-interfacenaam gebruikt.
+
+#### mtu
+
+Tunnel-MTU.
+
+Standaard wordt `1280` gebruikt.
+
+#### on_demand
+
+Sta toe dat het eindpunt wordt losgekoppeld als dat nodig is.
+
+### UDP-NAT-velden [#udp-nat-fields]
+
+Zie [UDP-NAT-velden](/configuration/shared/udp-nat/) voor meer informatie.
+
+### Verbindingsvelden [#dial-fields]
+
+<Callout type="info">
+
+In NetBird-eindpunten bepalen de verbindingsvelden alleen hoe verbinding wordt gemaakt met het controlevlak.
+
+</Callout>
+
+Zie [Verbindingsvelden](/configuration/shared/dial/) voor meer informatie.
+
+### Tagopties [#tag-options]
+
+Zie [Tagopties](/configuration/shared/tag-options/) voor het gebruik.
+
+```json
+{
+  "exit_node": ""
+}
+```
+
+#### exit_node
+
+**Vereist**
+
+De netwerk-ID van de exitnode, of de naam, het IP-adres of de publieke sleutel van de te gebruiken peer.
+
+### Interactieve verificatie [#interactive-authentication]
+
+Gebruik `Hulpmiddelen` > `Eindpunten` in het sing-box-dashboard of een grafische sing-box-client om het eindpunt te verifiëren en te beheren.

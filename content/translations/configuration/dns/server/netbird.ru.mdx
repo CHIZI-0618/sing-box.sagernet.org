@@ -1,0 +1,68 @@
+---
+title: NetBird
+---
+
+<Callout type="info" title="Начиная с sing-box 1.15.0" />
+
+### Структура [#structure]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "netbird",
+        "tag": "",
+
+        "endpoint": "nb-ep",
+        "accept_default_resolvers": false,
+        "accept_search_domain": false
+      }
+    ]
+  }
+}
+```
+
+### Поля [#fields]
+
+#### endpoint
+
+**Обязательно**
+
+Тег [конечной точки NetBird](/configuration/endpoint/netbird/).
+
+#### accept_default_resolvers
+
+Использовать серверы имен без доменов сопоставления для остальных запросов.
+
+#### accept_search_domain
+
+При разрешении имени из одной метки поочередно пробовать каждый домен поиска.
+
+### Пример [#example]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "local",
+        "tag": "local"
+      },
+      {
+        "type": "netbird",
+        "tag": "nb",
+        "endpoint": "nb-ep"
+      }
+    ],
+    "rules": [
+      {
+        "preferred_by": "nb",
+        "action": "route",
+        "server": "nb"
+      }
+    ],
+    "final": "local"
+  }
+}
+```

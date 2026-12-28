@@ -1,0 +1,68 @@
+---
+title: NetBird
+---
+
+<Callout type="info" title="Da sing-box 1.15.0" />
+
+### Struttura [#structure]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "netbird",
+        "tag": "",
+
+        "endpoint": "nb-ep",
+        "accept_default_resolvers": false,
+        "accept_search_domain": false
+      }
+    ]
+  }
+}
+```
+
+### Campi [#fields]
+
+#### endpoint
+
+**Obbligatorio**
+
+Il tag dell’[Endpoint NetBird](/configuration/endpoint/netbird/).
+
+#### accept_default_resolvers
+
+Usa i server dei nomi senza domini di corrispondenza per le altre query.
+
+#### accept_search_domain
+
+Durante la risoluzione di un nome con una sola etichetta, prova in ordine ciascun dominio di ricerca.
+
+### Esempio [#example]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "local",
+        "tag": "local"
+      },
+      {
+        "type": "netbird",
+        "tag": "nb",
+        "endpoint": "nb-ep"
+      }
+    ],
+    "rules": [
+      {
+        "preferred_by": "nb",
+        "action": "route",
+        "server": "nb"
+      }
+    ],
+    "final": "local"
+  }
+}
+```

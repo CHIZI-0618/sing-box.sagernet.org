@@ -1,0 +1,156 @@
+---
+title: NetBird
+---
+
+<Callout type="info" title="Nuo sing-box 1.15.0" />
+
+### Struktūra [#structure]
+
+```json
+{
+  "type": "netbird",
+  "tag": "nb-ep",
+
+  "state_directory": "",
+  "management_url": "",
+  "setup_key": "",
+  "hostname": "",
+  "extra_dns_labels": [],
+  "pre_shared_key": "",
+  "post_quantum": "",
+  "exit_node": "",
+  "relay_dialer": {},
+  "wireguard_dialer": {},
+  "listen_port": 0,
+  "system": false,
+  "name": "",
+  "mtu": 1280,
+  "on_demand": false,
+
+  ... // UDP NAT laukai
+  ... // Dial laukai
+}
+```
+
+### Laukai [#fields]
+
+#### state_directory
+
+Katalogas, kuriame saugoma NetBird būsena.
+
+Numatytoji reikšmė – `netbird`.
+
+#### management_url
+
+Valdymo serverio URL.
+
+Numatytoji reikšmė – `https://api.netbird.io:443`.
+
+#### setup_key
+
+Sąrankos raktas (setup key) partneriui užregistruoti.
+
+#### hostname
+
+Partnerio pagrindinio kompiuterio vardas.
+
+Pagal numatytuosius nustatymus naudojamas sistemos pagrindinio kompiuterio vardas, o iOS, tvOS ir Android sistemose – įrenginio pavadinimas.
+
+#### extra_dns_labels
+
+Papildomos partnerio DNS žymės.
+
+Reikia sąrankos rakto, leidžiančio papildomas DNS žymes.
+
+#### pre_shared_key
+
+WireGuard iš anksto bendrinamas raktas.
+
+#### post_quantum
+
+Naudoti ML-KEM WireGuard raktų mainams.
+
+| Reikšmė     | Veikimas |
+|-------------|----------|
+| `preferred` | Teikti pirmenybę hibridiniams raktų mainams ir leisti klasikinius raktų mainus. |
+| `required`  | Reikalauti hibridinių raktų mainų. |
+
+Pagal numatytuosius nustatymus išjungta.
+
+#### exit_node
+
+Išėjimo mazgo (exit node) tinklo ID arba naudojamo partnerio pavadinimas, IP adresas ar viešasis raktas.
+
+Pagal numatytuosius nustatymus naudojamas valdymo serverio automatiškai pritaikytas išėjimo mazgas.
+
+#### relay_dialer
+
+[Dial laukai](/configuration/shared/dial/), naudojami jungiantis prie retransliavimo serverių.
+
+#### wireguard_dialer
+
+[Dial laukai](/configuration/shared/dial/), naudojami tiesioginiams ryšiams su kitais partneriais.
+
+#### listen_port
+
+UDP prievadas, kurio klausomasi.
+
+Pagal numatytuosius nustatymus prievadas parenkamas automatiškai.
+
+Nesuderinama su `wireguard_dialer.detour`.
+
+#### system
+
+Naudoti sistemos sąsają.
+
+Reikia privilegijų, be to, ji negali konfliktuoti su esamomis sistemos sąsajomis.
+
+#### name
+
+Pasirinktinis sistemos sąsajos pavadinimas.
+
+Pagal numatytuosius nustatymus naudojamas automatiškai sugeneruotas `netbird` sąsajos pavadinimas.
+
+#### mtu
+
+Tunelio MTU.
+
+Numatytoji reikšmė – `1280`.
+
+#### on_demand
+
+Leisti prireikus atjungti galinį tašką.
+
+### UDP NAT laukai [#udp-nat-fields]
+
+Išsamiau žr. [UDP NAT laukai](/configuration/shared/udp-nat/).
+
+### Dial laukai [#dial-fields]
+
+<Callout type="info">
+
+NetBird galinių taškų Dial laukai valdo tik tai, kaip jungiamasi prie valdymo plokštumos (control plane).
+
+</Callout>
+
+Išsamiau žr. [Dial laukai](/configuration/shared/dial/).
+
+### Žymės parinktys [#tag-options]
+
+Apie naudojimą žr. [Žymės parinktys](/configuration/shared/tag-options/).
+
+```json
+{
+  "exit_node": ""
+}
+```
+
+#### exit_node
+
+**Privaloma**
+
+Išėjimo mazgo (exit node) tinklo ID arba naudojamo partnerio pavadinimas, IP adresas ar viešasis raktas.
+
+### Interaktyvus autentifikavimas [#interactive-authentication]
+
+Norėdami autentifikuoti ir valdyti galinį tašką, naudokite `Įrankiai` > `Galiniai taškai` sing-box valdymo skydelyje arba bet kurioje sing-box grafinėje programoje.

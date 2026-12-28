@@ -1,0 +1,68 @@
+---
+title: NetBird
+---
+
+<Callout type="info" title="sing-box 1.15.0 ਤੋਂ" />
+
+### ਢਾਂਚਾ [#structure]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "netbird",
+        "tag": "",
+
+        "endpoint": "nb-ep",
+        "accept_default_resolvers": false,
+        "accept_search_domain": false
+      }
+    ]
+  }
+}
+```
+
+### ਫ਼ੀਲਡ [#fields]
+
+#### endpoint
+
+**ਲੋੜੀਂਦਾ**
+
+[NetBird ਐਂਡਪੁਆਇੰਟ](/configuration/endpoint/netbird/) ਦਾ ਟੈਗ।
+
+#### accept_default_resolvers
+
+ਹੋਰ ਪੁੱਛਗਿੱਛਾਂ ਲਈ ਮੈਚ ਡੋਮੇਨਾਂ ਤੋਂ ਬਿਨਾਂ ਵਾਲੇ ਨੇਮਸਰਵਰ ਵਰਤੋ।
+
+#### accept_search_domain
+
+ਸਿੰਗਲ-ਲੇਬਲ ਨਾਮ ਹੱਲ ਕਰਦੇ ਸਮੇਂ ਹਰੇਕ ਖੋਜ ਡੋਮੇਨ ਨੂੰ ਕ੍ਰਮ ਵਿੱਚ ਅਜ਼ਮਾਓ।
+
+### ਉਦਾਹਰਨ [#example]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "local",
+        "tag": "local"
+      },
+      {
+        "type": "netbird",
+        "tag": "nb",
+        "endpoint": "nb-ep"
+      }
+    ],
+    "rules": [
+      {
+        "preferred_by": "nb",
+        "action": "route",
+        "server": "nb"
+      }
+    ],
+    "final": "local"
+  }
+}
+```

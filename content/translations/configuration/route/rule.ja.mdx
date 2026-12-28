@@ -279,7 +279,7 @@ title: ルートルール
 
 新しい`icmp`ネットワークでICMPエコー（ping）リクエストをマッチングできます。
 
-このトラフィックは`TUN`、`WireGuard`、および`Tailscale`インバウンドから発生し、`Direct`、`WireGuard`、および`Tailscale`アウトバウンドにルーティングできます。
+このトラフィックは`TUN`、`Tailcat`、および`Cloudflared`インバウンドとエンドポイントから発生し、`Direct`および`Bridge`アウトバウンドとエンドポイントにルーティングできます。
 
 </Callout>
 
@@ -523,6 +523,7 @@ Wi-Fi BSSIDにマッチします。
 | タイプ        | マッチ対象                                              |
 |-------------|----------------------------------------------------|
 | `tailscale` | MagicDNSドメインとピアの許可IP      |
+| `netbird`   | NetBirdのDNSドメイン、ピア、ルート    |
 | `wireguard` | ピアの許可IP                          |
 | `openvpn-client` | トンネルのルート、スプリットDNSドメイン、検索ドメイン |
 | `openconnect` | トンネルのルート、スプリットDNSドメイン、検索ドメイン |
@@ -546,6 +547,7 @@ Wi-Fi BSSIDにマッチします。
 | `dhcp`        | DHCPから取得したDNSサーバ                   |
 | `resolved`    | systemd-resolvedのリンクから取得したDNSサーバ |
 | `tailscale`   | tailnetのDNSリゾルバ            |
+| `netbird`     | NetBirdネットワークのネームサーバ       |
 | `openvpn`     | VPNサーバからプッシュされたDNSサーバ    |
 | `openconnect` | VPNサーバからプッシュされたDNSサーバ    |
 | `ikev2`       | VPNサーバからプッシュされたDNSサーバ    |
@@ -563,6 +565,7 @@ Wi-Fi BSSIDにマッチします。
 | `dhcp`        | DHCPから取得した検索ドメイン                   |
 | `resolved`    | systemd-resolvedのリンクから取得した検索ドメイン |
 | `tailscale`   | tailnetの検索ドメイン              |
+| `netbird`     | NetBirdネットワークの検索ドメイン        |
 | `openvpn`     | VPNサーバからプッシュされた検索ドメイン    |
 | `openconnect` | VPNサーバからプッシュされた検索ドメイン    |
 | `ikev2`       | VPNサーバからプッシュされたスプリットDNSドメイン |

@@ -279,7 +279,7 @@ Tipus de client detectat; consulta [Detecció de protocols](/configuration/route
 
 Pots fer coincidir peticions ICMP echo (ping) mitjançant la nova xarxa `icmp`.
 
-Aquest trànsit s’origina a les entrades `TUN`, `WireGuard` i `Tailscale` i es pot encaminar cap a les sortides `Direct`, `WireGuard` i `Tailscale`.
+Aquest trànsit s’origina a les entrades `TUN`, `Tailcat` i `Cloudflared` i als punts finals, i es pot encaminar cap a les sortides `Direct` i `Bridge` i cap als punts finals.
 
 </Callout>
 
@@ -523,6 +523,7 @@ Coincideix amb les rutes preferides de les sortides especificades.
 | Tipus          | Coincidència                                                                                                  |
 |----------------|---------------------------------------------------------------------------------------------------------------|
 | `tailscale`    | Coincideix amb dominis MagicDNS i les IP permeses dels iguals                                                 |
+| `netbird`      | Coincideix amb els dominis DNS, els iguals i les rutes de NetBird                                             |
 | `wireguard`    | Coincideix amb les IP permeses dels iguals                                                                    |
 | `openvpn-client` | Coincideix amb rutes del túnel, dominis split DNS i dominis de cerca |
 | `openconnect` | Coincideix amb rutes del túnel, dominis split DNS i dominis de cerca |
@@ -546,6 +547,7 @@ Coincideix amb les adreces dels servidors DNS especificats.
 | `dhcp`        | Coincideix amb els servidors DNS obtinguts per DHCP         |
 | `resolved`    | Coincideix amb els servidors DNS dels enllaços de systemd-resolved |
 | `tailscale`   | Coincideix amb els resolutors DNS de la tailnet             |
+| `netbird`     | Coincideix amb els servidors de noms de la xarxa NetBird    |
 | `openvpn`     | Coincideix amb els servidors DNS enviats pel servidor VPN   |
 | `openconnect` | Coincideix amb els servidors DNS enviats pel servidor VPN   |
 | `ikev2`       | Coincideix amb els servidors DNS enviats pel servidor VPN   |
@@ -563,6 +565,7 @@ Coincideix amb els dominis de cerca dels servidors DNS especificats.
 | `dhcp`        | Coincideix amb els dominis de cerca obtinguts per DHCP           |
 | `resolved`    | Coincideix amb els dominis de cerca dels enllaços de systemd-resolved |
 | `tailscale`   | Coincideix amb els dominis de cerca de la tailnet                |
+| `netbird`     | Coincideix amb els dominis de cerca de la xarxa NetBird          |
 | `openvpn`     | Coincideix amb els dominis de cerca enviats pel servidor VPN     |
 | `openconnect` | Coincideix amb els dominis de cerca enviats pel servidor VPN     |
 | `ikev2`       | Coincideix amb els dominis split DNS enviats pel servidor VPN    |

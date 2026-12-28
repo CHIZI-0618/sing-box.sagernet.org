@@ -1,0 +1,156 @@
+---
+title: NetBird
+---
+
+<Callout type="info" title="自 sing-box 1.15.0 起" />
+
+### 結構
+
+```json
+{
+  "type": "netbird",
+  "tag": "nb-ep",
+
+  "state_directory": "",
+  "management_url": "",
+  "setup_key": "",
+  "hostname": "",
+  "extra_dns_labels": [],
+  "pre_shared_key": "",
+  "post_quantum": "",
+  "exit_node": "",
+  "relay_dialer": {},
+  "wireguard_dialer": {},
+  "listen_port": 0,
+  "system": false,
+  "name": "",
+  "mtu": 1280,
+  "on_demand": false,
+
+  ... // UDP NAT Fields
+  ... // Dial Fields
+}
+```
+
+### 欄位
+
+#### state_directory
+
+儲存 NetBird 狀態的目錄。
+
+預設使用 `netbird`。
+
+#### management_url
+
+管理伺服器 URL。
+
+預設使用 `https://api.netbird.io:443`。
+
+#### setup_key
+
+用於註冊對等端的設定密鑰（Setup Key）。
+
+#### hostname
+
+對等端的主機名稱。
+
+預設使用系統主機名稱，在 iOS、tvOS 和 Android 上則使用裝置名稱。
+
+#### extra_dns_labels
+
+對等端的額外 DNS 標籤。
+
+需要允許額外 DNS 標籤的設定密鑰。
+
+#### pre_shared_key
+
+WireGuard 預共用密鑰。
+
+#### post_quantum
+
+在 WireGuard 密鑰交換中使用 ML-KEM。
+
+| 值          | 行為 |
+|-------------|------|
+| `preferred` | 優先使用混合密鑰交換，並允許傳統密鑰交換。 |
+| `required`  | 要求使用混合密鑰交換。 |
+
+預設停用。
+
+#### exit_node
+
+要使用的出口節點的網絡 ID，或對等端的名稱、IP 地址或公鑰。
+
+預設使用管理伺服器自動套用的出口節點。
+
+#### relay_dialer
+
+用於連線至中繼伺服器的[撥號欄位](/configuration/shared/dial/)。
+
+#### wireguard_dialer
+
+用於與其他對等端直接連線的[撥號欄位](/configuration/shared/dial/)。
+
+#### listen_port
+
+要監聽的 UDP 連接埠。
+
+預設會自動選擇連接埠。
+
+與 `wireguard_dialer.detour` 衝突。
+
+#### system
+
+使用系統介面。
+
+需要特權，且不能與現有的系統介面衝突。
+
+#### name
+
+系統介面的自訂介面名稱。
+
+預設使用自動產生的 `netbird` 介面名稱。
+
+#### mtu
+
+隧道 MTU。
+
+預設使用 `1280`。
+
+#### on_demand
+
+允許端點在必要時中斷連線。
+
+### UDP NAT 欄位
+
+詳情請參閱 [UDP NAT 欄位](/configuration/shared/udp-nat/)。
+
+### 撥號欄位
+
+<Callout type="info">
+
+NetBird 端點中的撥號欄位只控制其如何連線至控制平面。
+
+</Callout>
+
+參閱[撥號欄位](/configuration/shared/dial/)了解詳情。
+
+### 標籤選項 [#tag-options]
+
+用法請參閱[標籤選項](/configuration/shared/tag-options/)。
+
+```json
+{
+  "exit_node": ""
+}
+```
+
+#### exit_node
+
+**必填**
+
+要使用的出口節點的網絡 ID，或對等端的名稱、IP 地址或公鑰。
+
+### 互動式認證
+
+在 sing-box 儀表板或任何 sing-box 圖形化用戶端中使用 `工具` > `端點` 來認證及管理端點。

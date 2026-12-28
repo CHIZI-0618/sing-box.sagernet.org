@@ -1,0 +1,68 @@
+---
+title: NetBird
+---
+
+<Callout type="info" title="Od sing-box 1.15.0" />
+
+### Štruktúra [#structure]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "netbird",
+        "tag": "",
+
+        "endpoint": "nb-ep",
+        "accept_default_resolvers": false,
+        "accept_search_domain": false
+      }
+    ]
+  }
+}
+```
+
+### Polia [#fields]
+
+#### endpoint
+
+**Povinné**
+
+Značka [koncového bodu NetBird](/configuration/endpoint/netbird/).
+
+#### accept_default_resolvers
+
+Pre ostatné dopyty použije menné servery bez priradených domén (match domains).
+
+#### accept_search_domain
+
+Pri preklade jednoslovného názvu postupne vyskúša každú vyhľadávaciu doménu.
+
+### Príklad [#example]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "local",
+        "tag": "local"
+      },
+      {
+        "type": "netbird",
+        "tag": "nb",
+        "endpoint": "nb-ep"
+      }
+    ],
+    "rules": [
+      {
+        "preferred_by": "nb",
+        "action": "route",
+        "server": "nb"
+      }
+    ],
+    "final": "local"
+  }
+}
+```

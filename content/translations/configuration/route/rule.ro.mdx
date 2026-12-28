@@ -279,7 +279,7 @@ Tipul de client detectat; consultați [Detectare protocol](/configuration/route/
 
 Puteți potrivi cererile ICMP echo (ping) prin noua rețea `icmp`.
 
-Acest trafic provine din intrările `TUN`, `WireGuard` și `Tailscale` și poate fi rutat către ieșirile `Direct`, `WireGuard` și `Tailscale`.
+Acest trafic provine din intrările `TUN`, `Tailcat` și `Cloudflared` și din punctele finale și poate fi rutat către ieșirile `Direct` și `Bridge` și către punctele finale.
 
 </Callout>
 
@@ -523,6 +523,7 @@ Potrivește rutele preferate ale ieșirilor specificate.
 | Tip | Potrivire |
 |---|---|
 | `tailscale` | Potrivește domeniile MagicDNS și adresele IP permise ale peer-ilor |
+| `netbird`   | Potrivește domeniile DNS, peer-ii și rutele NetBird                |
 | `wireguard` | Potrivește adresele IP permise ale peer-ilor |
 | `openvpn-client` | Potrivește rutele tunelului, domeniile split DNS și domeniile de căutare |
 | `openconnect` | Potrivește rutele tunelului, domeniile split DNS și domeniile de căutare |
@@ -546,6 +547,7 @@ Potrivește adresele serverelor DNS specificate.
 | `dhcp`        | Potrivește serverele DNS din DHCP             |
 | `resolved`    | Potrivește serverele DNS din legăturile systemd-resolved |
 | `tailscale`   | Potrivește resolverele DNS ale tailnet-ului   |
+| `netbird`     | Potrivește serverele de nume ale rețelei NetBird |
 | `openvpn`     | Potrivește serverele DNS trimise de serverul VPN |
 | `openconnect` | Potrivește serverele DNS trimise de serverul VPN |
 | `ikev2`       | Potrivește serverele DNS trimise de serverul VPN |
@@ -563,6 +565,7 @@ Potrivește domeniile de căutare ale serverelor DNS specificate.
 | `dhcp`        | Potrivește domeniile de căutare din DHCP         |
 | `resolved`    | Potrivește domeniile de căutare din legăturile systemd-resolved |
 | `tailscale`   | Potrivește domeniile de căutare ale tailnet-ului |
+| `netbird`     | Potrivește domeniile de căutare ale rețelei NetBird |
 | `openvpn`     | Potrivește domeniile de căutare trimise de serverul VPN |
 | `openconnect` | Potrivește domeniile de căutare trimise de serverul VPN |
 | `ikev2`       | Potrivește domeniile split DNS trimise de serverul VPN |

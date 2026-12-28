@@ -603,6 +603,7 @@ Gleicht die bevorzugten Domains der angegebenen DNS-Server ab.
 | `local`       | Hosts-Einträge, per Nachbarauflösung ermittelte Hosts und lokale mDNS-Domains |
 | `mdns`        | Lokale mDNS-Domains (`*.local.` und Link-Local-Reverse-Zonen für IPv4/IPv6)  |
 | `tailscale`   | MagicDNS-Hosts und DNS-Routen-Suffixe                                        |
+| `netbird`     | NetBird-DNS-Namen, -Zonen und Match-Domains                                  |
 | `openvpn`     | Vom VPN-Server übermittelte Split-DNS- und Suchdomains                       |
 | `openconnect` | Vom VPN-Server übermittelte Split-DNS- und Suchdomains                       |
 | `ikev2`       | Vom VPN-Server übermittelte Split-DNS-Domains                                |
@@ -621,6 +622,7 @@ Gleicht die Serveradressen der angegebenen DNS-Server ab.
 | `dhcp`        | DNS-Server aus DHCP                           |
 | `resolved`    | DNS-Server aus systemd-resolved-Links         |
 | `tailscale`   | DNS-Resolver des Tailnets                     |
+| `netbird`     | Nameserver des NetBird-Netzwerks              |
 | `openvpn`     | Vom VPN-Server übermittelte DNS-Server        |
 | `openconnect` | Vom VPN-Server übermittelte DNS-Server        |
 | `ikev2`       | Vom VPN-Server übermittelte DNS-Server        |
@@ -638,6 +640,7 @@ Gleicht die Suchdomains der angegebenen DNS-Server ab.
 | `dhcp`        | Suchdomains aus DHCP                             |
 | `resolved`    | Suchdomains aus systemd-resolved-Links           |
 | `tailscale`   | Suchdomains des Tailnets                         |
+| `netbird`     | Suchdomains des NetBird-Netzwerks                |
 | `openvpn`     | Vom VPN-Server übermittelte Suchdomains          |
 | `openconnect` | Vom VPN-Server übermittelte Suchdomains          |
 | `ikev2`       | Vom VPN-Server übermittelte Split-DNS-Domains    |

@@ -279,7 +279,7 @@ Haisteltu asiakastyyppi; katso lisätietoja kohdasta [Protokollan tunnistus](/co
 
 Voit täsmätä ICMP-kaikupyyntöjä (ping) uuden `icmp`-verkon avulla.
 
-Tällainen liikenne on peräisin `TUN`-, `WireGuard`- ja `Tailscale`-inboundeista, ja se voidaan reitittää `Direct`-, `WireGuard`- ja `Tailscale`-outboundeihin.
+Tällainen liikenne on peräisin `TUN`-, `Tailcat`- ja `Cloudflared`-inboundeista sekä endpointeista, ja se voidaan reitittää `Direct`- ja `Bridge`-outboundeihin sekä endpointeihin.
 
 </Callout>
 
@@ -523,6 +523,7 @@ Täsmää määritettyjen outboundien ensisijaiset reitit.
 | Tyyppi | Täsmäys |
 |-------------|----------------------------------------------------|
 | `tailscale` | Täsmää MagicDNS-verkkotunnukset ja vertaisten sallitut IP-osoitteet |
+| `netbird`   | Täsmää NetBirdin DNS-verkkotunnukset, vertaiset ja reitit           |
 | `wireguard` | Täsmää vertaisten sallitut IP-osoitteet |
 | `openvpn-client` | Täsmää tunnelin reitit, split DNS -verkkotunnukset ja hakutoimialueet |
 | `openconnect` | Täsmää tunnelin reitit, split DNS -verkkotunnukset ja hakutoimialueet |
@@ -546,6 +547,7 @@ Täsmää määritettyjen DNS-palvelimien palvelinosoitteisiin.
 | `dhcp` | Täsmää DHCP:stä saatuihin DNS-palvelimiin |
 | `resolved` | Täsmää systemd-resolved-linkkien DNS-palvelimiin |
 | `tailscale` | Täsmää tailnetin DNS-selvittimiin |
+| `netbird`   | Täsmää NetBird-verkon nimipalvelimiin |
 | `openvpn` | Täsmää VPN-palvelimen välittämiin DNS-palvelimiin |
 | `openconnect` | Täsmää VPN-palvelimen välittämiin DNS-palvelimiin |
 | `ikev2` | Täsmää VPN-palvelimen välittämiin DNS-palvelimiin |
@@ -563,6 +565,7 @@ Täsmää määritettyjen DNS-palvelimien hakuverkkotunnuksiin.
 | `dhcp` | Täsmää DHCP:stä saatuihin hakuverkkotunnuksiin |
 | `resolved` | Täsmää systemd-resolved-linkkien hakuverkkotunnuksiin |
 | `tailscale` | Täsmää tailnetin hakuverkkotunnuksiin |
+| `netbird`   | Täsmää NetBird-verkon hakuverkkotunnuksiin |
 | `openvpn` | Täsmää VPN-palvelimen välittämiin hakuverkkotunnuksiin |
 | `openconnect` | Täsmää VPN-palvelimen välittämiin hakuverkkotunnuksiin |
 | `ikev2` | Täsmää VPN-palvelimen välittämiin split DNS -verkkotunnuksiin |

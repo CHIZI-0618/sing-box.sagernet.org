@@ -279,7 +279,7 @@ title: 라우팅 규칙
 
 새로운 `icmp` 네트워크를 통해 ICMP 에코(ping) 요청을 매칭할 수 있습니다.
 
-이러한 트래픽은 `TUN`, `WireGuard` 및 `Tailscale` 인바운드에서 발생하며 `Direct`, `WireGuard` 및 `Tailscale` 아웃바운드로 라우팅할 수 있습니다.
+이러한 트래픽은 `TUN`, `Tailcat` 및 `Cloudflared` 인바운드와 엔드포인트에서 발생하며 `Direct` 및 `Bridge` 아웃바운드와 엔드포인트로 라우팅할 수 있습니다.
 
 </Callout>
 
@@ -522,6 +522,7 @@ Wi-Fi BSSID를 매칭합니다.
 | 유형        | 매칭 대상                                              |
 |-------------|----------------------------------------------------|
 | `tailscale` | MagicDNS 도메인 및 피어의 허용 IP      |
+| `netbird`   | NetBird DNS 도메인, 피어 및 경로      |
 | `wireguard` | 피어의 허용 IP                          |
 | `openvpn-client` | 터널 경로, 분할 DNS 도메인 및 검색 도메인 |
 | `openconnect` | 터널 경로, 분할 DNS 도메인 및 검색 도메인 |
@@ -545,6 +546,7 @@ Wi-Fi BSSID를 매칭합니다.
 | `dhcp`        | DHCP에서 받은 DNS 서버                   |
 | `resolved`    | systemd-resolved 링크에서 받은 DNS 서버 |
 | `tailscale`   | tailnet의 DNS 리졸버            |
+| `netbird`     | NetBird 네트워크의 네임서버          |
 | `openvpn`     | VPN 서버가 푸시한 DNS 서버    |
 | `openconnect` | VPN 서버가 푸시한 DNS 서버    |
 | `ikev2`       | VPN 서버가 푸시한 DNS 서버    |
@@ -562,6 +564,7 @@ Wi-Fi BSSID를 매칭합니다.
 | `dhcp`        | DHCP에서 받은 검색 도메인                   |
 | `resolved`    | systemd-resolved 링크에서 받은 검색 도메인 |
 | `tailscale`   | tailnet의 검색 도메인              |
+| `netbird`     | NetBird 네트워크의 검색 도메인         |
 | `openvpn`     | VPN 서버가 푸시한 검색 도메인    |
 | `openconnect` | VPN 서버가 푸시한 검색 도메인    |
 | `ikev2`       | VPN 서버가 푸시한 분할 DNS 도메인 |

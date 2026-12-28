@@ -1,0 +1,68 @@
+---
+title: NetBird
+---
+
+<Callout type="info" title="sing-box 1.15.0 മുതൽ" />
+
+### ഘടന [#structure]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "netbird",
+        "tag": "",
+
+        "endpoint": "nb-ep",
+        "accept_default_resolvers": false,
+        "accept_search_domain": false
+      }
+    ]
+  }
+}
+```
+
+### ഫീൽഡുകൾ [#fields]
+
+#### endpoint
+
+**ആവശ്യമാണ്**
+
+[NetBird എൻഡ്‌പോയിന്റ്](/configuration/endpoint/netbird/)-ന്റെ ടാഗ്.
+
+#### accept_default_resolvers
+
+മറ്റ് ക്വറികൾക്ക് മാച്ച് ഡൊമെയ്നുകളില്ലാത്ത നെയിംസെർവറുകൾ ഉപയോഗിക്കുക.
+
+#### accept_search_domain
+
+ഒറ്റ-ലേബൽ നാമം റിസോൾവ് ചെയ്യുമ്പോൾ ഓരോ തിരയൽ ഡൊമെയ്നും ക്രമത്തിൽ പരീക്ഷിക്കുക.
+
+### ഉദാഹരണം [#example]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "local",
+        "tag": "local"
+      },
+      {
+        "type": "netbird",
+        "tag": "nb",
+        "endpoint": "nb-ep"
+      }
+    ],
+    "rules": [
+      {
+        "preferred_by": "nb",
+        "action": "route",
+        "server": "nb"
+      }
+    ],
+    "final": "local"
+  }
+}
+```

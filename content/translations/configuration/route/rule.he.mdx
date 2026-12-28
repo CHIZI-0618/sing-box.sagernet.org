@@ -279,7 +279,7 @@ title: כלל ניתוב
 
 ניתן להתאים בקשות ICMP echo ‏(ping) באמצעות הרשת החדשה `icmp`.
 
-תעבורה כזו מגיעה מ-Inbounds מסוג `TUN`, ‏`WireGuard` ו-`Tailscale`, וניתן לנתב אותה ל-Outbounds מסוג `Direct`, ‏`WireGuard` ו-`Tailscale`.
+תעבורה כזו מגיעה מ-Inbounds מסוג `TUN`, ‏`Tailcat` ו-`Cloudflared` ומ-Endpoints, וניתן לנתב אותה ל-Outbounds מסוג `Direct` ו-`Bridge` ול-Endpoints.
 
 </Callout>
 
@@ -523,6 +523,7 @@ title: כלל ניתוב
 | סוג         | התאמה                                              |
 |-------------|----------------------------------------------------|
 | `tailscale` | התאמה לדומייני MagicDNS ולכתובות ה-IP המותרות של העמיתים      |
+| `netbird`   | התאמה לדומייני ה-DNS, לעמיתים ולנתיבים של NetBird             |
 | `wireguard` | התאמה לכתובות ה-IP המותרות של העמיתים |
 | `openvpn-client` | התאמה לנתיבי המנהרה, לדומייני split DNS ולדומייני חיפוש |
 | `openconnect` | התאמה לנתיבי המנהרה, לדומייני split DNS ולדומייני חיפוש |
@@ -546,6 +547,7 @@ title: כלל ניתוב
 | `dhcp`        | התאמה לשרתי DNS מ-DHCP |
 | `resolved`    | התאמה לשרתי DNS מקישורי systemd-resolved |
 | `tailscale`   | התאמה לשרתי ה-DNS של ה-tailnet |
+| `netbird`     | התאמה לשרתי השמות של רשת NetBird |
 | `openvpn`     | התאמה לשרתי DNS שנדחפו על ידי שרת ה-VPN |
 | `openconnect` | התאמה לשרתי DNS שנדחפו על ידי שרת ה-VPN |
 | `ikev2`       | התאמה לשרתי DNS שנדחפו על ידי שרת ה-VPN |
@@ -563,6 +565,7 @@ title: כלל ניתוב
 | `dhcp`        | התאמה לדומייני חיפוש מ-DHCP |
 | `resolved`    | התאמה לדומייני חיפוש מקישורי systemd-resolved |
 | `tailscale`   | התאמה לדומייני החיפוש של ה-tailnet |
+| `netbird`     | התאמה לדומייני החיפוש של רשת NetBird |
 | `openvpn`     | התאמה לדומייני חיפוש שנדחפו על ידי שרת ה-VPN |
 | `openconnect` | התאמה לדומייני חיפוש שנדחפו על ידי שרת ה-VPN |
 | `ikev2`       | התאמה לדומייני split DNS שנדחפו על ידי שרת ה-VPN |

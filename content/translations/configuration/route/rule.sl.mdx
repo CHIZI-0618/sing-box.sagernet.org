@@ -279,7 +279,7 @@ Zaznana vrsta odjemalca; podrobnosti so v [Zaznavanje protokola](/configuration/
 
 Lahko zahteve ICMP echo (ping) ujemate prek novega omrežja `icmp`.
 
-Takšen promet izvira iz dohodnih povezav `TUN`, `WireGuard` in `Tailscale` ter ga je mogoče usmeriti v odhodne povezave `Direct`, `WireGuard` in `Tailscale`.
+Takšen promet izvira iz dohodnih povezav `TUN`, `Tailcat` in `Cloudflared` ter končnih točk, usmeriti pa ga je mogoče v odhodni povezavi `Direct` in `Bridge` ter končne točke.
 
 </Callout>
 
@@ -523,6 +523,7 @@ Ujema prednostne poti določenih odhodnih povezav.
 | Vrsta | Ujemanje |
 |---|---|
 | `tailscale` | Ujema domene MagicDNS in dovoljene naslove IP vrstnikov |
+| `netbird`   | Ujema domene DNS, vrstnike in poti NetBird              |
 | `wireguard` | Ujema dovoljene naslove IP vrstnikov |
 | `openvpn-client` | Ujema poti tunela, domene deljenega DNS in iskalne domene |
 | `openconnect` | Ujema poti tunela, domene deljenega DNS in iskalne domene |
@@ -546,6 +547,7 @@ Ujemanje z naslovi strežnikov navedenih strežnikov DNS.
 | `dhcp`        | Ujema strežnike DNS iz DHCP                   |
 | `resolved`    | Ujema strežnike DNS iz povezav systemd-resolved |
 | `tailscale`   | Ujema razreševalnike DNS omrežja tailnet      |
+| `netbird`     | Ujema imenske strežnike omrežja NetBird       |
 | `openvpn`     | Ujema strežnike DNS, ki jih potisne strežnik VPN |
 | `openconnect` | Ujema strežnike DNS, ki jih potisne strežnik VPN |
 | `ikev2`       | Ujema strežnike DNS, ki jih potisne strežnik VPN |
@@ -563,6 +565,7 @@ Ujemanje z iskalnimi domenami navedenih strežnikov DNS.
 | `dhcp`        | Ujema iskalne domene iz DHCP                     |
 | `resolved`    | Ujema iskalne domene iz povezav systemd-resolved |
 | `tailscale`   | Ujema iskalne domene omrežja tailnet             |
+| `netbird`     | Ujema iskalne domene omrežja NetBird             |
 | `openvpn`     | Ujema iskalne domene, ki jih potisne strežnik VPN |
 | `openconnect` | Ujema iskalne domene, ki jih potisne strežnik VPN |
 | `ikev2`       | Ujema domene split DNS, ki jih potisne strežnik VPN |

@@ -1,0 +1,68 @@
+---
+title: NetBird
+---
+
+<Callout type="info" title="Από το sing-box 1.15.0" />
+
+### Δομή [#structure]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "netbird",
+        "tag": "",
+
+        "endpoint": "nb-ep",
+        "accept_default_resolvers": false,
+        "accept_search_domain": false
+      }
+    ]
+  }
+}
+```
+
+### Πεδία [#fields]
+
+#### endpoint
+
+**Υποχρεωτικό**
+
+Το tag του [Endpoint NetBird](/configuration/endpoint/netbird/).
+
+#### accept_default_resolvers
+
+Χρήση των διακομιστών ονομάτων χωρίς τομείς αντιστοίχισης για τα υπόλοιπα ερωτήματα.
+
+#### accept_search_domain
+
+Δοκιμή κάθε τομέα αναζήτησης με τη σειρά κατά την επίλυση ονόματος μίας ετικέτας.
+
+### Παράδειγμα [#example]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "local",
+        "tag": "local"
+      },
+      {
+        "type": "netbird",
+        "tag": "nb",
+        "endpoint": "nb-ep"
+      }
+    ],
+    "rules": [
+      {
+        "preferred_by": "nb",
+        "action": "route",
+        "server": "nb"
+      }
+    ],
+    "final": "local"
+  }
+}
+```

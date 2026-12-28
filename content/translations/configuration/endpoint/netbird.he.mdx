@@ -1,0 +1,156 @@
+---
+title: NetBird
+---
+
+<Callout type="info" title="החל מ-sing-box 1.15.0" />
+
+### מבנה [#structure]
+
+```json
+{
+  "type": "netbird",
+  "tag": "nb-ep",
+
+  "state_directory": "",
+  "management_url": "",
+  "setup_key": "",
+  "hostname": "",
+  "extra_dns_labels": [],
+  "pre_shared_key": "",
+  "post_quantum": "",
+  "exit_node": "",
+  "relay_dialer": {},
+  "wireguard_dialer": {},
+  "listen_port": 0,
+  "system": false,
+  "name": "",
+  "mtu": 1280,
+  "on_demand": false,
+
+  ... // שדות UDP NAT
+  ... // שדות חיוג
+}
+```
+
+### שדות [#fields]
+
+#### state_directory
+
+התיקייה שבה מאוחסן מצב NetBird.
+
+כברירת מחדל נעשה שימוש ב-`netbird`.
+
+#### management_url
+
+כתובת ה-URL של שרת הניהול.
+
+כברירת מחדל נעשה שימוש ב-`https://api.netbird.io:443`.
+
+#### setup_key
+
+מפתח ההגדרה (setup key) לרישום העמית.
+
+#### hostname
+
+שם המארח של העמית.
+
+כברירת מחדל נעשה שימוש בשם המארח של המערכת, או בשם המכשיר ב-iOS, ב-tvOS וב-Android.
+
+#### extra_dns_labels
+
+תוויות DNS נוספות של העמית.
+
+דורש מפתח הגדרה המאפשר תוויות DNS נוספות.
+
+#### pre_shared_key
+
+המפתח המשותף מראש של WireGuard.
+
+#### post_quantum
+
+שימוש ב-ML-KEM להחלפת מפתחות של WireGuard.
+
+| ערך         | התנהגות |
+|-------------|---------|
+| `preferred` | העדפת החלפת מפתחות היברידית ואפשור החלפת מפתחות קלאסית. |
+| `required`  | חיוב החלפת מפתחות היברידית. |
+
+מושבת כברירת מחדל.
+
+#### exit_node
+
+מזהה הרשת של צומת היציאה (exit node), או השם, כתובת ה-IP או המפתח הציבורי של העמית לשימוש.
+
+כברירת מחדל נעשה שימוש בצומת היציאה ששרת הניהול מחיל באופן אוטומטי.
+
+#### relay_dialer
+
+[שדות חיוג](/configuration/shared/dial/) המשמשים לחיבור לשרתי ממסר (relay).
+
+#### wireguard_dialer
+
+[שדות חיוג](/configuration/shared/dial/) המשמשים לחיבורים ישירים לעמיתים אחרים.
+
+#### listen_port
+
+פורט ה-UDP להאזנה.
+
+כברירת מחדל נבחר פורט באופן אוטומטי.
+
+מתנגש עם `wireguard_dialer.detour`.
+
+#### system
+
+שימוש בממשק מערכת.
+
+דורש הרשאות מוגברות ואינו יכול להתנגש עם ממשקי מערכת קיימים.
+
+#### name
+
+שם ממשק מותאם אישית עבור ממשק המערכת.
+
+כברירת מחדל נעשה שימוש בשם ממשק `netbird` שנוצר באופן אוטומטי.
+
+#### mtu
+
+‏MTU של המנהרה.
+
+כברירת מחדל נעשה שימוש ב-`1280`.
+
+#### on_demand
+
+אפשור ניתוק נקודת הקצה בעת הצורך.
+
+### שדות UDP NAT [#udp-nat-fields]
+
+לפרטים ראו [שדות UDP NAT](/configuration/shared/udp-nat/).
+
+### שדות חיוג [#dial-fields]
+
+<Callout type="info">
+
+שדות חיוג בנקודות הקצה של NetBird שולטים רק באופן החיבור למישור הבקרה (control plane).
+
+</Callout>
+
+לפרטים ראו [שדות חיוג](/configuration/shared/dial/).
+
+### אפשרויות tag [#tag-options]
+
+לשימוש ראו [אפשרויות tag](/configuration/shared/tag-options/).
+
+```json
+{
+  "exit_node": ""
+}
+```
+
+#### exit_node
+
+**חובה**
+
+מזהה הרשת של צומת היציאה (exit node), או השם, כתובת ה-IP או המפתח הציבורי של העמית לשימוש.
+
+### אימות אינטראקטיבי [#interactive-authentication]
+
+יש להשתמש ב-`כלים` > `נקודות קצה` בלוח הבקרה של sing-box או בכל לקוח גרפי של sing-box לצורך אימות וניהול של נקודת הקצה.

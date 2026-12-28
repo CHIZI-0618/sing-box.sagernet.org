@@ -1,0 +1,156 @@
+---
+title: NetBird
+---
+
+<Callout type="info" title="Siden sing-box 1.15.0" />
+
+### Struktur [#structure]
+
+```json
+{
+  "type": "netbird",
+  "tag": "nb-ep",
+
+  "state_directory": "",
+  "management_url": "",
+  "setup_key": "",
+  "hostname": "",
+  "extra_dns_labels": [],
+  "pre_shared_key": "",
+  "post_quantum": "",
+  "exit_node": "",
+  "relay_dialer": {},
+  "wireguard_dialer": {},
+  "listen_port": 0,
+  "system": false,
+  "name": "",
+  "mtu": 1280,
+  "on_demand": false,
+
+  ... // UDP NAT-felter
+  ... // Dial-felter
+}
+```
+
+### Felter [#fields]
+
+#### state_directory
+
+Mappen, hvor NetBird-tilstanden gemmes.
+
+`netbird` bruges som standard.
+
+#### management_url
+
+URL til administrationsserveren.
+
+`https://api.netbird.io:443` bruges som standard.
+
+#### setup_key
+
+Opsætningsnøglen til at registrere peeren.
+
+#### hostname
+
+Peerens værtsnavn.
+
+Systemets værtsnavn bruges som standard, eller enhedsnavnet på iOS, tvOS og Android.
+
+#### extra_dns_labels
+
+Ekstra DNS-etiketter for peeren.
+
+Kræver en opsætningsnøgle, der tillader ekstra DNS-etiketter.
+
+#### pre_shared_key
+
+Foruddelt nøgle for WireGuard.
+
+#### post_quantum
+
+Brug ML-KEM til WireGuard-nøgleudveksling.
+
+| Værdi | Adfærd |
+|-------------|----------|
+| `preferred` | Foretræk hybrid nøgleudveksling, og tillad klassisk nøgleudveksling. |
+| `required` | Kræv hybrid nøgleudveksling. |
+
+Deaktiveret som standard.
+
+#### exit_node
+
+Netværks-id for exit-noden eller navn, IP-adresse eller offentlig nøgle for den peer, der skal bruges.
+
+Den exit-node, som administrationsserveren automatisk anvender, bruges som standard.
+
+#### relay_dialer
+
+[Dial-felter](/configuration/shared/dial/), der bruges til at oprette forbindelse til relay-servere.
+
+#### wireguard_dialer
+
+[Dial-felter](/configuration/shared/dial/), der bruges til direkte forbindelser til andre peers.
+
+#### listen_port
+
+UDP-porten, der lyttes på.
+
+Der vælges automatisk en port som standard.
+
+Konflikt med `wireguard_dialer.detour`.
+
+#### system
+
+Brug systemgrænseflade.
+
+Kræver rettigheder og må ikke være i konflikt med eksisterende systemgrænseflader.
+
+#### name
+
+Tilpasset grænsefladenavn til systemgrænseflade.
+
+Et automatisk genereret `netbird`-grænsefladenavn bruges som standard.
+
+#### mtu
+
+Tunnelens MTU.
+
+`1280` bruges som standard.
+
+#### on_demand
+
+Tillad, at slutpunktet afbrydes, når det er nødvendigt.
+
+### UDP NAT-felter [#udp-nat-fields]
+
+Se [UDP NAT-felter](/configuration/shared/udp-nat/) for detaljer.
+
+### Dial-felter [#dial-fields]
+
+<Callout type="info">
+
+Dial-felter i NetBird-slutpunkter styrer kun, hvordan der oprettes forbindelse til kontrolplanet.
+
+</Callout>
+
+Se [Dial-felter](/configuration/shared/dial/) for detaljer.
+
+### Tag-indstillinger [#tag-options]
+
+Se [Tag-indstillinger](/configuration/shared/tag-options/) for anvendelse.
+
+```json
+{
+  "exit_node": ""
+}
+```
+
+#### exit_node
+
+**Påkrævet**
+
+Netværks-id for exit-noden eller navn, IP-adresse eller offentlig nøgle for den peer, der skal bruges.
+
+### Interaktiv godkendelse [#interactive-authentication]
+
+Brug `Værktøjer` > `Slutpunkter` i sing-box-dashboardet eller en hvilken som helst grafisk sing-box-klient til at godkende og administrere slutpunktet.

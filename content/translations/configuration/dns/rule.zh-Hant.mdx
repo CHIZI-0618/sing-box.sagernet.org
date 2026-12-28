@@ -588,6 +588,7 @@ GeoIP 已棄用，並將在 sing-box 1.12.0 中移除，請參閱[遷移指南](
 | `local`       | 比對 hosts 項目、鄰居解析的主機及 mDNS 本機網域 |
 | `mdns`        | 比對 mDNS 本機網域（`*.local.` 及 IPv4/IPv6 鏈路本機反向區域） |
 | `tailscale`   | 比對 MagicDNS 主機及 DNS 路由後綴 |
+| `netbird`     | 比對 NetBird DNS 名稱、區域及比對網域 |
 | `openvpn`     | 比對 VPN 伺服器推送的分割 DNS 及搜尋網域 |
 | `openconnect` | 比對 VPN 伺服器推送的分割 DNS 及搜尋網域 |
 | `ikev2`       | 比對 VPN 伺服器推送的分割 DNS 網域 |
@@ -606,6 +607,7 @@ GeoIP 已棄用，並將在 sing-box 1.12.0 中移除，請參閱[遷移指南](
 | `dhcp`        | 比對來自 DHCP 的 DNS 伺服器 |
 | `resolved`    | 比對來自 systemd-resolved 鏈路的 DNS 伺服器 |
 | `tailscale`   | 比對 tailnet 的 DNS 解析器 |
+| `netbird`     | 比對 NetBird 網路的名稱伺服器  |
 | `openvpn`     | 比對 VPN 伺服器推送的 DNS 伺服器 |
 | `openconnect` | 比對 VPN 伺服器推送的 DNS 伺服器 |
 | `ikev2`       | 比對 VPN 伺服器推送的 DNS 伺服器 |
@@ -623,6 +625,7 @@ GeoIP 已棄用，並將在 sing-box 1.12.0 中移除，請參閱[遷移指南](
 | `dhcp`        | 比對來自 DHCP 的搜尋網域 |
 | `resolved`    | 比對來自 systemd-resolved 鏈路的搜尋網域 |
 | `tailscale`   | 比對 tailnet 的搜尋網域 |
+| `netbird`     | 比對 NetBird 網路的搜尋網域 |
 | `openvpn`     | 比對 VPN 伺服器推送的搜尋網域 |
 | `openconnect` | 比對 VPN 伺服器推送的搜尋網域 |
 | `ikev2`       | 比對 VPN 伺服器推送的分割 DNS 網域 |

@@ -1,0 +1,156 @@
+---
+title: NetBird
+---
+
+<Callout type="info" title="Des de sing-box 1.15.0" />
+
+### Estructura [#structure]
+
+```json
+{
+  "type": "netbird",
+  "tag": "nb-ep",
+
+  "state_directory": "",
+  "management_url": "",
+  "setup_key": "",
+  "hostname": "",
+  "extra_dns_labels": [],
+  "pre_shared_key": "",
+  "post_quantum": "",
+  "exit_node": "",
+  "relay_dialer": {},
+  "wireguard_dialer": {},
+  "listen_port": 0,
+  "system": false,
+  "name": "",
+  "mtu": 1280,
+  "on_demand": false,
+
+  ... // Camps de NAT UDP
+  ... // Camps de connexió
+}
+```
+
+### Camps [#fields]
+
+#### state_directory
+
+El directori on es desa l’estat de NetBird.
+
+Per defecte s’utilitza `netbird`.
+
+#### management_url
+
+L’URL del servidor de gestió.
+
+Per defecte s’utilitza `https://api.netbird.io:443`.
+
+#### setup_key
+
+La clau de configuració per registrar l’igual.
+
+#### hostname
+
+El nom d’amfitrió de l’igual.
+
+Per defecte s’utilitza el nom d’amfitrió del sistema o, a iOS, tvOS i Android, el nom del dispositiu.
+
+#### extra_dns_labels
+
+Etiquetes DNS addicionals de l’igual.
+
+Requereix una clau de configuració que permeti etiquetes DNS addicionals.
+
+#### pre_shared_key
+
+Clau precompartida de WireGuard.
+
+#### post_quantum
+
+Utilitza ML-KEM per a l’intercanvi de claus de WireGuard.
+
+| Valor       | Comportament |
+|-------------|----------|
+| `preferred` | Prefereix l’intercanvi de claus híbrid i permet l’intercanvi clàssic. |
+| `required`  | Requereix l’intercanvi de claus híbrid. |
+
+Desactivat per defecte.
+
+#### exit_node
+
+L’ID de xarxa del node de sortida, o el nom, l’adreça IP o la clau pública de l’igual que cal utilitzar.
+
+Per defecte s’utilitza el node de sortida que aplica automàticament el servidor de gestió.
+
+#### relay_dialer
+
+[Camps de connexió](/configuration/shared/dial/) utilitzats per connectar-se als servidors de retransmissió.
+
+#### wireguard_dialer
+
+[Camps de connexió](/configuration/shared/dial/) utilitzats per a les connexions directes amb altres iguals.
+
+#### listen_port
+
+El port UDP on s’escolta.
+
+Per defecte es tria un port automàticament.
+
+Entra en conflicte amb `wireguard_dialer.detour`.
+
+#### system
+
+Utilitza una interfície del sistema.
+
+Requereix privilegis i no pot entrar en conflicte amb les interfícies del sistema existents.
+
+#### name
+
+Nom personalitzat de la interfície del sistema.
+
+Per defecte s’utilitza un nom d’interfície `netbird` generat automàticament.
+
+#### mtu
+
+MTU del túnel.
+
+Per defecte s’utilitza `1280`.
+
+#### on_demand
+
+Permet desconnectar el punt final quan calgui.
+
+### Camps de NAT UDP [#udp-nat-fields]
+
+Consulta [Camps de NAT UDP](/configuration/shared/udp-nat/) per a més detalls.
+
+### Camps de connexió [#dial-fields]
+
+<Callout type="info">
+
+Als punts finals NetBird, els camps de connexió només controlen com es connecta al pla de control.
+
+</Callout>
+
+Consulta [Camps de connexió](/configuration/shared/dial/) per a més detalls.
+
+### Opcions d’etiqueta [#tag-options]
+
+Consulta [Opcions d’etiqueta](/configuration/shared/tag-options/) per a l’ús.
+
+```json
+{
+  "exit_node": ""
+}
+```
+
+#### exit_node
+
+**Obligatori**
+
+L’ID de xarxa del node de sortida, o el nom, l’adreça IP o la clau pública de l’igual que cal utilitzar.
+
+### Autenticació interactiva [#interactive-authentication]
+
+Utilitza `Eines` > `Punts finals` al tauler de sing-box o a qualsevol client gràfic de sing-box per autenticar i gestionar el punt final.

@@ -1,0 +1,156 @@
+---
+title: NetBird
+---
+
+<Callout type="info" title="sing-box 1.15.0:sta alkaen" />
+
+### Rakenne [#structure]
+
+```json
+{
+  "type": "netbird",
+  "tag": "nb-ep",
+
+  "state_directory": "",
+  "management_url": "",
+  "setup_key": "",
+  "hostname": "",
+  "extra_dns_labels": [],
+  "pre_shared_key": "",
+  "post_quantum": "",
+  "exit_node": "",
+  "relay_dialer": {},
+  "wireguard_dialer": {},
+  "listen_port": 0,
+  "system": false,
+  "name": "",
+  "mtu": 1280,
+  "on_demand": false,
+
+  ... // UDP NAT -kentät
+  ... // Dial-kentät
+}
+```
+
+### Kentät [#fields]
+
+#### state_directory
+
+Hakemisto, johon NetBirdin tila tallennetaan.
+
+Oletuksena käytetään arvoa `netbird`.
+
+#### management_url
+
+Hallintapalvelimen URL-osoite.
+
+Oletuksena käytetään arvoa `https://api.netbird.io:443`.
+
+#### setup_key
+
+Käyttöönottoavain vertaisen rekisteröimiseen.
+
+#### hostname
+
+Vertaisen isäntänimi.
+
+Oletuksena käytetään järjestelmän isäntänimeä tai iOS:ssä, tvOS:ssä ja Androidissa laitteen nimeä.
+
+#### extra_dns_labels
+
+Vertaisen ylimääräiset DNS-nimiosat.
+
+Vaatii käyttöönottoavaimen, joka sallii ylimääräiset DNS-nimiosat.
+
+#### pre_shared_key
+
+WireGuardin esijaettu avain.
+
+#### post_quantum
+
+Käytä ML-KEM:iä WireGuardin avaintenvaihdossa.
+
+| Arvo | Toiminta |
+|-------------|----------|
+| `preferred` | Suosi hybridiavaintenvaihtoa ja salli perinteinen avaintenvaihto. |
+| `required` | Vaadi hybridiavaintenvaihto. |
+
+Poissa käytöstä oletuksena.
+
+#### exit_node
+
+Poistumissolmun verkkotunniste tai käytettävän vertaisen nimi, IP-osoite tai julkinen avain.
+
+Oletuksena käytetään hallintapalvelimen automaattisesti käyttöön ottamaa poistumissolmua.
+
+#### relay_dialer
+
+[Dial-kentät](/configuration/shared/dial/), joita käytetään yhteyden muodostamiseen välityspalvelimiin (relay).
+
+#### wireguard_dialer
+
+[Dial-kentät](/configuration/shared/dial/), joita käytetään suoriin yhteyksiin muihin vertaisiin.
+
+#### listen_port
+
+UDP-portti, jota kuunnellaan.
+
+Portti valitaan automaattisesti oletuksena.
+
+Ristiriidassa kentän `wireguard_dialer.detour` kanssa.
+
+#### system
+
+Käytä järjestelmän verkkoliitäntää.
+
+Vaatii käyttöoikeudet, eikä se saa olla ristiriidassa olemassa olevien järjestelmäliitäntöjen kanssa.
+
+#### name
+
+Mukautettu nimi järjestelmän verkkoliitännälle.
+
+Oletuksena käytetään automaattisesti luotua `netbird`-liitännän nimeä.
+
+#### mtu
+
+Tunnelin MTU.
+
+Oletuksena käytetään arvoa `1280`.
+
+#### on_demand
+
+Salli päätepisteen yhteyden katkaiseminen tarvittaessa.
+
+### UDP NAT -kentät [#udp-nat-fields]
+
+Katso lisätietoja kohdasta [UDP NAT -kentät](/configuration/shared/udp-nat/).
+
+### Dial-kentät [#dial-fields]
+
+<Callout type="info">
+
+NetBird-päätepisteiden Dial-kentät ohjaavat vain yhteyden muodostamista ohjaustasoon.
+
+</Callout>
+
+Katso lisätietoja kohdasta [Dial-kentät](/configuration/shared/dial/).
+
+### Tunnisteasetukset [#tag-options]
+
+Katso käyttö kohdasta [Tunnisteasetukset](/configuration/shared/tag-options/).
+
+```json
+{
+  "exit_node": ""
+}
+```
+
+#### exit_node
+
+**Pakollinen**
+
+Poistumissolmun verkkotunniste tai käytettävän vertaisen nimi, IP-osoite tai julkinen avain.
+
+### Vuorovaikutteinen todennus [#interactive-authentication]
+
+Todenna ja hallitse päätepistettä sing-boxin hallintapaneelin tai minkä tahansa sing-boxin graafisen asiakkaan kohdassa `Työkalut` > `Päätepisteet`.

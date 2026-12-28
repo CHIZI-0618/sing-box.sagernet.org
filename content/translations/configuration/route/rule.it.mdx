@@ -279,7 +279,7 @@ Tipo di client rilevato, vedi [Sniffing dei protocolli](/configuration/route/sni
 
 Puoi intercettare le richieste ICMP echo (ping) tramite la nuova rete `icmp`.
 
-Questo traffico ha origine dagli inbound `TUN`, `WireGuard` e `Tailscale` e può essere instradato agli outbound `Direct`, `WireGuard` e `Tailscale`.
+Questo traffico ha origine dagli inbound `TUN`, `Tailcat` e `Cloudflared` e dagli endpoint, e può essere instradato agli outbound `Direct` e `Bridge` e agli endpoint.
 
 </Callout>
 
@@ -523,6 +523,7 @@ Corrisponde alle rotte preferite degli outbound specificati.
 | Tipo           | Corrispondenza                                                                                                 |
 |----------------|----------------------------------------------------------------------------------------------------------------|
 | `tailscale`    | Corrisponde ai domini MagicDNS e agli IP consentiti dei peer                                                   |
+| `netbird`      | Corrisponde ai domini DNS, ai peer e alle route NetBird                                                        |
 | `wireguard`    | Corrisponde agli IP consentiti dei peer                                                                        |
 | `openvpn-client` | Corrisponde alle rotte del tunnel, ai domini split DNS e ai domini di ricerca |
 | `openconnect` | Corrisponde alle rotte del tunnel, ai domini split DNS e ai domini di ricerca |
@@ -546,6 +547,7 @@ Corrisponde agli indirizzi server dei server DNS specificati.
 | `dhcp`        | Corrisponde ai server DNS ottenuti da DHCP                 |
 | `resolved`    | Corrisponde ai server DNS dai collegamenti systemd-resolved |
 | `tailscale`   | Corrisponde ai risolutori DNS della tailnet                |
+| `netbird`     | Corrisponde ai server dei nomi della rete NetBird          |
 | `openvpn`     | Corrisponde ai server DNS inviati dal server VPN           |
 | `openconnect` | Corrisponde ai server DNS inviati dal server VPN           |
 | `ikev2`       | Corrisponde ai server DNS inviati dal server VPN           |
@@ -563,6 +565,7 @@ Corrisponde ai domini di ricerca dei server DNS specificati.
 | `dhcp`        | Corrisponde ai domini di ricerca ottenuti da DHCP               |
 | `resolved`    | Corrisponde ai domini di ricerca dai collegamenti systemd-resolved |
 | `tailscale`   | Corrisponde ai domini di ricerca della tailnet                  |
+| `netbird`     | Corrisponde ai domini di ricerca della rete NetBird             |
 | `openvpn`     | Corrisponde ai domini di ricerca inviati dal server VPN         |
 | `openconnect` | Corrisponde ai domini di ricerca inviati dal server VPN         |
 | `ikev2`       | Corrisponde ai domini split DNS inviati dal server VPN          |

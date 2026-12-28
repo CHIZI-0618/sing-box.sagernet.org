@@ -279,7 +279,7 @@ Egyeztetés a hitelesített felhasználónévvel. A részleteket lásd az adott 
 
 Az új `icmp` hálózattal az ICMP echo (ping) kérések is illeszthetők.
 
-Az ilyen forgalom `TUN`, `WireGuard` és `Tailscale` inboundokból ered, és `Direct`, `WireGuard` és `Tailscale` outboundokra irányítható.
+Az ilyen forgalom `TUN`, `Tailcat` és `Cloudflared` inboundokból, valamint endpointokból ered, és `Direct` és `Bridge` outboundokra, valamint endpointokra irányítható.
 
 </Callout>
 
@@ -523,6 +523,7 @@ A megadott outboundok előnyben részesített útvonalainak illesztése.
 | Típus          | Illesztés                                                                                       |
 |----------------|-------------------------------------------------------------------------------------------------|
 | `tailscale`    | MagicDNS-tartományok és a partnerek engedélyezett IP-címeinek illesztése                        |
+| `netbird`      | A NetBird DNS-tartományainak, partnereinek és útvonalainak illesztése                           |
 | `wireguard`    | A partnerek engedélyezett IP-címeinek illesztése                                                |
 | `openvpn-client` | Alagútútvonalak, split DNS tartományok és keresési tartományok illesztése |
 | `openconnect` | Alagútútvonalak, split DNS tartományok és keresési tartományok illesztése |
@@ -546,6 +547,7 @@ A megadott DNS-kiszolgálók szervercímeinek illesztése.
 | `dhcp`        | DHCP-ből kapott DNS-kiszolgálók illesztése                        |
 | `resolved`    | systemd-resolved linkekből származó DNS-kiszolgálók illesztése    |
 | `tailscale`   | A tailnet DNS-feloldóinak illesztése                              |
+| `netbird`     | A NetBird-hálózat névkiszolgálóinak illesztése                    |
 | `openvpn`     | A VPN-szerver által küldött DNS-kiszolgálók illesztése            |
 | `openconnect` | A VPN-szerver által küldött DNS-kiszolgálók illesztése            |
 | `ikev2`       | A VPN-szerver által küldött DNS-kiszolgálók illesztése            |
@@ -563,6 +565,7 @@ A megadott DNS-kiszolgálók keresési tartományainak illesztése.
 | `dhcp`        | DHCP-ből kapott keresési tartományok illesztése                     |
 | `resolved`    | systemd-resolved linkekből származó keresési tartományok illesztése |
 | `tailscale`   | A tailnet keresési tartományainak illesztése                        |
+| `netbird`     | A NetBird-hálózat keresési tartományainak illesztése                |
 | `openvpn`     | A VPN-szerver által küldött keresési tartományok illesztése         |
 | `openconnect` | A VPN-szerver által küldött keresési tartományok illesztése         |
 | `ikev2`       | A VPN-szerver által küldött split DNS tartományok illesztése        |

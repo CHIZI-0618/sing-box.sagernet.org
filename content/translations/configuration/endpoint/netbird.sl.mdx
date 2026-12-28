@@ -1,0 +1,156 @@
+---
+title: NetBird
+---
+
+<Callout type="info" title="Od različice sing-box 1.15.0" />
+
+### Struktura [#structure]
+
+```json
+{
+  "type": "netbird",
+  "tag": "nb-ep",
+
+  "state_directory": "",
+  "management_url": "",
+  "setup_key": "",
+  "hostname": "",
+  "extra_dns_labels": [],
+  "pre_shared_key": "",
+  "post_quantum": "",
+  "exit_node": "",
+  "relay_dialer": {},
+  "wireguard_dialer": {},
+  "listen_port": 0,
+  "system": false,
+  "name": "",
+  "mtu": 1280,
+  "on_demand": false,
+
+  ... // Polja UDP NAT
+  ... // Polja za povezovanje
+}
+```
+
+### Polja [#fields]
+
+#### state_directory
+
+Imenik, v katerem je shranjeno stanje storitve NetBird.
+
+Privzeto se uporablja `netbird`.
+
+#### management_url
+
+URL upravljalnega strežnika.
+
+Privzeto se uporablja `https://api.netbird.io:443`.
+
+#### setup_key
+
+Namestitveni ključ (setup key) za registracijo vrstnika.
+
+#### hostname
+
+Ime gostitelja vrstnika.
+
+Privzeto se uporablja ime gostitelja sistema, v sistemih iOS, tvOS in Android pa ime naprave.
+
+#### extra_dns_labels
+
+Dodatne oznake DNS vrstnika.
+
+Zahteva namestitveni ključ, ki dovoljuje dodatne oznake DNS.
+
+#### pre_shared_key
+
+Vnaprej deljeni ključ WireGuard.
+
+#### post_quantum
+
+Uporabi ML-KEM za izmenjavo ključev WireGuard.
+
+| Vrednost    | Vedenje |
+|-------------|----------|
+| `preferred` | Daje prednost hibridni izmenjavi ključev in dovoli klasično izmenjavo ključev. |
+| `required`  | Zahteva hibridno izmenjavo ključev. |
+
+Privzeto onemogočeno.
+
+#### exit_node
+
+ID omrežja izhodnega vozlišča ali ime, naslov IP oziroma javni ključ vrstnika za uporabo.
+
+Privzeto se uporablja izhodno vozlišče, ki ga samodejno uveljavi upravljalni strežnik.
+
+#### relay_dialer
+
+[Polja za povezovanje](/configuration/shared/dial/), ki se uporabljajo za povezovanje s posredniškimi strežniki (relay).
+
+#### wireguard_dialer
+
+[Polja za povezovanje](/configuration/shared/dial/), ki se uporabljajo za neposredne povezave z drugimi vrstniki.
+
+#### listen_port
+
+Vrata UDP za poslušanje.
+
+Privzeto se vrata izberejo samodejno.
+
+V sporu z `wireguard_dialer.detour`.
+
+#### system
+
+Uporabi sistemski vmesnik.
+
+Zahteva privilegije in ne sme biti v sporu z obstoječimi sistemskimi vmesniki.
+
+#### name
+
+Ime sistemskega vmesnika po meri.
+
+Privzeto se uporabi samodejno ustvarjeno ime vmesnika `netbird`.
+
+#### mtu
+
+MTU tunela.
+
+Privzeto se uporablja `1280`.
+
+#### on_demand
+
+Dovoli, da se končna točka po potrebi odklopi.
+
+### Polja UDP NAT [#udp-nat-fields]
+
+Podrobnosti so v [Polja UDP NAT](/configuration/shared/udp-nat/).
+
+### Polja za povezovanje [#dial-fields]
+
+<Callout type="info">
+
+Polja za povezovanje v končnih točkah NetBird nadzirajo samo način povezovanja z nadzorno ravnino.
+
+</Callout>
+
+Podrobnosti so v [Polja za povezovanje](/configuration/shared/dial/).
+
+### Možnosti oznake [#tag-options]
+
+Način uporabe je opisan v [Možnosti oznake](/configuration/shared/tag-options/).
+
+```json
+{
+  "exit_node": ""
+}
+```
+
+#### exit_node
+
+**Obvezno**
+
+ID omrežja izhodnega vozlišča ali ime, naslov IP oziroma javni ključ vrstnika za uporabo.
+
+### Interaktivno preverjanje pristnosti [#interactive-authentication]
+
+Za preverjanje pristnosti in upravljanje končne točke uporabite `Orodja` > `Končne točke` na nadzorni plošči sing-box ali v katerem koli grafičnem odjemalcu sing-box.

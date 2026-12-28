@@ -1,0 +1,68 @@
+---
+title: NetBird
+---
+
+<Callout type="info" title="sing-box 1.15.0 నుండి" />
+
+### నిర్మాణం [#structure]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "netbird",
+        "tag": "",
+
+        "endpoint": "nb-ep",
+        "accept_default_resolvers": false,
+        "accept_search_domain": false
+      }
+    ]
+  }
+}
+```
+
+### ఫీల్డ్‌లు [#fields]
+
+#### endpoint
+
+**అవసరం**
+
+[NetBird ఎండ్‌పాయింట్](/configuration/endpoint/netbird/) యొక్క ట్యాగ్.
+
+#### accept_default_resolvers
+
+ఇతర ప్రశ్నల కోసం మ్యాచ్ డొమైన్‌లు లేని నేమ్‌సర్వర్‌లను ఉపయోగించండి.
+
+#### accept_search_domain
+
+ఒకే-లేబుల్ పేరును పరిష్కరించేటప్పుడు, ప్రతి సెర్చ్ డొమైన్‌ను క్రమంలో ప్రయత్నించండి.
+
+### ఉదాహరణ [#example]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "local",
+        "tag": "local"
+      },
+      {
+        "type": "netbird",
+        "tag": "nb",
+        "endpoint": "nb-ep"
+      }
+    ],
+    "rules": [
+      {
+        "preferred_by": "nb",
+        "action": "route",
+        "server": "nb"
+      }
+    ],
+    "final": "local"
+  }
+}
+```

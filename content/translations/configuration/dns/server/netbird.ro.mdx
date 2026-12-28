@@ -1,0 +1,68 @@
+---
+title: NetBird
+---
+
+<Callout type="info" title="Începând cu sing-box 1.15.0" />
+
+### Structură [#structure]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "netbird",
+        "tag": "",
+
+        "endpoint": "nb-ep",
+        "accept_default_resolvers": false,
+        "accept_search_domain": false
+      }
+    ]
+  }
+}
+```
+
+### Câmpuri [#fields]
+
+#### endpoint
+
+**Obligatoriu**
+
+Eticheta [punctului final NetBird](/configuration/endpoint/netbird/).
+
+#### accept_default_resolvers
+
+Folosește serverele de nume fără domenii de potrivire pentru celelalte interogări.
+
+#### accept_search_domain
+
+Încearcă pe rând fiecare domeniu de căutare la rezolvarea unui nume cu o singură etichetă.
+
+### Exemplu [#example]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "local",
+        "tag": "local"
+      },
+      {
+        "type": "netbird",
+        "tag": "nb",
+        "endpoint": "nb-ep"
+      }
+    ],
+    "rules": [
+      {
+        "preferred_by": "nb",
+        "action": "route",
+        "server": "nb"
+      }
+    ],
+    "final": "local"
+  }
+}
+```

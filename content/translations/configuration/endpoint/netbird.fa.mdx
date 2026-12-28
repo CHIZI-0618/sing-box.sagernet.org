@@ -1,0 +1,156 @@
+---
+title: NetBird
+---
+
+<Callout type="info" title="از sing-box 1.15.0" />
+
+### ساختار [#structure]
+
+```json
+{
+  "type": "netbird",
+  "tag": "nb-ep",
+
+  "state_directory": "",
+  "management_url": "",
+  "setup_key": "",
+  "hostname": "",
+  "extra_dns_labels": [],
+  "pre_shared_key": "",
+  "post_quantum": "",
+  "exit_node": "",
+  "relay_dialer": {},
+  "wireguard_dialer": {},
+  "listen_port": 0,
+  "system": false,
+  "name": "",
+  "mtu": 1280,
+  "on_demand": false,
+
+  ... // فیلدهای UDP NAT
+  ... // فیلدهای Dial
+}
+```
+
+### فیلدها [#fields]
+
+#### state_directory
+
+پوشه‌ای که وضعیت NetBird در آن ذخیره می‌شود.
+
+به‌طور پیش‌فرض از `netbird` استفاده می‌شود.
+
+#### management_url
+
+نشانی URL سرور مدیریت.
+
+به‌طور پیش‌فرض از `https://api.netbird.io:443` استفاده می‌شود.
+
+#### setup_key
+
+کلید راه‌اندازی (setup key) برای ثبت همتا.
+
+#### hostname
+
+نام میزبان (hostname) همتا.
+
+به‌طور پیش‌فرض از نام میزبان سیستم، یا در iOS، tvOS و Android از نام دستگاه استفاده می‌شود.
+
+#### extra_dns_labels
+
+برچسب‌های DNS اضافی همتا.
+
+نیازمند کلید راه‌اندازی‌ای است که برچسب‌های DNS اضافی را مجاز بداند.
+
+#### pre_shared_key
+
+کلید از پیش اشتراک‌گذاشته‌شدهٔ WireGuard.
+
+#### post_quantum
+
+استفاده از ML-KEM برای تبادل کلید WireGuard.
+
+| مقدار       | رفتار |
+|-------------|-------|
+| `preferred` | ترجیح تبادل کلید ترکیبی و مجاز دانستن تبادل کلید کلاسیک. |
+| `required`  | الزامی کردن تبادل کلید ترکیبی. |
+
+به‌طور پیش‌فرض غیرفعال است.
+
+#### exit_node
+
+شناسهٔ شبکهٔ گرهٔ خروجی (exit node)، یا نام، نشانی IP یا کلید عمومی همتای مورد استفاده.
+
+به‌طور پیش‌فرض از گرهٔ خروجی‌ای استفاده می‌شود که سرور مدیریت به‌طور خودکار اعمال کرده است.
+
+#### relay_dialer
+
+[فیلدهای Dial](/configuration/shared/dial/) مورد استفاده برای اتصال به سرورهای رله (relay).
+
+#### wireguard_dialer
+
+[فیلدهای Dial](/configuration/shared/dial/) مورد استفاده برای اتصال‌های مستقیم به همتایان دیگر.
+
+#### listen_port
+
+پورت UDP برای شنود.
+
+به‌طور پیش‌فرض یک پورت به‌صورت خودکار انتخاب می‌شود.
+
+با `wireguard_dialer.detour` تداخل دارد.
+
+#### system
+
+استفاده از رابط سیستمی.
+
+نیازمند دسترسی سطح بالا است و نباید با رابط‌های سیستمی موجود تداخل داشته باشد.
+
+#### name
+
+نام سفارشی برای رابط سیستمی.
+
+به‌طور پیش‌فرض از یک نام رابط `netbird` که به‌طور خودکار تولید شده استفاده می‌شود.
+
+#### mtu
+
+MTU تونل.
+
+به‌طور پیش‌فرض از `1280` استفاده می‌شود.
+
+#### on_demand
+
+اجازه می‌دهد نقطهٔ پایانی در صورت لزوم قطع شود.
+
+### فیلدهای UDP NAT [#udp-nat-fields]
+
+برای جزئیات، [فیلدهای UDP NAT](/configuration/shared/udp-nat/) را ببینید.
+
+### فیلدهای Dial [#dial-fields]
+
+<Callout type="info">
+
+فیلدهای Dial در نقطه‌های پایانی NetBird فقط نحوهٔ اتصال به صفحهٔ کنترل (control plane) را کنترل می‌کنند.
+
+</Callout>
+
+برای جزئیات، [فیلدهای Dial](/configuration/shared/dial/) را ببینید.
+
+### گزینه‌های برچسب [#tag-options]
+
+برای نحوهٔ استفاده، [گزینه‌های برچسب](/configuration/shared/tag-options/) را ببینید.
+
+```json
+{
+  "exit_node": ""
+}
+```
+
+#### exit_node
+
+**الزامی**
+
+شناسهٔ شبکهٔ گرهٔ خروجی (exit node)، یا نام، نشانی IP یا کلید عمومی همتای مورد استفاده.
+
+### احراز هویت تعاملی [#interactive-authentication]
+
+از `ابزارها` > `نقاط اتصال` در داشبورد sing-box یا هر کلاینت گرافیکی sing-box برای احراز هویت و مدیریت نقطهٔ پایانی استفاده کنید.

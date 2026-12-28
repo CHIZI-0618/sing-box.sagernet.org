@@ -1,0 +1,68 @@
+---
+title: NetBird
+---
+
+<Callout type="info" title="Kể từ sing-box 1.15.0" />
+
+### Cấu trúc [#structure]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "netbird",
+        "tag": "",
+
+        "endpoint": "nb-ep",
+        "accept_default_resolvers": false,
+        "accept_search_domain": false
+      }
+    ]
+  }
+}
+```
+
+### Các trường [#fields]
+
+#### endpoint
+
+**Bắt buộc**
+
+Tag của [Điểm cuối NetBird](/configuration/endpoint/netbird/).
+
+#### accept_default_resolvers
+
+Sử dụng các máy chủ tên không có tên miền khớp cho các truy vấn khác.
+
+#### accept_search_domain
+
+Thử lần lượt từng tên miền tìm kiếm khi phân giải tên một nhãn.
+
+### Ví dụ [#example]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "local",
+        "tag": "local"
+      },
+      {
+        "type": "netbird",
+        "tag": "nb",
+        "endpoint": "nb-ep"
+      }
+    ],
+    "rules": [
+      {
+        "preferred_by": "nb",
+        "action": "route",
+        "server": "nb"
+      }
+    ],
+    "final": "local"
+  }
+}
+```

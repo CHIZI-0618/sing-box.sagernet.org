@@ -1,0 +1,68 @@
+---
+title: NetBird
+---
+
+<Callout type="info" title="sing-box 1.15.0 થી" />
+
+### માળખું [#structure]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "netbird",
+        "tag": "",
+
+        "endpoint": "nb-ep",
+        "accept_default_resolvers": false,
+        "accept_search_domain": false
+      }
+    ]
+  }
+}
+```
+
+### ફીલ્ડ [#fields]
+
+#### endpoint
+
+**આવશ્યક**
+
+[NetBird એન્ડપોઇન્ટ](/configuration/endpoint/netbird/)નો ટૅગ.
+
+#### accept_default_resolvers
+
+અન્ય ક્વેરી માટે મૅચ ડોમેન વિનાના નેમસર્વર વાપરો.
+
+#### accept_search_domain
+
+સિંગલ-લેબલ નામ રિઝૉલ્વ કરતી વખતે દરેક સર્ચ ડોમેનને ક્રમમાં અજમાવો.
+
+### ઉદાહરણ [#example]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "local",
+        "tag": "local"
+      },
+      {
+        "type": "netbird",
+        "tag": "nb",
+        "endpoint": "nb-ep"
+      }
+    ],
+    "rules": [
+      {
+        "preferred_by": "nb",
+        "action": "route",
+        "server": "nb"
+      }
+    ],
+    "final": "local"
+  }
+}
+```

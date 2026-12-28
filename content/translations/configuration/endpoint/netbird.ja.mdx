@@ -1,0 +1,156 @@
+---
+title: NetBird
+---
+
+<Callout type="info" title="sing-box 1.15.0以降" />
+
+### 構造
+
+```json
+{
+  "type": "netbird",
+  "tag": "nb-ep",
+
+  "state_directory": "",
+  "management_url": "",
+  "setup_key": "",
+  "hostname": "",
+  "extra_dns_labels": [],
+  "pre_shared_key": "",
+  "post_quantum": "",
+  "exit_node": "",
+  "relay_dialer": {},
+  "wireguard_dialer": {},
+  "listen_port": 0,
+  "system": false,
+  "name": "",
+  "mtu": 1280,
+  "on_demand": false,
+
+  ... // UDP NAT Fields
+  ... // Dial Fields
+}
+```
+
+### フィールド
+
+#### state_directory
+
+NetBirdの状態を保存するディレクトリ。
+
+デフォルトでは`netbird`が使用されます。
+
+#### management_url
+
+管理サーバのURL。
+
+デフォルトでは`https://api.netbird.io:443`が使用されます。
+
+#### setup_key
+
+ピアの登録に使用するセットアップキー。
+
+#### hostname
+
+ピアのホスト名。
+
+デフォルトではシステムのホスト名が使用され、iOS、tvOS、Androidではデバイス名が使用されます。
+
+#### extra_dns_labels
+
+ピアの追加DNSラベル。
+
+追加DNSラベルを許可するセットアップキーが必要です。
+
+#### pre_shared_key
+
+WireGuardの事前共有鍵。
+
+#### post_quantum
+
+WireGuardの鍵交換にML-KEMを使用します。
+
+| 値           | 動作 |
+|-------------|----------|
+| `preferred` | ハイブリッド鍵交換を優先し、従来の鍵交換も許可します。 |
+| `required`  | ハイブリッド鍵交換を必須とします。 |
+
+デフォルトでは無効です。
+
+#### exit_node
+
+使用する出口ノードのネットワークID、またはピアの名前、IPアドレス、もしくは公開鍵。
+
+デフォルトでは、管理サーバによって自動的に適用される出口ノードが使用されます。
+
+#### relay_dialer
+
+リレーサーバへの接続に使用する[ダイヤルフィールド](/configuration/shared/dial/)。
+
+#### wireguard_dialer
+
+ほかのピアへの直接接続に使用する[ダイヤルフィールド](/configuration/shared/dial/)。
+
+#### listen_port
+
+リッスンするUDPポート。
+
+デフォルトではポートが自動的に選択されます。
+
+`wireguard_dialer.detour`と競合します。
+
+#### system
+
+システムインターフェイスを使用します。
+
+特権が必要で、既存のシステムインターフェイスと競合してはなりません。
+
+#### name
+
+システムインターフェイスのカスタムインターフェイス名。
+
+デフォルトでは自動生成された`netbird`インターフェイス名が使用されます。
+
+#### mtu
+
+トンネルのMTU。
+
+デフォルトでは`1280`が使用されます。
+
+#### on_demand
+
+必要に応じてエンドポイントの切断を許可します。
+
+### UDP NATフィールド
+
+詳細は[UDP NATフィールド](/configuration/shared/udp-nat/)を参照してください。
+
+### ダイヤルフィールド
+
+<Callout type="info">
+
+NetBirdエンドポイントのダイヤルフィールドは、コントロールプレーンへの接続方法のみを制御します。
+
+</Callout>
+
+詳細は[ダイヤルフィールド](/configuration/shared/dial/)を参照してください。
+
+### タグオプション [#tag-options]
+
+使用方法については、[タグオプション](/configuration/shared/tag-options/)を参照してください。
+
+```json
+{
+  "exit_node": ""
+}
+```
+
+#### exit_node
+
+**必須**
+
+使用する出口ノードのネットワークID、またはピアの名前、IPアドレス、もしくは公開鍵。
+
+### 対話型認証
+
+sing-boxダッシュボードまたは任意のsing-box GUIクライアントの`ツール`＞`エンドポイント`で、エンドポイントの認証と管理を行います。

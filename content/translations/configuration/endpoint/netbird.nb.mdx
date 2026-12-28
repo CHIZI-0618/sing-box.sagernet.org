@@ -1,0 +1,156 @@
+---
+title: NetBird
+---
+
+<Callout type="info" title="Siden sing-box 1.15.0" />
+
+### Struktur [#structure]
+
+```json
+{
+  "type": "netbird",
+  "tag": "nb-ep",
+
+  "state_directory": "",
+  "management_url": "",
+  "setup_key": "",
+  "hostname": "",
+  "extra_dns_labels": [],
+  "pre_shared_key": "",
+  "post_quantum": "",
+  "exit_node": "",
+  "relay_dialer": {},
+  "wireguard_dialer": {},
+  "listen_port": 0,
+  "system": false,
+  "name": "",
+  "mtu": 1280,
+  "on_demand": false,
+
+  ... // UDP NAT-felt
+  ... // Dial-felt
+}
+```
+
+### Felt [#fields]
+
+#### state_directory
+
+Mappen der NetBird-tilstanden lagres.
+
+`netbird` brukes som standard.
+
+#### management_url
+
+URL-en til administrasjonsserveren.
+
+`https://api.netbird.io:443` brukes som standard.
+
+#### setup_key
+
+Oppsettnøkkelen for å registrere motparten.
+
+#### hostname
+
+Vertsnavnet til motparten.
+
+Systemets vertsnavn brukes som standard, eller enhetsnavnet på iOS, tvOS og Android.
+
+#### extra_dns_labels
+
+Ekstra DNS-etiketter for motparten.
+
+Krever en oppsettnøkkel som tillater ekstra DNS-etiketter.
+
+#### pre_shared_key
+
+Forhåndsdelt nøkkel for WireGuard.
+
+#### post_quantum
+
+Bruk ML-KEM for WireGuard-nøkkelutveksling.
+
+| Verdi | Atferd |
+|-------------|----------|
+| `preferred` | Foretrekk hybrid nøkkelutveksling og tillat klassisk nøkkelutveksling. |
+| `required` | Krev hybrid nøkkelutveksling. |
+
+Deaktivert som standard.
+
+#### exit_node
+
+Nettverks-ID-en til utgangsnoden, eller navnet, IP-adressen eller den offentlige nøkkelen til motparten som skal brukes.
+
+Utgangsnoden som automatisk tas i bruk av administrasjonsserveren, brukes som standard.
+
+#### relay_dialer
+
+[Dial-felt](/configuration/shared/dial/) som brukes til å koble til relay-servere.
+
+#### wireguard_dialer
+
+[Dial-felt](/configuration/shared/dial/) som brukes til direkte tilkoblinger til andre motparter.
+
+#### listen_port
+
+UDP-porten som skal lyttes på.
+
+En port velges automatisk som standard.
+
+I konflikt med `wireguard_dialer.detour`.
+
+#### system
+
+Bruk systemgrensesnitt.
+
+Krever rettigheter og kan ikke komme i konflikt med eksisterende systemgrensesnitt.
+
+#### name
+
+Tilpasset grensesnittnavn for systemgrensesnitt.
+
+Et automatisk generert `netbird`-grensesnittnavn brukes som standard.
+
+#### mtu
+
+MTU for tunnelen.
+
+`1280` brukes som standard.
+
+#### on_demand
+
+Tillat at endepunktet kobles fra ved behov.
+
+### UDP NAT-felt [#udp-nat-fields]
+
+Se [UDP NAT-felt](/configuration/shared/udp-nat/) for detaljer.
+
+### Dial-felt [#dial-fields]
+
+<Callout type="info">
+
+Dial-felt i NetBird-endepunkter styrer bare hvordan det kobles til kontrollplanet.
+
+</Callout>
+
+Se [Dial-felt](/configuration/shared/dial/) for detaljer.
+
+### Taggalternativer [#tag-options]
+
+Se [Taggalternativer](/configuration/shared/tag-options/) for bruk.
+
+```json
+{
+  "exit_node": ""
+}
+```
+
+#### exit_node
+
+**Påkrevd**
+
+Nettverks-ID-en til utgangsnoden, eller navnet, IP-adressen eller den offentlige nøkkelen til motparten som skal brukes.
+
+### Interaktiv autentisering [#interactive-authentication]
+
+Bruk `Verktøy` > `Endepunkter` i sing-box-dashbordet eller en hvilken som helst grafisk sing-box-klient for å autentisere og administrere endepunktet.

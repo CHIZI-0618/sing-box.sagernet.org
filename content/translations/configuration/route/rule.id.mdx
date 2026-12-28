@@ -279,7 +279,7 @@ Jenis klien yang terdeteksi oleh sniff, lihat [Sniff Protokol](/configuration/ro
 
 Anda dapat mencocokkan permintaan ICMP echo (ping) melalui jaringan `icmp` yang baru.
 
-Lalu lintas semacam ini berasal dari inbound `TUN`, `WireGuard`, dan `Tailscale` serta dapat dirutekan ke outbound `Direct`, `WireGuard`, dan `Tailscale`.
+Lalu lintas semacam ini berasal dari inbound `TUN`, `Tailcat`, dan `Cloudflared` serta endpoint, dan dapat dirutekan ke outbound `Direct` dan `Bridge` serta endpoint.
 
 </Callout>
 
@@ -523,6 +523,7 @@ Mencocokkan rute pilihan dari outbound yang ditentukan.
 | Jenis          | Pencocokan                                                                                                       |
 |----------------|------------------------------------------------------------------------------------------------------------------|
 | `tailscale`    | Mencocokkan domain MagicDNS dan IP yang diizinkan dari peer                                                      |
+| `netbird`      | Mencocokkan domain DNS, peer, dan rute NetBird                                                                   |
 | `wireguard`    | Mencocokkan IP yang diizinkan dari peer                                                                          |
 | `openvpn-client` | Mencocokkan rute tunnel, domain split DNS, dan domain pencarian |
 | `openconnect` | Mencocokkan rute tunnel, domain split DNS, dan domain pencarian |
@@ -546,6 +547,7 @@ Mencocokkan alamat server dari server DNS yang ditentukan.
 | `dhcp`         | Mencocokkan server DNS dari DHCP                       |
 | `resolved`     | Mencocokkan server DNS dari tautan systemd-resolved    |
 | `tailscale`    | Mencocokkan resolver DNS tailnet                       |
+| `netbird`      | Mencocokkan server nama jaringan NetBird               |
 | `openvpn`      | Mencocokkan server DNS yang didorong oleh server VPN   |
 | `openconnect`  | Mencocokkan server DNS yang didorong oleh server VPN   |
 | `ikev2`        | Mencocokkan server DNS yang didorong oleh server VPN   |
@@ -563,6 +565,7 @@ Mencocokkan domain pencarian dari server DNS yang ditentukan.
 | `dhcp`         | Mencocokkan domain pencarian dari DHCP                     |
 | `resolved`     | Mencocokkan domain pencarian dari tautan systemd-resolved  |
 | `tailscale`    | Mencocokkan domain pencarian tailnet                       |
+| `netbird`      | Mencocokkan domain pencarian jaringan NetBird              |
 | `openvpn`      | Mencocokkan domain pencarian yang didorong oleh server VPN |
 | `openconnect`  | Mencocokkan domain pencarian yang didorong oleh server VPN |
 | `ikev2`        | Mencocokkan domain split DNS yang didorong oleh server VPN |

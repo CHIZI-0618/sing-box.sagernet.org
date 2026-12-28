@@ -279,7 +279,7 @@ Sniffed client type, see [Protocol Sniff](/configuration/route/sniff/) for detai
 
 You can match ICMP echo (ping) requests via the new `icmp` network.
 
-Such traffic originates from `TUN`, `WireGuard`, and `Tailscale` inbounds and can be routed to `Direct`, `WireGuard`, and `Tailscale` outbounds.
+Such traffic originates from `TUN`, `Tailcat` and `Cloudflared` inbounds and endpoints, and can be routed to `Direct` and `Bridge` outbounds and endpoints.
 
 </Callout>
 
@@ -523,6 +523,7 @@ Match specified outbounds' preferred routes.
 | Type        | Match                                              |
 |-------------|----------------------------------------------------|
 | `tailscale` | Match MagicDNS domains and peers' allowed IPs      |
+| `netbird`   | Match NetBird DNS domains, peers and routes        |
 | `wireguard` | Match peers's allowed IPs                          |
 | `openvpn-client` | Match tunnel routes, split DNS domains and search domains |
 | `openconnect` | Match tunnel routes, split DNS domains and search domains |
@@ -546,6 +547,7 @@ Match specified DNS servers' server addresses.
 | `dhcp`        | Match DNS servers from DHCP                   |
 | `resolved`    | Match DNS servers from systemd-resolved links |
 | `tailscale`   | Match DNS resolvers of the tailnet            |
+| `netbird`     | Match nameservers of the NetBird network      |
 | `openvpn`     | Match DNS servers pushed by the VPN server    |
 | `openconnect` | Match DNS servers pushed by the VPN server    |
 | `ikev2`       | Match DNS servers pushed by the VPN server    |
@@ -563,6 +565,7 @@ Match specified DNS servers' search domains.
 | `dhcp`        | Match search domains from DHCP                   |
 | `resolved`    | Match search domains from systemd-resolved links |
 | `tailscale`   | Match search domains of the tailnet              |
+| `netbird`     | Match search domains of the NetBird network      |
 | `openvpn`     | Match search domains pushed by the VPN server    |
 | `openconnect` | Match search domains pushed by the VPN server    |
 | `ikev2`       | Match split DNS domains pushed by the VPN server |

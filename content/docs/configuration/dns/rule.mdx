@@ -603,6 +603,7 @@ Match specified DNS servers' preferred domains.
 | `local`       | Match hosts entries, neighbor-resolved hosts, and mDNS local domains         |
 | `mdns`        | Match mDNS local domains (`*.local.` and IPv4/IPv6 link-local reverse zones) |
 | `tailscale`   | Match MagicDNS hosts and DNS route suffixes                                  |
+| `netbird`     | Match NetBird DNS names, zones and match domains                             |
 | `openvpn`     | Match split DNS and search domains pushed by the VPN server                  |
 | `openconnect` | Match split DNS and search domains pushed by the VPN server                  |
 | `ikev2`       | Match split DNS domains pushed by the VPN server                             |
@@ -621,6 +622,7 @@ Match specified DNS servers' server addresses.
 | `dhcp`        | Match DNS servers from DHCP                   |
 | `resolved`    | Match DNS servers from systemd-resolved links |
 | `tailscale`   | Match DNS resolvers of the tailnet            |
+| `netbird`     | Match nameservers of the NetBird network      |
 | `openvpn`     | Match DNS servers pushed by the VPN server    |
 | `openconnect` | Match DNS servers pushed by the VPN server    |
 | `ikev2`       | Match DNS servers pushed by the VPN server    |
@@ -638,6 +640,7 @@ Match specified DNS servers' search domains.
 | `dhcp`        | Match search domains from DHCP                   |
 | `resolved`    | Match search domains from systemd-resolved links |
 | `tailscale`   | Match search domains of the tailnet              |
+| `netbird`     | Match search domains of the NetBird network      |
 | `openvpn`     | Match search domains pushed by the VPN server    |
 | `openconnect` | Match search domains pushed by the VPN server    |
 | `ikev2`       | Match split DNS domains pushed by the VPN server |

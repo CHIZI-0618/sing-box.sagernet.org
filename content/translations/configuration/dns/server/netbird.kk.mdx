@@ -1,0 +1,68 @@
+---
+title: NetBird
+---
+
+<Callout type="info" title="sing-box 1.15.0 нұсқасынан бастап" />
+
+### Құрылым [#structure]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "netbird",
+        "tag": "",
+
+        "endpoint": "nb-ep",
+        "accept_default_resolvers": false,
+        "accept_search_domain": false
+      }
+    ]
+  }
+}
+```
+
+### Өрістер [#fields]
+
+#### endpoint
+
+**Міндетті**
+
+[NetBird соңғы нүктесі](/configuration/endpoint/netbird/) тегі.
+
+#### accept_default_resolvers
+
+Сәйкестендіру домендері жоқ атау серверлерін басқа сұраулар үшін пайдалану.
+
+#### accept_search_domain
+
+Бір белгіден тұратын атауды шешкенде, іздеу домендерінің әрқайсысын ретімен қолданып көру.
+
+### Мысал [#example]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "local",
+        "tag": "local"
+      },
+      {
+        "type": "netbird",
+        "tag": "nb",
+        "endpoint": "nb-ep"
+      }
+    ],
+    "rules": [
+      {
+        "preferred_by": "nb",
+        "action": "route",
+        "server": "nb"
+      }
+    ],
+    "final": "local"
+  }
+}
+```

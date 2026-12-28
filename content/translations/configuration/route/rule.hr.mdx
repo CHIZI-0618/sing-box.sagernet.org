@@ -279,7 +279,7 @@ Otkrivena vrsta klijenta; pojedinosti potražite u [Otkrivanje protokola](/confi
 
 Možete podudarati ICMP echo (ping) zahtjeve putem nove mreže `icmp`.
 
-Takav promet potječe iz dolaznih veza `TUN`, `WireGuard` i `Tailscale` i može se usmjeravati na odlazne veze `Direct`, `WireGuard` i `Tailscale`.
+Takav promet potječe iz dolaznih veza `TUN`, `Tailcat` i `Cloudflared` te krajnjih točaka i može se usmjeravati na odlazne veze `Direct` i `Bridge` te krajnje točke.
 
 </Callout>
 
@@ -523,6 +523,7 @@ Podudara preferirane rute navedenih odlaznih veza.
 | Vrsta | Podudaranje |
 |---|---|
 | `tailscale` | Podudara MagicDNS domene i dopuštene IP adrese parnjaka |
+| `netbird`   | Podudara NetBird DNS domene, parnjake i rute            |
 | `wireguard` | Podudara dopuštene IP adrese parnjaka |
 | `openvpn-client` | Podudara rute tunela, domene podijeljenog DNS-a i domene pretraživanja |
 | `openconnect` | Podudara rute tunela, domene podijeljenog DNS-a i domene pretraživanja |
@@ -546,6 +547,7 @@ Podudaranje adresa poslužitelja navedenih DNS poslužitelja.
 | `dhcp`        | Podudara DNS poslužitelje iz DHCP-a           |
 | `resolved`    | Podudara DNS poslužitelje iz veza systemd-resolved |
 | `tailscale`   | Podudara DNS razrješivače tailneta            |
+| `netbird`     | Podudara poslužitelje naziva mreže NetBird    |
 | `openvpn`     | Podudara DNS poslužitelje koje šalje VPN poslužitelj |
 | `openconnect` | Podudara DNS poslužitelje koje šalje VPN poslužitelj |
 | `ikev2`       | Podudara DNS poslužitelje koje šalje VPN poslužitelj |
@@ -563,6 +565,7 @@ Podudaranje domena pretraživanja navedenih DNS poslužitelja.
 | `dhcp`        | Podudara domene pretraživanja iz DHCP-a          |
 | `resolved`    | Podudara domene pretraživanja iz veza systemd-resolved |
 | `tailscale`   | Podudara domene pretraživanja tailneta           |
+| `netbird`     | Podudara domene pretraživanja mreže NetBird      |
 | `openvpn`     | Podudara domene pretraživanja koje šalje VPN poslužitelj |
 | `openconnect` | Podudara domene pretraživanja koje šalje VPN poslužitelj |
 | `ikev2`       | Podudara split DNS domene koje šalje VPN poslužitelj |

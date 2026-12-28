@@ -1,0 +1,68 @@
+---
+title: NetBird
+---
+
+<Callout type="info" title="sing-box 1.15.0 سے" />
+
+### ساخت [#structure]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "netbird",
+        "tag": "",
+
+        "endpoint": "nb-ep",
+        "accept_default_resolvers": false,
+        "accept_search_domain": false
+      }
+    ]
+  }
+}
+```
+
+### فیلڈز [#fields]
+
+#### endpoint
+
+**لازمی**
+
+[NetBird اینڈ پوائنٹ](/configuration/endpoint/netbird/) کا ٹیگ۔
+
+#### accept_default_resolvers
+
+دیگر کیوریز کے لیے میچ ڈومینز کے بغیر نیم سرورز استعمال کریں۔
+
+#### accept_search_domain
+
+سنگل لیبل نام حل کرتے وقت ہر سرچ ڈومین کو ترتیب سے آزمائیں۔
+
+### مثال [#example]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "local",
+        "tag": "local"
+      },
+      {
+        "type": "netbird",
+        "tag": "nb",
+        "endpoint": "nb-ep"
+      }
+    ],
+    "rules": [
+      {
+        "preferred_by": "nb",
+        "action": "route",
+        "server": "nb"
+      }
+    ],
+    "final": "local"
+  }
+}
+```

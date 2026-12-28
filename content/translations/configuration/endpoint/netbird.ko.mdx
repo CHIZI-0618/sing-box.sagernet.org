@@ -1,0 +1,156 @@
+---
+title: NetBird
+---
+
+<Callout type="info" title="sing-box 1.15.0부터" />
+
+### 구조
+
+```json
+{
+  "type": "netbird",
+  "tag": "nb-ep",
+
+  "state_directory": "",
+  "management_url": "",
+  "setup_key": "",
+  "hostname": "",
+  "extra_dns_labels": [],
+  "pre_shared_key": "",
+  "post_quantum": "",
+  "exit_node": "",
+  "relay_dialer": {},
+  "wireguard_dialer": {},
+  "listen_port": 0,
+  "system": false,
+  "name": "",
+  "mtu": 1280,
+  "on_demand": false,
+
+  ... // UDP NAT Fields
+  ... // Dial Fields
+}
+```
+
+### 필드
+
+#### state_directory
+
+NetBird 상태를 저장하는 디렉터리입니다.
+
+기본적으로 `netbird`이 사용됩니다.
+
+#### management_url
+
+관리 서버 URL입니다.
+
+기본적으로 `https://api.netbird.io:443`이 사용됩니다.
+
+#### setup_key
+
+피어를 등록하는 데 사용하는 설정 키(Setup Key)입니다.
+
+#### hostname
+
+피어의 호스트 이름입니다.
+
+기본적으로 시스템 호스트 이름이 사용되며, iOS, tvOS 및 Android에서는 기기 이름이 사용됩니다.
+
+#### extra_dns_labels
+
+피어의 추가 DNS 레이블입니다.
+
+추가 DNS 레이블을 허용하는 설정 키가 필요합니다.
+
+#### pre_shared_key
+
+WireGuard 사전 공유 키입니다.
+
+#### post_quantum
+
+WireGuard 키 교환에 ML-KEM을 사용합니다.
+
+| 값           | 동작 |
+|-------------|----------|
+| `preferred` | 하이브리드 키 교환을 우선하고 기존 키 교환도 허용합니다. |
+| `required`  | 하이브리드 키 교환을 요구합니다. |
+
+기본적으로 비활성화되어 있습니다.
+
+#### exit_node
+
+사용할 출구 노드의 네트워크 ID 또는 피어의 이름, IP 주소나 공개 키입니다.
+
+기본적으로 관리 서버가 자동으로 적용한 출구 노드가 사용됩니다.
+
+#### relay_dialer
+
+릴레이 서버에 연결하는 데 사용하는 [다이얼 필드](/configuration/shared/dial/)입니다.
+
+#### wireguard_dialer
+
+다른 피어와의 직접 연결에 사용하는 [다이얼 필드](/configuration/shared/dial/)입니다.
+
+#### listen_port
+
+수신 대기할 UDP 포트입니다.
+
+기본적으로 포트가 자동으로 선택됩니다.
+
+`wireguard_dialer.detour`와 충돌합니다.
+
+#### system
+
+시스템 인터페이스를 사용합니다.
+
+권한이 필요하며 기존 시스템 인터페이스와 충돌하지 않아야 합니다.
+
+#### name
+
+시스템 인터페이스의 사용자 지정 인터페이스 이름입니다.
+
+기본적으로 자동 생성된 `netbird` 인터페이스 이름이 사용됩니다.
+
+#### mtu
+
+터널 MTU입니다.
+
+기본적으로 `1280`이 사용됩니다.
+
+#### on_demand
+
+필요할 때 엔드포인트의 연결 해제를 허용합니다.
+
+### UDP NAT 필드
+
+자세한 내용은 [UDP NAT 필드](/configuration/shared/udp-nat/)를 참조하십시오.
+
+### 다이얼 필드
+
+<Callout type="info">
+
+NetBird 엔드포인트의 다이얼 필드는 컨트롤 플레인에 연결하는 방식만 제어합니다.
+
+</Callout>
+
+자세한 내용은 [다이얼 필드](/configuration/shared/dial/)를 참조하세요.
+
+### 태그 옵션 [#tag-options]
+
+사용법은 [태그 옵션](/configuration/shared/tag-options/)을 참조하십시오.
+
+```json
+{
+  "exit_node": ""
+}
+```
+
+#### exit_node
+
+**필수**
+
+사용할 출구 노드의 네트워크 ID 또는 피어의 이름, IP 주소나 공개 키입니다.
+
+### 대화형 인증
+
+sing-box 대시보드 또는 모든 sing-box GUI 클라이언트의 `도구` > `엔드포인트`에서 엔드포인트를 인증하고 관리하십시오.

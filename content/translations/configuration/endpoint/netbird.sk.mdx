@@ -1,0 +1,156 @@
+---
+title: NetBird
+---
+
+<Callout type="info" title="Od sing-box 1.15.0" />
+
+### Štruktúra [#structure]
+
+```json
+{
+  "type": "netbird",
+  "tag": "nb-ep",
+
+  "state_directory": "",
+  "management_url": "",
+  "setup_key": "",
+  "hostname": "",
+  "extra_dns_labels": [],
+  "pre_shared_key": "",
+  "post_quantum": "",
+  "exit_node": "",
+  "relay_dialer": {},
+  "wireguard_dialer": {},
+  "listen_port": 0,
+  "system": false,
+  "name": "",
+  "mtu": 1280,
+  "on_demand": false,
+
+  ... // Polia UDP NAT
+  ... // Polia vytáčania
+}
+```
+
+### Polia [#fields]
+
+#### state_directory
+
+Adresár, v ktorom sa ukladá stav NetBird.
+
+Predvolene sa používa `netbird`.
+
+#### management_url
+
+URL servera na správu.
+
+Predvolene sa používa `https://api.netbird.io:443`.
+
+#### setup_key
+
+Inštalačný kľúč (setup key) na registráciu partnera.
+
+#### hostname
+
+Názov hostiteľa partnera.
+
+Predvolene sa používa systémový názov hostiteľa, v systémoch iOS, tvOS a Android názov zariadenia.
+
+#### extra_dns_labels
+
+Ďalšie menovky DNS partnera.
+
+Vyžaduje inštalačný kľúč, ktorý povoľuje ďalšie menovky DNS.
+
+#### pre_shared_key
+
+Predzdieľaný kľúč (pre-shared key) WireGuard.
+
+#### post_quantum
+
+Použije ML-KEM na výmenu kľúčov WireGuard.
+
+| Hodnota | Správanie |
+|---|---|
+| `preferred` | Uprednostňuje hybridnú výmenu kľúčov a povoľuje klasickú výmenu kľúčov. |
+| `required` | Vyžaduje hybridnú výmenu kľúčov. |
+
+Predvolene je vypnuté.
+
+#### exit_node
+
+ID siete výstupného uzla (exit node) alebo názov, IP adresa či verejný kľúč partnera, ktorý sa má použiť.
+
+Predvolene sa používa výstupný uzol automaticky nastavený serverom na správu.
+
+#### relay_dialer
+
+[Polia vytáčania](/configuration/shared/dial/) používané na pripojenie k prenosovým serverom (relay).
+
+#### wireguard_dialer
+
+[Polia vytáčania](/configuration/shared/dial/) používané na priame spojenia s ostatnými partnermi.
+
+#### listen_port
+
+UDP port na počúvanie.
+
+Predvolene sa port vyberie automaticky.
+
+Koliduje s `wireguard_dialer.detour`.
+
+#### system
+
+Použije systémové rozhranie.
+
+Vyžaduje oprávnenia a nesmie kolidovať s existujúcimi systémovými rozhraniami.
+
+#### name
+
+Vlastný názov rozhrania pre systémové rozhranie.
+
+Predvolene sa používa automaticky vygenerovaný názov rozhrania `netbird`.
+
+#### mtu
+
+MTU tunela.
+
+Predvolene sa používa `1280`.
+
+#### on_demand
+
+Umožňuje v prípade potreby koncový bod odpojiť.
+
+### Polia UDP NAT [#udp-nat-fields]
+
+Podrobnosti pozrite v [Poliach UDP NAT](/configuration/shared/udp-nat/).
+
+### Polia vytáčania [#dial-fields]
+
+<Callout type="info">
+
+Polia vytáčania pri koncových bodoch NetBird riadia iba spôsob pripojenia k riadiacej rovine (control plane).
+
+</Callout>
+
+Podrobnosti pozrite v [Poliach vytáčania](/configuration/shared/dial/).
+
+### Voľby tagu [#tag-options]
+
+Spôsob použitia pozrite v [Voľbách tagu](/configuration/shared/tag-options/).
+
+```json
+{
+  "exit_node": ""
+}
+```
+
+#### exit_node
+
+**Povinné**
+
+ID siete výstupného uzla (exit node) alebo názov, IP adresa či verejný kľúč partnera, ktorý sa má použiť.
+
+### Interaktívne overovanie [#interactive-authentication]
+
+Na overenie a správu koncového bodu použite `Nástroje` > `Koncové body` v paneli sing-box alebo v akomkoľvek grafickom klientovi sing-box.

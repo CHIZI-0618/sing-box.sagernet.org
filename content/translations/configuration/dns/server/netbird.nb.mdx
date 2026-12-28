@@ -1,0 +1,68 @@
+---
+title: NetBird
+---
+
+<Callout type="info" title="Siden sing-box 1.15.0" />
+
+### Struktur [#structure]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "netbird",
+        "tag": "",
+
+        "endpoint": "nb-ep",
+        "accept_default_resolvers": false,
+        "accept_search_domain": false
+      }
+    ]
+  }
+}
+```
+
+### Felt [#fields]
+
+#### endpoint
+
+**Påkrevd**
+
+Taggen for [NetBird-endepunktet](/configuration/endpoint/netbird/).
+
+#### accept_default_resolvers
+
+Bruk navneservere uten matchdomener for andre forespørsler.
+
+#### accept_search_domain
+
+Prøv hvert søkedomene i rekkefølge ved oppslag av et navn med én etikett.
+
+### Eksempel [#example]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "local",
+        "tag": "local"
+      },
+      {
+        "type": "netbird",
+        "tag": "nb",
+        "endpoint": "nb-ep"
+      }
+    ],
+    "rules": [
+      {
+        "preferred_by": "nb",
+        "action": "route",
+        "server": "nb"
+      }
+    ],
+    "final": "local"
+  }
+}
+```

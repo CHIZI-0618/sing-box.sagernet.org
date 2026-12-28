@@ -1,0 +1,156 @@
+---
+title: NetBird
+---
+
+<Callout type="info" title="منذ sing-box 1.15.0" />
+
+### الهيكل [#structure]
+
+```json
+{
+  "type": "netbird",
+  "tag": "nb-ep",
+
+  "state_directory": "",
+  "management_url": "",
+  "setup_key": "",
+  "hostname": "",
+  "extra_dns_labels": [],
+  "pre_shared_key": "",
+  "post_quantum": "",
+  "exit_node": "",
+  "relay_dialer": {},
+  "wireguard_dialer": {},
+  "listen_port": 0,
+  "system": false,
+  "name": "",
+  "mtu": 1280,
+  "on_demand": false,
+
+  ... // حقول UDP NAT
+  ... // حقول الاتصال
+}
+```
+
+### الحقول [#fields]
+
+#### state_directory
+
+الدليل الذي تُخزَّن فيه حالة NetBird.
+
+يُستخدم `netbird` افتراضيًا.
+
+#### management_url
+
+عنوان URL لخادم الإدارة.
+
+يُستخدم `https://api.netbird.io:443` افتراضيًا.
+
+#### setup_key
+
+مفتاح الإعداد (setup key) لتسجيل القرين.
+
+#### hostname
+
+اسم المضيف للقرين.
+
+يُستخدم اسم مضيف النظام افتراضيًا، أو اسم الجهاز على iOS وtvOS وAndroid.
+
+#### extra_dns_labels
+
+تسميات DNS إضافية للقرين.
+
+يتطلب مفتاح إعداد يسمح بتسميات DNS إضافية.
+
+#### pre_shared_key
+
+المفتاح المشترك مسبقًا لـ WireGuard.
+
+#### post_quantum
+
+استخدام ML-KEM لتبادل مفاتيح WireGuard.
+
+| القيمة      | السلوك |
+|-------------|--------|
+| `preferred` | تفضيل تبادل المفاتيح الهجين والسماح بتبادل المفاتيح التقليدي. |
+| `required`  | اشتراط تبادل المفاتيح الهجين. |
+
+معطّل افتراضيًا.
+
+#### exit_node
+
+معرّف الشبكة لعقدة الخروج (exit node)، أو اسم القرين المراد استخدامه أو عنوان IP الخاص به أو مفتاحه العام.
+
+تُستخدم افتراضيًا عقدة الخروج التي يطبّقها خادم الإدارة تلقائيًا.
+
+#### relay_dialer
+
+[حقول الاتصال](/configuration/shared/dial/) المستخدمة للاتصال بخوادم الترحيل (relay).
+
+#### wireguard_dialer
+
+[حقول الاتصال](/configuration/shared/dial/) المستخدمة للاتصالات المباشرة بالأقران الآخرين.
+
+#### listen_port
+
+منفذ UDP للاستماع عليه.
+
+يُختار منفذ تلقائيًا افتراضيًا.
+
+يتعارض مع `wireguard_dialer.detour`.
+
+#### system
+
+استخدام واجهة النظام.
+
+يتطلب صلاحيات مرتفعة ولا يمكن أن يتعارض مع واجهات النظام الموجودة.
+
+#### name
+
+اسم واجهة مخصص لواجهة النظام.
+
+يُستخدم افتراضيًا اسم واجهة `netbird` مُولَّد تلقائيًا.
+
+#### mtu
+
+قيمة MTU للنفق.
+
+يُستخدم `1280` افتراضيًا.
+
+#### on_demand
+
+السماح بفصل نقطة النهاية (endpoint) عند الضرورة.
+
+### حقول UDP NAT [#udp-nat-fields]
+
+راجع [حقول UDP NAT](/configuration/shared/udp-nat/) للتفاصيل.
+
+### حقول الاتصال [#dial-fields]
+
+<Callout type="info">
+
+تتحكم حقول الاتصال في نقاط نهاية NetBird فقط في كيفية الاتصال بمستوى التحكم (control plane).
+
+</Callout>
+
+راجع [حقول الاتصال](/configuration/shared/dial/) للتفاصيل.
+
+### خيارات الوسم [#tag-options]
+
+راجع [خيارات الوسم](/configuration/shared/tag-options/) لمعرفة طريقة الاستخدام.
+
+```json
+{
+  "exit_node": ""
+}
+```
+
+#### exit_node
+
+**مطلوب**
+
+معرّف الشبكة لعقدة الخروج (exit node)، أو اسم القرين المراد استخدامه أو عنوان IP الخاص به أو مفتاحه العام.
+
+### المصادقة التفاعلية [#interactive-authentication]
+
+استخدم `الأدوات` > `نقاط النهاية` في لوحة تحكم sing-box أو في أي عميل sing-box رسومي للمصادقة وإدارة نقطة النهاية.

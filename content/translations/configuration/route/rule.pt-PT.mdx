@@ -279,7 +279,7 @@ Tipo de cliente detetado; consulte [Deteção de protocolo](/configuration/route
 
 É possível corresponder pedidos de eco ICMP (ping) através da nova rede `icmp`.
 
-Este tráfego tem origem nas entradas `TUN`, `WireGuard` e `Tailscale` e pode ser encaminhado para as saídas `Direct`, `WireGuard` e `Tailscale`.
+Este tráfego tem origem nas entradas `TUN`, `Tailcat` e `Cloudflared` e nos pontos finais, e pode ser encaminhado para as saídas `Direct` e `Bridge` e para os pontos finais.
 
 </Callout>
 
@@ -523,6 +523,7 @@ Corresponde às rotas preferidas das saídas especificadas.
 | Tipo        | Correspondência                                    |
 |-------------|----------------------------------------------------|
 | `tailscale` | Corresponde aos domínios do MagicDNS e aos IP permitidos dos pares      |
+| `netbird`   | Corresponde aos domínios DNS, aos pares e às rotas do NetBird           |
 | `wireguard` | Corresponde aos IP permitidos dos pares                          |
 | `openvpn-client` | Corresponde às rotas do túnel, aos domínios de DNS dividido e aos domínios de pesquisa |
 | `openconnect` | Corresponde às rotas do túnel, aos domínios de DNS dividido e aos domínios de pesquisa |
@@ -546,6 +547,7 @@ Corresponde aos endereços dos servidores DNS especificados.
 | `dhcp`        | Corresponde aos servidores DNS obtidos por DHCP                   |
 | `resolved`    | Corresponde aos servidores DNS das ligações do systemd-resolved |
 | `tailscale`   | Corresponde aos resolvedores DNS da tailnet            |
+| `netbird`     | Corresponde aos servidores de nomes da rede NetBird    |
 | `openvpn`     | Corresponde aos servidores DNS enviados pelo servidor VPN    |
 | `openconnect` | Corresponde aos servidores DNS enviados pelo servidor VPN    |
 | `ikev2`       | Corresponde aos servidores DNS enviados pelo servidor VPN    |
@@ -563,6 +565,7 @@ Corresponde aos domínios de pesquisa dos servidores DNS especificados.
 | `dhcp`        | Corresponde aos domínios de pesquisa obtidos por DHCP                   |
 | `resolved`    | Corresponde aos domínios de pesquisa das ligações do systemd-resolved |
 | `tailscale`   | Corresponde aos domínios de pesquisa da tailnet              |
+| `netbird`     | Corresponde aos domínios de pesquisa da rede NetBird         |
 | `openvpn`     | Corresponde aos domínios de pesquisa enviados pelo servidor VPN    |
 | `openconnect` | Corresponde aos domínios de pesquisa enviados pelo servidor VPN    |
 | `ikev2`       | Corresponde aos domínios de DNS dividido enviados pelo servidor VPN |

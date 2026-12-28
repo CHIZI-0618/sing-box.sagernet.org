@@ -1,0 +1,68 @@
+---
+title: NetBird
+---
+
+<Callout type="info" title="sing-box 1.15.0부터" />
+
+### 구조
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "netbird",
+        "tag": "",
+
+        "endpoint": "nb-ep",
+        "accept_default_resolvers": false,
+        "accept_search_domain": false
+      }
+    ]
+  }
+}
+```
+
+### 필드
+
+#### endpoint
+
+**필수**
+
+[NetBird 엔드포인트](/configuration/endpoint/netbird/)의 태그입니다.
+
+#### accept_default_resolvers
+
+일치 도메인이 없는 네임서버를 다른 쿼리에 사용합니다.
+
+#### accept_search_domain
+
+단일 레이블 이름을 확인할 때 각 검색 도메인을 순서대로 시도합니다.
+
+### 예시
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "local",
+        "tag": "local"
+      },
+      {
+        "type": "netbird",
+        "tag": "nb",
+        "endpoint": "nb-ep"
+      }
+    ],
+    "rules": [
+      {
+        "preferred_by": "nb",
+        "action": "route",
+        "server": "nb"
+      }
+    ],
+    "final": "local"
+  }
+}
+```

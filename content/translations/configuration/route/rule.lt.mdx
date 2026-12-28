@@ -279,7 +279,7 @@ Atpažintas kliento tipas; išsamiau žr. [Protokolų atpažinimas](/configurati
 
 Galite atitikti ICMP echo (ping) užklausas per naują `icmp` tinklą.
 
-Toks srautas kyla iš `TUN`, `WireGuard` ir `Tailscale` įeinančiųjų ryšių ir gali būti nukreiptas į `Direct`, `WireGuard` ir `Tailscale` išeinančiuosius ryšius.
+Toks srautas kyla iš `TUN`, `Tailcat` ir `Cloudflared` įeinančiųjų ryšių bei galinių taškų ir gali būti nukreiptas į `Direct` ir `Bridge` išeinančiuosius ryšius bei galinius taškus.
 
 </Callout>
 
@@ -523,6 +523,7 @@ Atitikti nurodytų išeinančiųjų ryšių pageidaujamus maršrutus.
 | Tipas          | Atitikimas                                                                                         |
 |----------------|----------------------------------------------------------------------------------------------------|
 | `tailscale`    | Atitinka MagicDNS domenus ir partnerių leidžiamus IP                                               |
+| `netbird`      | Atitinka NetBird DNS domenus, partnerius ir maršrutus                                              |
 | `wireguard`    | Atitinka partnerių leidžiamus IP                                                                   |
 | `openvpn-client` | Atitinka tunelio maršrutus, padalyto DNS domenus ir paieškos domenus |
 | `openconnect` | Atitinka tunelio maršrutus, padalyto DNS domenus ir paieškos domenus |
@@ -546,6 +547,7 @@ Atitikti nurodytų DNS serverių serverio adresus.
 | `dhcp`        | Atitinka DNS serverius iš DHCP                                |
 | `resolved`    | Atitinka DNS serverius iš systemd-resolved sąsajų             |
 | `tailscale`   | Atitinka tailnet DNS skyriklius                               |
+| `netbird`     | Atitinka NetBird tinklo vardų serverius                       |
 | `openvpn`     | Atitinka VPN serverio atsiųstus DNS serverius                 |
 | `openconnect` | Atitinka VPN serverio atsiųstus DNS serverius                 |
 | `ikev2`       | Atitinka VPN serverio atsiųstus DNS serverius                 |
@@ -563,6 +565,7 @@ Atitikti nurodytų DNS serverių paieškos domenus.
 | `dhcp`        | Atitinka paieškos domenus iš DHCP                               |
 | `resolved`    | Atitinka paieškos domenus iš systemd-resolved sąsajų            |
 | `tailscale`   | Atitinka tailnet paieškos domenus                               |
+| `netbird`     | Atitinka NetBird tinklo paieškos domenus                        |
 | `openvpn`     | Atitinka VPN serverio atsiųstus paieškos domenus                |
 | `openconnect` | Atitinka VPN serverio atsiųstus paieškos domenus                |
 | `ikev2`       | Atitinka VPN serverio atsiųstus padalyto DNS domenus            |

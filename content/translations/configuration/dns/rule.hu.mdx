@@ -603,6 +603,7 @@ A megadott DNS-kiszolgálók előnyben részesített tartományainak egyeztetés
 | `local`       | A hosts-bejegyzések, a szomszédfeloldással kapott gazdagépek és az mDNS helyi tartományok |
 | `mdns`        | Az mDNS helyi tartományok (`*.local.` és az IPv4/IPv6 link-local fordított zónák) |
 | `tailscale`   | A MagicDNS-gazdagépek és a DNS-útvonal-utótagok                              |
+| `netbird`     | A NetBird DNS-nevei, zónái és egyező tartományai (match domains)             |
 | `openvpn`     | A VPN-kiszolgáló által küldött split DNS- és keresési tartományok            |
 | `openconnect` | A VPN-kiszolgáló által küldött split DNS- és keresési tartományok            |
 | `ikev2`       | A VPN-kiszolgáló által küldött split DNS-tartományok                         |
@@ -621,6 +622,7 @@ A megadott DNS-kiszolgálók szervercímeinek illesztése.
 | `dhcp`        | DHCP-ből kapott DNS-kiszolgálók illesztése                        |
 | `resolved`    | systemd-resolved linkekből származó DNS-kiszolgálók illesztése    |
 | `tailscale`   | A tailnet DNS-feloldóinak illesztése                              |
+| `netbird`     | A NetBird-hálózat névkiszolgálóinak illesztése                    |
 | `openvpn`     | A VPN-szerver által küldött DNS-kiszolgálók illesztése            |
 | `openconnect` | A VPN-szerver által küldött DNS-kiszolgálók illesztése            |
 | `ikev2`       | A VPN-szerver által küldött DNS-kiszolgálók illesztése            |
@@ -638,6 +640,7 @@ A megadott DNS-kiszolgálók keresési tartományainak illesztése.
 | `dhcp`        | DHCP-ből kapott keresési tartományok illesztése                     |
 | `resolved`    | systemd-resolved linkekből származó keresési tartományok illesztése |
 | `tailscale`   | A tailnet keresési tartományainak illesztése                        |
+| `netbird`     | A NetBird-hálózat keresési tartományainak illesztése                |
 | `openvpn`     | A VPN-szerver által küldött keresési tartományok illesztése         |
 | `openconnect` | A VPN-szerver által küldött keresési tartományok illesztése         |
 | `ikev2`       | A VPN-szerver által küldött split DNS tartományok illesztése        |

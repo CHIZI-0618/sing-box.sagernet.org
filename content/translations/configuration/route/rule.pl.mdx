@@ -279,7 +279,7 @@ Wykryty typ klienta, szczegóły zobacz w [Wykrywanie protokołu](/configuration
 
 Można dopasowywać żądania ICMP echo (ping) za pomocą nowej sieci `icmp`.
 
-Taki ruch pochodzi z połączeń przychodzących `TUN`, `WireGuard` i `Tailscale` oraz może być kierowany do połączeń wychodzących `Direct`, `WireGuard` i `Tailscale`.
+Taki ruch pochodzi z połączeń przychodzących `TUN`, `Tailcat` i `Cloudflared` oraz z punktów końcowych i może być kierowany do połączeń wychodzących `Direct` i `Bridge` oraz do punktów końcowych.
 
 </Callout>
 
@@ -523,6 +523,7 @@ Dopasowuje preferowane trasy wskazanych połączeń wychodzących.
 | Typ | Dopasowanie |
 |---|---|
 | `tailscale` | Dopasowuje domeny MagicDNS oraz dozwolone adresy IP peerów |
+| `netbird`   | Dopasowuje domeny DNS, peery i trasy NetBird               |
 | `wireguard` | Dopasowuje dozwolone adresy IP peerów |
 | `openvpn-client` | Dopasowuje trasy tunelu, domeny split DNS oraz domeny wyszukiwania |
 | `openconnect` | Dopasowuje trasy tunelu, domeny split DNS oraz domeny wyszukiwania |
@@ -546,6 +547,7 @@ Dopasowuje adresy serwerów wskazanych serwerów DNS.
 | `dhcp` | Dopasowuje serwery DNS z DHCP |
 | `resolved` | Dopasowuje serwery DNS z łączy systemd-resolved |
 | `tailscale` | Dopasowuje serwery rozpoznawania nazw DNS sieci tailnet |
+| `netbird`   | Dopasowuje serwery nazw sieci NetBird                   |
 | `openvpn` | Dopasowuje serwery DNS przekazane przez serwer VPN |
 | `openconnect` | Dopasowuje serwery DNS przekazane przez serwer VPN |
 | `ikev2` | Dopasowuje serwery DNS przekazane przez serwer VPN |
@@ -563,6 +565,7 @@ Dopasowuje domeny wyszukiwania wskazanych serwerów DNS.
 | `dhcp` | Dopasowuje domeny wyszukiwania z DHCP |
 | `resolved` | Dopasowuje domeny wyszukiwania z łączy systemd-resolved |
 | `tailscale` | Dopasowuje domeny wyszukiwania sieci tailnet |
+| `netbird`   | Dopasowuje domeny wyszukiwania sieci NetBird |
 | `openvpn` | Dopasowuje domeny wyszukiwania przekazane przez serwer VPN |
 | `openconnect` | Dopasowuje domeny wyszukiwania przekazane przez serwer VPN |
 | `ikev2` | Dopasowuje domeny split DNS przekazane przez serwer VPN |

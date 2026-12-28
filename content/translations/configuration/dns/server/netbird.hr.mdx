@@ -1,0 +1,68 @@
+---
+title: NetBird
+---
+
+<Callout type="info" title="Od verzije sing-box 1.15.0" />
+
+### Struktura [#structure]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "netbird",
+        "tag": "",
+
+        "endpoint": "nb-ep",
+        "accept_default_resolvers": false,
+        "accept_search_domain": false
+      }
+    ]
+  }
+}
+```
+
+### Polja [#fields]
+
+#### endpoint
+
+**Obavezno**
+
+Oznaka [NetBird krajnje točke](/configuration/endpoint/netbird/).
+
+#### accept_default_resolvers
+
+Koristi poslužitelje naziva bez domena za podudaranje za ostale upite.
+
+#### accept_search_domain
+
+Pri razrješavanju naziva s jednom oznakom redom isprobava svaku domenu pretraživanja.
+
+### Primjer [#example]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "local",
+        "tag": "local"
+      },
+      {
+        "type": "netbird",
+        "tag": "nb",
+        "endpoint": "nb-ep"
+      }
+    ],
+    "rules": [
+      {
+        "preferred_by": "nb",
+        "action": "route",
+        "server": "nb"
+      }
+    ],
+    "final": "local"
+  }
+}
+```

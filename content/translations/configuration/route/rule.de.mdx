@@ -279,7 +279,7 @@ Erkannter Client-Typ; Details findest du unter [Protokollerkennung](/configurati
 
 Du kannst ICMP-Echo-Anfragen (Ping) über das neue Netzwerk `icmp` abgleichen.
 
-Dieser Datenverkehr stammt von den Inbounds `TUN`, `WireGuard` und `Tailscale` und kann an die Outbounds `Direct`, `WireGuard` und `Tailscale` geleitet werden.
+Dieser Datenverkehr stammt von den Inbounds `TUN`, `Tailcat` und `Cloudflared` sowie von Endpunkten und kann an die Outbounds `Direct` und `Bridge` sowie an Endpunkte geleitet werden.
 
 </Callout>
 
@@ -523,6 +523,7 @@ Gleicht die bevorzugten Routen der angegebenen Outbounds ab.
 | Typ         | Abgleich                                           |
 |-------------|----------------------------------------------------|
 | `tailscale` | MagicDNS-Domains und zulässige IPs der Peers       |
+| `netbird`   | NetBird-DNS-Domains, Peers und Routen              |
 | `wireguard` | Zulässige IPs der Peers                            |
 | `openvpn-client` | Tunnelrouten, Split-DNS-Domains und Suchdomains |
 | `openconnect` | Tunnelrouten, Split-DNS-Domains und Suchdomains |
@@ -546,6 +547,7 @@ Gleicht die Serveradressen der angegebenen DNS-Server ab.
 | `dhcp`        | DNS-Server aus DHCP                           |
 | `resolved`    | DNS-Server aus systemd-resolved-Links         |
 | `tailscale`   | DNS-Resolver des Tailnets                     |
+| `netbird`     | Nameserver des NetBird-Netzwerks              |
 | `openvpn`     | Vom VPN-Server übermittelte DNS-Server        |
 | `openconnect` | Vom VPN-Server übermittelte DNS-Server        |
 | `ikev2`       | Vom VPN-Server übermittelte DNS-Server        |
@@ -563,6 +565,7 @@ Gleicht die Suchdomains der angegebenen DNS-Server ab.
 | `dhcp`        | Suchdomains aus DHCP                             |
 | `resolved`    | Suchdomains aus systemd-resolved-Links           |
 | `tailscale`   | Suchdomains des Tailnets                         |
+| `netbird`     | Suchdomains des NetBird-Netzwerks                |
 | `openvpn`     | Vom VPN-Server übermittelte Suchdomains          |
 | `openconnect` | Vom VPN-Server übermittelte Suchdomains          |
 | `ikev2`       | Vom VPN-Server übermittelte Split-DNS-Domains    |

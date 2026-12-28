@@ -1,0 +1,156 @@
+---
+title: NetBird
+---
+
+<Callout type="info" title="Depuis sing-box 1.15.0" />
+
+### Structure
+
+```json
+{
+  "type": "netbird",
+  "tag": "nb-ep",
+
+  "state_directory": "",
+  "management_url": "",
+  "setup_key": "",
+  "hostname": "",
+  "extra_dns_labels": [],
+  "pre_shared_key": "",
+  "post_quantum": "",
+  "exit_node": "",
+  "relay_dialer": {},
+  "wireguard_dialer": {},
+  "listen_port": 0,
+  "system": false,
+  "name": "",
+  "mtu": 1280,
+  "on_demand": false,
+
+  ... // Champs UDP NAT
+  ... // Champs de connexion
+}
+```
+
+### Champs [#fields]
+
+#### state_directory
+
+Le répertoire où l’état NetBird est stocké.
+
+`netbird` est utilisé par défaut.
+
+#### management_url
+
+L’URL du serveur de gestion.
+
+`https://api.netbird.io:443` est utilisé par défaut.
+
+#### setup_key
+
+La clé de configuration utilisée pour enregistrer le pair.
+
+#### hostname
+
+Le nom d’hôte du pair.
+
+Le nom d’hôte du système est utilisé par défaut, ou le nom de l’appareil sur iOS, tvOS et Android.
+
+#### extra_dns_labels
+
+Étiquettes DNS supplémentaires du pair.
+
+Nécessite une clé de configuration autorisant les étiquettes DNS supplémentaires.
+
+#### pre_shared_key
+
+Clé prépartagée WireGuard.
+
+#### post_quantum
+
+Utilise ML-KEM pour l’échange de clés WireGuard.
+
+| Valeur      | Comportement |
+|-------------|----------|
+| `preferred` | Préfère l’échange de clés hybride et autorise l’échange de clés classique. |
+| `required`  | Exige l’échange de clés hybride. |
+
+Désactivé par défaut.
+
+#### exit_node
+
+L’identifiant de réseau du nœud de sortie, ou le nom, l’adresse IP ou la clé publique du pair à utiliser.
+
+Le nœud de sortie appliqué automatiquement par le serveur de gestion est utilisé par défaut.
+
+#### relay_dialer
+
+[Champs de connexion](/configuration/shared/dial/) utilisés pour se connecter aux serveurs de relais.
+
+#### wireguard_dialer
+
+[Champs de connexion](/configuration/shared/dial/) utilisés pour les connexions directes vers les autres pairs.
+
+#### listen_port
+
+Le port UDP d’écoute.
+
+Un port est sélectionné automatiquement par défaut.
+
+Incompatible avec `wireguard_dialer.detour`.
+
+#### system
+
+Utilise une interface système.
+
+Nécessite des privilèges et ne doit pas entrer en conflit avec des interfaces système existantes.
+
+#### name
+
+Nom d’interface personnalisé pour l’interface système.
+
+Un nom d’interface `netbird` généré automatiquement est utilisé par défaut.
+
+#### mtu
+
+MTU du tunnel.
+
+`1280` est utilisé par défaut.
+
+#### on_demand
+
+Autorise la déconnexion du point de terminaison lorsque c’est nécessaire.
+
+### Champs UDP NAT [#udp-nat-fields]
+
+Voir [Champs UDP NAT](/configuration/shared/udp-nat/) pour plus de détails.
+
+### Champs de connexion [#dial-fields]
+
+<Callout type="info">
+
+Dans les points de terminaison NetBird, les champs de connexion contrôlent uniquement la manière de se connecter au plan de contrôle.
+
+</Callout>
+
+Voir [Champs de connexion](/configuration/shared/dial/) pour plus de détails.
+
+### Options d’étiquette [#tag-options]
+
+Voir [Options d’étiquette](/configuration/shared/tag-options/) pour l’utilisation.
+
+```json
+{
+  "exit_node": ""
+}
+```
+
+#### exit_node
+
+**Obligatoire**
+
+L’identifiant de réseau du nœud de sortie, ou le nom, l’adresse IP ou la clé publique du pair à utiliser.
+
+### Authentification interactive [#interactive-authentication]
+
+Utilisez `Outils` > `Points de terminaison` dans le tableau de bord sing-box ou dans n’importe quel client graphique sing-box pour authentifier et gérer le point de terminaison.

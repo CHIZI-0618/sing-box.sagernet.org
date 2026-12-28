@@ -1,0 +1,68 @@
+---
+title: NetBird
+---
+
+<Callout type="info" title="A sing-box 1.15.0 verziója óta" />
+
+### Szerkezet [#structure]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "netbird",
+        "tag": "",
+
+        "endpoint": "nb-ep",
+        "accept_default_resolvers": false,
+        "accept_search_domain": false
+      }
+    ]
+  }
+}
+```
+
+### Mezők [#fields]
+
+#### endpoint
+
+**Kötelező**
+
+A [NetBird endpoint](/configuration/endpoint/netbird/) címkéje.
+
+#### accept_default_resolvers
+
+Az egyező tartományok (match domains) nélküli névkiszolgálók használata a többi lekérdezéshez.
+
+#### accept_search_domain
+
+Egycímkés név feloldásakor sorra kipróbálja az összes keresési tartományt.
+
+### Példa [#example]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "local",
+        "tag": "local"
+      },
+      {
+        "type": "netbird",
+        "tag": "nb",
+        "endpoint": "nb-ep"
+      }
+    ],
+    "rules": [
+      {
+        "preferred_by": "nb",
+        "action": "route",
+        "server": "nb"
+      }
+    ],
+    "final": "local"
+  }
+}
+```

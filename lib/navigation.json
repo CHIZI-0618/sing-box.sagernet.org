@@ -93,6 +93,7 @@
       "mdns",
       "fakeip",
       "tailscale",
+      "netbird",
       "openconnect",
       "openvpn",
       "ikev2",
@@ -147,6 +148,7 @@
     "pages": [
       "wireguard",
       "tailscale",
+      "netbird",
       "openconnect",
       "openvpn-client",
       "openvpn-server",

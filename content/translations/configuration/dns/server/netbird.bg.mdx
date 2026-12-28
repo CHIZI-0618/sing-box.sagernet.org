@@ -1,0 +1,68 @@
+---
+title: NetBird
+---
+
+<Callout type="info" title="От sing-box 1.15.0" />
+
+### Структура [#structure]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "netbird",
+        "tag": "",
+
+        "endpoint": "nb-ep",
+        "accept_default_resolvers": false,
+        "accept_search_domain": false
+      }
+    ]
+  }
+}
+```
+
+### Полета [#fields]
+
+#### endpoint
+
+**Задължително**
+
+Етикетът на [крайната точка NetBird](/configuration/endpoint/netbird/).
+
+#### accept_default_resolvers
+
+Използва сървърите за имена без домейни за съпоставяне за останалите заявки.
+
+#### accept_search_domain
+
+При разрешаване на име с един етикет опитва последователно всеки домейн за търсене.
+
+### Пример [#example]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "local",
+        "tag": "local"
+      },
+      {
+        "type": "netbird",
+        "tag": "nb",
+        "endpoint": "nb-ep"
+      }
+    ],
+    "rules": [
+      {
+        "preferred_by": "nb",
+        "action": "route",
+        "server": "nb"
+      }
+    ],
+    "final": "local"
+  }
+}
+```

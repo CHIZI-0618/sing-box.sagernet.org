@@ -1,0 +1,156 @@
+---
+title: NetBird
+---
+
+<Callout type="info" title="A sing-box 1.15.0 verziója óta" />
+
+### Szerkezet [#structure]
+
+```json
+{
+  "type": "netbird",
+  "tag": "nb-ep",
+
+  "state_directory": "",
+  "management_url": "",
+  "setup_key": "",
+  "hostname": "",
+  "extra_dns_labels": [],
+  "pre_shared_key": "",
+  "post_quantum": "",
+  "exit_node": "",
+  "relay_dialer": {},
+  "wireguard_dialer": {},
+  "listen_port": 0,
+  "system": false,
+  "name": "",
+  "mtu": 1280,
+  "on_demand": false,
+
+  ... // UDP NAT-mezők
+  ... // Dial-mezők
+}
+```
+
+### Mezők [#fields]
+
+#### state_directory
+
+A NetBird állapotának tárolására szolgáló könyvtár.
+
+Alapértelmezés szerint `netbird`.
+
+#### management_url
+
+A kezelőszerver URL-címe.
+
+Alapértelmezés szerint `https://api.netbird.io:443`.
+
+#### setup_key
+
+A partner regisztrálásához használt beállítási kulcs (setup key).
+
+#### hostname
+
+A partner állomásneve.
+
+Alapértelmezés szerint a rendszer állomásneve, iOS, tvOS és Android rendszeren pedig az eszköz neve.
+
+#### extra_dns_labels
+
+A partner további DNS-címkéi.
+
+Olyan beállítási kulcsot igényel, amely engedélyezi a további DNS-címkéket.
+
+#### pre_shared_key
+
+Előre megosztott WireGuard-kulcs.
+
+#### post_quantum
+
+ML-KEM használata a WireGuard kulcscseréjéhez.
+
+| Érték       | Viselkedés |
+|-------------|------------|
+| `preferred` | Hibrid kulcscsere előnyben részesítése, a klasszikus kulcscsere engedélyezésével. |
+| `required`  | Hibrid kulcscsere megkövetelése. |
+
+Alapértelmezés szerint le van tiltva.
+
+#### exit_node
+
+A kilépési csomópont (exit node) hálózati azonosítója, vagy a használandó partner neve, IP-címe vagy nyilvános kulcsa.
+
+Alapértelmezés szerint a kezelőszerver által automatikusan alkalmazott kilépési csomópont.
+
+#### relay_dialer
+
+A továbbítószerverekhez (relay) való csatlakozáshoz használt [Dial-mezők](/configuration/shared/dial/).
+
+#### wireguard_dialer
+
+A más partnerekkel létesített közvetlen kapcsolatokhoz használt [Dial-mezők](/configuration/shared/dial/).
+
+#### listen_port
+
+A figyeléshez használt UDP-port.
+
+Alapértelmezés szerint a rendszer automatikusan választ egy portot.
+
+Ütközik a `wireguard_dialer.detour` mezővel.
+
+#### system
+
+Rendszerinterfész használata.
+
+Rendszergazdai jogosultságot igényel, és nem ütközhet meglévő rendszerinterfészekkel.
+
+#### name
+
+Egyéni interfésznév a rendszerinterfészhez.
+
+Alapértelmezés szerint automatikusan generált `netbird` interfésznév.
+
+#### mtu
+
+Alagút MTU értéke.
+
+Alapértelmezés szerint `1280`.
+
+#### on_demand
+
+Lehetővé teszi a végpont bontását, amikor szükséges.
+
+### UDP NAT-mezők [#udp-nat-fields]
+
+Részletekért lásd: [UDP NAT-mezők](/configuration/shared/udp-nat/).
+
+### Dial-mezők [#dial-fields]
+
+<Callout type="info">
+
+A NetBird végpontok Dial-mezői csak a vezérlősíkhoz (control plane) való csatlakozást szabályozzák.
+
+</Callout>
+
+Részletekért lásd: [Dial-mezők](/configuration/shared/dial/).
+
+### Címkebeállítások [#tag-options]
+
+A használatot lásd: [Címkebeállítások](/configuration/shared/tag-options/).
+
+```json
+{
+  "exit_node": ""
+}
+```
+
+#### exit_node
+
+**Kötelező**
+
+A kilépési csomópont (exit node) hálózati azonosítója, vagy a használandó partner neve, IP-címe vagy nyilvános kulcsa.
+
+### Interaktív hitelesítés [#interactive-authentication]
+
+A végpont hitelesítéséhez és kezeléséhez használja a sing-box vezérlőpult vagy bármely grafikus sing-box kliens `Eszközök` > `Végpontok` menüjét.

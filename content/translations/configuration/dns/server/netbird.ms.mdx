@@ -1,0 +1,68 @@
+---
+title: NetBird
+---
+
+<Callout type="info" title="Sejak sing-box 1.15.0" />
+
+### Struktur [#structure]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "netbird",
+        "tag": "",
+
+        "endpoint": "nb-ep",
+        "accept_default_resolvers": false,
+        "accept_search_domain": false
+      }
+    ]
+  }
+}
+```
+
+### Medan [#fields]
+
+#### endpoint
+
+**Wajib**
+
+Tag [Titik Akhir NetBird](/configuration/endpoint/netbird/).
+
+#### accept_default_resolvers
+
+Gunakan pelayan nama tanpa domain padanan untuk pertanyaan lain.
+
+#### accept_search_domain
+
+Cuba setiap domain carian mengikut urutan apabila menyelesaikan nama label tunggal.
+
+### Contoh [#example]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "local",
+        "tag": "local"
+      },
+      {
+        "type": "netbird",
+        "tag": "nb",
+        "endpoint": "nb-ep"
+      }
+    ],
+    "rules": [
+      {
+        "preferred_by": "nb",
+        "action": "route",
+        "server": "nb"
+      }
+    ],
+    "final": "local"
+  }
+}
+```

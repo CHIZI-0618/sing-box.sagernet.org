@@ -1,0 +1,68 @@
+---
+title: NetBird
+---
+
+<Callout type="info" title="منذ sing-box 1.15.0" />
+
+### الهيكل [#structure]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "netbird",
+        "tag": "",
+
+        "endpoint": "nb-ep",
+        "accept_default_resolvers": false,
+        "accept_search_domain": false
+      }
+    ]
+  }
+}
+```
+
+### الحقول [#fields]
+
+#### endpoint
+
+**مطلوب**
+
+وسم [نقطة نهاية NetBird](/configuration/endpoint/netbird/).
+
+#### accept_default_resolvers
+
+استخدام خوادم الأسماء التي ليست لها نطاقات مطابقة للاستعلامات الأخرى.
+
+#### accept_search_domain
+
+تجربة كل نطاق بحث بالترتيب عند حل اسم ذي تسمية واحدة.
+
+### مثال [#example]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "local",
+        "tag": "local"
+      },
+      {
+        "type": "netbird",
+        "tag": "nb",
+        "endpoint": "nb-ep"
+      }
+    ],
+    "rules": [
+      {
+        "preferred_by": "nb",
+        "action": "route",
+        "server": "nb"
+      }
+    ],
+    "final": "local"
+  }
+}
+```

@@ -1,0 +1,156 @@
+---
+title: NetBird
+---
+
+<Callout type="info" title="Kể từ sing-box 1.15.0" />
+
+### Cấu trúc [#structure]
+
+```json
+{
+  "type": "netbird",
+  "tag": "nb-ep",
+
+  "state_directory": "",
+  "management_url": "",
+  "setup_key": "",
+  "hostname": "",
+  "extra_dns_labels": [],
+  "pre_shared_key": "",
+  "post_quantum": "",
+  "exit_node": "",
+  "relay_dialer": {},
+  "wireguard_dialer": {},
+  "listen_port": 0,
+  "system": false,
+  "name": "",
+  "mtu": 1280,
+  "on_demand": false,
+
+  ... // UDP NAT Fields
+  ... // Dial Fields
+}
+```
+
+### Các trường [#fields]
+
+#### state_directory
+
+Thư mục lưu trữ trạng thái NetBird.
+
+Mặc định sử dụng `netbird`.
+
+#### management_url
+
+URL máy chủ quản lý.
+
+Mặc định sử dụng `https://api.netbird.io:443`.
+
+#### setup_key
+
+Khóa thiết lập (setup key) để đăng ký peer.
+
+#### hostname
+
+Tên máy chủ của peer.
+
+Mặc định sử dụng tên máy chủ hệ thống, hoặc tên thiết bị trên iOS, tvOS và Android.
+
+#### extra_dns_labels
+
+Các nhãn DNS bổ sung của peer.
+
+Yêu cầu khóa thiết lập cho phép các nhãn DNS bổ sung.
+
+#### pre_shared_key
+
+Khóa chia sẻ trước của WireGuard.
+
+#### post_quantum
+
+Sử dụng ML-KEM cho trao đổi khóa WireGuard.
+
+| Giá trị     | Hành vi |
+|-------------|---------|
+| `preferred` | Ưu tiên trao đổi khóa lai và cho phép trao đổi khóa cổ điển. |
+| `required`  | Yêu cầu trao đổi khóa lai. |
+
+Tắt theo mặc định.
+
+#### exit_node
+
+ID mạng của nút thoát, hoặc tên, địa chỉ IP hoặc khóa công khai của peer sẽ sử dụng.
+
+Mặc định sử dụng nút thoát được máy chủ quản lý tự động áp dụng.
+
+#### relay_dialer
+
+[Trường Dial](/configuration/shared/dial/) dùng để kết nối tới các máy chủ chuyển tiếp.
+
+#### wireguard_dialer
+
+[Trường Dial](/configuration/shared/dial/) dùng cho các kết nối trực tiếp tới các peer khác.
+
+#### listen_port
+
+Cổng UDP để lắng nghe.
+
+Một cổng được chọn tự động theo mặc định.
+
+Xung đột với `wireguard_dialer.detour`.
+
+#### system
+
+Sử dụng giao diện hệ thống.
+
+Yêu cầu quyền nâng cao và không thể xung đột với các giao diện hệ thống hiện có.
+
+#### name
+
+Tên giao diện tùy chỉnh cho giao diện hệ thống.
+
+Mặc định sử dụng tên giao diện `netbird` được tạo tự động.
+
+#### mtu
+
+MTU của đường hầm.
+
+Mặc định sử dụng `1280`.
+
+#### on_demand
+
+Cho phép ngắt kết nối điểm cuối khi cần thiết.
+
+### Trường UDP NAT [#udp-nat-fields]
+
+Xem [Trường UDP NAT](/configuration/shared/udp-nat/) để biết chi tiết.
+
+### Trường Dial [#dial-fields]
+
+<Callout type="info">
+
+Trường Dial trong các điểm cuối NetBird chỉ kiểm soát cách kết nối tới mặt phẳng điều khiển.
+
+</Callout>
+
+Xem [Trường Dial](/configuration/shared/dial/) để biết chi tiết.
+
+### Tùy chọn tag [#tag-options]
+
+Xem [Tùy chọn tag](/configuration/shared/tag-options/) để biết cách sử dụng.
+
+```json
+{
+  "exit_node": ""
+}
+```
+
+#### exit_node
+
+**Bắt buộc**
+
+ID mạng của nút thoát, hoặc tên, địa chỉ IP hoặc khóa công khai của peer sẽ sử dụng.
+
+### Xác thực tương tác [#interactive-authentication]
+
+Sử dụng `Công cụ` > `Điểm cuối` trong bảng điều khiển sing-box hoặc bất kỳ ứng dụng khách đồ họa sing-box nào để xác thực và quản lý điểm cuối.

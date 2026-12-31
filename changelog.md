@@ -2,6 +2,14 @@
 title: Change Log
 ---
 
+#### 1.15.0-beta.8
+
+* Fixes and improvements
+
+#### 1.14.13
+
+* Fixes and improvements
+
 #### 1.15.0-beta.7
 
 * Add NetBird endpoint and DNS server **1**

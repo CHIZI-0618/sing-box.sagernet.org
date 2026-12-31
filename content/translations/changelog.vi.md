@@ -2,6 +2,14 @@
 title: Nhật ký thay đổi
 ---
 
+#### 1.15.0-beta.8
+
+* Sửa lỗi và cải tiến
+
+#### 1.14.13
+
+* Sửa lỗi và cải tiến
+
 #### 1.15.0-beta.7
 
 * Thêm điểm cuối và máy chủ DNS NetBird **1**

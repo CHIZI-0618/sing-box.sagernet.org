@@ -2,6 +2,14 @@
 title: Journal des modifications
 ---
 
+#### 1.15.0-beta.8
+
+* Correctifs et améliorations
+
+#### 1.14.13
+
+* Correctifs et améliorations
+
 #### 1.15.0-beta.7
 
 * Ajout du point de terminaison et du serveur DNS NetBird **1**

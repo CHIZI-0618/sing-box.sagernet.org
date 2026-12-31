@@ -2,6 +2,14 @@
 title: Seznam sprememb
 ---
 
+#### 1.15.0-beta.8
+
+* Popravki in izboljšave
+
+#### 1.14.13
+
+* Popravki in izboljšave
+
 #### 1.15.0-beta.7
 
 * Dodana sta končna točka in strežnik DNS za NetBird **1**

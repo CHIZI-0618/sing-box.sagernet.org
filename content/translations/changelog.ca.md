@@ -2,6 +2,14 @@
 title: Registre de canvis
 ---
 
+#### 1.15.0-beta.8
+
+* Correccions i millores
+
+#### 1.14.13
+
+* Correccions i millores
+
 #### 1.15.0-beta.7
 
 * Afegeix el punt final i el servidor DNS de NetBird **1**

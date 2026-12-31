@@ -2,6 +2,14 @@
 title: Jurnal de modificări
 ---
 
+#### 1.15.0-beta.8
+
+* Remedieri și îmbunătățiri
+
+#### 1.14.13
+
+* Remedieri și îmbunătățiri
+
 #### 1.15.0-beta.7
 
 * Adăugarea punctului final și a serverului DNS NetBird **1**

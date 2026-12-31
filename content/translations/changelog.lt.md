@@ -2,6 +2,14 @@
 title: Pakeitimų žurnalas
 ---
 
+#### 1.15.0-beta.8
+
+* Pataisymai ir patobulinimai
+
+#### 1.14.13
+
+* Pataisymai ir patobulinimai
+
 #### 1.15.0-beta.7
 
 * Pridėtas NetBird galinis taškas ir DNS serveris **1**

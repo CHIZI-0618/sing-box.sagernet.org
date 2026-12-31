@@ -2,6 +2,14 @@
 title: Log Perubahan
 ---
 
+#### 1.15.0-beta.8
+
+* Pembaikan dan penambahbaikan
+
+#### 1.14.13
+
+* Pembaikan dan penambahbaikan
+
 #### 1.15.0-beta.7
 
 * Menambah titik akhir dan pelayan DNS NetBird **1**

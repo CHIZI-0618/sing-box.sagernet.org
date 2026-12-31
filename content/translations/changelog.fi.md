@@ -2,6 +2,14 @@
 title: Muutosloki
 ---
 
+#### 1.15.0-beta.8
+
+* Korjauksia ja parannuksia
+
+#### 1.14.13
+
+* Korjauksia ja parannuksia
+
 #### 1.15.0-beta.7
 
 * Lisätty NetBird-päätepiste ja -DNS-palvelin **1**

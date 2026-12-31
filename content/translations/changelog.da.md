@@ -2,6 +2,14 @@
 title: Ændringslog
 ---
 
+#### 1.15.0-beta.8
+
+* Fejlrettelser og forbedringer
+
+#### 1.14.13
+
+* Fejlrettelser og forbedringer
+
 #### 1.15.0-beta.7
 
 * Tilføjet et NetBird-slutpunkt og en NetBird-DNS-server **1**

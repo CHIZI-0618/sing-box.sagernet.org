@@ -2,6 +2,14 @@
 title: Değişiklik Günlüğü
 ---
 
+#### 1.15.0-beta.8
+
+* Düzeltmeler ve iyileştirmeler
+
+#### 1.14.13
+
+* Düzeltmeler ve iyileştirmeler
+
 #### 1.15.0-beta.7
 
 * NetBird uç noktası ve DNS sunucusu eklendi **1**

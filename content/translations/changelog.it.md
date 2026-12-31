@@ -2,6 +2,14 @@
 title: Registro delle modifiche
 ---
 
+#### 1.15.0-beta.8
+
+* Correzioni e miglioramenti
+
+#### 1.14.13
+
+* Correzioni e miglioramenti
+
 #### 1.15.0-beta.7
 
 * Aggiunti l’endpoint e il server DNS NetBird **1**

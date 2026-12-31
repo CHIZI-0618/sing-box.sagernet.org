@@ -2,6 +2,14 @@
 title: Änderungsprotokoll
 ---
 
+#### 1.15.0-beta.8
+
+* Fehlerbehebungen und Verbesserungen
+
+#### 1.14.13
+
+* Fehlerbehebungen und Verbesserungen
+
 #### 1.15.0-beta.7
 
 * NetBird-Endpunkt und -DNS-Server hinzugefügt **1**

@@ -2,6 +2,14 @@
 title: Wijzigingslogboek
 ---
 
+#### 1.15.0-beta.8
+
+* Oplossingen en verbeteringen
+
+#### 1.14.13
+
+* Oplossingen en verbeteringen
+
 #### 1.15.0-beta.7
 
 * NetBird-endpoint en -DNS-server toegevoegd **1**

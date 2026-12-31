@@ -2,6 +2,14 @@
 title: Változásnapló
 ---
 
+#### 1.15.0-beta.8
+
+* Javítások és fejlesztések
+
+#### 1.14.13
+
+* Javítások és fejlesztések
+
 #### 1.15.0-beta.7
 
 * Új NetBird-végpont és NetBird DNS-szerver **1**

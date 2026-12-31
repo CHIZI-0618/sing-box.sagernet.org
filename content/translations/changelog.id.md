@@ -2,6 +2,14 @@
 title: Log Perubahan
 ---
 
+#### 1.15.0-beta.8
+
+* Perbaikan dan penyempurnaan
+
+#### 1.14.13
+
+* Perbaikan dan penyempurnaan
+
 #### 1.15.0-beta.7
 
 * Menambahkan endpoint dan server DNS NetBird **1**

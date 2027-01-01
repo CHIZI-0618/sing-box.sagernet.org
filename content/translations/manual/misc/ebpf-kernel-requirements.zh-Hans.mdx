@@ -1,0 +1,71 @@
+---
+title: eBPF 内核要求
+---
+
+[eBPF 入站](/configuration/inbound/ebpf/) 需要启用 `with_ebpf` 构建标签，支持 Linux 和已获取 root 权限的 Android。
+内核配置、厂商回移的功能、权限和安全策略都会影响可用性。
+
+### 数据面
+
+| 要求 | 本机 `cgroup` | 下游 `packet_rewrite` | `socket_assign` |
+| --- | --- | --- | --- |
+| BPF 系统调用及所选程序/映射 | 需要 | 需要 | 需要 |
+| cgroup v2 和 cgroup BPF | 需要 | 不需要 | 仅部分进程跟踪和自身绕过方式需要 |
+| TC 分类器及挂载能力 | 不需要 | 需要 | 需要 |
+| 网络命名空间及其权限 | 不需要 | 不需要 | 需要 |
+| netkit 或 veth 交付链路 | 不需要 | 不需要 | 需要 |
+| `bpf_sk_assign` | 不需要 | 不需要 | 需要 |
+
+`packet_rewrite` 要求以太网帧。`socket_assign` 支持以太网及部分 raw-IP 或隧道接口。本机与下游模式相互独立。MAC 地址筛选要求以太网帧。
+
+上游 Linux 在 5.2 引入 cgroup UDP `recvmsg` 挂载点，在 5.7 引入 `bpf_sk_assign`。厂商可能回移或移除单项功能，请以实际检测结果为准。
+
+上游 Linux 从 6.7 起支持 `CONFIG_NETKIT`。创建私有交付链路时优先使用 netkit，失败后尝试 veth。TCX 为可选功能，无法使用时尝试 clsact。
+
+下游流量的 `socket_assign` 使用 veth 时，sing-box 可对不带 VLAN 标签的以太网流量使用 `bpf_redirect_peer`。上游 Linux 从 5.10 起提供该能力。内核不支持或交付探测无法打开原始报文套接字时，sing-box 会自动使用 `bpf_redirect`。
+
+### 标准 Linux
+
+以 root 运行 sing-box，或为服务授予所选数据面需要的 BPF、网络管理和命名空间权限。创建及切换命名空间需要 `CAP_SYS_ADMIN`。较旧内核可能还需要允许提高 memlock 限制。即使进程为 root，SELinux、其他 LSM 或内核 lockdown 仍可能拒绝操作。
+
+启用 `CONFIG_BPF` 和 `CONFIG_BPF_SYSCALL`。TC 路径还需要分类器及 ingress/clsact 能力。本机 cgroup 接管需要已挂载的 cgroup v2 层级和 cgroup BPF 支持。`socket_assign` 需要 `CONFIG_NET_NS` 以及可用的 netkit 或 veth。请求 IPv6 接管时还需启用 IPv6 相关功能。建议启用 `CONFIG_BPF_JIT`。
+
+正常构建和运行不需要 clang、cgo、libbpf、`bpftool`、`tc` 或 `ip`。这些系统工具可用于额外诊断。
+
+### Android
+
+应在服务实际使用的 root 环境和 SELinux 域中测试。交互式 shell 中的 root 权限不能证明托管服务可以加载 BPF、挂载程序 或修改路由和 sysctl。
+
+本机 cgroup 需要访问指定的 cgroup v2 子树。`socket_assign` 还需要命名空间操作、交付链路、TC、透明 socket、路由和可写 sysctl。应在目标设备上测试 Wi-Fi/移动网络/热点切换及厂商 raw-IP 接口。
+
+报告兼容性问题时，请记录设备型号、build fingerprint、完整内核版本和相关 SELinux 拒绝日志。
+
+### LPM trie 安全限制
+
+Linux 6.6.0 至 6.6.46 在受影响的 UBSAN/fortify 构建中存在 LPM trie key 布局缺陷。若运行时无法验证已修复的 BTF 布局，sing-box 会拒绝不安全的 LPM 策略写入。需要使用包含修复的内核（包括 6.6.47）或厂商回移版本。此检查无法关闭。
+
+当 eBPF 策略需要写入 LPM trie 时会触发此保护，例如相关 UID/源地址筛选、私有地址策略、强制接管前缀或 eBPF bypass rule set。空 map 本身不需要更新。普通路由规则集不自动等同于 eBPF bypass rule set。
+
+### 可选筛选条件
+
+`local.netns_filter` 需要 `SO_NETNS_COOKIE` 和相应挂载点的 `bpf_get_netns_cookie` 支持。
+使用 `cgroup` 时，`local.bypass_mark` 还需要相应挂载点支持 `bpf_getsockopt(SO_MARK)`。
+启动时会使用带标记的临时套接字进行验证。TC 直接读取数据包标记。
+
+### 预检
+
+使用与入站相同的身份和服务环境运行能力检查：
+
+```sh
+sing-box tools ebpf status --local-data-plane cgroup --network tcp,udp --json
+sing-box tools ebpf status --shared-data-plane packet_rewrite --interface br-lan --json
+sing-box tools ebpf status --local-data-plane socket_assign --shared-data-plane socket_assign --interface br-lan --json
+```
+
+此命令会加载并关闭 BPF 对象，但不会挂载流量处理程序、创建交付链路、配置路由或修改 sysctl。预检成功不代表真实流量已验证；还需实际启动、测试 TCP/UDP 流量并正常关闭。
+
+`status` 默认检查所有模式和 IPv6。请指定实际使用的接管方式。仅使用 IPv4 时，添加 `--ipv6=false`。
+未指定 `--cgroup-path` 时，`status` 检查当前进程所在的 cgroup，入站默认使用可见的 cgroup v2 根目录。
+如需检查同一位置，请显式指定实际挂载路径。
+
+参阅 [使用 eBPF 入站](/manual/misc/ebpf/) 和 [sing-ebpf 平台说明](https://github.com/CHIZI-0618/sing-ebpf/blob/dev/docs/platforms.md)。

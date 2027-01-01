@@ -3,12 +3,13 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { renderToStaticMarkup } from "react-dom/server";
 import { llms } from "fumadocs-core/source";
 import Mermaid from "../components/mermaid";
+import { site, upstreamSite } from "../lib/shared";
 import { i18n } from "../lib/i18n";
 import labels from "../lib/labels.json";
 import { createLocaleLoader } from "./navigation";
 import { hasTranslation, languagesWithHome } from "../lib/navigation";
 import type { ArticleData, LocaleData } from "../lib/articles";
-import { renderMarkdown, resolveLinks } from "./markdown";
+import { renderMarkdown, resolveLinks, resolveRoute } from "./markdown";
 import { translations } from "./translations";
 import pages from "../.source/locales/pages.json";
 import { pageHTML } from "./html";
@@ -24,7 +25,11 @@ const renderChangelog = createChangelog(
   renderMarkdown(readPage("changelog.md").markdown, "", new Map(), diagram),
 );
 
-export async function renderLocale(out: string, lang: string) {
+export async function renderLocale(
+  out: string,
+  lang: string,
+  fallback?: Record<string, ArticleData>,
+) {
   const strings = { ...labels.en, ...labels[lang as keyof typeof labels] };
   const files = pages.map(({ path, slugs, title }) => {
     const base = { type: "page" as const, path, locale: lang };
@@ -42,7 +47,20 @@ export async function renderLocale(out: string, lang: string) {
     const file = english
       ? original(path)
       : "content/translations/" + path.replace(/\.(mdx?)$/, "." + lang + ".$1");
-    return { ...base, data: readPage(file) };
+    const data = readPage(file);
+    // Adapt only the published configuration examples and schema link.
+    if (
+      path === "configuration/index.mdx" ||
+      path === "configuration/schema.mdx"
+    ) {
+      data.markdown = data.markdown
+        .replaceAll(upstreamSite + "/schema.json", site + "/schema.json")
+        .replace(
+          "[sing-box.sagernet.org/schema.json]",
+          "[" + site.replace(/^https?:\/\//, "") + "/schema.json]",
+        );
+    }
+    return { ...base, data };
   });
   const source = createLocaleLoader(lang, files, strings);
   const aliases = new Map<string, string>();
@@ -93,7 +111,7 @@ export async function renderLocale(out: string, lang: string) {
   await Promise.all([
     writeFile(directory + "/navigation.json", JSON.stringify(locale)),
     writeDirectory(out, lang, locale),
-    writeSearchIndex(out, lang, index),
+    writeSearchIndex(out, lang, index, fallback),
   ]);
   if (lang === i18n.defaultLanguage) {
     const docs = llms(source, {
@@ -101,12 +119,23 @@ export async function renderLocale(out: string, lang: string) {
         "# " +
         page.data.title +
         " (" +
+        site +
         page.url +
+        "/" +
         ")\n\n" +
-        page.data.markdown.trim(),
+        page.data.markdown
+          .trim()
+          .replace(
+            /\]\((\/(?!\/)[^)]+)\)/g,
+            (_, path) =>
+              "](" + site + (resolveRoute(path, lang, aliases) ?? path) + ")",
+          ),
     });
-    await writeFile(out + "/llms.txt", docs.index(lang));
+    await writeFile(
+      out + "/llms.txt",
+      docs.index(lang).replace(/\]\((\/[^)]+)\)/g, "](" + site + "$1/)"),
+    );
     await writeFile(out + "/llms-full.txt", await docs.full(lang));
   }
-  return articles.map(({ page }) => page.url + "/");
+  return { urls: articles.map(({ page }) => page.url + "/"), index };
 }

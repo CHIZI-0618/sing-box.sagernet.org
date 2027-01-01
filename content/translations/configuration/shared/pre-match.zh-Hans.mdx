@@ -23,6 +23,13 @@ title: 预匹配
 
 当规则匹配到需要比当前可用数据更多连接数据的动作时，预匹配将在该规则处停止。
 
+<Callout type="info">
+
+下列动作适用于 L3 预匹配。eBPF 入站在启动时单独编译部分 [静态规则](/manual/misc/ebpf/#静态预匹配)。
+仅 TC 可以在内核中应用显式指定 `method` 为 `drop` 的 `reject`，不发送 TCP RST 或 ICMP 错误。
+
+</Callout>
+
 ### 支持的动作
 
 #### reject
@@ -68,13 +75,13 @@ FakeIP 目标需要在预匹配中先执行 `resolve` 动作，否则连接将�
 
 <Callout type="info">
 
-仅支持 Linux，且需要启用 `auto_redirect`。
+Linux TUN 启用 `auto_redirect` 后支持内核绕过。Linux 和 Android 的 [eBPF 入站](/configuration/inbound/ebpf/) 也能在接管前应用部分静态绕过规则。
 
 </Callout>
 
 在内核层面绕过 sing-box 直接连接。
 
-如果未指定 `outbound`，规则仅在来自 auto redirect 的预匹配中匹配，在其他场景中将被跳过。
+如果未指定 `outbound`，规则只在 auto redirect 预匹配或 eBPF 入站能在内核中应用该规则时生效。
 
 对于其他所有场景，指定了 `outbound` 的 bypass 行为与 `route` 相同。
 

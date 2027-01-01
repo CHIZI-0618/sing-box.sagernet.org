@@ -13,6 +13,7 @@ import { toJsxRuntime } from "hast-util-to-jsx-runtime";
 import { Tabs, Tab } from "fumadocs-ui/components/tabs";
 import { Callout, type CalloutType } from "fumadocs-ui/components/callout";
 import mdx from "fumadocs-ui/mdx";
+import { docsRoute, routePath } from "../lib/shared";
 import { fieldComponents } from "./field-badge";
 import { formatConfiguration } from "../lib/configuration";
 import { PasswordGenerator } from "./password-generator";
@@ -76,6 +77,14 @@ export function StaticBody({
       jsxs,
       components: {
         ...mdx,
+        a: ({ href = "", ...props }: React.ComponentProps<"a">) => {
+          if (!href.startsWith("/") || href.startsWith("//"))
+            return <mdx.a href={href} {...props} />;
+          const route = routePath(href);
+          if (route.split("/")[2] === docsRoute.slice(1))
+            return <mdx.a href={route} {...props} />;
+          return <a href={href} {...props} />;
+        },
         h2: section === "changelog" ? "h2" : mdx.h2,
         ...fieldComponents,
         pre: Code,

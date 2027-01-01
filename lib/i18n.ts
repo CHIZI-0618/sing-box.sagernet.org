@@ -1,5 +1,7 @@
 import { defineI18n } from "fumadocs-core/i18n";
-import languages from "./locales.json";
+
+// Keep the upstream translation catalog intact. Only publish these locales.
+const languages = ["en", "zh-Hans"];
 
 export const i18n = defineI18n({ defaultLanguage: "en", languages });
 

@@ -1,13 +1,15 @@
 import { watch, watchFile } from "node:fs";
 import { join, normalize } from "node:path";
 import { parseArgs } from "node:util";
+import { basePath, publicPath, routePath } from "../lib/shared";
 import { schema } from "./content";
 
 const { values } = parseArgs({
   options: { port: { type: "string", short: "p" } },
 });
+const reloadPath = publicPath("/_reload");
 const reload = `<script>
-new WebSocket("ws://" + location.host + "/_reload").onmessage = () => location.reload();
+new WebSocket("ws://" + location.host + ${JSON.stringify(reloadPath)}).onmessage = () => location.reload();
 </script>`;
 
 const server = Bun.serve({
@@ -20,12 +22,21 @@ const server = Bun.serve({
   },
   async fetch(request, server) {
     const url = new URL(request.url);
-    if (url.pathname === "/_reload" && server.upgrade(request)) return;
+    if (basePath && (url.pathname === "/" || url.pathname === basePath)) {
+      url.pathname = publicPath("/");
+      return Response.redirect(url, 308);
+    }
+    if (!url.pathname.startsWith(basePath + "/"))
+      return new Response(null, { status: 404 });
+    if (url.pathname === reloadPath && server.upgrade(request)) return;
     if (pending) {
       server.timeout(request, 0);
       await pending;
     }
-    const path = join("out", normalize(decodeURIComponent(url.pathname)));
+    const path = join(
+      "out",
+      normalize(decodeURIComponent(routePath(url.pathname))),
+    );
     let file = Bun.file(
       url.pathname.endsWith("/") ? join(path, "index.html") : path,
     );
@@ -56,6 +67,7 @@ async function build() {
   do {
     dirty = false;
     const code = await Bun.spawn(["bun", "run", "build"], {
+      env: { ...process.env, SITE_URL: server.url.origin + basePath },
       stdout: "inherit",
       stderr: "inherit",
     }).exited;
@@ -95,4 +107,4 @@ for (const path of [
   });
 }
 await (pending = build());
-console.log(server.url.href);
+console.log(server.url.href + basePath.slice(1));

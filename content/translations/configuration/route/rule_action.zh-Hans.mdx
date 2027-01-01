@@ -74,7 +74,7 @@ title: 规则动作
 
 <Callout type="info">
 
-仅支持 Linux，且需要启用 `auto_redirect`。
+Linux TUN 启用 `auto_redirect` 后支持内核绕过。Linux 和 Android 的 [eBPF 入站](/configuration/inbound/ebpf/) 也能在接管前应用部分静态绕过规则。
 
 </Callout>
 
@@ -87,9 +87,9 @@ title: 规则动作
 }
 ```
 
-`bypass` 在预匹配中为 auto redirect 连接在内核层面绕过 sing-box。
+在 auto redirect [预匹配](/configuration/shared/pre-match/) 或 eBPF 入站应用 [静态规则](/manual/misc/ebpf/#静态预匹配) 时，在内核中绕过 sing-box。
 
-对于非 auto redirect 连接和已建立的连接，如果指定了 `outbound`，行为与 `route` 相同；否则规则将被跳过。
+连接进入普通用户态路由后，指定了 `outbound` 的规则行为与 `route` 相同，未指定时会跳过该规则。
 
 #### outbound
 
@@ -101,7 +101,7 @@ title: 规则动作
 
 目标出站的标签。
 
-如果未指定，规则仅在来自 auto redirect 的[预匹配](/configuration/shared/pre-match/)中匹配，在其他场景中将被跳过。
+使用 eBPF 静态绕过时，请省略此字段。进入普通路由后，未指定出站的规则会被跳过。
 
 #### route-options 字段
 

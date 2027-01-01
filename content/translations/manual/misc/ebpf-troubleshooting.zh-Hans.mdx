@@ -1,0 +1,152 @@
+---
+title: eBPF 故障排查
+---
+
+日志和抓包可能含有地址、域名、包名和路径。分享前移除凭据，同时保留时间戳、错误和事件顺序。
+
+请收集从启动、复现问题到正常关闭期间的日志和运行时诊断。单条启动日志通常不足以解释间歇性断流或资源增长。
+
+### 报告内容
+
+请在问题报告中包含以下信息。
+
+1. 完整的 `sing-box version` 输出、提交版本和构建标签。
+2. eBPF 配置及相关路由/DNS 规则，并移除凭据。
+3. 设备、操作系统和完整内核版本；Android 还需提供 build fingerprint。
+4. 覆盖启动、首次错误、问题复现和关闭过程的 debug 日志。
+5. 受影响协议、流量来源（本机或下游）、源 UID 或客户端、复现步骤，以及重启是否改变问题。
+6. 问题前后的能力报告和运行时报告。
+
+请在与服务相同的权限和环境下运行能力检查。
+
+```sh
+sing-box tools ebpf status --local-data-plane cgroup --network tcp,udp --json
+sing-box tools ebpf status --shared-data-plane packet_rewrite --interface br-lan --json
+```
+
+同时接管本机和下游流量时，请同时指定两种接管方式。能力检查会加载对象，但不会挂载流量处理程序。预检通过后，仍需实际启动并验证流量。
+
+启用 [API 服务](/configuration/service/api/) 后，可查询运行中的实例：
+
+```sh
+sing-box api ebpf --url http://127.0.0.1:9090
+sing-box api ebpf --url http://127.0.0.1:9090 --deep
+```
+
+启用 API 认证时请使用 `--secret` 或环境变量 `BOX_API_SECRET`。`--deep` 检查会枚举本实例拥有的内核资源，适合偶尔排障，不应频繁轮询。
+
+### 仪表板 [#dashboard]
+
+[API 服务](/configuration/service/api/) 默认下载上游仪表板。
+如需查看 eBPF 诊断，请构建 [兼容的仪表板](https://github.com/CHIZI-0618/sing-box-dashboard/blob/dev/docs/ebpf-diagnostics.md)，
+设置 `dashboard.enabled` 为 `true`，并将 `dashboard.path` 指向构建生成的 `dist` 目录。
+通过 API 监听地址的 `/dashboard/` 路径访问。请将示例中的 `9090` 替换为实际端口。
+若提示版本不匹配，请先核对服务端与仪表板版本，再查看计数器。
+
+### 运行状态
+
+在运行时报告中确认实际选中的数据面和挂载方式。初步能力探测成功不等于后端已被选中。回退原因说明为何选择了受支持的替代路径，本身不代表故障。
+
+映射占用率不可用不等于占用为零，也不能单独证明映射异常。仅比较同一运行实例的计数器；缺失样本不是零。报告恢复状态时，请区分内核事件丢失和用户态队列溢出。
+
+启用 cgroup 释放事件观察器后，每次查询诊断都会直接读取内核环形缓冲区的丢失次数。
+先确认 `recovery.cgroupRingbufDropsKnown` 为真。读取失败时该样本不可用。
+
+启用 OOM killer 服务后，`udp.nat.queueByteCapacity` 显示当前允许继续积压的字节阈值。
+每个 UDP NAT 服务通常为 32 MiB，内存告警时减半，压力达到临界级别时停止向非空队列追加数据。
+已排队的数据可继续被读取。空队列仍可接收一个数据包，但必须满足会话和服务的硬上限。
+本机流量和下游 `packet_rewrite` 使用独立队列时，诊断显示两者的阈值之和。
+可比较压力缓解前后的 `queueBytes` 和 `queueDrops`。
+
+当 `tc.udp_delivery` 选中 `private_sk_lookup` 时，即使有 UDP 流量，`sb_tc_udplook` 映射也可能为空。请查看 UDP 数据包计数器确认流量。
+
+### 启动失败
+
+参阅 [内核要求](/manual/misc/ebpf-kernel-requirements/)，并保留完整错误，包括 verifier 输出。
+
+| 失败 | 检查 |
+| --- | --- |
+| BPF 对象加载被拒绝 | 服务能力、内核配置、verifier 输出、lockdown 和 SELinux/LSM 策略。 |
+| cgroup 挂载被拒绝或冲突 | 选定的 cgroup v2 子树、现有程序的归属及服务权限。 |
+| 预检成功后 TC 挂载失败 | 实际接口帧格式、当前 TC 状态、挂载程序的归属和完整 netlink 错误。 |
+| 命名空间或交付链路创建失败 | 命名空间权限、netkit/veth、路由和可写 sysctl。 |
+| LPM 策略被拒绝 | 完整内核版本及内核要求中说明的 LPM 安全检查。 |
+
+请勿为解决挂载冲突而删除厂商的策略或计费程序。如果内核不支持某项可选功能，请查看运行时报告，确认实际使用的方式。
+
+### 接口和网络变化
+
+使用 `cgroup` 时，请检查配置的 cgroup 子树。使用本机 `socket_assign` 时，请检查当前默认接口。
+下游接管使用指定的客户端接口。默认上游接口会被排除，除非启用 `shared.allow_default_upstream_interface`。
+
+如系统提供相应工具，请在网络事件前后记录接口和路由状态：
+
+```sh
+ip -details link show
+ip route show table all
+ip -6 route show table all
+tc -details qdisc show
+tc -statistics -details filter show dev wlan0 ingress
+tc -statistics -details filter show dev wlan0 egress
+```
+
+将 `wlan0` 替换为实际接口。clsact 输出可能不包含通过 TCX 挂载的程序，请同时附上 API 中的挂载信息。sing-box 运行时不要删除交付链路或过滤器。
+
+### UDP 错误和绕过流量
+
+`lookup TC eBPF UDP assignment: no such file or directory` 表示本次查询未找到有效的 UDP 分配记录。记录可能已超时，也可能写入失败或遇到网络切换。请使用已知流量复现，并比较写入、查询和网络变更计数器。
+
+对于 `bind ...: address already in use`，请确认发生错误的套接字、命名空间、数据面及其他运行实例。不要清空系统 conntrack 或删除无关 socket。
+
+如果流量意外绕过，请先确认实际挂载的程序，再核对 UID 或客户端是否符合筛选条件。选择未被绕过的目标地址和端口重试。使用系统解析器时，还需检查 DNS 模式和套接字所有者。
+
+### 内核崩溃和关闭
+
+Android 重启后应在下一次崩溃覆盖文件前复制 `/sys/fs/pstore`。请附上可用的 ramoops 文件和完整内核版本。用户态日志突然结束本身不能证明内核故障原因。
+
+应正常停止服务，或在适用时发送 `SIGTERM`。`SIGKILL` 会跳过用户态清理。保留清理错误和准确资源标识；仅移除能够确认由本实例拥有的状态。
+
+### 陈旧 eBPF 状态
+
+<Callout type="warning">
+
+`reclaim` 会立即尝试清理，没有预览模式。请先停止受影响的服务并确认挂载路径。
+
+</Callout>
+
+```sh
+sing-box tools ebpf reclaim
+```
+
+命令只检查一个 cgroup 挂载点，默认为可见的 cgroup v2 根目录，不递归检查子目录。
+命令还会回收遗留的重定向路由和下游 `route_localnet` 状态，保留活动实例使用的资源。
+JSON 报告中的成功标记表示相应操作未返回错误，不能据此判断删除了多少资源。
+
+如果设置了 `local.cgroup_path`，请显式指定相同路径。
+
+```sh
+sing-box tools ebpf reclaim --cgroup-path /sys/fs/cgroup/sing-box
+```
+
+如果接口上遗留了传统 TC 过滤器，请先预览匹配项。
+
+```sh
+sing-box tools ebpf cleanup-tc --interface wlan0
+```
+
+确认候选项后，再添加 `--apply` 删除匹配的遗留的 sing-ebpf 过滤器。该命令不会删除
+未知过滤器、`clsact` qdisc 或 TCX link，并会跳过活动实例占用的槽位。不要在
+sing-box 正在重新配置该接口时运行清理。
+
+使用 `with_ebpf` 构建的 Linux 软件包会为 `sing-box.service` 和
+`sing-box@.service` 安装 systemd 补充配置 `50-sing-box-ebpf.conf`。
+它会请求启动 `network-online.target`，并在服务进程退出（包括异常退出）后通过
+`ExecStopPost` 运行 `tools ebpf reclaim`。清理错误会记录，但不会阻止服务停止。
+该配置不会运行 `cleanup-tc`。未启用 `with_ebpf` 的软件包不包含此配置。
+
+手动安装时，将 `release/config/50-sing-box-ebpf.conf` 复制到
+`/etc/systemd/system/sing-box.service.d/` 并调整可执行文件路径。
+自定义 `local.cgroup_path` 时，在该目录中用同名文件覆盖软件包的补充配置，
+在命令末尾添加 `--cgroup-path` 和对应路径。只修改一个实例时，使用该实例的目录，
+例如 `sing-box@home.service.d/`。修改后运行 `systemctl daemon-reload`。
+切换到不支持 eBPF 的构建时，移除手动安装的补充配置。

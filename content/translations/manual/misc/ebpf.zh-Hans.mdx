@@ -1,0 +1,125 @@
+---
+title: 使用 eBPF 入站
+---
+
+### 准备工作
+
+在 Linux 或已获取 root 权限的 Android 上使用 [ebpf-inbound 分支](https://github.com/CHIZI-0618/sing-box/tree/ebpf-inbound)。请先检查 [内核要求](/manual/misc/ebpf-kernel-requirements/)。
+
+在该分支的源代码根目录中执行以下命令，构建仅启用 eBPF 标签的 Linux 版本。
+
+```sh
+go build -tags with_ebpf -o sing-box ./cmd/sing-box
+./sing-box version
+```
+
+确认 `Tags` 中包含 `with_ebpf`。如需保留其他功能，请将 `with_ebpf` 加入现有的 [构建标签](/installation/build-from-source/)，并保留相应的链接参数。
+
+### 本机流量
+
+将所需示例保存为 `config.json`。默认接管当前可见的 cgroup v2 层级中的本机 TCP 和 UDP 流量。
+
+```json
+{
+  "inbounds": [
+    { "type": "ebpf", "tag": "ebpf-in" }
+  ]
+}
+```
+
+要限制接管范围，请设置 [local.cgroup_path](/configuration/inbound/ebpf/#localcgroup_path)。
+
+### 下游流量
+
+将 `br-lan` 替换为连接客户端的接口。此示例仅接管下游流量，并在回环地址上启用 API。启动前请替换示例密钥。
+
+```json
+{
+  "inbounds": [
+    {
+      "type": "ebpf",
+      "tag": "ebpf-in",
+      "shared": {
+        "enabled": true,
+        "interface": ["br-lan"]
+      }
+    }
+  ],
+  "services": [
+    {
+      "type": "api",
+      "listen": "127.0.0.1",
+      "listen_port": 9090,
+      "secret": "replace-me"
+    }
+  ]
+}
+```
+
+请另行配置客户端地址、转发、防火墙规则和 NAT。默认的 `packet_rewrite` 模式要求使用以太网帧。
+
+### 同时接管本机和下游流量
+
+显式启用两项。可以分别选择本机和下游的接管方式。如果所选方式无法初始化，启动将失败。
+
+```json
+{
+  "inbounds": [
+    {
+      "type": "ebpf",
+      "tag": "ebpf-in",
+      "local": { "enabled": true, "data_plane": "cgroup" },
+      "shared": { "enabled": true, "interface": ["br-lan"] }
+    }
+  ]
+}
+```
+
+### 静态预匹配
+
+启动时，入站按顺序读取 [路由规则](/configuration/route/rule/)。请将可静态匹配的规则放在 `sniff`、`resolve` 或普通 `route` 动作之前。
+
+此示例绕过 TCP 端口 22，并在 TC 中静默丢弃符合接管条件且目标端口为 443 的 UDP 数据包。改用 `cgroup` 时，拒绝动作由用户态处理。
+
+```json
+{
+  "inbounds": [
+    {
+      "type": "ebpf",
+      "tag": "ebpf-in",
+      "local": { "data_plane": "socket_assign" }
+    }
+  ],
+  "route": {
+    "rules": [
+      { "inbound": "ebpf-in", "network": "tcp", "port": 22, "action": "bypass" },
+      { "inbound": "ebpf-in", "network": "udp", "port": 443, "action": "reject", "method": "drop" },
+      { "inbound": "ebpf-in", "action": "sniff" },
+      { "inbound": "ebpf-in", "protocol": "dns", "action": "hijack-dns" }
+    ]
+  }
+}
+```
+
+将 `sniff` 移至首行后，静态匹配将在该处停止。普通用户态路由会跳过未指定出站的 `bypass` 规则。
+
+| 动作 | 条件 |
+| --- | --- |
+| `bypass` | 不指定出站或目标改写。支持目标端口或范围、目标 CIDR、`ip_is_private` 或仅包含目标 CIDR 的规则集。 |
+| 下游 `bypass` | 还支持源 CIDR 或源 MAC 地址。匹配 MAC 地址需要使用 `packet_rewrite` 或已配置以太网 MAC 地址筛选。 |
+| `reject` | 仅适用于 TC。显式设置 `method` 为 `drop`，按目标端口或范围匹配。不发送 TCP RST 或 ICMP 错误。 |
+
+- 除 `inbound` 和 `network` 外，每条规则仅使用一组条件。前缀和 MAC 地址规则须覆盖所有已启用的协议。
+- 遇到逻辑规则、取反、进程或域名等无法静态判断的条件时停止匹配。可能改变判定顺序的规则留在用户态处理。剩余端口容量不足时，整条端口规则留在用户态处理。
+- 混合规则集不参与静态前缀匹配。规则集更新时会替换或撤回旧前缀。入站选项 `bypass_rule_set` 仍可从混合规则集中提取 IP 条目。
+- 强制接管仍然生效。端口 53 由 `dns_mode` 控制。使用 `respect_policy` 时，来源排除项也适用于 DNS。要将请求交给 DNS 模块处理，请使用 `hijack-dns`。
+
+### 验证
+
+```sh
+./sing-box check -c config.json
+```
+
+在服务环境中按所选模式运行 [能力检查](/manual/misc/ebpf-kernel-requirements/)。启动后分别测试应接管和应绕过的流量，检查 TCP 和 UDP，最后正常停止服务。
+
+运行时诊断和清理方法参阅 [故障排查](/manual/misc/ebpf-troubleshooting/)。

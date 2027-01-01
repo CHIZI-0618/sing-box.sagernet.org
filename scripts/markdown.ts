@@ -1,7 +1,7 @@
 import { decodeHTML } from "entities";
 import Slugger, { slug } from "github-slugger";
 import { pageUrl } from "../lib/navigation";
-import { site } from "../lib/shared";
+import { upstreamSite } from "../lib/shared";
 
 function text(markup: string) {
   const value = markup.replace(/<[^>]+>/g, "").trim();
@@ -51,36 +51,39 @@ function components(markdown: string, diagrams: string[]) {
   );
 }
 
+export function resolveRoute(
+  href: string,
+  lang: string,
+  aliases: Map<string, string>,
+) {
+  if (href.startsWith(upstreamSite + "/"))
+    href = href.slice(upstreamSite.length);
+  if (!href.startsWith("/") || href.startsWith("/installation/tools/")) return;
+  const [, path, suffix] = /^([^?#]*)(.*)$/.exec(href)!;
+  if (
+    !/^\/(?:zh\/)?(?:$|(?:configuration|installation|manual|clients|migration|deprecated|changelog|support|sponsors)(?:\/|$))/.test(
+      path,
+    )
+  )
+    return;
+  const slugs = path
+    .replace(/^\/zh\//, "/")
+    .split("/")
+    .filter(Boolean);
+  const url = pageUrl(slugs, lang);
+  const alias =
+    suffix.startsWith("#") && aliases.get(url + decodeURIComponent(suffix));
+  return url + "/" + (alias ? "#" + alias : suffix);
+}
+
 export function resolveLinks(
   html: string,
   lang: string,
   aliases: Map<string, string>,
 ) {
   return html.replace(/<a href="([^"]*)"/g, (tag, href: string) => {
-    if (href.startsWith(site + "/")) href = href.slice(site.length);
-    if (!href.startsWith("/") || href.startsWith("/installation/tools/"))
-      return tag;
-    const [, path, suffix] = /^([^?#]*)(.*)$/.exec(href)!;
-    if (
-      !/^\/(?:zh\/)?(?:$|(?:configuration|installation|manual|clients|migration|deprecated|changelog|support|sponsors)(?:\/|$))/.test(
-        path,
-      )
-    )
-      return tag;
-    const slugs = path
-      .replace(/^\/zh\//, "/")
-      .split("/")
-      .filter(Boolean);
-    const url = pageUrl(slugs, lang);
-    const alias =
-      suffix.startsWith("#") && aliases.get(url + decodeURIComponent(suffix));
-    return (
-      '<a href="' +
-      url +
-      "/" +
-      (alias ? "#" + Bun.escapeHTML(alias) : suffix) +
-      '"'
-    );
+    const route = resolveRoute(decodeHTML(href), lang, aliases);
+    return route ? '<a href="' + Bun.escapeHTML(route) + '"' : tag;
   });
 }
 

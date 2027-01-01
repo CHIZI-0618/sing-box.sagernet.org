@@ -1,0 +1,50 @@
+name: eBPF documentation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  examples:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+      - run: bun install --frozen-lockfile
+      - run: bun run types:check
+      - run: bun run build
+      - run: bun run check:site
+      - uses: actions/checkout@v7
+        with:
+          repository: CHIZI-0618/sing-box
+          ref: ebpf-inbound
+          path: .producer
+          persist-credentials: false
+      - uses: actions/setup-go@v7
+        with:
+          go-version: 1.27.5
+          cache-dependency-path: .producer/go.sum
+      - name: Check the producer revision and published schema
+        working-directory: .producer
+        run: |
+          git rev-parse HEAD
+          cmp docs/schema.json ../schema.json
+          go build -mod=readonly -tags with_ebpf -o "$RUNNER_TEMP/sing-box" ./cmd/sing-box
+      - run: python3 scripts/check-ebpf.py "$RUNNER_TEMP/sing-box"
+      - name: Check project path deployment without Pages access
+        env:
+          SITE_URL: https://example.org/docs-preview/
+        run: |
+          bun run build
+          bun run check:site
+          python3 scripts/check-ebpf.py "$RUNNER_TEMP/sing-box"

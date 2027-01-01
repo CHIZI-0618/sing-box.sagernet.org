@@ -3,10 +3,11 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { browserLanguage } from "../lib/browser-language";
 import { direction, i18n } from "../lib/i18n";
-import { appName, docsRoute, site } from "../lib/shared";
-import locales from "../lib/locales.json";
+import { appName, basePath, docsRoute, publicPath, site } from "../lib/shared";
 import anchors from "./legacy-anchors.json";
 import { translations } from "./translations";
+
+const locales = i18n.languages;
 
 export async function writeRedirects(out: string, pages: Set<string>) {
   const redirects = new Map<string, string>();
@@ -14,14 +15,14 @@ export async function writeRedirects(out: string, pages: Set<string>) {
     join(out, "index.html"),
     `<!doctype html>
 <meta charset="utf-8">
-<title>sing-box</title>
+<title>${appName}</title>
 <script>
 ${browserLanguage}
 const lang = ["#home", "#license"].includes(location.hash) ? "en" : preferred;
-location.replace("/" + lang + "${docsRoute}/" + location.search + location.hash);
+location.replace(${JSON.stringify(basePath)} + "/" + lang + "${docsRoute}/" + location.search + location.hash);
 </script>
-<noscript><meta http-equiv="refresh" content="0;url=/en/docs/"></noscript>
-<a href="/en/docs/">sing-box</a>
+<noscript><meta http-equiv="refresh" content="0;url=${basePath}/en/docs/"></noscript>
+<a href="${basePath}/en/docs/">${appName}</a>
 `,
   );
 
@@ -92,16 +93,16 @@ try {
       join(out, from, "index.html"),
       `<!doctype html>
 <meta charset="utf-8">
-<title>sing-box</title>
+<title>${appName}</title>
 <link rel="canonical" href="${site}${target}">
 <script>
 let target = ${JSON.stringify(target)};
 let hash = location.hash;
 ${rewrite}
-location.replace(target + location.search + hash);
+location.replace(${JSON.stringify(basePath)} + target + location.search + hash);
 </script>
-<noscript><meta http-equiv="refresh" content="0;url=${target}"></noscript>
-<a href="${target}">sing-box</a>
+<noscript><meta http-equiv="refresh" content="0;url=${publicPath(target)}"></noscript>
+<a href="${publicPath(target)}">${appName}</a>
 `,
     );
   }
@@ -139,11 +140,18 @@ main { max-width: 30rem; text-align: center; padding: 1.5rem; }
   <h1>404</h1>
   <h2>${title}</h2>
   <p>${description}</p>
-  <a href="/${i18n.defaultLanguage}${docsRoute}/">${home}</a>
+  <a href="${basePath}/${i18n.defaultLanguage}${docsRoute}/">${home}</a>
 </main>
 <script>
 ${browserLanguage}
-const prefix = location.pathname.split("/")[1];
+const path = location.pathname.slice(${basePath.length});
+const prefix = path.split("/")[1];
+// Bookmarks from the previous multilingual site still lead to a document.
+if (!supported.includes(prefix) && /^[a-z]{2}(-[A-Za-z0-9]+)?$/.test(prefix) &&
+    path.startsWith("/" + prefix + "${docsRoute}/")) {
+  const fallback = prefix.startsWith("zh") ? "zh-Hans" : "en";
+  location.replace(${JSON.stringify(basePath)} + "/" + fallback + path.slice(prefix.length + 1) + location.search + location.hash);
+}
 const lang = supported.includes(prefix) ? prefix : prefix === "zh" ? "zh-Hans" : preferred;
 const message = ${JSON.stringify(messages).replaceAll("<", "\\u003c")}[lang];
 document.documentElement.lang = lang;
@@ -153,7 +161,7 @@ document.querySelector("h2").textContent = message.title;
 document.querySelector("p").textContent = message.description;
 const link = document.querySelector("a");
 link.textContent = message.home;
-link.href = "/" + lang + "${docsRoute}/";
+link.href = ${JSON.stringify(basePath)} + "/" + lang + "${docsRoute}/";
 </script>
 </html>
 `;

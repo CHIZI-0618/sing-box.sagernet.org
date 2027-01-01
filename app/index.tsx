@@ -7,6 +7,8 @@ import {
   redirectDocument,
   ScrollRestoration,
   useLoaderData,
+  useLocation,
+  useNavigate,
 } from "react-router";
 import { RouterProvider } from "react-router/dom";
 import { DocsLayout } from "fumadocs-ui/layouts/notebook";
@@ -15,9 +17,9 @@ import type { SharedProps } from "fumadocs-ui/components/dialog/search";
 import { Article } from "@/components/article";
 import SearchDialog from "@/components/search";
 import { direction, i18n } from "@/lib/i18n";
-import { hasTranslation, locales } from "@/lib/navigation";
+import { hasTranslation, locales, pageUrl } from "@/lib/navigation";
 import { baseOptions, getSectionTabs } from "@/lib/layout.shared";
-import { appName, docsRoute, site } from "@/lib/shared";
+import { appName, basePath, docsRoute, routePath, site } from "@/lib/shared";
 import { excerpt } from "@/lib/articles";
 import { loadPage } from "@/lib/source";
 
@@ -45,6 +47,8 @@ function Documentation() {
   const { tree, lang, label, ui } = locale;
   const slugs = slug ? slug.split("/") : [];
   const base = baseOptions(lang);
+  const navigate = useNavigate();
+  const current = useLocation();
   const tabs = useMemo(() => getSectionTabs(tree), [tree]);
   const Dialog = useMemo(
     () => (props: SharedProps) => <SearchDialog {...props} lang={lang} />,
@@ -56,11 +60,24 @@ function Documentation() {
     document.documentElement.dir = direction(lang);
     document.title = `${article.title} · ${appName}`;
     document.querySelector<HTMLLinkElement>('link[rel="canonical"]')!.href =
-      site + location.pathname.replace(/\/?$/, "/");
+      site + routePath(location.pathname).replace(/\/?$/, "/");
     document.querySelector<HTMLMetaElement>(
       'meta[name="description"]',
     )!.content = excerpt(article);
   }, [lang, article]);
+
+  useLayoutEffect(() => {
+    if (!current.state?.localeSwitch || !current.hash) return;
+    // Field IDs are stable, translated headings may not exist in both locales.
+    let id = current.hash.slice(1);
+    try {
+      id = decodeURIComponent(id);
+    } catch {
+      // An unescaped percent sign can be part of a heading.
+    }
+    if (!document.getElementById(id))
+      void navigate(current.pathname + current.search, { replace: true });
+  }, [current, navigate]);
 
   return (
     <RootProvider
@@ -70,6 +87,14 @@ function Documentation() {
         locale: lang,
         defaultLanguage: i18n.defaultLanguage,
         translations: ui,
+        onLocaleChange: (target) => {
+          void navigate(
+            pageUrl(slugs, target) + "/" + current.search + current.hash,
+            {
+              state: { localeSwitch: true },
+            },
+          );
+        },
         locales: locales.filter(({ locale }) => hasTranslation(slugs, locale)),
       }}
     >
@@ -93,13 +118,16 @@ function Documentation() {
   );
 }
 
-const router = createBrowserRouter([
-  {
-    path: "/:lang" + docsRoute + "/*",
-    loader,
-    Component: Documentation,
-  },
-]);
+const router = createBrowserRouter(
+  [
+    {
+      path: "/:lang" + docsRoute + "/*",
+      loader,
+      Component: Documentation,
+    },
+  ],
+  { basename: basePath || "/" },
+);
 // Keep the static document in place until the enhanced layout is ready.
 const unsubscribe = router.subscribe(({ initialized, errors }) => {
   if (!initialized) return;

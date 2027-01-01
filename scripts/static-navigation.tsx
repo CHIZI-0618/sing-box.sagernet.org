@@ -1,6 +1,7 @@
 import { writeFile } from "node:fs/promises";
 import type * as PageTree from "fumadocs-core/page-tree";
 import { renderToStaticMarkup } from "react-dom/server";
+import { publicHTML } from "./html";
 import { Home } from "../components/home";
 import type { LocaleData } from "../lib/articles";
 import { direction } from "../lib/i18n";
@@ -69,7 +70,7 @@ export async function writeDirectory(
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <title>{`${contents} · ${appName}`}</title>
         <link rel="canonical" href={`${site}/${lang}/`} />
-        <link rel="icon" href="/icon.svg" />
+        <link rel="icon" href={assetUrl("/icon.svg")} />
         <link rel="stylesheet" href={assetUrl("/assets/app.css")} />
       </head>
       <body>
@@ -94,5 +95,8 @@ export async function writeDirectory(
       </body>
     </html>,
   );
-  await writeFile(`${out}/${lang}/index.html`, "<!doctype html>\n" + html);
+  await writeFile(
+    `${out}/${lang}/index.html`,
+    "<!doctype html>\n" + publicHTML(html),
+  );
 }

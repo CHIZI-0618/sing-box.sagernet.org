@@ -66,11 +66,12 @@ export async function writeSearchIndex(
   out: string,
   lang: string,
   articles: Record<string, ArticleData>,
+  fallback?: Record<string, ArticleData>,
 ) {
-  const pages: SearchPage[] = Object.entries(articles).map(
+  const pages: SearchPage[] = Object.entries({ ...fallback, ...articles }).map(
     ([slug, article]) => ({
-      url: pageUrl(slug.split("/"), lang),
-      title: article.title,
+      url: pageUrl(slug ? slug.split("/") : [], lang),
+      title: slug in articles ? article.title : article.title + " (English)",
       description: article.description,
       blocks: blocks(article.html),
     }),

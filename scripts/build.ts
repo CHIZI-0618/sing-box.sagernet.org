@@ -29,15 +29,20 @@ async function application() {
     minify: true,
     define: {
       "process.env.NODE_ENV": JSON.stringify("production"),
+      "process.env.SITE_URL": JSON.stringify(site),
       "process.env.GITHUB_SHA": JSON.stringify(process.env.GITHUB_SHA ?? ""),
     },
   });
 }
 
 async function documents() {
-  const urls: string[] = [];
-  for (const lang of i18n.languages)
-    urls.push(...(await renderLocale(out, lang)));
+  const english = await renderLocale(out, i18n.defaultLanguage);
+  const urls = [...english.urls];
+  for (const lang of i18n.languages) {
+    if (lang === i18n.defaultLanguage) continue;
+    const result = await renderLocale(out, lang, english.index);
+    urls.push(...result.urls);
+  }
   const entries = urls.map((url) => `<url><loc>${site}${url}</loc></url>`);
   await writeFile(
     out + "/sitemap.xml",

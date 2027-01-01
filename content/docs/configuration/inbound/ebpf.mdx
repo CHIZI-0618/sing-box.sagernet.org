@@ -1,0 +1,293 @@
+---
+title: eBPF
+---
+
+<Callout type="warning" title="Experimental">
+
+Only available on Linux and rooted Android in the [ebpf-inbound branch](https://github.com/CHIZI-0618/sing-box/tree/ebpf-inbound).
+Requires the `with_ebpf` [build tag](/installation/build-from-source/). See [Kernel requirements](/manual/misc/ebpf-kernel-requirements/).
+
+</Callout>
+
+The eBPF inbound transparently intercepts TCP and UDP traffic from this device or downstream clients.
+
+### Structure
+
+```json
+{
+  "type": "ebpf",
+  "tag": "ebpf-in",
+  "network": ["tcp", "udp"],
+  "udp_timeout": "5m",
+  "udp_fragment": false,
+  "tc_priority": 1,
+  "local": {
+    "enabled": true,
+    "data_plane": "cgroup",
+    "dns_mode": "respect_policy",
+    "ipv6": true,
+    "bypass_private_address": true
+  },
+  "shared": {
+    "enabled": false
+  },
+  "fakeip_icmp": "off"
+}
+```
+
+### Fields
+
+#### network
+
+Network protocols to intercept. One or both of `tcp` and `udp`.
+
+Both by default.
+
+#### udp_timeout
+
+UDP session idle timeout.
+
+Defaults to `5m`. The minimum is `5s`.
+
+#### udp_fragment
+
+Allow fragmentation of oversized UDP replies. Disabled by default.
+
+This option does not enable interception of incoming fragments.
+
+#### tc_priority
+
+TC filter priority, from `1` to `65535`. Defaults to `1`.
+
+Lower values take precedence. With TCX, the order applies to programs with sing-ebpf priority markers. Programs with the same priority run in attachment order.
+
+#### local
+
+Options for traffic originating on this device.
+
+#### local.enabled
+
+Intercept local traffic. Only one eBPF inbound per sing-box instance can enable this option.
+
+If both `local.enabled` and `shared.enabled` are omitted, only local traffic is intercepted.
+
+If either is specified, enable at least one explicitly. Omit other options for a disabled section.
+
+<span id="data-planes"></span>
+
+#### local.data_plane
+
+| Value | Description |
+| --- | --- |
+| `cgroup` | Intercept socket operations in a cgroup v2 subtree. Default. |
+| `socket_assign` | Intercept packets on the default interface without rewriting addresses or ports. Experimental. |
+
+#### local.cgroup_path
+
+Absolute path to a cgroup v2 directory. Only available with `cgroup`.
+
+Defaults to the visible cgroup v2 root. Traffic from descendants is included.
+
+#### local.netns_filter
+
+Only intercept sockets in the same network namespace as the inbound listeners. Disabled by default.
+
+Startup fails if the kernel does not support the requested filter.
+
+#### local.dns_mode
+
+Handling of traffic to destination port `53` on the enabled protocols.
+
+| Value | Description |
+| --- | --- |
+| `respect_policy` | Apply UID and package filters before interception. Default. |
+| `hijack` | Intercept before UID and package filtering. |
+| `off` | Bypass port 53. |
+
+Forced interception takes precedence. The system resolver uses the UID of the socket owner.
+
+This option does not detect DoH or DoT. Use [hijack-dns](/configuration/route/rule_action/#hijack-dns) to handle queries in the DNS module.
+
+#### local.bypass_mark
+
+Bypass local traffic matching any of the specified mark rules. Up to 16 distinct rules are supported.
+
+`cgroup` checks the socket mark. `socket_assign` checks the packet mark. A rule matches when `(observed_mark & mask) == mark`.
+
+```json
+{
+  "bypass_mark": [
+    { "mark": "0x34", "mask": "0xff" }
+  ]
+}
+```
+
+For example, `0x1234` matches this rule. Check for conflicts with system routing and firewall rules.
+
+#### local.bypass_mark.mark
+
+32-bit mark to match. Bits outside the mask must be zero.
+
+#### local.bypass_mark.mask
+
+Nonzero 32-bit mask.
+
+#### local.ipv6
+
+Intercept IPv6 traffic. Enabled by default.
+
+#### local.bypass_private_address
+
+Bypass private and special-use destinations. Enabled by default.
+
+The ranges also include `100.64.0.0/10` and `0.0.0.0/8` and differ from `ip_is_private`.
+
+#### local.bypass_rule_set
+
+List of [rule sets](/configuration/rule-set/). Bypass destination IP prefixes from these sets. Non-IP entries are ignored.
+
+#### local.bypass_exclude
+
+Destination CIDRs to force interception for, including otherwise bypassed addresses.
+
+These destinations and FakeIP ranges take precedence over port, UID and destination filters. Safety checks, self-bypass and mark exclusions still apply.
+
+#### local.include_uid
+
+Linux UIDs to include.
+
+When a UID, UID range or package inclusion list is set, only matching UIDs are selected. Exclusions take precedence during UID filtering.
+
+#### local.include_uid_range
+
+UID ranges to include. Both endpoints are included, e.g. `["1000:1999"]`.
+
+#### local.exclude_uid
+
+Linux UIDs to exclude.
+
+#### local.exclude_uid_range
+
+UID ranges to exclude. See [local.include_uid_range](#localinclude_uid_range).
+
+#### local.include_android_user
+
+<Callout type="info">
+
+Only available on Android.
+
+</Callout>
+
+Restrict UID filtering to the specified Android user IDs. Package names are resolved for these users.
+
+#### local.include_package
+
+Android package names to include. Only available on Android.
+
+Packages are resolved to UIDs at startup. Apps sharing a UID cannot be distinguished. Restart sing-box after installing a missing package or changing its UID.
+
+#### local.exclude_package
+
+Android package names to exclude. Only available on Android. See [local.include_package](#localinclude_package).
+
+#### local.bypass_port
+
+Destination ports to bypass, from `1` to `65535`. The DNS mode controls port `53`.
+
+#### local.bypass_port_range
+
+Destination port ranges to bypass, e.g. `["8000:8099"]`.
+
+Each of `local` and `shared` supports up to 4096 distinct protocol and port pairs after expansion, including port `53`.
+
+#### shared
+
+Options for traffic from downstream clients. Configure addressing, forwarding, firewall rules, NAT and hotspot services separately as needed.
+
+#### shared.enabled
+
+Intercept downstream traffic. Disabled by default. See [local.enabled](#localenabled).
+
+#### shared.interface
+
+List of client-facing interfaces. Required when enabled. Empty names and `lo` are not allowed.
+
+If an interface is unavailable, sing-box retries when it becomes available.
+
+#### shared.allow_default_upstream_interface
+
+Allow a listed interface to serve as the default upstream interface as well. Disabled by default.
+
+Interfaces carrying the default route are normally skipped. This option does not select an interface automatically.
+
+#### shared.data_plane
+
+| Value | Description |
+| --- | --- |
+| `packet_rewrite` | Rewrite Ethernet packets and restore replies. Default. |
+| `socket_assign` | Preserve addresses and ports. Also supports selected raw-IP and tunnel interfaces. Experimental. |
+
+#### shared.dns_mode
+
+Handling of traffic to destination port `53`. See [local.dns_mode](#localdns_mode).
+
+`respect_policy` (default) applies source address and MAC filters first. `hijack` intercepts before these filters. `off` bypasses port 53 unless interception is forced.
+
+#### shared.ipv6
+
+Intercept downstream IPv6 traffic. Enabled by default.
+
+#### shared.bypass_private_address
+
+See [local.bypass_private_address](#localbypass_private_address).
+
+#### shared.bypass_rule_set
+
+See [local.bypass_rule_set](#localbypass_rule_set).
+
+#### shared.bypass_exclude
+
+Force interception for the specified destination CIDRs before source, port and destination filtering.
+
+#### shared.include_source_cidr
+
+Source CIDRs to include.
+
+If either inclusion list is set, matching a source CIDR or a MAC address is sufficient. Exclusions take precedence during source filtering.
+
+#### shared.exclude_source_cidr
+
+Source CIDRs to exclude.
+
+#### shared.include_mac_address
+
+Source MAC addresses to include. MAC filtering requires Ethernet frames.
+
+#### shared.exclude_mac_address
+
+Source MAC addresses to exclude. Requires Ethernet frames.
+
+#### shared.bypass_port
+
+See [local.bypass_port](#localbypass_port).
+
+#### shared.bypass_port_range
+
+See [local.bypass_port_range](#localbypass_port_range).
+
+#### fakeip_icmp
+
+Set to `reply` to answer unfragmented ICMP Echo Requests to configured FakeIP ranges locally. Defaults to `off`.
+
+Requires a FakeIP range and a TC attachment. Only local `socket_assign` and the two downstream modes can answer requests on their respective interfaces.
+
+### Static pre-match
+
+See [Static pre-match](/manual/misc/ebpf/#static-pre-match) for supported route rules.
+
+### Diagnostics
+
+Use `sing-box tools ebpf status` to check kernel support. For a running instance, use `sing-box api ebpf` with the [API service](/configuration/service/api/) enabled.
+
+- [Using the eBPF inbound](/manual/misc/ebpf/)
+- [Troubleshooting](/manual/misc/ebpf-troubleshooting/)

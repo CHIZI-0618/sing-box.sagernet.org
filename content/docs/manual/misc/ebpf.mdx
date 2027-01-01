@@ -1,0 +1,125 @@
+---
+title: Using the eBPF inbound
+---
+
+### Before you start
+
+Use the [ebpf-inbound branch](https://github.com/CHIZI-0618/sing-box/tree/ebpf-inbound) on Linux or rooted Android. Check the [kernel requirements](/manual/misc/ebpf-kernel-requirements/) first.
+
+To build a minimal Linux binary from that checkout, run the following commands in its root directory.
+
+```sh
+go build -tags with_ebpf -o sing-box ./cmd/sing-box
+./sing-box version
+```
+
+Check for `with_ebpf` in `Tags`. To keep other features, add `with_ebpf` to your existing [build tags](/installation/build-from-source/) and keep the corresponding linker flags.
+
+### Local traffic
+
+Save one of the following examples as `config.json`. The default inbound intercepts local TCP and UDP traffic in the visible cgroup v2 hierarchy.
+
+```json
+{
+  "inbounds": [
+    { "type": "ebpf", "tag": "ebpf-in" }
+  ]
+}
+```
+
+To limit interception to a subtree, set [local.cgroup_path](/configuration/inbound/ebpf/#localcgroup_path).
+
+### Downstream traffic
+
+Replace `br-lan` with the client-facing interface. This example only intercepts downstream traffic and enables the API on loopback. Replace the example secret before starting sing-box.
+
+```json
+{
+  "inbounds": [
+    {
+      "type": "ebpf",
+      "tag": "ebpf-in",
+      "shared": {
+        "enabled": true,
+        "interface": ["br-lan"]
+      }
+    }
+  ],
+  "services": [
+    {
+      "type": "api",
+      "listen": "127.0.0.1",
+      "listen_port": 9090,
+      "secret": "replace-me"
+    }
+  ]
+}
+```
+
+Configure client addresses, forwarding, firewall rules and NAT separately. The default `packet_rewrite` mode requires Ethernet frames.
+
+### Local and downstream traffic
+
+Enable both sections explicitly. You can change either data plane independently. Startup fails if the selected data plane cannot be initialized.
+
+```json
+{
+  "inbounds": [
+    {
+      "type": "ebpf",
+      "tag": "ebpf-in",
+      "local": { "enabled": true, "data_plane": "cgroup" },
+      "shared": { "enabled": true, "interface": ["br-lan"] }
+    }
+  ]
+}
+```
+
+### Static pre-match
+
+At startup, the inbound reads [route rules](/configuration/route/rule/) in order. Place eligible rules before `sniff`, `resolve` or an ordinary `route` action.
+
+This example bypasses TCP port 22 and silently drops selected UDP packets to port 443 on TC. Using `cgroup` instead leaves rejection to userspace.
+
+```json
+{
+  "inbounds": [
+    {
+      "type": "ebpf",
+      "tag": "ebpf-in",
+      "local": { "data_plane": "socket_assign" }
+    }
+  ],
+  "route": {
+    "rules": [
+      { "inbound": "ebpf-in", "network": "tcp", "port": 22, "action": "bypass" },
+      { "inbound": "ebpf-in", "network": "udp", "port": 443, "action": "reject", "method": "drop" },
+      { "inbound": "ebpf-in", "action": "sniff" },
+      { "inbound": "ebpf-in", "protocol": "dns", "action": "hijack-dns" }
+    ]
+  }
+}
+```
+
+If you move `sniff` to the beginning, the inbound stops there. A `bypass` rule without an outbound is skipped in ordinary userspace routing.
+
+| Action | Conditions |
+| --- | --- |
+| `bypass` | No outbound or destination override. Match a destination port or range, destination CIDR, `ip_is_private` or a rule set containing only destination CIDRs. |
+| `bypass` for downstream clients | Also supports source CIDRs or source MAC addresses. MAC matching requires `packet_rewrite` or an existing Ethernet MAC filter. |
+| `reject` | TC only. Explicitly set `method` to `drop` and match a destination port or range. No TCP RST or ICMP error is sent. |
+
+- Use one condition group per rule in addition to `inbound` and `network`. Prefix and MAC rules must cover all enabled protocols.
+- Logical rules, inversion and conditions requiring process or domain information stop static matching. Rules that would change decision order remain in userspace. If the remaining port capacity is insufficient, the entire port rule stays in userspace.
+- Mixed rule sets contribute no static prefixes. Updates replace or withdraw old prefixes. The inbound option `bypass_rule_set` still extracts IP entries from mixed sets.
+- Forced interception still applies. Port 53 follows `dns_mode`. With `respect_policy`, source exclusions also apply to DNS. Use `hijack-dns` to send queries to the DNS module.
+
+### Verification
+
+```sh
+./sing-box check -c config.json
+```
+
+Run the [capability check](/manual/misc/ebpf-kernel-requirements/) for the selected mode in the service environment. After starting sing-box, verify both intercepted and bypassed traffic, test TCP and UDP, then stop the service normally.
+
+See [Troubleshooting](/manual/misc/ebpf-troubleshooting/) for runtime diagnostics and cleanup.

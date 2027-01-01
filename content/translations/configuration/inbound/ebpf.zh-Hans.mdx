@@ -1,0 +1,293 @@
+---
+title: eBPF
+---
+
+<Callout type="warning" title="实验性功能">
+
+仅支持 Linux 和已获取 root 权限的 Android，需使用 [ebpf-inbound 分支](https://github.com/CHIZI-0618/sing-box/tree/ebpf-inbound)。
+需要启用 `with_ebpf` [构建标签](/installation/build-from-source/)。参阅 [内核要求](/manual/misc/ebpf-kernel-requirements/)。
+
+</Callout>
+
+eBPF 入站透明接管本机或下游客户端的 TCP 和 UDP 流量。
+
+### 结构
+
+```json
+{
+  "type": "ebpf",
+  "tag": "ebpf-in",
+  "network": ["tcp", "udp"],
+  "udp_timeout": "5m",
+  "udp_fragment": false,
+  "tc_priority": 1,
+  "local": {
+    "enabled": true,
+    "data_plane": "cgroup",
+    "dns_mode": "respect_policy",
+    "ipv6": true,
+    "bypass_private_address": true
+  },
+  "shared": {
+    "enabled": false
+  },
+  "fakeip_icmp": "off"
+}
+```
+
+### 字段
+
+#### network
+
+接管的网络协议，`tcp` 和 `udp` 之一或两者。
+
+默认全部。
+
+#### udp_timeout
+
+UDP 会话空闲超时时间。
+
+默认为 `5m`，最小值为 `5s`。
+
+#### udp_fragment
+
+允许对过大的 UDP 回包进行分片。默认禁用。
+
+此选项不会启用对传入分片报文的接管。
+
+#### tc_priority
+
+TC 过滤器优先级，取值范围为 `1` 到 `65535`，默认为 `1`。
+
+值越小，优先级越高。使用 TCX 时，仅对带有 sing-ebpf 优先级标记的程序排序。优先级相同时按挂载顺序执行。
+
+#### local
+
+本机流量选项。
+
+#### local.enabled
+
+接管本机流量。每个 sing-box 实例仅允许一个 eBPF 入站启用此选项。
+
+`local.enabled` 和 `shared.enabled` 均未设置时，默认仅接管本机流量。
+
+设置其中任一项时，至少需要显式启用一项。请勿为已禁用的部分配置其他选项。
+
+<span id="数据面"></span>
+
+#### local.data_plane
+
+| 值 | 说明 |
+| --- | --- |
+| `cgroup` | 接管指定 cgroup v2 子树中的套接字操作。默认值。 |
+| `socket_assign` | 在默认接口接管数据包，保留原始地址和端口。实验性功能。 |
+
+#### local.cgroup_path
+
+cgroup v2 目录的绝对路径。仅适用于 `cgroup`。
+
+默认使用当前可见的 cgroup v2 根目录。接管范围包含子层级。
+
+#### local.netns_filter
+
+仅接管与入站监听套接字处于同一网络命名空间的套接字。默认禁用。
+
+启用后，若内核不支持此过滤方式，启动将失败。
+
+#### local.dns_mode
+
+指定如何处理发往端口 `53` 的流量。仅对已启用的协议生效。
+
+| 值 | 说明 |
+| --- | --- |
+| `respect_policy` | 先按 UID 和包名筛选，再接管。默认值。 |
+| `hijack` | 在 UID 和包名筛选前接管。 |
+| `off` | 绕过端口 53。 |
+
+强制接管优先。系统解析器发出的请求按套接字所有者的 UID 匹配。
+
+此选项不识别 DoH 或 DoT。要将请求交给 DNS 模块处理，请使用 [hijack-dns](/configuration/route/rule_action/#hijack-dns)。
+
+#### local.bypass_mark
+
+绕过匹配任一标记规则的本机流量。最多支持 16 条不同的规则。
+
+`cgroup` 检查套接字标记，`socket_assign` 检查数据包标记。当 `(实际标记 & mask) == mark` 时匹配。
+
+```json
+{
+  "bypass_mark": [
+    { "mark": "0x34", "mask": "0xff" }
+  ]
+}
+```
+
+例如，标记 `0x1234` 匹配此规则。请避免与系统路由和防火墙规则冲突。
+
+#### local.bypass_mark.mark
+
+要匹配的 32 位标记。掩码以外的位必须为零。
+
+#### local.bypass_mark.mask
+
+非零的 32 位掩码。
+
+#### local.ipv6
+
+接管 IPv6 流量。默认启用。
+
+#### local.bypass_private_address
+
+绕过私有地址和特殊用途的目标地址。默认启用。
+
+范围还包含 `100.64.0.0/10` 和 `0.0.0.0/8`，与 `ip_is_private` 有所不同。
+
+#### local.bypass_rule_set
+
+[规则集](/configuration/rule-set/)列表。绕过其中的目标 IP 前缀，忽略非 IP 条目。
+
+#### local.bypass_exclude
+
+强制接管的目标 CIDR 列表，可用于排除原本绕过的地址。
+
+这些地址和 FakeIP 范围优先于端口、UID 和目标地址筛选。安全检查、自身流量绕过和标记绕过仍然生效。
+
+#### local.include_uid
+
+要接管的 Linux UID 列表。
+
+配置 UID、UID 范围或包名包含列表后，仅选择匹配的 UID。在 UID 筛选时，排除项优先。
+
+#### local.include_uid_range
+
+要接管的 UID 范围，包含两端，例如 `["1000:1999"]`。
+
+#### local.exclude_uid
+
+要排除的 Linux UID 列表。
+
+#### local.exclude_uid_range
+
+要排除的 UID 范围。参阅 [local.include_uid_range](#localinclude_uid_range)。
+
+#### local.include_android_user
+
+<Callout type="info">
+
+仅支持 Android。
+
+</Callout>
+
+将 UID 筛选范围限制为指定的 Android 用户 ID。包名按这些用户解析。
+
+#### local.include_package
+
+要接管的 Android 应用包名。仅支持 Android。
+
+启动时将包名解析为 UID。无法区分共用 UID 的应用。安装缺失的应用或其 UID 发生变化后，需要重启 sing-box。
+
+#### local.exclude_package
+
+要排除的 Android 应用包名。仅支持 Android。参阅 [local.include_package](#localinclude_package)。
+
+#### local.bypass_port
+
+要绕过的目标端口，取值范围为 `1` 到 `65535`。端口 `53` 由 DNS 模式控制。
+
+#### local.bypass_port_range
+
+要绕过的目标端口范围，例如 `["8000:8099"]`。
+
+本机和下游分别最多支持 4096 个不同的协议与端口组合，按范围展开后计算，包含端口 `53`。
+
+#### shared
+
+下游客户端流量选项。请按需另行配置地址分配、转发、防火墙规则、NAT 和热点服务。
+
+#### shared.enabled
+
+接管下游流量。默认禁用。参阅 [local.enabled](#localenabled)。
+
+#### shared.interface
+
+连接下游客户端的接口列表。启用下游接管时必填。不能指定空名称或 `lo`。
+
+接口暂时不可用时，sing-box 会重试。
+
+#### shared.allow_default_upstream_interface
+
+允许列表中的接口同时作为默认上游接口。默认禁用。
+
+默认跳过当前用作上游默认路由的接口。此选项不会自动选择接口。
+
+#### shared.data_plane
+
+| 值 | 说明 |
+| --- | --- |
+| `packet_rewrite` | 改写以太网数据包并还原回包。默认值。 |
+| `socket_assign` | 保留原始地址和端口。还支持部分 raw-IP 和隧道接口。实验性功能。 |
+
+#### shared.dns_mode
+
+目标端口为 `53` 的流量处理方式。参阅 [local.dns_mode](#localdns_mode)。
+
+`respect_policy`（默认）先按源地址和 MAC 地址筛选。`hijack` 在筛选前接管。`off` 绕过端口 53，强制接管的目标除外。
+
+#### shared.ipv6
+
+接管下游 IPv6 流量。默认启用。
+
+#### shared.bypass_private_address
+
+参阅 [local.bypass_private_address](#localbypass_private_address)。
+
+#### shared.bypass_rule_set
+
+参阅 [local.bypass_rule_set](#localbypass_rule_set)。
+
+#### shared.bypass_exclude
+
+在来源、端口和目标地址筛选前，强制接管指定的目标 CIDR。
+
+#### shared.include_source_cidr
+
+要接管的源 CIDR 列表。
+
+设置来源包含列表后，匹配源 CIDR 或 MAC 地址之一即可。在来源筛选时，排除项优先。
+
+#### shared.exclude_source_cidr
+
+要排除的源 CIDR 列表。
+
+#### shared.include_mac_address
+
+要接管的源 MAC 地址列表。MAC 地址筛选要求使用以太网帧。
+
+#### shared.exclude_mac_address
+
+要排除的源 MAC 地址列表。要求使用以太网帧。
+
+#### shared.bypass_port
+
+参阅 [local.bypass_port](#localbypass_port)。
+
+#### shared.bypass_port_range
+
+参阅 [local.bypass_port_range](#localbypass_port_range)。
+
+#### fakeip_icmp
+
+设置为 `reply` 时，本机响应发往已配置 FakeIP 范围的未分片 ICMP 回显请求。默认为 `off`。
+
+需要配置 FakeIP 范围并挂载 TC 程序。仅本机 `socket_assign` 和两种下游模式可在各自的接口上响应请求。
+
+### 静态预匹配
+
+有关支持的路由规则和配置示例，参阅 [静态预匹配](/manual/misc/ebpf/#静态预匹配)。
+
+### 诊断
+
+使用 `sing-box tools ebpf status` 检查内核支持。启用 [API 服务](/configuration/service/api/) 后，可使用 `sing-box api ebpf` 查询运行状态。
+
+- [使用 eBPF 入站](/manual/misc/ebpf/)
+- [故障排查](/manual/misc/ebpf-troubleshooting/)

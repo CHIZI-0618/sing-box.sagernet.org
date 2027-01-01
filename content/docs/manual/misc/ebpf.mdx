@@ -77,7 +77,7 @@ Enable both sections explicitly. You can change either data plane independently.
 
 ### Static pre-match
 
-At startup, the inbound reads [route rules](/configuration/route/rule/) in order. Place eligible rules before `sniff`, `resolve` or an ordinary `route` action.
+At startup, the inbound reads [route rules](/configuration/route/rule/) in order. Static pre-match stops separately for TCP and UDP. Place eligible rules before `sniff`, `resolve` or an ordinary `route` action for the same network.
 
 This example bypasses TCP port 22 and silently drops selected UDP packets to port 443 on TC. Using `cgroup` instead leaves rejection to userspace.
 
@@ -101,7 +101,9 @@ This example bypasses TCP port 22 and silently drops selected UDP packets to por
 }
 ```
 
-If you move `sniff` to the beginning, the inbound stops there. A `bypass` rule without an outbound is skipped in ordinary userspace routing.
+If you move `sniff` to the beginning, static pre-match stops for both networks. If you also set `"network": "udp"` on that rule, TCP port 22 still bypasses sing-box. UDP rejection is handled in userspace.
+
+When upgrading, check rules after a network-specific action. For example, a TCP port 443 `bypass` rule after a UDP-only `sniff` can now take effect. Ordinary userspace routing skips `bypass` rules without an outbound.
 
 | Action | Conditions |
 | --- | --- |
@@ -110,8 +112,11 @@ If you move `sniff` to the beginning, the inbound stops there. A `bypass` rule w
 | `reject` | TC only. Explicitly set `method` to `drop` and match a destination port or range. No TCP RST or ICMP error is sent. |
 
 - Use one condition group per rule in addition to `inbound` and `network`. Prefix and MAC rules must cover all enabled protocols.
-- Logical rules, inversion and conditions requiring process or domain information stop static matching. Rules that would change decision order remain in userspace. If the remaining port capacity is insufficient, the entire port rule stays in userspace.
-- Mixed rule sets contribute no static prefixes. Updates replace or withdraw old prefixes. The inbound option `bypass_rule_set` still extracts IP entries from mixed sets.
+- Logical rules and inverted rules stop static pre-match for both networks. Conditions that require process or domain information stop it for the affected network. Rules that would change the order of decisions remain in userspace.
+- Overlapping port ranges count once per network. Each of `local` and `shared` supports 4096 distinct protocol and port pairs, including the inbound's own rules. If a rule does not fit, the entire port rule stays in userspace.
+- Source and destination CIDRs containing IPv4-mapped IPv6 prefixes, such as `::ffff:192.0.2.1/128`, stay in userspace. Use `192.0.2.1/32` to match the IPv4 address.
+- Mixed rule sets and rule sets containing IPv4-mapped IPv6 prefixes contribute no static prefixes. Updates replace or withdraw old prefixes. The inbound option `bypass_rule_set` still extracts IP entries from mixed sets.
+- Each address family supports 65,536 destination bypass prefixes after merging. If the map cannot accommodate a route update, sing-box withdraws the optional route prefixes and keeps the explicit inbound policy. If the explicit policy itself does not fit, startup or the update fails.
 - Forced interception still applies. Port 53 follows `dns_mode`. With `respect_policy`, source exclusions also apply to DNS. Use `hijack-dns` to send queries to the DNS module.
 
 ### Verification

@@ -98,6 +98,8 @@ tc -statistics -details filter show dev wlan0 egress
 
 对于 `bind ...: address already in use`，请确认发生错误的套接字、命名空间、数据面及其他运行实例。不要清空系统 conntrack 或删除无关 socket。
 
+在 Android 上，多个内部监听器共用同一端口时，sing-box 会在可读取的情况下检查 `/proc/sys/net/ipv4/ip_local_reserved_ports`。如果选中了保留端口，或后续绑定时提示 `address already in use`，最多尝试四个端口。遇到 `operation not permitted` 时，请检查服务权限和设备策略。
+
 如果流量意外绕过，请先确认实际挂载的程序，再核对 UID 或客户端是否符合筛选条件。选择未被绕过的目标地址和端口重试。使用系统解析器时，还需检查 DNS 模式和套接字所有者。
 
 ### 内核崩溃和关闭

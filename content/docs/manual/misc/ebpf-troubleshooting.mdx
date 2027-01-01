@@ -133,6 +133,8 @@ For `bind ...: address already in use`, identify the socket, namespace, data
 plane and other running instances. Do not flush host conntrack or delete
 unrelated sockets.
 
+On Android, sing-box checks `/proc/sys/net/ipv4/ip_local_reserved_ports` when available before binding multiple internal listeners to the same port. It tries up to four ports if a selected port is reserved or a subsequent bind reports `address already in use`. For `operation not permitted`, check the service permissions and device policy.
+
 For traffic that bypasses, confirm the attachment and test a destination that
 does not match UID/client, port or destination bypass rules. Check DNS mode and
 the socket owner when testing delegated DNS.
